@@ -1,0 +1,27 @@
+---
+services:
+  hyperhdr:
+    hostname: hyperhdr
+    container_name: hyperhdr
+    image: nocturno/hyper-hdr:latest
+    restart: unless-stopped
+    environment:
+      - PGID=100
+      - PUID=99
+      - TZ=UTC
+    ports:
+      - 8090:8090/tcp
+      - 8092:8092/tcp
+      - 19444:19444/tcp
+      - 19400:19400/tcp
+      - 19445:19445/tcp
+      - 19333:19333/tcp
+      - 5568:5568/udp
+    networks:
+      - proxy
+    volumes:
+      - :/config:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

@@ -1,0 +1,29 @@
+---
+services:
+  sagetvopen-sagetv-server-opendct-java16:
+    hostname: sagetvopen-sagetv-server-opendct-java16
+    container_name: sagetvopen-sagetv-server-opendct-java16
+    image: sagetvopen/sagetv-server-opendct-java16
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - VERSION=latest
+      - OPENDCT_VERSION=latest
+      - JAVA_MEM_MB=1024
+      - OPT_GENTUNER=Y
+      - OPT_COMMANDIR=N
+      - OPT_COMSKIP=Y
+      - OPT_SETPERMS=Y
+      - OPT_LIRC=N
+    network_mode: host
+    volumes:
+      - /opt/appdata/sagetv/:/opt/sagetv:rw
+      - /mnt/media/sagetv/:/var/media:rw
+      - /mnt/media/videos/:/var/mediaext:rw
+      - /mnt/user:/unraid:rw
+      - /opt/appdata/opendct/etc:/etc/opendct:rw
+      - /opt/appdata/opendct/log:/var/log/opendct:rw
+      - /opt/appdata/opendct/opt:/opt/opendct:rw
+    privileged: true

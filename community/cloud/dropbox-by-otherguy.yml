@@ -1,0 +1,20 @@
+---
+services:
+  dropbox-by-otherguy:
+    hostname: dropbox-by-otherguy
+    container_name: dropbox-by-otherguy
+    image: otherguy/dropbox
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+    networks:
+      - proxy
+    volumes:
+      - :/opt/dropbox/Dropbox:rw
+      - :/opt/dropbox/.dropbox:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

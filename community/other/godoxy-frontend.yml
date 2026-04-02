@@ -1,0 +1,13 @@
+---
+services:
+  godoxy-frontend:
+    hostname: godoxy-frontend
+    container_name: godoxy-frontend
+    image: ghcr.io/yusing/godoxy-frontend:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - GODOXY_API_ADDR=127.0.0.1:8888
+    network_mode: host

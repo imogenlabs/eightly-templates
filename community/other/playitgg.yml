@@ -1,0 +1,19 @@
+---
+services:
+  playitgg:
+    hostname: playitgg
+    container_name: playitgg
+    image: pepaondrugs/playitgg-docker
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+    networks:
+      - proxy
+    volumes:
+      - :/root/.config/playit_gg/:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

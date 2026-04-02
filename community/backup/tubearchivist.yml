@@ -1,0 +1,22 @@
+---
+services:
+  tubearchivist:
+    hostname: tubearchivist
+    container_name: tubearchivist
+    image: bbilly1/tubearchivist:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=America/New_York
+    ports:
+      - 8000:8000/tcp
+    networks:
+      - proxy
+    volumes:
+      - /youtube:/youtube:rw
+      - /cache:/cache:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

@@ -1,0 +1,23 @@
+---
+services:
+  photoprism:
+    hostname: photoprism
+    container_name: photoprism
+    image: photoprism/photoprism
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+    ports:
+      - 2342:2342/tcp
+    networks:
+      - proxy
+    volumes:
+      - :/photoprism/storage:rw
+      - :/photoprism/originals:rw
+      - :/photoprism/import:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

@@ -1,0 +1,21 @@
+---
+services:
+  testerfy:
+    hostname: testerfy
+    container_name: testerfy
+    image: ghcr.io/ozmoetr/testerfy:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+    ports:
+      - 5247:5247/tcp
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/testerfy/data:/data:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

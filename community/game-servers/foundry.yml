@@ -1,0 +1,31 @@
+---
+services:
+  foundry:
+    hostname: foundry
+    container_name: foundry
+    image: felddy/foundryvtt:release
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - CONTAINER_PRESERVE_CONFIG=false
+      - CONTAINER_VERBOSE=false
+      - FOUNDRY_GID=foundry
+      - FOUNDRY_IP_DISCOVERY=true
+      - FOUNDRY_LANGUAGE=en.core
+      - FOUNDRY_MINIFY_STATIC_FILES=true
+      - FOUNDRY_PROXY_SSL=false
+      - FOUNDRY_UID=foundry
+      - FOUNDRY_UPNP=false
+      - TIMEZONE=UTC
+    ports:
+      - 30000:30000/tcp
+    networks:
+      - proxy
+    volumes:
+      - :/data:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

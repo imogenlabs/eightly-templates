@@ -1,0 +1,19 @@
+---
+services:
+  bonob:
+    hostname: bonob
+    container_name: bonob
+    image: simojenki/bonob
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+    ports:
+      - 4534:4534/tcp
+    networks:
+      - proxy
+networks:
+  proxy:
+    driver: bridge
+    external: true

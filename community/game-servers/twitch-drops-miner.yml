@@ -1,0 +1,28 @@
+---
+services:
+  twitch-drops-miner:
+    hostname: twitch-drops-miner
+    container_name: twitch-drops-miner
+    image: dungfu/twitch-drops-miner
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - DISPLAY_WIDTH=1920
+      - DISPLAY_HEIGHT=1080
+      - DARK_MODE=1|0
+      - USER_ID=99
+      - GROUP_ID=100
+      - UMASK=000
+    ports:
+      - 5800:5800/tcp
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/twitch-drops-miner/config:/TwitchDropsMiner/config:rw
+      - /opt/appdata/twitch-drops-miner/cache:/TwitchDropsMiner/cache:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

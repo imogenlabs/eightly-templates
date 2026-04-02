@@ -1,0 +1,36 @@
+---
+services:
+  jotty:
+    hostname: jotty
+    container_name: jotty
+    image: ghcr.io/fccview/jotty:latest
+    restart: unless-stopped
+    environment:
+      - PGID=100
+      - PUID=99
+      - TZ=UTC
+      - NODE_ENV=production
+      - UMASK=002
+      - HTTPS=false|true
+      - SERVE_PUBLIC_IMAGES=yes|no
+      - SERVE_PUBLIC_VIDEOS=yes|no
+      - SERVE_PUBLIC_FILES=yes|no
+      - STOP_CHECK_UPDATES=no|yes
+      - DISABLE_BRUTEFORCE_PROTECTION=false|true
+      - SSO_MODE=|oidc
+      - SSO_FALLBACK_LOCAL=yes|no
+      - OIDC_ADMIN_GROUPS=admins
+      - OIDC_ADMIN_ROLES=admin
+      - OIDC_GROUPS_SCOPE=groups
+    ports:
+      - 1122:3000/tcp
+    networks:
+      - proxy
+    volumes:
+      - :/app/data:rw
+      - :/app/config:rw
+      - :/app/.next/cache:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

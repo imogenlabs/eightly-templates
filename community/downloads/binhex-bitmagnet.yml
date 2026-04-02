@@ -1,0 +1,35 @@
+---
+services:
+  binhex-bitmagnet:
+    hostname: binhex-bitmagnet
+    container_name: binhex-bitmagnet
+    image: ghcr.io/binhex/arch-bitmagnet
+    restart: unless-stopped
+    environment:
+      - PGID=100
+      - PUID=99
+      - TZ=UTC
+      - POSTGRES_BACKUP_DB=false|true
+      - POSTGRES_BACKUP_RETENTION_DAYS=7
+      - POSTGRES_SCHEDULED_BACKUP=false|true
+      - POSTGRES_SCHEDULED_BACKUP_INTERVAL_HOURS=48
+      - POSTGRES_RESTORE_DB=false|true
+      - POSTGRES_VACUUM_DB=false|true
+      - POSTGRES_REINDEX_DB=false|true
+      - PROCESSOR_CONCURRENCY=1
+      - ENABLE_HEALTHCHECK=yes|no
+      - HEALTHCHECK_HOSTNAME=google.com
+      - UMASK=000
+    ports:
+      - 3333:3333/tcp
+      - 3344:3344/tcp
+      - 3344:3344/udp
+      - 5432:5432/tcp
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/bitmagnet:/config:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

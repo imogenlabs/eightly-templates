@@ -1,0 +1,23 @@
+---
+services:
+  comet:
+    hostname: comet
+    container_name: comet
+    image: g0ldyy/comet:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - DATABASE_TYPE=sqlite
+      - DATABASE_URL=/app/data/comet.db
+    ports:
+      - 8000:8000/tcp
+    networks:
+      - proxy
+    volumes:
+      - :/app/data:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

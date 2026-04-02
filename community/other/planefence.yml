@@ -1,0 +1,23 @@
+---
+services:
+  planefence:
+    hostname: planefence
+    container_name: planefence
+    image: ghcr.io/sdr-enthusiasts/docker-planefence:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - LOG_LEVEL=INFO|DEBUG|ERROR
+    ports:
+      - 8088:80/tcp
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/planefence/data:/usr/share/planefence/persist:rw
+      - /opt/appdata/planefence/html:/usr/share/planefence/html:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

@@ -1,0 +1,27 @@
+---
+services:
+  scrutiny:
+    hostname: scrutiny
+    container_name: scrutiny
+    image: ghcr.io/starosdev/scrutiny:latest-omnibus
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - COLLECTOR_CRON_SCHEDULE=0 0 * * *
+      - COLLECTOR_RUN_STARTUP=false
+      - SCRUTINY_WEB_MQTT_ENABLED=false
+    ports:
+      - 8080:8080/tcp
+      - 8086:8086/tcp
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/scrutiny/config:/opt/scrutiny/config:rw
+      - /opt/appdata/scrutiny/influxdb:/opt/scrutiny/influxdb:rw
+      - /run/udev:/run/udev:ro
+networks:
+  proxy:
+    driver: bridge
+    external: true

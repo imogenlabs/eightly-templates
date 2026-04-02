@@ -1,0 +1,21 @@
+---
+services:
+  jellemplex-dedupe:
+    hostname: jellemplex-dedupe
+    container_name: jellemplex-dedupe
+    image: spaceinvaderone/jellemplex-dedupe:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+    ports:
+      - 3699:80/tcp
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/jellEmPlex-Dedupe:/app/serverconfig:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

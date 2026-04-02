@@ -1,0 +1,20 @@
+---
+services:
+  laac:
+    hostname: laac
+    container_name: laac
+    image: mplogas/laac:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+    networks:
+      - proxy
+    volumes:
+      - ~/config.yaml:/app/config.yaml:rw
+    privileged: true
+networks:
+  proxy:
+    driver: bridge
+    external: true

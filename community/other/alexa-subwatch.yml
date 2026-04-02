@@ -1,0 +1,21 @@
+---
+services:
+  alexa-subwatch:
+    hostname: alexa-subwatch
+    container_name: alexa-subwatch
+    image: simplysublime/alexa-subwatch:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+    ports:
+      - 5000:5000/tcp
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/alexa_subwatch/config:/config:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

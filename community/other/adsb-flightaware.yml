@@ -1,0 +1,19 @@
+---
+services:
+  adsb-flightaware:
+    hostname: adsb-flightaware
+    container_name: adsb-flightaware
+    image: mikenye/piaware
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - RECEIVER_TYPE=rtlsdr
+      - BEASTPORT=30005
+    networks:
+      - proxy
+networks:
+  proxy:
+    driver: bridge
+    external: true

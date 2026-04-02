@@ -1,0 +1,23 @@
+---
+services:
+  tor-relay:
+    hostname: tor-relay
+    container_name: tor-relay
+    image: doudou34/tor-server
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+    ports:
+      - 9030:9030/tcp
+      - 9001:9001/tcp
+    networks:
+      - proxy
+    volumes:
+      - :/etc/localtime:rw
+      - :/etc/tor/:ro
+networks:
+  proxy:
+    driver: bridge
+    external: true

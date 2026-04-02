@@ -1,0 +1,23 @@
+---
+services:
+  patbrid:
+    hostname: patbrid
+    container_name: patbrid
+    image: mgoodings/patbrid
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - REAL_DEBRID_API_KEY=your real debrid apikey
+      - WATCH_RATE=5000
+      - ARIA2_URL=http://127.0.0.1:6800/jsonrpc
+      - ARIA2_SECRET=yoursecret
+    networks:
+      - proxy
+    volumes:
+      - :/watch:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

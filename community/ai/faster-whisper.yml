@@ -1,0 +1,25 @@
+---
+services:
+  faster-whisper:
+    hostname: faster-whisper
+    container_name: faster-whisper
+    image: lscr.io/linuxserver/faster-whisper
+    restart: unless-stopped
+    environment:
+      - PGID=100
+      - PUID=99
+      - TZ=UTC
+      - WHISPER_BEAM=1
+      - WHISPER_LANG=auto
+      - WHISPER_MODEL=auto
+      - UMASK=022
+    ports:
+      - 10300:10300/tcp
+    networks:
+      - proxy
+    volumes:
+      - :/config:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

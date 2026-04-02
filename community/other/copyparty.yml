@@ -1,0 +1,24 @@
+---
+services:
+  copyparty:
+    hostname: copyparty
+    container_name: copyparty
+    image: copyparty/ac:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - LD_PRELOAD=/usr/lib/libmimalloc-secure.so.NOPE|/usr/lib/libmimalloc-secure.so.2
+      - PYTHONUNBUFFERED=1
+    ports:
+      - 3923:3923/tcp
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/copyparty/files:/w:rw
+      - /opt/appdata/copyparty/config:/cfg:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

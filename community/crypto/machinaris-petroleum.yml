@@ -1,0 +1,30 @@
+---
+services:
+  machinaris-petroleum:
+    hostname: machinaris-petroleum
+    container_name: machinaris-petroleum
+    image: ghcr.io/guydavis/machinaris-petroleum
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - plots_dir=/plots1
+      - mode=fullnode
+      - blockchains=petroleum
+      - blockchain_db_download=false
+    ports:
+      - 8943:8943/tcp
+      - 33344:33344/tcp
+      - 33347:33347/tcp
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/machinaris-petroleum:/root/.chia:rw
+      - /opt/appdata/machinaris/mnemonic.txt:/root/.chia/mnemonic.txt:ro
+      - :/plots1:rw
+      - :/plotting:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

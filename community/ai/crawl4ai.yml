@@ -1,0 +1,22 @@
+---
+services:
+  crawl4ai:
+    hostname: crawl4ai
+    container_name: crawl4ai
+    image: unclecode/crawl4ai:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - LLM_PROVIDER=anthropic/claude-3-opus
+    ports:
+      - 11235:11235/tcp
+    networks:
+      - proxy
+    volumes:
+      - /dev/shm:/dev/shm:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

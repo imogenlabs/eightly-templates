@@ -1,0 +1,21 @@
+---
+services:
+  litellm:
+    hostname: litellm
+    container_name: litellm
+    image: ghcr.io/berriai/litellm:main-latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+    ports:
+      - 4000:4000/tcp
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/litellm:/app:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

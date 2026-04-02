@@ -1,0 +1,24 @@
+---
+services:
+  bazarr:
+    hostname: bazarr
+    container_name: bazarr
+    image: lscr.io/linuxserver/bazarr
+    restart: unless-stopped
+    environment:
+      - PGID=100
+      - PUID=99
+      - TZ=UTC
+      - UMASK=022
+    ports:
+      - 6767:6767/tcp
+    networks:
+      - proxy
+    volumes:
+      - :/config:rw
+      - :/movies:rw
+      - :/tv:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

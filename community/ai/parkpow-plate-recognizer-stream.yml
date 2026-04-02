@@ -1,0 +1,19 @@
+---
+services:
+  parkpow-plate-recognizer-stream:
+    hostname: parkpow-plate-recognizer-stream
+    container_name: parkpow-plate-recognizer-stream
+    image: platerecognizer/alpr-stream:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/plate_recognizer/stream:/user-data:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

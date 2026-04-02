@@ -1,0 +1,24 @@
+---
+services:
+  lemmy-postgres:
+    hostname: lemmy-postgres
+    container_name: lemmy-postgres
+    image: pgautoupgrade/pgautoupgrade:16-alpine
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - POSTGRES_USER=lemmy
+      - POSTGRES_PASSWORD=password
+      - POSTGRES_DB=lemmy
+    ports:
+      - 5433:5432/tcp
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/lemmy/postgres:/var/lib/postgresql/data:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

@@ -1,0 +1,22 @@
+---
+services:
+  rtcwcoop:
+    hostname: rtcwcoop
+    container_name: rtcwcoop
+    image: ivaxor/rtcwcoop:1.0.2
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+    ports:
+      - 27960:27960/udp
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/rtcw/main:/home/rtcw/main:rw
+      - /opt/appdata/rtcw/coopmain:/home/rtcw/coopmain:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

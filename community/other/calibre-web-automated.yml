@@ -1,0 +1,23 @@
+---
+services:
+  calibre-web-automated:
+    hostname: calibre-web-automated
+    container_name: calibre-web-automated
+    image: crocodilestick/calibre-web-automated:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=99
+      - TZ=UTC
+    ports:
+      - 8083:8083/tcp
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/calibre-web-automated:/config:rw
+      - :/cwa-book-ingest:rw
+      - :/calibre-library:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

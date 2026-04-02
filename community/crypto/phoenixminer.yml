@@ -1,0 +1,26 @@
+---
+services:
+  phoenixminer:
+    hostname: phoenixminer
+    container_name: phoenixminer
+    image: lnxd/phoenixminer
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - WALLET=0xe037C6245910EbBbA720514835d31B385D76927f
+      - POOL=asia1.ethermine.org:4444
+      - PASSWORD=x
+      - TT=75
+      - TSTOP=85
+      - TSTART=80
+    ports:
+      - 5450:5450/tcp
+    networks:
+      - proxy
+    privileged: true
+networks:
+  proxy:
+    driver: bridge
+    external: true

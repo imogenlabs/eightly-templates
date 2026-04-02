@@ -1,0 +1,24 @@
+---
+services:
+  rreading-glasses:
+    hostname: rreading-glasses
+    container_name: rreading-glasses
+    image: blampe/rreading-glasses:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - POSTGRES_DATABASE=rreading-glasses
+      - POSTGRES_PORT=5432
+      - UPSTREAM=www.goodreads.com
+      - PORT=8788
+      - RPM=60
+    ports:
+      - 8788:8788/tcp
+    networks:
+      - proxy
+networks:
+  proxy:
+    driver: bridge
+    external: true

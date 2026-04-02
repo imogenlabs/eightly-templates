@@ -1,0 +1,24 @@
+---
+services:
+  plex-rewind:
+    hostname: plex-rewind
+    container_name: plex-rewind
+    image: ghcr.io/raunot/plex-rewind:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - NEXT_PUBLIC_SITE_URL=http://192.168.1.1:8383
+      - NEXTAUTH_URL=http://192.168.1.1:8383
+      - NEXT_PUBLIC_STATISTICS_START_DATE=2018-01-01
+    ports:
+      - 8383:8383/tcp
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/plex_rewind/config:/app/config:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

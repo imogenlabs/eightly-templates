@@ -1,0 +1,18 @@
+---
+services:
+  mecon:
+    hostname: mecon
+    container_name: mecon
+    image: ghcr.io/elzik/mecon
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - Mecon__Plex__BaseUrl=http://loacalhost:32400
+    networks:
+      - proxy
+networks:
+  proxy:
+    driver: bridge
+    external: true

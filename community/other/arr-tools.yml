@@ -1,0 +1,22 @@
+---
+services:
+  arr-tools:
+    hostname: arr-tools
+    container_name: arr-tools
+    image: ghcr.io/l4stidi0t/arr-tools/main:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+    ports:
+      - 9000:9000/tcp
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/arr-tools:/app/backend/data:rw
+      - :/app/backend/musicVideoOutput:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

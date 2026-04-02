@@ -1,0 +1,22 @@
+---
+services:
+  postfix-relay:
+    hostname: postfix-relay
+    container_name: postfix-relay
+    image: loganmarchione/docker-postfixrelay:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=America/New_York
+      - MYNETWORKS=0.0.0.0/0
+    ports:
+      - 25:25/tcp
+    networks:
+      - proxy
+    volumes:
+      - :/var/spool/postfix:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

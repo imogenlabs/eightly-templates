@@ -1,0 +1,26 @@
+---
+services:
+  sure-web:
+    hostname: sure-web
+    container_name: sure-web
+    image: ghcr.io/we-promise/sure:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - DB_PORT=5432
+      - REDIS_URL=redis://{YOUR-REDIS-IP}:6379/1
+      - SELF_HOSTING_ENABLED=true|false
+      - RAILS_FORCE_SSL=false|true
+      - RAILS_ASSUME_SSL=false|true
+    ports:
+      - 3000:3000/tcp
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/sure/app-storage:/rails/storage:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

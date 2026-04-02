@@ -1,0 +1,19 @@
+---
+services:
+  venstar2mqtt:
+    hostname: venstar2mqtt
+    container_name: venstar2mqtt
+    image: terafin/mqtt-venstar-bridge
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - TOPIC_PREFIX=venstar2mqtt
+      - MQTT_HOST=mqtt://
+    networks:
+      - proxy
+networks:
+  proxy:
+    driver: bridge
+    external: true

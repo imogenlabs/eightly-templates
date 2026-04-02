@@ -1,0 +1,17 @@
+---
+services:
+  starbound-gog-server:
+    hostname: starbound-gog-server
+    container_name: starbound-gog-server
+    image: bashninja/docker-gog-starbound-server
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+    networks:
+      - proxy
+networks:
+  proxy:
+    driver: bridge
+    external: true

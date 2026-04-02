@@ -1,0 +1,25 @@
+---
+services:
+  simplex-xftp:
+    hostname: simplex-xftp
+    container_name: simplex-xftp
+    image: simplexchat/xftp-server
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - ADDR=localhost
+      - QUOTA=1gb
+    ports:
+      - 4443:443/tcp
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/simplex/xftp/config:/etc/opt/simplex-xftp:rw,shared
+      - /opt/appdata/simplex/xftp/logs:/var/opt/simplex-xftp:rw,shared
+      - /opt/appdata/simplex/xftp/files:/srv/xftp:rw,shared
+networks:
+  proxy:
+    driver: bridge
+    external: true

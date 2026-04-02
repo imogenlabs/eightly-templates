@@ -1,0 +1,26 @@
+---
+services:
+  mousehole:
+    hostname: mousehole
+    container_name: mousehole
+    image: tmmrtn/mousehole:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - MOUSEHOLE_USER_AGENT=mousehole-by-timtimtim
+      - MOUSEHOLE_CHECK_INTERVAL_SECONDS=300
+      - MOUSEHOLE_STALE_RESPONSE_SECONDS=86400
+      - MOUSEHOLE_PORT=5010
+      - MOUSEHOLE_STATE_DIR_PATH=/srv/mousehole
+    ports:
+      - 5010:5010/tcp
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/mousehole/data:/srv/mousehole:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

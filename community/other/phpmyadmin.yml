@@ -1,0 +1,24 @@
+---
+services:
+  phpmyadmin:
+    hostname: phpmyadmin
+    container_name: phpmyadmin
+    image: lscr.io/linuxserver/phpmyadmin
+    restart: unless-stopped
+    environment:
+      - PGID=100
+      - PUID=99
+      - TZ=UTC
+      - PMA_ARBITRARY=1
+      - PMA_ABSOLUTE_URI=https://phpmyadmin.example.com
+      - UMASK=022
+    ports:
+      - 80:80/tcp
+    networks:
+      - proxy
+    volumes:
+      - :/config:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

@@ -1,0 +1,19 @@
+---
+services:
+  xware:
+    hostname: xware
+    container_name: xware
+    image: caiguai/docker-xware
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+    networks:
+      - proxy
+    volumes:
+      - :/xware/TDDOWNLOAD:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

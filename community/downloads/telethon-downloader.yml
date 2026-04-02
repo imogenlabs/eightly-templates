@@ -1,0 +1,22 @@
+---
+services:
+  telethon-downloader:
+    hostname: telethon-downloader
+    container_name: telethon-downloader
+    image: jsavargas/telethon_downloader
+    restart: unless-stopped
+    environment:
+      - PGID=100
+      - PUID=99
+      - TZ=Europe/London
+      - TG_PROGRESS_DOWNLOAD=False|True
+    networks:
+      - proxy
+    volumes:
+      - :/download:rw
+      - :/watch:rw
+      - /opt/appdata/telethon_downloader:/config:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

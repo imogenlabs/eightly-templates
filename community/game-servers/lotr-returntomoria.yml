@@ -1,0 +1,22 @@
+---
+services:
+  lotr-returntomoria:
+    hostname: lotr-returntomoria
+    container_name: lotr-returntomoria
+    image: ghcr.io/ich777/steamcmd:lotr-returntomoria
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+    ports:
+      - 7777:7777/udp
+    networks:
+      - proxy
+    volumes:
+      - :/serverdata/steamcmd:rw
+      - :/serverdata/serverfiles:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

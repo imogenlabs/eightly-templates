@@ -1,0 +1,21 @@
+---
+services:
+  vintage-story:
+    hostname: vintage-story
+    container_name: vintage-story
+    image: ghcr.io/ich777/vintagestory
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+    ports:
+      - 42420:42420/tcp
+    networks:
+      - proxy
+    volumes:
+      - :/vintagestory:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

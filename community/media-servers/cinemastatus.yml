@@ -1,0 +1,24 @@
+---
+services:
+  cinemastatus:
+    hostname: cinemastatus
+    container_name: cinemastatus
+    image: keenaanee/cinemastatus:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - DISCORD_TOKEN=YOUR_BOT_TOKEN_HERE
+      - PLEX_URL=http://127.0.0.1:32400
+      - PLEX_TOKEN=YOUR_PLEX_TOKEN_HERE
+      - CINEMA_CHANNEL_ID=YOUR_VOICE_CHANNEL_ID_HERE
+      - BASE_CHANNEL_NAME=🎬 Cinema
+      - RENAME_COOLDOWN=300
+      - POLL_INTERVAL=30
+    networks:
+      - proxy
+networks:
+  proxy:
+    driver: bridge
+    external: true

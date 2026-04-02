@@ -1,0 +1,22 @@
+---
+services:
+  howler:
+    hostname: howler
+    container_name: howler
+    image: zggis/howler
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+    ports:
+      - 8080:8080/tcp
+    networks:
+      - proxy
+    volumes:
+      - :/app1/logs:rw
+      - :/config:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

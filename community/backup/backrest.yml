@@ -1,0 +1,28 @@
+---
+services:
+  backrest:
+    hostname: backrest
+    container_name: backrest
+    image: garethgeorge/backrest:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=America/Toronto
+      - BACKREST_DATA=/data
+      - BACKREST_CONFIG=/config/config.json
+      - XDG_CACHE_HOME=/cache
+    ports:
+      - 9898:9898/tcp
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/backrest/config:/config:rw
+      - /opt/appdata/backrest/cache:/cache:rw
+      - /opt/appdata/backrest/data:/data:rw
+      - /opt/appdata/backrest/repos:/repos:rw
+      - /mnt/backup:/backup:ro
+networks:
+  proxy:
+    driver: bridge
+    external: true

@@ -1,0 +1,21 @@
+---
+services:
+  postgresql16:
+    hostname: postgresql16
+    container_name: postgresql16
+    image: postgres:16
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+    ports:
+      - 5432:5432/tcp
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/postgresql16:/var/lib/postgresql/data:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

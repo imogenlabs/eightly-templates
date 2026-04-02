@@ -1,0 +1,23 @@
+---
+services:
+  signal-api:
+    hostname: signal-api
+    container_name: signal-api
+    image: bbernhard/signal-cli-rest-api
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - MODE=normal
+      - AUTO_RECEIVE_SCHEDULE=0 22 * * *
+    ports:
+      - 8739:8080/tcp
+    networks:
+      - proxy
+    volumes:
+      - /mnt/cache/appdata/signal-api:/home/.local/share/signal-cli:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

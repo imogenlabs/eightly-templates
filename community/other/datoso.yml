@@ -1,0 +1,43 @@
+---
+services:
+  datoso:
+    hostname: datoso
+    container_name: datoso
+    image: laromicas/datoso
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - LOG.LOGFILE=datoso.log
+      - FBNEO.FETCHFULL=true
+      - FBNEO.FETCHLIGHT=false
+      - UPDATE_URLS.GOOGLESHEETURL=https://sheets.googleapis.com/v4/spreadsheets/1LgU7uJOtVOUWYkdoaeSbux41biFwpbzVosm98bgdN3k/values/Systems!A1:E300?key=REDACTED-UPDATE_URLS.GOOGLESHEETURL
+      - DOWNLOAD.PREFFERDOWNLOADUTILITY=wget
+      - IMPORT.IGNOREREGEX=.*(?:MAME|FruitMachines|Fruit Machine|TeknoParrotGames|PleasureDome|fixDat).*
+      - LOG.LOGGING=true
+      - LOG.LOGLEVEL=INFO
+      - PREFFIXES.ARCADE=Arcade
+      - PREFFIXES.AUDIO=Other/Audio
+      - PREFFIXES.BOOK=Other/Book
+      - PREFFIXES.CALCULATOR=Other/Calculator
+      - PREFFIXES.COMPUTER=Computer
+      - PREFFIXES.CONSOLE=Consoles
+      - PREFFIXES.HANDHELD=Consoles
+      - PREFFIXES.PDA=Mobile
+      - PREFFIXES.PHONE=Mobile
+      - PREFFIXES.SOURCECODE=Other/Source Code
+      - PREFFIXES.VIDEO=Other/Video
+      - PREFFIXES.MOBILE=Mobile
+      - PREFFIXES.MANUALS=Other/Manuals
+      - PREFFIXES.BIOSIMAGES=Other/BIOS Images
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/datoso/datoso:/datoso:rw,slave
+      - /opt/appdata/ROMVault/DatRoot:/DatRoot:rw,slave
+      - /opt/appdata/datoso/download:/download:rw,slave
+networks:
+  proxy:
+    driver: bridge
+    external: true

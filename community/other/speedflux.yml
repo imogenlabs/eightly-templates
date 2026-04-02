@@ -1,0 +1,23 @@
+---
+services:
+  speedflux:
+    hostname: speedflux
+    container_name: speedflux
+    image: ghcr.io/breadlysm/speedflux:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - INFLUX_DB_PORT=8086
+      - SPEEDTEST_INTERVAL=150
+      - INFLUX_DB_TAGS=isp, external_ip, server_id, server_name, server_location, speedtest_url
+      - PING_INTERVAL=60
+      - PING_TARGETS=1.1.1.1, 8.8.8.8
+      - LOG_TYPE=info
+    networks:
+      - proxy
+networks:
+  proxy:
+    driver: bridge
+    external: true

@@ -1,0 +1,23 @@
+---
+services:
+  hugomods:
+    hostname: hugomods
+    container_name: hugomods
+    image: hugomods/hugo:exts
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - BASE_URL=/
+      - NODE_ENV=development
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/hugomods/src:/src:rw
+      - /opt/appdata/hugomods/config:/src/config:rw
+      - /opt/appdata/hugomods/node_modules:/src/node_modules:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

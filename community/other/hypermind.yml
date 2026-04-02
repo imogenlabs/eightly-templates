@@ -1,0 +1,21 @@
+---
+services:
+  hypermind:
+    hostname: hypermind
+    container_name: hypermind
+    image: ghcr.io/lklynet/hypermind
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - PORT=3000
+      - ENABLE_CHAT=false
+      - ENABLE_MAP=false
+      - ENABLE_THEMES=true
+      - VISUAL_LIMIT=500
+      - MAX_PEERS=50000
+      - MAX_CONNECTIONS=15
+      - MAX_RELAY_HOPS=5
+      - PEER_TIMEOUT=45000
+    network_mode: host

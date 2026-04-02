@@ -1,0 +1,26 @@
+---
+services:
+  redmine:
+    hostname: redmine
+    container_name: redmine
+    image: redmine
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - REDMINE_DB_PORT=3306
+      - REDMINE_DB_DATABASE=RedMine
+      - REDMINE_DB_USERNAME=RedmineUser
+      - REDMINE_DB_PASSWORD=changeme
+    ports:
+      - 3000:3000/tcp
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/redmine/plugins:/usr/src/redmine/files:rw
+      - /opt/appdata/redmine/themes:/usr/src/redmine/public/themes:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

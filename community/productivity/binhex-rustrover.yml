@@ -1,0 +1,28 @@
+---
+services:
+  binhex-rustrover:
+    hostname: binhex-rustrover
+    container_name: binhex-rustrover
+    image: ghcr.io/binhex/arch-rustrover
+    restart: unless-stopped
+    environment:
+      - PGID=100
+      - PUID=99
+      - TZ=UTC
+      - WEBPAGE_TITLE=RustRover
+      - ENABLE_STARTUP_SCRIPTS=no|yes
+      - WEBUI_PORT=6080
+      - ENABLE_HEALTHCHECK=yes|no
+      - HEALTHCHECK_HOSTNAME=google.com
+      - UMASK=000
+    ports:
+      - 6080:6080/tcp
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/rustrover:/config:rw
+      - :/data:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

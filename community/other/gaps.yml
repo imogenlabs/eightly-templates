@@ -1,0 +1,21 @@
+---
+services:
+  gaps:
+    hostname: gaps
+    container_name: gaps
+    image: housewrecker/gaps
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+    ports:
+      - 8484:8484/tcp
+    networks:
+      - proxy
+    volumes:
+      - :/usr/data:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

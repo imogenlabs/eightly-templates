@@ -1,0 +1,24 @@
+---
+services:
+  rustatio:
+    hostname: rustatio
+    container_name: rustatio
+    image: ghcr.io/takitsu21/rustatio
+    restart: unless-stopped
+    environment:
+      - PGID=100
+      - PUID=99
+      - TZ=UTC
+      - WATCH_AUTO_START=false
+      - RUST_LOG=info
+    ports:
+      - 8080:8080/tcp
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/rustatio:/data:rw
+      - :/torrents:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

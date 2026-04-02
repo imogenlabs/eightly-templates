@@ -1,0 +1,25 @@
+---
+services:
+  typecho:
+    hostname: typecho
+    container_name: typecho
+    image: 80x86/typecho
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - HTTPD_USER=www
+      - PHP_TZ=Asia/Shanghai
+      - PHP_MAX_EXECUTION_TIME=600
+      - PHP_FPM_MAX_CHILDREN=128
+    ports:
+      - 80:80/tcp
+    networks:
+      - proxy
+    volumes:
+      - :/data:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

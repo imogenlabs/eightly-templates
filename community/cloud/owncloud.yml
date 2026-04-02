@@ -1,0 +1,24 @@
+---
+services:
+  owncloud:
+    hostname: owncloud
+    container_name: owncloud
+    image: dlandon/owncloud
+    restart: unless-stopped
+    environment:
+      - PGID=100
+      - PUID=99
+      - TZ=UTC
+      - DB_PASS=owncloud
+    ports:
+      - 443:443/tcp
+    networks:
+      - proxy
+    volumes:
+      - :/data:rw
+      - /opt/appdata/ownCloud:/config:rw
+    privileged: true
+networks:
+  proxy:
+    driver: bridge
+    external: true

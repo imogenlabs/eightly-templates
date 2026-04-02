@@ -1,0 +1,21 @@
+---
+services:
+  homer:
+    hostname: homer
+    container_name: homer
+    image: b4bz/homer:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+    ports:
+      - 8080:8080/tcp
+    networks:
+      - proxy
+    volumes:
+      - :/www/assets:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

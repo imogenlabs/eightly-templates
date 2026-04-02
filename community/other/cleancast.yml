@@ -1,0 +1,21 @@
+---
+services:
+  cleancast:
+    hostname: cleancast
+    container_name: cleancast
+    image: ikoyhn/clean-cast
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+    ports:
+      - 8080:8080/tcp
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/go-podcast-sponsor-block:/config:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

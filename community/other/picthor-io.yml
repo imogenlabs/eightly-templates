@@ -1,0 +1,23 @@
+---
+services:
+  picthor-io:
+    hostname: picthor-io
+    container_name: picthor-io
+    image: picthorio/picthor-io:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - PICTHOR_CACHE_DIR=/root/picthor/cache
+    ports:
+      - 5000:5000/tcp
+    networks:
+      - proxy
+    volumes:
+      - :/root/picthor/cache:rw
+      - :/root/picthor-root-1:ro
+networks:
+  proxy:
+    driver: bridge
+    external: true

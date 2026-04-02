@@ -1,0 +1,27 @@
+---
+services:
+  tater:
+    hostname: tater
+    container_name: tater
+    image: ghcr.io/tatertotterson/tater:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - LLM_HOST=MY_IP_ADDRESS
+      - LLM_PORT=11434
+      - REDIS_HOST=MY_IP_ADDRESS
+      - REDIS_PORT=6379
+    ports:
+      - 8501:8501/tcp
+      - 8787:8787/tcp
+      - 8788:8788/tcp
+      - 8789:8789/tcp
+      - 8790:8790/tcp
+    networks:
+      - proxy
+networks:
+  proxy:
+    driver: bridge
+    external: true

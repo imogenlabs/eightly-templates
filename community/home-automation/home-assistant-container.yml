@@ -1,0 +1,19 @@
+---
+services:
+  home-assistant-container:
+    hostname: home-assistant-container
+    container_name: home-assistant-container
+    image: ghcr.io/home-assistant/home-assistant:stable
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+    networks:
+      - proxy
+    volumes:
+      - /mnt/cache/app_config/home-assistant:/config:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

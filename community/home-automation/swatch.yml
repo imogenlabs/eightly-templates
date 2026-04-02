@@ -1,0 +1,24 @@
+---
+services:
+  swatch:
+    hostname: swatch
+    container_name: swatch
+    image: crzynik/swatch:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+    ports:
+      - 4500:4500/tcp
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/swatch:/config:rw
+      - /mnt/media/swatch/:/media/:rw
+      - /mnt/database/swatch/:/database/:rw
+      - :/etc/localtime:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

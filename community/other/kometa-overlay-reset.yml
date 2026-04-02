@@ -1,0 +1,31 @@
+---
+services:
+  kometa-overlay-reset:
+    hostname: kometa-overlay-reset
+    container_name: kometa-overlay-reset
+    image: kometateam/overlay-reset
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - TIMEOUT=600
+      - NO_VERIFY_SSL=False|True
+      - DRY_RUN=False|True
+      - KOMETA_FLAT=False|True
+      - NO_MAIN=False|True
+      - SEASON=False|True
+      - EPISODE=False|True
+      - IGNORE_RESUME=False|True
+      - TRACE=False|True
+      - LOG_REQUESTS=False|True
+    networks:
+      - proxy
+    volumes:
+      - :/config:rw
+      - :/asset:rw
+      - :/original:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

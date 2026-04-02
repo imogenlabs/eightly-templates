@@ -1,0 +1,22 @@
+---
+services:
+  shadowsocks-server:
+    hostname: shadowsocks-server
+    container_name: shadowsocks-server
+    image: qmcgaw/ss-server
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - CIPHER=chacha20-ietf-poly1305|aes-128-gcm|aes-256-gcm
+      - PROFILING=off|on
+    ports:
+      - 8388:8388/tcp
+      - 8388:8388/udp
+    networks:
+      - proxy
+networks:
+  proxy:
+    driver: bridge
+    external: true

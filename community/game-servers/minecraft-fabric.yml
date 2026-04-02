@@ -1,0 +1,17 @@
+---
+services:
+  minecraft-fabric:
+    hostname: minecraft-fabric
+    container_name: minecraft-fabric
+    image: gitea.fithwum.tech/fithwum/minecraft:fabric
+    restart: unless-stopped
+    environment:
+      - PGID=100
+      - PUID=99
+      - TZ=UTC
+      - ACCEPT_EULA=false|true
+    network_mode: host
+    volumes:
+      - :/MCserver/world/:rw,slave
+      - :/MCserver/backups/:rw,slave
+      - /opt/appdata/minecraft-server:/MCserver:rw

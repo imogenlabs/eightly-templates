@@ -1,0 +1,21 @@
+---
+services:
+  monitee-agent:
+    hostname: monitee-agent
+    container_name: monitee-agent
+    image: krillsson/sys-api
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+    network_mode: host
+    volumes:
+      - :/config:rw
+      - :/data:rw
+      - /dev:/dev:ro
+      - /mnt:/mnt:ro
+      - /var/log:/var/log:ro
+      - /run/udev:/run/udev:ro
+      - /var/run/docker.sock:/var/run/docker.sock:rw
+      - /etc/os-release:/etc/os-release:ro

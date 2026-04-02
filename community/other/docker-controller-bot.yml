@@ -1,0 +1,25 @@
+---
+services:
+  docker-controller-bot:
+    hostname: docker-controller-bot
+    container_name: docker-controller-bot
+    image: dgongut/docker-controller-bot
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - TELEGRAM_GROUP=abc
+      - CONTAINER_NAME=Docker-Controller-Bot
+      - TELEGRAM_THREAD=1
+      - CHECK_UPDATE_EVERY_HOURS=4
+      - CHECK_UPDATES=0
+      - BUTTON_COLUMNS=2
+    networks:
+      - proxy
+    volumes:
+      - /var/run/docker.sock:/var/run/docker.sock:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

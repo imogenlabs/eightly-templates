@@ -1,0 +1,25 @@
+---
+services:
+  potatomesh-ingestor-amd64:
+    hostname: potatomesh-ingestor-amd64
+    container_name: potatomesh-ingestor-amd64
+    image: ghcr.io/l5yth/potato-mesh-ingestor-linux-amd64:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - ALLOWED_CHANNELS=LongFast
+      - FEDERATION=1|0
+      - PRIVATE=0|1
+      - CHANNEL_INDEX=0
+      - CONNECTION=/dev/ttyUSB0
+      - DEBUG=0|1
+    networks:
+      - proxy
+    volumes:
+      - /etc/localtime:/etc/localtime:ro
+networks:
+  proxy:
+    driver: bridge
+    external: true

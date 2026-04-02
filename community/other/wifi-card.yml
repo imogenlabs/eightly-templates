@@ -1,0 +1,19 @@
+---
+services:
+  wifi-card:
+    hostname: wifi-card
+    container_name: wifi-card
+    image: bndw/wifi-card:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+    ports:
+      - 8000:80/tcp
+    networks:
+      - proxy
+networks:
+  proxy:
+    driver: bridge
+    external: true

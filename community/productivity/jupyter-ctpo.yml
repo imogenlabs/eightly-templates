@@ -1,0 +1,22 @@
+---
+services:
+  jupyter-ctpo:
+    hostname: jupyter-ctpo
+    container_name: jupyter-ctpo
+    image: infotrend/ctpo-jupyter-cuda_tensorflow_pytorch_opencv-unraid
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+    ports:
+      - 8888:8888/tcp
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/jupyter_ctpo/iti:/iti:rw
+      - /opt/appdata/jupyter_ctpo/home:/home/jupyter:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

@@ -1,0 +1,22 @@
+---
+services:
+  sftp:
+    hostname: sftp
+    container_name: sftp
+    image: markusmcnugen/sftp:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+    ports:
+      - 22:22/tcp
+    networks:
+      - proxy
+    volumes:
+      - :/config:rw
+    privileged: true
+networks:
+  proxy:
+    driver: bridge
+    external: true

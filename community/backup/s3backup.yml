@@ -1,0 +1,17 @@
+---
+services:
+  s3backup:
+    hostname: s3backup
+    container_name: s3backup
+    image: joch/s3backup
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+    networks:
+      - proxy
+networks:
+  proxy:
+    driver: bridge
+    external: true

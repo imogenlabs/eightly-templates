@@ -1,0 +1,23 @@
+---
+services:
+  tauticord:
+    hostname: tauticord
+    container_name: tauticord
+    image: nwithan8/tauticord:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+    ports:
+      - 8283:8283/tcp
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/tauticord/config:/config:rw
+      - /opt/appdata/tauticord/logs:/logs:rw
+      - /opt/appdata/tauticord/monitor:/monitor:ro
+networks:
+  proxy:
+    driver: bridge
+    external: true

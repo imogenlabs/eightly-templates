@@ -1,0 +1,23 @@
+---
+services:
+  languagetool:
+    hostname: languagetool
+    container_name: languagetool
+    image: erikvl87/languagetool
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - Java_Xms=256m
+      - Java_Xmx=512m
+    ports:
+      - 8010:8010/tcp
+    networks:
+      - proxy
+    volumes:
+      - :/ngrams:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

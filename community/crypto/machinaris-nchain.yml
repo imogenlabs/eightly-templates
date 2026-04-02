@@ -1,0 +1,30 @@
+---
+services:
+  machinaris-nchain:
+    hostname: machinaris-nchain
+    container_name: machinaris-nchain
+    image: ghcr.io/guydavis/machinaris-nchain
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - plots_dir=/plots1
+      - mode=fullnode
+      - blockchains=nchain
+      - blockchain_db_download=false
+    ports:
+      - 8929:8929/tcp
+      - 58445:58445/tcp
+      - 38447:38447/tcp
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/machinaris-nchain:/root/.chia:rw
+      - /opt/appdata/machinaris/mnemonic.txt:/root/.chia/mnemonic.txt:ro
+      - :/plots1:rw
+      - :/plotting:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

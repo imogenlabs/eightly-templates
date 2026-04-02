@@ -1,0 +1,19 @@
+---
+services:
+  pomerium-verify:
+    hostname: pomerium-verify
+    container_name: pomerium-verify
+    image: pomerium/verify
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+    ports:
+      - 8800:8000/tcp
+    networks:
+      - proxy
+networks:
+  proxy:
+    driver: bridge
+    external: true

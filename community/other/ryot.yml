@@ -1,0 +1,47 @@
+---
+services:
+  ryot:
+    hostname: ryot
+    container_name: ryot
+    image: ignisda/ryot:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - SERVER_SMTP_MAILBOX=Ryot no-reply@ryot.io
+      - FRONTEND_URL=http://localhost:8000
+      - USERS_ALLOW_REGISTRATION=true|false
+      - USERS_DISABLE_LOCAL_AUTH=false|true
+      - DATABASE_URL=postgres://USERNAME:PASSWORD@HOST:5432/DATABASE_NAME
+      - MEDIA_MONITORING_REMOVE_AFTER_DAYS=30
+      - ANIME_AND_MANGA_ANILIST_PREFERRED_LANGUAGE=native
+      - AUDIO_BOOKS_AUDIBLE_LOCALE=us
+      - BOOKS_GOOGLE_BOOKS_PASS_RAW_QUERY=false|true
+      - BOOKS_OPENLIBRARY_COVER_IMAGE_SIZE=M
+      - MOVIES_AND_SHOWS_TMDB_LOCALE=en
+      - PODCASTS_ITUNES_LOCALE=en_us
+      - VIDEO_GAMES_IGDB_IMAGE_SIZE=t_original
+      - PORT=8000
+      - SERVER_BACKEND_HOST=0.0.0.0
+      - SERVER_BACKEND_PORT=5000
+      - SERVER_DISABLE_BACKGROUND_JOBS=false|true
+      - SERVER_PROGRESS_UPDATE_THRESHOLD=2
+      - SERVER_GRAPHQL_PLAYGROUND_ENABLED=true|false
+      - SERVER_IS_DEMO_INSTANCE=false|true
+      - SERVER_MAX_FILE_SIZE_MB=70
+      - SERVER_SLEEP_BEFORE_STARTUP_SECONDS=0
+      - FRONTEND_OIDC_BUTTON_LABEL=Continue with OpenID Connect
+      - USERS_TOKEN_VALID_FOR_DAYS=90
+      - DISABLE_TELEMETRY=true|false
+      - SCHEDULER_FREQUENT_CRON_JOBS_SCHEDULE=every 5 minutes
+      - SCHEDULER_INFREQUENT_CRON_JOBS_SCHEDULE=every midnight
+      - INTEGRATION_SYNC_EVERY_MINUTES=5
+    ports:
+      - 8000:8000/tcp
+    networks:
+      - proxy
+networks:
+  proxy:
+    driver: bridge
+    external: true

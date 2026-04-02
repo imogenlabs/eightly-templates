@@ -1,0 +1,25 @@
+---
+services:
+  pigallery2:
+    hostname: pigallery2
+    container_name: pigallery2
+    image: bpatrik/pigallery2
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+    ports:
+      - 80:80/tcp
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/PiGalery/config:/app/data/config:rw
+      - :/app/data/images/:ro
+      - /opt/appdata/PiGalery/tmp:/app/data/tmp:rw
+      - /opt/appdata/PiGalery/db:/app/data/db:rw
+    privileged: true
+networks:
+  proxy:
+    driver: bridge
+    external: true

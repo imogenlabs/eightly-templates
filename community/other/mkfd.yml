@@ -1,0 +1,21 @@
+---
+services:
+  mkfd:
+    hostname: mkfd
+    container_name: mkfd
+    image: tbosk/mkfd:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+    ports:
+      - 5000:5000/tcp
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/mkfd/feeds:/public/feeds:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

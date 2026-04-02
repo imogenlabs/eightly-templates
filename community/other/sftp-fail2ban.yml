@@ -1,0 +1,29 @@
+---
+services:
+  sftp-fail2ban:
+    hostname: sftp-fail2ban
+    container_name: sftp-fail2ban
+    image: bmmbmm01/sftp2:latest
+    restart: unless-stopped
+    environment:
+      - PGID=100
+      - PUID=99
+      - TZ=UTC
+      - AUTO_UPDATE=true
+      - LOG_STREAMS=auth,fail2ban,whois
+      - ADMIN_USER=admin
+      - DEBUG_TESTING=false
+      - TAIL_LOGS=true
+      - CLEAR_LOGS=false
+      - F2B_CONFIG_MODE=noclobber
+    ports:
+      - 22:22/tcp
+    networks:
+      - proxy
+    volumes:
+      - /mnt/:/home/admin/sftp:rw
+      - /opt/appdata/sftp-fail2ban:/config:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

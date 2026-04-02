@@ -1,0 +1,28 @@
+---
+services:
+  kasm:
+    hostname: kasm
+    container_name: kasm
+    image: lscr.io/linuxserver/kasm
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - KASM_PORT=6333
+      - DOCKER_HUB_USERNAME=USER
+      - DOCKER_HUB_PASSWORD=PASS
+      - UMASK=022
+    ports:
+      - 3000:3000/tcp
+      - 6333:6333/tcp
+    networks:
+      - proxy
+    volumes:
+      - :/opt:rw
+      - :/profiles:rw
+    privileged: true
+networks:
+  proxy:
+    driver: bridge
+    external: true

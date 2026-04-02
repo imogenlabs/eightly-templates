@@ -1,0 +1,24 @@
+---
+services:
+  titlecardmaker:
+    hostname: titlecardmaker
+    container_name: titlecardmaker
+    image: collinheist/titlecardmaker:latest
+    restart: unless-stopped
+    environment:
+      - PGID=99
+      - PUID=100
+      - TZ=UTC
+      - TCM_RUNTIME=22:00
+      - TCM_FREQUENCY=12h
+      - UMASK=002
+      - TCM_MISSING=/config/missing.yml
+      - TCM_TAUTULLI_UPDATE_LIST=/tautulli/update.txt
+      - TCM_TAUTULLI_UPDATE_FREQUENCY=4m
+      - TCM_LOG=INFO
+    network_mode: host
+    volumes:
+      - /opt/appdata/TitleCardMaker/config:/config:rw
+      - /opt/appdata/TitleCardMaker/archive:/archive:rw
+      - /opt/appdata/TitleCardMaker/logs:/maker/logs:rw
+      - /opt/appdata/tautulli:/tautulli:rw

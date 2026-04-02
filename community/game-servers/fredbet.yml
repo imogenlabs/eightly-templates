@@ -1,0 +1,19 @@
+---
+services:
+  fredbet:
+    hostname: fredbet
+    container_name: fredbet
+    image: fred4jupiter/fredbet:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - SPRING_PROFILES_ACTIVE=postgres
+      - SPRING_DATASOURCE_URL=jdbc:postgresql://postgres:5432/fredbetdb
+      - SPRING_DATASOURCE_DRIVER_CLASS_NAME=org.postgresql.Driver
+      - SPRING_DATASOURCE_USERNAME=sa
+      - SPRING_DATASOURCE_PASSWORD=password
+    network_mode: host
+    volumes:
+      - /opt/appdata/fredbet/logs:/logs:rw

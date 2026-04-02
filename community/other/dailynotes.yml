@@ -1,0 +1,21 @@
+---
+services:
+  dailynotes:
+    hostname: dailynotes
+    container_name: dailynotes
+    image: m0ngr31/dailynotes
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+    ports:
+      - 5000:5000/tcp
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/dailynotes:/app/config:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

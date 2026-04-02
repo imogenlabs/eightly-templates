@@ -1,0 +1,21 @@
+---
+services:
+  super-productivity:
+    hostname: super-productivity
+    container_name: super-productivity
+    image: johannesjo/super-productivity:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+    ports:
+      - 80:80/tcp
+    networks:
+      - proxy
+    volumes:
+      - :/config:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

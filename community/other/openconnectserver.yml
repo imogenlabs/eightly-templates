@@ -1,0 +1,33 @@
+---
+services:
+  openconnectserver:
+    hostname: openconnectserver
+    container_name: openconnectserver
+    image: markusmcnugen/openconnect
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - LISTEN_PORT=4443
+      - DNS_SERVERS=8.8.8.8,37.235.1.174,8.8.4.4,37.235.1.177
+      - CA_CN=VPN CA
+      - CA_ORG=OCSERV
+      - CA_DAYS=9999
+      - SRV_CN=vpn.example.com
+      - SRV_ORG=My Company
+      - SRV_DAYS=9999
+      - TUNNEL_MODE=all
+      - POWER_USER=no
+    ports:
+      - 4443:4443/tcp
+      - 4443:4443/udp
+    networks:
+      - proxy
+    volumes:
+      - /mnt/cache/appdata/openconnect/:/config:rw
+    privileged: true
+networks:
+  proxy:
+    driver: bridge
+    external: true

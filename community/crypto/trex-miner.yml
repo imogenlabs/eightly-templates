@@ -1,0 +1,22 @@
+---
+services:
+  trex-miner:
+    hostname: trex-miner
+    container_name: trex-miner
+    image: ptrfrll/nv-docker-trex
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - ALGO=ethash
+    ports:
+      - 4067:4067/tcp
+    networks:
+      - proxy
+    volumes:
+      - :/config:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

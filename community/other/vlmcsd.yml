@@ -1,0 +1,19 @@
+---
+services:
+  vlmcsd:
+    hostname: vlmcsd
+    container_name: vlmcsd
+    image: mikolatero/vlmcsd
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+    ports:
+      - 1688:1688/tcp
+    networks:
+      - proxy
+networks:
+  proxy:
+    driver: bridge
+    external: true

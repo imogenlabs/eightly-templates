@@ -1,0 +1,23 @@
+---
+services:
+  copyparty:
+    hostname: copyparty
+    container_name: copyparty
+    image: ghcr.io/9001/copyparty-ac
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+    ports:
+      - 3923:3923/tcp
+    networks:
+      - proxy
+    volumes:
+      - :/cfg:rw
+      - :/tmp/copyparty:rw
+      - :/w:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

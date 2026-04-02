@@ -1,0 +1,24 @@
+---
+services:
+  cardano-node:
+    hostname: cardano-node
+    container_name: cardano-node
+    image: cardanocommunity/cardano-node
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - NETWORK=mainnet
+      - MITHRIL_DOWNLOAD=Y
+    ports:
+      - 6000:6000/tcp
+    networks:
+      - proxy
+    volumes:
+      - :/opt/cardano/cnode/priv:rw
+      - :/opt/cardano/cnode/db:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

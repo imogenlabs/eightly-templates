@@ -1,0 +1,23 @@
+---
+services:
+  pangolin-cloudflare-tunnel:
+    hostname: pangolin-cloudflare-tunnel
+    container_name: pangolin-cloudflare-tunnel
+    image: hhftechnology/pangolin-cloudflare-tunnel:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - TRAEFIK_SERVICE_ENDPOINT=https://TRAEFIK_IP_ADDRESS:443
+      - TRAEFIK_API_ENDPOINT=http://TRAEFIK_IP_ADDRESS:8080
+      - TRAEFIK_ENTRYPOINTS=web,websecure
+      - POLL_INTERVAL=10s
+      - SKIP_TLS_ROUTES=false|true
+      - LOG_LEVEL=info|debug|warn|error
+    networks:
+      - proxy
+networks:
+  proxy:
+    driver: bridge
+    external: true

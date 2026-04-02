@@ -1,0 +1,22 @@
+---
+services:
+  valheim:
+    hostname: valheim
+    container_name: valheim
+    image: ghcr.io/ich777/steamcmd:valheim
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+    ports:
+      - 2456-2458:2456-2458/udp
+    networks:
+      - proxy
+    volumes:
+      - :/serverdata/steamcmd:rw
+      - :/serverdata/serverfiles:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

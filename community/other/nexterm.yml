@@ -1,0 +1,22 @@
+---
+services:
+  nexterm:
+    hostname: nexterm
+    container_name: nexterm
+    image: germannewsmaker/nexterm:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - AI_SYSTEM_PROMPT=You are an SSH next generation web terminal.
+    ports:
+      - 6989:6989/tcp
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/nexterm:/app/data:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

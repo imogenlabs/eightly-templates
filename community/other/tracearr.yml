@@ -1,0 +1,23 @@
+---
+services:
+  tracearr:
+    hostname: tracearr
+    container_name: tracearr
+    image: ghcr.io/connorgallopo/tracearr:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=America/New_York
+      - LOG_LEVEL=info
+      - CORS_ORIGIN=*
+    ports:
+      - 3000:3000/tcp
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/tracearr:/data:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

@@ -1,0 +1,21 @@
+---
+services:
+  mqtt-camera-ai-monitor:
+    hostname: mqtt-camera-ai-monitor
+    container_name: mqtt-camera-ai-monitor
+    image: kosdk/mqtt-camera-ai-monitor:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - LOG_LEVEL=info|error|warn|debug|verbose|silly
+      - CONFIG_FILE=/app/config/custom-config.yaml
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/mqtt_camera_ai_monitor/config.yaml:/app/config/custom-config.yaml:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

@@ -1,0 +1,19 @@
+---
+services:
+  tapo-rest-sc:
+    hostname: tapo-rest-sc
+    container_name: tapo-rest-sc
+    image: ghcr.io/snarkbe/tapo-rest-sc:main
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+    networks:
+      - proxy
+    volumes:
+      - :/app:ro
+networks:
+  proxy:
+    driver: bridge
+    external: true

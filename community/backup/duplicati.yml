@@ -1,0 +1,24 @@
+---
+services:
+  duplicati:
+    hostname: duplicati
+    container_name: duplicati
+    image: lscr.io/linuxserver/duplicati
+    restart: unless-stopped
+    environment:
+      - PGID=100
+      - PUID=99
+      - TZ=UTC
+      - UMASK=022
+    ports:
+      - 8200:8200/tcp
+    networks:
+      - proxy
+    volumes:
+      - :/config:rw
+      - :/backups:rw
+      - :/source:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

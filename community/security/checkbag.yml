@@ -1,0 +1,26 @@
+---
+services:
+  checkbag:
+    hostname: checkbag
+    container_name: checkbag
+    image: ghcr.io/benjaminroberts01375/checkbag:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - CACHE_ID_LENGTH=15
+      - SERVICE_ID_LENGTH=15
+      - COLOR=blue
+      - ROLE=Backend
+      - PORT=8080
+    ports:
+      - 8080:8080/tcp
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/CheckBag:/CheckBag:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

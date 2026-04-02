@@ -1,0 +1,23 @@
+---
+services:
+  insurgencysandstorm:
+    hostname: insurgencysandstorm
+    container_name: insurgencysandstorm
+    image: ghcr.io/ich777/steamcmd:insurgencysandstorm
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+    ports:
+      - 27102:27102/udp
+      - 27131:27131/udp
+    networks:
+      - proxy
+    volumes:
+      - :/serverdata/steamcmd:rw
+      - :/serverdata/serverfiles:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

@@ -1,0 +1,29 @@
+---
+services:
+  huly-transactor:
+    hostname: huly-transactor
+    container_name: huly-transactor
+    image: hardcoreeng/front:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - SERVER_CURSOR_MAXITEMS=30000
+      - ELASTIC_URL=http://localhost:9200
+      - ELASTIC_INDEX_NAME=huly_storage_index
+      - MONGO_URL=mongodb://localhost:27017
+      - REKONI_URL=http://localhost:4004
+      - FRONT_URL=http://localhost:8080
+      - ACCOUNTS_URL=http://localhost:3000
+      - LAST_NAME_FIRST=true|false
+      - METRICS_CONSOLE=false|true
+      - METRICS_FILE=metrics.txt
+    ports:
+      - 3333:3333/tcp
+    networks:
+      - proxy
+networks:
+  proxy:
+    driver: bridge
+    external: true

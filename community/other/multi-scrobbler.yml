@@ -1,0 +1,21 @@
+---
+services:
+  multi-scrobbler:
+    hostname: multi-scrobbler
+    container_name: multi-scrobbler
+    image: foxxmd/multi-scrobbler:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+    ports:
+      - 9078:9078/tcp
+    networks:
+      - proxy
+    volumes:
+      - :/config:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

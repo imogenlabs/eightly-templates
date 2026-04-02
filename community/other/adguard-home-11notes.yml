@@ -1,0 +1,25 @@
+---
+services:
+  adguard-home-11notes:
+    hostname: adguard-home-11notes
+    container_name: adguard-home-11notes
+    image: 11notes/adguard:0.107.65-unraid
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+    ports:
+      - 53:53/tcp
+      - 53:53/udp
+      - 3081:3000/tcp
+      - 3080:80/tcp
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/adguard-11n/etc:/adguard/etc:rw
+      - /opt/appdata/adguard-11n/var:/adguard/var:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

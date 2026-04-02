@@ -1,0 +1,23 @@
+---
+services:
+  go-auto-yt:
+    hostname: go-auto-yt
+    container_name: go-auto-yt
+    image: xiovv/go-auto-yt:stable
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - UMASK_SET=0022
+    ports:
+      - 9000:8080/tcp
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/go-auto-yt/downloads:/app/downloads:rw
+      - /opt/appdata/go-auto-yt/config:/app/config:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

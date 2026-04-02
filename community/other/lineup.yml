@@ -1,0 +1,24 @@
+---
+services:
+  lineup:
+    hostname: lineup
+    container_name: lineup
+    image: am385/lineup
+    restart: unless-stopped
+    environment:
+      - PGID=100
+      - PUID=99
+      - TZ=UTC
+      - UMASK=000
+    ports:
+      - 8080:8080/tcp
+      - 8443:8443/tcp
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/lineup:/config:rw
+      - :/xmltv:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

@@ -1,0 +1,28 @@
+---
+services:
+  deemix:
+    hostname: deemix
+    container_name: deemix
+    image: ghcr.io/bambanah/deemix:latest
+    restart: unless-stopped
+    environment:
+      - PGID=100
+      - PUID=099
+      - TZ=UTC
+      - DEEMIX_SINGLE_USER=true|false
+      - DEEMIX_SERVER_PORT=6595
+      - DEEMIX_DATA_DIR=/config
+      - DEEMIX_MUSIC_DIR=/downloads
+      - DEEMIX_HOST=0.0.0.0
+      - UMASK_SET=022
+    ports:
+      - 6595:6595/tcp
+    networks:
+      - proxy
+    volumes:
+      - :/downloads:rw
+      - /opt/appdata/deemix/config:/config:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

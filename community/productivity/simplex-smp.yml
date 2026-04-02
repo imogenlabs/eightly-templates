@@ -1,0 +1,25 @@
+---
+services:
+  simplex-smp:
+    hostname: simplex-smp
+    container_name: simplex-smp
+    image: simplexchat/smp-server
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - ADDR=your_ip_or_domain
+      - PASS=change_me
+    ports:
+      - 5223:5223/tcp
+      - 8181:8000/tcp
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/simplex/smp/config:/etc/opt/simplex:rw,shared
+      - /opt/appdata/simplex/smp/logs:/var/opt/simplex:rw,shared
+networks:
+  proxy:
+    driver: bridge
+    external: true

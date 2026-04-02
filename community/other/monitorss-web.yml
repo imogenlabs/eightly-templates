@@ -1,0 +1,26 @@
+---
+services:
+  monitorss-web:
+    hostname: monitorss-web
+    container_name: monitorss-web
+    image: synzen/monitorss
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - DRSSWEB_BOT_CLIENTID=1111111111111
+      - DRSSWEB_BOT_CLIENTSECRET=1111111111111
+      - DRSSWEB_BOT_REDIRECTURI=https://domain.com/authorize
+      - DRSSWEB_BOT_TOKEN=22222222222
+      - DRSSWEB_DATABASE_REDIS=redis://[REPLACE-WITH-IP]:6379
+      - DRSSWEB_DATABASE_URI=mongodb://[REPLACE-WITH-IP]:27017/drss
+      - DRSS_START=web
+    ports:
+      - 8081:8081/tcp
+    networks:
+      - proxy
+networks:
+  proxy:
+    driver: bridge
+    external: true

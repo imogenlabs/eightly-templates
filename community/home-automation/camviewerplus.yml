@@ -1,0 +1,23 @@
+---
+services:
+  camviewerplus:
+    hostname: camviewerplus
+    container_name: camviewerplus
+    image: fanman03/camviewerplus:0.0.6
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+    ports:
+      - 6900:6900/tcp
+      - 6900:6900/udp
+      - 6980:6980/tcp
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/camviewerplus:/usr/src/camviewerplus/conf:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

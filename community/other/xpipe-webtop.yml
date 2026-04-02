@@ -1,0 +1,22 @@
+---
+services:
+  xpipe-webtop:
+    hostname: xpipe-webtop
+    container_name: xpipe-webtop
+    image: ghcr.io/xpipe-io/xpipe-webtop:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+    ports:
+      - 3000:3000/tcp
+      - 3001:3001/tcp
+    networks:
+      - proxy
+    volumes:
+      - :/config:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

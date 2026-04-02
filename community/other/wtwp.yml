@@ -1,0 +1,22 @@
+---
+services:
+  wtwp:
+    hostname: wtwp
+    container_name: wtwp
+    image: netplexflix/wtwp:latest
+    restart: unless-stopped
+    environment:
+      - PGID=100
+      - PUID=99
+      - TZ=UTC
+      - NODE_ENV=production
+    ports:
+      - 3000:3000/tcp
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/wtwp:/app/data:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

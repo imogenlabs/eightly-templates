@@ -1,0 +1,22 @@
+---
+services:
+  keila:
+    hostname: keila
+    container_name: keila
+    image: pentacent/keila
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - DB_URL=postgres://user:password@host/database
+    ports:
+      - 4000:4000/tcp
+    networks:
+      - proxy
+    volumes:
+      - :/app/uploads:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

@@ -1,0 +1,14 @@
+---
+services:
+  sunshine:
+    hostname: sunshine
+    container_name: sunshine
+    image: lizardbyte/sunshine:latest-debian-bookworm
+    restart: unless-stopped
+    environment:
+      - PGID=100
+      - PUID=099
+      - TZ=UTC
+    network_mode: host
+    volumes:
+      - /opt/appdata/sunshine/config:/config:rw

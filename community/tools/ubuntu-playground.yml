@@ -1,0 +1,21 @@
+---
+services:
+  ubuntu-playground:
+    hostname: ubuntu-playground
+    container_name: ubuntu-playground
+    image: ghcr.io/siwatinc/ubuntu-playground:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - packages=mc nano sudo
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/ubuntudata:/home/root:rw
+    privileged: true
+networks:
+  proxy:
+    driver: bridge
+    external: true

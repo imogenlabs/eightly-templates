@@ -1,0 +1,23 @@
+---
+services:
+  bbergle-mkv-language-remover:
+    hostname: bbergle-mkv-language-remover
+    container_name: bbergle-mkv-language-remover
+    image: bbergle/mkv-language-remover:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - CONVERT=False
+      - REMOVE_LANGUAGES=True
+      - REMOVE_COMMENTARY=False
+      - REMOVE_SUBTITLES=False
+    networks:
+      - proxy
+    volumes:
+      - :/movies:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

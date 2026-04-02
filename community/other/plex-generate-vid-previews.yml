@@ -1,0 +1,24 @@
+---
+services:
+  plex-generate-vid-previews:
+    hostname: plex-generate-vid-previews
+    container_name: plex-generate-vid-previews
+    image: stevezzau/plex_generate_vid_previews:latest
+    restart: unless-stopped
+    environment:
+      - PGID=100
+      - PUID=99
+      - TZ=UTC
+    ports:
+      - 8080:8080/tcp
+    networks:
+      - proxy
+    volumes:
+      - :/plex:rw
+      - :/data/movies:ro
+      - :/data/tv:ro
+      - :/config:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

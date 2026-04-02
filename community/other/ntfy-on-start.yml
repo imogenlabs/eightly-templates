@@ -1,0 +1,17 @@
+---
+services:
+  ntfy-on-start:
+    hostname: ntfy-on-start
+    container_name: ntfy-on-start
+    image: nwithan8/ntfy-on-start:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - NTFY_URL=https://ntfy.sh
+      - NTFY_TOPIC=server
+      - NTFY_TITLE=Startup Complete
+      - NTFY_MESSAGE=Server is now Online!
+      - NTFY_PRIORITY=default|low|high|min|max
+    network_mode: host

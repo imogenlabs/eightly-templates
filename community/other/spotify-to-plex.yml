@@ -1,0 +1,21 @@
+---
+services:
+  spotify-to-plex:
+    hostname: spotify-to-plex
+    container_name: spotify-to-plex
+    image: jjdenhertog/spotify-to-plex:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+    ports:
+      - 9030:9030/tcp
+    networks:
+      - proxy
+    volumes:
+      - :/app/config:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

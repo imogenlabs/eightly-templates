@@ -1,0 +1,21 @@
+---
+services:
+  tor-browser:
+    hostname: tor-browser
+    container_name: tor-browser
+    image: ghcr.io/ich777/torbrowser
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+    ports:
+      - 8080:8080/tcp
+    networks:
+      - proxy
+    volumes:
+      - :/torbrowser:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

@@ -1,0 +1,31 @@
+---
+services:
+  huly-frontend:
+    hostname: huly-frontend
+    container_name: huly-frontend
+    image: hardcoreeng/front:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - ACCOUNTS_URL=http://localhost:3000
+      - REKONI_URL=http://localhost:4004
+      - CALENDAR_URL=http://localhost:8095
+      - GMAIL_URL=http://localhost:8088
+      - TELEGRAM_URL=http://localhost:8086
+      - ELASTIC_URL=http://localhost:9200
+      - COLLABORATOR_URL=ws://localhost:3078
+      - MONGO_URL=mongodb://localhost:27017
+      - TITLE=Huly Self-Hosted
+      - SERVER_PORT=8080
+      - UPLOAD_URL=/files
+      - DEFAULT_LANGUAGE=en
+    ports:
+      - 8080:8080/tcp
+    networks:
+      - proxy
+networks:
+  proxy:
+    driver: bridge
+    external: true

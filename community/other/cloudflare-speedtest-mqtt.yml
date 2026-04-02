@@ -1,0 +1,17 @@
+---
+services:
+  cloudflare-speedtest-mqtt:
+    hostname: cloudflare-speedtest-mqtt
+    container_name: cloudflare-speedtest-mqtt
+    image: ccmpbll/cloudflare-speedtest-mqtt
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+    networks:
+      - proxy
+networks:
+  proxy:
+    driver: bridge
+    external: true

@@ -1,0 +1,20 @@
+---
+services:
+  meshtasticweb:
+    hostname: meshtasticweb
+    container_name: meshtasticweb
+    image: ghcr.io/meshtastic/web
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - ALLOWED_HOST=example.com
+    ports:
+      - 8080:8080/tcp
+    networks:
+      - proxy
+networks:
+  proxy:
+    driver: bridge
+    external: true

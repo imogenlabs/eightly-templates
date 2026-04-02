@@ -1,0 +1,25 @@
+---
+services:
+  cubebackup-googleworkspace:
+    hostname: cubebackup-googleworkspace
+    container_name: cubebackup-googleworkspace
+    image: cubebackup/cubebackup
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+    ports:
+      - 8188:80/tcp
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/cubebackup/index:/cubebackup_index:rw
+      - :/cubebackup_data:rw
+      - /opt/appdata/cubebackup/cfg:/opt/cubebackup/etc:rw
+      - /opt/appdata/cubebackup/data:/opt/cubebackup/db:rw
+      - /opt/appdata/cubebackup/log:/opt/cubebackup/log:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

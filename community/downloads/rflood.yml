@@ -1,0 +1,33 @@
+---
+services:
+  rflood:
+    hostname: rflood
+    container_name: rflood
+    image: ghcr.io/hotio/rflood:latest
+    restart: unless-stopped
+    environment:
+      - PGID=100
+      - PUID=99
+      - TZ=UTC
+      - FLOOD_AUTH=false|true
+      - PRIVOXY_ENABLED=false|true
+      - UNBOUND_ENABLED=false|true
+      - VPN_ENABLED=false|true
+      - VPN_CONF=wg0
+      - VPN_PROVIDER=generic|proton|pia
+      - VPN_LAN_LEAK_ENABLED=false|true
+      - VPN_AUTO_PORT_FORWARD=false
+      - VPN_HEALTHCHECK_ENABLED=false|true
+      - VPN_PIA_PORT_FORWARD_PERSIST=false|true
+      - UMASK=002
+    ports:
+      - 3000:3000/tcp
+    networks:
+      - proxy
+    volumes:
+      - :/config:rw
+      - :/data:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

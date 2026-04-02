@@ -1,0 +1,21 @@
+---
+services:
+  databag:
+    hostname: databag
+    container_name: databag
+    image: balzack/databag
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+    ports:
+      - 7000:7000/tcp
+    networks:
+      - proxy
+    volumes:
+      - :/var/lib/databag:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

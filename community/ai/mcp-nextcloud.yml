@@ -1,0 +1,21 @@
+---
+services:
+  mcp-nextcloud:
+    hostname: mcp-nextcloud
+    container_name: mcp-nextcloud
+    image: ghcr.io/cbcoutinho/nextcloud-mcp-server
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - NEXTCLOUD_HOST=YOUR_NEXTCLOUD_INSTANCE
+      - NEXTCLOUD_MCP_SERVER_URL=http://localhost:8000
+    ports:
+      - 8000:8000/tcp
+    networks:
+      - proxy
+networks:
+  proxy:
+    driver: bridge
+    external: true

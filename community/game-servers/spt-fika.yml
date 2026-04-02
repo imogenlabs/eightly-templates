@@ -1,0 +1,31 @@
+---
+services:
+  spt-fika:
+    hostname: spt-fika
+    container_name: spt-fika
+    image: ghcr.io/zhliau/fika-spt-server-docker:3.11.3
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - INSTALL_FIKA=true
+      - LISTEN_ALL_NETWORKS=false
+      - ENABLE_PROFILE_BACKUP=true
+      - FIKA_VERSION=v2.4.6
+      - AUTO_UPDATE_SPT=false
+      - AUTO_UPDATE_FIKA=false
+      - TAKE_OWNERSHIP=true
+      - CHANGE_PERMISSIONS=true
+      - INSTALL_OTHER_MODS=false
+      - MOD_URLS_TO_DOWNLOAD=false
+    ports:
+      - 6969:6969/tcp
+    networks:
+      - proxy
+    volumes:
+      - /mnt/cache/appdata/spt-fika:/opt/server:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

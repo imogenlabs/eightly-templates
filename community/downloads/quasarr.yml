@@ -1,0 +1,23 @@
+---
+services:
+  quasarr:
+    hostname: quasarr
+    container_name: quasarr
+    image: ghcr.io/rix1337/quasarr:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=Europe/Berlin
+      - INTERNAL_ADDRESS=http://192.168.1.1:8080
+      - AUTH=form
+    ports:
+      - 8080:8080/tcp
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/quasarr:/config:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

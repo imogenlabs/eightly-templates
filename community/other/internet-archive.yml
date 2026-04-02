@@ -1,0 +1,19 @@
+---
+services:
+  internet-archive:
+    hostname: internet-archive
+    container_name: internet-archive
+    image: lowess/internetarchive
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+    networks:
+      - proxy
+    volumes:
+      - :/downloads:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

@@ -1,0 +1,33 @@
+---
+services:
+  puck:
+    hostname: puck
+    container_name: puck
+    image: bgubs/puck-steamcmd:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - GAME_NAME=My Puck Server
+      - GAME_PORT=7777
+      - PING_PORT=7778
+      - MAX_PLAYERS=10
+      - VOIP=false
+      - IS_PUBLIC=true
+      - GAME_ID=3481440
+      - TARGET_FR=120
+      - SERVER_TR=100
+      - CLIENT_TR=200
+      - RELOAD_BAN_ID=false
+      - USE_PUCK_BAN_ID=true
+      - PRINT_METRIC=true
+      - KICK_TO=300
+      - JOIN_MM_DELAY=10
+      - ALLOW_VOTE=true
+      - START_PAUSE=false
+      - SLEEP_TO=60
+    network_mode: host
+    volumes:
+      - :/serverdata/steamcmd:rw
+      - :/serverdata/serverfiles:rw

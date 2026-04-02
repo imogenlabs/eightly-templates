@@ -1,0 +1,22 @@
+---
+services:
+  mailpit:
+    hostname: mailpit
+    container_name: mailpit
+    image: axllent/mailpit
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+    ports:
+      - 1025:1025/tcp
+      - 8025:8025/tcp
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/mailpit:/data:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

@@ -1,0 +1,22 @@
+---
+services:
+  radicale:
+    hostname: radicale
+    container_name: radicale
+    image: ghcr.io/kozea/radicale:stable
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+    ports:
+      - 5232:5232/tcp
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/radicale/config:/etc/radicale:rw
+      - /opt/appdata/radicale/data:/var/lib/radicale:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

@@ -1,0 +1,25 @@
+---
+services:
+  atuin:
+    hostname: atuin
+    container_name: atuin
+    image: ghcr.io/atuinsh/atuin:100de6e
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - ATUIN_DB_URI=postgres://$ATUIN_DB_USERNAME:$ATUIN_DB_PASSWORD@db/$ATUIN_DB_NAME
+      - ATUIN_OPEN_REGISTRATION=true|false
+      - ATUIN_HOST=0.0.0.0
+      - RUST_LOG=info,atuin_server=debug
+    ports:
+      - 8888:8888/tcp
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/atuin/config:/config:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

@@ -1,0 +1,14 @@
+---
+services:
+  ersatztv:
+    hostname: ersatztv
+    container_name: ersatztv
+    image: jasongdove/ersatztv
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+    network_mode: host
+    volumes:
+      - /opt/appdata/ErsatzTV:/root/.local/share/ersatztv:rw

@@ -1,0 +1,30 @@
+---
+services:
+  syncthing-daily-reports:
+    hostname: syncthing-daily-reports
+    container_name: syncthing-daily-reports
+    image: waazaafr/syncthing-daily-reports:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - SYNCTHING_URL=http://syncthing
+      - SYNCTHING_API_KEY=xxxxxxxx
+      - SYNCTHING_DAYS_INACTIVE=30
+      - SMTP_ENABLE=true
+      - SMTP_SERVER=mail.domain.com
+      - SMTP_PORT=587
+      - SMTP_USERNAME=you@example.com
+      - SMTP_PASSWORD=xxxxxxxx
+      - SMTP_SENDER=you@example.com
+      - SMTP_RECEIVER=you@example.com
+      - GOTIFY_ENABLE=false
+      - GOTIFY_URL=http://gotify
+      - GOTIFY_TOKEN=xxxxxx
+      - DISCORD_ENABLE=false
+      - DISCORD_WEBHOOK=https://discordapp.com/api/webhooks/xxxxxx
+    network_mode: host
+    volumes:
+      - /opt/appdata/syncthing-daily-reports/config/:/config:rw
+      - /opt/appdata/syncthing-daily-reports/logs/:/logs:rw

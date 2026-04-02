@@ -1,0 +1,22 @@
+---
+services:
+  misskey:
+    hostname: misskey
+    container_name: misskey
+    image: misskey/misskey
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+    ports:
+      - 3000:3000/tcp
+    networks:
+      - proxy
+    volumes:
+      - :/misskey/files:rw
+      - :/misskey/.config:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

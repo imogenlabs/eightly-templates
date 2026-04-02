@@ -1,0 +1,22 @@
+---
+services:
+  nacho-rclone-native-gui:
+    hostname: nacho-rclone-native-gui
+    container_name: nacho-rclone-native-gui
+    image: rclone/rclone
+    restart: unless-stopped
+    environment:
+      - PGID=100
+      - PUID=99
+      - TZ=UTC
+      - America/New_York=America/New_York
+    ports:
+      - 5572:5572/tcp
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/rclone:/config/rclone:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

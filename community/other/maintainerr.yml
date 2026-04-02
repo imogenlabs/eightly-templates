@@ -1,0 +1,21 @@
+---
+services:
+  maintainerr:
+    hostname: maintainerr
+    container_name: maintainerr
+    image: jorenn92/maintainerr:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+    ports:
+      - 6246:6246/tcp
+    networks:
+      - proxy
+    volumes:
+      - :/opt/data:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

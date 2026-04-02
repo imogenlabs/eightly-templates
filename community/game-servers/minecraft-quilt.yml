@@ -1,0 +1,16 @@
+---
+services:
+  minecraft-quilt:
+    hostname: minecraft-quilt
+    container_name: minecraft-quilt
+    image: gitea.fithwum.tech/fithwum/minecraft:quilt
+    restart: unless-stopped
+    environment:
+      - PGID=100
+      - PUID=99
+      - TZ=UTC
+      - ACCEPT_EULA=false|true
+    network_mode: host
+    volumes:
+      - :/MCserver/backups/:rw,slave
+      - /opt/appdata/minecraft-quilt-server:/MCserver:rw

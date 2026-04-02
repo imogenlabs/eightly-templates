@@ -1,0 +1,23 @@
+---
+services:
+  bitcoinknotsgui:
+    hostname: bitcoinknotsgui
+    container_name: bitcoinknotsgui
+    image: bmmbmm01/bitcoin-knots-gui:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - AUTOUPDATE=true
+    ports:
+      - 5900:5900/tcp
+      - 5800:5800/tcp
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/bitcoinknots:/config:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

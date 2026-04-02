@@ -1,0 +1,34 @@
+---
+services:
+  sparkyfitness-backend:
+    hostname: sparkyfitness-backend
+    container_name: sparkyfitness-backend
+    image: codewithcj/sparkyfitness_server:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - SPARKY_FITNESS_DB_HOST=http://IP_ADDRESS
+      - SPARKY_FITNESS_DB_PORT=5432
+      - SPARKY_FITNESS_DB_NAME=sparkyfitness_db
+      - GARMIN_MICROSERVICE_URL=http://IP_ADDRESS:8000
+      - SPARKY_FITNESS_FRONTEND_URL=http://IP_ADDRESS:3004
+      - SPARKY_FITNESS_DISABLE_SIGNUP=false|true
+      - SPARKY_FITNESS_FORCE_EMAIL_LOGIN=false|true
+      - SPARKY_FITNESS_EMAIL_PORT=587
+      - SPARKY_FITNESS_EMAIL_SECURE=false|true
+      - SPARKY_FITNESS_LOG_LEVEL=INFO|DEBUG|WARN|ERROR
+      - NODE_ENV=production|development
+      - SPARKY_FITNESS_SERVER_PORT=3010
+    ports:
+      - 3010:3010/tcp
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/sparkyfitness/backup:/app/SparkyFitnessServer/backup:rw
+      - /opt/appdata/sparkyfitness/uploads:/app/SparkyFitnessServer/uploads:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

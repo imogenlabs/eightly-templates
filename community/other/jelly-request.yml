@@ -1,0 +1,25 @@
+---
+services:
+  jelly-request:
+    hostname: jelly-request
+    container_name: jelly-request
+    image: tophat17/jelly-request:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - JELLYSEERR_URL=http://192.168.0.29:5054
+      - IMDB_URL=https://www.imdb.com/chart/moviemeter
+      - MOVIE_LIMIT=50
+      - RUN_INTERVAL_DAYS=7
+      - IS_4K_REQUEST=true
+      - DEBUG_MODE=SIMPLE
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/jelly-request/logs:/logs:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

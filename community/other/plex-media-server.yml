@@ -1,0 +1,17 @@
+---
+services:
+  plex-media-server:
+    hostname: plex-media-server
+    container_name: plex-media-server
+    image: plexinc/pms-docker
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+    networks:
+      - proxy
+networks:
+  proxy:
+    driver: bridge
+    external: true

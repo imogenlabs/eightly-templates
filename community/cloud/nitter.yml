@@ -1,0 +1,21 @@
+---
+services:
+  nitter:
+    hostname: nitter
+    container_name: nitter
+    image: zedeus/nitter:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+    ports:
+      - 8080:8080/tcp
+    networks:
+      - proxy
+    volumes:
+      - :/src/nitter.conf:ro
+networks:
+  proxy:
+    driver: bridge
+    external: true

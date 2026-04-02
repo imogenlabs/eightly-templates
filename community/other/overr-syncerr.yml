@@ -1,0 +1,51 @@
+---
+services:
+  overr-syncerr:
+    hostname: overr-syncerr
+    container_name: overr-syncerr
+    image: gsariev/overr-syncerr:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - BAZARR_URL=http://IP_ADDRESS:PORT/api
+      - BAZARR_4K_URL=http://IP_ADDRESS:PORT/api
+      - RADARR_URL=http://IP_ADDRESS:PORT/api
+      - RADARR_4K_URL=http://IP_ADDRESS:PORT/api/v3
+      - SONARR_URL=http://IP_ADDRESS:PORT/api/v3
+      - SONARR_4K_URL=http://IP_ADDRESS:PORT/api/v3
+      - SONARR_EP_TRACKING=false|true
+      - SONARR_TRACK_DELAY_SECONDS=10
+      - OVERSEERR_URL=http://IP_ADDRESS:PORT/api/v1
+      - PLEX_HOST=http://IP_ADDRESS:PORT
+      - ENABLE_GPT=false|true
+      - MODEL_GPT=gpt-4o
+      - ENABLE_KOMETA=false|true
+      - ENABLE_MEDIA_AVAILABLE_HANDLING=false|true
+      - ENABLE_AUDIO_PREF=false|true
+      - MONITOR_REQUESTS=false|true
+      - CHECK_REQUEST_INTERVAL=10
+      - LANGUAGE_MAP={}
+      - SYNC_KEYWORDS=[]
+      - ADD_LABEL_KEYWORDS=[]
+      - KOMETA_CONFIG_PATH=/kometa/config
+      - MAX_REQUEST_BYTES=2000
+      - MAX_TOKENS=4000
+      - CHUNK_OVERLAP=2
+      - REQUEST_DELAY=2
+      - PORT=8089
+    ports:
+      - 8089:8089/tcp
+    networks:
+      - proxy
+    volumes:
+      - :/mnt/movies:rw
+      - :/mnt/tv:rw
+      - :/kometa/config:rw
+      - /opt/appdata/overr-syncerr/config:/config:rw
+      - /var/run/docker.sock:/var/run/docker.sock:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

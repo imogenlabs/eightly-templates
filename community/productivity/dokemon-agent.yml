@@ -1,0 +1,19 @@
+---
+services:
+  dokemon-agent:
+    hostname: dokemon-agent
+    container_name: dokemon-agent
+    image: productiveops/dokemon-agent:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+    networks:
+      - proxy
+    volumes:
+      - :/var/run/docker.sock:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

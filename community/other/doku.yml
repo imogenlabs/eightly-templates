@@ -1,0 +1,23 @@
+---
+services:
+  doku:
+    hostname: doku
+    container_name: doku
+    image: amerkurev/doku
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+    ports:
+      - 9090:9090/tcp
+    networks:
+      - proxy
+    volumes:
+      - :/var/run/docker.sock:rw
+      - :/hostroot/mnt/user:ro
+      - :/hostroot/var/lib/docker/:ro
+networks:
+  proxy:
+    driver: bridge
+    external: true

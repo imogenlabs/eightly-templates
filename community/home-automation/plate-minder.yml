@@ -1,0 +1,22 @@
+---
+services:
+  plate-minder:
+    hostname: plate-minder
+    container_name: plate-minder
+    image: sclaflin/plate-minder
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+    ports:
+      - 2576:2576/tcp
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/plateminder/data:/app/data:rw
+      - /opt/appdata/plateminder/config.yaml:/app/config.yaml:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

@@ -1,0 +1,14 @@
+---
+services:
+  xlink-kai-evolution:
+    hostname: xlink-kai-evolution
+    container_name: xlink-kai-evolution
+    image: ghcr.io/ich777/xlinkkaievolution
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+    network_mode: host
+    volumes:
+      - :/xlinkkaievolution:rw

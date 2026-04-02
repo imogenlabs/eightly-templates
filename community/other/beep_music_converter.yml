@@ -1,0 +1,23 @@
+---
+services:
+  beep-music-converter:
+    hostname: beep-music-converter
+    container_name: beep-music-converter
+    image: spaceinvaderone/beep_music_converter
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - custom=default|Indiana_Jones|Monkey_Island
+      - silent=no|yes
+      - time=50
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/Beep-Music-Converter:/config:rw
+    privileged: true
+networks:
+  proxy:
+    driver: bridge
+    external: true

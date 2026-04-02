@@ -1,0 +1,22 @@
+---
+services:
+  gpodder2go:
+    hostname: gpodder2go
+    container_name: gpodder2go
+    image: ghcr.io/oxtyped/gpodder2go:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - NO_AUTH=false|true
+    ports:
+      - 3005:3005/tcp
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/gpodder2go/data:/data:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

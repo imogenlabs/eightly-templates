@@ -1,0 +1,63 @@
+---
+services:
+  gluetunvpn:
+    hostname: gluetunvpn
+    container_name: gluetunvpn
+    image: qmcgaw/gluetun
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - VPN_SERVICE_PROVIDER=private internet access|airvpn|cyberghost|expressvpn|fastestvpn|hidemyass|ipvanish|ivpn|mullvad|nordvpn|perfect privacy|privado|privatevpn|protonvpn|purevpn|slickvpn|surfshark|torguard|vpnsecure|vpn unlimited|vyprvpn|wevpn|windscribe|custom
+      - VPN_TYPE=openvpn|wireguard
+      - VPN_INTERFACE=tun0
+      - OPENVPN_PROTOCOL=udp|tcp
+      - OPENVPN_VERSION=2.6|2.5
+      - OPENVPN_VERBOSITY=0|1|2|3|4|5|6
+      - OPENVPN_PROCESS_USER=no|yes
+      - OPENVPN_IPV6=off|on
+      - WIREGUARD_IMPLEMENTATION=auto|userspace|kernelspace
+      - WIREGUARD_ALLOWED_IPS=0.0.0.0/0,::/0
+      - WIREGUARD_MTU=1320
+      - VPN_PORT_FORWARDING=off|on
+      - FIREWALL=on|off
+      - FIREWALL_DEBUG=off|on
+      - LOG_LEVEL=info
+      - DNS_SERVER=on|off
+      - DNS_UPSTREAM_RESOLVERS=cira family|cira private|cira protected|cleanbrowsing adult|cleanbrowsing family|cleanbrowsing security|cloudflare|cloudflare family|cloudflare security|google|libredns|opendns|quad9|quad9 secured|quad9 unsecured|quadrant
+      - DNS_BLOCK_IP_PREFIXES=127.0.0.1/8,10.0.0.0/8,172.16.0.0/12,192.168.0.0/16,169.254.0.0/16,::1/128,fc00::/7,fe80::/10,::ffff:7f00:1/104,::ffff:a00:0/104,::ffff:a9fe:0/112,::ffff:ac10:0/108,::ffff:c0a8:0/112
+      - DNS_CACHING=on|off
+      - DNS_UPSTREAM_IPV6=on|off
+      - BLOCK_MALICIOUS=on|off
+      - BLOCK_SURVEILLANCE=on|off
+      - BLOCK_ADS=on|off
+      - DNS_UPDATE_PERIOD=24h
+      - DNS_KEEP_NAMESERVER=off|on
+      - HTTPPROXY=off|on
+      - HTTPPROXY_LOG=off|on
+      - HTTPPROXY_STEALTH=off|on
+      - SHADOWSOCKS=off|on
+      - SHADOWSOCKS_LOG=off|on
+      - :8388=:8388
+      - SHADOWSOCKS_CIPHER=chacha20-ietf-poly1305|aes-128-gcm|aes-256-gcm
+      - UPDATER_PERIOD=0
+      - PORT_FORWARD_ONLY=off|on
+      - VPN_PORT_FORWARDING_STATUS_FILE=/gluetun/forwarded_port
+      - HEALTH_SERVER_ADDRESS=127.0.0.1:9999
+      - HEALTH_TARGET_ADDRESS=cloudflare.com:443
+      - PUBLICIP_FILE=/gluetun/ip
+      - PUBLICIP_ENABLED=true|false
+      - VERSION_INFORMATION=on|off
+      - HTTP_CONTROL_SERVER_LOG=on|off
+    ports:
+      - 8888:8888/tcp
+      - 8000:8000/tcp
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/gluetun:/gluetun:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

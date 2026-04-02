@@ -1,0 +1,23 @@
+---
+services:
+  gerbil:
+    hostname: gerbil
+    container_name: gerbil
+    image: fosrl/gerbil
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+    ports:
+      - 51822:51822/udp
+      - 443:443/tcp
+      - 80:80/tcp
+    networks:
+      - proxy
+    volumes:
+      - :/var/config:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

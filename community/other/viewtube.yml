@@ -1,0 +1,23 @@
+---
+services:
+  viewtube:
+    hostname: viewtube
+    container_name: viewtube
+    image: mauriceo/viewtube
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - VIEWTUBE_BASE_DIR=/home/app
+    ports:
+      - 8066:8066/tcp
+    networks:
+      - proxy
+    volumes:
+      - :/data:rw
+      - :/etc/localtime:ro
+networks:
+  proxy:
+    driver: bridge
+    external: true

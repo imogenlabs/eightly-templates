@@ -1,0 +1,22 @@
+---
+services:
+  agate:
+    hostname: agate
+    container_name: agate
+    image: ghcr.io/mbrubeck/agate:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+    ports:
+      - 1965:1965/tcp
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/agate/content:/gmi:ro
+      - /opt/appdata/agate/certs:/certs:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

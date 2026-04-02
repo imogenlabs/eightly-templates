@@ -1,0 +1,24 @@
+---
+services:
+  mame:
+    hostname: mame
+    container_name: mame
+    image: lscr.io/linuxserver/mame
+    restart: unless-stopped
+    environment:
+      - PGID=100
+      - PUID=99
+      - TZ=UTC
+      - UMASK=022
+    ports:
+      - 3000:3000/tcp
+      - 3001:3001/tcp
+    networks:
+      - proxy
+    volumes:
+      - :/config:rw
+      - :/mame:ro
+networks:
+  proxy:
+    driver: bridge
+    external: true

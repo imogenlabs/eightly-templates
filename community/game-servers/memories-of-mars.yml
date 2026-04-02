@@ -1,0 +1,25 @@
+---
+services:
+  memories-of-mars:
+    hostname: memories-of-mars
+    container_name: memories-of-mars
+    image: ghcr.io/ich777/steamcmd:memoriesofmars
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+    ports:
+      - 7777:7777/tcp
+      - 7777:7777/udp
+      - 15000:15000/tcp
+      - 15000:15000/udp
+    networks:
+      - proxy
+    volumes:
+      - :/serverdata/steamcmd:rw
+      - :/serverdata/serverfiles:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

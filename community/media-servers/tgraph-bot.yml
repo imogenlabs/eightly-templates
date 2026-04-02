@@ -1,0 +1,20 @@
+---
+services:
+  tgraph-bot:
+    hostname: tgraph-bot
+    container_name: tgraph-bot
+    image: ghcr.io/engels74/tgraph-bot:nightly
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - UMASK=002
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/tgraph_bot/config:/config:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

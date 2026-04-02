@@ -1,0 +1,27 @@
+---
+services:
+  posterizarr:
+    hostname: posterizarr
+    container_name: posterizarr
+    image: ghcr.io/fscorrupt/posterizarr:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - RUN_TIME=disabled
+      - UMASK=002
+      - TERM=xterm
+    ports:
+      - 8000:8000/tcp
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/posterizarr:/config:rw
+      - /opt/appdata/posterizarr/assets:/assets:rw
+      - /opt/appdata/posterizarr/manualassets:/manualassets:rw
+      - /opt/appdata/posterizarr/assetsbackup:/assetsbackup:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

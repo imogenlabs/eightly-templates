@@ -1,0 +1,24 @@
+---
+services:
+  fr24feed-piaware:
+    hostname: fr24feed-piaware
+    container_name: fr24feed-piaware
+    image: thomx/fr24feed-piaware
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+    ports:
+      - 8080:8080/tcp
+      - 8754:8754/tcp
+    networks:
+      - proxy
+    volumes:
+      - :/etc/piaware.conf:rw
+      - :/usr/lib/fr24/public_html/config.js:rw
+      - :/etc/fr24feed.ini:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

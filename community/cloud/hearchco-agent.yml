@@ -1,0 +1,22 @@
+---
+services:
+  hearchco-agent:
+    hostname: hearchco-agent
+    container_name: hearchco-agent
+    image: ghcr.io/hearchco/agent:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - HEARCHCO_SERVER_FRONTENDURLS=http://localhost:3000
+      - HEARCHCO_SERVER_CACHE_REDIS_PORT=6379
+      - HEARCHCO_SERVER_CACHE_TYPE=redis|dynamodb|none
+    ports:
+      - 8000:8000/tcp
+    networks:
+      - proxy
+networks:
+  proxy:
+    driver: bridge
+    external: true

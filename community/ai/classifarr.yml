@@ -1,0 +1,25 @@
+---
+services:
+  classifarr:
+    hostname: classifarr
+    container_name: classifarr
+    image: ghcr.io/cloudbyday90/classifarr:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - NODE_ENV=production
+      - NODE_OPTIONS=--max-old-space-size=1536
+      - TASK_QUEUE_RETENTION_DAYS=7
+      - UMASK=002
+    ports:
+      - 21324:21324/tcp
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/classifarr/data:/app/data:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

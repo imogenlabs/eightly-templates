@@ -1,0 +1,19 @@
+---
+services:
+  prometheus-immich-exporter:
+    hostname: prometheus-immich-exporter
+    container_name: prometheus-immich-exporter
+    image: friendlyfriend/prometheus-immich-exporter
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+    ports:
+      - 8028:8000/tcp
+    networks:
+      - proxy
+networks:
+  proxy:
+    driver: bridge
+    external: true

@@ -1,0 +1,24 @@
+---
+services:
+  nut-influxdb-exporter:
+    hostname: nut-influxdb-exporter
+    container_name: nut-influxdb-exporter
+    image: maihai/nut-influxdb-exporter
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - HOSTNAME=unraid
+      - INFLUXDB_HOST=localhost
+      - INFLUXDB_PORT=8086
+      - INFLUXDB_DATABASE=nut
+      - NUT_HOST=127.0.0.1
+      - UPS_NAME=ups
+      - VERBOSE=false
+    networks:
+      - proxy
+networks:
+  proxy:
+    driver: bridge
+    external: true

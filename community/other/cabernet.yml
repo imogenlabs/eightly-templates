@@ -1,0 +1,24 @@
+---
+services:
+  cabernet:
+    hostname: cabernet
+    container_name: cabernet
+    image: ghcr.io/cabernetwork/cabernet:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+    ports:
+      - 6077:6077/tcp
+      - 5004:5004/tcp
+    networks:
+      - proxy
+    volumes:
+      - :/app/data:rw
+      - :/app/plugins_ext:rw
+      - :/app/.cabernet:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

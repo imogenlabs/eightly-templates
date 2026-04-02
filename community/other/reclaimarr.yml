@@ -1,0 +1,25 @@
+---
+services:
+  reclaimarr:
+    hostname: reclaimarr
+    container_name: reclaimarr
+    image: ghcr.io/okhr/reclaimarr:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - CRON_SCHEDULE=0 3 * * *
+      - TARGET_USAGE=80
+      - MIN_AGE_DAYS=90
+      - DRY_RUN=false|true
+      - VERBOSE=false|true
+      - MEDIA_PATH=/media
+    networks:
+      - proxy
+    volumes:
+      - :/media:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

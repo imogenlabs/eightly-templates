@@ -1,0 +1,27 @@
+---
+services:
+  onlyoffice-document-server:
+    hostname: onlyoffice-document-server
+    container_name: onlyoffice-document-server
+    image: xternet/unraid-onlyoffice-document-server:b722d7ee269b89afabea70dce3acfdc8eca6d7e5
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+    ports:
+      - 8082:80/tcp
+      - 4432:443/tcp
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/onlyoffice/DocumentServer/logs:/var/log/onlyoffice:rw
+      - /opt/appdata/onlyoffice/DocumentServer/data:/var/www/onlyoffice/Data:rw
+      - /opt/appdata/onlyoffice/DocumentServer/lib:/var/lib/onlyoffice:rw
+      - /opt/appdata/onlyoffice/DocumentServer/db:/var/lib/postgresql:rw
+      - /opt/appdata/onlyoffice/DocumentServer/fonts:/usr/share/fonts/truetype/custom:rw
+      - /opt/appdata/onlyoffice/DocumentServer/forgotten:/var/lib/onlyoffice/documentserver/App_Data/cache/files/forgotten:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

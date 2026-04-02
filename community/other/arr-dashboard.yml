@@ -1,0 +1,24 @@
+---
+services:
+  arr-dashboard:
+    hostname: arr-dashboard
+    container_name: arr-dashboard
+    image: khak1s/arr-dashboard:latest
+    restart: unless-stopped
+    environment:
+      - PGID=100
+      - PUID=99
+      - TZ=UTC
+      - SESSION_TTL_HOURS=24
+      - WEBAUTHN_RP_NAME=Arr Dashboard
+      - API_RATE_LIMIT_MAX=200
+    ports:
+      - 3000:3000/tcp
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/arr-dashboard:/config:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

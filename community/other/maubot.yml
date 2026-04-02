@@ -1,0 +1,23 @@
+---
+services:
+  maubot:
+    hostname: maubot
+    container_name: maubot
+    image: dock.mau.dev/maubot/maubot:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - UID=99
+      - GID=100
+    ports:
+      - 29316:29316/tcp
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/maubot:/data:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

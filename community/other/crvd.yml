@@ -1,0 +1,22 @@
+---
+services:
+  crvd:
+    hostname: crvd
+    container_name: crvd
+    image: googleg/chrome-remote-desktop-vdi
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - HOSTNAME=myvirtualdesktop
+      - CODE=4/xx
+      - PIN=123456
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/crvd/:/home/crduser:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

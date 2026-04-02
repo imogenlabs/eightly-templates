@@ -1,0 +1,25 @@
+---
+services:
+  traccar:
+    hostname: traccar
+    container_name: traccar
+    image: traccar/traccar
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+    ports:
+      - 8082:8082/tcp
+      - 5000-5150:5000-5150/tcp
+      - 5000-5150:5000-5150/udp
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/traccar/data:/opt/traccar/data:rw
+      - /opt/appdata/traccar/logs:/opt/traccar/logs:rw
+      - /opt/appdata/traccar/traccar.xml:/opt/traccar/conf/traccar.xml:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

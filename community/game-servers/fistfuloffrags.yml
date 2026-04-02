@@ -1,0 +1,23 @@
+---
+services:
+  fistfuloffrags:
+    hostname: fistfuloffrags
+    container_name: fistfuloffrags
+    image: ghcr.io/ich777/steamcmd:fistfuloffrags
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+    ports:
+      - 27015:27015/udp
+      - 27015:27015/tcp
+    networks:
+      - proxy
+    volumes:
+      - :/serverdata/steamcmd:rw
+      - :/serverdata/serverfiles:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

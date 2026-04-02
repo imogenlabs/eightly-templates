@@ -1,0 +1,29 @@
+---
+services:
+  whishper:
+    hostname: whishper
+    container_name: whishper
+    image: pluja/whishper:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - PUBLIC_WHISHPER_PROFILE=cpu|gpu
+      - PUBLIC_TRANSLATION_API_HOST=http://libretranslate:8080
+      - PUBLIC_API_HOST=localhost:8082
+      - WHISPER_MODELS=tiny,small
+      - WHISPER_MODELS_DIR=/app/models
+      - WHISPER_UPLOADS_DIR=/app/uploads
+      - CPU_THREADS=4
+    ports:
+      - 8082:8082/tcp
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/whishper/uploads:/app/uploads:rw
+      - /opt/appdata/whishper/logs:/var/log/whishper:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

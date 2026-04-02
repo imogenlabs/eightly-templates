@@ -1,0 +1,22 @@
+---
+services:
+  rancher:
+    hostname: rancher
+    container_name: rancher
+    image: rancher/rancher:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+    ports:
+      - 80:80/tcp
+      - 443:443/tcp
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/rancher/:/var/lib/rancher:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

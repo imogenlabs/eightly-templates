@@ -1,0 +1,24 @@
+---
+services:
+  wreckfest:
+    hostname: wreckfest
+    container_name: wreckfest
+    image: ghcr.io/ich777/steamcmd:wreckfest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+    ports:
+      - 33540:33540/udp
+      - 27015-27016:27015-27016/udp
+      - 8080:8080/tcp
+    networks:
+      - proxy
+    volumes:
+      - :/serverdata/steamcmd:rw
+      - :/serverdata/serverfiles:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

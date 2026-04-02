@@ -1,0 +1,21 @@
+---
+services:
+  salt-rim:
+    hostname: salt-rim
+    container_name: salt-rim
+    image: barassistant/salt-rim:v3
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - API_URL=http://IP_ADDRESS:8080/bar
+      - MEILISEARCH_HOST=http://IP_ADDRESS:7700
+    ports:
+      - 8080:8080/tcp
+    networks:
+      - proxy
+networks:
+  proxy:
+    driver: bridge
+    external: true

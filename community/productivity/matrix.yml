@@ -1,0 +1,25 @@
+---
+services:
+  matrix:
+    hostname: matrix
+    container_name: matrix
+    image: avhost/docker-matrix:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - SYNAPSE_CACHE_FACTOR=0.5
+    ports:
+      - 8008:8008/tcp
+      - 8448:8448/tcp
+      - 3478:3478/tcp
+      - 3478:3478/udp
+    networks:
+      - proxy
+    volumes:
+      - :/data:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

@@ -1,0 +1,39 @@
+---
+services:
+  docker-mailserver:
+    hostname: docker-mailserver
+    container_name: docker-mailserver
+    image: mailserver/docker-mailserver:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - ENABLE_POSTGREY=0
+      - ENABLE_FAIL2BAN=0
+      - ENABLE_CLAMAV=1
+      - POSTFIX_MESSAGE_SIZE_LIMIT=10240000
+      - ENABLE_SPAMASSASSIN=1
+      - ONE_DIR=1
+      - SPAMASSASSIN_SPAM_TO_INBOX=0
+      - ENABLE_MANAGESIEVE=0
+    ports:
+      - 25:25/tcp
+      - 143:143/tcp
+      - 465:465/tcp
+      - 587:587/tcp
+      - 993:993/tcp
+      - 4190:4190/tcp
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/dms/mail-data/:/var/mail/:rw
+      - /opt/appdata/dms/mail-state/:/var/mail-state/:rw
+      - /opt/appdata/dms/mail-log/:/var/log/mail/:rw
+      - /opt/appdata/dms/config/:/tmp/docker-mailserver/:rw
+      - :/etc/letsencrypt/:rw
+      - /etc/localtime:/etc/localtime:ro
+networks:
+  proxy:
+    driver: bridge
+    external: true

@@ -1,0 +1,26 @@
+---
+services:
+  qbithelparr:
+    hostname: qbithelparr
+    container_name: qbithelparr
+    image: entree3000/qbithelparr:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - token=your_discord_bot_token
+      - botChannel=your_discord_channel_id
+      - QBIT_HOST=localhost
+      - QBIT_PORT=8080
+      - QBIT_USER=admin
+      - TV_CATEGORY=tv
+      - MOVIE_CATEGORY=movies
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/qbithelparr:/usr/src/app:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

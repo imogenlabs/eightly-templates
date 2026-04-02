@@ -1,0 +1,24 @@
+---
+services:
+  octofarm:
+    hostname: octofarm
+    container_name: octofarm
+    image: octofarm/octofarm
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - MONGO=mongodb://mongo/octofarm
+    ports:
+      - 4000:4000/tcp
+    networks:
+      - proxy
+    volumes:
+      - :/app/logs:rw
+      - :/scripts:rw
+      - :/app/images:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

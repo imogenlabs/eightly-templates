@@ -1,0 +1,38 @@
+---
+services:
+  aqtion-server-team-deathmatch:
+    hostname: aqtion-server-team-deathmatch
+    container_name: aqtion-server-team-deathmatch
+    image: aqtiongame/server:v51-bot27
+    restart: unless-stopped
+    environment:
+      - PGID=100
+      - PUID=099
+      - TZ=UTC
+      - PORT=27940
+      - HOSTNAME=AQtion TDM Server
+      - TEAM_1_NAME=Red
+      - TEAM_1_SKIN=male/ctf_r
+      - TEAM_2_NAME=Blue
+      - TEAM_2_SKIN=male/ctf_b
+      - ROTATION=deepcanyon,cliff2,urban2,bwcity2p,tjt,murder,tokyo,passin,urban3remix,lumber,beer,actcity3,riot,urban
+      - MAXCLIENTS=16
+      - LOGFILE_NAME=tdm
+      - "ADDSTUFFCMD_BEGIN=say vers: $version gdrv: $gl_driver="
+      - TEAMDM=1|0
+      - TEAM_3_NAME=UNUSED
+      - TEAM_3_SKIN=UNUSED
+    ports:
+      - 27940:27940/tcp
+      - 27940:27940/udp
+    networks:
+      - proxy
+    volumes:
+      - :/aq2server/action/motd.txt:ro
+      - /opt/appdata/aqtion_server_tdm/maps:/aq2server/action/maps:rw
+      - /opt/appdata/aqtion_server_tdm/logs:/aq2server/action/logs:rw
+      - /opt/appdata/aqtion_server_tdm/demos:/aq2server/action/demos:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

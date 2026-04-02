@@ -1,0 +1,21 @@
+---
+services:
+  boxarr:
+    hostname: boxarr
+    container_name: boxarr
+    image: ghcr.io/iongpt/boxarr:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=YOUR TIMEZONE
+    ports:
+      - 8888:8888/tcp
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/boxarr:/config:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

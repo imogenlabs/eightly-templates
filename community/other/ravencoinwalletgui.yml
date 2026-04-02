@@ -1,0 +1,31 @@
+---
+services:
+  ravencoinwalletgui:
+    hostname: ravencoinwalletgui
+    container_name: ravencoinwalletgui
+    image: angelics/unraid-docker-ravencoin-wallet
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - USER_ID=99
+      - GROUP_ID=100
+      - UMASK=000
+      - DISPLAY_WIDTH=1280
+      - DISPLAY_HEIGHT=768
+      - SECURE_CONNECTION=0
+      - ENABLE_CJK_FONT=0
+      - BOOTSTRAP=0
+    ports:
+      - 5800:5800/tcp
+      - 5900:5900/tcp
+      - 8767:8767/tcp
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/RavencoinWallet/:/storage/.raven/:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

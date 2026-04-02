@@ -1,0 +1,24 @@
+---
+services:
+  couchpotato:
+    hostname: couchpotato
+    container_name: couchpotato
+    image: lscr.io/linuxserver/couchpotato
+    restart: unless-stopped
+    environment:
+      - PGID=100
+      - PUID=99
+      - TZ=UTC
+      - UMASK=022
+    ports:
+      - 5050:5050/tcp
+    networks:
+      - proxy
+    volumes:
+      - :/config:rw
+      - :/downloads:rw
+      - :/movies:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

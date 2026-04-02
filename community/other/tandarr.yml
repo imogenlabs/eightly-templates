@@ -1,0 +1,21 @@
+---
+services:
+  tandarr:
+    hostname: tandarr
+    container_name: tandarr
+    image: liorbasss/tandarr:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=America/New_York
+    ports:
+      - 3000:3000/tcp
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/tandarr:/config:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

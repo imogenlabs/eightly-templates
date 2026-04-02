@@ -1,0 +1,22 @@
+---
+services:
+  seekandwatch:
+    hostname: seekandwatch
+    container_name: seekandwatch
+    image: ghcr.io/softerfish/seekandwatch:latest
+    restart: unless-stopped
+    environment:
+      - PGID=100
+      - PUID=99
+      - TZ=UTC
+      - SEEKANDWATCH_UNRAID=1
+    ports:
+      - 5000:5000/tcp
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/seekandwatch:/config:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

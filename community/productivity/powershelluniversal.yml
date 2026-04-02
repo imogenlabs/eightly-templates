@@ -1,0 +1,21 @@
+---
+services:
+  powershelluniversal:
+    hostname: powershelluniversal
+    container_name: powershelluniversal
+    image: ironmansoftware/universal
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+    ports:
+      - 5000:5000/tcp
+    networks:
+      - proxy
+    volumes:
+      - :/home/data:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

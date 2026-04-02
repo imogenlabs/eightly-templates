@@ -1,0 +1,18 @@
+---
+services:
+  speedmon-influxdbv2:
+    hostname: speedmon-influxdbv2
+    container_name: speedmon-influxdbv2
+    image: barrycarey/speedmon
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - DELAY=300
+    networks:
+      - proxy
+networks:
+  proxy:
+    driver: bridge
+    external: true

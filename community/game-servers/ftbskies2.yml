@@ -1,0 +1,25 @@
+---
+services:
+  ftbskies2:
+    hostname: ftbskies2
+    container_name: ftbskies2
+    image: acidrs/ftbskies2:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - EULA=false
+      - JVM_OPTS=-Xms4096m -Xmx6144m
+      - MOTD=FTB Skies 2 Server Powered by Docker
+      - LEVEL=world
+    ports:
+      - 25565:25565/tcp
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/ftbskies2/:/data:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

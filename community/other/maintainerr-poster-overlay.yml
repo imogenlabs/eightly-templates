@@ -1,0 +1,22 @@
+---
+services:
+  maintainerr-poster-overlay:
+    hostname: maintainerr-poster-overlay
+    container_name: maintainerr-poster-overlay
+    image: jakec207/maintainerr-overlay:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - CRON=0 */8 * * *
+      - ACTION=add|reset|test
+      - RUN_ON_CREATION=false|true
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/maintainerr-overlay:/maintainerr-overlay:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

@@ -1,0 +1,22 @@
+---
+services:
+  machinaris:
+    hostname: machinaris
+    container_name: machinaris
+    image: ghcr.io/guydavis/machinaris
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - keys=/root/.chia/mnemonic.txt
+      - mode=fullnode
+      - AUTO_PLOT=false
+      - plots_dir=/plots1
+      - blockchains=chia
+      - blockchain_db_download=false
+    network_mode: host
+    volumes:
+      - /opt/appdata/machinaris:/root/.chia:rw
+      - :/plots1:rw
+      - :/plotting:rw

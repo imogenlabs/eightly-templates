@@ -1,0 +1,22 @@
+---
+services:
+  printbed:
+    hostname: printbed
+    container_name: printbed
+    image: prosthetichead/printbed
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+    ports:
+      - 8080:8080/tcp
+    networks:
+      - proxy
+    volumes:
+      - :/print-files:rw
+      - :/appdata:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

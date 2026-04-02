@@ -1,0 +1,22 @@
+---
+services:
+  twonky-server:
+    hostname: twonky-server
+    container_name: twonky-server
+    image: dtjs48jkt/twonkyserver
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+    ports:
+      - 9000:9000/tcp
+    networks:
+      - proxy
+    volumes:
+      - :/config:rw
+      - :/data:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

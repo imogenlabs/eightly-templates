@@ -1,0 +1,21 @@
+---
+services:
+  adguardbuddy:
+    hostname: adguardbuddy
+    container_name: adguardbuddy
+    image: ghcr.io/chrizzo84/adguard-buddy:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+    ports:
+      - 3000:3000/tcp
+    networks:
+      - proxy
+    volumes:
+      - :/app/.data:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

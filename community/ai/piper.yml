@@ -1,0 +1,27 @@
+---
+services:
+  piper:
+    hostname: piper
+    container_name: piper
+    image: lscr.io/linuxserver/piper
+    restart: unless-stopped
+    environment:
+      - PGID=100
+      - PUID=99
+      - TZ=UTC
+      - PIPER_VOICE=en_US-lessac-medium
+      - PIPER_LENGTH=1.0
+      - PIPER_NOISE=0.667
+      - PIPER_NOISEW=0.333
+      - PIPER_SPEAKER=0
+      - UMASK=022
+    ports:
+      - 10200:10200/tcp
+    networks:
+      - proxy
+    volumes:
+      - :/config:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

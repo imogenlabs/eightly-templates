@@ -1,0 +1,26 @@
+---
+services:
+  dolibarr:
+    hostname: dolibarr
+    container_name: dolibarr
+    image: dolibarr/dolibarr
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - DOLI_DB_HOST_PORT=3306
+      - PHP_INI_DATE_TIMEZONE=Europe/Paris
+      - WWW_USER_ID=99
+      - WWW_GROUP_ID=100
+    ports:
+      - 80:80/tcp
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/dolibarr/documents:/var/www/documents/:rw
+      - /opt/appdata/dolibarr/modules:/var/www/html/custom:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

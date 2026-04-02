@@ -1,0 +1,27 @@
+---
+services:
+  malla:
+    hostname: malla
+    container_name: malla
+    image: ghcr.io/zenitram/malla:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - MALLA_NAME=Malla
+      - MALLA_DEBUG=false|true
+      - MALLA_HOST=0.0.0.0
+      - MALLA_PORT=5008
+      - MALLA_DATABASE_FILE=/app/data/meshtastic_history.db
+    ports:
+      - 5008:5008/tcp
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/malla/config.yaml:/app/config.yaml:ro
+      - /opt/appdata/malla/data:/app/data:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

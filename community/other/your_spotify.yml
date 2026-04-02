@@ -1,0 +1,24 @@
+---
+services:
+  your-spotify:
+    hostname: your-spotify
+    container_name: your-spotify
+    image: lscr.io/linuxserver/your_spotify
+    restart: unless-stopped
+    environment:
+      - PGID=100
+      - PUID=99
+      - TZ=UTC
+      - APP_URL=http://localhost
+      - CORS=http://localhost:80,https://localhost:443
+      - MONGO_ENDPOINT=mongodb://mongo:27017/your_spotify
+      - UMASK=022
+    ports:
+      - 80:80/tcp
+      - 443:443/tcp
+    networks:
+      - proxy
+networks:
+  proxy:
+    driver: bridge
+    external: true

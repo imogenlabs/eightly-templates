@@ -1,0 +1,26 @@
+---
+services:
+  ocrmypdf-auto:
+    hostname: ocrmypdf-auto
+    container_name: ocrmypdf-auto
+    image: cmccambridge/ocrmypdf-auto:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - OCR_OUTPUT_MODE=MIRROR_TREE
+      - OCR_ACTION_ON_SUCCESS=NOTHING
+      - OCR_PROCESS_EXISTING_ON_START=0
+      - USERMAP_UID=99
+      - USERMAP_GID=100
+    networks:
+      - proxy
+    volumes:
+      - :/input:rw
+      - :/output:rw
+      - /opt/appdata/ocrmypdf-auto:/config:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

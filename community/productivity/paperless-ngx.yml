@@ -1,0 +1,32 @@
+---
+services:
+  paperless-ngx:
+    hostname: paperless-ngx
+    container_name: paperless-ngx
+    image: ghcr.io/paperless-ngx/paperless-ngx
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - PAPERLESS_REDIS=redis://[REPLACE-WITH-IP]:6379
+      - PAPERLESS_OCR_LANGUAGE=eng
+      - PAPERLESS_FILENAME_FORMAT={{ created }}-{{ correspondent }}-{{ title }}
+      - PAPERLESS_TIME_ZONE=America/Los_Angeles
+      - PAPERLESS_CONSUMER_POLLING=0
+      - PAPERLESS_SECRET_KEY=e11fl1oa-*ytql8p)(06fbj4ukrlo+n7k&q5+$1md7i+mge=ee
+      - USERMAP_UID=99
+      - USERMAP_GID=100
+    ports:
+      - 8000:8000/tcp
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/paperless-ngx/data:/usr/src/paperless/data:rw
+      - :/usr/src/paperless/media:rw
+      - :/usr/src/paperless/consume:rw
+      - :/usr/src/paperless/export:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

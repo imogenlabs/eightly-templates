@@ -1,0 +1,44 @@
+---
+services:
+  unifi-os-server:
+    hostname: unifi-os-server
+    container_name: unifi-os-server
+    image: ghcr.io/lemker/unifi-os-server:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - UOS_SYSTEM_IP=unifi.example.com
+    ports:
+      - 11443:443/tcp
+      - 5005:5005/tcp
+      - 9543:9543/tcp
+      - 6789:6789/tcp
+      - 8080:8080/tcp
+      - 8443:8443/tcp
+      - 8444:8444/tcp
+      - 1900:1900/udp
+      - 3478:3478/udp
+      - 5514:5514/udp
+      - 10001:10001/udp
+      - 10003:10003/udp
+      - 11084:11084/tcp
+      - 5671:5671/tcp
+      - 8880:8880/tcp
+      - 8881:8881/tcp
+      - 8882:8882/tcp
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/unifi-os-server/persistent:/persistent:rw
+      - /opt/appdata/unifi-os-server/var-log:/var/log:rw
+      - /opt/appdata/unifi-os-server/data:/data:rw
+      - /opt/appdata/unifi-os-server/srv:/srv:rw
+      - /opt/appdata/unifi-os-server/var-lib-unifi:/var/lib/unifi:rw
+      - /opt/appdata/unifi-os-server/var-lib-mongodb:/var/lib/mongodb:rw
+      - /opt/appdata/unifi-os-server/etc-rabbitmq-ssl:/etc/rabbitmq/ssl:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

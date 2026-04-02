@@ -1,0 +1,21 @@
+---
+services:
+  grimoire:
+    hostname: grimoire
+    container_name: grimoire
+    image: goniszewski/grimoire:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - PUBLIC_HTTPS_ONLY=false|true
+      - PUBLIC_SIGNUP_DISABLED=false|true
+    ports:
+      - 5173:5173/tcp
+    networks:
+      - proxy
+networks:
+  proxy:
+    driver: bridge
+    external: true

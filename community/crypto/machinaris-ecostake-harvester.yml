@@ -1,0 +1,26 @@
+---
+services:
+  machinaris-ecostake-harvester:
+    hostname: machinaris-ecostake-harvester
+    container_name: machinaris-ecostake-harvester
+    image: ghcr.io/guydavis/machinaris-ecostake
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - plots_dir=/plots1
+      - farmer_port=38441
+      - mode=harvester
+      - blockchains=ecostake
+    ports:
+      - 8942:8942/tcp
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/machinaris-ecostake:/root/.chia:rw
+      - :/plots1:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

@@ -1,0 +1,14 @@
+---
+services:
+  jellyhub:
+    hostname: jellyhub
+    container_name: jellyhub
+    image: zigleur/jellyhub:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - JWT_SECRET=your-very-long-and-mysterious-secret
+      - DATABASE_URL=postgresql://jellyhub:jellyhub@localhost:5432/jellyhub?schema=prisma
+    network_mode: host

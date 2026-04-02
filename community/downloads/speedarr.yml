@@ -1,0 +1,21 @@
+---
+services:
+  speedarr:
+    hostname: speedarr
+    container_name: speedarr
+    image: speedarr/speedarr:latest
+    restart: unless-stopped
+    environment:
+      - PGID=100
+      - PUID=99
+      - TZ=UTC
+    ports:
+      - 9494:9494/tcp
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/speedarr:/data:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

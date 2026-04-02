@@ -1,0 +1,30 @@
+---
+services:
+  youtarr:
+    hostname: youtarr
+    container_name: youtarr
+    image: dialmaster/youtarr:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - DB_HOST=localhost
+      - DB_PORT=3306
+      - DB_NAME=youtarr
+      - AUTH_ENABLED=false|true
+      - LOG_LEVEL=info|warn|debug
+      - IN_DOCKER_CONTAINER=1
+    ports:
+      - 3011:3011/tcp
+    networks:
+      - proxy
+    volumes:
+      - :/usr/src/app/data:rw
+      - /opt/appdata/youtarr/config:/app/config:rw
+      - /opt/appdata/youtarr/images:/app/server/images:rw
+      - /opt/appdata/youtarr/jobs:/app/jobs:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

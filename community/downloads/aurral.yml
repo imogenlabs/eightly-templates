@@ -1,0 +1,22 @@
+---
+services:
+  aurral:
+    hostname: aurral
+    container_name: aurral
+    image: ghcr.io/lklynet/aurral:latest
+    restart: unless-stopped
+    environment:
+      - PGID=100
+      - PUID=99
+      - TZ=UTC
+    ports:
+      - 3001:3001/tcp
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/aurral:/app/backend/data:rw
+      - :/app/downloads:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

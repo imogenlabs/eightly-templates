@@ -1,0 +1,27 @@
+---
+services:
+  mediafusion:
+    hostname: mediafusion
+    container_name: mediafusion
+    image: mhdzumair/mediafusion:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - HOST_URL=https://mediafusion.local
+      - POSTER_HOST_URL=https://mediafusion.local
+      - CONTACT_EMAIL=admin@example.com
+      - POSTGRES_URI=postgresql+asyncpg://mediafusion:mediafusion@postgres:5432/mediafusion
+      - REDIS_URL=redis://redis:6379
+      - PROWLARR_URL=http://prowlarr:9696
+      - SCRAPLING_CDP_URL=ws://browserless:3000
+      - TASKIQ_SINGLE_WORKER_MODE=true
+    ports:
+      - 8000:8000/tcp
+    networks:
+      - proxy
+networks:
+  proxy:
+    driver: bridge
+    external: true

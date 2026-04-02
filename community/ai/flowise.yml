@@ -1,0 +1,31 @@
+---
+services:
+  flowise:
+    hostname: flowise
+    container_name: flowise
+    image: flowiseai/flowise
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - DATABASE_TYPE=sqlite
+      - DATABASE_SSL=false
+      - STORAGE_TYPE=local
+      - BLOB_STORAGE_PATH=/root/.flowise/storage
+      - DISABLE_FLOWISE_TELEMETRY=true
+      - APIKEY_PATH=Flowise/packages/server
+      - FLOWISE_FILE_SIZE_LIMIT=50mb
+      - MODEL_LIST_CONFIG_JSON=https://raw.githubusercontent.com/FlowiseAI/Flowise/main/packages/components/models.json
+    ports:
+      - 3000:3000/tcp
+    networks:
+      - proxy
+    volumes:
+      - :/root/.flowise/storage:rw
+      - :/root/.flowise/secrets:rw
+      - :/root/.flowise/keys:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

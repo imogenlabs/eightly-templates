@@ -1,0 +1,22 @@
+---
+services:
+  unraid-duplicate-file-handler:
+    hostname: unraid-duplicate-file-handler
+    container_name: unraid-duplicate-file-handler
+    image: ghcr.io/bovive/unraid-duplicate-file-handler:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+    ports:
+      - 5000:5000/tcp
+    networks:
+      - proxy
+    volumes:
+      - /mnt:/mnt:rw
+      - /opt/appdata/unraid-duplicate-file-handler:/app/static/output:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

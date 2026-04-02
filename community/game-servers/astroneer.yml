@@ -1,0 +1,23 @@
+---
+services:
+  astroneer:
+    hostname: astroneer
+    container_name: astroneer
+    image: ghcr.io/ich777/steamcmd:astroneer
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - BACKUP=false|true
+    ports:
+      - 8777:8777/udp
+    networks:
+      - proxy
+    volumes:
+      - :/serverdata/steamcmd:rw
+      - :/serverdata/serverfiles:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

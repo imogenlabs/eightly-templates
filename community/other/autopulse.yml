@@ -1,0 +1,23 @@
+---
+services:
+  autopulse:
+    hostname: autopulse
+    container_name: autopulse
+    image: ghcr.io/dan-online/autopulse:latest
+    restart: unless-stopped
+    environment:
+      - PGID=100
+      - PUID=099
+      - TZ=UTC
+      - AUTOPULSE__APP__DATABASE_URL=sqlite://data/autopulse.db
+    ports:
+      - 2875:2875/tcp
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/autopulse/config.yaml:/app/config.yaml:rw
+      - /opt/appdata/autopulse/data:/app/data:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

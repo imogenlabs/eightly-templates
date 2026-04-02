@@ -1,0 +1,28 @@
+---
+services:
+  binhex-code-server:
+    hostname: binhex-code-server
+    container_name: binhex-code-server
+    image: ghcr.io/binhex/arch-code-server
+    restart: unless-stopped
+    environment:
+      - PGID=100
+      - PUID=99
+      - TZ=UTC
+      - SELF_SIGNED_CERT=yes|no
+      - ENABLE_STARTUP_SCRIPTS=no|yes
+      - PASSWORD=code-server
+      - ENABLE_HEALTHCHECK=yes|no
+      - HEALTHCHECK_HOSTNAME=google.com
+      - UMASK=000
+    ports:
+      - 8500:8500/tcp
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/code-server:/config:rw
+      - :/data:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

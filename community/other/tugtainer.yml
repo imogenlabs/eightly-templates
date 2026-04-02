@@ -1,0 +1,22 @@
+---
+services:
+  tugtainer:
+    hostname: tugtainer
+    container_name: tugtainer
+    image: ghcr.io/quenary/tugtainer:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+    ports:
+      - 9412:80/tcp
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/tugtainer:/tugtainer:rw
+      - /var/run/docker.sock:/var/run/docker.sock:ro
+networks:
+  proxy:
+    driver: bridge
+    external: true

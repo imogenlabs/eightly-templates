@@ -1,0 +1,35 @@
+---
+services:
+  authentik-server:
+    hostname: authentik-server
+    container_name: authentik-server
+    image: ghcr.io/goauthentik/server:2025.8.1
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - AUTHENTIK_REDIS__HOST=redis
+      - AUTHENTIK_POSTGRESQL__HOST=postgresql16
+      - AUTHENTIK_POSTGRESQL__USER=postgres
+      - AUTHENTIK_POSTGRESQL__NAME=authentik
+      - AUTHENTIK_ERROR_REPORTING__ENABLED=true
+      - AUTHENTIK_EMAIL__HOST=smtp.gmail.com
+      - AUTHENTIK_EMAIL__PORT=587
+      - AUTHENTIK_EMAIL__USERNAME=example@localhost
+      - AUTHENTIK_EMAIL__USE_TLS=true
+      - AUTHENTIK_EMAIL__USE_SSL=false
+      - AUTHENTIK_EMAIL__TIMEOUT=10
+      - AUTHENTIK_EMAIL__FROM=authintik@localhost
+    ports:
+      - 9000:9000/tcp
+      - 9443:9443/tcp
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/authentik/media:/media:rw
+      - /opt/appdata/authentik/templates:/templates:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

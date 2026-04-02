@@ -1,0 +1,24 @@
+---
+services:
+  sickgear:
+    hostname: sickgear
+    container_name: sickgear
+    image: lscr.io/linuxserver/sickgear
+    restart: unless-stopped
+    environment:
+      - PGID=100
+      - PUID=99
+      - TZ=UTC
+      - UMASK=022
+    ports:
+      - 8081:8081/tcp
+    networks:
+      - proxy
+    volumes:
+      - :/config:rw
+      - :/tv:rw
+      - :/downloads:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

@@ -1,0 +1,31 @@
+---
+services:
+  windows:
+    hostname: windows
+    container_name: windows
+    image: dockurr/windows:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - VERSION=11|11l|11e|10|10l|10e|8e|7u|vu|xp|2k|2025|2022|2019|2016|2012|2008|2003
+      - DISK_SIZE=64G
+      - RAM_SIZE=4G
+      - CPU_CORES=2
+    ports:
+      - 8006:8006/tcp
+      - 3389:3389/tcp
+      - 3389:3389/udp
+    networks:
+      - proxy
+    volumes:
+      - :/storage:rw
+      - :/shared:rw
+      - /dev/kvm:/dev/kvm:rw
+      - /dev/net/tun:/dev/net/tun:rw
+    privileged: true
+networks:
+  proxy:
+    driver: bridge
+    external: true

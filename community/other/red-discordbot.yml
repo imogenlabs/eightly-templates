@@ -1,0 +1,19 @@
+---
+services:
+  red-discordbot:
+    hostname: red-discordbot
+    container_name: red-discordbot
+    image: phasecorex/red-discordbot:full
+    restart: unless-stopped
+    environment:
+      - PGID=100
+      - PUID=99
+      - TZ=UTC
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/redbot:/data:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

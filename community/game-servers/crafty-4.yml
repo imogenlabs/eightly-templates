@@ -1,0 +1,29 @@
+---
+services:
+  crafty-4:
+    hostname: crafty-4
+    container_name: crafty-4
+    image: arcadiatechnology/crafty-4
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+    ports:
+      - 8443:8443/tcp
+      - 25500-25600:25500-25600/tcp
+      - 8123:8123/tcp
+      - 19132:19132/udp
+      - 5520-5550:5520-5550/udp
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/crafty-4/servers/:/crafty/servers:rw
+      - /opt/appdata/crafty-4/backups/:/crafty/backups:rw
+      - /opt/appdata/crafty-4/logs/:/crafty/logs:rw
+      - /opt/appdata/crafty-4/config/:/crafty/app/config:rw
+      - /opt/appdata/crafty-4/import/:/crafty/import:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

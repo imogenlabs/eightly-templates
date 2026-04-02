@@ -1,0 +1,26 @@
+---
+services:
+  unraidconfigguardian:
+    hostname: unraidconfigguardian
+    container_name: unraidconfigguardian
+    image: stephondoestech/unraid-config-guardian:latest
+    restart: unless-stopped
+    environment:
+      - PGID=100
+      - PUID=99
+      - TZ=America/New_York
+      - SCHEDULE=0 2 * * 0
+      - MASK_PASSWORDS=true
+      - INCLUDE_SYSTEM_INFO=true
+    ports:
+      - 7842:7842/tcp
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/unraid-config-guardian:/config:rw
+      - /mnt/backups/unraid-docs:/output:rw
+      - /boot:/boot:ro
+networks:
+  proxy:
+    driver: bridge
+    external: true

@@ -1,0 +1,28 @@
+---
+services:
+  keycloak:
+    hostname: keycloak
+    container_name: keycloak
+    image: bitnami/keycloak:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - KEYCLOAK_ADMIN=admin
+      - KEYCLOAK_ADMIN_PASSWORD=password
+      - KEYCLOAK_DATABASE_HOST=192.168.100.100
+      - KEYCLOAK_DATABASE_PORT=5432
+      - KEYCLOAK_DATABASE_USER=keyclock
+      - KEYCLOAK_DATABASE_PASSWORD=password
+      - KEYCLOAK_DATABASE_NAME=keyclock
+      - KEYCLOAK_PRODUCTION=true|false
+      - KEYCLOAK_HOSTNAME_STRICT=false|true
+    ports:
+      - 8080:8080/tcp
+    networks:
+      - proxy
+networks:
+  proxy:
+    driver: bridge
+    external: true

@@ -1,0 +1,21 @@
+---
+services:
+  mp4forge:
+    hostname: mp4forge
+    container_name: mp4forge
+    image: ghcr.io/jessielw/mp4forge
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+    ports:
+      - 8000:8000/tcp
+    networks:
+      - proxy
+    volumes:
+      - /mnt/cache/appdata/mp4forge/runtime:/app/runtime:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

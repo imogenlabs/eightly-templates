@@ -1,0 +1,23 @@
+---
+services:
+  kapowarr:
+    hostname: kapowarr
+    container_name: kapowarr
+    image: mrcas/kapowarr:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+    ports:
+      - 5656:5656/tcp
+    networks:
+      - proxy
+    volumes:
+      - :/app/temp_downloads:rw
+      - :/content:rw
+      - :/app/db:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

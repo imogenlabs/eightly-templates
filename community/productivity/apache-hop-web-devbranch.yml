@@ -1,0 +1,21 @@
+---
+services:
+  apache-hop-web-devbranch:
+    hostname: apache-hop-web-devbranch
+    container_name: apache-hop-web-devbranch
+    image: apache/hop:Development
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+    ports:
+      - 10880:10880/tcp
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/hopwebdev::rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

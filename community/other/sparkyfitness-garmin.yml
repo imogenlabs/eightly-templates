@@ -1,0 +1,22 @@
+---
+services:
+  sparkyfitness-garmin:
+    hostname: sparkyfitness-garmin
+    container_name: sparkyfitness-garmin
+    image: codewithcj/sparkyfitness_garmin:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - GARMIN_MICROSERVICE_URL=http://IP_ADDRESS:8000
+      - GARMIN_SERVICE_PORT=8000
+      - GARMIN_SERVICE_IS_CN=false|true
+    ports:
+      - 8000:8000/tcp
+    networks:
+      - proxy
+networks:
+  proxy:
+    driver: bridge
+    external: true

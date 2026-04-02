@@ -1,0 +1,20 @@
+---
+services:
+  tailscale-docker:
+    hostname: tailscale-docker
+    container_name: tailscale-docker
+    image: tailscale/tailscale:stable
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - TS_HOSTNAME=unraid-docker
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/tailscale:/state:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

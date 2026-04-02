@@ -1,0 +1,21 @@
+---
+services:
+  binhex-minidlna:
+    hostname: binhex-minidlna
+    container_name: binhex-minidlna
+    image: ghcr.io/binhex/arch-minidlna
+    restart: unless-stopped
+    environment:
+      - PGID=100
+      - PUID=99
+      - TZ=UTC
+      - SCHEDULE_SCAN_DAYS=06
+      - SCHEDULE_SCAN_HOURS=02
+      - SCAN_ON_BOOT=yes|no
+      - ENABLE_HEALTHCHECK=yes|no
+      - HEALTHCHECK_HOSTNAME=google.com
+      - UMASK=000
+    network_mode: host
+    volumes:
+      - /opt/appdata/minidlna:/config:rw
+      - /mnt/user:/media:rw

@@ -1,0 +1,13 @@
+---
+services:
+  ntp:
+    hostname: ntp
+    container_name: ntp
+    image: cturra/ntp
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - NTP_SERVERS=time.nist.gov
+    network_mode: host

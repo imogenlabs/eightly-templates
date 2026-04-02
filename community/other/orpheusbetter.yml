@@ -1,0 +1,20 @@
+---
+services:
+  orpheusbetter:
+    hostname: orpheusbetter
+    container_name: orpheusbetter
+    image: ghcr.io/quorn23/orpheusbetter-docker:master
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+    networks:
+      - proxy
+    volumes:
+      - :/data/torrents:rw
+      - /opt/appdata/orpheusbetter/config:/config/.orpheusbetter:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

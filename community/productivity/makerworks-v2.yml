@@ -1,0 +1,65 @@
+---
+services:
+  makerworks-v2:
+    hostname: makerworks-v2
+    container_name: makerworks-v2
+    image: ghcr.io/schartrand77/mkw2:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - DATABASE_URL=postgresql://postgres:postgres@postgres:5432/makerworks?schema=public
+      - REDIS_URL=redis://redis:6379
+      - BASE_URL=https://makerworks.example.com
+      - ADMIN_EMAIL=admin@example.com
+      - ADMIN_NAME=Admin
+      - STORAGE_DIR=/app/storage
+      - BULK_UPLOAD_DIR=/app/imports
+      - BULK_UPLOAD_BASE_URL=http://127.0.0.1:3000
+      - COOKIE_SECURE=true
+      - SKIP_DOCKER=1
+      - BACKUP_DIR=/app/backups
+      - PG_DUMP_BIN=/usr/bin/pg_dump
+      - PSQL_BIN=/usr/bin/psql
+      - BACKUP_DOCKER_SERVICE=db
+      - BACKUP_SCHEDULE_ENABLED=1
+      - BACKUP_SCHEDULE_TIME_UTC=03:00
+      - BACKUP_RUN_ON_START=0
+      - BACKUP_PRUNE_ON_BACKUP=1
+      - BACKUP_RETENTION_DAYS=14
+      - BACKUP_RETENTION_MAX_COUNT=30
+      - PROCESSING_QUEUE_ATTEMPTS=5
+      - PROCESSING_QUEUE_BACKOFF_MS=5000
+      - IMAGE_WORKER_CONCURRENCY=2
+      - PREVIEW_WORKER_CONCURRENCY=1
+      - PRINTER_PROFILE=BAMBU_X1C
+      - PRINTER_ELECTRIC_RATE_PER_KWH=0.14
+      - PLA_PRICE_PER_KG_USD=25.00
+      - PETG_PRICE_PER_KG_USD=28.00
+      - NEXT_PUBLIC_PLA_PRICE_PER_KG=25.00
+      - NEXT_PUBLIC_PETG_PRICE_PER_KG=28.00
+      - COLOR_SURCHARGE_RATE=0.05
+      - NEXT_PUBLIC_COLOR_SURCHARGE_RATE=0.05
+      - NEXT_PUBLIC_MAX_CART_COLORS=4
+      - CURRENCY=USD
+      - NEXT_PUBLIC_CURRENCY=USD
+      - NEXT_PUBLIC_CONTACT_EMAIL=info@makerworks.app
+      - NEXT_PUBLIC_BRAND_NAME=MakerWorks
+      - NEXT_PUBLIC_BRAND_VERSION=v2
+      - NEXT_PUBLIC_BRAND_LAB_NAME=MakerWorks lab
+      - NEXT_PUBLIC_BRAND_HANDLE=@makerworks
+      - RECEIPT_FROM_EMAIL=MakerWorks Receipts receipts@makerworks.app
+      - RECEIPT_REPLY_TO_EMAIL=MakerWorks info@makerworks.app
+    ports:
+      - 3000:3000/tcp
+    networks:
+      - proxy
+    volumes:
+      - /mnt/makerworks/storage:/app/storage:rw
+      - /mnt/makerworks/backups:/app/backups:rw
+      - /mnt/makerworks/imports:/app/imports:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

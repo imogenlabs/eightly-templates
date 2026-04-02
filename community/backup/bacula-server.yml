@@ -1,0 +1,32 @@
+---
+services:
+  bacula-server:
+    hostname: bacula-server
+    container_name: bacula-server
+    image: pwa666/bacula-server:13-sqlite3-latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=Europe/Warsaw
+      - WEB_User=admin
+      - WEB_Password=difficult
+      - EMAIL_Recipient=root
+      - SMTP_Port=587
+      - SMTP_User=root
+    ports:
+      - 9103:9103/tcp
+      - 9097:9097/tcp
+    networks:
+      - proxy
+    volumes:
+      - :/mnt/bacula:rw
+      - /opt/appdata/bacula-server/working:/opt/bacula/working:rw
+      - /opt/appdata/bacula-server/etc:/opt/bacula/etc:rw
+      - /opt/appdata/bacula-server/log/bacula:/opt/bacula/log:rw
+      - /opt/appdata/bacula-server/log/apache2:/var/log/apache2:rw
+      - /opt/appdata/bacula-server/bacularis:/etc/bacularis:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

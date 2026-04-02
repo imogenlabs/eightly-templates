@@ -1,0 +1,23 @@
+---
+services:
+  sdnext:
+    hostname: sdnext
+    container_name: sdnext
+    image: zeitlaeufer/sdnext:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+    ports:
+      - 7860:7860/tcp
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/sdnext/data:/sdnext/data:rw
+      - /opt/appdata/sdnext/models:/sdnext/models:rw
+      - /opt/appdata/sdnext/output:/sdnext/output:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

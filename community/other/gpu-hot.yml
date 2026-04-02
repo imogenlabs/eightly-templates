@@ -1,0 +1,20 @@
+---
+services:
+  gpu-hot:
+    hostname: gpu-hot
+    container_name: gpu-hot
+    image: ghcr.io/psalias2006/gpu-hot:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - NVIDIA_SMI=false|true
+    ports:
+      - 1312:1312/tcp
+    networks:
+      - proxy
+networks:
+  proxy:
+    driver: bridge
+    external: true

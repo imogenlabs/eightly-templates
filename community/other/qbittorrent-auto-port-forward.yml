@@ -1,0 +1,23 @@
+---
+services:
+  qbittorrent-auto-port-forward:
+    hostname: qbittorrent-auto-port-forward
+    container_name: qbittorrent-auto-port-forward
+    image: charlocharlie/qbittorrent-port-forward-file
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - QBT_USERNAME=admin
+      - QBT_PASSWORD=adminadmin
+      - QBT_ADDR=http://localhost:8080
+      - PORT_FILE=/config/forwarded_port.txt
+    networks:
+      - proxy
+    volumes:
+      - /config/forwarded_port.txt:/config/forwarded_port.txt:ro
+networks:
+  proxy:
+    driver: bridge
+    external: true

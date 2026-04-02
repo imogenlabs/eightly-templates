@@ -1,0 +1,20 @@
+---
+services:
+  emby-sync:
+    hostname: emby-sync
+    container_name: emby-sync
+    image: lastelement21/emby-sync
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - EMBY_SERVER=https://
+    ports:
+      - 5000:5000/tcp
+    networks:
+      - proxy
+networks:
+  proxy:
+    driver: bridge
+    external: true

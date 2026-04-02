@@ -1,0 +1,17 @@
+---
+services:
+  ascii-star-wars:
+    hostname: ascii-star-wars
+    container_name: ascii-star-wars
+    image: skanehira/go-starwars:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+    networks:
+      - proxy
+networks:
+  proxy:
+    driver: bridge
+    external: true

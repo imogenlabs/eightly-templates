@@ -1,0 +1,22 @@
+---
+services:
+  jdownloader2:
+    hostname: jdownloader2
+    container_name: jdownloader2
+    image: ghcr.io/ich777/jdownloader2
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+    ports:
+      - 8080:8080/tcp
+    networks:
+      - proxy
+    volumes:
+      - :/jDownloader2:rw
+      - :/mnt/jDownloader:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

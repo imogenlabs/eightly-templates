@@ -1,0 +1,21 @@
+---
+services:
+  beszel:
+    hostname: beszel
+    container_name: beszel
+    image: henrygd/beszel:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+    ports:
+      - 8090:8090/tcp
+    networks:
+      - proxy
+    volumes:
+      - :/beszel_data:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

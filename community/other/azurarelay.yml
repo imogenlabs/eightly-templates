@@ -1,0 +1,77 @@
+---
+services:
+  azurarelay:
+    hostname: azurarelay
+    container_name: azurarelay
+    image: ghcr.io/azuracast/relay:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - COMPOSE_PROJECT_NAME=azurarelay
+      - AZURARELAY_HTTP_PORT=80
+      - AZURARELAY_HTTPS_PORT=443
+    ports:
+      - 1080:80/tcp
+      - 1443:443/tcp
+      - 8000:8000/tcp
+      - 8010:8010/tcp
+      - 8020:8020/tcp
+      - 8030:8030/tcp
+      - 8040:8040/tcp
+      - 8050:8050/tcp
+      - 8060:8060/tcp
+      - 8070:8070/tcp
+      - 8080:8080/tcp
+      - 8090:8090/tcp
+      - 8100:8100/tcp
+      - 8110:8110/tcp
+      - 8120:8120/tcp
+      - 8130:8130/tcp
+      - 8140:8140/tcp
+      - 8150:8150/tcp
+      - 8160:8160/tcp
+      - 8170:8170/tcp
+      - 8180:8180/tcp
+      - 8190:8190/tcp
+      - 8200:8200/tcp
+      - 8210:8210/tcp
+      - 8220:8220/tcp
+      - 8230:8230/tcp
+      - 8240:8240/tcp
+      - 8250:8250/tcp
+      - 8260:8260/tcp
+      - 8270:8270/tcp
+      - 8280:8280/tcp
+      - 8290:8290/tcp
+      - 8300:8300/tcp
+      - 8310:8310/tcp
+      - 8320:8320/tcp
+      - 8330:8330/tcp
+      - 8340:8340/tcp
+      - 8350:8350/tcp
+      - 8360:8360/tcp
+      - 8370:8370/tcp
+      - 8380:8380/tcp
+      - 8390:8390/tcp
+      - 8400:8400/tcp
+      - 8410:8410/tcp
+      - 8420:8420/tcp
+      - 8430:8430/tcp
+      - 8440:8440/tcp
+      - 8450:8450/tcp
+      - 8460:8460/tcp
+      - 8470:8470/tcp
+      - 8480:8480/tcp
+      - 8490:8490/tcp
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/azuracast_relay/acme:/var/app/acme:rw
+      - /opt/appdata/azuracast_relay/tmp:/var/app/www_tmp:rw
+      - /opt/appdata/azuracast_relay/stations:/var/app/stations:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

@@ -1,0 +1,33 @@
+---
+services:
+  wygiwyh:
+    hostname: wygiwyh
+    container_name: wygiwyh
+    image: eitchtee/wygiwyh:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - URL=https://IP_ADDRESS:8000
+      - SQL_HOST=localhost
+      - SQL_PORT=5432
+      - SQL_DATABASE=wygiwyh
+      - SQL_USER=wygiwyh
+      - SQL_PASSWORD=wygiwyh
+      - ENABLE_SOFT_DELETE=false|true
+      - KEEP_DELETED_TRANSACTIONS_FOR=365
+      - DEBUG=false|true
+      - HTTPS_ENABLED=true|false
+      - DJANGO_ALLOWED_HOSTS=localhost 127.0.0.1 [::1]
+      - SESSION_EXPIRY_TIME=2678400
+      - WEB_CONCURRENCY=4
+      - TASK_WORKERS=1
+    ports:
+      - 8000:8000/tcp
+    networks:
+      - proxy
+networks:
+  proxy:
+    driver: bridge
+    external: true

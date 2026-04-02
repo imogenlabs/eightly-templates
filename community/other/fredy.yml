@@ -1,0 +1,22 @@
+---
+services:
+  fredy:
+    hostname: fredy
+    container_name: fredy
+    image: ghcr.io/orangecoding/fredy:master
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+    ports:
+      - 9998:9998/tcp
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/fredy/conf:/conf:rw
+      - /opt/appdata/fredy/db:/db:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

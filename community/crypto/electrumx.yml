@@ -1,0 +1,30 @@
+---
+services:
+  electrumx:
+    hostname: electrumx
+    container_name: electrumx
+    image: ofawx/electrumx
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - DAEMON_URL=user:pass@host:8332
+      - COIN=BitcoinSegwit
+      - BANNER_FILE=/data/banner.txt
+      - DONATION_ADDRESS=bc1q5g4e6auucmwzj5cwfc7870yn4cg0dselhpn47p
+      - SERVICES=tcp://:50001,ssl://:50002,wss://:50004,rpc://
+      - REPORT_SERVICES=ssl://my.electrum.duckdns.org:50002,wss://my.electrum.duckdns.org:50004
+    ports:
+      - 50001:50001/tcp
+      - 50002:50002/tcp
+      - 50004:50004/tcp
+      - 8000:8000/tcp
+    networks:
+      - proxy
+    volumes:
+      - /mnt/bitcoin/electrumx/:/data:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

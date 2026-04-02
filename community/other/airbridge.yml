@@ -1,0 +1,14 @@
+---
+services:
+  airbridge:
+    hostname: airbridge
+    container_name: airbridge
+    image: ghcr.io/kenyonj/airbridge
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+    network_mode: host
+    volumes:
+      - /opt/appdata/airbridge:/data:rw

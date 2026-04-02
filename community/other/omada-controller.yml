@@ -1,0 +1,16 @@
+---
+services:
+  omada-controller:
+    hostname: omada-controller
+    container_name: omada-controller
+    image: mbentley/omada-controller
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+    network_mode: host
+    volumes:
+      - :/opt/tplink/EAPController/data:rw,slave
+      - :/opt/tplink/EAPController/work:rw,slave
+      - :/opt/tplink/EAPController/logs:rw,slave

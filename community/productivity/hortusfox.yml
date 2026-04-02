@@ -1,0 +1,35 @@
+---
+services:
+  hortusfox:
+    hostname: hortusfox
+    container_name: hortusfox
+    image: ghcr.io/danielbrendel/hortusfox-web:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - APP_ADMIN_EMAIL=admin@example.com
+      - APP_ADMIN_PASSWORD=password
+      - DB_HOST=db
+      - DB_PORT=3306
+      - DB_DATABASE=hortusfox
+      - DB_USERNAME=root
+      - DB_PASSWORD=my-secret-pw
+      - APP_TIMEZONE=UTC
+      - APP_LANG=en
+      - DB_CHARSET=utf8mb4
+    ports:
+      - 8080:80/tcp
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/hortusfox-web/app_images:/var/www/html/public/img:rw
+      - /opt/appdata/hortusfox-web/app_logs:/var/www/html/app/logs:rw
+      - /opt/appdata/hortusfox/themes:/var/www/html/public/themes:rw
+      - /opt/appdata/hortusfox/app_backup:/var/www/html/public/backup:rw
+      - /opt/appdata/hortusfox/app_migrations:/var/www/html/app/migrations:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

@@ -1,0 +1,22 @@
+---
+services:
+  projectzomboidreporter-web:
+    hostname: projectzomboidreporter-web
+    container_name: projectzomboidreporter-web
+    image: chrisashtear/zomboid-reporter-nginx
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+    ports:
+      - 3050:80/tcp
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/ProjectZomboidReporter-nginx:/etc/nginx/conf.d:ro
+    privileged: true
+networks:
+  proxy:
+    driver: bridge
+    external: true

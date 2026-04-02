@@ -1,0 +1,25 @@
+---
+services:
+  unifi-toolkit:
+    hostname: unifi-toolkit
+    container_name: unifi-toolkit
+    image: ghcr.io/crosstalk-solutions/unifi-toolkit:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - LOG_LEVEL=INFO
+      - DATABASE_URL=sqlite+aiosqlite:///./data/unifi_toolkit.db
+      - DEPLOYMENT_TYPE=local
+      - STALKER_REFRESH_INTERVAL=60
+    ports:
+      - 8000:8000/tcp
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/unifi-toolkit:/app/data:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

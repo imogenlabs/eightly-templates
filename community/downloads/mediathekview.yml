@@ -1,0 +1,27 @@
+---
+services:
+  mediathekview:
+    hostname: mediathekview
+    container_name: mediathekview
+    image: michuelnik/mediathekview-web:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=Etc/UTC
+      - KEEP_APP_RUNNING=0
+      - APP_NAME=DockerApp
+      - DISPLAY_WIDTH=1280
+      - DISPLAY_HEIGHT=768
+    ports:
+      - 5800:5800/tcp
+    networks:
+      - proxy
+    volumes:
+      - :5900:rw
+      - /mnt/cache/appdata/Mediathekview/config:/config:rw
+      - :/output:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

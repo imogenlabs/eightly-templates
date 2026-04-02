@@ -1,0 +1,24 @@
+---
+services:
+  ts3musicbot:
+    hostname: ts3musicbot
+    container_name: ts3musicbot
+    image: ts3mb/ts3musicbot
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+    ports:
+      - 80:8080/tcp
+      - 9000:9000/tcp
+    networks:
+      - proxy
+    volumes:
+      - :/app/ts3mb_tmp:rw
+      - :/app/ts3mb_core:rw
+      - :/ts3mb_media:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

@@ -1,0 +1,19 @@
+---
+services:
+  weechat:
+    hostname: weechat
+    container_name: weechat
+    image: weechat/weechat:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/weechat/:/home/user/.weechat:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

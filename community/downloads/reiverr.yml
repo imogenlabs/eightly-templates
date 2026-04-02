@@ -1,0 +1,24 @@
+---
+services:
+  reiverr:
+    hostname: reiverr
+    container_name: reiverr
+    image: ghcr.io/aleksilassila/reiverr:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - SECRET=your-very-long-and-mysterious-secret
+      - ADMIN_USERNAME=admin
+      - ADMIN_PASSWORD=password
+    ports:
+      - 9494:9494/tcp
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/reiverr:/config:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

@@ -1,0 +1,25 @@
+---
+services:
+  h265ize:
+    hostname: h265ize
+    container_name: h265ize
+    image: ghcr.io/siwatinc/h265ize
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - output=/mnt/user/h265ize/output
+      - input=/mnt/user/h265ize/input
+      - qp=19
+      - format=mp4
+      - preset=fast
+    networks:
+      - proxy
+    volumes:
+      - /mnt:/mnt:rw
+      - /mnt/h265ize/temp:/tmp:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

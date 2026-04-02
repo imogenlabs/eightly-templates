@@ -1,0 +1,25 @@
+---
+services:
+  btdex:
+    hostname: btdex
+    container_name: btdex
+    image: furritos/docker-btdex:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+    ports:
+      - 3000:3000/tcp
+      - 3001:3001/tcp
+      - 9000:9000/tcp
+    networks:
+      - proxy
+    volumes:
+      - :/opt/btdex/.config/btdex:rw
+      - :/opt/btdex/cache:rw
+      - :/opt/btdex/plots:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

@@ -1,0 +1,23 @@
+---
+services:
+  aiometadata:
+    hostname: aiometadata
+    container_name: aiometadata
+    image: ghcr.io/cedya77/aiometadata:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - DATABASE_URI=sqlite://addon/data/db.sqlite
+      - REDIS_URL=redis://redis:6379
+    ports:
+      - 3232:3232/tcp
+    networks:
+      - proxy
+    volumes:
+      - :/app/addon/data:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

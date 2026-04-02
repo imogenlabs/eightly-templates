@@ -1,0 +1,22 @@
+---
+services:
+  legit:
+    hostname: legit
+    container_name: legit
+    image: ghcr.io/icyphox/legit:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+    ports:
+      - 5555:5555/tcp
+    networks:
+      - proxy
+    volumes:
+      - :/var/www/git:rw
+      - /opt/appdata/legit/config:/config:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

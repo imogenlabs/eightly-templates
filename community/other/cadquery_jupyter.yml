@@ -1,0 +1,21 @@
+---
+services:
+  cadquery-jupyter:
+    hostname: cadquery-jupyter
+    container_name: cadquery-jupyter
+    image: bwalter42/jupyter_cadquery:3.1.0rc4
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+    ports:
+      - 8888:8888/tcp
+    networks:
+      - proxy
+    volumes:
+      - :/home/cq:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

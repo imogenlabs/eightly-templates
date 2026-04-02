@@ -1,0 +1,22 @@
+---
+services:
+  codeproject-ai-server:
+    hostname: codeproject-ai-server
+    container_name: codeproject-ai-server
+    image: codeproject/ai-server
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+    ports:
+      - 32168:32168/tcp
+    networks:
+      - proxy
+    volumes:
+      - :/etc/codeproject/ai:rw
+      - :/app/modules:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

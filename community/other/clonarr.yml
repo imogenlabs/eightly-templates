@@ -1,0 +1,21 @@
+---
+services:
+  clonarr:
+    hostname: clonarr
+    container_name: clonarr
+    image: ghcr.io/prophetse7en/clonarr:latest
+    restart: unless-stopped
+    environment:
+      - PGID=100
+      - PUID=99
+      - TZ=UTC
+    ports:
+      - 6060:6060/tcp
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/clonarr:/config:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

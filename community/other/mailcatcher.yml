@@ -1,0 +1,20 @@
+---
+services:
+  mailcatcher:
+    hostname: mailcatcher
+    container_name: mailcatcher
+    image: sj26/mailcatcher:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+    ports:
+      - 1080:1080/tcp
+      - 1025:1025/tcp
+    networks:
+      - proxy
+networks:
+  proxy:
+    driver: bridge
+    external: true

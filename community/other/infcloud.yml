@@ -1,0 +1,22 @@
+---
+services:
+  infcloud:
+    hostname: infcloud
+    container_name: infcloud
+    image: ckulka/infcloud:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+    ports:
+      - 1080:80/tcp
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/infcloud/config.js:/usr/share/nginx/infcloud/config.js:ro
+      - /opt/appdata/infcloud/php:/usr/share/nginx/infcloud:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

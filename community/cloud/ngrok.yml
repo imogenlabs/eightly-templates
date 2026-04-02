@@ -1,0 +1,12 @@
+---
+services:
+  ngrok:
+    hostname: ngrok
+    container_name: ngrok
+    image: ngrok/ngrok:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+    network_mode: host

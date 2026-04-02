@@ -1,0 +1,22 @@
+---
+services:
+  p3r-lemp-stack:
+    hostname: p3r-lemp-stack
+    container_name: p3r-lemp-stack
+    image: p3rco/lemp:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+    ports:
+      - 80:80/tcp
+      - 443:443/tcp
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/P3R-LEMP-Stack/:/config:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

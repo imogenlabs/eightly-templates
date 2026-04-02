@@ -1,0 +1,29 @@
+---
+services:
+  pomerium-proxy:
+    hostname: pomerium-proxy
+    container_name: pomerium-proxy
+    image: lowess/pomerium-proxy
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - POMERIUM_DOMAIN=localhost
+      - POMERIUM_UPSTREAM=localhost:8801
+      - POMERIUM_VERIFY_UPSTREAM=localhost:8800
+      - POMERIUM_FWDAUTH_SERVER_NAME=fwdauth
+      - POMERIUM_AUTHENTICATE_SERVER_NAME=authenticate
+      - POMERIUM_VERIFY_SERVER_NAME=verify
+      - POMERIUM_SSL_CERTFICATE=/etc/nginx/ssl/live/npm-1/fullchain.pem
+      - POMERIUM_SSL_CERTIFICATE_KEY=/etc/nginx/ssl/live/npm-1/privkey.pem
+    ports:
+      - 20443:443/tcp
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/NginxProxyManager/letsencrypt:/etc/nginx/ssl:ro
+networks:
+  proxy:
+    driver: bridge
+    external: true

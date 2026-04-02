@@ -1,0 +1,21 @@
+---
+services:
+  androidstudio:
+    hostname: androidstudio
+    container_name: androidstudio
+    image: jassycliq/android-studio-projector
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+    ports:
+      - 8887:8887/tcp
+    networks:
+      - proxy
+    volumes:
+      - :/home/projector-user:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

@@ -1,0 +1,21 @@
+---
+services:
+  convos:
+    hostname: convos
+    container_name: convos
+    image: ghcr.io/convos-chat/convos:stable
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+    ports:
+      - 3520:3000/tcp
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/convos/:/data:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

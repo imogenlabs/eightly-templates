@@ -1,0 +1,25 @@
+---
+services:
+  zipline:
+    hostname: zipline
+    container_name: zipline
+    image: ghcr.io/diced/zipline:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - CORE_SECRET=RANDOM_LONG_STRING_HERE
+      - DATABASE_URL=postgresql://USERNAME:PASSWORD@HOSTNAME:PORT/DATABASE
+    ports:
+      - 8092:3000/tcp
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/zipline/uploads:/zipline/uploads:rw
+      - /opt/appdata/zipline/public:/zipline/public:rw
+      - /opt/appdata/zipline/themes:/zipline/themes:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

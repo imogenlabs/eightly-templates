@@ -1,0 +1,21 @@
+---
+services:
+  root:
+    hostname: root
+    container_name: root
+    image: bgameiro/arch-cern-root
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+    ports:
+      - 8888:8888/tcp
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/cern-root/config:/appdata:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

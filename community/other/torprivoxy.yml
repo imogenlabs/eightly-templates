@@ -1,0 +1,20 @@
+---
+services:
+  torprivoxy:
+    hostname: torprivoxy
+    container_name: torprivoxy
+    image: avpnusr/torprivoxy:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+    ports:
+      - 8118:8118/tcp
+      - 9050:9050/tcp
+    networks:
+      - proxy
+networks:
+  proxy:
+    driver: bridge
+    external: true

@@ -1,0 +1,22 @@
+---
+services:
+  goaccess:
+    hostname: goaccess
+    container_name: goaccess
+    image: allinurl/goaccess
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+    ports:
+      - 7890:7890/tcp
+    networks:
+      - proxy
+    volumes:
+      - :/var/log:rw
+      - :/var/www/goaccess:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

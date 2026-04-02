@@ -1,0 +1,23 @@
+---
+services:
+  sosse:
+    hostname: sosse
+    container_name: sosse
+    image: biolds/sosse:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+    ports:
+      - 8005:80/tcp
+    networks:
+      - proxy
+    volumes:
+      - :/var/lib/sosse:rw
+      - /opt/appdata/sosse/config:/etc/sosse:rw
+      - /opt/appdata/sosse/logs:/var/log/sosse:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

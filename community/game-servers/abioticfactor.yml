@@ -1,0 +1,23 @@
+---
+services:
+  abioticfactor:
+    hostname: abioticfactor
+    container_name: abioticfactor
+    image: ghcr.io/ich777/steamcmd:abioticfactor
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+    ports:
+      - 7777:7777/udp
+      - 27015:27015/udp
+    networks:
+      - proxy
+    volumes:
+      - :/serverdata/steamcmd:rw
+      - :/serverdata/serverfiles:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

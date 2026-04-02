@@ -1,0 +1,22 @@
+---
+services:
+  cal-com:
+    hostname: cal-com
+    container_name: cal-com
+    image: calcom/cal.com:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - NEXT_PUBLIC_API_V2_URL=http://localhost:5555/api/v2
+    ports:
+      - 3000:3000/tcp
+    networks:
+      - proxy
+    volumes:
+      - :/cal:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

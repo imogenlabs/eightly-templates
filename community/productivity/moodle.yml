@@ -1,0 +1,31 @@
+---
+services:
+  moodle:
+    hostname: moodle
+    container_name: moodle
+    image: bitnami/moodle:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - MOODLE_DATABASE_HOST=mariadb
+      - MOODLE_DATABASE_PORT_NUMBER=3306
+      - MOODLE_DATABASE_NAME=bitnami_moodle
+      - MOODLE_DATABASE_USER=bn_moodle
+      - MOODLE_USERNAME=user
+      - MOODLE_PASSWORD=bitnami
+      - PHP_MEMORY_LIMIT=256M
+      - ALLOW_EMPTY_PASSWORD=no|yes
+    ports:
+      - 8080:8080/tcp
+      - 8443:8443/tcp
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/moodle/:/bitnami/moodle:rw
+      - /opt/appdata/moodle/data/:/bitnami/moodledata:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

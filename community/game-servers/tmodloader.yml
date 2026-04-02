@@ -1,0 +1,27 @@
+---
+services:
+  tmodloader:
+    hostname: tmodloader
+    container_name: tmodloader
+    image: jacobsmile/tmodloader1.4:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - TMOD_SHUTDOWN_MESSAGE=Server is shutting down NOW!
+      - TMOD_AUTOSAVE_INTERVAL=10
+      - TMOD_PASS=docker
+      - TMOD_MAXPLAYERS=8
+      - TMOD_USECONFIGFILE=No
+    ports:
+      - 7777:7777/tcp
+    networks:
+      - proxy
+    volumes:
+      - :/data:rw
+      - :/terraria/terraria-server/serverconfig.txt:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

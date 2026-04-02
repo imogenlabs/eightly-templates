@@ -1,0 +1,23 @@
+---
+services:
+  nominatim:
+    hostname: nominatim
+    container_name: nominatim
+    image: mediagis/nominatim:4.5
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - PBF_URL=https://download.geofabrik.de/north-america/us-latest.osm.pbf
+      - REPLICATION_URL=https://download.geofabrik.de/north-america/us-updates/
+    ports:
+      - 8080:8080/tcp
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/nominatim/data:/var/lib/postgresql/16/main:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

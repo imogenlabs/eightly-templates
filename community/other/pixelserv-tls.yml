@@ -1,0 +1,22 @@
+---
+services:
+  pixelserv-tls:
+    hostname: pixelserv-tls
+    container_name: pixelserv-tls
+    image: imthai/pixelserv-tls
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+    ports:
+      - 80:80/tcp
+      - 443:443/tcp
+    networks:
+      - proxy
+    volumes:
+      - :/var/cache/pixelserv:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

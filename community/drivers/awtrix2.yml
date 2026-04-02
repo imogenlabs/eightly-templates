@@ -1,0 +1,17 @@
+---
+services:
+  awtrix2:
+    hostname: awtrix2
+    container_name: awtrix2
+    image: whyet/awtrix2
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=Asia/Shanghai
+      - JAVA_TOOL_OPTIONS=-Duser.language=en -Duser.country=US
+      - AUTOUPDATE=true
+      - AWTRIX_BETA=true
+    network_mode: host
+    volumes:
+      - /opt/appdata/awtrix2:/data:rw

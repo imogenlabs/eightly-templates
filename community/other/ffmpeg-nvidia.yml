@@ -1,0 +1,17 @@
+---
+services:
+  ffmpeg-nvidia:
+    hostname: ffmpeg-nvidia
+    container_name: ffmpeg-nvidia
+    image: jrottenberg/ffmpeg:4.2-nvidia
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+    networks:
+      - proxy
+networks:
+  proxy:
+    driver: bridge
+    external: true

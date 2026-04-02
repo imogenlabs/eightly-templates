@@ -1,0 +1,21 @@
+---
+services:
+  redisinsight:
+    hostname: redisinsight
+    container_name: redisinsight
+    image: redis/redisinsight:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+    ports:
+      - 5540:5540/tcp
+    networks:
+      - proxy
+    volumes:
+      - :/data:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

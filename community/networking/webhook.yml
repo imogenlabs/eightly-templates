@@ -1,0 +1,21 @@
+---
+services:
+  webhook:
+    hostname: webhook
+    container_name: webhook
+    image: almir/webhook:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+    ports:
+      - 9000:9000/tcp
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/webhook:/etc/webhook:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

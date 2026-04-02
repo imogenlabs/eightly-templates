@@ -1,0 +1,22 @@
+---
+services:
+  redis:
+    hostname: redis
+    container_name: redis
+    image: bitnamisecure/redis:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - ALLOW_EMPTY_PASSWORD=yes|no
+    ports:
+      - 6379:6379/tcp
+    networks:
+      - proxy
+    volumes:
+      - :/bitnami/redis:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

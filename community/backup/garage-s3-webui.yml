@@ -1,0 +1,20 @@
+---
+services:
+  garage-s3-webui:
+    hostname: garage-s3-webui
+    container_name: garage-s3-webui
+    image: khairul169/garage-webui:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - API_ADMIN_KEY=change_this_to_an_hard_one
+    ports:
+      - 3909:3909/tcp
+    networks:
+      - proxy
+networks:
+  proxy:
+    driver: bridge
+    external: true

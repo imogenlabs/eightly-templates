@@ -1,0 +1,19 @@
+---
+services:
+  youtube-transcript-to-article:
+    hostname: youtube-transcript-to-article
+    container_name: youtube-transcript-to-article
+    image: patrickstigler/youtube-transcript-to-article
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+    ports:
+      - 5000:5000/tcp
+    networks:
+      - proxy
+networks:
+  proxy:
+    driver: bridge
+    external: true

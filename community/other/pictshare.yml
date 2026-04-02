@@ -1,0 +1,22 @@
+---
+services:
+  pictshare:
+    hostname: pictshare
+    container_name: pictshare
+    image: hascheksolutions/pictshare
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - MAX_UPLOAD_SIZE=50
+    ports:
+      - 80:80/tcp
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/pictshare:/var/www/data:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

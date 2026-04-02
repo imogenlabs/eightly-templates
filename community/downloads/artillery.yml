@@ -1,0 +1,23 @@
+---
+services:
+  artillery:
+    hostname: artillery
+    container_name: artillery
+    image: obviousviking/artillery
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+    ports:
+      - 8088:80/tcp
+    networks:
+      - proxy
+    volumes:
+      - :/config:rw
+      - :/downloads:rw
+      - :/tasks:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

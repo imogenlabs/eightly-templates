@@ -1,0 +1,20 @@
+---
+services:
+  immich-public-proxy:
+    hostname: immich-public-proxy
+    container_name: immich-public-proxy
+    image: alangrainger/immich-public-proxy:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - IMMICH_URL=http://immich-ip-address:8080
+    ports:
+      - 3005:3000/tcp
+    networks:
+      - proxy
+networks:
+  proxy:
+    driver: bridge
+    external: true

@@ -1,0 +1,21 @@
+---
+services:
+  octofree:
+    hostname: octofree
+    container_name: octofree
+    image: ghcr.io/dopeytree/octofree:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - TEST_MODE=false
+      - SINGLE_RUN=false
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/octofree:/data:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

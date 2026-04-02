@@ -1,0 +1,24 @@
+---
+services:
+  tubesync:
+    hostname: tubesync
+    container_name: tubesync
+    image: ghcr.io/meeb/tubesync:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - TUBESYNC_WORKERS=2
+      - TUBESYNC_DEBUG=False|True
+    ports:
+      - 4848:4848/tcp
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/tubesync:/config:rw
+      - :/downloads:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

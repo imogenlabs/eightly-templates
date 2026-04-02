@@ -1,0 +1,23 @@
+---
+services:
+  funkwhale-all-in-one:
+    hostname: funkwhale-all-in-one
+    container_name: funkwhale-all-in-one
+    image: funkwhale/all-in-one:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - NESTED_PROXY=0
+    ports:
+      - 80:80/tcp
+    networks:
+      - proxy
+    volumes:
+      - :/music:ro
+      - :/data:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

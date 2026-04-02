@@ -1,0 +1,27 @@
+---
+services:
+  win98-inabox:
+    hostname: win98-inabox
+    container_name: win98-inabox
+    image: spaceinvaderone/win98_inabox:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - vm_name=RetroNAS
+      - TYPE=WIN98-KernelEX|WIN98-Normal
+      - RUNTYPE=Fix-xml|Backup-then-Install
+      - START_VM=Yes|No
+    networks:
+      - proxy
+    volumes:
+      - /mnt/domains/:/vm_location:rw
+      - /var/run/libvirt:/var/run/libvirt:rw
+      - /tmp:/tmp:rw
+      - /usr/local/emhttp/plugins/dynamix.vm.manager/templates/images/:/unraid_vm_icons:rw
+    privileged: true
+networks:
+  proxy:
+    driver: bridge
+    external: true

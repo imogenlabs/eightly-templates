@@ -1,0 +1,22 @@
+---
+services:
+  kapacitor:
+    hostname: kapacitor
+    container_name: kapacitor
+    image: kapacitor
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+    ports:
+      - 9092:9092/tcp
+    networks:
+      - proxy
+    volumes:
+      - :/var/lib/kapacitor:rw
+      - :/etc/kapacitor/kapacitor.conf:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

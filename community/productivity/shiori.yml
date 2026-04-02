@@ -1,0 +1,22 @@
+---
+services:
+  shiori:
+    hostname: shiori
+    container_name: shiori
+    image: ghcr.io/go-shiori/shiori
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - SHIORI_MYSQL_NAME=shiori
+    ports:
+      - 8080:8080/tcp
+    networks:
+      - proxy
+    volumes:
+      - /mnt/cacte/appdata/shirori/:/shiori:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

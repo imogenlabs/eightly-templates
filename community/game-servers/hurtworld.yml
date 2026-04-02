@@ -1,0 +1,23 @@
+---
+services:
+  hurtworld:
+    hostname: hurtworld
+    container_name: hurtworld
+    image: ghcr.io/ich777/steamcmd:hurtworld
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+    ports:
+      - 12871:12871/udp
+      - 12881:12881/udp
+    networks:
+      - proxy
+    volumes:
+      - :/serverdata/steamcmd:rw
+      - :/serverdata/serverfiles:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

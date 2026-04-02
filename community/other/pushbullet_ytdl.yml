@@ -1,0 +1,19 @@
+---
+services:
+  pushbullet-ytdl:
+    hostname: pushbullet-ytdl
+    container_name: pushbullet-ytdl
+    image: ghcr.io/steveharsant/pushbullet_ytdl:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - PUSHBULLET_DEVICE_NICKNAME=Unraid
+      - SLEEP_TIME=60
+    networks:
+      - proxy
+networks:
+  proxy:
+    driver: bridge
+    external: true

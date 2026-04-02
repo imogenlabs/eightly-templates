@@ -1,0 +1,22 @@
+---
+services:
+  bitcoind:
+    hostname: bitcoind
+    container_name: bitcoind
+    image: ofawx/bitcoind
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+    ports:
+      - 8333:8333/tcp
+      - 8332:8332/tcp
+    networks:
+      - proxy
+    volumes:
+      - /mnt/bitcoin/:/root/.bitcoin/:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

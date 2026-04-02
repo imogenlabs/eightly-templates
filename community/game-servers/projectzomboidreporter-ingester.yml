@@ -1,0 +1,22 @@
+---
+services:
+  projectzomboidreporter-ingester:
+    hostname: projectzomboidreporter-ingester
+    container_name: projectzomboidreporter-ingester
+    image: chrisashtear/zomboid-reporter
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - ZOMBOID_SERVER_NAME=servertest
+      - SQL_HOST=serverip:port
+      - SQL_DATABASE=Zombo
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/ProjectZomboid/Zomboid/:/var/www/html/sv:ro
+networks:
+  proxy:
+    driver: bridge
+    external: true

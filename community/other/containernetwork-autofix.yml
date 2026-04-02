@@ -1,0 +1,24 @@
+---
+services:
+  containernetwork-autofix:
+    hostname: containernetwork-autofix
+    container_name: containernetwork-autofix
+    image: buxxdev/containernetwork-autofix:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - MASTER_CONTAINER=GluetunVPN|OpenVPN-Client|WireGuard|NordVPN|binhex-delugevpn|binhex-qbittorrentvpn
+      - RESTART_WAIT_TIME=15
+      - MAX_LOG_LINES=1000
+      - MAX_RETRIES=10
+      - RETRY_DELAY=10
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/containernetwork-autofix:/var/log:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

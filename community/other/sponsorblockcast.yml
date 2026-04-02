@@ -1,0 +1,16 @@
+---
+services:
+  sponsorblockcast:
+    hostname: sponsorblockcast
+    container_name: sponsorblockcast
+    image: ghcr.io/nichobi/sponsorblockcast:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - SBCPOLLINTERVAL=1
+      - SBCSCANINTERVAL=300
+      - SBCCATEGORIES=sponsor
+      - SBCYOUTUBEAPIKEY=Your Youtube API Key
+    network_mode: host

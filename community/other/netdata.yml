@@ -1,0 +1,26 @@
+---
+services:
+  netdata:
+    hostname: netdata
+    container_name: netdata
+    image: netdata/netdata
+    restart: unless-stopped
+    environment:
+      - PGID=281
+      - PUID=1000
+      - TZ=UTC
+      - DO_NOT_TRACK=0
+    network_mode: host
+    volumes:
+      - /etc/passwd:/host/etc/passwd:ro
+      - /etc/group:/host/etc/group:ro
+      - /etc/localtime:/etc/localtime:ro
+      - /proc:/host/proc:ro
+      - /host/sys:/host/sys:ro
+      - /etc/os-release:/host/etc/os-release:ro
+      - /var/log:/host/var/log:ro
+      - /var/run/docker.sock:/var/run/docker.sock:ro
+      - /run/dbus:/run/dbus:ro
+      - :/etc/netdata:rw
+      - :/var/lib/netdata:rw
+      - :/var/cache/netdata:rw

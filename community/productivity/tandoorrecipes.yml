@@ -1,0 +1,33 @@
+---
+services:
+  tandoorrecipes:
+    hostname: tandoorrecipes
+    container_name: tandoorrecipes
+    image: vabene1111/recipes
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - TIMEZONE=America/New_York
+      - DB_ENGINE=django.db.backends.sqlite3
+      - ALLOWED_HOSTS=*
+      - COMMENT_PREF_DEFAULT=1
+      - SHOPPING_MIN_AUTOSYNC_INTERVAL=5
+      - DEBUG=0
+      - GUNICORN_MEDIA=1
+      - POSTGRES_PORT=5432
+      - POSTGRES_DB=/data/recipes.db
+      - GUNICORN_THREADS=1
+      - GUNICORN_WORKERS=1
+    ports:
+      - 8154:80/tcp
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/recipes/data:/data:rw
+      - /opt/appdata/recipes/media:/opt/recipes/mediafiles/:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

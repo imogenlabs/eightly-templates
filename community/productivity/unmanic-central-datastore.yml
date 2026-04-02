@@ -1,0 +1,26 @@
+---
+services:
+  unmanic-central-datastore:
+    hostname: unmanic-central-datastore
+    container_name: unmanic-central-datastore
+    image: ghcr.io/unmanic/unmanic-central-datastore:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - UNMANIC_CENTRAL_POSTGRES_USERNAME=postgres
+      - UNMANIC_CENTRAL_POSTGRES_HOST=postgres
+      - UNMANIC_CENTRAL_POSTGRES_DB=unmanic
+      - UNMANIC_CENTRAL_NAME=Unmanic Central DB
+      - UNMANIC_CENTRAL_PATH_PREFIX=/unmanic
+    ports:
+      - 8889:8889/tcp
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/unmanic-central-datastore:/config:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

@@ -1,0 +1,21 @@
+---
+services:
+  scoutarr:
+    hostname: scoutarr
+    container_name: scoutarr
+    image: ghcr.io/sufxgit/scoutarr:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+    ports:
+      - 5839:5839/tcp
+    networks:
+      - proxy
+    volumes:
+      - :/app/config:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

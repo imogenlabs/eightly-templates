@@ -1,0 +1,20 @@
+---
+services:
+  immich-cli:
+    hostname: immich-cli
+    container_name: immich-cli
+    image: ghcr.io/immich-app/immich-cli:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - IMMICH_INSTANCE_URL=http://immich/api
+    networks:
+      - proxy
+    volumes:
+      - :/import:ro
+networks:
+  proxy:
+    driver: bridge
+    external: true

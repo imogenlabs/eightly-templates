@@ -1,0 +1,31 @@
+---
+services:
+  automatisch-gui:
+    hostname: automatisch-gui
+    container_name: automatisch-gui
+    image: automatischio/automatisch:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - WEB_APP_URL=http://localhost:3000
+      - REDIS_HOST=localhost
+      - REDIS_PORT=6379
+      - POSTGRES_HOST=localhost
+      - POSTGRES_PORT=5432
+      - POSTGRES_DATABASE=automatisch
+      - HOST=localhost
+      - PORT=3000
+      - PROTOCOL=http
+      - APP_ENV=production
+    ports:
+      - 3000:3000/tcp
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/automatisch/storage:/automatisch/storage:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

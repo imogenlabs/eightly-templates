@@ -1,0 +1,22 @@
+---
+services:
+  nyuu:
+    hostname: nyuu
+    container_name: nyuu
+    image: ghcr.io/xompage/nyuu
+    restart: unless-stopped
+    environment:
+      - PGID=100
+      - PUID=99
+      - TZ=UTC
+      - UMASK=022
+    networks:
+      - proxy
+    volumes:
+      - :/config:rw
+      - :/output:rw
+      - :/storage:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

@@ -1,0 +1,22 @@
+---
+services:
+  jump:
+    hostname: jump
+    container_name: jump
+    image: daledavies/jump
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+    ports:
+      - 8123:8080/tcp
+    networks:
+      - proxy
+    volumes:
+      - :/backgrounds:rw
+      - :/sites:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

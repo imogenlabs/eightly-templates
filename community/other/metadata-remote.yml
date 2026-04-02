@@ -1,0 +1,21 @@
+---
+services:
+  metadata-remote:
+    hostname: metadata-remote
+    container_name: metadata-remote
+    image: ghcr.io/wow-signal-dev/metadata-remote:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+    ports:
+      - 8338:8338/tcp
+    networks:
+      - proxy
+    volumes:
+      - :/music:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

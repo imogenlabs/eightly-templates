@@ -1,0 +1,21 @@
+---
+services:
+  fio-tester:
+    hostname: fio-tester
+    container_name: fio-tester
+    image: mayadata/fio
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+    networks:
+      - proxy
+    volumes:
+      - :/mnt:rw
+      - :/fio:rw
+    privileged: true
+networks:
+  proxy:
+    driver: bridge
+    external: true

@@ -1,0 +1,21 @@
+---
+services:
+  postgresql18:
+    hostname: postgresql18
+    container_name: postgresql18
+    image: postgres:18
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+    ports:
+      - 5432:5432/tcp
+    networks:
+      - proxy
+    volumes:
+      - /mnt/cache/appdata/postgresql18:/var/lib/postgresql/data:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

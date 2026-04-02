@@ -1,0 +1,24 @@
+---
+services:
+  minecraftbasicserver:
+    hostname: minecraftbasicserver
+    container_name: minecraftbasicserver
+    image: ghcr.io/ich777/minecraftbasicserver
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - ACCEPT_EULA=false
+    ports:
+      - 25565:25565/tcp
+      - 25575:25575/tcp
+      - 8080:8080/tcp
+    networks:
+      - proxy
+    volumes:
+      - :/serverdata/serverfiles:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

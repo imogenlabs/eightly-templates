@@ -1,0 +1,22 @@
+---
+services:
+  intel-ipex-llm-ollama:
+    hostname: intel-ipex-llm-ollama
+    container_name: intel-ipex-llm-ollama
+    image: ghcr.io/justjoseorg/ollama-intel-gpu:main
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - OLLAMA_HOST:=0.0.0.0
+    ports:
+      - 11434:11434/tcp
+    networks:
+      - proxy
+    volumes:
+      - :/root/.ollama:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

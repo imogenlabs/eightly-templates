@@ -1,0 +1,26 @@
+---
+services:
+  arksurvivalevolved:
+    hostname: arksurvivalevolved
+    container_name: arksurvivalevolved
+    image: ghcr.io/mainfrezzer/ase-docker
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - MAP=TheIsland
+    ports:
+      - 7777:7777/udp
+      - 7778:7778/udp
+      - 27015:27015/udp
+      - 27020:27020/tcp
+    networks:
+      - proxy
+    volumes:
+      - :/serverdata/steamcmd:rw
+      - :/serverdata/serverfiles:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

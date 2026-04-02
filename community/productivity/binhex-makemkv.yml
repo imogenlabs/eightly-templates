@@ -1,0 +1,30 @@
+---
+services:
+  binhex-makemkv:
+    hostname: binhex-makemkv
+    container_name: binhex-makemkv
+    image: ghcr.io/binhex/arch-makemkv
+    restart: unless-stopped
+    environment:
+      - PGID=100
+      - PUID=99
+      - TZ=UTC
+      - WEBPAGE_TITLE=MakeMKV
+      - ENABLE_STARTUP_SCRIPTS=no|yes
+      - WEBUI_PORT=6080
+      - ENABLE_HEALTHCHECK=yes|no
+      - HEALTHCHECK_HOSTNAME=google.com
+      - UMASK=000
+    ports:
+      - 5900:5900/tcp
+      - 6080:6080/tcp
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/makemkv:/config:rw
+      - :/data:rw
+      - /mnt/user:/media:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

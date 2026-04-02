@@ -1,0 +1,20 @@
+---
+services:
+  ddclient:
+    hostname: ddclient
+    container_name: ddclient
+    image: lscr.io/linuxserver/ddclient
+    restart: unless-stopped
+    environment:
+      - PGID=100
+      - PUID=99
+      - TZ=UTC
+      - UMASK=022
+    networks:
+      - proxy
+    volumes:
+      - :/config:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

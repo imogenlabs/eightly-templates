@@ -1,0 +1,25 @@
+---
+services:
+  fileflows:
+    hostname: fileflows
+    container_name: fileflows
+    image: revenz/fileflows:stable
+    restart: unless-stopped
+    environment:
+      - PGID=100
+      - PUID=99
+      - TZ=Pacific/Auckland
+      - NVIDIA_VISIBLE_DEVICES=all
+    ports:
+      - 5000:5000/tcp
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/fileflows/data:/app/Data:rw
+      - /opt/appdata/fileflows/logs:/app/Logs:rw
+      - /mnt/cache/temp/fileflows:/temp:rw
+      - /mnt/user:/media/:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

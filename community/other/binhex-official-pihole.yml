@@ -1,0 +1,26 @@
+---
+services:
+  binhex-official-pihole:
+    hostname: binhex-official-pihole
+    container_name: binhex-official-pihole
+    image: pihole/pihole
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - DNSMASQ_LISTENING=all
+    ports:
+      - 8155:80/tcp
+      - 53:53/tcp
+      - 53:53/udp
+      - 67:67/udp
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/official-pihole/pihole:/etc/pihole:rw
+      - /opt/appdata/official-pihole/pihole/dnsmasq:/etc/dnsmasq.d:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

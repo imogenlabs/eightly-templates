@@ -1,0 +1,21 @@
+---
+services:
+  shimmie2:
+    hostname: shimmie2
+    container_name: shimmie2
+    image: shish2k/shimmie2:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+    ports:
+      - 8000:8000/tcp
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/shimmie2:/app/data:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

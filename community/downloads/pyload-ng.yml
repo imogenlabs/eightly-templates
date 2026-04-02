@@ -1,0 +1,24 @@
+---
+services:
+  pyload-ng:
+    hostname: pyload-ng
+    container_name: pyload-ng
+    image: lscr.io/linuxserver/pyload-ng
+    restart: unless-stopped
+    environment:
+      - PGID=100
+      - PUID=99
+      - TZ=UTC
+      - UMASK=022
+    ports:
+      - 8000:8000/tcp
+      - 9666:9666/tcp
+    networks:
+      - proxy
+    volumes:
+      - :/config:rw
+      - :/downloads:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

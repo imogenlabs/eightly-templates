@@ -1,0 +1,23 @@
+---
+services:
+  superstreamer-stitcher:
+    hostname: superstreamer-stitcher
+    container_name: superstreamer-stitcher
+    image: superstreamerapp/stitcher:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - REDIS_URI=redis://localhost:6379
+      - PUBLIC_API_ENDPOINT=http://localhost:520001
+      - PUBLIC_STITCHER_ENDPOINT=http://localhost:52002
+      - PORT=52002
+    ports:
+      - 52002:52002/tcp
+    networks:
+      - proxy
+networks:
+  proxy:
+    driver: bridge
+    external: true

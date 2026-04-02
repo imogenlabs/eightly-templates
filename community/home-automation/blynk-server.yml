@@ -1,0 +1,24 @@
+---
+services:
+  blynk-server:
+    hostname: blynk-server
+    container_name: blynk-server
+    image: mpherg/blynk-server:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+    ports:
+      - 8080:8080/tcp
+      - 9443:9443/tcp
+      - 8440:8440/tcp
+    networks:
+      - proxy
+    volumes:
+      - :/data:rw
+      - :/config:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

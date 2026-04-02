@@ -1,0 +1,25 @@
+---
+services:
+  docker-github-actions-runner:
+    hostname: docker-github-actions-runner
+    container_name: docker-github-actions-runner
+    image: myoung34/github-runner:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - REPO_URL=https://github.com/example/repo
+      - RUNNER_SCOPE=repo
+      - RUNNER_WORKDIR=/
+      - CONFIGURED_ACTIONS_RUNNER_FILES_DIR=/runner/persistent_files
+    networks:
+      - proxy
+    volumes:
+      - /tmp/runner:/tmp/runner:rw
+      - /opt/appdata/github_runner/persistent_files:/runner/persistent_files:rw
+      - /var/run/docker.sock:/var/run/docker.sock:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

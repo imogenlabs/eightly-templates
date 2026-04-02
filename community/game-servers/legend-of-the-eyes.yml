@@ -1,0 +1,24 @@
+---
+services:
+  legend-of-the-eyes:
+    hostname: legend-of-the-eyes
+    container_name: legend-of-the-eyes
+    image: goobaroo/legendoftheeyes:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - EULA=false
+      - JVM_OPTS=-Xms4096m -Xmx6144m
+      - LEVEL=world
+    ports:
+      - 25565:25565/tcp
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/legendoftheeyes/:/data:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

@@ -1,0 +1,26 @@
+---
+services:
+  munkireport:
+    hostname: munkireport
+    container_name: munkireport
+    image: ghcr.io/munkireport/munkireport-php:latest
+    restart: unless-stopped
+    environment:
+      - PGID=100
+      - PUID=99
+      - TZ=UTC
+      - AUTH_METHODS=NOAUTH
+      - MODULES=disk_report,munkireport,displays_info,network
+      - UMASK=022
+    ports:
+      - 8181:80/tcp
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/MunkiReport/db:/var/munkireport/app/db:rw
+      - /opt/appdata/MunkiReport/users:/var/munkireport/local/users:rw
+      - /opt/appdata/MunkiReport/config/php_custom.ini:/usr/local/etc/php/conf.d/php_custom.ini:ro
+networks:
+  proxy:
+    driver: bridge
+    external: true

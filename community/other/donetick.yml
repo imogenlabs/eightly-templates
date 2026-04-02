@@ -1,0 +1,23 @@
+---
+services:
+  donetick:
+    hostname: donetick
+    container_name: donetick
+    image: donetick/donetick:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - DT_SQLITE_PATH=/usr/src/app/data/donetick.db
+    ports:
+      - 2021:2021/tcp
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/donetick/config:/config:rw
+      - /opt/appdata/donetick/database:/usr/src/app/data:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

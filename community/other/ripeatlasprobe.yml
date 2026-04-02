@@ -1,0 +1,21 @@
+---
+services:
+  ripeatlasprobe:
+    hostname: ripeatlasprobe
+    container_name: ripeatlasprobe
+    image: jamesits/ripe-atlas:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - RXTXRPT=yes
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/atlas-probe/etc:/var/atlas-probe/etc:rw
+      - /opt/appdata/atlas-probe/status:/var/atlas-probe/status:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

@@ -1,0 +1,25 @@
+---
+services:
+  databasement:
+    hostname: databasement
+    container_name: databasement
+    image: davidcrty/databasement:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - DB_CONNECTION=sqlite
+      - DB_DATABASE=/data/database.sqlite
+      - ENABLE_QUEUE_WORKER=True
+      - TRUSTED_PROXIES=*
+    ports:
+      - 2226:2226/tcp
+    networks:
+      - proxy
+    volumes:
+      - :/data:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

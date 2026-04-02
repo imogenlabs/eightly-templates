@@ -1,0 +1,21 @@
+---
+services:
+  locust:
+    hostname: locust
+    container_name: locust
+    image: locustio/locust
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+    ports:
+      - 8089:8089/tcp
+    networks:
+      - proxy
+    volumes:
+      - :/mnt/locust:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

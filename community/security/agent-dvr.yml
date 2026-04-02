@@ -1,0 +1,25 @@
+---
+services:
+  agent-dvr:
+    hostname: agent-dvr
+    container_name: agent-dvr
+    image: doitandbedone/ispyagentdvr
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+    ports:
+      - 8090:8090/tcp
+      - 3478:3478/udp
+      - 50000:50000/tcp
+    networks:
+      - proxy
+    volumes:
+      - :/agent/Media/XML/:rw
+      - :/agent/Media/WebServerRoot/Media/:rw
+      - :/agent/Commands:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

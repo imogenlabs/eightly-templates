@@ -1,0 +1,24 @@
+---
+services:
+  ftbintegrationbypartsdx:
+    hostname: ftbintegrationbypartsdx
+    container_name: ftbintegrationbypartsdx
+    image: goobaroo/ftbintegration:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - EULA=false
+      - JVM_OPTS=-Xms4096m -Xmx6144m
+      - LEVEL=world
+    ports:
+      - 25565:25565/tcp
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/ftbintegration/:/data:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

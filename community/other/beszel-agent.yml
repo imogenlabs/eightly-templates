@@ -1,0 +1,16 @@
+---
+services:
+  beszel-agent:
+    hostname: beszel-agent
+    container_name: beszel-agent
+    image: henrygd/beszel-agent:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - PORT=45876
+    network_mode: host
+    volumes:
+      - :/extra-filesystems/cache:ro
+      - /var/run/docker.sock:/var/run/docker.sock:ro

@@ -1,0 +1,23 @@
+---
+services:
+  headscale:
+    hostname: headscale
+    container_name: headscale
+    image: headscale/headscale:v0.26.1-debug
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+    ports:
+      - 8085:8085/tcp
+      - 9090:9090/tcp
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/headscale/data:/var/lib/headscale:rw
+      - :/etc/headscale:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

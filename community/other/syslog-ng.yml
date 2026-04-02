@@ -1,0 +1,25 @@
+---
+services:
+  syslog-ng:
+    hostname: syslog-ng
+    container_name: syslog-ng
+    image: lscr.io/linuxserver/syslog-ng
+    restart: unless-stopped
+    environment:
+      - PGID=100
+      - PUID=99
+      - TZ=UTC
+      - UMASK=022
+    ports:
+      - 514:5514/udp
+      - 601:6601/tcp
+      - 6514:6514/tcp
+    networks:
+      - proxy
+    volumes:
+      - :/config:rw
+      - :/var/log:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

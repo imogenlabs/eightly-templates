@@ -1,0 +1,22 @@
+---
+services:
+  akaunting:
+    hostname: akaunting
+    container_name: akaunting
+    image: akaunting/akaunting
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - AKAUNTING_SETUP=true
+      - COMPANY_NAME=personal
+      - LOCALE=US_EN
+    ports:
+      - 80:80/tcp
+    networks:
+      - proxy
+networks:
+  proxy:
+    driver: bridge
+    external: true

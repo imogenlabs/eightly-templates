@@ -1,0 +1,27 @@
+---
+services:
+  scraperr-api:
+    hostname: scraperr-api
+    container_name: scraperr-api
+    image: jpyles0524/scraperr_api:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - LOG_LEVEL=INFO|DEBUG|ERROR
+      - ALGORITHM=HS256
+      - ACCESS_TOKEN_EXPIRE_MINUTES=600
+    ports:
+      - 8000:8000/tcp
+    networks:
+      - proxy
+    volumes:
+      - :/project/app/media:rw
+      - /opt/appdata/scraperr/api_data:/project/app/data:rw
+      - /var/run/docker.sock:/var/run/docker.sock:ro
+    privileged: true
+networks:
+  proxy:
+    driver: bridge
+    external: true

@@ -1,0 +1,21 @@
+---
+services:
+  mqttwarn:
+    hostname: mqttwarn
+    container_name: mqttwarn
+    image: ghcr.io/mqtt-tools/mqttwarn-full:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - MQTTWARNINI=/etc/mqttwarn/mqttwarn.ini
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/mqttwarn/config:/etc/mqttwarn:rw
+      - /etc/localtime:/etc/localtime:ro
+networks:
+  proxy:
+    driver: bridge
+    external: true

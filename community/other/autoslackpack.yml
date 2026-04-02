@@ -1,0 +1,21 @@
+---
+services:
+  autoslackpack:
+    hostname: autoslackpack
+    container_name: autoslackpack
+    image: spaceinvaderone/auto_slack_pack:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - AUTOBUILD=yes|no
+    networks:
+      - proxy
+    volumes:
+      - :/app:rw
+      - :/tmp:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

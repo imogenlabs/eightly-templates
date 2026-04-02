@@ -1,0 +1,30 @@
+---
+services:
+  koillection:
+    hostname: koillection
+    container_name: koillection
+    image: koillection/koillection
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - PHP_TZ=America/Detroit
+      - DB_DRIVER=pdo_pgsql
+      - DB_NAME=koillection
+      - DB_PORT=5432
+      - DB_USER=koillection
+      - DB_PASSWORD=password
+      - DB_VERSION=14.4
+      - APP_DEBUG=0
+    ports:
+      - 8737:80/tcp
+    networks:
+      - proxy
+    volumes:
+      - :/conf:rw
+      - :/uploads:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

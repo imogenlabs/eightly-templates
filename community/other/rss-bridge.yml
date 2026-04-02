@@ -1,0 +1,21 @@
+---
+services:
+  rss-bridge:
+    hostname: rss-bridge
+    container_name: rss-bridge
+    image: rssbridge/rss-bridge
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+    ports:
+      - 80:80/tcp
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/rss-bridge/whitelist.txt:/app/whitelist.txt:ro
+networks:
+  proxy:
+    driver: bridge
+    external: true

@@ -1,0 +1,36 @@
+---
+services:
+  vm-babysitter:
+    hostname: vm-babysitter
+    container_name: vm-babysitter
+    image: ghcr.io/staffwerke/vm-babysitter
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - MAX_BACKUPS_PER_CHAIN=30
+      - BACKUP_SCHEDULE=@daily
+      - LOCAL_BACKUP_CHAINS_TO_KEEP=1
+      - UNRAID_NOTIFY_HOST=localhost
+      - RSYNC_BACKUP_CHAINS_TO_KEEP=2
+      - VM_WAIT_TIME=60
+      - RSYNC_ARGS=-a
+      - SSH_OPTIONS=-q -o IdentityFile=/private/hostname.key -o BatchMode=yes -o StrictHostKeyChecking=no -o ConnectTimeout=10
+      - LOCAL_BACKUP_PATH=/backups
+      - LOGFILE_PATH=/logs/vm-babysitter.log
+      - SCHEDULE_LOGFILE_PATH=/logs/scheduled-tasks.log
+      - LOGROTATE_CONFIG_PATH=/tmp/logrotate.d/vm-babysitter
+      - LOGROTATE_SCHEDULE=@daily
+      - LOGROTATE_SETTINGS=compress\n  copytruncate\n  daily\n  dateext\n  dateformat .%Y-%m-%d.%H:%M:%S\n  missingok\n  notifempty\n  rotate 30
+    network_mode: host
+    volumes:
+      - /mnt/backups/domains:/backups:rw
+      - /opt/appdata/vm-babysitter/hostname.key:/private/hostname.key:ro
+      - /mnt/domains:/mnt/user/domains:rw
+      - /opt/appdata/vm-babysitter/logs:/logs:rw
+      - /var/tmp:/var/tmp:rw
+      - /run/libvirt:/run/libvirt:rw
+      - /run/lock:/run/lock:rw
+      - /etc/libvirt/qemu/nvram:/etc/libvirt/qemu/nvram:rw
+      - /usr/share/qemu/ovmf-x64:/usr/share/qemu/ovmf-x64:ro

@@ -1,0 +1,15 @@
+---
+services:
+  govee2mqtt:
+    hostname: govee2mqtt
+    container_name: govee2mqtt
+    image: ghcr.io/wez/govee2mqtt:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - GOVEE_MQTT_PORT=1883
+      - GOVEE_TEMPERATURE_SCALE=C|F
+      - RUST_LOG_STYLE=always
+    network_mode: host

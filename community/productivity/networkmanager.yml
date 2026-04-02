@@ -1,0 +1,24 @@
+---
+services:
+  networkmanager:
+    hostname: networkmanager
+    container_name: networkmanager
+    image: sander0542/network-manager
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - DB_HOST=127.0.0.1
+      - DB_PORT=3306
+      - DB_USERNAME=root
+      - DB_DATABASE=network_manager
+      - OCTANE_HTTPS=false|true
+    ports:
+      - 9000:9000/tcp
+    networks:
+      - proxy
+networks:
+  proxy:
+    driver: bridge
+    external: true

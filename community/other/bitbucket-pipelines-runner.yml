@@ -1,0 +1,24 @@
+---
+services:
+  bitbucket-pipelines-runner:
+    hostname: bitbucket-pipelines-runner
+    container_name: bitbucket-pipelines-runner
+    image: docker-public.packages.atlassian.com/sox/atlassian/bitbucket-pipelines-runner:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - RUNNER_NAME=unraid-runner-1
+      - RUNNER_LABELS=unraid,linux.docker
+      - WORKING_DIRECTORY=/runner
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/bitbucket-runner:/runner:rw
+      - /var/run/docker.sock:/var/run/docker.sock:rw
+      - /var/lib/docker/containers:/var/lib/docker/containers:ro
+networks:
+  proxy:
+    driver: bridge
+    external: true

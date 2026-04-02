@@ -1,0 +1,19 @@
+---
+services:
+  headscale-admin:
+    hostname: headscale-admin
+    container_name: headscale-admin
+    image: goodieshq/headscale-admin:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+    ports:
+      - 80:80/tcp
+    networks:
+      - proxy
+networks:
+  proxy:
+    driver: bridge
+    external: true

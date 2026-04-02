@@ -1,0 +1,21 @@
+---
+services:
+  tautulli2discord:
+    hostname: tautulli2discord
+    container_name: tautulli2discord
+    image: ghcr.io/fscorrupt/docker-tautulli2discord
+    restart: unless-stopped
+    environment:
+      - PGID=100
+      - PUID=099
+      - TZ=UTC
+      - UMASK=002
+      - TERM=xterm
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/tautulli2discord/config:/config:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

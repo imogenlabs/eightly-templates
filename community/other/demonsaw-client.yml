@@ -1,0 +1,17 @@
+---
+services:
+  demonsaw-client:
+    hostname: demonsaw-client
+    container_name: demonsaw-client
+    image: bashninja/demonsaw-client
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+    networks:
+      - proxy
+networks:
+  proxy:
+    driver: bridge
+    external: true

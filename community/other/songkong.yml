@@ -1,0 +1,22 @@
+---
+services:
+  songkong:
+    hostname: songkong
+    container_name: songkong
+    image: songkong/songkong
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+    ports:
+      - 4567:4567/tcp
+    networks:
+      - proxy
+    volumes:
+      - :/music:rw
+      - :/songkong:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

@@ -1,0 +1,26 @@
+---
+services:
+  machinaris-shibgreen-harvester:
+    hostname: machinaris-shibgreen-harvester
+    container_name: machinaris-shibgreen-harvester
+    image: ghcr.io/guydavis/machinaris-shibgreen
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - plots_dir=/plots1
+      - farmer_port=18974
+      - mode=harvester
+      - blockchains=shibgreen
+    ports:
+      - 8939:8939/tcp
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/machinaris-shibgreen:/root/.chia:rw
+      - :/plots1:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

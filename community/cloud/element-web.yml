@@ -1,0 +1,21 @@
+---
+services:
+  element-web:
+    hostname: element-web
+    container_name: element-web
+    image: vectorim/element-web:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+    ports:
+      - 80:80/tcp
+    networks:
+      - proxy
+    volumes:
+      - :/app/config.json:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

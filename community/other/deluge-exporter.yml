@@ -1,0 +1,20 @@
+---
+services:
+  deluge-exporter:
+    hostname: deluge-exporter
+    container_name: deluge-exporter
+    image: ngosang/deluge-exporter
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - LOG_LEVEL=INFO
+    ports:
+      - 8011:8011/tcp
+    networks:
+      - proxy
+networks:
+  proxy:
+    driver: bridge
+    external: true

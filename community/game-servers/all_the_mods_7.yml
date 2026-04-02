@@ -1,0 +1,16 @@
+---
+services:
+  all-the-mods-7:
+    hostname: all-the-mods-7
+    container_name: all-the-mods-7
+    image: ratomas/all_the_mods_7
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - EULA=false
+      - JVM_OPTS=-Xms2048m -Xmx4096m
+    network_mode: host
+    volumes:
+      - /opt/appdata/all_the_mods_7:/data:rw

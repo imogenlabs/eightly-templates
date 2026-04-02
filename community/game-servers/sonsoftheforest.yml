@@ -1,0 +1,24 @@
+---
+services:
+  sonsoftheforest:
+    hostname: sonsoftheforest
+    container_name: sonsoftheforest
+    image: ghcr.io/ich777/steamcmd:sonsoftheforest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+    ports:
+      - 8766:8766/udp
+      - 27016:27016/udp
+      - 9700:9700/udp
+    networks:
+      - proxy
+    volumes:
+      - :/serverdata/steamcmd:rw
+      - :/serverdata/serverfiles:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

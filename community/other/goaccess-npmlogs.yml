@@ -1,0 +1,27 @@
+---
+services:
+  goaccess-npmlogs:
+    hostname: goaccess-npmlogs
+    container_name: goaccess-npmlogs
+    image: xavierh/goaccess-for-nginxproxymanager
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - LOG_TYPE=NPM|NPM+R|NPM+ALL|TRAEFIK
+      - SKIP_ARCHIVED_LOGS=false|true
+      - BASIC_AUTH=true|false
+      - BASIC_AUTH_USERNAME=False
+      - BASIC_AUTH_PASSWORD=False
+      - DEBUG=false|true
+    ports:
+      - 7880:7880/tcp
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/:/opt/log:ro
+networks:
+  proxy:
+    driver: bridge
+    external: true

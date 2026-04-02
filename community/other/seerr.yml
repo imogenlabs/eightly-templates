@@ -1,0 +1,24 @@
+---
+services:
+  seerr:
+    hostname: seerr
+    container_name: seerr
+    image: ghcr.io/seerr-team/seerr:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - LOG_LEVEL=debug|info|warn|error
+      - PORT=5055
+    ports:
+      - 5055:5055/tcp
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/seerr:/app/config:rw
+      - /opt/appdata/seerr/logs:/app/config/logs:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

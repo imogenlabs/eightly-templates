@@ -1,0 +1,24 @@
+---
+services:
+  transfer-sh:
+    hostname: transfer-sh
+    container_name: transfer-sh
+    image: dutchcoders/transfer.sh:edge
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - PURGE_DAYS=7
+      - PURGE_INTERVAL=6
+      - MAX_UPLOAD_SIZE=10485761
+    ports:
+      - 8080:8080/tcp
+    networks:
+      - proxy
+    volumes:
+      - :/tmp:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

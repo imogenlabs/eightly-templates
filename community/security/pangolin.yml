@@ -1,0 +1,23 @@
+---
+services:
+  pangolin:
+    hostname: pangolin
+    container_name: pangolin
+    image: fosrl/pangolin
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+    ports:
+      - 3002:3002/tcp
+      - 3000:3000/tcp
+      - 3001:3001/tcp
+    networks:
+      - proxy
+    volumes:
+      - :/app/config:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

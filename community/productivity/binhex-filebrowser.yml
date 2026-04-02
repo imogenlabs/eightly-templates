@@ -1,0 +1,29 @@
+---
+services:
+  binhex-filebrowser:
+    hostname: binhex-filebrowser
+    container_name: binhex-filebrowser
+    image: ghcr.io/binhex/arch-filebrowser
+    restart: unless-stopped
+    environment:
+      - PGID=100
+      - PUID=99
+      - TZ=UTC
+      - FILEBROWSER_ROOT=/media
+      - FILEBROWSER_BASEURL=/
+      - ENABLE_TLS=no|yes
+      - ENABLE_AUTHENTICATION=yes|no
+      - ENABLE_HEALTHCHECK=yes|no
+      - HEALTHCHECK_HOSTNAME=google.com
+      - UMASK=000
+    ports:
+      - 8125:8125/tcp
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/filebrowser:/config:rw
+      - /mnt/user:/media:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

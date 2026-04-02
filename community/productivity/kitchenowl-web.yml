@@ -1,0 +1,21 @@
+---
+services:
+  kitchenowl-web:
+    hostname: kitchenowl-web
+    container_name: kitchenowl-web
+    image: tombursch/kitchenowl-web
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - BACK_URL=localhost:5000
+      - JWT_SECRET_KEY=PLEASE_CHANGE_ME
+    ports:
+      - 8123:8080/tcp
+    networks:
+      - proxy
+networks:
+  proxy:
+    driver: bridge
+    external: true

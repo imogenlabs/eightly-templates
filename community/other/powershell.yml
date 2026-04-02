@@ -1,0 +1,19 @@
+---
+services:
+  powershell:
+    hostname: powershell
+    container_name: powershell
+    image: mcr.microsoft.com/powershell:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/powershell/scripts:/scripts:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

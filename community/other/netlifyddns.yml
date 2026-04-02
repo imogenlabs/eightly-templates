@@ -1,0 +1,15 @@
+---
+services:
+  netlifyddns:
+    hostname: netlifyddns
+    container_name: netlifyddns
+    image: daredoes/netlify-ddns:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - NETLIFY_DOMAIN=example.com
+      - NETLIFY_SUBDOMAIN=home
+      - NETLIFY_TTL=3600
+    network_mode: host

@@ -1,0 +1,34 @@
+---
+services:
+  araa:
+    hostname: araa
+    container_name: araa
+    image: temthelem/araa-search:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - SHEBANG=!
+      - DEFAULT_THEME=dark_default|dark_blur
+      - DEFAULT_METHOD=GET
+      - DONATE_URL=https://github.com/sponsors/Extravi
+      - DEFAULT_LANG=english
+      - ENABLE_API=False|True
+      - PIPED_INSTANCE=yt.extravi.dev
+      - PIPED_API=yt.extravi.dev
+      - PIPED_PROXY=yt.extravi.dev
+      - ENABLE_TORRENTS=True|False
+      - TORRENT_SITES=[ 'nyaa', 'torrentgalaxy', 'tpb', 'rutor' ]
+      - TORRENTGALAXY_DOMAIN=torrentgalaxy.to
+      - NYAA_DOMAIN=nyaa.si
+      - APIBAY_DOMAIN=apibay.org
+      - RUTOR_DOMAIN=rutor.info
+    ports:
+      - 8000:8000/tcp
+    networks:
+      - proxy
+networks:
+  proxy:
+    driver: bridge
+    external: true

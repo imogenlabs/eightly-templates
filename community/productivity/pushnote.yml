@@ -1,0 +1,19 @@
+---
+services:
+  pushnote:
+    hostname: pushnote
+    container_name: pushnote
+    image: waffle22/pushnote
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+    ports:
+      - 5555:5000/tcp
+    networks:
+      - proxy
+networks:
+  proxy:
+    driver: bridge
+    external: true

@@ -1,0 +1,24 @@
+---
+services:
+  fanbridge:
+    hostname: fanbridge
+    container_name: fanbridge
+    image: ghcr.io/robro92/fanbridge:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+    ports:
+      - 8080:8080/tcp
+    networks:
+      - proxy
+    volumes:
+      - /mnt/maincache/appdata/fanbridge:/config:rw
+      - /var/local/emhttp:/unraid:ro
+      - /dev/ttyACM0:/dev/ttyACM0:rw
+      - /var/local/emhttp/disks.ini:/unraid/disks.ini:ro
+networks:
+  proxy:
+    driver: bridge
+    external: true

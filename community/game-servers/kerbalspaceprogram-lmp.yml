@@ -1,0 +1,21 @@
+---
+services:
+  kerbalspaceprogram-lmp:
+    hostname: kerbalspaceprogram-lmp
+    container_name: kerbalspaceprogram-lmp
+    image: ghcr.io/ich777/lunamultiplayer-ksp
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+    ports:
+      - 8800:8800/udp
+    networks:
+      - proxy
+    volumes:
+      - :/lunamultiplayer:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

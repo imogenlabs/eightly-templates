@@ -1,0 +1,28 @@
+---
+services:
+  cron-alpine:
+    hostname: cron-alpine
+    container_name: cron-alpine
+    image: ghcr.io/2franix/cron-docker:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - SMTP_TLS=on|off
+      - CRON_USER_UID=099
+      - CRON_USER_GID=099
+      - CRON_USER=worker
+      - CRON_USER_HOME=/worker
+      - CRON_ENTRYPOINT_PRE_DIR=/entrypoint.pre.d
+      - CRON_SPEC_FILE=/crontab
+      - CRON_VERBOSITY=8|7|6|5|4|3|2|1|0
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/cron_alpine/crontab:/crontab:rw
+      - /opt/appdata/cron_alpine/pre-run.d:/entrypoint.pre.d:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

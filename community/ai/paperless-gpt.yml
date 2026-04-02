@@ -1,0 +1,38 @@
+---
+services:
+  paperless-gpt:
+    hostname: paperless-gpt
+    container_name: paperless-gpt
+    image: icereed/paperless-gpt:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - PAPERLESS_BASE_URL=http://localhost:8000
+      - MANUAL_TAG=paperless-gpt
+      - AUTO_TAG=paperless-gpt-auto
+      - LLM_LANGUAGE=English
+      - OLLAMA_HOST=http://localhost:11434
+      - OCR_PROVIDER=llm
+      - VISION_LLM_PROVIDER=openai
+      - VISION_LLM_MODEL=gpt-4o
+      - AZURE_DOCAI_MODEL_ID=prebuilt-read
+      - AZURE_DOCAI_TIMEOUT_SECONDS=120
+      - AUTO_OCR_TAG=paperless-gpt-ocr-auto
+      - LOG_LEVEL=info
+      - AUTO_GENERATE_TITLE=true
+      - AUTO_GENERATE_TAGS=true
+      - AUTO_GENERATE_CORRESPONDENTS=true
+      - AUTO_GENERATE_CREATED_DATE=true
+      - OCR_LIMIT_PAGES=5
+    ports:
+      - 8080:8080/tcp
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/paperless-gpt/prompts:/app/prompts:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

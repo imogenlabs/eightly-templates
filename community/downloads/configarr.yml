@@ -1,0 +1,22 @@
+---
+services:
+  configarr:
+    hostname: configarr
+    container_name: configarr
+    image: ghcr.io/raydak-labs/configarr:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/configarr/config:/app/config:rw
+      - /opt/appdata/configarr/repos:/app/repos:rw
+      - /opt/appdata/configarr/cfs:/app/cfs:rw
+      - /opt/appdata/configarr/templates:/app/templates:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

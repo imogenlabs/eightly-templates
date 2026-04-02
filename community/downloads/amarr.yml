@@ -1,0 +1,23 @@
+---
+services:
+  amarr:
+    hostname: amarr
+    container_name: amarr
+    image: vexdev/amarr:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - AMULE_PORT=4712
+    ports:
+      - 8080:8080/tcp
+    networks:
+      - proxy
+    volumes:
+      - :/data/downloads/amule/complete/:rw
+      - :/config:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

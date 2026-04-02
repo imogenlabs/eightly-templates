@@ -1,0 +1,22 @@
+---
+services:
+  isaiah:
+    hostname: isaiah
+    container_name: isaiah
+    image: mosswill/isaiah:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - AUTHENTICATION_SECRET=your-very-long-and-mysterious-secret
+    ports:
+      - 3000:3000/tcp
+    networks:
+      - proxy
+    volumes:
+      - /var/run/docker.sock:/var/run/docker.sock:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

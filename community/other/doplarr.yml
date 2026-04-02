@@ -1,0 +1,27 @@
+---
+services:
+  doplarr:
+    hostname: doplarr
+    container_name: doplarr
+    image: lscr.io/linuxserver/doplarr
+    restart: unless-stopped
+    environment:
+      - PGID=100
+      - PUID=99
+      - TZ=UTC
+      - OVERSEERR__URL=http://localhost:5055
+      - RADARR__URL=http://localhost:7878
+      - SONARR__URL=http://localhost:8989
+      - DISCORD__MAX_RESULTS=25
+      - DISCORD__REQUESTED_MSG_STYLE=:plain
+      - PARTIAL_SEASONS=true
+      - LOG_LEVEL=:info
+      - UMASK=022
+    networks:
+      - proxy
+    volumes:
+      - :/config:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

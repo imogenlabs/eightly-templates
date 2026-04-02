@@ -1,0 +1,23 @@
+---
+services:
+  piwigo:
+    hostname: piwigo
+    container_name: piwigo
+    image: lscr.io/linuxserver/piwigo
+    restart: unless-stopped
+    environment:
+      - PGID=100
+      - PUID=99
+      - TZ=UTC
+      - UMASK=022
+    ports:
+      - 80:80/tcp
+    networks:
+      - proxy
+    volumes:
+      - :/config:rw
+      - :/gallery:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

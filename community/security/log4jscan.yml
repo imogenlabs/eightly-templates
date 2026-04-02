@@ -1,0 +1,19 @@
+---
+services:
+  log4jscan:
+    hostname: log4jscan
+    container_name: log4jscan
+    image: spaceinvaderone/log4j-scan:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+    networks:
+      - proxy
+    volumes:
+      - :/data:ro
+networks:
+  proxy:
+    driver: bridge
+    external: true

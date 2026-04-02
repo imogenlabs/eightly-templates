@@ -1,0 +1,19 @@
+---
+services:
+  internxt-cli:
+    hostname: internxt-cli
+    container_name: internxt-cli
+    image: ne0ark/internxt-cli:main
+    restart: unless-stopped
+    environment:
+      - PGID=100
+      - PUID=99
+      - TZ=UTC
+    ports:
+      - 3005:3005/tcp
+    networks:
+      - proxy
+networks:
+  proxy:
+    driver: bridge
+    external: true

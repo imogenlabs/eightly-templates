@@ -1,0 +1,21 @@
+---
+services:
+  mailrise:
+    hostname: mailrise
+    container_name: mailrise
+    image: yoryan/mailrise
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+    ports:
+      - 8025:8025/tcp
+    networks:
+      - proxy
+    volumes:
+      - :/etc/mailrise:ro
+networks:
+  proxy:
+    driver: bridge
+    external: true

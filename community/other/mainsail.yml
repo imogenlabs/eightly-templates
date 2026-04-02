@@ -1,0 +1,21 @@
+---
+services:
+  mainsail:
+    hostname: mainsail
+    container_name: mainsail
+    image: ghcr.io/mainsail-crew/mainsail
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+    ports:
+      - 80:80/tcp
+    networks:
+      - proxy
+    volumes:
+      - :/usr/share/nginx/html/config.json:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

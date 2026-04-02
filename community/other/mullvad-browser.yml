@@ -1,0 +1,24 @@
+---
+services:
+  mullvad-browser:
+    hostname: mullvad-browser
+    container_name: mullvad-browser
+    image: lscr.io/linuxserver/mullvad-browser
+    restart: unless-stopped
+    environment:
+      - PGID=100
+      - PUID=99
+      - TZ=UTC
+      - LOCAL_NET=192.168.0.0/16
+      - UMASK=022
+    ports:
+      - 3000:3000/tcp
+      - 3001:3001/tcp
+    networks:
+      - proxy
+    volumes:
+      - :/config:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

@@ -1,0 +1,26 @@
+---
+services:
+  ubooquity:
+    hostname: ubooquity
+    container_name: ubooquity
+    image: lscr.io/linuxserver/ubooquity
+    restart: unless-stopped
+    environment:
+      - PGID=100
+      - PUID=99
+      - TZ=UTC
+      - UMASK=022
+    ports:
+      - 2202:2202/tcp
+      - 2203:2203/tcp
+    networks:
+      - proxy
+    volumes:
+      - :/config:rw
+      - :/books:rw
+      - :/comics:rw
+      - :/files:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

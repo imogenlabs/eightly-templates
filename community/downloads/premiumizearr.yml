@@ -1,0 +1,29 @@
+---
+services:
+  premiumizearr:
+    hostname: premiumizearr
+    container_name: premiumizearr
+    image: datpat/premiumizearr
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - GOLANG_VERSION=1.16.15
+      - GOPATH=/go
+      - PREMIUMIZEARR_CONFIG_DIR_PATH=/data
+      - PREMIUMIZEARR_LOGGING_DIR_PATH=/data
+    ports:
+      - 8182:8182/tcp
+    networks:
+      - proxy
+    volumes:
+      - :/data:rw
+      - :/blackhole:rw
+      - :/unzip:rw
+      - :/downloads:rw
+      - :/transfers:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

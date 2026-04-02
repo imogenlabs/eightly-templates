@@ -1,0 +1,19 @@
+---
+services:
+  llmcord:
+    hostname: llmcord
+    container_name: llmcord
+    image: ghcr.io/jakeshirley/llmcord:main
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/llmcord:/config:r
+networks:
+  proxy:
+    driver: bridge
+    external: true

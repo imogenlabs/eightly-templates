@@ -1,0 +1,26 @@
+---
+services:
+  bar-assistant-backend:
+    hostname: bar-assistant-backend
+    container_name: bar-assistant-backend
+    image: barassistant/server:v4
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - APP_URL=http://IP_ADDRESS:8080/bar
+      - MEILISEARCH_HOST=http://IP_ADDRESS:7700
+      - CACHE_DRIVER=file|redis
+      - SESSION_DRIVER=file|redis
+      - REDIS_HOST=localhost
+    ports:
+      - 8080:8080/tcp
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/bar_assistant/data:/var/www/cocktails/storage/bar-assistant:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

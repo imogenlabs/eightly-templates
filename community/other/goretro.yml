@@ -1,0 +1,22 @@
+---
+services:
+  goretro:
+    hostname: goretro
+    container_name: goretro
+    image: lowess/goretro
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+    ports:
+      - 8080:8080/tcp
+    networks:
+      - proxy
+    volumes:
+      - /mnt/data/media/roms:/roms:rw
+      - /opt/appdata/goretro:/config:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

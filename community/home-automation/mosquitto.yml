@@ -1,0 +1,23 @@
+---
+services:
+  mosquitto:
+    hostname: mosquitto
+    container_name: mosquitto
+    image: eclipse-mosquitto:2
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+    ports:
+      - 1883:1883/tcp
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/mosquitto/config/:/mosquitto/config:rw
+      - /opt/appdata/mosquitto/data:/mosquitto/data:rw
+      - /opt/appdata/mosquitto/log:/mosquitto/log:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

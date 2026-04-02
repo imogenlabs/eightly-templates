@@ -1,0 +1,18 @@
+---
+services:
+  external-ip:
+    hostname: external-ip
+    container_name: external-ip
+    image: xavierh/external-ip
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=America/Chicago
+      - DELAY=5m
+    networks:
+      - proxy
+networks:
+  proxy:
+    driver: bridge
+    external: true

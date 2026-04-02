@@ -1,0 +1,23 @@
+---
+services:
+  portainer-be:
+    hostname: portainer-be
+    container_name: portainer-be
+    image: portainer/portainer-ee
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+    ports:
+      - 9000:9000/tcp
+      - 8000:8000/tcp
+    networks:
+      - proxy
+    volumes:
+      - :/var/run/docker.sock:rw
+      - :/data:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

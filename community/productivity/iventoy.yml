@@ -1,0 +1,27 @@
+---
+services:
+  iventoy:
+    hostname: iventoy
+    container_name: iventoy
+    image: devzwf/iventoy:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+    ports:
+      - 69:69/udp
+      - 26000:26000/tcp
+      - 16000:16000/tcp
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/iventoy/config:/app/data:rw
+      - :/app/iso:rw
+      - /opt/appdata/iventoy/log:/app/log:rw
+      - /opt/appdata/iventoy/user:/app/user:rw
+    privileged: true
+networks:
+  proxy:
+    driver: bridge
+    external: true

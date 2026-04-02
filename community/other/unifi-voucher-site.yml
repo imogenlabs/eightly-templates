@@ -1,0 +1,44 @@
+---
+services:
+  unifi-voucher-site:
+    hostname: unifi-voucher-site
+    container_name: unifi-voucher-site
+    image: glenndehaan/unifi-voucher-site:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - UNIFI_PORT=443
+      - UNIFI_SITE_ID=default
+      - AUTH_INTERNAL_ENABLED=true|false
+      - AUTH_OIDC_ENABLED=false|true
+      - PIN_OIDC_USER_TO_OWN_DOMAIN=false|true
+      - VOUCHER_TYPES=480,1,,,;
+      - VOUCHER_CUSTOM=false|true
+      - SMTP_PORT=587
+      - SMTP_SECURE=false|true
+      - KIOSK_ENABLED=false|true
+      - KIOSK_VOUCHER_TYPES=480,1,,,;
+      - KIOSK_NAME_REQUIRED=false|true
+      - KIOSK_TIMEOUT=60
+      - KIOSK_HOMEPAGE=false|true
+      - KIOSK_EMAIL=false|true
+      - TASK_CLEANUP_EXPIRED=false|true
+      - TASK_CLEANUP_UNUSED=false|true
+      - LOG_LEVEL=info|error|debug
+      - AUTH_DISABLE=false|true
+      - SERVICE_WEB=true|false
+      - SERVICE_API=true|false
+      - TRANSLATION_DEFAULT=en
+      - TRANSLATION_DEBUG=false|true
+    ports:
+      - 3000:3000/tcp
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/unifi_voucher_site/options.json:/data/options.json:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

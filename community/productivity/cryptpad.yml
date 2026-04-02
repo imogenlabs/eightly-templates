@@ -1,0 +1,32 @@
+---
+services:
+  cryptpad:
+    hostname: cryptpad
+    container_name: cryptpad
+    image: cryptpad/cryptpad:version-2024.12.0
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - CPAD_INSTALL_ONLYOFFICE=yes|no
+      - CPAD_CONF=/cryptpad/config/config.js
+    ports:
+      - 3000:3000/tcp
+      - 3001:3001/tcp
+      - 3003:3003/tcp
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/cryptpad/blob:/cryptpad/blob:rw
+      - /opt/appdata/cryptpad/block:/cryptpad/block:rw
+      - /opt/appdata/cryptpad/customize:/cryptpad/customize:rw
+      - /opt/appdata/cryptpad/data:/cryptpad/data:rw
+      - /opt/appdata/cryptpad/datastore:/cryptpad/datastore:rw
+      - /opt/appdata/cryptpad/config/config.js:/cryptpad/config/config.js:rw
+      - :/cryptpad/onlyoffice-conf:rw
+      - :/cryptpad/www/common/onlyoffice/dist:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

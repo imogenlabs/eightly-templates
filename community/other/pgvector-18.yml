@@ -1,0 +1,21 @@
+---
+services:
+  pgvector-18:
+    hostname: pgvector-18
+    container_name: pgvector-18
+    image: pgvector/pgvector:pg18
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+    ports:
+      - 5432:5432/tcp
+    networks:
+      - proxy
+    volumes:
+      - /mnt/cache/appdata/pgvector18:/var/lib/postgresql:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

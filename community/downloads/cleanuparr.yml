@@ -1,0 +1,24 @@
+---
+services:
+  cleanuparr:
+    hostname: cleanuparr
+    container_name: cleanuparr
+    image: ghcr.io/cleanuparr/cleanuparr:latest
+    restart: unless-stopped
+    environment:
+      - PGID=100
+      - PUID=99
+      - TZ=America/New_York
+      - UMASK=022
+      - PORT=11011
+    ports:
+      - 11011:11011/tcp
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/cleanuparr:/config:rw
+      - /mnt/downloads:/downloads:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

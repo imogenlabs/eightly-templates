@@ -1,0 +1,27 @@
+---
+services:
+  amule:
+    hostname: amule
+    container_name: amule
+    image: ngosang/amule
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+    ports:
+      - 4711:4711/tcp
+      - 4712:4712/tcp
+      - 4662:4662/tcp
+      - 4665:4665/udp
+      - 4672:4672/udp
+    networks:
+      - proxy
+    volumes:
+      - :/home/amule/.aMule:rw
+      - :/incoming:rw
+      - :/temp:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

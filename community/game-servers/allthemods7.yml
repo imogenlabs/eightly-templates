@@ -1,0 +1,23 @@
+---
+services:
+  allthemods7:
+    hostname: allthemods7
+    container_name: allthemods7
+    image: goobaroo/allthemods7:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - EULA=false
+      - JVM_OPTS=-Xms2048m -Xmx4096m
+    ports:
+      - 25565:25565/tcp
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/allthemods7/:/data:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

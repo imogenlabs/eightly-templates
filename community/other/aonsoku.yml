@@ -1,0 +1,24 @@
+---
+services:
+  aonsoku:
+    hostname: aonsoku
+    container_name: aonsoku
+    image: ghcr.io/victoralvesf/aonsoku:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - HIDE_SERVER=false|true
+      - APP_AUTH_TYPE=token|password
+      - SERVER_TYPE=subsonic|navidrome|lms
+      - HIDE_RADIOS_SECTION=false|true
+      - PORT=8080
+    ports:
+      - 8080:8080/tcp
+    networks:
+      - proxy
+networks:
+  proxy:
+    driver: bridge
+    external: true

@@ -1,0 +1,26 @@
+---
+services:
+  strmbridge:
+    hostname: strmbridge
+    container_name: strmbridge
+    image: anthonymccann90/strmbridge:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - App__ServiceBaseUrl=http://[IP]:9847
+      - Providers__RealDebrid__IsEnabled=false
+      - Providers__Torbox__IsEnabled=false
+      - App__SyncIntervalSeconds=300
+    ports:
+      - 9847:9847/tcp
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/strmbridge/data:/app/data/:rw
+      - /opt/appdata/strmbridge/media:/app/media/:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

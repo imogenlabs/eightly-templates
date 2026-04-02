@@ -1,0 +1,26 @@
+---
+services:
+  pure-ftpd:
+    hostname: pure-ftpd
+    container_name: pure-ftpd
+    image: crazymax/pure-ftpd:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - AUTH_METHOD=puredb
+      - SECURE_MODE=true
+      - PASSIVE_PORT_RANGE=30000:30009
+    ports:
+      - 2100:2100/tcp
+      - 30000-30009:30000-30009/tcp
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/pure-ftpd/:/data:rw
+      - :/home:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

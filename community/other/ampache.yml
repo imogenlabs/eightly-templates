@@ -1,0 +1,23 @@
+---
+services:
+  ampache:
+    hostname: ampache
+    container_name: ampache
+    image: ampache/ampache
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+    ports:
+      - 8084:80/tcp
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/ampache/config:/var/www/html:rw
+      - /opt/appdata/ampache/logs:/var/log/ampache:rw
+      - /opt/appdata/ampache/media:/media:ro
+networks:
+  proxy:
+    driver: bridge
+    external: true

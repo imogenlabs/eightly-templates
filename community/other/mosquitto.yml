@@ -1,0 +1,24 @@
+---
+services:
+  mosquitto:
+    hostname: mosquitto
+    container_name: mosquitto
+    image: ghcr.io/imagegenius/mosquitto
+    restart: unless-stopped
+    environment:
+      - PGID=100
+      - PUID=99
+      - TZ=UTC
+      - UMASK=022
+    ports:
+      - 1883:1883/tcp
+      - 8883:8883/tcp
+      - 9001:9001/tcp
+    networks:
+      - proxy
+    volumes:
+      - :/config:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

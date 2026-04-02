@@ -1,0 +1,21 @@
+---
+services:
+  hastebin:
+    hostname: hastebin
+    container_name: hastebin
+    image: flippinturt/hastebin
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+    ports:
+      - 7777:7777/tcp
+    networks:
+      - proxy
+    volumes:
+      - :/app/data:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

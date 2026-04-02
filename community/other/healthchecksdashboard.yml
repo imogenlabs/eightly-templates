@@ -1,0 +1,19 @@
+---
+services:
+  healthchecksdashboard:
+    hostname: healthchecksdashboard
+    container_name: healthchecksdashboard
+    image: healthchecks/dashboard
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+    ports:
+      - 2105:2015/tcp
+    networks:
+      - proxy
+networks:
+  proxy:
+    driver: bridge
+    external: true

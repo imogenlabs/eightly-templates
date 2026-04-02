@@ -1,0 +1,22 @@
+---
+services:
+  caesium-web:
+    hostname: caesium-web
+    container_name: caesium-web
+    image: lymphatus/caesium-app-web:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - NUXT_PUBLIC_COMPRESSOR_MAX_FILES=5
+      - NUXT_PUBLIC_COMPRESSOR_MAX_FILE_SIZE=20000000
+      - NUXT_PUBLIC_SEND_USAGE_REPORT=false
+    ports:
+      - 3000:3000/tcp
+    networks:
+      - proxy
+networks:
+  proxy:
+    driver: bridge
+    external: true

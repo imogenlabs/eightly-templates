@@ -1,0 +1,26 @@
+---
+services:
+  machinaris-hddcoin-harvester:
+    hostname: machinaris-hddcoin-harvester
+    container_name: machinaris-hddcoin-harvester
+    image: ghcr.io/guydavis/machinaris-hddcoin
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - plots_dir=/plots1
+      - farmer_port=28447
+      - mode=harvester
+      - blockchains=hddcoin
+    ports:
+      - 8930:8930/tcp
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/machinaris-hddcoin:/root/.chia:rw
+      - :/plots1:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

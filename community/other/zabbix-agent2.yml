@@ -1,0 +1,15 @@
+---
+services:
+  zabbix-agent2:
+    hostname: zabbix-agent2
+    container_name: zabbix-agent2
+    image: zabbix/zabbix-agent2:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+    network_mode: host
+    volumes:
+      - :/mnt/cache:ro
+      - :/mnt/array:ro

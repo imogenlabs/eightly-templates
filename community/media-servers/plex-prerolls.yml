@@ -1,0 +1,25 @@
+---
+services:
+  plex-prerolls:
+    hostname: plex-prerolls
+    container_name: plex-prerolls
+    image: nwithan8/plex_prerolls:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+    ports:
+      - 8283:8283/tcp
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/plex_prerolls/files:/files:ro
+      - :/auto_rolls:rw
+      - /opt/appdata/plex_prerolls/config:/config:ro
+      - /opt/appdata/plex_prerolls/logs:/logs:rw
+      - /opt/appdata/plex_prerolls/renders:/renders:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

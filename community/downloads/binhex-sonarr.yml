@@ -1,0 +1,26 @@
+---
+services:
+  binhex-sonarr:
+    hostname: binhex-sonarr
+    container_name: binhex-sonarr
+    image: ghcr.io/binhex/arch-sonarr
+    restart: unless-stopped
+    environment:
+      - PGID=100
+      - PUID=99
+      - TZ=UTC
+      - ENABLE_HEALTHCHECK=yes|no
+      - HEALTHCHECK_HOSTNAME=google.com
+      - UMASK=000
+    ports:
+      - 8989:8989/tcp
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/sonarr:/config:rw
+      - /mnt/user:/media:rw
+      - :/data:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

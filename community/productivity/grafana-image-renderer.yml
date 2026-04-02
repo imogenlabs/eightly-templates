@@ -1,0 +1,19 @@
+---
+services:
+  grafana-image-renderer:
+    hostname: grafana-image-renderer
+    container_name: grafana-image-renderer
+    image: grafana/grafana-image-renderer
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+    ports:
+      - 8081:8081/tcp
+    networks:
+      - proxy
+networks:
+  proxy:
+    driver: bridge
+    external: true

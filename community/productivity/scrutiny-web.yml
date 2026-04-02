@@ -1,0 +1,23 @@
+---
+services:
+  scrutiny-web:
+    hostname: scrutiny-web
+    container_name: scrutiny-web
+    image: ghcr.io/starosdev/scrutiny:latest-web
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - SCRUTINY_WEB_INFLUXDB_PORT=8086
+      - SCRUTINY_WEB_MQTT_ENABLED=false
+    ports:
+      - 8080:8080/tcp
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/scrutiny-web/config:/opt/scrutiny/config:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

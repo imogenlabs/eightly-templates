@@ -1,0 +1,34 @@
+---
+services:
+  sftpgo:
+    hostname: sftpgo
+    container_name: sftpgo
+    image: drakkan/sftpgo
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - SFTPGO_COMMON__DEFENDER__ENABLED=true
+      - SFTPGO_FTPD__PASSIVE_PORT_RANGE__START=2225
+      - SFTPGO_FTPD__PASSIVE_PORT_RANGE__END=2230
+      - SFTPGO_FTPD__BINDINGS__0__PORT=2121
+      - SFTPGO_WEBDAVD__BINDINGS__0__PORT=10080
+      - SFTPGO_FTPD__BINDINGS__0__DEBUG=0
+    ports:
+      - 2221:8080/tcp
+      - 2121:2121/tcp
+      - 2022:2022/tcp
+      - 50000-50100:50000-50100/tcp
+      - 10080:10080/tcp
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/sftpgo/data:/srv/sftpgo/data:rw
+      - /opt/appdata/sftpgo/backups:/srv/sftpgo/backups:rw
+      - /opt/appdata/sftpgo/config:/var/lib/sftpgo:rw
+      - /mnt/user:/unraid:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

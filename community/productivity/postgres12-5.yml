@@ -1,0 +1,21 @@
+---
+services:
+  postgres12-5:
+    hostname: postgres12-5
+    container_name: postgres12-5
+    image: postgres:12.5-alpine
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+    ports:
+      - 5432:5432/tcp
+    networks:
+      - proxy
+    volumes:
+      - /mnt/cache/appdata/postgres:/var/lib/postgresql/data:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

@@ -1,0 +1,31 @@
+---
+services:
+  pterodactyl-panel:
+    hostname: pterodactyl-panel
+    container_name: pterodactyl-panel
+    image: ghcr.io/pterodactyl/panel
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - DB_PORT=3306
+      - DB_DATABASE=pterodb
+      - DB_USERNAME=PteroUser
+      - DB_PASSWORD=changeme
+      - APP_TIMEZONE=Europe/Paris
+      - APP_URL=https://example.com
+      - PTERODACTYL_TELEMETRY_ENABLED=true|false
+    ports:
+      - 80:80/tcp
+      - 443:443/tcp
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/pteropanel/var:/app/var:rw
+      - :/app/nginx/http.d/:rw
+      - /opt/appdata/pteropanel/logs:/app/storage/logs:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

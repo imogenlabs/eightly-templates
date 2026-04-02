@@ -1,0 +1,21 @@
+---
+services:
+  postgrest:
+    hostname: postgrest
+    container_name: postgrest
+    image: postgrest/postgrest:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - PGRST_DB_URI=postgres://USERNAME:PASSWORD@IP_ADDRESS:5432/database
+      - PGRST_OPENAPI_SERVER_PROXY_URI=http://127.0.0.1:3000
+    ports:
+      - 3000:3000/tcp
+    networks:
+      - proxy
+networks:
+  proxy:
+    driver: bridge
+    external: true

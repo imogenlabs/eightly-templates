@@ -1,0 +1,23 @@
+---
+services:
+  jellysearch:
+    hostname: jellysearch
+    container_name: jellysearch
+    image: domistyle/jellysearch:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - JELLYFIN_URL=http://jellyfin:8096
+      - MEILI_URL=http://meilisearch:7700
+      - INDEX_CRON=0 0 0/2 ? * * *
+      - JELLYFIN_CONFIG_DIR=/config
+    networks:
+      - proxy
+    volumes:
+      - :/config:ro
+networks:
+  proxy:
+    driver: bridge
+    external: true

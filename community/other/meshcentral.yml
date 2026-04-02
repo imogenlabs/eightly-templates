@@ -1,0 +1,31 @@
+---
+services:
+  meshcentral:
+    hostname: meshcentral
+    container_name: meshcentral
+    image: richy1989/meshcentral
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - HOSTNAME=my.domain.com
+      - ALLOW_NEW_ACCOUNTS=true
+      - REVERSE_PROXY=false
+      - MONGO_URL=mongodb://MONGODB_IP:PORT/meshcentral
+      - IFRAME=false
+      - WEBRTC=false
+      - FORCE_CREATE_CONFIG=false
+    ports:
+      - 8086:443/tcp
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/meshcentral/data:/opt/meshcentral/meshcentral-data:rw
+      - /opt/appdata/meshcentral/user_files:/opt/meshcentral/meshcentral-files:rw
+      - /opt/appdata/meshcentral/web:/opt/meshcentral/meshcentral-web:rw
+      - /opt/appdata/meshcentral/backups:/opt/meshcentral/meshcentral-backups:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

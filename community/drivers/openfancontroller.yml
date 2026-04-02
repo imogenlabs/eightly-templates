@@ -1,0 +1,20 @@
+---
+services:
+  openfancontroller:
+    hostname: openfancontroller
+    container_name: openfancontroller
+    image: ghcr.io/sasakaranovic/openfancontroller:release
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - OPENFANCOMPORT=/dev/ttyACM0
+    ports:
+      - 3210:3000/tcp
+    networks:
+      - proxy
+networks:
+  proxy:
+    driver: bridge
+    external: true

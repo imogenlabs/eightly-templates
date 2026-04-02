@@ -1,0 +1,27 @@
+---
+services:
+  bragibooks:
+    hostname: bragibooks
+    container_name: bragibooks
+    image: ghcr.io/djdembeck/bragibooks:latest
+    restart: unless-stopped
+    environment:
+      - PGID=100
+      - PUID=099
+      - TZ=UTC
+      - CSRF_TRUSTED_ORIGINS=http://IP_ADDRESS:8000
+      - LOG_LEVEL=INFO
+      - DEBUG=false|true
+    ports:
+      - 8000:8000/tcp
+    networks:
+      - proxy
+    volumes:
+      - :/input:rw
+      - :/output:rw
+      - :/done:rw
+      - /opt/appdata/bragibooks/config:/config:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

@@ -1,0 +1,21 @@
+---
+services:
+  chhoto-url:
+    hostname: chhoto-url
+    container_name: chhoto-url
+    image: sintan1729/chhoto-url:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+    ports:
+      - 4567:4567/tcp
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/chhoto-url/urls.sqlite:/urls.sqlite:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

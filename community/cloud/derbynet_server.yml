@@ -1,0 +1,25 @@
+---
+services:
+  derbynet-server:
+    hostname: derbynet-server
+    container_name: derbynet-server
+    image: mitchellriley/derbynet_server
+    restart: unless-stopped
+    environment:
+      - PGID=100
+      - PUID=99
+      - TZ=UTC
+      - RACE_CREW_PASSWORD=murphy
+      - RACE_COORD_PASSWORD=doyourbest
+      - PHOTO_PASSWORD=flashbulb
+    ports:
+      - 8050:80/tcp
+      - 8051:443/tcp
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/derbynet_server/data/:/var/lib/derbynet:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

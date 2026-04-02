@@ -1,0 +1,33 @@
+---
+services:
+  immichframe:
+    hostname: immichframe
+    container_name: immichframe
+    image: ghcr.io/immichframe/immichframe:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - ShowMemories=true|false
+      - ImageZoom=true|false
+      - UnitSystem=imperial|metric
+      - ShowWeatherDescription=true|false
+      - ShowClock=true|false
+      - ShowImageDesc=true|false
+      - ShowPeopleDesc=true|false
+      - ShowImageLocation=true|false
+      - ShowPhotoDate=true|false
+      - PhotoDateFormat=dd.MM.yyyy
+      - Style=none|solid|transition|blur
+      - Layout=single|splitview
+    ports:
+      - 8080:8080/tcp
+    networks:
+      - proxy
+    volumes:
+      - :/app/Config:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

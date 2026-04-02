@@ -1,0 +1,27 @@
+---
+services:
+  spoolman:
+    hostname: spoolman
+    container_name: spoolman
+    image: ghcr.io/donkie/spoolman:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - SPOOLMAN_DB_TYPE=sqlite
+      - SPOOLMAN_DB_HOST=remove variable if not used
+      - SPOOLMAN_DB_PORT=remove variable if not used
+      - SPOOLMAN_DB_NAME=remove variable if not used
+      - SPOOLMAN_DB_USERNAME=remove variable if not used
+      - SPOOLMAN_DB_PASSWORD=remove variable if not used
+    ports:
+      - 7912:8000/tcp
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/spoolman:/home/app/.local/share/spoolman:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

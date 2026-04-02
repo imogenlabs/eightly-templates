@@ -1,0 +1,14 @@
+---
+services:
+  dhcp-netboot:
+    hostname: dhcp-netboot
+    container_name: dhcp-netboot
+    image: samdbmg/dhcp-netboot.xyz:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - DHCP_RANGE_START=192.168.0.1
+    network_mode: host
+    privileged: true

@@ -1,0 +1,28 @@
+---
+services:
+  unifi-api-browser:
+    hostname: unifi-api-browser
+    container_name: unifi-api-browser
+    image: ahmadnassri/unifi-api-browser
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - CONTROLLER_PORT=443
+      - CONTROLLER_NAME=UniFi Controller
+      - DEBUG=false
+      - UI_AUTH=false
+      - UI_USER=admin
+      - UI_PASS=c7ad44cbad762a5da0a452f9e854fdc1e0e7a52a38015f23f3eab1d80b931dd472634dfac71cd34ebc35d16ab7fb8a90c81f975113d6c7538dc69dd8de9077ec
+      - UI_THEME=darkly
+      - UI_NAVBAR_CLASS=dark
+      - UI_NAVBAR_BG_CLASS=dark
+    ports:
+      - 8080:8000/tcp
+    networks:
+      - proxy
+networks:
+  proxy:
+    driver: bridge
+    external: true

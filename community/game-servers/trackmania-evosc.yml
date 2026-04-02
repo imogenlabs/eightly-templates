@@ -1,0 +1,25 @@
+---
+services:
+  trackmania-evosc:
+    hostname: trackmania-evosc
+    container_name: trackmania-evosc
+    image: evoesports/evosc:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - RPC_IP=trackmania
+      - RPC_LOGIN=SuperAdmin
+      - RPC_PASSWORD=SuperAdmin
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/TrackmaniaServer/:/server/UserData:rw
+      - /opt/appdata/TrackmaniaServer/EvoSC/config:/controller/config:rw
+      - /opt/appdata/TrackmaniaServer/EvoSC/modules:/controller/modules:rw
+      - /opt/appdata/TrackmaniaServer/EvoSC/cache:/controller/cache:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

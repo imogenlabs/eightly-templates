@@ -1,0 +1,24 @@
+---
+services:
+  joplinapp:
+    hostname: joplinapp
+    container_name: joplinapp
+    image: acaranta/docker-joplin
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - DISPLAY_WIDTH=1280
+      - DISPLAY_HEIGHT=768
+    ports:
+      - 5800:5800/tcp
+      - 41184:41184/tcp
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/joplinweb:/app/.config:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

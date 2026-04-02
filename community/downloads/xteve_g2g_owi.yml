@@ -1,0 +1,19 @@
+---
+services:
+  xteve-g2g-owi:
+    hostname: xteve-g2g-owi
+    container_name: xteve-g2g-owi
+    image: alturismo/xteve_g2g_owi
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+    network_mode: host
+    volumes:
+      - :/config:rw
+      - :/root/.xteve:rw
+      - :/guide2go:rw
+      - :/owi2plex:rw
+      - :/tmp/xteve:rw
+      - :/TVH:rw

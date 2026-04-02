@@ -1,0 +1,21 @@
+---
+services:
+  geoipupdate:
+    hostname: geoipupdate
+    container_name: geoipupdate
+    image: maxmindinc/geoipupdate
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - GEOIPUPDATE_EDITION_IDS=GeoLite2-City
+      - GEOIPUPDATE_FREQUENCY=168
+    networks:
+      - proxy
+    volumes:
+      - :/usr/share/GeoIP:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

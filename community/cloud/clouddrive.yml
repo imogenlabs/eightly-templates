@@ -1,0 +1,18 @@
+---
+services:
+  clouddrive:
+    hostname: clouddrive
+    container_name: clouddrive
+    image: cloudnas/clouddrive2
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+    network_mode: host
+    volumes:
+      - :/CloudNAS:rw,shared
+      - :/Config:rw
+      - :/movies:rw,shared
+      - :/tv:rw,shared
+    privileged: true

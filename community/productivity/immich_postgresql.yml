@@ -1,0 +1,16 @@
+---
+services:
+  immich-postgresql:
+    hostname: immich-postgresql
+    container_name: immich-postgresql
+    image: ghcr.io/immich-app/postgres:18-vectorchord0.5.3-pgvector0.8.1
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - PGDATA=/var/lib/postgresql/data
+      - CA_TS_FALLBACK_DIR=/var/lib/postgresql/
+    network_mode: host
+    volumes:
+      - /opt/appdata/postgresql_immich:/var/lib/postgresql/data:rw

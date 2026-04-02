@@ -1,0 +1,21 @@
+---
+services:
+  guide2go:
+    hostname: guide2go
+    container_name: guide2go
+    image: alturismo/guide2go
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+    networks:
+      - proxy
+    volumes:
+      - :/config:rw
+      - :/guide2go:rw
+      - :/TVH:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

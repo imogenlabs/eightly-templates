@@ -1,0 +1,12 @@
+---
+services:
+  twingate-connector:
+    hostname: twingate-connector
+    container_name: twingate-connector
+    image: twingate/connector:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+    network_mode: host

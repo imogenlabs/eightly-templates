@@ -1,0 +1,40 @@
+---
+services:
+  calibre-web-automated-book-downloader:
+    hostname: calibre-web-automated-book-downloader
+    container_name: calibre-web-automated-book-downloader
+    image: ghcr.io/calibrain/calibre-web-automated-book-downloader:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - PORT=8084
+      - FLASK_PORT=8084
+      - FLASK_HOST=0.0.0.0
+      - INGEST_DIR=/cwa-book-ingest
+      - USE_CF_BYPASS=false
+      - MAX_RETRY=3
+      - DEFAULT_SLEEP=5
+      - MAIN_LOOP_SLEEP_TIME=5
+      - SUPPORTED_FORMATS=epub,mobi,azw3,fb2,djvu,cbz,cbr
+      - BOOK_LANGUAGE=en
+      - AA_BASE_URL=https://annas-archive.org
+      - USE_BOOK_TITLE=false
+      - DEBUG=false
+      - USE_DOH=false
+      - UID=99
+      - GID=100
+      - LOG_LEVEL=info
+      - ENABLE_LOGGING=true
+    ports:
+      - 8084:8084/tcp
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/calibre-web-automated-book-downloader/:/var/log/cwa-book-downloader:rw
+      - /mnt/calibre_library/import/:/cwa-book-ingest:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

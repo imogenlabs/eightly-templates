@@ -1,0 +1,23 @@
+---
+services:
+  grist:
+    hostname: grist
+    container_name: grist
+    image: gristlabs/grist
+    restart: unless-stopped
+    environment:
+      - PGID=100
+      - PUID=99
+      - TZ=UTC
+      - UMASK=022
+    ports:
+      - 8484:8484/tcp
+    networks:
+      - proxy
+    volumes:
+      - :/config:rw
+      - :/persist:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

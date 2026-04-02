@@ -1,0 +1,25 @@
+---
+services:
+  binhex-emby:
+    hostname: binhex-emby
+    container_name: binhex-emby
+    image: ghcr.io/binhex/arch-emby
+    restart: unless-stopped
+    environment:
+      - PGID=100
+      - PUID=99
+      - TZ=UTC
+      - ENABLE_HEALTHCHECK=yes|no
+      - HEALTHCHECK_HOSTNAME=google.com
+      - UMASK=000
+    ports:
+      - 8096:8096/tcp
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/emby:/config:rw
+      - /mnt/user:/media:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

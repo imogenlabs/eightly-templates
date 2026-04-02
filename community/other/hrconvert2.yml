@@ -1,0 +1,19 @@
+---
+services:
+  hrconvert2:
+    hostname: hrconvert2
+    container_name: hrconvert2
+    image: zelon88/hrconvert2:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+    ports:
+      - 8435:80/tcp
+    networks:
+      - proxy
+networks:
+  proxy:
+    driver: bridge
+    external: true

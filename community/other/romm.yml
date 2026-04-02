@@ -1,0 +1,48 @@
+---
+services:
+  romm:
+    hostname: romm
+    container_name: romm
+    image: rommapp/romm:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - ROMM_DB_DRIVER=mariadb
+      - DB_HOST=mariadb
+      - DB_PORT=3306
+      - DB_NAME=romm
+      - DB_USER=romm
+      - DISABLE_CSRF_PROTECTION=false
+      - DISABLE_DOWNLOAD_ENDPOINT_AUTH=false
+      - DISABLE_USERPASS_LOGIN=false
+      - KIOSK_MODE=false
+      - OIDC_ENABLED=false
+      - LAUNCHBOX_API_ENABLED=false
+      - PLAYMATCH_API_ENABLED=false
+      - HASHEOUS_API_ENABLED=false
+      - FLASHPOINT_API_ENABLED=false
+      - HLTB_API_ENABLED=false
+      - DISABLE_EMULATOR_JS=false
+      - DISABLE_RUFFLE_RS=false
+      - ENABLE_RESCAN_ON_FILESYSTEM_CHANGE=false
+      - ENABLE_SCHEDULED_RESCAN=false
+      - ENABLE_SCHEDULED_UPDATE_SWITCH_TITLEDB=false
+      - ENABLE_SCHEDULED_UPDATE_LAUNCHBOX_METADATA=false
+      - ENABLE_SCHEDULED_CONVERT_IMAGES_TO_WEBP=false
+      - ENABLE_SCHEDULED_RETROACHIEVEMENTS_PROGRESS_SYNC=false
+    ports:
+      - 8080:8080/tcp
+    networks:
+      - proxy
+    volumes:
+      - /romm/library:/romm/library/:rw
+      - :/romm/resources/:rw
+      - :/romm/assets/:rw
+      - :/romm/config/:rw
+      - :/redis-data:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

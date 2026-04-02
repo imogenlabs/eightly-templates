@@ -1,0 +1,26 @@
+---
+services:
+  yue-gp:
+    hostname: yue-gp
+    container_name: yue-gp
+    image: olilanz/ai-yue-gp
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - YUEGP_PROFILE=3
+      - YUEGP_CUDA_IDX=0
+      - YUEGP_ENABLE_ICL=0
+      - YUEGP_TRANSFORMER_PATCH=0
+      - YUEGP_AUTO_UPDATE=0
+    ports:
+      - 7860:7860/tcp
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/ai-yue-gp:/workspace:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

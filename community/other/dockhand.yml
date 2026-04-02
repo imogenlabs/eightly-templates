@@ -1,0 +1,22 @@
+---
+services:
+  dockhand:
+    hostname: dockhand
+    container_name: dockhand
+    image: fnsys/dockhand:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+    ports:
+      - 3000:3000/tcp
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/dockhand:/app/data:rw
+      - /var/run/docker.sock:/var/run/docker.sock:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

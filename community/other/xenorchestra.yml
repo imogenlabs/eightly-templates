@@ -1,0 +1,23 @@
+---
+services:
+  xenorchestra:
+    hostname: xenorchestra
+    container_name: xenorchestra
+    image: ronivay/xen-orchestra
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+    ports:
+      - 8080:80/tcp
+      - 8443:443/tcp
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/xen-orchestra/xo-server:/var/lib/xo-server:rw
+      - /opt/appdata/xen-orchestra/redis:/var/lib/redis:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

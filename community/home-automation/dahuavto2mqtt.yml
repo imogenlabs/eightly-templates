@@ -1,0 +1,22 @@
+---
+services:
+  dahuavto2mqtt:
+    hostname: dahuavto2mqtt
+    container_name: dahuavto2mqtt
+    image: ronnieroller/dahuavto2mqtt:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - DAHUA_VTO_HOST=192.168.1.210
+      - DAHUA_VTO_USERNAME=admin
+      - MQTT_BROKER_HOST=192.168.1.2
+      - MQTT_BROKER_PORT=1883
+      - MQTT_BROKER_TOPIC_PREFIX=DahuaVTO
+    networks:
+      - proxy
+networks:
+  proxy:
+    driver: bridge
+    external: true

@@ -1,0 +1,25 @@
+---
+services:
+  fivem:
+    hostname: fivem
+    container_name: fivem
+    image: ghcr.io/ich777/fivemserver
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+    ports:
+      - 30110:30110/tcp
+      - 30120:30120/tcp
+      - 30110:30110/udp
+      - 30120:30120/udp
+      - 8080:8080/tcp
+    networks:
+      - proxy
+    volumes:
+      - :/serverdata/serverfiles:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

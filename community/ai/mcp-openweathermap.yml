@@ -1,0 +1,19 @@
+---
+services:
+  mcp-openweathermap:
+    hostname: mcp-openweathermap
+    container_name: mcp-openweathermap
+    image: ghcr.io/mcp-getgather/mcp-openweathermap
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+    ports:
+      - 8000:8000/tcp
+    networks:
+      - proxy
+networks:
+  proxy:
+    driver: bridge
+    external: true

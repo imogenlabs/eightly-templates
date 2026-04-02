@@ -1,0 +1,17 @@
+---
+services:
+  ookla-speedtest-mqtt:
+    hostname: ookla-speedtest-mqtt
+    container_name: ookla-speedtest-mqtt
+    image: ccmpbll/ookla-speedtest-mqtt
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+    networks:
+      - proxy
+networks:
+  proxy:
+    driver: bridge
+    external: true

@@ -1,0 +1,26 @@
+---
+services:
+  obfs4-bridge:
+    hostname: obfs4-bridge
+    container_name: obfs4-bridge
+    image: thetorproject/obfs4-bridge
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - OR_PORT=9393
+      - PT_PORT=9292
+      - OBFS4_ENABLE_ADDITIONAL_VARIABLES=0
+      - OBFS4V_AddressDisableIPv6=0
+    ports:
+      - 9393:9393/tcp
+      - 9292:9292/tcp
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/tor:/var/lib/tor:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

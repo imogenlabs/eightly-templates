@@ -1,0 +1,20 @@
+---
+services:
+  aiyabot:
+    hostname: aiyabot
+    container_name: aiyabot
+    image: ghcr.io/kilvoctu/aiyabot:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+    networks:
+      - proxy
+    volumes:
+      - :/app/outputs:rw
+      - :/app/resources:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

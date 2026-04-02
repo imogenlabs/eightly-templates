@@ -1,0 +1,14 @@
+---
+services:
+  jellyswarrm:
+    hostname: jellyswarrm
+    container_name: jellyswarrm
+    image: ghcr.io/llukas22/jellyswarrm:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+    network_mode: host
+    volumes:
+      - :/app/data:rw

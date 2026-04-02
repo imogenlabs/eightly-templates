@@ -1,0 +1,26 @@
+---
+services:
+  lyrionmusicserver:
+    hostname: lyrionmusicserver
+    container_name: lyrionmusicserver
+    image: dlandon/lyrionmusicserver
+    restart: unless-stopped
+    environment:
+      - PGID=100
+      - PUID=99
+      - TZ=UTC
+      - LMS_PROTECT_SETTINGS=1
+    ports:
+      - 9000:9000/tcp
+      - 3483:3483/tcp
+      - 3483:3483/udp
+      - 9090:9090/tcp
+    networks:
+      - proxy
+    volumes:
+      - :/music:rw
+      - /mnt/cache/appdata/LyrionMusicServer:/config:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

@@ -1,0 +1,17 @@
+---
+services:
+  hddtemp:
+    hostname: hddtemp
+    container_name: hddtemp
+    image: drewster727/hddtemp-docker
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=America/Denver
+      - HDDTEMP_ARGS=-q -d -F /dev/sd*
+    network_mode: host
+    volumes:
+      - /var/run/docker.sock:/var/run/docker.sock:rw
+      - /dev:/dev:rw
+    privileged: true

@@ -1,0 +1,22 @@
+---
+services:
+  neko-tor-browser:
+    hostname: neko-tor-browser
+    container_name: neko-tor-browser
+    image: ghcr.io/m1k1o/neko/tor-browser:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+    ports:
+      - 8080:8080/tcp
+      - 52000-52100:52000-52100/udp
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/neko/config.yaml:/etc/neko/neko.yaml:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

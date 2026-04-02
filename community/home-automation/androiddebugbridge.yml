@@ -1,0 +1,22 @@
+---
+services:
+  androiddebugbridge:
+    hostname: androiddebugbridge
+    container_name: androiddebugbridge
+    image: barnybbb/adb-hass-androidtv
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - bootwait=10
+      - devicelist=192.168.1.100.1:5555,192.168.1.101:5555
+      - checkfreq=30
+    ports:
+      - 5037:5037/tcp
+    networks:
+      - proxy
+networks:
+  proxy:
+    driver: bridge
+    external: true

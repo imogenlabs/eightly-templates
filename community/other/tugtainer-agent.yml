@@ -1,0 +1,21 @@
+---
+services:
+  tugtainer-agent:
+    hostname: tugtainer-agent
+    container_name: tugtainer-agent
+    image: quenary/tugtainer-agent:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+    ports:
+      - 9413:8001/tcp
+    networks:
+      - proxy
+    volumes:
+      - /var/run/docker.sock:/var/run/docker.sock:ro
+networks:
+  proxy:
+    driver: bridge
+    external: true

@@ -1,0 +1,24 @@
+---
+services:
+  pydio-cells:
+    hostname: pydio-cells
+    container_name: pydio-cells
+    image: lscr.io/linuxserver/pydio-cells
+    restart: unless-stopped
+    environment:
+      - PGID=100
+      - PUID=99
+      - TZ=UTC
+      - EXTERNALURL=yourdomain.url
+      - SERVER_IP=0.0.0.0
+      - UMASK=022
+    ports:
+      - 8080:8080/tcp
+    networks:
+      - proxy
+    volumes:
+      - :/config:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

@@ -1,0 +1,17 @@
+---
+services:
+  vnstat:
+    hostname: vnstat
+    container_name: vnstat
+    image: vergoh/vnstat
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - HTTP_PORT=8685
+    network_mode: host
+    volumes:
+      - /opt/appdata/vnstat/:/var/lib/vnstat:rw
+      - /etc/localtime:/etc/localtime:rw
+      - :/etc/timezone:rw

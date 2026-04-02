@@ -1,0 +1,26 @@
+---
+services:
+  binhex-get-iplayer:
+    hostname: binhex-get-iplayer
+    container_name: binhex-get-iplayer
+    image: ghcr.io/binhex/arch-get-iplayer
+    restart: unless-stopped
+    environment:
+      - PGID=100
+      - PUID=99
+      - TZ=UTC
+      - INCOMPLETE_DOWNLOADS_PATH=/data/get_iplayer/incomplete/
+      - COMPLETED_DOWNLOADS_PATH=/data/completed/
+      - SCHEDULE=12h
+      - ENABLE_HEALTHCHECK=yes|no
+      - HEALTHCHECK_HOSTNAME=google.com
+      - UMASK=000
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/get-iplayer:/config:rw
+      - :/data:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

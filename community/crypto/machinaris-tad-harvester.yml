@@ -1,0 +1,26 @@
+---
+services:
+  machinaris-tad-harvester:
+    hostname: machinaris-tad-harvester
+    container_name: machinaris-tad-harvester
+    image: ghcr.io/guydavis/machinaris-tad
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - plots_dir=/plots1
+      - farmer_port=4447
+      - mode=harvester
+      - blockchains=tad
+    ports:
+      - 8951:8951/tcp
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/machinaris-tad:/root/.chia:rw
+      - :/plots1:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

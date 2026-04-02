@@ -1,0 +1,16 @@
+---
+services:
+  discord-tickets:
+    hostname: discord-tickets
+    container_name: discord-tickets
+    image: eartharoid/discord-tickets
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - HTTP_TRUST_PROXY=false
+      - SUPER=319467558166069248
+      - DB_PROVIDER=mysql
+      - HTTP_PORT=8169
+    network_mode: host

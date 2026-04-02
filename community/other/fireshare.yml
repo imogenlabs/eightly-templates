@@ -1,0 +1,29 @@
+---
+services:
+  fireshare:
+    hostname: fireshare
+    container_name: fireshare
+    image: shaneisrael/fireshare
+    restart: unless-stopped
+    environment:
+      - PGID=100
+      - PUID=99
+      - TZ=UTC
+      - ADMIN_USERNAME=admin
+      - ADMIN_PASSWORD=admin
+      - MINUTES_BETWEEN_VIDEO_SCANS=5
+      - ENABLE_TRANSCODING=false
+      - TRANSCODE_GPU=false
+      - NVIDIA_DRIVER_CAPABILITIES=all
+    ports:
+      - 80:80/tcp
+    networks:
+      - proxy
+    volumes:
+      - :/data:rw
+      - :/videos:rw
+      - :/processed:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

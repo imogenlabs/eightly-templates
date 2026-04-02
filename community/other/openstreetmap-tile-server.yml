@@ -1,0 +1,28 @@
+---
+services:
+  openstreetmap-tile-server:
+    hostname: openstreetmap-tile-server
+    container_name: openstreetmap-tile-server
+    image: overv/openstreetmap-tile-server
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - THREADS=4
+      - UPDATES=disabled
+      - ALLOW_CORS=1
+    ports:
+      - 8080:80/tcp
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/osm-tile-server/database:/data/database/:rw
+      - /opt/appdata/osm-tile-server/tiles:/data/tiles/:rw
+      - /opt/appdata/osm-tile-server/data/region.osm.pbf:/data/region.osm.pbf:ro
+      - /opt/appdata/osm-tile-server/style:/data/style/:rw
+      - /opt/appdata/osm-tile-server/osmosis:/data/osmosis/:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

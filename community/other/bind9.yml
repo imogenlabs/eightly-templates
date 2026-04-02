@@ -1,0 +1,17 @@
+---
+services:
+  bind9:
+    hostname: bind9
+    container_name: bind9
+    image: pwa666/bind9:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - GUI_PASSWORD=difficult
+      - IPV6=disable
+      - EXTEND_LOGGING=disable
+    network_mode: host
+    volumes:
+      - :/etc/bind:rw

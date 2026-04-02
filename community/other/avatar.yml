@@ -1,0 +1,21 @@
+---
+services:
+  avatar:
+    hostname: avatar
+    container_name: avatar
+    image: frncsdrk/avatar:stable
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+    ports:
+      - 9000:9000/tcp
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/avatar/config:/app/config:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

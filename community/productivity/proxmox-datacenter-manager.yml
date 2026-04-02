@@ -1,0 +1,26 @@
+---
+services:
+  proxmox-datacenter-manager:
+    hostname: proxmox-datacenter-manager
+    container_name: proxmox-datacenter-manager
+    image: devzwf/proxmox-datacenter-manager:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - PDM_TIMEZONE=America/Toronto
+    ports:
+      - 8443:8443/tcp
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/proxmox-datacenter-manager/config:/etc/proxmox-datacenter-manager:rw
+      - /opt/appdata/proxmox-datacenter-manager/data:/var/lib/proxmox-datacenter-manager:rw
+      - /opt/appdata/proxmox-datacenter-manager/data:/var/log/proxmox-datacenter-manager:rw
+      - /opt/appdata/proxmox-datacenter-manager/root:/root:rw
+      - /sys/fs/cgroup:/sys/fs/cgroup:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

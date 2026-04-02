@@ -1,0 +1,27 @@
+---
+services:
+  mesh-api:
+    hostname: mesh-api
+    container_name: mesh-api
+    image: mrtbot/mesh-ai:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+    ports:
+      - 5000:5000/tcp
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/mesh_ai/config.json:/app/config.json:rw
+      - /opt/appdata/mesh_ai/commands_config.json:/app/commands_config.json:rw
+      - /opt/appdata/mesh_ai/motd.json:/app/motd.json:rw
+      - /opt/appdata/mesh_ai/messages.log:/app/messages.log:rw
+      - /opt/appdata/mesh_ai/messages_archive.json:/app/messages_archive.json:rw
+      - /opt/appdata/mesh_ai/extensions:/app/extensions:rw
+      - /opt/appdata/mesh_ai/script.log:/app/script.log:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

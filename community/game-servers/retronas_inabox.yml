@@ -1,0 +1,26 @@
+---
+services:
+  retronas-inabox:
+    hostname: retronas-inabox
+    container_name: retronas-inabox
+    image: spaceinvaderone/retronas_inabox:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - vm_name=RetroNAS
+      - REPLACE=no|yes
+    networks:
+      - proxy
+    volumes:
+      - /mnt/domains/:/retronas_vm_location:rw
+      - /mnt/retronas/:/retronas_virtiofs_location:rw
+      - /var/run/libvirt:/var/run/libvirt:rw
+      - /tmp:/tmp:rw
+      - /usr/local/emhttp/plugins/dynamix.vm.manager/templates/images/:/unraid_vm_icons:rw
+    privileged: true
+networks:
+  proxy:
+    driver: bridge
+    external: true

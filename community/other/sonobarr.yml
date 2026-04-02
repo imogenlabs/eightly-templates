@@ -1,0 +1,22 @@
+---
+services:
+  sonobarr:
+    hostname: sonobarr
+    container_name: sonobarr
+    image: ghcr.io/dodelidoo-labs/sonobarr:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+    ports:
+      - 5000:5000/tcp
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/sonobarr:/sonobarr/config:rw
+      - :/etc/localtime:ro
+networks:
+  proxy:
+    driver: bridge
+    external: true

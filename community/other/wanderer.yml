@@ -1,0 +1,29 @@
+---
+services:
+  wanderer:
+    hostname: wanderer
+    container_name: wanderer
+    image: flomp/wanderer-web:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - MEILI_URL=http://meilisearch:7700
+      - PUBLIC_POCKETBASE_URL=http://wanderer-db:8090
+      - PUBLIC_DISABLE_SIGNUP=false|true
+      - ORIGIN=http://localhost:3000
+      - BODY_SIZE_LIMIT=Infinity
+      - UPLOAD_FOLDER=/app/uploads
+      - PUBLIC_VALHALLA_URL=https://valhalla1.openstreetmap.de
+      - PUBLIC_NOMINATIM_URL=https://nominatim.openstreetmap.org
+    ports:
+      - 3000:3000/tcp
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/wanderer/uploads:/app/uploads:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

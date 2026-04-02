@@ -1,0 +1,25 @@
+---
+services:
+  wurmunlimited:
+    hostname: wurmunlimited
+    container_name: wurmunlimited
+    image: ghcr.io/ich777/steamcmd:wurmunlimited
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+    ports:
+      - 8766:8766/udp
+      - 27020:27020/udp
+      - 8766:8766/tcp
+      - 3724:3724/tcp
+    networks:
+      - proxy
+    volumes:
+      - :/serverdata/steamcmd:rw
+      - :/serverdata/serverfiles:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

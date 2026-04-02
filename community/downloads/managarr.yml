@@ -1,0 +1,19 @@
+---
+services:
+  managarr:
+    hostname: managarr
+    container_name: managarr
+    image: darkalex17/managarr:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/managarr/config:/root/.config/managarr:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

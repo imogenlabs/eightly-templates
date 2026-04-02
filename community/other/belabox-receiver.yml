@@ -1,0 +1,25 @@
+---
+services:
+  belabox-receiver:
+    hostname: belabox-receiver
+    container_name: belabox-receiver
+    image: kezzkezz/belabox
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+    ports:
+      - 5000:5000/udp
+      - 8181:8181/tcp
+      - 8282:8282/udp
+    networks:
+      - proxy
+    volumes:
+      - :/app/config.json:rw
+      - :/etc/sls/sls.conf:rw
+      - :/app/.env:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

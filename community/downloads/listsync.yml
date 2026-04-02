@@ -1,0 +1,23 @@
+---
+services:
+  listsync:
+    hostname: listsync
+    container_name: listsync
+    image: ghcr.io/woahai321/list-sync:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - OVERSEERR_USER_ID=1
+      - OVERSEERR_4K=false|true
+      - SYNC_INTERVAL=24
+      - AUTOMATED_MODE=true|false
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/list-sync/data:/usr/src/app/data:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

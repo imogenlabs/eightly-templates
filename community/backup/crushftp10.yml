@@ -1,0 +1,31 @@
+---
+services:
+  crushftp10:
+    hostname: crushftp10
+    container_name: crushftp10
+    image: markusmcnugen/crushftp:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - CRUSH_ADMIN_USER=crushadmin
+      - CRUSH_ADMIN_PASSWORD=crushadmin
+      - CRUSH_ADMIN_PROTOCOL=http
+      - CRUSH_ADMIN_PORT=8080
+    ports:
+      - 2121:21/tcp
+      - 443:443/tcp
+      - 2000-2100:2000-2100/tcp
+      - 2222:2222/tcp
+      - 8080:8080/tcp
+      - 9090:9090/tcp
+    networks:
+      - proxy
+    volumes:
+      - :/mnt/FTP/Shared:rw
+      - /mnt/cache/appdata/crushftp:/var/opt/CrushFTP10:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

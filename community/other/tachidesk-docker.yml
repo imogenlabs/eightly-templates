@@ -1,0 +1,29 @@
+---
+services:
+  tachidesk-docker:
+    hostname: tachidesk-docker
+    container_name: tachidesk-docker
+    image: ghcr.io/suwayomi/tachidesk:preview
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=Europe/London
+      - DEBUG=false
+      - BASIC_AUTH_ENABLED=false
+      - SOCKS_PROXY_ENABLED=false
+      - FLARESOLVERR_ENABLED=false
+      - FLARESOLVERR_URL=http://localhost:8191
+    ports:
+      - 4567:4567/tcp
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/Tachidesk-Docker:/home/suwayomi/.local/share/Tachidesk:rw
+      - :/home/suwayomi/.local/share/Tachidesk/downloads:rw
+      - :/home/suwayomi/.local/share/Tachidesk/local:rw
+      - :/tmp/Tachidesk:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

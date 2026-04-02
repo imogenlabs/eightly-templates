@@ -1,0 +1,22 @@
+---
+services:
+  jetlog:
+    hostname: jetlog
+    container_name: jetlog
+    image: pbogre/jetlog:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - APP_PATH=/mnt/user/appdata/jetlog
+    ports:
+      - 3000:3000/tcp
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/jetlog/data:/data:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

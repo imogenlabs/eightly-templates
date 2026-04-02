@@ -1,0 +1,23 @@
+---
+services:
+  deepstack-ui:
+    hostname: deepstack-ui
+    container_name: deepstack-ui
+    image: robmarkcole/deepstack-ui
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - DEEPSTACK_IP=localhost
+      - DEEPSTACK_PORT=80
+      - DEEPSTACK_TIMEOUT=10
+      - DEEPSTACK_UI_DEBUG_MODE=False|True
+    ports:
+      - 8501:8501/tcp
+    networks:
+      - proxy
+networks:
+  proxy:
+    driver: bridge
+    external: true

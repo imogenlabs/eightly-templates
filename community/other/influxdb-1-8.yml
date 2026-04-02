@@ -1,0 +1,22 @@
+---
+services:
+  influxdb-1-8:
+    hostname: influxdb-1-8
+    container_name: influxdb-1-8
+    image: influxdb:1.8
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+    ports:
+      - 8083:8083/tcp
+      - 8086:8086/tcp
+    networks:
+      - proxy
+    volumes:
+      - :/var/lib/influxdb:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

@@ -1,0 +1,22 @@
+---
+services:
+  thumba:
+    hostname: thumba
+    container_name: thumba
+    image: bokker/thumba:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+    ports:
+      - 10010:10010/tcp
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/thumba:/config:rw
+      - :/app/video:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

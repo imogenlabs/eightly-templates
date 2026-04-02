@@ -1,0 +1,12 @@
+---
+services:
+  pushover-on-start:
+    hostname: pushover-on-start
+    container_name: pushover-on-start
+    image: ghcr.io/ich777/pushover-on-start
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+    network_mode: host

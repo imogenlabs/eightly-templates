@@ -1,0 +1,25 @@
+---
+services:
+  dynamix:
+    hostname: dynamix
+    container_name: dynamix
+    image: clharrel/dynamix:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+    ports:
+      - 1166:1166/tcp
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/dynamix/config.json:/app/config.json:rw
+      - /opt/appdata/dynamix/used_collections.json:/app/used_collections.json:rw
+      - /opt/appdata/dynamix/used_collections.json:/app/used_collections.json:rw
+      - /opt/appdata/dynamix/run_state.json:/app/run_state.json:rw
+      - /opt/appdata/dynamix/logs:/app/logs:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

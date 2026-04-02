@@ -1,0 +1,27 @@
+---
+services:
+  shinobi-pro-cctv:
+    hostname: shinobi-pro-cctv
+    container_name: shinobi-pro-cctv
+    image: shinobicctv/shinobi:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+    ports:
+      - 8080:8080/tcp
+    networks:
+      - proxy
+    volumes:
+      - /dev/shm/Shinobi/streams:/dev/shm/Shinobi/streams:rw
+      - /opt/appdata/shinobi/config:/config:rw
+      - /opt/appdata/shinobi/customAutoLoad:/home/Shinobi/libs/customAutoLoad:rw
+      - /opt/appdata/shinobi/database:/var/lib/mysql:rw
+      - /opt/appdata/shinobi/videos:/home/Shinobi/videos:rw
+      - /opt/appdata/shinobi/plugins:/home/Shinobi/plugins:rw
+      - /etc/localtime:/etc/localtime:ro
+networks:
+  proxy:
+    driver: bridge
+    external: true

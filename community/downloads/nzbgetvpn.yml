@@ -1,0 +1,18 @@
+---
+services:
+  nzbgetvpn:
+    hostname: nzbgetvpn
+    container_name: nzbgetvpn
+    image: jshridha/docker-nzbgetvpn
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+    networks:
+      - proxy
+    privileged: true
+networks:
+  proxy:
+    driver: bridge
+    external: true

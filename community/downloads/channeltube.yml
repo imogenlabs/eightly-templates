@@ -1,0 +1,24 @@
+---
+services:
+  channeltube:
+    hostname: channeltube
+    container_name: channeltube
+    image: thewicklowwolf/channeltube:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+    ports:
+      - 5000:5000/tcp
+    networks:
+      - proxy
+    volumes:
+      - :/channeltube/config:rw
+      - /mnt/channeltube/video:/channeltube/downloads:rw
+      - /mnt/channeltube/audio:/channeltube/audio_downloads:rw
+      - :/etc/localtime:ro
+networks:
+  proxy:
+    driver: bridge
+    external: true

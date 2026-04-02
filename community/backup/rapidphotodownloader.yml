@@ -1,0 +1,23 @@
+---
+services:
+  rapidphotodownloader:
+    hostname: rapidphotodownloader
+    container_name: rapidphotodownloader
+    image: ghcr.io/ich777/rapidphotodownloader
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+    ports:
+      - 8080:8080/tcp
+    networks:
+      - proxy
+    volumes:
+      - :/rapidphotodownloader:rw
+      - :/media/source:rw
+      - :/media/destination:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

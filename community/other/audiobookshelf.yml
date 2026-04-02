@@ -1,0 +1,23 @@
+---
+services:
+  audiobookshelf:
+    hostname: audiobookshelf
+    container_name: audiobookshelf
+    image: ghcr.io/advplyr/audiobookshelf
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+    ports:
+      - 13378:80/tcp
+    networks:
+      - proxy
+    volumes:
+      - :/audiobooks:rw
+      - /opt/appdata/audiobookshelf/config/:/config:rw
+      - /opt/appdata/audiobookshelf/metadata/:/metadata:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

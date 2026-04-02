@@ -1,0 +1,21 @@
+---
+services:
+  jellyfin-newsletter:
+    hostname: jellyfin-newsletter
+    container_name: jellyfin-newsletter
+    image: ghcr.io/seaweedbraincy/jellyfin-newsletter:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=America/New_York
+      - USER_UID=1000
+      - GROUP_GID=1000
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/jellyfin-newsletter/:/app/config:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

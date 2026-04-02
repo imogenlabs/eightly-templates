@@ -1,0 +1,27 @@
+---
+services:
+  idrac6:
+    hostname: idrac6
+    container_name: idrac6
+    image: domistyle/idrac6
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - IDRAC_USER=root
+      - IDRAC_PASSWORD=calvin
+      - IDRAC_PORT;=443
+      - IDRAC_KEYCODE_HACK=false|true
+    ports:
+      - 5800:5800/tcp
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/idrac/vmedia:/vmedia:rw
+      - /opt/appdata/idrac/app:/app:rw
+      - /opt/appdata/idrac/screenshots:/screenshots:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

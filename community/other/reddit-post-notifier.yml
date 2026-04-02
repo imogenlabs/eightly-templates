@@ -1,0 +1,21 @@
+---
+services:
+  reddit-post-notifier:
+    hostname: reddit-post-notifier
+    container_name: reddit-post-notifier
+    image: ghcr.io/rafhaanshah/reddit-post-notifier:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - RPN_CONFIG=config.yaml
+      - RPN_LOGGING=FALSE
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/reddit-post-notifier/config.yaml:/app/config.yaml:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

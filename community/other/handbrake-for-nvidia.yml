@@ -1,0 +1,58 @@
+---
+services:
+  handbrake-for-nvidia:
+    hostname: handbrake-for-nvidia
+    container_name: handbrake-for-nvidia
+    image: zocker160/handbrake-nvenc:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - AUTOMATED_CONVERSION_PRESET=General/Very Fast 1080p30
+      - AUTOMATED_CONVERSION_FORMAT=mp4
+      - AUTOMATED_CONVERSION_KEEP_SOURCE=1
+      - AUTOMATED_CONVERSION_NON_VIDEO_FILE_ACTION=ignore
+      - AUTOMATED_CONVERSION_OUTPUT_DIR=/output
+      - NVIDIA_DRIVER_CAPABILITIES=all
+      - NVIDIA_VISIBLE_DEVICES=all
+      - USER_ID=99
+      - GROUP_ID=100
+      - UMASK=0000
+      - APP_NICENESS=0
+      - DISPLAY_WIDTH=1920
+      - DISPLAY_HEIGHT=1080
+      - DARK_MODE=0
+      - WEB_AUDIO=0
+      - WEB_AUTHENTICATION=0
+      - SECURE_CONNECTION=0
+      - SECURE_CONNECTION_VNC_METHOD=SSL
+      - SECURE_CONNECTION_CERTS_CHECK_INTERVAL=60
+      - WEB_LISTENING_PORT=5800
+      - VNC_LISTENING_PORT=5900
+      - HANDBRAKE_GUI=1
+      - AUTOMATED_CONVERSION=1
+      - AUTOMATED_CONVERSION_NON_VIDEO_FILE_EXTENSIONS=jpg jpeg bmp png gif txt nfo
+      - AUTOMATED_CONVERSION_OVERWRITE_OUTPUT=0
+      - AUTOMATED_CONVERSION_SOURCE_STABLE_TIME=5
+      - AUTOMATED_CONVERSION_SOURCE_MIN_DURATION=10
+      - AUTOMATED_CONVERSION_SOURCE_MAIN_TITLE_DETECTION=0
+      - AUTOMATED_CONVERSION_CHECK_INTERVAL=5
+      - AUTOMATED_CONVERSION_MAX_WATCH_FOLDERS=5
+      - AUTOMATED_CONVERSION_NO_GUI_PROGRESS=0
+      - AUTOMATED_CONVERSION_USE_TRASH=0
+    ports:
+      - 7803:5800/tcp
+      - 7903:5900/tcp
+    networks:
+      - proxy
+    volumes:
+      - /mnt/user:/storage:ro
+      - :/watch:rw
+      - :/output:rw
+      - /opt/appdata/HandBrake:/config:rw
+      - :/trash:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

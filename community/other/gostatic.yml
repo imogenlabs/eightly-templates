@@ -1,0 +1,21 @@
+---
+services:
+  gostatic:
+    hostname: gostatic
+    container_name: gostatic
+    image: pierrezemb/gostatic
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+    ports:
+      - 8043:8043/tcp
+    networks:
+      - proxy
+    volumes:
+      - /mnt/Appdata/goStatic:/srv/http:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

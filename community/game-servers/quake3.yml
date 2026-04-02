@@ -1,0 +1,21 @@
+---
+services:
+  quake3:
+    hostname: quake3
+    container_name: quake3
+    image: ghcr.io/ich777/quake3
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+    ports:
+      - 27960-27963:27960-27963/udp
+    networks:
+      - proxy
+    volumes:
+      - :/quake3:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

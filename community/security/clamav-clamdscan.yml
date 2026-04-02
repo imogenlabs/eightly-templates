@@ -1,0 +1,17 @@
+---
+services:
+  clamav-clamdscan:
+    hostname: clamav-clamdscan
+    container_name: clamav-clamdscan
+    image: bmmbmm01/clamav-alpine
+    restart: unless-stopped
+    environment:
+      - PGID=100
+      - PUID=99
+      - TZ=UTC
+    network_mode: host
+    volumes:
+      - /path/to/scan:/scan:ro
+      - /opt/appdata/CAVclamdscan/db:/var/lib/clamav:rw
+      - /opt/appdata/CAVclamdscan/log:/var/log/clamav:rw
+      - /opt/appdata/CAVclamdscan/etc:/etc/clamav:rw

@@ -1,0 +1,22 @@
+---
+services:
+  webdav:
+    hostname: webdav
+    container_name: webdav
+    image: ck98/webdav-nginx
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - UMASK=0000
+    ports:
+      - 8234:80/tcp
+    networks:
+      - proxy
+    volumes:
+      - :/var/webdav/public:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

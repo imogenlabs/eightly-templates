@@ -1,0 +1,27 @@
+---
+services:
+  netbootxyz:
+    hostname: netbootxyz
+    container_name: netbootxyz
+    image: netbootxyz/netbootxyz
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - MENU_VERSION=2.0.84
+      - NGINX_PORT=80
+      - WEB_APP_PORT=3000
+    ports:
+      - 3000:3000/tcp
+      - 69:69/udp
+      - 8080:80/tcp
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/netbootxyz:/config:rw
+      - :/assets:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

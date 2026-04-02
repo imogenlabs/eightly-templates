@@ -1,0 +1,25 @@
+---
+services:
+  traefik:
+    hostname: traefik
+    container_name: traefik
+    image: traefik:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - CF_DNS_API_TOKEN=YOUR_SUPER_SECURE_CLOUDFLARE_API_TOKEN
+    ports:
+      - 44301:443/tcp
+      - 8001:80/tcp
+      - 8183:8080/tcp
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/traefik:/etc/traefik:rw
+      - /var/run/docker.sock:/var/run/docker.sock:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

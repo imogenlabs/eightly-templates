@@ -1,0 +1,22 @@
+---
+services:
+  crowdsec-cloudflare-bouncer:
+    hostname: crowdsec-cloudflare-bouncer
+    container_name: crowdsec-cloudflare-bouncer
+    image: crowdsecurity/cloudflare-bouncer:latest
+    restart: unless-stopped
+    environment:
+      - PGID=100
+      - PUID=99
+      - TZ=UTC
+      - UMASK=022
+    ports:
+      - 2112:2112/tcp
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/crowdsec/:/etc/crowdsec:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

@@ -1,0 +1,24 @@
+---
+services:
+  jelu:
+    hostname: jelu
+    container_name: jelu
+    image: wabayang/jelu
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+    ports:
+      - 11111:11111/tcp
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/jelu/config:/config:rw
+      - /opt/appdata/jelu/database:/database:rw
+      - /opt/appdata/jelu/files/images:/files/images:rw
+      - /opt/appdata/jelu/files/imports:/files/imports:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

@@ -1,0 +1,23 @@
+---
+services:
+  ps3netsrv:
+    hostname: ps3netsrv
+    container_name: ps3netsrv
+    image: shawly/ps3netsrv
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - USER_ID=99
+      - GROUP_ID=100
+    ports:
+      - 38008:38008/tcp
+    networks:
+      - proxy
+    volumes:
+      - :/games:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

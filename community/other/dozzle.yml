@@ -1,0 +1,28 @@
+---
+services:
+  dozzle:
+    hostname: dozzle
+    container_name: dozzle
+    image: amir20/dozzle
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - DOZZLE_BASE=/
+      - DOZZLE_LEVEL=info
+      - DOZZLE_TAILSIZE=300
+      - DOZZLE_AUTH_PROVIDER=simple
+      - DOZZLE_KEY=9Q9SJ69MZhZ0WrjbF
+      - DOZZLE_NO_ANALYTICS=true
+    ports:
+      - 8080:8080/tcp
+    networks:
+      - proxy
+    volumes:
+      - /var/run/docker.sock:/var/run/docker.sock:ro
+      - /opt/appdata/dozzle/:/data:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

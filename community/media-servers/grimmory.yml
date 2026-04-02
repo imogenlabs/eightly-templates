@@ -1,0 +1,28 @@
+---
+services:
+  grimmory:
+    hostname: grimmory
+    container_name: grimmory
+    image: ghcr.io/grimmory-tools/grimmory:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - DATABASE_URL=jdbc:mariadb://localhost:3306/grimmory
+      - DATABASE_USERNAME=grimmory
+      - DATABASE_PASSWORD=password
+      - USER_ID=99
+      - GROUP_ID=100
+    ports:
+      - 6060:6060/tcp
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/grimmory:/app/data:rw
+      - /mnt/grimmory-bookdrop:/bookdrop:rw
+      - /mnt/Books:/books:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

@@ -1,0 +1,15 @@
+---
+services:
+  unifiprotect:
+    hostname: unifiprotect
+    container_name: unifiprotect
+    image: markdegroot/unifi-protect-x86
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+    network_mode: host
+    volumes:
+      - /opt/appdata/unifiprotect/data:/srv/unifi-protect:rw
+      - /opt/appdata/unifiprotect/database:/var/lib/postgresql/10/main:rw

@@ -1,0 +1,20 @@
+---
+services:
+  stress:
+    hostname: stress
+    container_name: stress
+    image: nickborgers/stress
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - MODE=heavy
+      - DURATION=30s
+      - IO_THREADS=0
+    networks:
+      - proxy
+networks:
+  proxy:
+    driver: bridge
+    external: true

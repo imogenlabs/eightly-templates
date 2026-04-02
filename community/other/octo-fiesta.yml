@@ -1,0 +1,40 @@
+---
+services:
+  octo-fiesta:
+    hostname: octo-fiesta
+    container_name: octo-fiesta
+    image: ghcr.io/v1ck3s/octo-fiesta:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - Subsonic__MusicService=SquidWTF
+      - Subsonic__Url=http://IP_ADDRESS:4533
+      - Subsonic__DownloadMode=Track|Album
+      - Subsonic__ExplicitFilter=All|ExplicitOnly|CleanOnly
+      - Subsonic__AutoUpgradeQuality=false|true
+      - Subsonic__FolderTemplate={artist}/{album}/{track} - {title}}
+      - Deezer__Quality=FLAC|MP3_320|MP3_128
+      - SquidWTF__Source=Qobuz|Tidal
+      - SquidWTF__InstanceTimeoutSeconds=5
+      - Yandex__Quality=FLAC|AAC_64|MP3_192|AAC_192|AAC_256|MP3_320
+      - Yandex__Language=ru
+      - IncludeUnavilable=false|true
+      - Subsonic__EnableExternalPlaylists=true|false
+      - Subsonic__PlaylistsDirectory=playlists
+      - Library__DownloadPath=/app/downloads
+      - ASPNETCORE_ENVIRONMENT=Production
+      - Subsonic__StorageMode=Permanent|Temporary
+      - Subsonic__CacheDurationHours=1
+      - INTERNAL_PORT=8080
+    ports:
+      - 5274:8080/tcp
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/octo_fiesta/downloads:/app/downloads:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

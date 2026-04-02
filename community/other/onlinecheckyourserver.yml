@@ -1,0 +1,17 @@
+---
+services:
+  onlinecheckyourserver:
+    hostname: onlinecheckyourserver
+    container_name: onlinecheckyourserver
+    image: ghcr.io/ich777/online-check-pushover
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+    networks:
+      - proxy
+networks:
+  proxy:
+    driver: bridge
+    external: true

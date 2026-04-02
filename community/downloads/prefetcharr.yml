@@ -1,0 +1,21 @@
+---
+services:
+  prefetcharr:
+    hostname: prefetcharr
+    container_name: prefetcharr
+    image: phueber/prefetcharr:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - PREFETCHARR_CONFIG=Could not read from config file.
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/prefetcharr/config.toml:/config:rw
+      - /opt/appdata/prefetcharr/log:/log:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

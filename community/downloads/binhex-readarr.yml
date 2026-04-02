@@ -1,0 +1,26 @@
+---
+services:
+  binhex-readarr:
+    hostname: binhex-readarr
+    container_name: binhex-readarr
+    image: ghcr.io/binhex/arch-readarr
+    restart: unless-stopped
+    environment:
+      - PGID=100
+      - PUID=99
+      - TZ=UTC
+      - ENABLE_HEALTHCHECK=yes|no
+      - HEALTHCHECK_HOSTNAME=google.com
+      - UMASK=000
+    ports:
+      - 8787:8787/tcp
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/readarr:/config:rw
+      - /mnt/user:/media:rw
+      - :/data:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

@@ -1,0 +1,22 @@
+---
+services:
+  mute:
+    hostname: mute
+    container_name: mute
+    image: meaning/mute-client:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - LOCAL_MQTT_ENABLED=false
+      - LOCAL_MQTT_PORT=1883
+      - LOCAL_MQTT_TLS=false
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/mute:/config:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

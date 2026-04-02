@@ -1,0 +1,24 @@
+---
+services:
+  satisfactory:
+    hostname: satisfactory
+    container_name: satisfactory
+    image: ghcr.io/ich777/steamcmd:satisfactory
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+    ports:
+      - 8888:8888/tcp
+      - 7777:7777/tcp
+      - 7777:7777/udp
+    networks:
+      - proxy
+    volumes:
+      - :/serverdata/steamcmd:rw
+      - :/serverdata/serverfiles:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

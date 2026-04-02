@@ -1,0 +1,26 @@
+---
+services:
+  automatisch-worker:
+    hostname: automatisch-worker
+    container_name: automatisch-worker
+    image: automatischio/automatisch:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - REDIS_HOST=localhost
+      - REDIS_PORT=6379
+      - POSTGRES_HOST=localhost
+      - POSTGRES_PORT=5432
+      - POSTGRES_DATABASE=automatisch
+      - APP_ENV=production
+      - WORKER=true|false
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/automatisch/storage:/automatisch/storage:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

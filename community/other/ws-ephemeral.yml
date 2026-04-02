@@ -1,0 +1,21 @@
+---
+services:
+  ws-ephemeral:
+    hostname: ws-ephemeral
+    container_name: ws-ephemeral
+    image: dhruvinsh/ws-ephemeral:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - QBIT_PRIVATE_TRACKER=false
+      - WS_COOKIE_PATH=/cookie
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/ws-ephemeral:/cookie:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

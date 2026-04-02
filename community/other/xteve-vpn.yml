@@ -1,0 +1,36 @@
+---
+services:
+  xteve-vpn:
+    hostname: xteve-vpn
+    container_name: xteve-vpn
+    image: brycelarge/xteve-vpn
+    restart: unless-stopped
+    environment:
+      - PGID=100
+      - PUID=99
+      - TZ=UTC
+      - OPENVPN_PROVIDER=**None**|PIA|SURFSHARK|VYPRVPN|CUSTOM
+      - OPENVPN_USERNAME=**None**
+      - OPENVPN_PASSWORD=**None**
+      - OPENVPN_CONFIG=albania|algeria|andorra|argentina|armenia|au_melbourne|au_perth|austria|au_sydney|bahamas|bangladesh|belgium|brazil|bulgaria|cambodia|ca_montreal|ca_ontario|ca_toronto|ca_vancouver|china|cyprus|czech_republic|de_berlin|de_frankfurt|denmark|egypt|estonia|finland|france|georgia|greece|greenland|hong_kong|hungary|iceland|india|ireland|isle_of_man|israel|italy|japan|kazakhstan|latvia|liechtenstein|lithuania|luxembourg|macao|macedonia|malta|mexico|moldova|monaco|mongolia|montenegro|morocco|netherlands|new_zealand|nigeria|norway|panama|philippines|poland|portugal|qatar|romania|saudi_arabia|serbia|singapore|slovakia|south_africa|spain|sri_lanka|sweden|switzerland|taiwan|turkey|uk_london|uk_manchester|ukraine|uk_southampton|united_arab_emirates|us_atlanta|us_california|us_chicago|us_denver|us_east|us_florida|us_houston|us_las_vegas|us_new_york|us_seattle|us_silicon_valley|us_texas|us_washington_dc|us_west|venezuela|vietnam|albania|algeria|andorra|argentina|armenia|au_melbourne|au_perth|austria|au_sydney|bahamas|bangladesh|belgium|brazil|bulgaria|cambodia|ca_montreal|ca_ontario|ca_toronto|ca_vancouver|china|cyprus|czech_republic|de_berlin|de_frankfurt|denmark|egypt|estonia|finland|france|georgia|greece|greenland|hong_kong|hungary|iceland|india|ireland|isle_of_man|israel|italy|japan|kazakhstan|latvia|liechtenstein|lithuania|luxembourg|macao|macedonia|malta|mexico|moldova|monaco|mongolia|montenegro|morocco|netherlands|new_zealand|nigeria|norway|panama|philippines|poland|portugal|qatar|romania|saudi_arabia|serbia|singapore|slovakia|south_africa|spain|sri_lanka|sweden|switzerland|taiwan|turkey|uk_london|uk_manchester|ukraine|uk_southampton|united_arab_emirates|us_atlanta|us_california|us_chicago|us_denver|us_east|us_florida|us_houston|us_las_vegas|us_new_york|us_seattle|us_silicon_valley|us_texas|us_washington_dc|us_west|venezuela|vietnam
+      - OPENVPN_PROTOCOL=udp|tcp
+      - PRIVOXY_ENABLED=false
+      - NAME_SERVERS=1.1.1.1,1.0.0.1
+      - DEBUG=true|false
+      - OPENVPN_OPTIONS=--ping 10 --ping-restart 120
+      - XTEVE_DEBUG=0|1|2|3
+      - XTEVE_BRANCH=master|beta
+      - XTEVE_PORT=34400
+      - XTEVE_API=0|1
+    ports:
+      - 8181:8181/tcp
+      - 34400:34400/tcp
+    networks:
+      - proxy
+    volumes:
+      - /mnt/cache/appdata/xteve-vpn/:/config:rw
+      - /temp/xteve:/temp/xteve:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

@@ -1,0 +1,28 @@
+---
+services:
+  nut-influxdbv2-exporter:
+    hostname: nut-influxdbv2-exporter
+    container_name: nut-influxdbv2-exporter
+    image: jwillmer/nut-influxdbv2
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - INFLUXDB2_HOST=localhost
+      - INFLUXDB2_PORT=8086
+      - INFLUXDB2_ORG=Home
+      - INFLUXDB2_MEASUREMENT=ups_status
+      - INFLUXDB2_SSL=false
+      - INFLUXDB2_SSL_VERIFY=false
+      - NUT_HOST=127.0.0.1
+      - NUT_PORT=3493
+      - INTERVAL=21
+      - UPS_NAME=unraid
+      - VERBOSE=false
+    networks:
+      - proxy
+networks:
+  proxy:
+    driver: bridge
+    external: true

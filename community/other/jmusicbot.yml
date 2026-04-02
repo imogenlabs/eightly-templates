@@ -1,0 +1,19 @@
+---
+services:
+  jmusicbot:
+    hostname: jmusicbot
+    container_name: jmusicbot
+    image: criscrafter/jmusicbot:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/JMusicBot:/app/config:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

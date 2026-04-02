@@ -1,0 +1,30 @@
+---
+services:
+  machinaris-cactus:
+    hostname: machinaris-cactus
+    container_name: machinaris-cactus
+    image: ghcr.io/guydavis/machinaris-cactus
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - plots_dir=/plots1
+      - mode=fullnode
+      - blockchains=cactus
+      - blockchain_db_download=false
+    ports:
+      - 8936:8936/tcp
+      - 11444:11444/tcp
+      - 11447:11447/tcp
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/machinaris-cactus:/root/.chia:rw
+      - /opt/appdata/machinaris/mnemonic.txt:/root/.chia/mnemonic.txt:ro
+      - :/plots1:rw
+      - :/plotting:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

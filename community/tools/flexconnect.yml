@@ -1,0 +1,15 @@
+---
+services:
+  flexconnect:
+    hostname: flexconnect
+    container_name: flexconnect
+    image: digitalhigh/flexconnect
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+    network_mode: host
+    volumes:
+      - :/plex:ro
+      - /opt/appdata/FlexConnect:/config:rw

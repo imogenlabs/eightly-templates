@@ -1,0 +1,27 @@
+---
+services:
+  deluge:
+    hostname: deluge
+    container_name: deluge
+    image: lscr.io/linuxserver/deluge
+    restart: unless-stopped
+    environment:
+      - PGID=100
+      - PUID=99
+      - TZ=UTC
+      - DELUGE_LOGLEVEL=error
+      - UMASK=022
+    ports:
+      - 8112:8112/tcp
+      - 6881:6881/tcp
+      - 6881:6881/udp
+      - 58846:58846/tcp
+    networks:
+      - proxy
+    volumes:
+      - :/config:rw
+      - :/downloads:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

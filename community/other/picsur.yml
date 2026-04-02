@@ -1,0 +1,19 @@
+---
+services:
+  picsur:
+    hostname: picsur
+    container_name: picsur
+    image: ghcr.io/caramelfur/picsur:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+    ports:
+      - 8080:8080/tcp
+    networks:
+      - proxy
+networks:
+  proxy:
+    driver: bridge
+    external: true

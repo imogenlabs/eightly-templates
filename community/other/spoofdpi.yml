@@ -1,0 +1,22 @@
+---
+services:
+  spoofdpi:
+    hostname: spoofdpi
+    container_name: spoofdpi
+    image: ne0ark/spoofdpi:main
+    restart: unless-stopped
+    environment:
+      - PGID=100
+      - PUID=99
+      - TZ=UTC
+      - DEBUG=true|false
+      - UMASK=022
+      - DOH=true|false
+    ports:
+      - 8080:8080/tcp
+    networks:
+      - proxy
+networks:
+  proxy:
+    driver: bridge
+    external: true

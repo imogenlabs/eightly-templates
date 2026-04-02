@@ -1,0 +1,20 @@
+---
+services:
+  wyzesense2mqtt:
+    hostname: wyzesense2mqtt
+    container_name: wyzesense2mqtt
+    image: raetha/wyzesense2mqtt
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/wyzesense2mqtt/config/:/wyzesense2mqtt/config:rw
+      - /opt/appdata/wyzesense2mqtt/logs/:/mnt/user/appdata/wyzesense2mqtt/logs/:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

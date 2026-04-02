@@ -1,0 +1,31 @@
+---
+services:
+  qbittorrentvpn:
+    hostname: qbittorrentvpn
+    container_name: qbittorrentvpn
+    image: markusmcnugen/qbittorrentvpn
+    restart: unless-stopped
+    environment:
+      - PGID=100
+      - PUID=99
+      - TZ=UTC
+      - WEBUI_PORT=8080
+      - INCOMING_PORT=8999
+      - VPN_ENABLED=yes
+      - LAN_NETWORK=192.168.1.0/24
+      - NAME_SERVERS=8.8.8.8,8.8.4.4
+      - UMASK=002
+    ports:
+      - 8080:8080/tcp
+      - 8999:8999/tcp
+      - 8999:8999/udp
+    networks:
+      - proxy
+    volumes:
+      - :/downloads:rw
+      - /mnt/cache/appdata/qbittorrentvpn:/config:rw
+    privileged: true
+networks:
+  proxy:
+    driver: bridge
+    external: true

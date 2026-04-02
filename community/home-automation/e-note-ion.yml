@@ -1,0 +1,22 @@
+---
+services:
+  e-note-ion:
+    hostname: e-note-ion
+    container_name: e-note-ion
+    image: ghcr.io/jasonpuglisi/e-note-ion
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=America/Los_Angeles
+    ports:
+      - 32800:8080/tcp
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/e-note-ion/config.toml:/app/config.toml:rw
+      - /opt/appdata/e-note-ion/content:/app/content/user:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

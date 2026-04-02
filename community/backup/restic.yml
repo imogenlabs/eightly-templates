@@ -1,0 +1,21 @@
+---
+services:
+  restic:
+    hostname: restic
+    container_name: restic
+    image: restic/restic:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - RESTIC_REPOSITORY=rest:https://user:pass@hostname/
+    networks:
+      - proxy
+    volumes:
+      - :/pass:rw
+      - :/data:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

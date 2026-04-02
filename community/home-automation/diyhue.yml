@@ -1,0 +1,24 @@
+---
+services:
+  diyhue:
+    hostname: diyhue
+    container_name: diyhue
+    image: diyhue/core:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+    ports:
+      - 80:80/tcp
+      - 443:443/tcp
+      - 1900:1900/udp
+      - 2100:2100/udp
+    networks:
+      - proxy
+    volumes:
+      - :/opt/hue-emulator/config/:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

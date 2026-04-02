@@ -1,0 +1,25 @@
+---
+services:
+  castopod:
+    hostname: castopod
+    container_name: castopod
+    image: castopod/castopod:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - CP_BASEURL=http://localhost:8000
+      - CP_REDIS_PORT=6379
+      - CP_REDIS_DATABASE=0
+      - CP_CACHE_HANDLER=redis|file
+    ports:
+      - 8000:8000/tcp
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/castopod/media:/var/www/castopod/public/media:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

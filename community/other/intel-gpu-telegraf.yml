@@ -1,0 +1,22 @@
+---
+services:
+  intel-gpu-telegraf:
+    hostname: intel-gpu-telegraf
+    container_name: intel-gpu-telegraf
+    image: theoriginalbrian/intel-gpu-telegraf
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - telegraf_hostname=myhostname
+      - influx_url=http://localhost:8086
+      - influx_db=telegraf
+      - influx_skip_db_creation=false
+    networks:
+      - proxy
+    privileged: true
+networks:
+  proxy:
+    driver: bridge
+    external: true

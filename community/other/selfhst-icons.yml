@@ -1,0 +1,26 @@
+---
+services:
+  selfhst-icons:
+    hostname: selfhst-icons
+    container_name: selfhst-icons
+    image: ghcr.io/selfhst/icons:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+    ports:
+      - 4050:4050/tcp
+    networks:
+      - proxy
+    volumes:
+      - :/app/icons/svg:ro
+      - :/app/icons/webp:ro
+      - :/app/icons/avif:ro
+      - :/app/icons/png:ro
+      - :/app/icons/ico:ro
+      - :/app/icons/custom:ro
+networks:
+  proxy:
+    driver: bridge
+    external: true

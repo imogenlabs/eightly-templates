@@ -1,0 +1,21 @@
+---
+services:
+  octoeverywhere:
+    hostname: octoeverywhere
+    container_name: octoeverywhere
+    image: octoeverywhere/octoeverywhere
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - COMPANION_MODE=bambu
+      - MOONRAKER_PORT=7125
+    networks:
+      - proxy
+    volumes:
+      - :/data:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

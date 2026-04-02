@@ -1,0 +1,22 @@
+---
+services:
+  speedtest-tracker:
+    hostname: speedtest-tracker
+    container_name: speedtest-tracker
+    image: henrywhitaker3/speedtest-tracker
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - OOKLA_EULA_GDPR=false|true
+    ports:
+      - 80:80/tcp
+    networks:
+      - proxy
+    volumes:
+      - :/config:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

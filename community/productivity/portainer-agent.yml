@@ -1,0 +1,22 @@
+---
+services:
+  portainer-agent:
+    hostname: portainer-agent
+    container_name: portainer-agent
+    image: portainer/agent:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+    ports:
+      - 9001:9001/tcp
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/portainer:/var/lib/docker/volumes:rw
+      - /var/run/docker.sock:/var/run/docker.sock:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

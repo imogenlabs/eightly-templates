@@ -1,0 +1,21 @@
+---
+services:
+  plixmetrics:
+    hostname: plixmetrics
+    container_name: plixmetrics
+    image: ghcr.io/plix-labs/plixmetrics:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+    ports:
+      - 8282:8282/tcp
+    networks:
+      - proxy
+    volumes:
+      - :/data:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

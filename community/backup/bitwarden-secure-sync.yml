@@ -1,0 +1,20 @@
+---
+services:
+  bitwarden-secure-sync:
+    hostname: bitwarden-secure-sync
+    container_name: bitwarden-secure-sync
+    image: aronmarinelli/bitwarden-secure-sync:latest
+    restart: unless-stopped
+    environment:
+      - PGID=100
+      - PUID=99
+      - TZ=UTC
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/bitwarden-secure-sync/config:/app/config:rw
+      - /opt/appdata/bitwarden-secure-sync/data:/app/data:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

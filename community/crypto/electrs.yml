@@ -1,0 +1,24 @@
+---
+services:
+  electrs:
+    hostname: electrs
+    container_name: electrs
+    image: ofawx/electrs
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - ELECTRS_ELECTRUM_RPC_ADDR=0.0.0.0:50001
+      - ELECTRS_DAEMON_RPC_ADDR=192.168.1.1:8332
+    ports:
+      - 50001:50001/tcp
+    networks:
+      - proxy
+    volumes:
+      - /mnt/bitcoin/electrs:/data/:rw
+      - /mnt/bitcoin/core:/data/.bitcoin/:ro
+networks:
+  proxy:
+    driver: bridge
+    external: true

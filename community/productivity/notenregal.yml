@@ -1,0 +1,22 @@
+---
+services:
+  notenregal:
+    hostname: notenregal
+    container_name: notenregal
+    image: cabi24/notenregal
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+    ports:
+      - 3001:3001/tcp
+    networks:
+      - proxy
+    volumes:
+      - /mnt/media/sheetmusic:/library:rw
+      - /opt/appdata/notenregal:/data:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

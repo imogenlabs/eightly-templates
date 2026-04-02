@@ -1,0 +1,29 @@
+---
+services:
+  borg-mysql-backup:
+    hostname: borg-mysql-backup
+    container_name: borg-mysql-backup
+    image: layr/borg-mysql-backup:borg1
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - HOST_ID=unraid
+      - PRUNE_OPTS=--keep-daily=7 --keep-weekly=4 --keep-monthly=3 --keep-within=3d
+      - CREATE_OPTS=--compression zlib,5
+      - BORG_REMOTE_PATH=borg1
+      - COMMON_OPTS=--lock-wait 18000
+    networks:
+      - proxy
+    volumes:
+      - :/backup:rw
+      - /etc/localtime:/etc/localtime:ro
+      - /opt/appdata/borg-mysql-backup/.borg/cache:/root/.cache/borg:rw
+      - /opt/appdata/borg-mysql-backup/.borg/config:/root/.config/borg:rw
+      - /opt/appdata/borg-mysql-backup/logs:/var/log:rw
+      - /opt/appdata/borg-mysql-backup:/config:ro
+networks:
+  proxy:
+    driver: bridge
+    external: true

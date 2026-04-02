@@ -1,0 +1,21 @@
+---
+services:
+  sonarrtorss:
+    hostname: sonarrtorss
+    container_name: sonarrtorss
+    image: gbendy/sonarrtorss
+    restart: unless-stopped
+    environment:
+      - PGID=100
+      - PUID=99
+      - TZ=UTC
+    ports:
+      - 18989:18989/tcp
+    networks:
+      - proxy
+    volumes:
+      - :/data:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

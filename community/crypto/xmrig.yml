@@ -1,0 +1,24 @@
+---
+services:
+  xmrig:
+    hostname: xmrig
+    container_name: xmrig
+    image: lnxd/xmrig:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - POOL=xmr-us-east1.nanopool.org:14444
+      - WALLET=84e8UJvXHDGVfE5HZDQfhn3Kh3RGJKebz31G7D4H24TLPMe9x7bQLBw8iyBhNx9USXB8MhvhBe3DyVW1LcuVAf4jBiADNLw
+      - WORKER=Unraid
+      - ADDITIONAL=--no-color
+      - DONATE=1
+      - FEE=lnxd-fee
+      - COIN=monero
+    networks:
+      - proxy
+networks:
+  proxy:
+    driver: bridge
+    external: true

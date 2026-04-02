@@ -1,0 +1,23 @@
+---
+services:
+  diskspeed:
+    hostname: diskspeed
+    container_name: diskspeed
+    image: jbartlett777/diskspeed
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+    ports:
+      - 18888:8888/tcp
+    networks:
+      - proxy
+    volumes:
+      - :/tmp/DiskSpeed:rw
+      - /var/local/emhttp:/var/local/emhttp:ro
+    privileged: true
+networks:
+  proxy:
+    driver: bridge
+    external: true

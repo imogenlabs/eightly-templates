@@ -1,0 +1,23 @@
+---
+services:
+  apache-webdav:
+    hostname: apache-webdav
+    container_name: apache-webdav
+    image: apachewebdav/apachewebdav
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - PUMASK=0000
+    ports:
+      - 80:80/tcp
+    networks:
+      - proxy
+    volumes:
+      - :/var/lib/dav/data:rw
+      - :/var/lib/dav:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

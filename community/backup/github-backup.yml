@@ -1,0 +1,22 @@
+---
+services:
+  github-backup:
+    hostname: github-backup
+    container_name: github-backup
+    image: lnxd/github-backup
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - TOKEN=REDACTED-TOKEN
+      - SCHEDULE=3600
+    networks:
+      - proxy
+    volumes:
+      - /mnt/backup/github:/home/docker/backups:rw
+      - :/home/docker/github-backup/config/:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

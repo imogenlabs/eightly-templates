@@ -1,0 +1,37 @@
+---
+services:
+  kometa:
+    hostname: kometa
+    container_name: kometa
+    image: kometateam/kometa
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - KOMETA_TEST=false|true
+      - KOMETA_DEBUG=false|true
+      - KOMETA_TRACE=false|true
+      - KOMETA_LOG_REQUESTS=false|true
+      - NO_VERIFY_SSL=False|True
+      - KOMETA_COLLECTIONS_ONLY=false|true
+      - KOMETA_METADATA_ONLY=false|true
+      - KOMETA_PLAYLISTS_ONLY=false|true
+      - KOMETA_OPERATIONS_ONLY=false|true
+      - KOMETA_OVERLAYS_ONLY=false|true
+      - KOMETA_IGNORE_SCHEDULES=false|true
+      - KOMETA_IGNORE_GHOST=false|true
+      - KOMETA_DELETE_LABELS=false|true
+      - KOMETA_NO_COUNTDOWN=false|true
+      - KOMETA_NO_MISSING=false|true
+      - KOMETA_NO_REPORT=false|true
+      - KOMETA_READ_ONLY_CONFIG=false|true
+      - LOW_PRIORITY=False|True
+    networks:
+      - proxy
+    volumes:
+      - :/config:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

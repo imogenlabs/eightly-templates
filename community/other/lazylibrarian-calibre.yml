@@ -1,0 +1,17 @@
+---
+services:
+  lazylibrarian-calibre:
+    hostname: lazylibrarian-calibre
+    container_name: lazylibrarian-calibre
+    image: thraxis/lazylibrarian-calibre
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+    networks:
+      - proxy
+networks:
+  proxy:
+    driver: bridge
+    external: true

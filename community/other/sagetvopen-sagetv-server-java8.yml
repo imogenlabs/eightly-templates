@@ -1,0 +1,25 @@
+---
+services:
+  sagetvopen-sagetv-server-java8:
+    hostname: sagetvopen-sagetv-server-java8
+    container_name: sagetvopen-sagetv-server-java8
+    image: sagetvopen/sagetv-server-java8
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - VERSION=latest
+      - JAVA_MEM_MB=1024
+      - OPT_GENTUNER=Y
+      - OPT_COMMANDIR=N
+      - OPT_COMSKIP=Y
+      - OPT_SETPERMS=Y
+      - OPT_LIRC=N
+    network_mode: host
+    volumes:
+      - /opt/appdata/sagetv/:/opt/sagetv:rw
+      - /mnt/media/sagetv/:/var/media:rw
+      - /mnt/media/videos/:/var/mediaext:rw
+      - /mnt/user:/unraid:rw
+    privileged: true

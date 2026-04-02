@@ -1,0 +1,21 @@
+---
+services:
+  windward:
+    hostname: windward
+    container_name: windward
+    image: ghcr.io/ich777/windward
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+    ports:
+      - 5127:5127/tcp
+    networks:
+      - proxy
+    volumes:
+      - :/windward:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

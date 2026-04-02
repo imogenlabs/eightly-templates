@@ -1,0 +1,17 @@
+---
+services:
+  couchdb-offical-docker-v1-x:
+    hostname: couchdb-offical-docker-v1-x
+    container_name: couchdb-offical-docker-v1-x
+    image: couchdb
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+    networks:
+      - proxy
+networks:
+  proxy:
+    driver: bridge
+    external: true

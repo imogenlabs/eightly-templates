@@ -1,0 +1,38 @@
+---
+services:
+  open-webui:
+    hostname: open-webui
+    container_name: open-webui
+    image: ghcr.io/open-webui/open-webui:main
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - ENABLE_OLLAMA_API=true|false
+      - OLLAMA_BASE_URL=http://localhost:11434
+      - ENABLE_OPENAI_API=true|false
+      - OPENAI_API_BASE_URL=https://api.openai.com/v1
+      - WEBUI_AUTH=true|false
+      - CORS_ALLOW_ORIGIN=*
+      - ENABLE_CHANNELS=false|true
+      - ENABLE_FOLDERS=true|false
+      - ENABLE_NOTES=true|false
+      - ENABLE_MEMORIES=true|false
+      - ENABLE_ADMIN_CHAT_ACCESS=true|false
+      - ENABLE_ADMIN_ANALYTICS=true|false
+      - ENABLE_EASTER_EGGS=true|false
+      - GLOBAL_LOG_LEVEL=INFO|DEBUG|WARNING|ERROR|CRITICAL
+      - ENABLE_EVALUATION_ARENA_MODELS=true|false
+      - ENABLE_MESSAGE_RATING=true|false
+      - ENABLE_COMMUNITY_SHARING=true|false
+    ports:
+      - 8080:8080/tcp
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/open-webui:/app/backend/data:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

@@ -1,0 +1,14 @@
+---
+services:
+  github-release-monitor:
+    hostname: github-release-monitor
+    container_name: github-release-monitor
+    image: ghcr.io/iamspido/github-release-monitor:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+    network_mode: host
+    volumes:
+      - :/app/data:rw

@@ -1,0 +1,30 @@
+---
+services:
+  cronmaster:
+    hostname: cronmaster
+    container_name: cronmaster
+    image: ghcr.io/fccview/cronmaster:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - NEXT_PUBLIC_CLOCK_UPDATE_INTERVAL=30000
+      - AUTH_PASSWORD=very_strong_password
+      - HOST_CRONTAB_USER=root
+      - NODE_ENV=production
+      - DOCKER=true
+    ports:
+      - 40123:3000/tcp
+    networks:
+      - proxy
+    volumes:
+      - /var/run/docker.sock:/var/run/docker.sock:rw
+      - /opt/appdata/cronmaster/scripts:/app/scripts:rw
+      - /opt/appdata/cronmaster/data:/app/data:rw
+      - /opt/appdata/cronmaster/snippets:/app/snippets:rw
+    privileged: true
+networks:
+  proxy:
+    driver: bridge
+    external: true

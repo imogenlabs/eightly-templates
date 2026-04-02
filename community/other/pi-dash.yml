@@ -1,0 +1,21 @@
+---
+services:
+  pi-dash:
+    hostname: pi-dash
+    container_name: pi-dash
+    image: ghcr.io/surajverma/pi-dash:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+    ports:
+      - 5001:5001/tcp
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/pi-dash/config.json:/app/config.json:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

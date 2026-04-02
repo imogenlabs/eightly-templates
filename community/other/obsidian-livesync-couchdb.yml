@@ -1,0 +1,23 @@
+---
+services:
+  obsidian-livesync-couchdb:
+    hostname: obsidian-livesync-couchdb
+    container_name: obsidian-livesync-couchdb
+    image: oleduc/docker-obsidian-livesync-couchdb:stable
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - SERVER_DOMAIN=http://example.com
+      - COUCHDB_USER=user
+      - COUCHDB_PASSWORD=password
+      - COUCHDB_DATABASE=obsidian
+    ports:
+      - 5984:5984/tcp
+    networks:
+      - proxy
+networks:
+  proxy:
+    driver: bridge
+    external: true

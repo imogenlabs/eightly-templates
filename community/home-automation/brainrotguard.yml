@@ -1,0 +1,24 @@
+---
+services:
+  brainrotguard:
+    hostname: brainrotguard
+    container_name: brainrotguard
+    image: ghcr.io/ghjj123/brainrotguard:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - BRG_DAILY_LIMIT_MINUTES=120
+      - BRG_TIMEZONE=America/New_York
+    ports:
+      - 8080:8080/tcp
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/brainrotguard/db:/app/db:rw
+      - :/app/config.yaml:ro
+networks:
+  proxy:
+    driver: bridge
+    external: true

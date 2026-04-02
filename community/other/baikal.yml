@@ -1,0 +1,22 @@
+---
+services:
+  baikal:
+    hostname: baikal
+    container_name: baikal
+    image: ckulka/baikal:nginx
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+    ports:
+      - 80:80/tcp
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/baikal/config:/var/www/baikal/config:rw
+      - /opt/appdata/baikal/specific:/var/www/baikal/Specific:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

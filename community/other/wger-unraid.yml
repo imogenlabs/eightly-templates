@@ -1,0 +1,34 @@
+---
+services:
+  wger-unraid:
+    hostname: wger-unraid
+    container_name: wger-unraid
+    image: wger/devel:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - DJANGO_DB_ENGINE=django.db.backends.postgresql
+      - DJANGO_DB_DATABASE=wger
+      - DJANGO_DB_USER=wger
+      - DJANGO_DB_PORT=5432
+      - TIME_ZONE=US/Central
+      - ALLOW_REGISTRATION=True
+      - ALLOW_GUEST_USERS=True
+      - ENABLE_EMAIL=False
+      - EMAIL_USE_TLS=False
+      - EMAIL_USE_SSL=False
+      - NOCAPTCHA=false
+      - DJANGO_CACHE_CLIENT_CLASS=django_redis.client.DefaultClient
+    ports:
+      - 8000:8000/tcp
+    networks:
+      - proxy
+    volumes:
+      - :/home/wger/media:rw
+      - :/home/wger/static:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

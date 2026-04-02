@@ -1,0 +1,22 @@
+---
+services:
+  onboarderr:
+    hostname: onboarderr
+    container_name: onboarderr
+    image: secretlycarl/onboarderr:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+    ports:
+      - 10000:10000/tcp
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/onboarderr:/app:rw
+      - :/mnt/disk1:ro
+networks:
+  proxy:
+    driver: bridge
+    external: true

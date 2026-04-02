@@ -1,0 +1,18 @@
+---
+services:
+  amcrest2mqtt:
+    hostname: amcrest2mqtt
+    container_name: amcrest2mqtt
+    image: dchesterton/amcrest2mqtt
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - HOME_ASSISTANT=true
+    networks:
+      - proxy
+networks:
+  proxy:
+    driver: bridge
+    external: true

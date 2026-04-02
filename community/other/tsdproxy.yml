@@ -1,0 +1,23 @@
+---
+services:
+  tsdproxy:
+    hostname: tsdproxy
+    container_name: tsdproxy
+    image: almeidapaulopt/tsdproxy:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+    ports:
+      - 8080:8080/tcp
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/tsdproxy/config:/config:rw
+      - /opt/appdata/tsdproxy/data:/data:rw
+      - /var/run/docker.sock:/var/run/docker.sock:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

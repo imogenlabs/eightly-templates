@@ -1,0 +1,26 @@
+---
+services:
+  teddycloud:
+    hostname: teddycloud
+    container_name: teddycloud
+    image: ghcr.io/toniebox-reverse-engineering/teddycloud:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+    ports:
+      - 7780:80/tcp
+      - 7443:443/tcp
+    networks:
+      - proxy
+    volumes:
+      - :/teddycloud/data/content:rw
+      - :/teddycloud/config:rw
+      - :/teddycloud/certs:rw
+      - :/teddycloud/data/library:rw
+      - :/teddycloud/data/firmware:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

@@ -1,0 +1,23 @@
+---
+services:
+  noisedash:
+    hostname: noisedash
+    container_name: noisedash
+    image: noisedash/noisedash:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+    ports:
+      - 1432:1432/tcp
+    networks:
+      - proxy
+    volumes:
+      - :/var/noisedash/db:rw
+      - :/var/noisedash/samples:rw
+      - :/var/noisedash/config:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

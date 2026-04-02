@@ -1,0 +1,30 @@
+---
+services:
+  swag:
+    hostname: swag
+    container_name: swag
+    image: lscr.io/linuxserver/swag
+    restart: unless-stopped
+    environment:
+      - PGID=100
+      - PUID=99
+      - TZ=UTC
+      - URL=example.com
+      - VALIDATION=http|dns
+      - SUBDOMAINS=www,
+      - DNSPLUGIN=cloudflare
+      - ONLY_SUBDOMAINS=false
+      - STAGING=false
+      - UMASK=022
+    ports:
+      - 443:443/tcp
+      - 80:80/tcp
+      - 443:443/udp
+    networks:
+      - proxy
+    volumes:
+      - :/config:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

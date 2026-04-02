@@ -1,0 +1,22 @@
+---
+services:
+  dovi-convert:
+    hostname: dovi-convert
+    container_name: dovi-convert
+    image: smidley/dovi-convert
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+    ports:
+      - 8080:8080/tcp
+    networks:
+      - proxy
+    volumes:
+      - :/media:rw
+      - /opt/appdata/dovi-convert:/config:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

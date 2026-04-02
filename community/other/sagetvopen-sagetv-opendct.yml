@@ -1,0 +1,18 @@
+---
+services:
+  sagetvopen-sagetv-opendct:
+    hostname: sagetvopen-sagetv-opendct
+    container_name: sagetvopen-sagetv-opendct
+    image: sagetvopen/sagetv-opendct
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - VERSION=latest
+    network_mode: host
+    volumes:
+      - /opt/appdata/opendct/etc:/etc/opendct:rw
+      - /opt/appdata/opendct/log:/var/log/opendct:rw
+      - /opt/appdata/opendct/opt:/opt/opendct:rw
+    privileged: true

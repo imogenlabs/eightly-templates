@@ -1,0 +1,23 @@
+---
+services:
+  vm-custom-icons:
+    hostname: vm-custom-icons
+    container_name: vm-custom-icons
+    image: spaceinvaderone/vm_custom_icons
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - version=2.0
+    ports:
+      - 3133:3133/tcp
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/vm_custom_icons:/config:rw
+      - /usr/local/emhttp/plugins/dynamix.vm.manager/templates/images:/unraid_vm_icons:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

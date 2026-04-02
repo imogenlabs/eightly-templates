@@ -1,0 +1,21 @@
+---
+services:
+  medassist:
+    hostname: medassist
+    container_name: medassist
+    image: ghcr.io/njic/medassist:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+    ports:
+      - 3111:3111/tcp
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/medassist/database:/app/medassist:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

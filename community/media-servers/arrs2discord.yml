@@ -1,0 +1,21 @@
+---
+services:
+  arrs2discord:
+    hostname: arrs2discord
+    container_name: arrs2discord
+    image: ghcr.io/fscorrupt/docker-arrs2discord
+    restart: unless-stopped
+    environment:
+      - PGID=100
+      - PUID=099
+      - TZ=UTC
+      - UMASK=002
+      - TERM=xterm
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/arrs2discord/config:/config:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

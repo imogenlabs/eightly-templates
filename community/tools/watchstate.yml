@@ -1,0 +1,21 @@
+---
+services:
+  watchstate:
+    hostname: watchstate
+    container_name: watchstate
+    image: ghcr.io/arabcoders/watchstate
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+    ports:
+      - 8080:8080/tcp
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/watchstate/config:/config:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

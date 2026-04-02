@@ -1,0 +1,21 @@
+---
+services:
+  speaches:
+    hostname: speaches
+    container_name: speaches
+    image: ghcr.io/speaches-ai/speaches:latest-cpu
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+    ports:
+      - 8000:8000/tcp
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/speaches/cache:/home/ubuntu/.cache/huggingface/hub:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

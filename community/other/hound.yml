@@ -1,0 +1,21 @@
+---
+services:
+  hound:
+    hostname: hound
+    container_name: hound
+    image: ghcr.io/hound-search/hound:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+    ports:
+      - 6080:6080/tcp
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/hound/data:/data:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

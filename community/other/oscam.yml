@@ -1,0 +1,22 @@
+---
+services:
+  oscam:
+    hostname: oscam
+    container_name: oscam
+    image: lscr.io/linuxserver/oscam
+    restart: unless-stopped
+    environment:
+      - PGID=100
+      - PUID=99
+      - TZ=UTC
+      - UMASK=022
+    ports:
+      - 8888:8888/tcp
+    networks:
+      - proxy
+    volumes:
+      - :/config:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

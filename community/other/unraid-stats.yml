@@ -1,0 +1,28 @@
+---
+services:
+  unraid-stats:
+    hostname: unraid-stats
+    container_name: unraid-stats
+    image: ghcr.io/xexsolutions/unraid-stats:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+    ports:
+      - 8085:8085/tcp
+    networks:
+      - proxy
+    volumes:
+      - /proc:/host/proc:ro,rslave
+      - /sys:/host/sys:ro,rslave
+      - /var/local/emhttp:/host/var/local/emhttp:ro,rslave
+      - /var/run/mdstat:/var/run/mdstat:ro
+      - /var/run/mdcmd.socket:/var/run/mdcmd.socket:ro
+      - /mnt:/host/mnt:ro,rslave
+      - /dev/disk/by-id:/host/dev/disk/by-id:ro
+    privileged: true
+networks:
+  proxy:
+    driver: bridge
+    external: true

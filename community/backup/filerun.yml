@@ -1,0 +1,24 @@
+---
+services:
+  filerun:
+    hostname: filerun
+    container_name: filerun
+    image: filerun/filerun:exp
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - FR_DB_PORT=3306
+      - FT_DB_NAME=filerun
+    ports:
+      - 7940:80/tcp
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/filerun/:/var/www/html:rw
+      - :/user-files:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

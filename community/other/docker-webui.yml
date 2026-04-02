@@ -1,0 +1,25 @@
+---
+services:
+  docker-webui:
+    hostname: docker-webui
+    container_name: docker-webui
+    image: olprog/unraid-docker-webui
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - TITLE=Docker WebUI
+      - PORT=8080
+    ports:
+      - 1111:8080/tcp
+    networks:
+      - proxy
+    volumes:
+      - /mnt/docker/Docker-WebUI/config:/config:rw
+      - /var/local/emhttp/plugins/dynamix.docker.manager:/data:ro
+    privileged: true
+networks:
+  proxy:
+    driver: bridge
+    external: true

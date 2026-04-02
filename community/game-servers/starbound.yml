@@ -1,0 +1,24 @@
+---
+services:
+  starbound:
+    hostname: starbound
+    container_name: starbound
+    image: ghcr.io/ich777/steamcmd:starbound
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+    ports:
+      - 21025:21025/tcp
+      - 21025:21025/udp
+      - 21026:21026/tcp
+    networks:
+      - proxy
+    volumes:
+      - :/serverdata/steamcmd:rw
+      - :/serverdata/serverfiles:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

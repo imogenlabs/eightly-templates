@@ -1,0 +1,25 @@
+---
+services:
+  binhex-sabnzbd:
+    hostname: binhex-sabnzbd
+    container_name: binhex-sabnzbd
+    image: ghcr.io/binhex/arch-sabnzbd
+    restart: unless-stopped
+    environment:
+      - PGID=100
+      - PUID=99
+      - TZ=UTC
+      - ENABLE_HEALTHCHECK=yes|no
+      - HEALTHCHECK_HOSTNAME=google.com
+      - UMASK=000
+    ports:
+      - 8080:8080/tcp
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/sabnzbd:/config:rw
+      - :/data:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

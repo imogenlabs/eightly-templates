@@ -1,0 +1,26 @@
+---
+services:
+  kaizoku:
+    hostname: kaizoku
+    container_name: kaizoku
+    image: ghcr.io/oae/kaizoku:latest
+    restart: unless-stopped
+    environment:
+      - PGID=100
+      - PUID=099
+      - TZ=UTC
+      - DATABASE_URL=postgresql://kaizoku:kaizoku@db:5432/kaizoku
+      - REDIS_PORT=6379
+      - KAIZOKU_PORT=3000
+    ports:
+      - 3000:3000/tcp
+    networks:
+      - proxy
+    volumes:
+      - :/data:rw
+      - /opt/appdata/kaizoku/config:/config:rw
+      - /opt/appdata/kaizoku/logs:/logs:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

@@ -1,0 +1,23 @@
+---
+services:
+  servicecontrol-audit:
+    hostname: servicecontrol-audit
+    container_name: servicecontrol-audit
+    image: particular/servicecontrol-audit:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - RAVENDB_CONNECTIONSTRING=http://servicecontrol-db:8080
+      - SERVICECONTROLQUEUEADDRESS=Particular.ServiceControl
+    ports:
+      - 44444:44444/tcp
+    networks:
+      - proxy
+    volumes:
+      - /mnt/cache/appdata/ParticularPlatform/:/usr/share/ParticularSoftware/:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

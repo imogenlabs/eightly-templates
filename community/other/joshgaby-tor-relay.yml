@@ -1,0 +1,25 @@
+---
+services:
+  joshgaby-tor-relay:
+    hostname: joshgaby-tor-relay
+    container_name: joshgaby-tor-relay
+    image: joshgaby/tor-server
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - TOR_NICKNAME=Tor4
+    ports:
+      - 9001:9001/tcp
+      - 9030:9030/tcp
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/tor-data/config/:/etc/tor/:rw
+      - /opt/appdata/tor-data/data/:/var/lib/tor/:rw
+      - /etc/localtime:/etc/localtime:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

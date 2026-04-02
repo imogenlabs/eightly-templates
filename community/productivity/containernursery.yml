@@ -1,0 +1,22 @@
+---
+services:
+  containernursery:
+    hostname: containernursery
+    container_name: containernursery
+    image: ghcr.io/itsecholot/containernursery:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - CN_LOG_LEVEL=info
+      - CN_LOG_JSON=false
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/ContainerNursery/config:/usr/src/app/config:rw
+      - /var/run/docker.sock:/var/run/docker.sock:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

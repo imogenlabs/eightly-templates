@@ -1,0 +1,28 @@
+---
+services:
+  squad:
+    hostname: squad
+    container_name: squad
+    image: ghcr.io/ich777/steamcmd:squad
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+    ports:
+      - 7787:7787/udp
+      - 7788:7788/udp
+      - 27165:27165/udp
+      - 27166:27166/udp
+      - 27166:27166/tcp
+      - 21114:21114/tcp
+      - 21114:21114/udp
+    networks:
+      - proxy
+    volumes:
+      - :/serverdata/steamcmd:rw
+      - :/serverdata/serverfiles:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

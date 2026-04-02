@@ -1,0 +1,22 @@
+---
+services:
+  wizarr:
+    hostname: wizarr
+    container_name: wizarr
+    image: ghcr.io/wizarrrr/wizarr
+    restart: unless-stopped
+    environment:
+      - PGID=100
+      - PUID=99
+      - TZ=UTC
+      - DISABLE_BUILTIN_AUTH=false
+    ports:
+      - 5690:5690/tcp
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/wizarr/database:/data/database:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

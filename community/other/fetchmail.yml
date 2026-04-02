@@ -1,0 +1,20 @@
+---
+services:
+  fetchmail:
+    hostname: fetchmail
+    container_name: fetchmail
+    image: patrickstigler/docker-fetchmail
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - TIMECRON=300
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/fetchmail:/data/etc/:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

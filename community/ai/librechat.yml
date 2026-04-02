@@ -1,0 +1,29 @@
+---
+services:
+  librechat:
+    hostname: librechat
+    container_name: librechat
+    image: ghcr.io/danny-avila/librechat:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - HOST=0.0.0.0
+      - DOMAIN_CLIENT=http://[IP]:[PORT:3080]
+      - DOMAIN_SERVER=http://[IP]:[PORT:3080]
+      - OPENAI_API_KEY=user_provided
+      - SEARCH=false
+      - UID=99
+      - GID=100
+    ports:
+      - 3080:3080/tcp
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/librechat/images:/app/client/public/images:rw
+      - /opt/appdata/librechat/logs:/app/logs:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

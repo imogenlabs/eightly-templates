@@ -1,0 +1,28 @@
+---
+services:
+  ampd:
+    hostname: ampd
+    container_name: ampd
+    image: rain0r/ampd:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - MPD_PORT=6600
+      - LOCAL_COVER_CACHE=false|true
+      - MB_COVER_CACHE=false|true
+      - RESET_MODES_ON_CLEAR=false|true
+      - CREATE_NEW_PLAYLISTS=false|true
+      - DELETE_EXISTING_PLAYLISTS=false|true
+      - HOME_DIR=/opt/ampd/home
+    ports:
+      - 8080:8080/tcp
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/ampd:/opt/ampd/home:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

@@ -1,0 +1,23 @@
+---
+services:
+  jellylooter:
+    hostname: jellylooter
+    container_name: jellylooter
+    image: ghcr.io/jlightner86/jellylooter:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+    ports:
+      - 5000:5000/tcp
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/jellylooter:/config:rw
+      - :/storage:rw
+      - :/cache:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

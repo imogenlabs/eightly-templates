@@ -1,0 +1,23 @@
+---
+services:
+  enigmatica6:
+    hostname: enigmatica6
+    container_name: enigmatica6
+    image: goobaroo/enigmatica6:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - EULA=false
+      - MAX_RAM=5G
+    ports:
+      - 25565:25565/tcp
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/enigmatica6/:/data:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

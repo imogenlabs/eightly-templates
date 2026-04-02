@@ -1,0 +1,24 @@
+---
+services:
+  puppetmaster:
+    hostname: puppetmaster
+    container_name: puppetmaster
+    image: deasmi/docker-puppetmaster
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+    ports:
+      - 8140:8140/tcp
+      - 8081:8081/tcp
+    networks:
+      - proxy
+    volumes:
+      - :/etc/puppetlabs/puppet:rw
+      - :/etc/puppetlabs/puppet/ssl:rw
+      - :/etc/puppetlabs/code:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

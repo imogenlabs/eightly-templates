@@ -1,0 +1,22 @@
+---
+services:
+  rsnapshot:
+    hostname: rsnapshot
+    container_name: rsnapshot
+    image: lscr.io/linuxserver/rsnapshot
+    restart: unless-stopped
+    environment:
+      - PGID=100
+      - PUID=99
+      - TZ=UTC
+      - UMASK=022
+    networks:
+      - proxy
+    volumes:
+      - :/config:rw
+      - :/.snapshots:rw
+      - :/data:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

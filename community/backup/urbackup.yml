@@ -1,0 +1,17 @@
+---
+services:
+  urbackup:
+    hostname: urbackup
+    container_name: urbackup
+    image: uroni/urbackup-server
+    restart: unless-stopped
+    environment:
+      - PGID=100
+      - PUID=1000
+      - TZ=UTC
+      - UMASK=000
+    network_mode: host
+    volumes:
+      - :/backups:rw
+      - :/var/urbackup:rw
+      - :/var/log:rw

@@ -1,0 +1,22 @@
+---
+services:
+  szurubooru-client:
+    hostname: szurubooru-client
+    container_name: szurubooru-client
+    image: szurubooru/client:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - BUILD_INFO=latest
+    ports:
+      - 8118:80/tcp
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/szurubooru/data:/data:ro
+networks:
+  proxy:
+    driver: bridge
+    external: true

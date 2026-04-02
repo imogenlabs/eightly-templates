@@ -1,0 +1,21 @@
+---
+services:
+  crontab:
+    hostname: crontab
+    container_name: crontab
+    image: willfarrell/crontab:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/crontab/config:/opt/crontab:rw
+      - /opt/appdata/crontab/logs:/var/log/crontab:rw
+      - /var/run/docker.sock:/var/run/docker.sock:ro
+networks:
+  proxy:
+    driver: bridge
+    external: true

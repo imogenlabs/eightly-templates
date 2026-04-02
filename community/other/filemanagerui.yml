@@ -1,0 +1,19 @@
+---
+services:
+  filemanagerui:
+    hostname: filemanagerui
+    container_name: filemanagerui
+    image: jandrop/file-manager-ui:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+    ports:
+      - 8764:8764/tcp
+    networks:
+      - proxy
+networks:
+  proxy:
+    driver: bridge
+    external: true

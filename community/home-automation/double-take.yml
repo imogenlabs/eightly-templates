@@ -1,0 +1,21 @@
+---
+services:
+  double-take:
+    hostname: double-take
+    container_name: double-take
+    image: skrashevich/double-take:v1.13.11.8
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+    ports:
+      - 3000:3000/tcp
+    networks:
+      - proxy
+    volumes:
+      - :/.storage:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

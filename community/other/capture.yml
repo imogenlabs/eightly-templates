@@ -1,0 +1,20 @@
+---
+services:
+  capture:
+    hostname: capture
+    container_name: capture
+    image: ghcr.io/bluewave-labs/capture:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - API_SECRET=REPLACE_WITH_YOUR_SECRET
+    ports:
+      - 59232:59232/tcp
+    networks:
+      - proxy
+networks:
+  proxy:
+    driver: bridge
+    external: true

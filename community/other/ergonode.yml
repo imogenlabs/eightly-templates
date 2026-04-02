@@ -1,0 +1,23 @@
+---
+services:
+  ergonode:
+    hostname: ergonode
+    container_name: ergonode
+    image: ergoplatform/ergo
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+    ports:
+      - 9030:9030/tcp
+      - 9053:9053/tcp
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/ergo/data:/home/ergo/.ergo:rw
+      - :/etc/myergo.conf:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

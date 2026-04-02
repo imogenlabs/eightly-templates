@@ -1,0 +1,22 @@
+---
+services:
+  eas3-mqtt-gateway:
+    hostname: eas3-mqtt-gateway
+    container_name: eas3-mqtt-gateway
+    image: docker.io/swiss01/eas3-mqtt:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - MQTT_AUTODISCOVERY_FREQUENCY=10
+      - MQTT_AUTODISCOVERY_DISABLED=false
+      - EAS3_MQTT_DEVICE_PREFIX=eas3_
+    ports:
+      - 45454:45454/udp
+    networks:
+      - proxy
+networks:
+  proxy:
+    driver: bridge
+    external: true

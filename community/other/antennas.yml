@@ -1,0 +1,21 @@
+---
+services:
+  antennas:
+    hostname: antennas
+    container_name: antennas
+    image: thejf/antennas
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+    ports:
+      - 5004:5004/tcp
+    networks:
+      - proxy
+    volumes:
+      - :/antennas/config:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

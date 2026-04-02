@@ -1,0 +1,19 @@
+---
+services:
+  s3sync:
+    hostname: s3sync
+    container_name: s3sync
+    image: whatname/docker-s3sync
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+    networks:
+      - proxy
+    volumes:
+      - :/data/example:ro
+networks:
+  proxy:
+    driver: bridge
+    external: true

@@ -1,0 +1,21 @@
+---
+services:
+  syncyomi:
+    hostname: syncyomi
+    container_name: syncyomi
+    image: ghcr.io/syncyomi/syncyomi:latest
+    restart: unless-stopped
+    environment:
+      - PGID=100
+      - PUID=99
+      - TZ=Asia/Paris
+    ports:
+      - 8282:8282/tcp
+    networks:
+      - proxy
+    volumes:
+      - :/config:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

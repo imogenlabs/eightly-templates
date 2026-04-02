@@ -1,0 +1,22 @@
+---
+services:
+  koinsight:
+    hostname: koinsight
+    container_name: koinsight
+    image: ghcr.io/georgesg/koinsight:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - MAX_FILE_SIZE_MB=100
+    ports:
+      - 3000:3000/tcp
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/koinsight/data:/app/data:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

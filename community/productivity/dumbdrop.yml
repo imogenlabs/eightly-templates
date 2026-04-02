@@ -1,0 +1,21 @@
+---
+services:
+  dumbdrop:
+    hostname: dumbdrop
+    container_name: dumbdrop
+    image: dumbwareio/dumbdrop:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+    ports:
+      - 3000:3000/tcp
+    networks:
+      - proxy
+    volumes:
+      - :/app/uploads:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

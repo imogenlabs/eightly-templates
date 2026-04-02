@@ -1,0 +1,22 @@
+---
+services:
+  binhex-teamspeak:
+    hostname: binhex-teamspeak
+    container_name: binhex-teamspeak
+    image: ghcr.io/binhex/arch-teamspeak
+    restart: unless-stopped
+    environment:
+      - PGID=100
+      - PUID=99
+      - TZ=UTC
+      - ENABLE_HEALTHCHECK=yes|no
+      - HEALTHCHECK_HOSTNAME=google.com
+      - UMASK=000
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/teamspeak:/config:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

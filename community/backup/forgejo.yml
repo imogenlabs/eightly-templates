@@ -1,0 +1,22 @@
+---
+services:
+  forgejo:
+    hostname: forgejo
+    container_name: forgejo
+    image: codeberg.org/forgejo/forgejo:11
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+    ports:
+      - 22:22/tcp
+      - 3000:3000/tcp
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/forgejo:/data:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

@@ -1,0 +1,22 @@
+---
+services:
+  rclone:
+    hostname: rclone
+    container_name: rclone
+    image: rclone/rclone:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+    ports:
+      - 5572:5572/tcp
+    networks:
+      - proxy
+    volumes:
+      - :/config/rclone:rw
+      - :/data:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

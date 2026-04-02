@@ -1,0 +1,43 @@
+---
+services:
+  binhex-sabnzbdvpn:
+    hostname: binhex-sabnzbdvpn
+    container_name: binhex-sabnzbdvpn
+    image: ghcr.io/binhex/arch-sabnzbdvpn
+    restart: unless-stopped
+    environment:
+      - PGID=100
+      - PUID=99
+      - TZ=UTC
+      - VPN_ENABLED=yes|no
+      - VPN_PROV=pia|airvpn|protonvpn|custom
+      - VPN_CLIENT=openvpn|wireguard
+      - STRICT_PORT_FORWARD=no|yes
+      - ENABLE_PRIVOXY=no|yes
+      - ENABLE_STARTUP_SCRIPTS=no|yes
+      - USERSPACE_WIREGUARD=no|yes
+      - ENABLE_SOCKS=no|yes
+      - SOCKS_USER=admin
+      - SOCKS_PASS=socks
+      - LAN_NETWORK=192.168.1.0/24
+      - NAME_SERVERS=1.1.1.1,1.0.0.1
+      - DEBUG=false|true
+      - ENABLE_HEALTHCHECK=yes|no
+      - HEALTHCHECK_HOSTNAME=google.com
+      - UMASK=000
+    ports:
+      - 8080:8080/tcp
+      - 8118:8118/tcp
+      - 9118:9118/tcp
+      - 58946:58946/tcp
+      - 58946:58946/udp
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/sabnzbdvpn:/config:rw
+      - :/data:rw
+    privileged: true
+networks:
+  proxy:
+    driver: bridge
+    external: true

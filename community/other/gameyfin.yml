@@ -1,0 +1,27 @@
+---
+services:
+  gameyfin:
+    hostname: gameyfin
+    container_name: gameyfin
+    image: ghcr.io/gameyfin/gameyfin:2
+    restart: unless-stopped
+    environment:
+      - PGID=100
+      - PUID=99
+      - TZ=UTC
+    ports:
+      - 8080:8080/tcp
+      - 6969:6969/tcp
+      - 6881:6881/tcp
+    networks:
+      - proxy
+    volumes:
+      - /path/on/host/to/video/game/files:/games/my-video-game-library:rw
+      - /opt/appdata/gameyfin/db:/opt/gameyfin/db:rw
+      - /opt/appdata/gameyfin/data:/opt/gameyfin/data:rw
+      - /opt/appdata/gameyfin/plugindata:/opt/gameyfin/plugindata:rw
+      - /opt/appdata/gameyfin/logs:/opt/gameyfin/logs:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

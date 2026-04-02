@@ -1,0 +1,21 @@
+---
+services:
+  tile38:
+    hostname: tile38
+    container_name: tile38
+    image: tile38/tile38
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+    ports:
+      - 9851:9851/tcp
+    networks:
+      - proxy
+    volumes:
+      - :/data:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

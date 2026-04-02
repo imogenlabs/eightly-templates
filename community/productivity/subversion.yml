@@ -1,0 +1,22 @@
+---
+services:
+  subversion:
+    hostname: subversion
+    container_name: subversion
+    image: elleflorio/svn-server
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+    ports:
+      - 3690:3690/tcp
+      - 80:80/tcp
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/subversion:/home/svn:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

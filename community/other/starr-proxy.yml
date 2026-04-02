@@ -1,0 +1,21 @@
+---
+services:
+  starr-proxy:
+    hostname: starr-proxy
+    container_name: starr-proxy
+    image: ghcr.io/notifiarr/starrproxy:main
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+    ports:
+      - 9090:80/tcp
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/starr_proxy/config:/config:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

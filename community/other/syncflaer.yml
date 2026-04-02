@@ -1,0 +1,19 @@
+---
+services:
+  syncflaer:
+    hostname: syncflaer
+    container_name: syncflaer
+    image: ghcr.io/containeroo/syncflaer:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/syncflaer/config.yml:/config.yml:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

@@ -1,0 +1,23 @@
+---
+services:
+  postscriptum:
+    hostname: postscriptum
+    container_name: postscriptum
+    image: ghcr.io/ich777/steamcmd:postscriptum
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+    ports:
+      - 10027:10027/udp
+      - 10037:10037/udp
+    networks:
+      - proxy
+    volumes:
+      - :/serverdata/steamcmd:rw
+      - :/serverdata/serverfiles:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

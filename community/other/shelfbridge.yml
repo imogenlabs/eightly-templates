@@ -1,0 +1,21 @@
+---
+services:
+  shelfbridge:
+    hostname: shelfbridge
+    container_name: shelfbridge
+    image: ghcr.io/rohit-purandare/shelfbridge:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/shelfbridge/config:/app/config:rw
+      - /opt/appdata/shelfbridge/data:/app/data:rw
+      - /opt/appdata/shelfbridge/logs:/app/logs:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

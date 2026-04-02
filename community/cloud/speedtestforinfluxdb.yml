@@ -1,0 +1,19 @@
+---
+services:
+  speedtestforinfluxdb:
+    hostname: speedtestforinfluxdb
+    container_name: speedtestforinfluxdb
+    image: barrycarey/speedtest-for-influxdb-and-grafana
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/speedtest-influxdb/config.ini:/src/config.ini:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

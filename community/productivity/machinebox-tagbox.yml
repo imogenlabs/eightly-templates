@@ -1,0 +1,24 @@
+---
+services:
+  machinebox-tagbox:
+    hostname: machinebox-tagbox
+    container_name: machinebox-tagbox
+    image: machinebox/tagbox
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - MB_ADDRESS=0.0.0.0
+      - MB_TAGBOX_READ_ONLY=false
+      - MB_TAGBOX_ONLY_CUSTOM_TAGS=false
+      - MB_DOWNLOAD_TIMEOUT_SECONDS=60
+      - MB_DISABLE_CORS=false
+    ports:
+      - 8082:8080/tcp
+    networks:
+      - proxy
+networks:
+  proxy:
+    driver: bridge
+    external: true

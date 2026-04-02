@@ -1,0 +1,16 @@
+---
+services:
+  harassarr:
+    hostname: harassarr
+    container_name: harassarr
+    image: mtrogman/harassarr:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - TIME=08:00
+      - DRYRUN=False
+    network_mode: host
+    volumes:
+      - /opt/appdata/harassarr/config:/config:rw

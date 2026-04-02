@@ -1,0 +1,27 @@
+---
+services:
+  godoxy:
+    hostname: godoxy
+    container_name: godoxy
+    image: ghcr.io/yusing/godoxy:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - GODOXY_API_JWT_TOKEN_TTL=1h
+      - GODOXY_API_USER=admin
+      - GODOXY_API_ADDR=127.0.0.1:8888
+      - GODOXY_HTTP_ADDR=:80
+      - GODOXY_HTTPS_ADDR=:443
+      - GODOXY_API_JWT_SECURE=true|false
+      - SOCKET_PROXY_LISTEN_ADDR=127.0.0.1:2375
+      - GODOXY_DEBUG=false|true
+      - GODOXY_UID=99
+      - GODOXY_GID=100
+    network_mode: host
+    volumes:
+      - /opt/appdata/go_doxy/config:/app/config:rw
+      - /opt/appdata/go_doxy/error_pages:/app/error_pages:rw
+      - /opt/appdata/go_doxy/certs:/app/certs:rw
+      - /var/run/docker.sock:/var/run/docker.sock:ro

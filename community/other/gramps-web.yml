@@ -1,0 +1,29 @@
+---
+services:
+  gramps-web:
+    hostname: gramps-web
+    container_name: gramps-web
+    image: ghcr.io/gramps-project/grampsweb
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - GRAMPSWEB_TREE=Gramps Web
+    ports:
+      - 5000:5000/tcp
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/gramps/users:/app/users:rw
+      - /opt/appdata/gramps/indexdir:/app/indexdir:rw
+      - /opt/appdata/gramps/thumbnail_cache:/app/thumbnail_cache:rw
+      - /opt/appdata/gramps/cache:/app/cache:rw
+      - /opt/appdata/gramps/secret:/app/secret:rw
+      - /opt/appdata/gramps/database:/root/.gramps/grampsdb:rw
+      - /opt/appdata/gramps/media:/app/media:rw
+      - /opt/appdata/gramps/tmp:/tmp:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

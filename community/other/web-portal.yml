@@ -1,0 +1,23 @@
+---
+services:
+  web-portal:
+    hostname: web-portal
+    container_name: web-portal
+    image: ghcr.io/enchant97/web-portal:2
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - ALLOW_ICON_UPLOADS=True
+    ports:
+      - 8000:8000/tcp
+    networks:
+      - proxy
+    volumes:
+      - :/app/data:rw
+      - :/data/plugins:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

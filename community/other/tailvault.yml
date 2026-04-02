@@ -1,0 +1,22 @@
+---
+services:
+  tailvault:
+    hostname: tailvault
+    container_name: tailvault
+    image: spaceinvaderone/tailvault:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+    ports:
+      - 22:22/tcp
+    networks:
+      - proxy
+    volumes:
+      - :/backups:rw
+      - :/config:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

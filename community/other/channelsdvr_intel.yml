@@ -1,0 +1,15 @@
+---
+services:
+  channelsdvr-intel:
+    hostname: channelsdvr-intel
+    container_name: channelsdvr-intel
+    image: fancybits/channels-dvr:tve
+    restart: unless-stopped
+    environment:
+      - PGID=100
+      - PUID=99
+      - TZ=America/New_York
+    network_mode: host
+    volumes:
+      - /mnt/data/Media/ChannelsDVR:/shares/DVR:rw
+      - /opt/appdata/channels-dvr:/channels-dvr:rw

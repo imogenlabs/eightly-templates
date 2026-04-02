@@ -1,0 +1,24 @@
+---
+services:
+  opera:
+    hostname: opera
+    container_name: opera
+    image: lscr.io/linuxserver/opera
+    restart: unless-stopped
+    environment:
+      - PGID=100
+      - PUID=99
+      - TZ=UTC
+      - OPERA_CLI=https://www.linuxserver.io/
+      - UMASK=022
+    ports:
+      - 3000:3000/tcp
+      - 3001:3001/tcp
+    networks:
+      - proxy
+    volumes:
+      - :/config:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

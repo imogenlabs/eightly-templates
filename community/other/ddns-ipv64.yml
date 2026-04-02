@@ -1,0 +1,24 @@
+---
+services:
+  ddns-ipv64:
+    hostname: ddns-ipv64
+    container_name: ddns-ipv64
+    image: alcapone1933/ddns-ipv64:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - CRON_TIME=*/15 * * * *
+      - CRON_TIME_DIG=*/30 * * * *
+      - DOMAIN_PRAEFIX_YES=yes|no
+      - IP_CHECK=yes|no
+      - NAME_SERVER=ns1.ipv64.net
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/ddns-ipv64:/data:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

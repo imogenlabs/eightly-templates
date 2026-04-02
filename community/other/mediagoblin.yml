@@ -1,0 +1,21 @@
+---
+services:
+  mediagoblin:
+    hostname: mediagoblin
+    container_name: mediagoblin
+    image: mtlynch/mediagoblin:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+    ports:
+      - 6543:6543/tcp
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/mediagoblin/:/var/lib/mediagoblin:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

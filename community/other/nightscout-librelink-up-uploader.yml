@@ -1,0 +1,22 @@
+---
+services:
+  nightscout-librelink-up-uploader:
+    hostname: nightscout-librelink-up-uploader
+    container_name: nightscout-librelink-up-uploader
+    image: timoschlueter/nightscout-librelink-up
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=Europe/Madrid
+      - LINK_UP_VERSION=4.16.0
+      - LOG_LEVEL=info
+      - NIGHTSCOUT_DISABLE_HTTPS=false
+      - SINGLE_SHOT=false
+      - ALL_DATA=true
+    networks:
+      - proxy
+networks:
+  proxy:
+    driver: bridge
+    external: true

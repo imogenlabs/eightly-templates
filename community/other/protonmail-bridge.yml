@@ -1,0 +1,22 @@
+---
+services:
+  protonmail-bridge:
+    hostname: protonmail-bridge
+    container_name: protonmail-bridge
+    image: shenxn/protonmail-bridge
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+    ports:
+      - 25:25/tcp
+      - 143:143/tcp
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/protonmail-bridge/:/root:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

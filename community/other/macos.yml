@@ -1,0 +1,30 @@
+---
+services:
+  macos:
+    hostname: macos
+    container_name: macos
+    image: dockurr/macos:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - VERSION=15|14|13|12|11
+      - DISK_SIZE=64G
+      - RAM_SIZE=4G
+      - CPU_CORES=1
+    ports:
+      - 8006:8006/tcp
+      - 5900:5900/tcp
+      - 5900:5900/udp
+    networks:
+      - proxy
+    volumes:
+      - :/storage:rw
+      - /dev/kvm:/dev/kvm:rw
+      - /dev/net/tun:/dev/net/tun:rw
+    privileged: true
+networks:
+  proxy:
+    driver: bridge
+    external: true

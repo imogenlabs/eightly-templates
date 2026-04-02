@@ -1,0 +1,22 @@
+---
+services:
+  prometheus:
+    hostname: prometheus
+    container_name: prometheus
+    image: prom/prometheus
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+    ports:
+      - 9090:9090/tcp
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/prometheus/data:/prometheus:rw
+      - /opt/appdata/prometheus/etc:/etc/prometheus/:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

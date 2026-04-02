@@ -1,0 +1,24 @@
+---
+services:
+  unifi-to-discord-webhook:
+    hostname: unifi-to-discord-webhook
+    container_name: unifi-to-discord-webhook
+    image: redzguilt/unifi-webhook-to-discord:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - webhook=https://discord.com/api/webhooks/1234567890/abcdefghijklmno
+      - MA:CA:DD:RR:EE:S1=MA:CA:DD:RR:EE:S1
+      - MA:CA:DD:RR:EE:S2=MA:CA:DD:RR:EE:S2
+    ports:
+      - 8080:8080/tcp
+    networks:
+      - proxy
+    volumes:
+      - :/var/:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

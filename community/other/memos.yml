@@ -1,0 +1,21 @@
+---
+services:
+  memos:
+    hostname: memos
+    container_name: memos
+    image: neosmemo/memos:stable
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+    ports:
+      - 5230:5230/tcp
+    networks:
+      - proxy
+    volumes:
+      - :/var/opt/memos:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

@@ -1,0 +1,22 @@
+---
+services:
+  gpodder:
+    hostname: gpodder
+    container_name: gpodder
+    image: xthursdayx/gpodder-docker:latest
+    restart: unless-stopped
+    environment:
+      - PGID=100
+      - PUID=99
+      - TZ=America/New_York
+    ports:
+      - 3000:3000/tcp
+    networks:
+      - proxy
+    volumes:
+      - :/downloads:rw
+      - /mnt/cache/appdata/gpodder:/config:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

@@ -1,0 +1,37 @@
+---
+services:
+  immich:
+    hostname: immich
+    container_name: immich
+    image: ghcr.io/imagegenius/immich
+    restart: unless-stopped
+    environment:
+      - PGID=100
+      - PUID=99
+      - TZ=UTC
+      - DB_HOSTNAME=192.168.1.x
+      - DB_USERNAME=postgres
+      - DB_PASSWORD=postgres
+      - DB_DATABASE_NAME=immich
+      - REDIS_HOSTNAME=192.168.1.x
+      - DB_PORT=5432
+      - REDIS_PORT=6379
+      - SERVER_HOST=0.0.0.0
+      - SERVER_PORT=8080
+      - MACHINE_LEARNING_HOST=0.0.0.0
+      - MACHINE_LEARNING_PORT=3003
+      - MACHINE_LEARNING_WORKERS=1
+      - MACHINE_LEARNING_WORKER_TIMEOUT=120
+      - UMASK=022
+    ports:
+      - 8080:8080/tcp
+    networks:
+      - proxy
+    volumes:
+      - :/config:rw
+      - :/photos:rw
+      - :/libraries:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

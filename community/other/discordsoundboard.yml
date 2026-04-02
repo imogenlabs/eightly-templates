@@ -1,0 +1,27 @@
+---
+services:
+  discordsoundboard:
+    hostname: discordsoundboard
+    container_name: discordsoundboard
+    image: davefurrer/discordsoundboard
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - discordclientid=replace_with_your_discord_client_id
+      - discordclientsecret=replace_with_your_discord_secret
+      - jwtsecret=your-secret-key-here-change-this-in-production
+      - frontendurl=http://localhost:8080
+    ports:
+      - 8080:8080/tcp
+    networks:
+      - proxy
+    volumes:
+      - :/etc/DiscordSoundboard/bin/sounds:rw
+      - /opt/appdata/DiscordSoundboard:/discordDB:rw
+      - /opt/appdata/DiscordSoundboard:/etc/DiscordSoundboard/config:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

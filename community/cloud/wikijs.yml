@@ -1,0 +1,29 @@
+---
+services:
+  wikijs:
+    hostname: wikijs
+    container_name: wikijs
+    image: requarks/wiki
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - DB_TYPE=mariadb
+      - DB_HOST=192.168.1.2
+      - DB_PORT=3306
+      - DB_USER=wikijs
+      - DB_PASS=secretpassword
+      - DB_NAME=wikijs
+      - DB_SSL=false
+      - DB_FILEPATH=/mnt/user/appdata/wikijs/db
+    ports:
+      - 3000:3000/tcp
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/wikijs/logs:/logs:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

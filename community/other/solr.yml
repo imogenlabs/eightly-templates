@@ -1,0 +1,23 @@
+---
+services:
+  solr:
+    hostname: solr
+    container_name: solr
+    image: bitnami/solr:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - SOLR_PORT_NUMBER=8983
+      - SOLR_CORE=my_core
+    ports:
+      - 8983:8983/tcp
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/solr/:/bitnami:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

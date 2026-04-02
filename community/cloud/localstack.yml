@@ -1,0 +1,24 @@
+---
+services:
+  localstack:
+    hostname: localstack
+    container_name: localstack
+    image: localstack/localstack:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - DEBUG=0|1
+    ports:
+      - 4566:4566/tcp
+      - 4510-4559:4510-4559/tcp
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/localstack/data:/var/lib/localstack:rw
+      - /var/run/docker.sock:/var/run/docker.sock:ro
+networks:
+  proxy:
+    driver: bridge
+    external: true

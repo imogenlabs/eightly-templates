@@ -1,0 +1,19 @@
+---
+services:
+  chatbot-ollama:
+    hostname: chatbot-ollama
+    container_name: chatbot-ollama
+    image: ghcr.io/ivanfioravanti/chatbot-ollama:main
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+    ports:
+      - 3000:3000/tcp
+    networks:
+      - proxy
+networks:
+  proxy:
+    driver: bridge
+    external: true

@@ -1,0 +1,23 @@
+---
+services:
+  tabby-web:
+    hostname: tabby-web
+    container_name: tabby-web
+    image: ghcr.io/eugeny/tabby-web:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - DATABASE_URL=mysql://root:123@db/tabby
+      - DEBUG=false
+      - DOCKERIZE_ARGS=-wait tcp://db:3306 -timeout 60s
+      - PORT=80
+    ports:
+      - 9090:80/tcp
+    networks:
+      - proxy
+networks:
+  proxy:
+    driver: bridge
+    external: true

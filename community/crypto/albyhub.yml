@@ -1,0 +1,23 @@
+---
+services:
+  albyhub:
+    hostname: albyhub
+    container_name: albyhub
+    image: ghcr.io/getalby/hub
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - WORK_DIR=/data
+      - LOG_LEVEL=1|2|3|4|5|6
+    ports:
+      - 8080:8080/tcp
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/albyhub:/data:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

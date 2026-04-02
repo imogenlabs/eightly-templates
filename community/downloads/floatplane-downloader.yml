@@ -1,0 +1,21 @@
+---
+services:
+  floatplane-downloader:
+    hostname: floatplane-downloader
+    container_name: floatplane-downloader
+    image: inrix/floatplane-downloader:dev
+    restart: unless-stopped
+    environment:
+      - PGID=100
+      - PUID=99
+      - TZ=UTC
+      - UMASK=002
+    networks:
+      - proxy
+    volumes:
+      - :/fp/videos:rw
+      - /opt/appdata/floatplane-downloader/db:/fp/db:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

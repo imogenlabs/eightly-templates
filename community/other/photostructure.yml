@@ -1,0 +1,27 @@
+---
+services:
+  photostructure:
+    hostname: photostructure
+    container_name: photostructure
+    image: photostructure/server:stable
+    restart: unless-stopped
+    environment:
+      - PGID=100
+      - PUID=99
+      - TZ=UTC
+      - UMASK=0002
+      - PS_LOG_LEVEL=error
+    ports:
+      - 1787:1787/tcp
+    networks:
+      - proxy
+    volumes:
+      - /mnt/Photos:/ps/library:rw
+      - :/mnt/to-import-photos:rw
+      - /opt/appdata/photostructure/tmp:/ps/tmp:rw
+      - /opt/appdata/photostructure/logs:/ps/logs:rw
+      - /opt/appdata/photostructure/config:/ps/config:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

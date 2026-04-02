@@ -1,0 +1,23 @@
+---
+services:
+  hydroxide:
+    hostname: hydroxide
+    container_name: hydroxide
+    image: heywoodlh/hydroxide
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+    ports:
+      - 1025:1025/tcp
+      - 1143:1143/tcp
+      - 8080:8080/tcp
+    networks:
+      - proxy
+    volumes:
+      - :/root/.config/hydroxide:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

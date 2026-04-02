@@ -1,0 +1,22 @@
+---
+services:
+  mariadb-official:
+    hostname: mariadb-official
+    container_name: mariadb-official
+    image: mariadb
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+    ports:
+      - 3306:3306/tcp
+    networks:
+      - proxy
+    volumes:
+      - :/var/lib/mysql:rw
+      - :/etc/mysql/conf.d:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

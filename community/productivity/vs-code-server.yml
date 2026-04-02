@@ -1,0 +1,25 @@
+---
+services:
+  vs-code-server:
+    hostname: vs-code-server
+    container_name: vs-code-server
+    image: ahmadnassri/vscode-server
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+    ports:
+      - 8000:8000/tcp
+    networks:
+      - proxy
+    volumes:
+      - :/root/workspace:rw
+      - :/root/.vscode/cli-data:rw
+      - :/root/.vscode/server-data:rw
+      - :/root/.vscode/user-data:rw
+      - :/root/.vscode/extensions:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

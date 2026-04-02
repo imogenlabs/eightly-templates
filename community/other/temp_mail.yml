@@ -1,0 +1,17 @@
+---
+services:
+  temp-mail:
+    hostname: temp-mail
+    container_name: temp-mail
+    image: olprog/tmpmail
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=Europe/Paris
+    networks:
+      - proxy
+networks:
+  proxy:
+    driver: bridge
+    external: true

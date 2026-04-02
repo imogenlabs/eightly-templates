@@ -1,0 +1,17 @@
+---
+services:
+  mail2slack:
+    hostname: mail2slack
+    container_name: mail2slack
+    image: stefanknaak/mail2slack:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+    networks:
+      - proxy
+networks:
+  proxy:
+    driver: bridge
+    external: true

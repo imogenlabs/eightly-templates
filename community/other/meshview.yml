@@ -1,0 +1,24 @@
+---
+services:
+  meshview:
+    hostname: meshview
+    container_name: meshview
+    image: ghcr.io/pablorevilla-meshtastic/meshview:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+    ports:
+      - 8081:8081/tcp
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/meshview/config:/etc/meshview:rw
+      - /opt/appdata/meshview/data:/var/lib/meshview:rw
+      - /opt/appdata/meshview/logs:/var/log/meshview:rw
+      - /opt/appdata/meshview/backups:/var/lib/meshview/backups:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

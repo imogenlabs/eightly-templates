@@ -1,0 +1,24 @@
+---
+services:
+  obico:
+    hostname: obico
+    container_name: obico
+    image: ghcr.io/imagegenius/obico
+    restart: unless-stopped
+    environment:
+      - PGID=100
+      - PUID=99
+      - TZ=UTC
+      - REDIS_URL=redis://ip:port
+      - HOST_IP=192.168.0.5:3334/example.com
+      - UMASK=022
+    ports:
+      - 3334:3334/tcp
+    networks:
+      - proxy
+    volumes:
+      - :/config:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

@@ -1,0 +1,28 @@
+---
+services:
+  aperture:
+    hostname: aperture
+    container_name: aperture
+    image: ghcr.io/dgruhin-hrizn/aperture:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - DATABASE_URL=postgresql://aperture:password@IP_ADDRESS:5432/aperture
+      - APP_BASE_URL=http://IP_ADDRESS:3456
+      - RUN_MIGRATIONS_ON_START=true|false
+      - NODE_ENV=production
+      - PORT=3456
+    ports:
+      - 3456:3456/tcp
+    networks:
+      - proxy
+    volumes:
+      - :/aperture-libraries:rw
+      - :/media:ro
+      - /opt/appdata/aperture/backups:/backups:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

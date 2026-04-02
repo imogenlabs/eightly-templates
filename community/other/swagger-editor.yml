@@ -1,0 +1,20 @@
+---
+services:
+  swagger-editor:
+    hostname: swagger-editor
+    container_name: swagger-editor
+    image: swaggerapi/swagger-editor:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - BASE_URL=/
+    ports:
+      - 8080:8080/tcp
+    networks:
+      - proxy
+networks:
+  proxy:
+    driver: bridge
+    external: true

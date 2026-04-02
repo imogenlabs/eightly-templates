@@ -1,0 +1,22 @@
+---
+services:
+  meshcore-web:
+    hostname: meshcore-web
+    container_name: meshcore-web
+    image: ghcr.io/drewzh/meshcore-web-docker:latest
+    restart: unless-stopped
+    environment:
+      - PGID=100
+      - PUID=99
+      - TZ=Europe/London
+      - MESHCORE_BASE_URL=https://files.liamcottle.net/MeshCore
+    ports:
+      - 8080:80/tcp
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/meshcore-web/versions:/app/versions:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

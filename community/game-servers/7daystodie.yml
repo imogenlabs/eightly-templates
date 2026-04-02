@@ -1,0 +1,29 @@
+---
+services:
+  7daystodie:
+    hostname: 7daystodie
+    container_name: 7daystodie
+    image: ghcr.io/ich777/steamcmd:7dtd
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+    ports:
+      - 26900:26900/tcp
+      - 26900:26900/udp
+      - 26901:26901/udp
+      - 26902:26902/udp
+      - 26903:26903/udp
+      - 8080:8080/tcp
+      - 8082:8082/tcp
+      - 27015:27015/udp
+    networks:
+      - proxy
+    volumes:
+      - :/serverdata/steamcmd:rw
+      - :/serverdata/serverfiles:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

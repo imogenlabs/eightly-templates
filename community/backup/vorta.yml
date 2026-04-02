@@ -1,0 +1,31 @@
+---
+services:
+  vorta:
+    hostname: vorta
+    container_name: vorta
+    image: ghcr.io/borgbase/vorta-docker
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=Europe/Berlin
+      - APP_NAME=Vorta
+      - SECURE_CONNECTION=0|1
+      - USER_ID=99
+      - GROUP_ID=100
+      - UMASK=000
+      - DISPLAY_WIDTH=1280
+      - DISPLAY_HEIGHT=768
+    ports:
+      - 5800:5800/tcp
+    networks:
+      - proxy
+    volumes:
+      - /mnt/:/unraid/data:ro
+      - /mnt/:/unraid/destination:rw
+      - /mnt/:/restore/:rw
+      - /opt/appdata/vorta:/config:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

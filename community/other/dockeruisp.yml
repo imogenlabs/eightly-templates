@@ -1,0 +1,24 @@
+---
+services:
+  dockeruisp:
+    hostname: dockeruisp
+    container_name: dockeruisp
+    image: nico640/docker-unms:latest
+    restart: unless-stopped
+    environment:
+      - PGID=911
+      - PUID=911
+      - TZ=Europe/Amsterdam
+      - DEMO=false
+    ports:
+      - 80:80/tcp
+      - 443:443/tcp
+      - 2055:2055/udp
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/uisp:/config:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

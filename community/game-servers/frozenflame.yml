@@ -1,0 +1,26 @@
+---
+services:
+  frozenflame:
+    hostname: frozenflame
+    container_name: frozenflame
+    image: ghcr.io/ich777/steamcmd:frozenflame
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+    ports:
+      - 7777:7777/tcp
+      - 7777:7777/udp
+      - 27015:27015/tcp
+      - 27015:27015/udp
+      - 25575:25575/tcp
+    networks:
+      - proxy
+    volumes:
+      - :/serverdata/steamcmd:rw
+      - :/serverdata/serverfiles:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

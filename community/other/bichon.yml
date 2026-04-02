@@ -1,0 +1,24 @@
+---
+services:
+  bichon:
+    hostname: bichon
+    container_name: bichon
+    image: rustmailer/bichon:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - BICHON_LOG_LEVEL=info
+      - BICHON_ROOT_DIR=/data
+      - BICHON_ENABLE_ACCESS_TOKEN=true
+    ports:
+      - 15630:15630/tcp
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/bichon/data:/data:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

@@ -1,0 +1,25 @@
+---
+services:
+  lancache-prefill:
+    hostname: lancache-prefill
+    container_name: lancache-prefill
+    image: ghcr.io/ich777/lancache-prefill
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - ENABLE_BN=false|true
+      - ENABLE_EPIC=false|true
+      - ENABLE_STEAM=true|false
+      - UPDATES=true|false
+      - PREFILL_ONSTARTUP=false|true
+      - LOGCLEANUP=true|false
+    networks:
+      - proxy
+    volumes:
+      - :/lancacheprefill:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

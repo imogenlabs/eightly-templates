@@ -1,0 +1,24 @@
+---
+services:
+  automatic1111-stable-diffusion-web-ui:
+    hostname: automatic1111-stable-diffusion-web-ui
+    container_name: automatic1111-stable-diffusion-web-ui
+    image: goolashe/automatic1111-sd-webui
+    restart: unless-stopped
+    environment:
+      - PGID=100
+      - PUID=099
+      - TZ=UTC
+      - NVIDIA_VISIBLE_DEVICES=all
+      - CLI_ARGS=--api
+    ports:
+      - 7860:7860/tcp
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/automatic1111/data:/data:rw
+      - /opt/appdata/automatic1111/output:/output:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

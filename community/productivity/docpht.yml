@@ -1,0 +1,25 @@
+---
+services:
+  docpht:
+    hostname: docpht
+    container_name: docpht
+    image: docpht/docpht:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - 443=8443
+    ports:
+      - 8000:80/tcp
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/docpht/config/:/var/www/app/src/config:rw
+      - /opt/appdata/docpht/data/:/var/www/app/data:rw
+      - /opt/appdata/docpht/pages/:/var/www/app/pages:rw
+      - /opt/appdata/docpht/ssl/:/etc/nginx/ssl:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

@@ -1,0 +1,19 @@
+---
+services:
+  opentofu:
+    hostname: opentofu
+    container_name: opentofu
+    image: ghcr.io/opentofu/opentofu:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/opentofu/workspace:/srv/workspace:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

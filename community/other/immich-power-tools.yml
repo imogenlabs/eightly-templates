@@ -1,0 +1,19 @@
+---
+services:
+  immich-power-tools:
+    hostname: immich-power-tools
+    container_name: immich-power-tools
+    image: ghcr.io/varun-raj/immich-power-tools
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+    ports:
+      - 8001:3000/tcp
+    networks:
+      - proxy
+networks:
+  proxy:
+    driver: bridge
+    external: true

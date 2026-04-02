@@ -1,0 +1,21 @@
+---
+services:
+  recyclarr:
+    hostname: recyclarr
+    container_name: recyclarr
+    image: ghcr.io/recyclarr/recyclarr:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - CRON_SCHEDULE=@daily
+      - RECYCLARR_CREATE_CONFIG=false
+    networks:
+      - proxy
+    volumes:
+      - :/config:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

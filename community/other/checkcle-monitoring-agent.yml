@@ -1,0 +1,30 @@
+---
+services:
+  checkcle-monitoring-agent:
+    hostname: checkcle-monitoring-agent
+    container_name: checkcle-monitoring-agent
+    image: operacle/checkcle-server-agent:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - POCKETBASE_ENABLED=true
+    ports:
+      - 8081:8081/tcp
+    networks:
+      - proxy
+    volumes:
+      - :/var/lib/monitoring-agent:rw
+      - :/var/log/monitoring-agent:rw
+      - :/var/run/docker.sock:ro
+      - :/host/proc:ro
+      - :/host/etc:ro
+      - :/host/sys:ro
+      - :/host/root:ro
+      - :/host/var/run:ro
+      - :/host/dev:ro
+networks:
+  proxy:
+    driver: bridge
+    external: true

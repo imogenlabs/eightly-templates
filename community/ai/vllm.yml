@@ -1,0 +1,23 @@
+---
+services:
+  vllm:
+    hostname: vllm
+    container_name: vllm
+    image: vllm/vllm-openai
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - NVIDIA_VISIBLE_DEVICES=all
+      - NVIDIA_DRIVER_CAPABILITIES=all
+    ports:
+      - 8000:8000/tcp
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/vllm:/root/.cache/huggingface:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

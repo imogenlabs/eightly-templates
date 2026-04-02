@@ -1,0 +1,41 @@
+---
+services:
+  ganymede:
+    hostname: ganymede
+    container_name: ganymede
+    image: ghcr.io/zibbp/ganymede:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - DB_PORT=5432
+      - DB_NAME=ganymede
+      - DB_SSL=disable|enable
+      - REQUIRE_LOGIN=false|true
+      - OAUTH_ENABLED=false|true
+      - SHOW_SSO_LOGIN_BUTTON=false|true
+      - FORCE_SSO_AUTH=false|true
+      - MAX_CHAT_DOWNLOAD_EXECUTIONS=1
+      - MAX_CHAT_RENDER_EXECUTIONS=1
+      - MAX_VIDEO_DOWNLOAD_EXECUTIONS=1
+      - MAX_VIDEO_CONVERT_EXECUTIONS=1
+      - DEBUG=false|true
+      - VIDEOS_DIR=/data/videos
+      - TEMP_DIR=/data/temp
+      - LOGS_DIR=/data/logs
+      - CONFIG_DIR=/data/config
+      - PATH_MIGRATION_ENABLED=true|false
+    ports:
+      - 4000:4000/tcp
+    networks:
+      - proxy
+    volumes:
+      - :/data/videos:rw
+      - /opt/appdata/ganymede/config:/data/config:rw
+      - /opt/appdata/ganymede/logs:/data/logs:rw
+      - /opt/appdata/ganymede/temp:/data/temp:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

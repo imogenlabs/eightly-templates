@@ -1,0 +1,23 @@
+---
+services:
+  zoneminder:
+    hostname: zoneminder
+    container_name: zoneminder
+    image: dlandon/zoneminder.unraid
+    restart: unless-stopped
+    environment:
+      - PGID=100
+      - PUID=99
+      - TZ=UTC
+    ports:
+      - 8443:443/tcp
+      - 9000:9000/tcp
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/Zoneminder:/config:rw
+      - /mnt/zoneminder_data:/var/user/zoneminder:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

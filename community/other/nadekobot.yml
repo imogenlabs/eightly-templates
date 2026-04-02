@@ -1,0 +1,20 @@
+---
+services:
+  nadekobot:
+    hostname: nadekobot
+    container_name: nadekobot
+    image: ghcr.io/d3lta/unraid-container-nadekobot:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/nadekobot/data:/data:rw
+      - /opt/appdata/nadekobot/config:/config:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

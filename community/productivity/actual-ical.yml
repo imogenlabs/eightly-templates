@@ -1,0 +1,27 @@
+---
+services:
+  actual-ical:
+    hostname: actual-ical
+    container_name: actual-ical
+    image: ghcr.io/matheusvellone/actual-ical
+    restart: unless-stopped
+    environment:
+      - PGID=100
+      - PUID=99
+      - TZ=UTC
+      - ACTUAL_SERVER=http://actual.example.com
+      - LOCALE=en-US
+      - CURRENCY=USD
+      - SYNC_ID_AS_URL=false
+      - UMASK=022
+      - LOG_LEVEL=info
+    ports:
+      - 3000:3000/tcp
+    networks:
+      - proxy
+    volumes:
+      - :/app/.actual-cache:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

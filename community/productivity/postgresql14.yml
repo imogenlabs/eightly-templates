@@ -1,0 +1,21 @@
+---
+services:
+  postgresql14:
+    hostname: postgresql14
+    container_name: postgresql14
+    image: postgres:14
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+    ports:
+      - 5432:5432/tcp
+    networks:
+      - proxy
+    volumes:
+      - /mnt/cache/appdata/postgresql14:/var/lib/postgresql/data:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

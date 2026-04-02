@@ -1,0 +1,23 @@
+---
+services:
+  prusaslicer-novnc:
+    hostname: prusaslicer-novnc
+    container_name: prusaslicer-novnc
+    image: mikeah/prusaslicer-novnc
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - SSL_CERT_FILE=/etc/ssl/certs/ca-certificates.crt
+    ports:
+      - 6080:8080/tcp
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/prusaslicer:/configs/:rw
+      - /mnt/3D Printing/:/prints/:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

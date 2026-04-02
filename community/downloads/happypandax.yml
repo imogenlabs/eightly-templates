@@ -1,0 +1,27 @@
+---
+services:
+  happypandax:
+    hostname: happypandax
+    container_name: happypandax
+    image: twiddly/happypandax:latest
+    restart: unless-stopped
+    environment:
+      - PGID=100
+      - PUID=99
+      - TZ=UTC
+      - RUN_IN_BACKGROUND=true
+      - AUTOSTART_ON_BOOT=always
+      - UMASK=002
+    ports:
+      - 7007:7007/tcp
+      - 7008:7008/tcp
+      - 7006:7006/tcp
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/happypandax/:/data:rw
+      - :/content:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

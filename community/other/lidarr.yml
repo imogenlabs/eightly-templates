@@ -1,0 +1,24 @@
+---
+services:
+  lidarr:
+    hostname: lidarr
+    container_name: lidarr
+    image: lscr.io/linuxserver/lidarr
+    restart: unless-stopped
+    environment:
+      - PGID=100
+      - PUID=99
+      - TZ=UTC
+      - UMASK=022
+    ports:
+      - 8686:8686/tcp
+    networks:
+      - proxy
+    volumes:
+      - :/config:rw
+      - :/music:rw
+      - :/downloads:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

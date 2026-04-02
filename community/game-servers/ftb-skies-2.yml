@@ -1,0 +1,24 @@
+---
+services:
+  ftb-skies-2:
+    hostname: ftb-skies-2
+    container_name: ftb-skies-2
+    image: goobaroo/ftbskies2:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - EULA=false
+      - JVM_OPTS=-Xms6144m -Xmx8192m
+      - LEVEL=world
+    ports:
+      - 25565:25565/tcp
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/ftbskies2/:/data:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

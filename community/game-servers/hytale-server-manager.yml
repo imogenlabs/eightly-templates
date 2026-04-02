@@ -1,0 +1,26 @@
+---
+services:
+  hytale-server-manager:
+    hostname: hytale-server-manager
+    container_name: hytale-server-manager
+    image: ghcr.io/nebula-codes/hytale-server-manager:latest
+    restart: unless-stopped
+    environment:
+      - PGID=100
+      - PUID=99
+      - TZ=Etc/UTC
+      - DISCORD_ENABLED=false
+      - CORS_ORIGIN=http://localhost:3001
+      - INSECURE_COOKIES=false
+      - RATE_LIMIT_WINDOW=900000
+      - RATE_LIMIT_MAX=100
+      - MAX_FILE_UPLOAD_SIZE=52428800
+    network_mode: host
+    volumes:
+      - /opt/appdata/hytale-server-manager/db:/app/data/db:rw
+      - /opt/appdata/hytale-server-manager/servers:/app/servers:rw
+      - /opt/appdata/hytale-server-manager/backups:/app/data/backups:rw
+      - /opt/appdata/hytale-server-manager/logs/:/app/logs/:rw
+      - /opt/appdata/hytale-server-manager/certs/:/app/data/certs/:rw
+      - /opt/appdata/hytale-server-manager/hytale-downloader:/app/data/hytale-downloader:rw
+      - /etc/machine-id:/etc/machine-id:ro

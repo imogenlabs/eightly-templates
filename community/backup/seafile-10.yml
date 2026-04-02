@@ -1,0 +1,25 @@
+---
+services:
+  seafile-10:
+    hostname: seafile-10
+    container_name: seafile-10
+    image: seafileltd/seafile-mc:10.0-latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - DB_HOST=seafile-mariadb
+      - DB_ROOT_PASSWD=changeme
+      - SEAFILE_SERVER_LETSENCRYPT=false
+    ports:
+      - 80:80/tcp
+      - 443:443/tcp
+    networks:
+      - proxy
+    volumes:
+      - /mnt/seafile/:/shared/:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

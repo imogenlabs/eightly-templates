@@ -1,0 +1,19 @@
+---
+services:
+  modemreboot:
+    hostname: modemreboot
+    container_name: modemreboot
+    image: agusalex/modem_reboot
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+    networks:
+      - proxy
+    volumes:
+      - :/myscripts:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

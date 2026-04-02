@@ -1,0 +1,21 @@
+---
+services:
+  monitorss-bot:
+    hostname: monitorss-bot
+    container_name: monitorss-bot
+    image: synzen/monitorss
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - DRSS_BOT_PREFIX=\
+      - DRSS_BOT_TOKEN=22222222222
+      - DRSS_DATABASE_URI=mongodb://[REPLACE-WITH-IP]:27017/drss
+      - DRSS_START=bot
+    networks:
+      - proxy
+networks:
+  proxy:
+    driver: bridge
+    external: true

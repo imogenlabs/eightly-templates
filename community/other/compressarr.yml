@@ -1,0 +1,23 @@
+---
+services:
+  compressarr:
+    hostname: compressarr
+    container_name: compressarr
+    image: ofark/compressarr
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+    ports:
+      - 8800:80/tcp
+    networks:
+      - proxy
+    volumes:
+      - :/config:rw
+      - /mnt/Media:/media:rw
+      - /mnt/Media/Compressarr:/output:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

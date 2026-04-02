@@ -1,0 +1,25 @@
+---
+services:
+  authelia-admin-control-panel:
+    hostname: authelia-admin-control-panel
+    container_name: authelia-admin-control-panel
+    image: ghcr.io/asalimonov/authelia-admin:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - TRUSTED_ORIGINS=https://auth.yourdomain.com
+      - AAD_LOGLEVEL=DEBUG|INFO|WARNING|ERROR|CRITICAL
+    ports:
+      - 9093:9093/tcp
+    networks:
+      - proxy
+    volumes:
+      - :/opt/authelia-admin/config.yml:ro
+      - /opt/appdata/authelia_admin/config:/config:rw
+      - /opt/appdata/authelia_admin/data:/data:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

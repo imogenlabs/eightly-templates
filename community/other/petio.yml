@@ -1,0 +1,22 @@
+---
+services:
+  petio:
+    hostname: petio
+    container_name: petio
+    image: ghcr.io/petio-team/petio
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+    ports:
+      - 7777:7777/tcp
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/petio/config:/app/api/config:rw
+      - /opt/appdata/petio/logs:/app/logs:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

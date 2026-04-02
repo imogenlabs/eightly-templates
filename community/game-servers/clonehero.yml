@@ -1,0 +1,24 @@
+---
+services:
+  clonehero:
+    hostname: clonehero
+    container_name: clonehero
+    image: ghcr.io/funkecoder23/clonehero-server-docker
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - SERVER_NAME=CloneHeroServer
+      - HOST=0.0.0.0
+      - LOG_LEVEL=4|3|2|1|0
+    ports:
+      - 14242:14242/udp
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/clonehero:/data:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

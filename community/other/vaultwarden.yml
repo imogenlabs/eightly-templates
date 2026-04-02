@@ -1,0 +1,24 @@
+---
+services:
+  vaultwarden:
+    hostname: vaultwarden
+    container_name: vaultwarden
+    image: vaultwarden/server
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - SIGNUPS_ALLOWED=true|false
+      - INVITATIONS_ALLOWED=true|false
+      - WEBSOCKET_ENABLED=false
+    ports:
+      - 4743:80/tcp
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/vaultwarden:/data:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

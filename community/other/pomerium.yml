@@ -1,0 +1,29 @@
+---
+services:
+  pomerium:
+    hostname: pomerium
+    container_name: pomerium
+    image: pomerium/pomerium
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - POMERIUM_DEBUG=false
+      - ADDRESS=:80
+      - INSECURE_SERVER=true
+      - FORWARD_AUTH_URL=http://fwdauth.domain.duckdns.org
+      - AUTHENTICATE_SERVICE_URL=https://authenticate.domain.duckdns.org
+      - COOKIE_SECRET=OWTV2fONR7expoexvhzYBnkdVtrwTh0XhJsQqFMzJuk=
+      - SHARED_SECRET=wB/J+7Fgc+XdCufhjnn/LVZhxjGmgsTaBr7VcjMBHTA=
+      - IDP_PROVIDER=google
+    ports:
+      - 8801:80/tcp
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/Pomerium/config.yaml:/pomerium/config.yaml:ro
+networks:
+  proxy:
+    driver: bridge
+    external: true

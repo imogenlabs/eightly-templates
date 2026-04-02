@@ -1,0 +1,19 @@
+---
+services:
+  openwakeword:
+    hostname: openwakeword
+    container_name: openwakeword
+    image: rhasspy/wyoming-openwakeword
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+    ports:
+      - 10400:10400/tcp
+    networks:
+      - proxy
+networks:
+  proxy:
+    driver: bridge
+    external: true

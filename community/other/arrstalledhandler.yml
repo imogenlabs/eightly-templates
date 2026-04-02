@@ -1,0 +1,22 @@
+---
+services:
+  arrstalledhandler:
+    hostname: arrstalledhandler
+    container_name: arrstalledhandler
+    image: tommythebeast/arrstalledhandler
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - STALLED_TIMEOUT=3600
+      - STALLED_ACTION=BLOCKLIST_AND_SEARCH
+      - RUN_INTERVAL=300
+      - VERBOSE=false
+      - COUNT_DOWNLOADING_METADATA_AS_STALLED=false
+    networks:
+      - proxy
+networks:
+  proxy:
+    driver: bridge
+    external: true

@@ -1,0 +1,22 @@
+---
+services:
+  dumbbudget:
+    hostname: dumbbudget
+    container_name: dumbbudget
+    image: dumbwareio/dumbbudget:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - CURRENCY=USD
+    ports:
+      - 3000:3000/tcp
+    networks:
+      - proxy
+    volumes:
+      - :/app/data:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

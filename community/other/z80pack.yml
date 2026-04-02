@@ -1,0 +1,21 @@
+---
+services:
+  z80pack:
+    hostname: z80pack
+    container_name: z80pack
+    image: dlandon/z80pack
+    restart: unless-stopped
+    environment:
+      - PGID=100
+      - PUID=99
+      - TZ=UTC
+    ports:
+      - 4200:4200/tcp
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/Z80Pack:/config:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

@@ -1,0 +1,21 @@
+---
+services:
+  fenrus:
+    hostname: fenrus
+    container_name: fenrus
+    image: revenz/fenrus
+    restart: unless-stopped
+    environment:
+      - PGID=100
+      - PUID=99
+      - TZ=Pacific/Auckland
+    ports:
+      - 3000:3000/tcp
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/fenrus/data:/app/data:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

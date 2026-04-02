@@ -1,0 +1,21 @@
+---
+services:
+  ldap-auth:
+    hostname: ldap-auth
+    container_name: ldap-auth
+    image: lscr.io/linuxserver/ldap-auth
+    restart: unless-stopped
+    environment:
+      - PGID=100
+      - PUID=99
+      - TZ=UTC
+      - UMASK=022
+    ports:
+      - 8888:8888/tcp
+      - 9000:9000/tcp
+    networks:
+      - proxy
+networks:
+  proxy:
+    driver: bridge
+    external: true

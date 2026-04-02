@@ -1,0 +1,32 @@
+---
+services:
+  binhex-soularr:
+    hostname: binhex-soularr
+    container_name: binhex-soularr
+    image: ghcr.io/binhex/arch-soularr
+    restart: unless-stopped
+    environment:
+      - PGID=100
+      - PUID=99
+      - TZ=UTC
+      - SCRIPT_INTERVAL=300
+      - LIDARR_HOST_URL=http://lidarr:8686
+      - LIDARR_DOWNLOAD_DIR=/data/lidarr_downloads
+      - LIDARR_DISABLE_SYNC=False|True
+      - SLSKD_HOST_URL=http://slskd:5030
+      - SLSKD_URL_BASE=/
+      - SLSKD_DOWNLOAD_DIR=/data/slskd_downloads
+      - SLSKD_DELETE_SEARCHES=False|True
+      - SLSKD_STALLED_TIMEOUT=3600
+      - ENABLE_HEALTHCHECK=yes|no
+      - HEALTHCHECK_HOSTNAME=google.com
+      - UMASK=000
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/soularr:/config:rw
+      - :/data:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

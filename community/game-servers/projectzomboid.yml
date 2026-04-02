@@ -1,0 +1,23 @@
+---
+services:
+  projectzomboid:
+    hostname: projectzomboid
+    container_name: projectzomboid
+    image: ghcr.io/ich777/steamcmd:projectzomboid
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+    ports:
+      - 16261-16262:16261-16262/udp
+      - 27015:27015/tcp
+    networks:
+      - proxy
+    volumes:
+      - :/serverdata/steamcmd:rw
+      - :/serverdata/serverfiles:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

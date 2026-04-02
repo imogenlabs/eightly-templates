@@ -1,0 +1,29 @@
+---
+services:
+  komodo-client:
+    hostname: komodo-client
+    container_name: komodo-client
+    image: ghcr.io/moghtech/komodo-periphery:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - PERIPHERY_PASSKEYS=xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+      - PERIPHERY_INCLUDE_DISK_MOUNTS=/etc/hostname
+      - PERIPHERY_ROOT_DIRECTORY=/etc/komodo
+      - PERIPHERY_SSL_ENABLED=true
+      - PERIPHERY_DISABLE_TERMINALS=false
+    ports:
+      - 8120:8120/tcp
+    networks:
+      - proxy
+    volumes:
+      - :/var/run/docker.sock:rw
+      - :/mnt/user:ro
+      - /proc:/proc:rw
+      - /etc/komodo:/etc/komodo:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

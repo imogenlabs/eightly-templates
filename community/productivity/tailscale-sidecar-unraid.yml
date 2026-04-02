@@ -1,0 +1,19 @@
+---
+services:
+  tailscale-sidecar-unraid:
+    hostname: tailscale-sidecar-unraid
+    container_name: tailscale-sidecar-unraid
+    image: tailscale/tailscale:stable
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+    networks:
+      - proxy
+    volumes:
+      - :/var/lib/tailscale:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

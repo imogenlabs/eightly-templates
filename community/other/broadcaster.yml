@@ -1,0 +1,24 @@
+---
+services:
+  broadcaster:
+    hostname: broadcaster
+    container_name: broadcaster
+    image: tedcharles/broadcaster:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - NVIDIA_VISIBLE_DEVICES=0
+      - NVIDIA_DRIVER_CAPABILITIES=all
+    ports:
+      - 12121:12121/tcp
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/broadcaster:/data:rw
+      - /mnt/media:/media:ro
+networks:
+  proxy:
+    driver: bridge
+    external: true

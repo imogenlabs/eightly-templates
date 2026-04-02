@@ -1,0 +1,22 @@
+---
+services:
+  radicale-unofficial:
+    hostname: radicale-unofficial
+    container_name: radicale-unofficial
+    image: tomsquest/docker-radicale
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+    ports:
+      - 5232:5232/tcp
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/radicale/config:/config:ro
+      - /opt/appdata/radicale/data:/data:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

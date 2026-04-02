@@ -1,0 +1,21 @@
+---
+services:
+  mediastarr:
+    hostname: mediastarr
+    container_name: mediastarr
+    image: kroeberd/mediastarr:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=Europe/Berlin
+    ports:
+      - 7979:7979/tcp
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/mediastarr:/data:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

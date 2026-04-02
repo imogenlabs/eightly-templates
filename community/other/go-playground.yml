@@ -1,0 +1,21 @@
+---
+services:
+  go-playground:
+    hostname: go-playground
+    container_name: go-playground
+    image: x1unix/go-playground
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - APP_DEBUG=false
+      - APP_CLEAN_INTERVAL=10m
+    ports:
+      - 8000:8000/tcp
+    networks:
+      - proxy
+networks:
+  proxy:
+    driver: bridge
+    external: true

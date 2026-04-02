@@ -1,0 +1,19 @@
+---
+services:
+  immich-autoalbums:
+    hostname: immich-autoalbums
+    container_name: immich-autoalbums
+    image: salvoxia/immich-folder-album-creator
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - UNATTENDED=0
+      - DELETE_CONFIRM=0
+    networks:
+      - proxy
+networks:
+  proxy:
+    driver: bridge
+    external: true

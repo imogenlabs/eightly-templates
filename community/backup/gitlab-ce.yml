@@ -1,0 +1,25 @@
+---
+services:
+  gitlab-ce:
+    hostname: gitlab-ce
+    container_name: gitlab-ce
+    image: gitlab/gitlab-ce
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+    ports:
+      - 9080:9080/tcp
+      - 9443:9443/tcp
+      - 9022:22/tcp
+    networks:
+      - proxy
+    volumes:
+      - /mnt/cache/appdata/gitlab-ce/config:/etc/gitlab:rw
+      - /mnt/cache/appdata/gitlab-ce/data:/var/opt/gitlab:rw
+      - /mnt/cache/appdata/gitlab-ce/log:/var/log/gitlab:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

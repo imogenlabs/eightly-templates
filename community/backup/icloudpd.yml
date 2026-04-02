@@ -1,0 +1,89 @@
+---
+services:
+  icloudpd:
+    hostname: icloudpd
+    container_name: icloudpd
+    image: boredazfcuk/icloudpd
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - apple_id=your@appleid.com
+      - download_interval=86400
+      - download_delay=0
+      - folder_structure={:%Y/%m/%d}
+      - albums_with_dates=false
+      - libraries_with_dates=false
+      - authentication_type=MFA
+      - notification_days=7
+      - single_pass=false
+      - skip_check=false
+      - photo_size=original
+      - skip_live_photos=false
+      - live_photo_size=original
+      - skip_videos=false
+      - align_raw=as-is
+      - file_match_policy=name-size-dedup-with-suffix
+      - convert_heic_to_jpeg=false
+      - jpeg_quality=90
+      - auto_delete=false
+      - delete_after_download=false
+      - delete_accompanying=false
+      - delete_empty_directories=false
+      - set_exif_datetime=false
+      - keep_unicode=false
+      - live_photo_mov_filename_policy=suffix
+      - sideways_copy_videos=false
+      - sideways_copy_videos_mode=copy
+      - nextcloud_upload=false
+      - nextcloud_delete=false
+      - notification_title=boredazfcuk/iCloudPD
+      - download_notifications=true
+      - delete_notifications=true
+      - startup_notification=true
+      - silent_file_notifications=false
+      - msmtp_port=587
+      - msmtp_tls=on
+      - msmtp_auth=on
+      - gotify_https=false
+      - gotify_priority=0
+      - pushover_priority=0
+      - pushover_retry=60
+      - pushover_expire=3600
+      - webhook_port=8123
+      - webhook_path=/api/webhook/
+      - webhook_https=false
+      - webhook_body=data
+      - webhook_insecure=false
+      - telegram_polling=false
+      - telegram_silent_file_notifications=false
+      - telegram_http=false
+      - initialise=false
+      - convert_all_heics=false
+      - force_convert_all_heics=false
+      - force_convert_all_mnt_heics=false
+      - remove_all_jpgs=false
+      - correct_jpeg_time_stamps=false
+      - remove_keyring=false
+      - enable_debugging=false
+      - disable_debugging=false
+      - upload_library_to_nextcloud=false
+      - sideways_copy_all_videos=false
+      - list_albums=false
+      - list_libraries=false
+      - user=user
+      - user_id=1000
+      - group=group
+      - group_id=1000
+      - directory_permissions=750
+      - file_permissions=640
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/icloudpd:/config:rw
+      - /mnt/iCloud:/home/user/iCloud:rw,slave
+networks:
+  proxy:
+    driver: bridge
+    external: true

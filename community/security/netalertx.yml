@@ -1,0 +1,15 @@
+---
+services:
+  netalertx:
+    hostname: netalertx
+    container_name: netalertx
+    image: jokobsk/netalertx
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+    network_mode: host
+    volumes:
+      - :/data:rw
+      - :/etc/localtime:ro

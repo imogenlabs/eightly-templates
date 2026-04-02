@@ -1,0 +1,19 @@
+---
+services:
+  vhs-server:
+    hostname: vhs-server
+    container_name: vhs-server
+    image: ghcr.io/charmbracelet/vhs:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+    ports:
+      - 1976:1976/tcp
+    networks:
+      - proxy
+networks:
+  proxy:
+    driver: bridge
+    external: true

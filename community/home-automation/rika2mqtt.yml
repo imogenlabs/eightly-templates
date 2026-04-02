@@ -1,0 +1,22 @@
+---
+services:
+  rika2mqtt:
+    hostname: rika2mqtt
+    container_name: rika2mqtt
+    image: cookiecodedev/rika2mqtt
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - MQTT_PORT=1883
+      - MQTT_TELEMETRY_REPORT_TOPIC_NAME=tele/rika2mqtt
+      - MQTT_NOTIFICATION_TOPIC_NAME=tele/rika2mqtt-notifications
+      - MQTT_COMMAND_TOPIC_NAME=cmnd/rika2mqtt
+      - MQTT_URI_SCHEME=tcp://
+    networks:
+      - proxy
+networks:
+  proxy:
+    driver: bridge
+    external: true

@@ -1,0 +1,20 @@
+---
+services:
+  xplex:
+    hostname: xplex
+    container_name: xplex
+    image: xplex/xplex:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+    ports:
+      - 1080:80/tcp
+      - 1935:1935/tcp
+    networks:
+      - proxy
+networks:
+  proxy:
+    driver: bridge
+    external: true

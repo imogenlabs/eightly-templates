@@ -1,0 +1,22 @@
+---
+services:
+  fmd-server:
+    hostname: fmd-server
+    container_name: fmd-server
+    image: registry.gitlab.com/fmd-foss/fmd-server:latest
+    restart: unless-stopped
+    environment:
+      - PGID=100
+      - PUID=099
+      - TZ=UTC
+    ports:
+      - 8080:8080/tcp
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/fmd_server/config.yml:/etc/fmd-server/config.yml:ro
+      - /opt/appdata/fmd_server/db:/var/lib/fmd-server/db/:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

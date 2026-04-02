@@ -1,0 +1,32 @@
+---
+services:
+  linkwarden:
+    hostname: linkwarden
+    container_name: linkwarden
+    image: ghcr.io/linkwarden/linkwarden
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - NEXTAUTH_SECRET=very_sensitive_secret
+      - NEXTAUTH_URL=http://localhost:3000/api/v1/auth
+      - DATABASE_URL=postgresql://[USERNAME]:[PASSWORD]@localhost:[PORT]/[DATABASE]
+      - PAGINATION_TAKE_COUNT=20
+      - STORAGE_FOLDER=/data
+      - AUTOSCROLL_TIMEOUT=30
+      - RE_ARCHIVE_LIMIT=5
+      - NEXT_PUBLIC_DISABLE_REGISTRATION=false|true
+      - NEXT_PUBLIC_CREDENTIALS_ENABLED=true|false
+      - DISABLE_NEW_SSO_USERS=false|true
+      - NEXT_PUBLIC_EMAIL_PROVIDER=false|true
+    ports:
+      - 3000:3000/tcp
+    networks:
+      - proxy
+    volumes:
+      - /mnt/cache/appdata/linkwarden:/data/data:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

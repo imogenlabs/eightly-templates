@@ -1,0 +1,25 @@
+---
+services:
+  binhex-nzbget:
+    hostname: binhex-nzbget
+    container_name: binhex-nzbget
+    image: ghcr.io/binhex/arch-nzbget
+    restart: unless-stopped
+    environment:
+      - PGID=100
+      - PUID=99
+      - TZ=UTC
+      - ENABLE_HEALTHCHECK=yes|no
+      - HEALTHCHECK_HOSTNAME=google.com
+      - UMASK=000
+    ports:
+      - 6789:6789/tcp
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/nzbget:/config:rw
+      - :/data:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

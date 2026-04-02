@@ -1,0 +1,22 @@
+---
+services:
+  ownfoil:
+    hostname: ownfoil
+    container_name: ownfoil
+    image: a1ex4/ownfoil
+    restart: unless-stopped
+    environment:
+      - PGID=100
+      - PUID=99
+      - TZ=UTC
+    ports:
+      - 8465:8465/tcp
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/ownfoil/games:/games:rw
+      - /opt/appdata/ownfoil/config:/app/config:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

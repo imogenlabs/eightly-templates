@@ -1,0 +1,21 @@
+---
+services:
+  draw-io:
+    hostname: draw-io
+    container_name: draw-io
+    image: jgraph/drawio
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - LETS_ENCRYPT_ENABLED=false
+    ports:
+      - 3000:8080/tcp
+      - 3443:8443/tcp
+    networks:
+      - proxy
+networks:
+  proxy:
+    driver: bridge
+    external: true

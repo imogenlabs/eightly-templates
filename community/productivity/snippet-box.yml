@@ -1,0 +1,21 @@
+---
+services:
+  snippet-box:
+    hostname: snippet-box
+    container_name: snippet-box
+    image: pawelmalak/snippet-box
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+    ports:
+      - 5000:5000/tcp
+    networks:
+      - proxy
+    volumes:
+      - :/app/data:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

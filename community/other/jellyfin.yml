@@ -1,0 +1,19 @@
+---
+services:
+  jellyfin:
+    hostname: jellyfin
+    container_name: jellyfin
+    image: jellyfin/jellyfin:latest
+    restart: unless-stopped
+    environment:
+      - PGID=100
+      - PUID=99
+      - TZ=UTC
+      - JELLYFIN_PublishedServerUrl=192.168.0.5
+      - UMASK=022
+    network_mode: host
+    volumes:
+      - :/data/tvshows:rw
+      - :/data/movies:rw
+      - :/xmltv:rw
+      - /opt/appdata/jellyfin:/config:rw

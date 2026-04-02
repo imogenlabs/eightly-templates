@@ -1,0 +1,22 @@
+---
+services:
+  rradio:
+    hostname: rradio
+    container_name: rradio
+    image: mpcdigitize/rradio
+    restart: unless-stopped
+    environment:
+      - PGID=100
+      - PUID=99
+      - TZ=UTC
+    ports:
+      - 80:80/tcp
+    networks:
+      - proxy
+    volumes:
+      - :/media:rw
+      - :/config:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

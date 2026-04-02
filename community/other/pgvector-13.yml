@@ -1,0 +1,21 @@
+---
+services:
+  pgvector-13:
+    hostname: pgvector-13
+    container_name: pgvector-13
+    image: pgvector/pgvector:pg13
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+    ports:
+      - 5432:5432/tcp
+    networks:
+      - proxy
+    volumes:
+      - /mnt/cache/appdata/pgvector13:/var/lib/postgresql:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

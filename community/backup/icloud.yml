@@ -1,0 +1,21 @@
+---
+services:
+  icloud:
+    hostname: icloud
+    container_name: icloud
+    image: mandarons/icloud-drive
+    restart: unless-stopped
+    environment:
+      - PGID=100
+      - PUID=99
+      - TZ=UTC
+      - ENV_CONFIG_FILE_PATH=/config/config.yaml
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/icloud/config:/config:rw
+      - /mnt/backup/icloud:/icloud:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

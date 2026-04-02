@@ -1,0 +1,22 @@
+---
+services:
+  whisper:
+    hostname: whisper
+    container_name: whisper
+    image: viyh/whisper:0.1.0-alpha
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+    ports:
+      - 8000:8000/tcp
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/whisper/config.yaml:/usr/src/app/config.yaml:rw
+      - /opt/appdata/whisper/storage:/tmp/whisper:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

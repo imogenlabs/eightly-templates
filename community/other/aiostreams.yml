@@ -1,0 +1,25 @@
+---
+services:
+  aiostreams:
+    hostname: aiostreams
+    container_name: aiostreams
+    image: ghcr.io/viren070/aiostreams:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - DATABASE_URI=sqlite://./data/db.sqlite
+      - ADDON_NAME=AIOStreams
+      - ADDON_ID=aiostreams.viren070.com
+      - INTERNAL_URL=http://127.0.0.1:3000
+    ports:
+      - 3000:3000/tcp
+    networks:
+      - proxy
+    volumes:
+      - :/app/data:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

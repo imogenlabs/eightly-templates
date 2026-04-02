@@ -1,0 +1,23 @@
+---
+services:
+  tar1090:
+    hostname: tar1090
+    container_name: tar1090
+    image: mikenye/tar1090:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - BEASTHOST=BEASTHOST
+      - MLATHOST=MLATHOST
+      - LAT=xx.xxxxx
+      - LONG=xx.xxxxx
+    ports:
+      - 8078:80/tcp
+    networks:
+      - proxy
+networks:
+  proxy:
+    driver: bridge
+    external: true

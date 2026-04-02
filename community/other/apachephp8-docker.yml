@@ -1,0 +1,22 @@
+---
+services:
+  apachephp8-docker:
+    hostname: apachephp8-docker
+    container_name: apachephp8-docker
+    image: ghcr.io/nightmeer/apachephp8:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+    ports:
+      - 80:80/tcp
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/apachephp8:/config:rw
+      - /opt/appdata/apachephp8/html:/var/www/html:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

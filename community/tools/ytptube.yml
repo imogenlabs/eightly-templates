@@ -1,0 +1,23 @@
+---
+services:
+  ytptube:
+    hostname: ytptube
+    container_name: ytptube
+    image: ghcr.io/arabcoders/ytptube
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+    ports:
+      - 8081:8081/tcp
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/ytptube/config:/config:rw
+      - /opt/appdata/ytptube/downloads:/downloads:rw
+      - /opt/appdata/ytptube/tmp:/tmp:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

@@ -1,0 +1,25 @@
+---
+services:
+  komf:
+    hostname: komf
+    container_name: komf
+    image: sndxr/komf:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - KOMF_KOMGA_PASSWORD=pw
+      - KOMF_LOG_LEVEL=INFO
+    ports:
+      - 8085:8085/tcp
+    networks:
+      - proxy
+    volumes:
+      - /mnt/Media/books:/books:rw
+      - /mnt/Media/books:/library:rw
+      - /opt/appdata/komf:/config:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

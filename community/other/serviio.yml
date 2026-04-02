@@ -1,0 +1,17 @@
+---
+services:
+  serviio:
+    hostname: serviio
+    container_name: serviio
+    image: soerentsch/serviio
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+    network_mode: host
+    volumes:
+      - :/media/serviio:rw
+      - :/opt/serviio/library:rw
+      - :/opt/serviio/plugins:rw
+      - :/opt/serviio/log:rw

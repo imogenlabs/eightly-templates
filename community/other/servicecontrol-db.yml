@@ -1,0 +1,22 @@
+---
+services:
+  servicecontrol-db:
+    hostname: servicecontrol-db
+    container_name: servicecontrol-db
+    image: particular/servicecontrol-ravendb:latest
+    restart: unless-stopped
+    environment:
+      - PGID=100
+      - PUID=99
+      - TZ=UTC
+    ports:
+      - 8080:8080/tcp
+    networks:
+      - proxy
+    volumes:
+      - /mnt/cache/appdata/servicecontrol_db/:/var/lib/ravendb/config:rw
+      - /mnt/cache/appdata/servicecontrol_db/data/:/var/lib/ravendb/data:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

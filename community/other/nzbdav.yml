@@ -1,0 +1,21 @@
+---
+services:
+  nzbdav:
+    hostname: nzbdav
+    container_name: nzbdav
+    image: nzbdav/nzbdav:alpha
+    restart: unless-stopped
+    environment:
+      - PGID=100
+      - PUID=099
+      - TZ=UTC
+    ports:
+      - 3000:3000/tcp
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/nzb_dav/config:/config:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

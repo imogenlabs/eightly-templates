@@ -1,0 +1,30 @@
+---
+services:
+  machinaris-staicoin:
+    hostname: machinaris-staicoin
+    container_name: machinaris-staicoin
+    image: ghcr.io/guydavis/machinaris-staicoin
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - plots_dir=/plots1
+      - mode=fullnode
+      - blockchains=staicoin
+      - blockchain_db_download=false
+    ports:
+      - 8934:8934/tcp
+      - 1999:1999/tcp
+      - 1692:1692/tcp
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/machinaris-staicoin:/root/.chia:rw
+      - /opt/appdata/machinaris/mnemonic.txt:/root/.chia/mnemonic.txt:ro
+      - :/plots1:rw
+      - :/plotting:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

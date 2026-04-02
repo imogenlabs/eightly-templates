@@ -1,0 +1,21 @@
+---
+services:
+  mediaroulette:
+    hostname: mediaroulette
+    container_name: mediaroulette
+    image: ghcr.io/keltech-services/mediaroulette:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+    ports:
+      - 5000:5000/tcp
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/mediaroulette:/app/data:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

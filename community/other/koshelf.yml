@@ -1,0 +1,22 @@
+---
+services:
+  koshelf:
+    hostname: koshelf
+    container_name: koshelf
+    image: ghcr.io/devtigro/koshelf:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+    ports:
+      - 3000:3000/tcp
+    networks:
+      - proxy
+    volumes:
+      - :/books:ro
+      - :/settings:ro
+networks:
+  proxy:
+    driver: bridge
+    external: true

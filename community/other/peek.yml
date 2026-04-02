@@ -1,0 +1,25 @@
+---
+services:
+  peek:
+    hostname: peek
+    container_name: peek
+    image: carrotwaxr/peek-stash-browser:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - DATABASE_URL=file:/app/data/peek-db.db
+      - CONFIG_DIR=/app/data
+      - NODE_ENV=production
+      - SECURE_COOKIES=false
+    ports:
+      - 6969:80/tcp
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/peek-stash-browser:/app/data:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

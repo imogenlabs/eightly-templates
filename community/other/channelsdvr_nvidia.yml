@@ -1,0 +1,17 @@
+---
+services:
+  channelsdvr-nvidia:
+    hostname: channelsdvr-nvidia
+    container_name: channelsdvr-nvidia
+    image: fancybits/channels-dvr:nvidia
+    restart: unless-stopped
+    environment:
+      - PGID=100
+      - PUID=99
+      - TZ=America/New_York
+      - NVIDIA_DRIVER_CAPABILITIES=compute,utility,video
+      - NVIDIA_VISIBLE_DEVICES=all
+    network_mode: host
+    volumes:
+      - /mnt/data/Media/ChannelsDVR:/shares/DVR:rw
+      - /opt/appdata/channels-dvr:/channels-dvr:rw

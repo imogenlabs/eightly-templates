@@ -1,0 +1,31 @@
+---
+services:
+  nutify:
+    hostname: nutify
+    container_name: nutify
+    image: dartsteven/nutify:amd64-latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - UDEV=1
+    ports:
+      - 9443:443/tcp
+      - 5050:5050/tcp
+      - 3493:3493/tcp
+    networks:
+      - proxy
+    volumes:
+      - /dev:/dev:rw
+      - /opt/appdata/nutify/logs:/app/nutify/logs:rw
+      - :/app/nutify/instance:rw
+      - :/app/ssl:rw
+      - :/etc/nut:rw
+      - /run/udev:/run/udev:ro
+      - /dev:/dev:rw
+    privileged: true
+networks:
+  proxy:
+    driver: bridge
+    external: true

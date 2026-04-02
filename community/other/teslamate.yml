@@ -1,0 +1,20 @@
+---
+services:
+  teslamate:
+    hostname: teslamate
+    container_name: teslamate
+    image: teslamate/teslamate:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - DISABLE_MQTT=false
+    ports:
+      - 4000:4000/tcp
+    networks:
+      - proxy
+networks:
+  proxy:
+    driver: bridge
+    external: true

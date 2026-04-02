@@ -1,0 +1,24 @@
+---
+services:
+  starbase:
+    hostname: starbase
+    container_name: starbase
+    image: jordanroher/starbase-80
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+    ports:
+      - 4173:4173/tcp
+    networks:
+      - proxy
+    volumes:
+      - :/app/src/config.json:rw
+      - :/app/public/favicon.ico:rw
+      - :/app/public/logo.png:rw
+      - :/app/public/icons:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

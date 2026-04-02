@@ -1,0 +1,30 @@
+---
+services:
+  machinaris-mmx:
+    hostname: machinaris-mmx
+    container_name: machinaris-mmx
+    image: ghcr.io/guydavis/machinaris-mmx
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - plots_dir=/plots1
+      - mode=fullnode
+      - blockchains=mmx
+      - NVIDIA_VISIBLE_DEVICES=all
+      - NVIDIA_DRIVER_CAPABILITIES=compute,utility
+    ports:
+      - 8940:8940/tcp
+      - 12339:12339/tcp
+      - 11330:11330/tcp
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/machinaris-mmx:/root/.chia:rw
+      - :/plots1:rw
+      - :/plotting:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

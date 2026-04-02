@@ -1,0 +1,23 @@
+---
+services:
+  obsidian-sharenote-server:
+    hostname: obsidian-sharenote-server
+    container_name: obsidian-sharenote-server
+    image: ghcr.io/note-sx/server:latest
+    restart: unless-stopped
+    environment:
+      - PGID=100
+      - PUID=99
+      - TZ=UTC
+      - NODE_ENV=production
+    ports:
+      - 3000:3000/tcp
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/notesx/db:/notesx/db:rw
+      - /opt/appdata/notesx/userfiles:/notesx/userfiles:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

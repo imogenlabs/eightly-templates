@@ -1,0 +1,21 @@
+---
+services:
+  patbridnoaria:
+    hostname: patbridnoaria
+    container_name: patbridnoaria
+    image: datpat/patbridnoaria
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - WATCH_RATE=5000
+    networks:
+      - proxy
+    volumes:
+      - /download:/download:rw
+      - /watch:/watch:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

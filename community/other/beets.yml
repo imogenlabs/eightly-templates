@@ -1,0 +1,24 @@
+---
+services:
+  beets:
+    hostname: beets
+    container_name: beets
+    image: lscr.io/linuxserver/beets
+    restart: unless-stopped
+    environment:
+      - PGID=100
+      - PUID=99
+      - TZ=UTC
+      - UMASK=022
+    ports:
+      - 8337:8337/tcp
+    networks:
+      - proxy
+    volumes:
+      - :/config:rw
+      - :/music:rw
+      - :/downloads:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

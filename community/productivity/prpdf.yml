@@ -1,0 +1,21 @@
+---
+services:
+  prpdf:
+    hostname: prpdf
+    container_name: prpdf
+    image: knex666/prpdf
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+    networks:
+      - proxy
+    volumes:
+      - :/Archiv/:rw
+      - :/source/static/pdf/:rw
+      - :/source/config:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

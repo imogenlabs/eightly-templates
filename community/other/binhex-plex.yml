@@ -1,0 +1,21 @@
+---
+services:
+  binhex-plex:
+    hostname: binhex-plex
+    container_name: binhex-plex
+    image: ghcr.io/binhex/arch-plex
+    restart: unless-stopped
+    environment:
+      - PGID=100
+      - PUID=99
+      - TZ=UTC
+      - TRANS_DIR=/config/transcode
+      - NVIDIA_DRIVER_CAPABILITIES=all
+      - CLAIM_SERVER=no|yes
+      - ENABLE_HEALTHCHECK=yes|no
+      - HEALTHCHECK_HOSTNAME=google.com
+      - UMASK=000
+    network_mode: host
+    volumes:
+      - /opt/appdata/plex:/config:rw
+      - /mnt/user:/media:rw

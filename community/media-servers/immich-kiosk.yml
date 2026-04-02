@@ -1,0 +1,36 @@
+---
+services:
+  immich-kiosk:
+    hostname: immich-kiosk
+    container_name: immich-kiosk
+    image: damongolding/immich-kiosk:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - KIOSK_DISABLE_UI=false|true
+      - KIOSK_SHOW_TIME=true|false
+      - KIOSK_TIME_FORMAT=12|24
+      - KIOSK_SHOW_DATE=true|false
+      - KIOSK_DATE_FORMAT=DD/MM/YYYY
+      - KIOSK_REFRESH=60
+      - KIOSK_IMAGE_FIT=contain|cover|none
+      - KIOSK_BACKGROUND_BLUR=true|false
+      - KIOSK_TRANSITION=none|fade|cross-fade
+      - KIOSK_SHOW_PROGRESS=true|false
+      - KIOSK_SHOW_IMAGE_TIME=true|false
+      - KIOSK_IMAGE_TIME_FORMAT=12|24
+      - KIOSK_SHOW_IMAGE_DATE=true|false
+      - KIOSK_IMAGE_DATE_FORMAT=DD/MM/YYYY
+      - KIOSK_CACHE=true|false
+    ports:
+      - 3000:3000/tcp
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/immich_kiosk/config.yaml:/config.yaml:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

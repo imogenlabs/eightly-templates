@@ -1,0 +1,17 @@
+---
+services:
+  goss:
+    hostname: goss
+    container_name: goss
+    image: ghcr.io/goss-org/goss:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+    networks:
+      - proxy
+networks:
+  proxy:
+    driver: bridge
+    external: true

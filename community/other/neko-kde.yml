@@ -1,0 +1,22 @@
+---
+services:
+  neko-kde:
+    hostname: neko-kde
+    container_name: neko-kde
+    image: ghcr.io/m1k1o/neko/kde:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+    ports:
+      - 8080:8080/tcp
+      - 52000-52100:52000-52100/udp
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/neko/config.yaml:/etc/neko/neko.yaml:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

@@ -1,0 +1,34 @@
+---
+services:
+  comfyui-nvidia-docker:
+    hostname: comfyui-nvidia-docker
+    container_name: comfyui-nvidia-docker
+    image: mmartial/comfyui-nvidia-docker
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - WANTED_UID=99
+      - WANTED_GID=100
+      - USE_UV=false
+      - USE_NEW_MANAGER=true
+      - ENABLE_MANAGER_LEGACY_UI=false
+      - BASE_DIRECTORY=/basedir
+      - SECURITY_LEVEL=normal
+      - FORCE_CHOWN=true
+      - DISABLE_UPGRADES=false
+      - USE_PIPUPGRADE=true
+      - USE_SOCAT=false
+      - NETWORK_MODE=personal_cloud
+    ports:
+      - 8188:8188/tcp
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/comfyui-nvidia/mnt:/comfy/mnt:rw
+      - /opt/appdata/comfyui-nvidia/basedir:/basedir:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

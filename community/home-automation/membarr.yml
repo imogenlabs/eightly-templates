@@ -1,0 +1,19 @@
+---
+services:
+  membarr:
+    hostname: membarr
+    container_name: membarr
+    image: yoruio/membarr
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/membarr/:/app/app/config:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

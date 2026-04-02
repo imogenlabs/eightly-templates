@@ -1,0 +1,31 @@
+---
+services:
+  planka:
+    hostname: planka
+    container_name: planka
+    image: lscr.io/linuxserver/planka
+    restart: unless-stopped
+    environment:
+      - PGID=100
+      - PUID=99
+      - TZ=UTC
+      - BASE_URL=https://planka.example.com
+      - DATABASE_URL=postgresql://user:password@planka-db:5432/planka
+      - DEFAULT_ADMIN_EMAIL=demo@demo.demo
+      - DEFAULT_ADMIN_USERNAME=demo
+      - DEFAULT_ADMIN_PASSWORD=demo
+      - DEFAULT_ADMIN_NAME=Demo User
+      - SECRET_KEY=notasecretkey
+      - TRUST_PROXY=false
+      - DEFAULT_LANGUAGE=en-US
+      - UMASK=022
+    ports:
+      - 1337:1337/tcp
+    networks:
+      - proxy
+    volumes:
+      - :/config:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

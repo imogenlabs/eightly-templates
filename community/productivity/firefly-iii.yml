@@ -1,0 +1,22 @@
+---
+services:
+  firefly-iii:
+    hostname: firefly-iii
+    container_name: firefly-iii
+    image: fireflyiii/core:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - TRUSTED_PROXIES=**
+    ports:
+      - 8080:8080/tcp
+    networks:
+      - proxy
+    volumes:
+      - :/var/www/html/storage/upload:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

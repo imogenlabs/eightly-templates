@@ -1,0 +1,21 @@
+---
+services:
+  szurubooru-api:
+    hostname: szurubooru-api
+    container_name: szurubooru-api
+    image: szurubooru/server:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+    ports:
+      - 6666:6666/tcp
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/szurubooru/data:/data:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

@@ -1,0 +1,21 @@
+---
+services:
+  thrifty-ui:
+    hostname: thrifty-ui
+    container_name: thrifty-ui
+    image: tiehfood/thrifty-ui:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - LOCAL_API_PORT=8081
+      - CURRENCY_ISO=USD
+    ports:
+      - 8080:8080/tcp
+    networks:
+      - proxy
+networks:
+  proxy:
+    driver: bridge
+    external: true

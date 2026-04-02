@@ -1,0 +1,20 @@
+---
+services:
+  smartctl-exporter:
+    hostname: smartctl-exporter
+    container_name: smartctl-exporter
+    image: prometheuscommunity/smartctl-exporter:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+    ports:
+      - 9633:9633/tcp
+    networks:
+      - proxy
+    privileged: true
+networks:
+  proxy:
+    driver: bridge
+    external: true

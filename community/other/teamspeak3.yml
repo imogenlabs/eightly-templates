@@ -1,0 +1,23 @@
+---
+services:
+  teamspeak3:
+    hostname: teamspeak3
+    container_name: teamspeak3
+    image: ghcr.io/ich777/teamspeak
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+    ports:
+      - 9987:9987/udp
+      - 10011:10011/tcp
+      - 30033:30033/tcp
+    networks:
+      - proxy
+    volumes:
+      - :/teamspeak:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

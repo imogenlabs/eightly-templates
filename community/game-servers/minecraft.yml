@@ -1,0 +1,21 @@
+---
+services:
+  minecraft:
+    hostname: minecraft
+    container_name: minecraft
+    image: gitea.fithwum.tech/fithwum/minecraft:vanilla
+    restart: unless-stopped
+    environment:
+      - PGID=100
+      - PUID=99
+      - TZ=UTC
+      - MC_VERSION=1.20.2
+      - GAME_PORT=25565
+      - ACCEPT_EULA=false|true
+      - XMX_SIZE=4G
+      - XMS_SIZE=2G
+      - XMN_SIZE=1G
+    network_mode: host
+    volumes:
+      - :/MCserver/world/:rw
+      - /opt/appdata/minecraft-server:/MCserver:rw

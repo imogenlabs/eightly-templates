@@ -1,0 +1,25 @@
+---
+services:
+  pocketbase:
+    hostname: pocketbase
+    container_name: pocketbase
+    image: spectado/pocketbase:0.19.2
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - ROOT_ADMIN_EMAIL=admin@grimoire.localhost
+      - ROOT_ADMIN_PASSWORD=changeme
+    ports:
+      - 80:80/tcp
+    networks:
+      - proxy
+    volumes:
+      - :/pb_data:rw
+      - :/pb_migrations/:rw
+      - :/pb_public:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

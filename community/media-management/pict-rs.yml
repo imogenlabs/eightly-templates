@@ -1,0 +1,20 @@
+---
+services:
+  pict-rs:
+    hostname: pict-rs
+    container_name: pict-rs
+    image: asonix/pictrs:0.5.16
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - PICTRS__API_KEY=changeme
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/lemmy/pictrs:/mnt:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

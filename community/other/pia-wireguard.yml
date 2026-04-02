@@ -1,0 +1,19 @@
+---
+services:
+  pia-wireguard:
+    hostname: pia-wireguard
+    container_name: pia-wireguard
+    image: thrnz/docker-wireguard-pia
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+    networks:
+      - proxy
+    volumes:
+      - :/etc/wireguard:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

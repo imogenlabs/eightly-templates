@@ -1,0 +1,24 @@
+---
+services:
+  go-vod:
+    hostname: go-vod
+    container_name: go-vod
+    image: radialapps/go-vod:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - NVIDIA_DRIVER_CAPABILITIES=compute,video,utility
+      - NEXTCLOUD_ALLOW_INSECURE=0
+    ports:
+      - 47788:47788/tcp
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/nextcloud:/ncdata:ro
+      - /opt/appdata/nextcloud/data/:/var/www/html/data/:ro
+networks:
+  proxy:
+    driver: bridge
+    external: true

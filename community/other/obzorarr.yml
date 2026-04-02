@@ -1,0 +1,22 @@
+---
+services:
+  obzorarr:
+    hostname: obzorarr
+    container_name: obzorarr
+    image: ghcr.io/engels74/obzorarr-docker:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - UMASK=002
+    ports:
+      - 3000:3000/tcp
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/obzorarr/config:/config:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

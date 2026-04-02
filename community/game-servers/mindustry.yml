@@ -1,0 +1,23 @@
+---
+services:
+  mindustry:
+    hostname: mindustry
+    container_name: mindustry
+    image: ghcr.io/ich777/mindustry-server
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+    ports:
+      - 6567:6567/tcp
+      - 6567:6567/udp
+      - 8080:8080/tcp
+    networks:
+      - proxy
+    volumes:
+      - :/mindustry:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

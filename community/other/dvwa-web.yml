@@ -1,0 +1,23 @@
+---
+services:
+  dvwa-web:
+    hostname: dvwa-web
+    container_name: dvwa-web
+    image: vulnerables/web-dvwa
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+    ports:
+      - 8088:80/tcp
+      - 5432:5432/tcp
+    networks:
+      - proxy
+    volumes:
+      - :/var/www/html/config/:rw
+      - :/var/www/html/php.ini:ro
+networks:
+  proxy:
+    driver: bridge
+    external: true

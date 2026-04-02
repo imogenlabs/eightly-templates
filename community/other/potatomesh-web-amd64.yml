@@ -1,0 +1,29 @@
+---
+services:
+  potatomesh-web-amd64:
+    hostname: potatomesh-web-amd64
+    container_name: potatomesh-web-amd64
+    image: ghcr.io/l5yth/potato-mesh-web-linux-amd64:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - SITE_NAME=PotatoMesh
+      - CHANNEL=#LongFast
+      - FREQUENCY=915MHz|868MHz|433MHz
+      - MAX_DISTANCE=42
+      - CONTACT_LINK=#potatomesh:dod.ngo
+      - FEDERATION=1|0
+      - PRIVATE=0|1
+      - DEBUG=0|1
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/potato-mesh-web/data:/app/.local/share/potato-mesh:rw
+      - /opt/appdata/potato-mesh-web/config:/app/.config/potato-mesh:rw
+      - /opt/appdata/potato-mesh-web/logs:/app/logs:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

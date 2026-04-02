@@ -1,0 +1,26 @@
+---
+services:
+  monocker:
+    hostname: monocker
+    container_name: monocker
+    image: petersem/monocker
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - SERVER_AVATAR=https://content.invisioncic.com/u329766/monthly_2024_05/monocker.png.ba5ffdb390b627097d2a53645cf87350.png
+      - LABEL_ENABLE=false
+      - ONLY_OFFLINE_STATES=false
+      - EXCLUDE_EXITED=false
+      - PERIOD=30
+      - DISABLE_STARTUP_MSG=false
+      - SHA=false
+    networks:
+      - proxy
+    volumes:
+      - :/var/run/docker.sock:ro
+networks:
+  proxy:
+    driver: bridge
+    external: true

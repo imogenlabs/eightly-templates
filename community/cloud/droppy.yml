@@ -1,0 +1,22 @@
+---
+services:
+  droppy:
+    hostname: droppy
+    container_name: droppy
+    image: silverwind/droppy
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+    ports:
+      - 8989:8989/tcp
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/droppy:/config:rw
+      - /opt/appdata/droppy/files:/files:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

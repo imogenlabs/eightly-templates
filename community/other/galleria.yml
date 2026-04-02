@@ -1,0 +1,22 @@
+---
+services:
+  galleria:
+    hostname: galleria
+    container_name: galleria
+    image: tedcharles/galleria:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+    ports:
+      - 3000:3000/tcp
+      - 3001:3001/tcp
+    networks:
+      - proxy
+    volumes:
+      - :/app/data:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

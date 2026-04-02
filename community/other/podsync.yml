@@ -1,0 +1,22 @@
+---
+services:
+  podsync:
+    hostname: podsync
+    container_name: podsync
+    image: ghcr.io/mxpv/podsync
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+    ports:
+      - 8080:8080/tcp
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/podsync/data:/app/data:rw
+      - /opt/appdata/podsync/config.toml:/app/config.toml:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

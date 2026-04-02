@@ -1,0 +1,23 @@
+---
+services:
+  proxy-server:
+    hostname: proxy-server
+    container_name: proxy-server
+    image: ghcr.io/ich777/proxy-server
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - HTTP_PROXY=true|false
+      - SOCKS5_PROXY=true|false
+      - SOCKS5_PROXY_PORT=1080
+    ports:
+      - 8118:8118/tcp
+      - 1080:1080/tcp
+    networks:
+      - proxy
+networks:
+  proxy:
+    driver: bridge
+    external: true

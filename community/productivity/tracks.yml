@@ -1,0 +1,27 @@
+---
+services:
+  tracks:
+    hostname: tracks
+    container_name: tracks
+    image: tracksapp/tracks
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - DATABASE_NAME=tracks
+      - DATABASE_HOST=10.0.0.10
+      - DATABASE_PORT=3306
+      - DATABASE_USERNAME=tracks
+      - DATABASE_PASSWORD=password
+      - DATABASE_TYPE=mysql2
+      - DATABASE_ENCODING=utf8
+      - RAILS_ENV=production
+    ports:
+      - 3000:3000/tcp
+    networks:
+      - proxy
+networks:
+  proxy:
+    driver: bridge
+    external: true

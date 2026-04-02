@@ -1,0 +1,24 @@
+---
+services:
+  receipt-wrangler:
+    hostname: receipt-wrangler
+    container_name: receipt-wrangler
+    image: noah231515/receipt-wrangler:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - DB_PORT=0
+    ports:
+      - 80:80/tcp
+    networks:
+      - proxy
+    volumes:
+      - :/app/receipt-wrangler-api/sqlite:rw,shared
+      - :/app/receipt-wrangler-api/logs:rw
+      - :/app/receipt-wrangler-api/data:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

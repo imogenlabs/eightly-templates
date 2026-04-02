@@ -1,0 +1,23 @@
+---
+services:
+  skyrimtogetherrebornserver:
+    hostname: skyrimtogetherrebornserver
+    container_name: skyrimtogetherrebornserver
+    image: tiltedphoques/st-reborn-server:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+    ports:
+      - 10578:10578/udp
+    networks:
+      - proxy
+    volumes:
+      - :/home/server/config/:rw
+      - :/home/server/Data/:rw
+      - :/home/server/logs/:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

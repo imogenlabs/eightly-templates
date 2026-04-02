@@ -1,0 +1,26 @@
+---
+services:
+  reitti:
+    hostname: reitti
+    container_name: reitti
+    image: dedicatedcode/reitti:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - PHOTON_BASE_URL=http://IP_ADDRESS:2322/
+      - POSTGIS_HOST=IP_ADDRESS
+      - POSTGIS_DB=reitti
+      - POSTGIS_USER=reitti
+      - POSTGIS_PASSWORD=reitti
+    ports:
+      - 8080:8080/tcp
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/reitti/data:/data/:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

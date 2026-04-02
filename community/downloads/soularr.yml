@@ -1,0 +1,21 @@
+---
+services:
+  soularr:
+    hostname: soularr
+    container_name: soularr
+    image: mrusse08/soularr:latest
+    restart: unless-stopped
+    environment:
+      - PGID=100
+      - PUID=99
+      - TZ=Etc/UTC
+      - SCRIPT_INTERVAL=300
+    networks:
+      - proxy
+    volumes:
+      - /mnt/slskd/downloads:/downloads:rw
+      - :/data:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

@@ -1,0 +1,28 @@
+---
+services:
+  heldash:
+    hostname: heldash
+    container_name: heldash
+    image: ghcr.io/kreuzbube88/heldash:latest
+    restart: unless-stopped
+    environment:
+      - PGID=100
+      - PUID=99
+      - TZ=UTC
+      - SECURE_COOKIES=false
+      - LOG_LEVEL=info
+      - RECYCLARR_CONFIG_PATH=/recyclarr/recyclarr.yml
+      - RECYCLARR_CONTAINER_NAME=recyclarr
+    ports:
+      - 8282:8282/tcp
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/heldash:/data:rw
+      - /var/run/docker.sock:/var/run/docker.sock:ro
+      - /opt/appdata/recyclarr:/recyclarr:rw
+      - :/boot:ro
+networks:
+  proxy:
+    driver: bridge
+    external: true

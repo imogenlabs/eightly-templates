@@ -1,0 +1,21 @@
+---
+services:
+  scraperr:
+    hostname: scraperr
+    container_name: scraperr
+    image: jpyles0524/scraperr:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - NEXT_PUBLIC_API_URL=http://IP_ADDRESS:8000
+      - SERVER_URL=http://IP_ADDRESS:8000
+    ports:
+      - 3000:3000/tcp
+    networks:
+      - proxy
+networks:
+  proxy:
+    driver: bridge
+    external: true

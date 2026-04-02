@@ -1,0 +1,22 @@
+---
+services:
+  shrtn:
+    hostname: shrtn
+    container_name: shrtn
+    image: cordlesswool/shrtn
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - ORIGIN=https://localhost:3001
+    ports:
+      - 3001:3001/tcp
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/shrtn:/data:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

@@ -1,0 +1,22 @@
+---
+services:
+  netbird-management:
+    hostname: netbird-management
+    container_name: netbird-management
+    image: netbirdio/management
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+    ports:
+      - 443:443/tcp
+    networks:
+      - proxy
+    volumes:
+      - :/etc/netbird/management.json:rw
+      - :/var/lib/netbird:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

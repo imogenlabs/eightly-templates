@@ -1,0 +1,29 @@
+---
+services:
+  deepstack:
+    hostname: deepstack
+    container_name: deepstack
+    image: deepquestai/deepstack
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - VISION-DETECTION=False|True
+      - VISION-FACE=False|True
+      - VISION-SCENE=False|True
+      - VISION-ENHANCE=False|True
+      - MODE=High|Medium|Low
+      - THREADCOUNT=5
+      - NVIDIA_DRIVER_CAPABILITIES=all
+    ports:
+      - 5000:5000/tcp
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/deepstack:/datastore:rw
+      - /opt/appdata/deepstack/custom_models:/modelstore/detection:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

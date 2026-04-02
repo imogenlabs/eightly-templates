@@ -1,0 +1,26 @@
+---
+services:
+  machinaris-one-harvester:
+    hostname: machinaris-one-harvester
+    container_name: machinaris-one-harvester
+    image: ghcr.io/guydavis/machinaris-one
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - plots_dir=/plots1
+      - farmer_port=11113
+      - mode=harvester
+      - blockchains=one
+    ports:
+      - 8956:8956/tcp
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/machinaris-one:/root/.chia:rw
+      - :/plots1:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

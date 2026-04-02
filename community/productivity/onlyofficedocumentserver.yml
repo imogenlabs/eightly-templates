@@ -1,0 +1,25 @@
+---
+services:
+  onlyofficedocumentserver:
+    hostname: onlyofficedocumentserver
+    container_name: onlyofficedocumentserver
+    image: onlyoffice/documentserver
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - JWT_SECRET=secret123
+    ports:
+      - 8080:80/tcp
+      - 4430:443/tcp
+    networks:
+      - proxy
+    volumes:
+      - :/var/log/onlyoffice:rw
+      - :/var/www/onlyoffice/Data:rw
+      - :/usr/share/fonts:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

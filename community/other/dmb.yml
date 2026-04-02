@@ -1,0 +1,38 @@
+---
+services:
+  dmb:
+    hostname: dmb
+    container_name: dmb
+    image: iampuid0/dmb:latest
+    restart: unless-stopped
+    environment:
+      - PGID=100
+      - PUID=99
+      - TZ=UTC
+      - RIVEN_FRONTEND_ENV_ORIGIN=http://0.0.0.0:3000
+      - DMB_LOG_LEVEL=INFO
+    ports:
+      - 5050:5050/tcp
+      - 3005:3005/tcp
+      - 3000:3000/tcp
+      - 8282:8282/tcp
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/DMB/config:/config:rw
+      - /opt/appdata/DMB/log:/log:rw
+      - /opt/appdata/DMB/Zurg/RD:/zurg/RD:rw
+      - /opt/appdata/DMB/PostgreSQL/data:/postgres_data:rw
+      - /opt/appdata/DMB/Riven/data:/riven/backend/data:rw
+      - /mnt/DMB/Zurg/mnt:/data:rw,shared
+      - /mnt/DMB/Riven/mnt:/mnt:rw
+      - /mnt/DMB/zilean/data:/zilean/app/data:rw
+      - /mnt/DMB/zilean/wwwroot/:/zilean/wwwroot:rw
+      - /opt/appdata/DMB/pgadmin/data:/pgadmin/data:rw
+      - /opt/appdata/DMB/cli_debrid:/cli_debrid/data:rw
+      - /opt/appdata/DMB/phalanx_db:/phalanx_db/data:rw
+      - /opt/appdata/DMB/decypharr:/decypharr:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

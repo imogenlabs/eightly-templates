@@ -1,0 +1,28 @@
+---
+services:
+  passthroughvpn:
+    hostname: passthroughvpn
+    container_name: passthroughvpn
+    image: dyonr/passthroughvpn
+    restart: unless-stopped
+    environment:
+      - PGID=100
+      - PUID=99
+      - TZ=UTC
+      - VPN_ENABLED=yes
+      - VPN_TYPE=openvpn
+      - LAN_NETWORK=192.168.0.0/24
+      - NAME_SERVERS=1.1.1.1,1.0.0.1
+      - UMASK=002
+      - HEALTH_CHECK_HOST=one.one.one.one
+      - HEALTH_CHECK_INTERVAL=300
+      - HEALTH_CHECK_SILENT=1
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/passthroughvpn/:/config:rw
+    privileged: true
+networks:
+  proxy:
+    driver: bridge
+    external: true

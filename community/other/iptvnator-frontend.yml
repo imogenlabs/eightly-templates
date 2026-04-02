@@ -1,0 +1,20 @@
+---
+services:
+  iptvnator-frontend:
+    hostname: iptvnator-frontend
+    container_name: iptvnator-frontend
+    image: 4gray/iptvnator:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - BACKEND_URL=http://localhost:7333
+    ports:
+      - 4333:80/tcp
+    networks:
+      - proxy
+networks:
+  proxy:
+    driver: bridge
+    external: true

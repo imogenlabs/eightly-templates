@@ -1,0 +1,17 @@
+---
+services:
+  channelsdvr:
+    hostname: channelsdvr
+    container_name: channelsdvr
+    image: ghcr.io/mackid1993/channels-dvr:latest
+    restart: unless-stopped
+    environment:
+      - PGID=100
+      - PUID=99
+      - TZ=America/New_York
+      - UMASK=0000
+      - NVIDIA_DRIVER_CAPABILITIES=compute,video,utility
+    network_mode: host
+    volumes:
+      - /opt/appdata/channels-dvr:/channels-dvr:rw
+      - :/shares/DVR:rw

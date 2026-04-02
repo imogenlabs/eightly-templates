@@ -1,0 +1,23 @@
+---
+services:
+  container-port-manager:
+    hostname: container-port-manager
+    container_name: container-port-manager
+    image: ghcr.io/smashingtags/container-port-manager:nightly
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - NODE_ENV=production
+    ports:
+      - 4173:4173/tcp
+    networks:
+      - proxy
+    volumes:
+      - /var/run/docker.sock:/var/run/docker.sock:rw
+    privileged: true
+networks:
+  proxy:
+    driver: bridge
+    external: true

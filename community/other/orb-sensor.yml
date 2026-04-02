@@ -1,0 +1,14 @@
+---
+services:
+  orb-sensor:
+    hostname: orb-sensor
+    container_name: orb-sensor
+    image: orbforge/orb:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+    network_mode: host
+    volumes:
+      - :/root/.config/orb:rw

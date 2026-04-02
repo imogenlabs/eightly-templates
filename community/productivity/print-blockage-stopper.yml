@@ -1,0 +1,28 @@
+---
+services:
+  print-blockage-stopper:
+    hostname: print-blockage-stopper
+    container_name: print-blockage-stopper
+    image: abadrdh/print-blockage-stopper
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - SCHEDULE=0 10 */3 * *
+      - PAPER_SIZE=A4
+      - SKIP_HOURS=72
+      - CONNECTION=ipp
+      - PRINTER_PORT=9100
+    ports:
+      - 8631:8631/tcp
+      - 631:631/tcp
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/print-blockage-stopper:/data:rw
+      - /usr/local/emhttp/webGui/scripts/notify:/unraid/notify:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

@@ -1,0 +1,12 @@
+---
+services:
+  gotify-on-start:
+    hostname: gotify-on-start
+    container_name: gotify-on-start
+    image: ghcr.io/ich777/gotify-on-start
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+    network_mode: host

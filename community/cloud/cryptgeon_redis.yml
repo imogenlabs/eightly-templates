@@ -1,0 +1,24 @@
+---
+services:
+  cryptgeon-redis:
+    hostname: cryptgeon-redis
+    container_name: cryptgeon-redis
+    image: cupcakearmy/cryptgeon
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - REDIS=redis://serverip:6379
+      - SIZE_LIMIT=1 KiB
+      - MAX_VIEWS=100
+      - MAX_EXPIRATION=360
+      - ALLOW_ADVANCED=true
+    ports:
+      - 5000:5000/tcp
+    networks:
+      - proxy
+networks:
+  proxy:
+    driver: bridge
+    external: true

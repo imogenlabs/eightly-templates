@@ -1,0 +1,20 @@
+---
+services:
+  chibisafe-frontend:
+    hostname: chibisafe-frontend
+    container_name: chibisafe-frontend
+    image: chibisafe/chibisafe-server:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - BASE_API_URL=http://chibisafe_server:8000
+    ports:
+      - 8001:8001/tcp
+    networks:
+      - proxy
+networks:
+  proxy:
+    driver: bridge
+    external: true

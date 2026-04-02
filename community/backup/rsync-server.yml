@@ -1,0 +1,21 @@
+---
+services:
+  rsync-server:
+    hostname: rsync-server
+    container_name: rsync-server
+    image: eeacms/rsync
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+    ports:
+      - 22:22/tcp
+    networks:
+      - proxy
+    volumes:
+      - :/mnt/user/:ro
+networks:
+  proxy:
+    driver: bridge
+    external: true

@@ -1,0 +1,26 @@
+---
+services:
+  machinaris-greenbtc-harvester:
+    hostname: machinaris-greenbtc-harvester
+    container_name: machinaris-greenbtc-harvester
+    image: ghcr.io/guydavis/machinaris-greenbtc
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - plots_dir=/plots1
+      - farmer_port=23332
+      - mode=harvester
+      - blockchains=greenbtc
+    ports:
+      - 8955:8955/tcp
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/machinaris-greenbtc:/root/.chia:rw
+      - :/plots1:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

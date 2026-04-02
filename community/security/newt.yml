@@ -1,0 +1,19 @@
+---
+services:
+  newt:
+    hostname: newt
+    container_name: newt
+    image: fosrl/newt
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+    networks:
+      - proxy
+    volumes:
+      - :/var/run/docker.sock:ro
+networks:
+  proxy:
+    driver: bridge
+    external: true

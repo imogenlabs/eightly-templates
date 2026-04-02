@@ -1,0 +1,21 @@
+---
+services:
+  tautulli:
+    hostname: tautulli
+    container_name: tautulli
+    image: tautulli/tautulli
+    restart: unless-stopped
+    environment:
+      - PGID=100
+      - PUID=99
+      - TZ=UTC
+    ports:
+      - 8181:8181/tcp
+    networks:
+      - proxy
+    volumes:
+      - /mnt/cache/appdata/tautulli:/config:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

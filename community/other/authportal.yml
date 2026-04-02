@@ -1,0 +1,28 @@
+---
+services:
+  authportal:
+    hostname: authportal
+    container_name: authportal
+    image: modomofn/auth-portal:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - DATABASE_URL=postgres://POSTGRES_USER:POSTGRES_PASSWORD@POSTGRES_IP:5432/AuthPortaldb?sslmode=disable
+      - APP_BASE_URL=http://IP_ADDRESS:PORT
+      - MEDIA_SERVER=plex|emby|jellyfin
+      - FORCE_SECURE_COOKIE=0|1
+      - FORCE_HSTS=0|1
+      - EMBY_APP_NAME=AuthPortal
+      - JELLYFIN_APP_NAME=AuthPortal
+      - OIDC_ISSUER_URL=http://IP_ADDRESS:PORT
+      - LOG_LEVEL=INFO|DEBUG|WARN|ERROR
+    ports:
+      - 8080:8080/tcp
+    networks:
+      - proxy
+networks:
+  proxy:
+    driver: bridge
+    external: true

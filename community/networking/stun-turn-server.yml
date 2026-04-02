@@ -1,0 +1,22 @@
+---
+services:
+  stun-turn-server:
+    hostname: stun-turn-server
+    container_name: stun-turn-server
+    image: ghcr.io/ich777/stun-turn-server
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+    ports:
+      - 5349:5349/tcp
+      - 5349:5349/udp
+    networks:
+      - proxy
+    volumes:
+      - :/stun-turn:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

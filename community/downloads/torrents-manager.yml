@@ -1,0 +1,25 @@
+---
+services:
+  torrents-manager:
+    hostname: torrents-manager
+    container_name: torrents-manager
+    image: registry.gitlab.com/h0st1ng/media/torrents-manager/master:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - QBITTORRENT_URL=http://localhost:8080
+      - QBITTORRENT_USERNAME=admin
+      - DEFAULT_NIGHT_START=23:30
+      - DEFAULT_NIGHT_END=7:00
+      - DEFAULT_MAX_DAY_UPLOADS=0
+      - DEFAULT_MAX_NIGHT_UPLOADS=0
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/torrents_manager/data:/app/data:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

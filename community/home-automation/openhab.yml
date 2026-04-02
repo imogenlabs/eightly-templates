@@ -1,0 +1,21 @@
+---
+services:
+  openhab:
+    hostname: openhab
+    container_name: openhab
+    image: openhab/openhab:latest-debian
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+    networks:
+      - proxy
+    volumes:
+      - /etc/localtime:/etc/localtime:ro
+      - /opt/appdata/openhab/conf/:/openhab/conf:rw
+      - /opt/appdata/openhab/userdata/:/openhab/userdata:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

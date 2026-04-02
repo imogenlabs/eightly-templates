@@ -1,0 +1,24 @@
+---
+services:
+  prysm-beacon-ethereum:
+    hostname: prysm-beacon-ethereum
+    container_name: prysm-beacon-ethereum
+    image: prysmaticlabs/prysm-beacon-chain
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+    ports:
+      - 3500:3500/tcp
+      - 4000:4000/tcp
+      - 13000:13000/tcp
+      - 12000:12000/udp
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/prysm:/data:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

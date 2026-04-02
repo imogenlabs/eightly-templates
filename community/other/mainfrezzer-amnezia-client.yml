@@ -1,0 +1,26 @@
+---
+services:
+  mainfrezzer-amnezia-client:
+    hostname: mainfrezzer-amnezia-client
+    container_name: mainfrezzer-amnezia-client
+    image: ghcr.io/mainfrezzer/amnezia-bridge
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - LAN_NETWORK=192.168.2.0/24
+      - LAN_NETWORK6=fd00::/64
+      - HTTPPORT=8080
+      - ENABLE_RANDOM=0
+    ports:
+      - 1080:1080/tcp
+      - 8080:8080/tcp
+    networks:
+      - proxy
+    volumes:
+      - :/etc/amnezia/amneziawg/:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

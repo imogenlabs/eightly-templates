@@ -1,0 +1,23 @@
+---
+services:
+  anythingllm:
+    hostname: anythingllm
+    container_name: anythingllm
+    image: mintplexlabs/anythingllm:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - STORAGE_DIR=/app/server/storage
+    ports:
+      - 3001:3001/tcp
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/anythingllm/.env:/app/server/.env:rw
+      - /opt/appdata/anythingllm:/app/server/storage:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

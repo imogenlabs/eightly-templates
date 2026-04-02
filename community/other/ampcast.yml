@@ -1,0 +1,23 @@
+---
+services:
+  ampcast:
+    hostname: ampcast
+    container_name: ampcast
+    image: ghcr.io/rekkyrosso/ampcast:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - SINGLE_STREAMING_SERVICE=false|true
+      - SPOTIFY_DISABLED=false|true
+      - TIDAL_DISABLED=false|true
+      - YOUTUBE_DISABLED=false|true
+    ports:
+      - 8000:8000/tcp
+    networks:
+      - proxy
+networks:
+  proxy:
+    driver: bridge
+    external: true

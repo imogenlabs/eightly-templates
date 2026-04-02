@@ -1,0 +1,26 @@
+---
+services:
+  binhex-lidarr:
+    hostname: binhex-lidarr
+    container_name: binhex-lidarr
+    image: ghcr.io/binhex/arch-lidarr
+    restart: unless-stopped
+    environment:
+      - PGID=100
+      - PUID=99
+      - TZ=UTC
+      - ENABLE_HEALTHCHECK=yes|no
+      - HEALTHCHECK_HOSTNAME=google.com
+      - UMASK=000
+    ports:
+      - 8686:8686/tcp
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/lidarr:/config:rw
+      - :/data:rw
+      - /mnt/user:/media:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

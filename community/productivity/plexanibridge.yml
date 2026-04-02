@@ -1,0 +1,29 @@
+---
+services:
+  plexanibridge:
+    hostname: plexanibridge
+    container_name: plexanibridge
+    image: ghcr.io/eliasbenb/plexanibridge:latest
+    restart: unless-stopped
+    environment:
+      - PGID=100
+      - PUID=99
+      - TZ=UTC
+      - PAB_SYNC_INTERVAL=3600
+      - PAB_FULL_SCAN=False|True
+      - PAB_DESTRUCTIVE_SYNC=False|True
+      - PAB_LOG_LEVEL=INFO|DEBUG|SUCCESS|WARNING|ERROR|CRITICAL
+      - PAB_DRY_RUN=False|True
+      - PAB_BATCH_REQUESTS=False|True
+      - PAB_SEARCH_FALLBACK_THRESHOLD=-1
+      - UMASK=002
+    ports:
+      - 4848:4848/tcp
+    networks:
+      - proxy
+    volumes:
+      - :/config:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

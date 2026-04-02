@@ -1,0 +1,24 @@
+---
+services:
+  arksurvivalascended:
+    hostname: arksurvivalascended
+    container_name: arksurvivalascended
+    image: acekorneya/asa_server:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+    ports:
+      - 7777:7777/udp
+      - 27020:27020/tcp
+    networks:
+      - proxy
+    volumes:
+      - :/usr/games/.wine/drive_c/POK/Steam/steamapps/common/ARK Survival Ascended Dedicated Server/ShooterGame:rw
+      - :/usr/games/.wine/drive_c/POK/Steam/steamapps/common/ARK Survival Ascended Dedicated Server:rw
+      - :/usr/games/.wine/drive_c/POK/Steam/steamapps/downloading:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

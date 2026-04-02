@@ -1,0 +1,28 @@
+---
+services:
+  backdrop-generator:
+    hostname: backdrop-generator
+    container_name: backdrop-generator
+    image: vlx42/backdrop-generator
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - LENGTH=7
+      - RESOLUTION=720
+      - CRF=30
+      - TIMEOUT=30
+      - INTERVAL=21600
+      - FORCE=false
+      - DAEMON=true
+      - NO_AUDIO=false
+    networks:
+      - proxy
+    volumes:
+      - /mnt/media/Movies:/movies:rw
+      - /mnt/media/TV:/tv:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

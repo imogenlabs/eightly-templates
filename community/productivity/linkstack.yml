@@ -1,0 +1,20 @@
+---
+services:
+  linkstack:
+    hostname: linkstack
+    container_name: linkstack
+    image: linkstackorg/linkstack:unraid
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+    ports:
+      - 80:80/tcp
+      - 443:443/tcp
+    networks:
+      - proxy
+networks:
+  proxy:
+    driver: bridge
+    external: true

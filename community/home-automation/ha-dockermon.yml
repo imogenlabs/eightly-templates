@@ -1,0 +1,22 @@
+---
+services:
+  ha-dockermon:
+    hostname: ha-dockermon
+    container_name: ha-dockermon
+    image: philhawthorne/ha-dockermon
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+    ports:
+      - 8126:8126/tcp
+    networks:
+      - proxy
+    volumes:
+      - /var/run/docker.sock:/var/run/docker.sock:rw
+      - /opt/appdata/ha-dockermon/:/config:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

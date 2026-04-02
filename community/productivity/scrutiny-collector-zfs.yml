@@ -1,0 +1,19 @@
+---
+services:
+  scrutiny-collector-zfs:
+    hostname: scrutiny-collector-zfs
+    container_name: scrutiny-collector-zfs
+    image: ghcr.io/starosdev/scrutiny:latest-collector-zfs
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - COLLECTOR_ZFS_CRON_SCHEDULE=*/15 * * * *
+      - COLLECTOR_ZFS_RUN_STARTUP=false
+    networks:
+      - proxy
+networks:
+  proxy:
+    driver: bridge
+    external: true

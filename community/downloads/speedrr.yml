@@ -1,0 +1,22 @@
+---
+services:
+  speedrr:
+    hostname: speedrr
+    container_name: speedrr
+    image: itschasa/speedrr:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - SPEEDRR_CONFIG=/data/config.yaml
+      - SPEEDRR_LOG_LEVEL=20
+      - SPEEDRR_LOG_FILE_LEVEL=30
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/speedrr/config:/data:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

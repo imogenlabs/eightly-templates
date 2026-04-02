@@ -1,0 +1,24 @@
+---
+services:
+  ipxe-buildweb:
+    hostname: ipxe-buildweb
+    container_name: ipxe-buildweb
+    image: angelics/unraid-docker-ipxe-buildweb
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+    ports:
+      - 8081:80/tcp
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/iPXE-buildweb/logs:/logs:rw
+      - /opt/appdata/iPXE-buildweb/ipxe:/ipxe:rw
+      - /opt/appdata/iPXE-buildweb/ipxe-buildweb:/ipxe-buildweb:rw
+      - /opt/appdata/iPXE-buildweb/cache:/cache:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

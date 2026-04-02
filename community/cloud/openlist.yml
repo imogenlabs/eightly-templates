@@ -1,0 +1,21 @@
+---
+services:
+  openlist:
+    hostname: openlist
+    container_name: openlist
+    image: openlistteam/openlist:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+    ports:
+      - 5244:5244/tcp
+    networks:
+      - proxy
+    volumes:
+      - :/opt/openlist/data:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

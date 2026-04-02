@@ -1,0 +1,21 @@
+---
+services:
+  docker-swarm-visualizer:
+    hostname: docker-swarm-visualizer
+    container_name: docker-swarm-visualizer
+    image: dockerswarmvisualizer/dockerswarmvisualizer:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+    ports:
+      - 5000:5000/tcp
+    networks:
+      - proxy
+    volumes:
+      - /var/run/docker.sock:/var/run/docker.sock:ro
+networks:
+  proxy:
+    driver: bridge
+    external: true

@@ -1,0 +1,24 @@
+---
+services:
+  filebrowser-pnp:
+    hostname: filebrowser-pnp
+    container_name: filebrowser-pnp
+    image: filebrowser/filebrowser
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - FB_DATABASE=/database.db
+    ports:
+      - 8080:80/tcp
+    networks:
+      - proxy
+    volumes:
+      - /mnt/user:/srv:rw
+      - /opt/appdata/FileBrowser-PNP:/config:rw
+      - /opt/appdata/FileBrowser-PNP/filebrowser.db:/database.db:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

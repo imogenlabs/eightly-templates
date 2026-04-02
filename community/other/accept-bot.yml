@@ -1,0 +1,19 @@
+---
+services:
+  accept-bot:
+    hostname: accept-bot
+    container_name: accept-bot
+    image: ghcr.io/brockbreacher/accept-bot:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/acceptbot/roledata:/usr/src/app/roledata:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

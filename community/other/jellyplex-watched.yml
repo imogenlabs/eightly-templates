@@ -1,0 +1,41 @@
+---
+services:
+  jellyplex-watched:
+    hostname: jellyplex-watched
+    container_name: jellyplex-watched
+    image: luigi311/jellyplex-watched:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - DRYRUN=True
+      - DEBUG=False
+      - DEBUG_LEVEL=INFO
+      - RUN_ONLY_ONCE=False
+      - SLEEP_DURATION=3600
+      - LOG_FILE=/tmp/log.log
+      - MARK_FILE=/tmp/mark.log
+      - REQUEST_TIMEOUT=300
+      - GENERATE_GUIDS=True
+      - GENERATE_LOCATIONS=True
+      - MAX_THREADS=2
+      - SYNC_FROM_PLEX_TO_PLEX=True
+      - SYNC_FROM_PLEX_TO_JELLYFIN=True
+      - SYNC_FROM_PLEX_TO_EMBY=True
+      - SYNC_FROM_JELLYFIN_TO_PLEX=True
+      - SYNC_FROM_JELLYFIN_TO_JELLYFIN=True
+      - SYNC_FROM_JELLYFIN_TO_EMBY=True
+      - SYNC_FROM_EMBY_TO_PLEX=True
+      - SYNC_FROM_EMBY_TO_JELLYFIN=True
+      - SYNC_FROM_EMBY_TO_EMBY=True
+      - PLEX_BASEURL=https://localhost:32400
+      - SSL_BYPASS=False
+      - JELLYFIN_BASEURL=http://localhost:8096
+      - EMBY_BASEURL=http://localhost:8097
+    networks:
+      - proxy
+networks:
+  proxy:
+    driver: bridge
+    external: true

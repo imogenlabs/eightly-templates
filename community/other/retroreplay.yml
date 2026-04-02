@@ -1,0 +1,21 @@
+---
+services:
+  retroreplay:
+    hostname: retroreplay
+    container_name: retroreplay
+    image: ghcr.io/d3mystified/retroreplay:main
+    restart: unless-stopped
+    environment:
+      - PGID=100
+      - PUID=099
+      - TZ=UTC
+      - RUN_AT=00:00
+      - CONFIG_FILE=/config/config.yml
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/retro_replay/config:/config:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

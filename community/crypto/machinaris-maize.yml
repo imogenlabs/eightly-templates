@@ -1,0 +1,30 @@
+---
+services:
+  machinaris-maize:
+    hostname: machinaris-maize
+    container_name: machinaris-maize
+    image: ghcr.io/guydavis/machinaris-maize
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - plots_dir=/plots1
+      - mode=fullnode
+      - blockchains=maize
+      - blockchain_db_download=false
+    ports:
+      - 8933:8933/tcp
+      - 8644:8644/tcp
+      - 8647:8647/tcp
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/machinaris-maize:/root/.chia:rw
+      - /opt/appdata/machinaris/mnemonic.txt:/root/.chia/mnemonic.txt:ro
+      - :/plots1:rw
+      - :/plotting:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

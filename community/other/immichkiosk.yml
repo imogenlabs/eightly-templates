@@ -1,0 +1,84 @@
+---
+services:
+  immichkiosk:
+    hostname: immichkiosk
+    container_name: immichkiosk
+    image: ghcr.io/damongolding/immich-kiosk:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - LANG=en_US|en_GB|da_DK|nl_BE|nl_NL|fi_FI|fr_FR|fr_CA|de_DE|hu_HU|it_IT|nn_NO|nb_NO|pl_PL|pt_PT|pt_BR|ro_RO|ru_RU|es_ES|ca_ES|sv_SE|tr_TR|uk_UA|bg_BG|zh_CN|zh_TW|zh_HK|ko_KR|ja_JP|el_GR|id_ID|fr_GP|fr_LU|fr_MQ|fr_GF|fr_RE|cs_CZ|sl_SI|lt_LT|et_EE|hr_HR|lv_LV|sk_SK|th_TH|uz_UZ|kk_KZ
+      - KIOSK_SHOW_TIME=false|true
+      - KIOSK_TIME_FORMAT=24|12
+      - KIOSK_SHOW_DATE=false|true
+      - KIOSK_DATE_FORMAT=DD/MM/YYYY
+      - KIOSK_CLOCK_SOURCE=client|server
+      - KIOSK_DURATION=60
+      - KIOSK_DISABLE_SCREENSAVER=false|true
+      - KIOSK_OPTIMIZE_IMAGES=false|true
+      - KIOSK_USE_GPU=true|false
+      - KIOSK_SHOW_ARCHIVED=false|true
+      - KIOSK_ALBUM_ORDER=random|newest|oldest
+      - KIOSK_SHOW_VIDEOS=false|true
+      - KIOSK_LIVE_PHOTOS=false|true
+      - KIOSK_LIVE_PHOTO_LOOP_DELAY=0
+      - KIOSK_REQUIRE_ALL_PEOPLE=false|true
+      - KIOSK_MEMORIES=false|true
+      - KIOSK_DISABLE_NAVIGATION=false|true
+      - KIOSK_DISABLE_UI=false|true
+      - KIOSK_MENU_POSITION=top|bottom
+      - KIOSK_FRAMELESS=false|true
+      - KIOSK_HIDE_CURSOR=false|true
+      - KIOSK_FONT_SIZE=100
+      - KIOSK_BACKGROUND_BLUR=true|false
+      - KIOSK_BACKGROUND_BLUR_AMOUNT=10
+      - KIOSK_THEME=fade|solid|bubble
+      - KIOSK_LAYOUT=single|portrait|landscape|splitview|splitview-landscape
+      - KIOSK_SLEEP_DIM_SCREEN=false|true
+      - KIOSK_TRANSITION=none|fade|cross-fade
+      - KIOSK_FADE_TRANSITION_DURATION=1
+      - KIOSK_CROSS_FADE_TRANSITION_DURATION=1
+      - KIOSK_SHOW_PROGRESS_BAR=false|true
+      - KIOSK_PROGRESS_BAR_POSITION=top|bottom
+      - KIOSK_IMAGE_FIT=contain|cover|none
+      - KIOSK_IMAGE_EFFECT=none|zoom|smart-zoom
+      - KIOSK_IMAGE_EFFECT_AMOUNT=120
+      - KIOSK_USE_ORIGINAL_IMAGE=false|true
+      - KIOSK_SHOW_OWNER=false|true
+      - KIOSK_SHOW_ALBUM_NAME=false|true
+      - KIOSK_SHOW_PERSON_NAME=false|true
+      - KIOSK_SHOW_PERSON_AGE=false|true
+      - KIOSK_SHOW_IMAGE_TIME=false|true
+      - KIOSK_IMAGE_TIME_FORMAT=12|24
+      - KIOSK_SHOW_IMAGE_DATE=false|true
+      - KIOSK_IMAGE_DATE_FORMAT=DD/MM/YYYY
+      - KIOSK_SHOW_IMAGE_DESCRIPTION=false|true
+      - KIOSK_SHOW_IMAGE_EXIF=false|true
+      - KIOSK_SHOW_IMAGE_LOCATION=false|true
+      - KIOSK_SHOW_IMAGE_QR=false|true
+      - KIOSK_SHOW_MORE_INFO=true|false
+      - KIOSK_SHOW_MORE_INFO_IMAGE_LINK=true|false
+      - KIOSK_SHOW_MORE_INFO_QR_CODE=true|false
+      - KIOSK_SHOW_USER=false|true
+      - KIOSK_USE_OFFLINE_MODE=false|true
+      - KIOSK_CONFIG_VALIDATION_LEVEL=error|warning|off
+      - KIOSK_PORT=3000
+      - KIOSK_BEHIND_PROXY=false|true
+      - KIOSK_WATCH_CONFIG=false|true
+      - KIOSK_FETCHED_ASSETS_SIZE=1000
+      - KIOSK_HTTP_TIMEOUT=20
+      - KIOSK_CACHE=true|false
+      - KIOSK_PREFETCH=true|false
+      - KIOSK_ASSET_WEIGHTING=true|false
+    ports:
+      - 3000:3000/tcp
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/immich_kiosk/config.yaml:/config.yaml:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

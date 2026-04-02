@@ -1,0 +1,25 @@
+---
+services:
+  watchma:
+    hostname: watchma
+    container_name: watchma
+    image: jsonbateman/watchma:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - JELLYFIN_BASE_URL=http://IP_ADDRESS:8096
+      - LOG_LEVEL=WARN|INFO|DEBUG|ERROR
+      - IS_DEV=false|true
+      - PORT=58008
+    ports:
+      - 58008:58008/tcp
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/watchma/data:/data:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

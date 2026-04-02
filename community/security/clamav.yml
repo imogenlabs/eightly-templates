@@ -1,0 +1,22 @@
+---
+services:
+  clamav:
+    hostname: clamav
+    container_name: clamav
+    image: tquinnelly/clamav-alpine
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - USER_ID=99
+      - GROUP_ID=100
+    networks:
+      - proxy
+    volumes:
+      - /path/to/scan:/scan:ro
+      - /opt/appdata/clamav:/var/lib/clamav:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

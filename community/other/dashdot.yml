@@ -1,0 +1,29 @@
+---
+services:
+  dashdot:
+    hostname: dashdot
+    container_name: dashdot
+    image: mauricenino/dashdot:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - DASHDOT_PORT=3001
+      - DASHDOT_SHOW_HOST=true|false
+      - DASHDOT_ACCEPT_OOKLA_EULA=true|false
+      - DASHDOT_ENABLE_CPU_TEMPS=false|true
+      - DASHDOT_USE_IMPERIAL=false|true
+      - DASHDOT_ALWAYS_SHOW_PERCENTAGES=false|true
+    ports:
+      - 3001:3001/tcp
+    networks:
+      - proxy
+    volumes:
+      - :/mnt/host:ro
+      - :/etc/os-release:ro
+    privileged: true
+networks:
+  proxy:
+    driver: bridge
+    external: true

@@ -1,0 +1,26 @@
+---
+services:
+  machinaris-maize-harvester:
+    hostname: machinaris-maize-harvester
+    container_name: machinaris-maize-harvester
+    image: ghcr.io/guydavis/machinaris-maize
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - plots_dir=/plots1
+      - farmer_port=8647
+      - mode=harvester
+      - blockchains=maize
+    ports:
+      - 8933:8933/tcp
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/machinaris-maize:/root/.chia:rw
+      - :/plots1:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

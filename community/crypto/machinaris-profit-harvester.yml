@@ -1,0 +1,26 @@
+---
+services:
+  machinaris-profit-harvester:
+    hostname: machinaris-profit-harvester
+    container_name: machinaris-profit-harvester
+    image: ghcr.io/guydavis/machinaris-profit
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - plots_dir=/plots1
+      - farmer_port=48447
+      - mode=harvester
+      - blockchains=profit
+    ports:
+      - 8944:8944/tcp
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/machinaris-profit:/root/.chia:rw
+      - :/plots1:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

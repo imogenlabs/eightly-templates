@@ -1,0 +1,23 @@
+---
+services:
+  life-in-the-village-3:
+    hostname: life-in-the-village-3
+    container_name: life-in-the-village-3
+    image: goobaroo/lifeinthevillage3:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - EULA=false
+      - JVM_OPTS=-Xms3072m -Xmx6144m
+    ports:
+      - 25565:25565/tcp
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/lifeinthevillage3/:/data:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

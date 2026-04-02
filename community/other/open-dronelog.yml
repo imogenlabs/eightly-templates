@@ -1,0 +1,21 @@
+---
+services:
+  open-dronelog:
+    hostname: open-dronelog
+    container_name: open-dronelog
+    image: ghcr.io/arpanghosh8453/open-dronelog
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+    ports:
+      - 80:80/tcp
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/open-dronelog:/data/drone-logbook:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

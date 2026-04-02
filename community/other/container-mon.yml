@@ -1,0 +1,25 @@
+---
+services:
+  container-mon:
+    hostname: container-mon
+    container_name: container-mon
+    image: ghcr.io/rafhaanshah/container-mon:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - CONTAINERMON_CRON=*/5 * * * *
+      - CONTAINERMON_FAIL_LIMIT=1
+      - CONTAINERMON_USE_LABELS=false|true
+      - CONTAINERMON_NOTIFY_HEALTHY=true|false
+      - CONTAINERMON_CHECK_STOPPED=true|false
+      - DOCKER_HOST=/var/run/docker.sock
+    networks:
+      - proxy
+    volumes:
+      - /var/run/docker.sock:/var/run/docker.sock:ro
+networks:
+  proxy:
+    driver: bridge
+    external: true

@@ -1,0 +1,26 @@
+---
+services:
+  hytale-server:
+    hostname: hytale-server
+    container_name: hytale-server
+    image: indifferentbroccoli/hytale-server-docker
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - SERVER_NAME=Hytale Server
+      - MAX_PLAYERS=20
+      - MAX_MEMORY=8G
+      - DOWNLOAD_ON_START=true
+      - USE_AOT_CACHE=false
+    ports:
+      - 5520:5520/udp
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/hytale-server/server-files:/home/hytale/server-files:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

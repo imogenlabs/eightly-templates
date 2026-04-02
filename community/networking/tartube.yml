@@ -1,0 +1,29 @@
+---
+services:
+  tartube:
+    hostname: tartube
+    container_name: tartube
+    image: angelics/unraid-docker-tartube
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - USER_ID=99
+      - GROUP_ID=100
+      - UMASK=000
+      - DISPLAY_WIDTH=1280
+      - DISPLAY_HEIGHT=768
+      - SECURE_CONNECTION=0
+    ports:
+      - 5802:5800/tcp
+      - 5902:5900/tcp
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/tartube/storage:/storage:rw
+      - /opt/appdata/tartube/config:/config:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

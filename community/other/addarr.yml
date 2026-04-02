@@ -1,0 +1,22 @@
+---
+services:
+  addarr:
+    hostname: addarr
+    container_name: addarr
+    image: waterboy1602/addarr
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/addarr/config.yaml:/app/config.yaml:ro
+      - /opt/appdata/addarr/chatid.txt:/app/chatid.txt:rw
+      - /opt/appdata/addarr/admin.txt:/app/admin.txt:ro
+      - /opt/appdata/addarr/logs:/app/logs:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

@@ -1,0 +1,26 @@
+---
+services:
+  machinaris-littlelambocoin-harvester:
+    hostname: machinaris-littlelambocoin-harvester
+    container_name: machinaris-littlelambocoin-harvester
+    image: ghcr.io/guydavis/machinaris-littlelambocoin
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - plots_dir=/plots1
+      - farmer_port=18981
+      - mode=harvester
+      - blockchains=littlelambocoin
+    ports:
+      - 8946:8946/tcp
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/machinaris-littlelambocoin:/root/.chia:rw
+      - :/plots1:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

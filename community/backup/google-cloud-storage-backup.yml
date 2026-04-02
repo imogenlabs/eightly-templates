@@ -1,0 +1,17 @@
+---
+services:
+  google-cloud-storage-backup:
+    hostname: google-cloud-storage-backup
+    container_name: google-cloud-storage-backup
+    image: vinid223/gcloud-storage-backup
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+    networks:
+      - proxy
+networks:
+  proxy:
+    driver: bridge
+    external: true

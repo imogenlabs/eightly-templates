@@ -1,0 +1,35 @@
+---
+services:
+  binhex-rclone:
+    hostname: binhex-rclone
+    container_name: binhex-rclone
+    image: ghcr.io/binhex/arch-rclone
+    restart: unless-stopped
+    environment:
+      - PGID=100
+      - PUID=99
+      - TZ=UTC
+      - RCLONE_CONFIG_PATH=/config/rclone/config/rclone.conf
+      - RCLONE_REMOTE_NAME=remote
+      - RCLONE_SLEEP_PERIOD=24h
+      - RCLONE_OPERATION=copy|sync
+      - RCLONE_DIRECTION=localtoremote|remotetolocal|both
+      - ENABLE_WEBUI=yes|no
+      - WEBUI_USER=admin
+      - RCLONE_POST_CHECK=yes|no
+      - RCLONE_POST_REPORT=combined|differ|error|match|missing-on-dst|missing-on-src
+      - ENABLE_HEALTHCHECK=yes|no
+      - HEALTHCHECK_HOSTNAME=google.com
+      - UMASK=000
+    ports:
+      - 5572:5572/tcp
+      - 53682:53682/tcp
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/rclone:/config:rw
+      - /mnt/user:/media:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

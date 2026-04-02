@@ -1,0 +1,21 @@
+---
+services:
+  nudgarr:
+    hostname: nudgarr
+    container_name: nudgarr
+    image: mmagtech/nudgarr:latest
+    restart: unless-stopped
+    environment:
+      - PGID=100
+      - PUID=99
+      - TZ=UTC
+    ports:
+      - 8085:8085/tcp
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/nudgarr:/config:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

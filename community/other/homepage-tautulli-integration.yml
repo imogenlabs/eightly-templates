@@ -1,0 +1,23 @@
+---
+services:
+  homepage-tautulli-integration:
+    hostname: homepage-tautulli-integration
+    container_name: homepage-tautulli-integration
+    image: ghcr.io/10mfox/gethomepage-tautulli-custom-api:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - TAUTULLI_BASE_URL=http://IP_ADDRESS:8181/api/v2
+      - TAUTULLI_API_PORT=3008
+    ports:
+      - 3008:3008/tcp
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/homepage_tautulli/config:/app/config:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

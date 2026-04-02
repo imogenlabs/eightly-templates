@@ -1,0 +1,23 @@
+---
+services:
+  briefkasten:
+    hostname: briefkasten
+    container_name: briefkasten
+    image: ndom91/briefkasten:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - DATABASE_URL=postgresql://user:password@host:port/dbname
+      - KEYCLOAK_DANGER_EMAIL_ACC_LINK=false|true
+      - AUTOLOGIN_FIRST_PROVIDER=false|true
+      - NEXTAUTH_URL=http://localhost:3000
+    ports:
+      - 3000:3000/tcp
+    networks:
+      - proxy
+networks:
+  proxy:
+    driver: bridge
+    external: true

@@ -1,0 +1,23 @@
+---
+services:
+  amongusdiscord:
+    hostname: amongusdiscord
+    container_name: amongusdiscord
+    image: denverquane/amongusdiscord
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - HOST=http://au.yourdomain.com:8123
+    ports:
+      - 8123:8123/tcp
+    networks:
+      - proxy
+    volumes:
+      - :/config:rw,slave
+      - :/config/log_path:rw,slave
+networks:
+  proxy:
+    driver: bridge
+    external: true

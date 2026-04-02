@@ -1,0 +1,22 @@
+---
+services:
+  prometheus-phoenixstats:
+    hostname: prometheus-phoenixstats
+    container_name: prometheus-phoenixstats
+    image: stefanknaak/prometheus-phoenixstats:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - S_NAME=Unraid
+      - S_HOST=unraid.local
+      - S_PORT=5450
+    ports:
+      - 9192:80/tcp
+    networks:
+      - proxy
+networks:
+  proxy:
+    driver: bridge
+    external: true

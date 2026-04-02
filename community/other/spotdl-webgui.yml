@@ -1,0 +1,25 @@
+---
+services:
+  spotdl-webgui:
+    hostname: spotdl-webgui
+    container_name: spotdl-webgui
+    image: spotdl/spotify-downloader
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - /etc/spotdl/config.json=False
+      - 0.0.0.0=0.0.0.0
+    ports:
+      - 8800:8800/tcp
+    networks:
+      - proxy
+    volumes:
+      - /mnt/music:/music:rw
+      - /opt/appdata/spotdl:/appdata:rw
+      - /opt/appdata/spotdl/cookies.txt:/appdata/cookies.txt:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

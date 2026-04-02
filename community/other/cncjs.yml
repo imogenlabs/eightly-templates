@@ -1,0 +1,22 @@
+---
+services:
+  cncjs:
+    hostname: cncjs
+    container_name: cncjs
+    image: cncjs/cncjs:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+    ports:
+      - 8000:8000/tcp
+    networks:
+      - proxy
+    volumes:
+      - :/cncjs/:rw
+    privileged: true
+networks:
+  proxy:
+    driver: bridge
+    external: true

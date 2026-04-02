@@ -1,0 +1,25 @@
+---
+services:
+  charm:
+    hostname: charm
+    container_name: charm
+    image: charmcli/charm:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - CHARM_SERVER_USER_MAX_STORAGE=0
+    ports:
+      - 35353:35353/tcp
+      - 35354:35354/tcp
+      - 35355:35355/tcp
+      - 35356:35356/tcp
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/charm:/data:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

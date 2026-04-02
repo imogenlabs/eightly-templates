@@ -1,0 +1,27 @@
+---
+services:
+  mariadb:
+    hostname: mariadb
+    container_name: mariadb
+    image: lscr.io/linuxserver/mariadb
+    restart: unless-stopped
+    environment:
+      - PGID=100
+      - PUID=99
+      - TZ=UTC
+      - MYSQL_ROOT_PASSWORD=ROOT_ACCESS_PASSWORD
+      - MYSQL_DATABASE=USER_DB_NAME
+      - MYSQL_USER=MYSQL_USER
+      - MYSQL_PASSWORD=DATABASE_PASSWORD
+      - REMOTE_SQL=http://URL1/your.sql,https://URL2/your.sql
+      - UMASK=022
+    ports:
+      - 3306:3306/tcp
+    networks:
+      - proxy
+    volumes:
+      - :/config:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

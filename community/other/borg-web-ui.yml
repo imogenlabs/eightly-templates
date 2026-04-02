@@ -1,0 +1,28 @@
+---
+services:
+  borg-web-ui:
+    hostname: borg-web-ui
+    container_name: borg-web-ui
+    image: ainullcode/borg-ui:latest
+    restart: unless-stopped
+    environment:
+      - PGID=100
+      - PUID=099
+      - TZ=UTC
+      - INITIAL_ADMIN_PASSWORD=admin123
+      - REDIS_URL=redis://IP_ADDRESS:6379/0
+      - LOCAL_MOUNT_POINTS=/local
+      - LOG_LEVEL=INFO|DEBUG|WARNING|ERROR
+    ports:
+      - 8081:8081/tcp
+    networks:
+      - proxy
+    volumes:
+      - :/local:rw
+      - /opt/appdata/borg-ui/cache:/home/borg/.cache/borg:rw
+      - /opt/appdata/borg-ui/data:/data:rw
+    privileged: true
+networks:
+  proxy:
+    driver: bridge
+    external: true

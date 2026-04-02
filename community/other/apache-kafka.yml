@@ -1,0 +1,19 @@
+---
+services:
+  apache-kafka:
+    hostname: apache-kafka
+    container_name: apache-kafka
+    image: bitnami/kafka:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/kafka/data:/bitnami/kafka:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

@@ -1,0 +1,22 @@
+---
+services:
+  posterr:
+    hostname: posterr
+    container_name: posterr
+    image: petersem/posterr
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+    ports:
+      - 3000:3000/tcp
+    networks:
+      - proxy
+    volumes:
+      - :/usr/src/app/config:rw
+      - :/usr/src/app/public/custom:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

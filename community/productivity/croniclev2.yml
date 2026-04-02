@@ -1,0 +1,23 @@
+---
+services:
+  croniclev2:
+    hostname: croniclev2
+    container_name: croniclev2
+    image: ghcr.io/cronicle-edge/cronicle-edge:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+    ports:
+      - 3012:3012/tcp
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/cronicle/data:/opt/cronicle/data:rw
+      - /opt/appdata/cronicle/logs:/opt/cronicle/logs:rw
+      - /opt/appdata/cronicle/plugins:/opt/cronicle/plugins:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

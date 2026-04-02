@@ -1,0 +1,21 @@
+---
+services:
+  casdoor:
+    hostname: casdoor
+    container_name: casdoor
+    image: casbin/casdoor:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+    ports:
+      - 8000:8000/tcp
+    networks:
+      - proxy
+    volumes:
+      - :/conf:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

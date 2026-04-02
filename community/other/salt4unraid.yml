@@ -1,0 +1,27 @@
+---
+services:
+  salt4unraid:
+    hostname: salt4unraid
+    container_name: salt4unraid
+    image: lubeda/salt4unraid
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+    ports:
+      - 3333:3333/tcp
+      - 4505:4505/tcp
+      - 4506:4506/tcp
+    networks:
+      - proxy
+    volumes:
+      - :/srv:rw
+      - :/etc/salt/:rw
+      - :/mnt/user/domains:ro
+      - :/var/run/libvirt/libvirt-sock:rw
+      - :/var/run/docker.sock:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

@@ -1,0 +1,23 @@
+---
+services:
+  cs2:
+    hostname: cs2
+    container_name: cs2
+    image: ghcr.io/ich777/steamcmd:cs2
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+    ports:
+      - 27015:27015/udp
+      - 27015:27015/tcp
+    networks:
+      - proxy
+    volumes:
+      - :/serverdata/steamcmd:rw
+      - :/serverdata/serverfiles:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

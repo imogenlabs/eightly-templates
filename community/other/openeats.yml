@@ -1,0 +1,29 @@
+---
+services:
+  openeats:
+    hostname: openeats
+    container_name: openeats
+    image: bramblegb/openeats
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - OPENEATS_VERSION=master
+      - ALLOWED_HOST=*
+      - SUPERUSER_NAME=openeats
+      - SUPERUSER_PASSWORD=password
+      - MYSQL_PORT=3306
+      - MYSQL_DATABASE=openeats
+      - DJANGO_DEBUG=False
+      - NODE_LOCALE=en
+    ports:
+      - 8760:80/tcp
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/openeats/:/code/site-media/:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

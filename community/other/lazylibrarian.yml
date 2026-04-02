@@ -1,0 +1,25 @@
+---
+services:
+  lazylibrarian:
+    hostname: lazylibrarian
+    container_name: lazylibrarian
+    image: lscr.io/linuxserver/lazylibrarian
+    restart: unless-stopped
+    environment:
+      - PGID=100
+      - PUID=99
+      - TZ=UTC
+      - DOCKER_MODS=linuxserver/mods:universal-calibre|linuxserver/mods:lazylibrarian-ffmpeg
+      - UMASK=022
+    ports:
+      - 5299:5299/tcp
+    networks:
+      - proxy
+    volumes:
+      - :/config:rw
+      - :/downloads:rw
+      - :/books:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

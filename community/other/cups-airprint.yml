@@ -1,0 +1,18 @@
+---
+services:
+  cups-airprint:
+    hostname: cups-airprint
+    container_name: cups-airprint
+    image: chuckcharlie/cups-avahi-airprint:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - CUPSADMIN=admin
+      - CUPSPASSWORD=admin
+    network_mode: host
+    volumes:
+      - :/services:rw
+      - :/config:rw
+      - :/var/log/cups:rw

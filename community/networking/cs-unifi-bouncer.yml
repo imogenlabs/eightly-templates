@@ -1,0 +1,21 @@
+---
+services:
+  cs-unifi-bouncer:
+    hostname: cs-unifi-bouncer
+    container_name: cs-unifi-bouncer
+    image: ghcr.io/teifun2/cs-unifi-bouncer
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - CROWDSEC_URL=http://crowdsec:8080/
+      - UNIFI_USER=unifi
+      - UNIFI_PASS=unifi
+      - UNIFI_IPV6=false
+    networks:
+      - proxy
+networks:
+  proxy:
+    driver: bridge
+    external: true

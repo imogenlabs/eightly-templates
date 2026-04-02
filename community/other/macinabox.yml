@@ -1,0 +1,44 @@
+---
+services:
+  macinabox:
+    hostname: macinabox
+    container_name: macinabox
+    image: spaceinvaderone/macinabox:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - OKTORUN=NO|YES
+      - flavour=Ventura|Sequoia|Sonoma|Monterey|Big Sur|Catalina|Mojave|High Sierra
+      - vdisktype=raw|qcow2
+      - replaceopencore=no|yes
+      - overridenic=virtio-net|e1000-82545em|virtio|vmxnet3
+      - CPUARGS=Skylake-Server,vendor=GenuineIntel,+hypervisor,+invtsc,kvm=on,+fma,+avx,+avx2,+aes,+ssse3,+sse4_2,+popcnt,+sse4a,+bmi1,+bmi2|Penryn,kvm=on,vendor=GenuineIntel,+kvm_pv_unhalt,+kvm_pv_eoi,+hypervisor,+invtsc,+pcid,+ssse3,+sse4.2,+popcnt,+avx,+avx2,+aes,+fma,+fma4,+bmi1,+bmi2,+xsave,+xsaveopt,+rdrand,check|Penryn,vendor=GenuineIntel,+hypervisor,+invtsc,kvm=on,+fma,+avx,+avx2,+aes,+ssse3,+sse4_2,+popcnt,+sse4a,+bmi1,+bmi2|host,vendor=GenuineIntel,+hypervisor,+invtsc,kvm=on,+fma,+avx,+avx2,+aes,+ssse3,+sse4_2,+popcnt,+sse4a,+bmi1,+bmi2
+      - WHATVERSION=3
+    networks:
+      - proxy
+    volumes:
+      - /mnt/domains/:/domains:rw
+      - /mnt/isos/:/isos:rw
+      - /opt/appdata/macinabox:/config:rw
+      - :/icons:rw
+      - /usr/lib64:/host/usr/lib64:rw
+      - /usr/local/emhttp/plugins/dynamix.vm.manager/templates/images/:/unraid_vm_icons:rw
+      - /etc/libvirt/qemu/nvram/:/etc/libvirt/qemu/nvram/:rw
+      - /boot/config/domain.cfg:/vm/domain.cfg:rw
+      - /usr/lib:/host/usr/lib:rw
+      - /lib64:/host/lib64:rw
+      - /usr/local/emhttp/webGui/scripts/:/host/usr/local/emhttp/webGui/scripts/:rw
+      - /usr/local/emhttp/webGui/include/:/host/usr/local/emhttp/webGui/include/:rw
+      - /tmp/notifications:/host/tmp/notifications:rw
+      - /boot/config/plugins/dynamix/:/host/boot/config/plugins/dynamix/:rw
+      - /var/run/libvirt:/var/run/libvirt:rw
+      - :/host/usr/bin:rw
+      - /lib:/host/lib:rw
+      - /var/run/docker.sock:/var/run/docker.sock:rw
+    privileged: true
+networks:
+  proxy:
+    driver: bridge
+    external: true

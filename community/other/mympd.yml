@@ -1,0 +1,28 @@
+---
+services:
+  mympd:
+    hostname: mympd
+    container_name: mympd
+    image: ghcr.io/jcorporation/mympd/mympd:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - UMASK_SET=022
+      - MYMPD_SSL=false|true
+      - MYMPD_HTTP_PORT=8080
+    ports:
+      - 8080:8080/tcp
+    networks:
+      - proxy
+    volumes:
+      - /run/mpd:/run/mpd:rw
+      - /opt/appdata/mympd/working:/var/lib/mympd:rw
+      - /opt/appdata/mympd/cache:/var/cache/mympd:rw
+      - :/var/lib/mpd/music:ro
+      - :/var/lib/mpd/playlists:ro
+networks:
+  proxy:
+    driver: bridge
+    external: true

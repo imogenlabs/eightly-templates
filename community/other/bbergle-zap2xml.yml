@@ -1,0 +1,21 @@
+---
+services:
+  bbergle-zap2xml:
+    hostname: bbergle-zap2xml
+    container_name: bbergle-zap2xml
+    image: spencerlandis/zap2xml
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - XMLTV_FILENAME=xmltv.xml
+      - SLEEPTIME=43200
+    networks:
+      - proxy
+    volumes:
+      - :/data:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

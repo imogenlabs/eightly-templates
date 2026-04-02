@@ -1,0 +1,21 @@
+---
+services:
+  actualserver:
+    hostname: actualserver
+    container_name: actualserver
+    image: actualbudget/actual-server
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+    ports:
+      - 5006:5006/tcp
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/actual-server:/data:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

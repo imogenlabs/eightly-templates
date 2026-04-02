@@ -1,0 +1,25 @@
+---
+services:
+  palworld:
+    hostname: palworld
+    container_name: palworld
+    image: ghcr.io/ich777/steamcmd:palworld
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - UPDATE_PUBLIC_IP=false|true
+      - BACKUP=false|true
+    ports:
+      - 8211:8211/udp
+      - 25575:25575/tcp
+    networks:
+      - proxy
+    volumes:
+      - :/serverdata/steamcmd:rw
+      - :/serverdata/serverfiles:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

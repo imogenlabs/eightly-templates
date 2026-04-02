@@ -1,0 +1,23 @@
+---
+services:
+  dokuwiki:
+    hostname: dokuwiki
+    container_name: dokuwiki
+    image: lscr.io/linuxserver/dokuwiki
+    restart: unless-stopped
+    environment:
+      - PGID=100
+      - PUID=99
+      - TZ=UTC
+      - UMASK=022
+    ports:
+      - 80:80/tcp
+      - 443:443/tcp
+    networks:
+      - proxy
+    volumes:
+      - :/config:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

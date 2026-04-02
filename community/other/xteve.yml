@@ -1,0 +1,17 @@
+---
+services:
+  xteve:
+    hostname: xteve
+    container_name: xteve
+    image: alturismo/xteve
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+    network_mode: host
+    volumes:
+      - :/root/.xteve:rw
+      - :/config:rw
+      - :/tmp/xteve:rw
+      - :/TVH:rw

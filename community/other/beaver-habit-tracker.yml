@@ -1,0 +1,26 @@
+---
+services:
+  beaver-habit-tracker:
+    hostname: beaver-habit-tracker
+    container_name: beaver-habit-tracker
+    image: daya0576/beaverhabits:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - FIRST_DAY_OF_WEEK=0
+      - MAX_USER_COUNT=1
+      - INDEX_SHOW_HABIT_COUNT=false|true
+      - HABITS_STORAGE=USER_DISK|DATABASE
+      - ENABLE_IOS_STANDALONE=false|true
+    ports:
+      - 8080:8080/tcp
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/beaver_habits/data:/app/.user:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

@@ -1,0 +1,52 @@
+---
+services:
+  maintainerr-overlay-helperr:
+    hostname: maintainerr-overlay-helperr
+    container_name: maintainerr-overlay-helperr
+    image: gsariev/maintainerr-overlay-helperr:latest
+    restart: unless-stopped
+    environment:
+      - PGID=100
+      - PUID=99
+      - TZ=UTC
+      - PLEX_URL=http://plex:32400
+      - MAINTAINERR_URL=http://maintainerr:6246
+      - FONT_COLOR=#FFFFFF
+      - FONT_SIZE=3.2
+      - BACK_COLOR=#B20710
+      - PADDING=1.2
+      - BACK_RADIUS=0
+      - HORIZONTAL_OFFSET=0
+      - VERTICAL_OFFSET=3
+      - HORIZONTAL_ALIGN=center|left|right
+      - VERTICAL_ALIGN=top|middle|bottom
+      - RESET_OVERLAY=false|true
+      - REAPPLY_OVERLAY=true|false
+      - DATE_FORMAT=MMM d|d MMM
+      - ENABLE_DAY_SUFFIX=false|true
+      - USE_DAYS=true|false
+      - ENABLE_UPPERCASE=false|true
+      - OVERLAY_TEXT=Leaving
+      - TEXT_TODAY=Last chance to watch
+      - TEXT_DAY=Gone tomorrow
+      - TEXT_DAYS=Gone in {0} days
+      - PLEX_COLLECTION_ORDER=asc|desc
+      - PROCESS_COLLECTIONS=Leaving Soon
+      - LANGUAGE=en-US
+      - CRON_SCHEDULE=0 */8 * * *
+      - RUN_ON_CREATION=true|false
+      - IMAGE_SAVE_PATH=/images
+      - ORIGINAL_IMAGE_PATH=/images/originals
+      - TEMP_IMAGE_PATH=/images/temp
+      - FONT_PATH=/fonts/font.ttf
+      - UMASK=022
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/maintainerr_overlay_helperr/images:/images:rw
+      - /opt/appdata/maintainerr_overlay_helperr/fonts:/fonts:rw
+      - :/plexmeta:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

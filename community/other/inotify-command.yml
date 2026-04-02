@@ -1,0 +1,17 @@
+---
+services:
+  inotify-command:
+    hostname: inotify-command
+    container_name: inotify-command
+    image: coppit/inotify-command
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+    networks:
+      - proxy
+networks:
+  proxy:
+    driver: bridge
+    external: true

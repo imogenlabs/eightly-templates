@@ -1,0 +1,25 @@
+---
+services:
+  rss-to-telegram:
+    hostname: rss-to-telegram
+    container_name: rss-to-telegram
+    image: bokker/rss.to.telegram:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - DEBUG=false
+      - REDIS_HOST=127.0.0.1
+      - REDIS_PORT=6379
+      - REDIS_USER=default
+      - REDIS_PASSWORD=secret
+      - REDIS_MUTEX=randomvalue
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/rsstt:/config:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

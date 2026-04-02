@@ -1,0 +1,26 @@
+---
+services:
+  transmission:
+    hostname: transmission
+    container_name: transmission
+    image: lscr.io/linuxserver/transmission
+    restart: unless-stopped
+    environment:
+      - PGID=100
+      - PUID=99
+      - TZ=UTC
+      - UMASK=022
+    ports:
+      - 9091:9091/tcp
+      - 51413:51413/tcp
+      - 51413:51413/udp
+    networks:
+      - proxy
+    volumes:
+      - :/config:rw
+      - :/downloads:rw
+      - :/watch:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

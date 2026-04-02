@@ -1,0 +1,22 @@
+---
+services:
+  odoo17:
+    hostname: odoo17
+    container_name: odoo17
+    image: odoo:17
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+    ports:
+      - 8069:8069/tcp
+    networks:
+      - proxy
+    volumes:
+      - :/mnt/extra-addons:rw
+      - :/etc/odoo:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

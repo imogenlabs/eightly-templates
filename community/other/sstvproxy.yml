@@ -1,0 +1,23 @@
+---
+services:
+  sstvproxy:
+    hostname: sstvproxy
+    container_name: sstvproxy
+    image: stokkes/sstvproxy
+    restart: unless-stopped
+    environment:
+      - PGID=100
+      - PUID=99
+      - TZ=UTC
+      - YAP_GIT_BRANCH=master
+    ports:
+      - 8098:8098/tcp
+      - 8099:8099/tcp
+    networks:
+      - proxy
+    volumes:
+      - :/config:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

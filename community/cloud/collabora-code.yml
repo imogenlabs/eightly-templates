@@ -1,0 +1,21 @@
+---
+services:
+  collabora-code:
+    hostname: collabora-code
+    container_name: collabora-code
+    image: collabora/code
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - dictionaries=de_DE en_GB en_US es_ES fr_FR it nl pt_BR pt_PT ru
+    ports:
+      - 9980:9980/tcp
+    networks:
+      - proxy
+    privileged: true
+networks:
+  proxy:
+    driver: bridge
+    external: true

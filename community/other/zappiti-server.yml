@@ -1,0 +1,23 @@
+---
+services:
+  zappiti-server:
+    hostname: zappiti-server
+    container_name: zappiti-server
+    image: theimmortal/zappiti-server
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+    ports:
+      - 8777:8777/tcp
+      - 8777:8777/udp
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/zappiti/bin:/app/bin:rw,slave
+      - /opt/appdata/zappiti/data:/app/data:rw,slave
+networks:
+  proxy:
+    driver: bridge
+    external: true

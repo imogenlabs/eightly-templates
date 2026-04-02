@@ -1,0 +1,23 @@
+---
+services:
+  rdesktop:
+    hostname: rdesktop
+    container_name: rdesktop
+    image: lscr.io/linuxserver/rdesktop
+    restart: unless-stopped
+    environment:
+      - PGID=100
+      - PUID=99
+      - TZ=UTC
+      - UMASK=022
+    ports:
+      - 3389:3389/tcp
+    networks:
+      - proxy
+    volumes:
+      - :/var/run/docker.sock:rw
+      - :/config:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

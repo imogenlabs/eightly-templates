@@ -1,0 +1,26 @@
+---
+services:
+  rutorrent-crazymax:
+    hostname: rutorrent-crazymax
+    container_name: rutorrent-crazymax
+    image: crazymax/rtorrent-rutorrent
+    restart: unless-stopped
+    environment:
+      - PGID=100
+      - PUID=99
+      - TZ=UTC
+      - RT_INC_PORT=50000
+    ports:
+      - 6881:6881/udp
+      - 8080:8080/tcp
+      - 50000:50000/tcp
+    networks:
+      - proxy
+    volumes:
+      - /mnt/downloads:/downloads:rw
+      - /opt/appdata/rutorrent-crazymax:/data:rw
+      - /opt/appdata/rutorrent-crazymax/passwd:/passwd:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

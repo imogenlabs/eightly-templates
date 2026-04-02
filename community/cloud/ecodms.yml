@@ -1,0 +1,27 @@
+---
+services:
+  ecodms:
+    hostname: ecodms
+    container_name: ecodms
+    image: ecodms/allinone-18.09
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+    ports:
+      - 17001:17001/tcp
+      - 17002:17002/tcp
+      - 8080:8080/tcp
+      - 8180:8180/tcp
+    networks:
+      - proxy
+    volumes:
+      - :/srv/scaninput:rw
+      - :/srv/restore:rw
+      - :/srv/backup:rw
+      - :/srv/data:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

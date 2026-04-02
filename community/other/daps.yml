@@ -1,0 +1,23 @@
+---
+services:
+  daps:
+    hostname: daps
+    container_name: daps
+    image: drazzilb08/daps
+    restart: unless-stopped
+    environment:
+      - PGID=100
+      - PUID=99
+      - TZ=UTC
+    ports:
+      - 8000:8000/tcp
+    networks:
+      - proxy
+    volumes:
+      - :/posters:rw
+      - :/pmm:rw
+      - :/config:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

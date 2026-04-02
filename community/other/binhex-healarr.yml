@@ -1,0 +1,28 @@
+---
+services:
+  binhex-healarr:
+    hostname: binhex-healarr
+    container_name: binhex-healarr
+    image: ghcr.io/binhex/arch-healarr
+    restart: unless-stopped
+    environment:
+      - PGID=100
+      - PUID=99
+      - TZ=UTC
+      - MONITOR_INTERVAL=60
+      - RETRY_COUNT=3
+      - RETRY_DELAY=10
+      - ACTION=restart|stop|pause|unpause|kill|none
+      - LOG_LEVEL=1
+      - ENABLE_HEALTHCHECK=yes|no
+      - HEALTHCHECK_HOSTNAME=google.com
+      - UMASK=000
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/healarr:/config:rw
+      - /var/run/docker.sock:/var/run/docker.sock:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

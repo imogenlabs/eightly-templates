@@ -1,0 +1,22 @@
+---
+services:
+  contextmod:
+    hostname: contextmod
+    container_name: contextmod
+    image: ghcr.io/foxxmd/context-mod:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - DATA_DIR=/config
+    ports:
+      - 8085:8085/tcp
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/contextmod/config:/config:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

@@ -1,0 +1,17 @@
+---
+services:
+  transmission-nzbtomedia:
+    hostname: transmission-nzbtomedia
+    container_name: transmission-nzbtomedia
+    image: thraxis/transmission-nzbtomedia
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+    networks:
+      - proxy
+networks:
+  proxy:
+    driver: bridge
+    external: true

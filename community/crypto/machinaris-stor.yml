@@ -1,0 +1,30 @@
+---
+services:
+  machinaris-stor:
+    hostname: machinaris-stor
+    container_name: machinaris-stor
+    image: ghcr.io/guydavis/machinaris-stor
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - plots_dir=/plots1
+      - mode=fullnode
+      - blockchains=stor
+      - blockchain_db_download=false
+    ports:
+      - 8935:8935/tcp
+      - 8668:8668/tcp
+      - 8337:8337/tcp
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/machinaris-stor:/root/.chia:rw
+      - /opt/appdata/machinaris/mnemonic.txt:/root/.chia/mnemonic.txt:ro
+      - :/plots1:rw
+      - :/plotting:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

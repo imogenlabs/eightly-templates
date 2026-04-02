@@ -1,0 +1,26 @@
+---
+services:
+  dind-swarm-worker:
+    hostname: dind-swarm-worker
+    container_name: dind-swarm-worker
+    image: ghcr.io/josh5/ubuntu-dind:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=Etc/UTC
+      - DOCKER_FORCE_INSECURE_TCP=false
+      - NVIDIA_VISIBLE_DEVICES=all
+      - NVIDIA_DRIVER_CAPABILITIES=all
+    networks:
+      - proxy
+    volumes:
+      - /mnt/system/dind-swarm-worker/certs:/certs:rw
+      - /mnt/system/dind-swarm-worker/var/:/var/lib/docker:rw
+      - /mnt/system/dind-swarm-worker/etc:/etc/docker:rw
+      - :/mnt:rw
+    privileged: true
+networks:
+  proxy:
+    driver: bridge
+    external: true

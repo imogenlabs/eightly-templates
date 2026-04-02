@@ -1,0 +1,25 @@
+---
+services:
+  photoview:
+    hostname: photoview
+    container_name: photoview
+    image: viktorstrate/photoview
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - PHOTOVIEW_MYSQL_URL=uiser:pass@tcp(IP:PORT)/database
+      - PHOTOVIEW_PUBLIC_ENDPOINT=https://photos.domain.com/
+      - PHOTOVIEW_MEDIA_CACHE=/app/cache
+    ports:
+      - 8694:80/tcp
+    networks:
+      - proxy
+    volumes:
+      - /mnt/cache/photoview:/app/cache:rw
+      - /mnt/photos/:/photos:ro
+networks:
+  proxy:
+    driver: bridge
+    external: true

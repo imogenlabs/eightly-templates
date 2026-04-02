@@ -1,0 +1,19 @@
+---
+services:
+  docker-compose-maker:
+    hostname: docker-compose-maker
+    container_name: docker-compose-maker
+    image: ghcr.io/ajnart/dcm:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+    ports:
+      - 7576:7576/tcp
+    networks:
+      - proxy
+networks:
+  proxy:
+    driver: bridge
+    external: true

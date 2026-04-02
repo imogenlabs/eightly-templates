@@ -1,0 +1,29 @@
+---
+services:
+  iobroker:
+    hostname: iobroker
+    container_name: iobroker
+    image: buanet/iobroker
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+    ports:
+      - 5683:5683/udp
+      - 8282:8282/tcp
+      - 2001:2001/tcp
+      - 1883:1883/tcp
+      - 8883:8883/tcp
+      - 1880:1880/tcp
+      - 8284:8284/tcp
+      - 8081:8081/tcp
+    networks:
+      - proxy
+    volumes:
+      - :/opt/iobroker:rw
+      - :/opt/userscripts:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

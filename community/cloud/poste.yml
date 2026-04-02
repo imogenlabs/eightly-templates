@@ -1,0 +1,30 @@
+---
+services:
+  poste:
+    hostname: poste
+    container_name: poste
+    image: analogic/poste.io
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+    ports:
+      - 25:25/tcp
+      - 8280:80/tcp
+      - 110:110/tcp
+      - 143:143/tcp
+      - 43443:443/tcp
+      - 465:465/tcp
+      - 587:587/tcp
+      - 993:993/tcp
+      - 995:995/tcp
+      - 4190:4190/tcp
+    networks:
+      - proxy
+    volumes:
+      - /mnt/poste:/data:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

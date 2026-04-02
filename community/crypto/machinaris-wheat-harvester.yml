@@ -1,0 +1,26 @@
+---
+services:
+  machinaris-wheat-harvester:
+    hostname: machinaris-wheat-harvester
+    container_name: machinaris-wheat-harvester
+    image: ghcr.io/guydavis/machinaris-wheat
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - plots_dir=/plots1
+      - farmer_port=21447
+      - mode=harvester
+      - blockchains=wheat
+    ports:
+      - 8952:8952/tcp
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/machinaris-wheat:/root/.chia:rw
+      - :/plots1:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

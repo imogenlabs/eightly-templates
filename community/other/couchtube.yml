@@ -1,0 +1,21 @@
+---
+services:
+  couchtube:
+    hostname: couchtube
+    container_name: couchtube
+    image: ghcr.io/ozencb/couchtube:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - READONLY_MODE=false|true
+      - PORT=8363
+    ports:
+      - 8363:8363/tcp
+    networks:
+      - proxy
+networks:
+  proxy:
+    driver: bridge
+    external: true

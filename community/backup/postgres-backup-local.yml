@@ -1,0 +1,21 @@
+---
+services:
+  postgres-backup-local:
+    hostname: postgres-backup-local
+    container_name: postgres-backup-local
+    image: prodrigestivill/postgres-backup-local
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+    networks:
+      - proxy
+    volumes:
+      - :/var/opt/pgbackups:rw
+      - :/var/lib/postgresql/data:rw
+      - :/backups:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

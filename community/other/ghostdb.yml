@@ -1,0 +1,17 @@
+---
+services:
+  ghostdb:
+    hostname: ghostdb
+    container_name: ghostdb
+    image: maurosoft1973/alpine-mariadb
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+    networks:
+      - proxy
+networks:
+  proxy:
+    driver: bridge
+    external: true

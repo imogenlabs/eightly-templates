@@ -1,0 +1,24 @@
+---
+services:
+  sox-player:
+    hostname: sox-player
+    container_name: sox-player
+    image: kosdk/soxplayer:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - DENY_LIST=false|true
+      - PORT=3859
+      - LOCATION=/data
+    ports:
+      - 3859:3859/tcp
+    networks:
+      - proxy
+    volumes:
+      - :/data:ro
+networks:
+  proxy:
+    driver: bridge
+    external: true

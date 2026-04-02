@@ -1,0 +1,19 @@
+---
+services:
+  meshcore-mqtt-bridge:
+    hostname: meshcore-mqtt-bridge
+    container_name: meshcore-mqtt-bridge
+    image: ghcr.io/jinglemansweep/meshcore-mqtt:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/meshcore_mqtt_bridge/config:/config:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

@@ -1,0 +1,23 @@
+---
+services:
+  vscodium-web:
+    hostname: vscodium-web
+    container_name: vscodium-web
+    image: lscr.io/linuxserver/vscodium-web
+    restart: unless-stopped
+    environment:
+      - PGID=100
+      - PUID=99
+      - TZ=UTC
+      - SUDO_PASSWORD=password
+      - UMASK=022
+    ports:
+      - 8000:8000/tcp
+    networks:
+      - proxy
+    volumes:
+      - :/config:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

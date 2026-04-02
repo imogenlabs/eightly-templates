@@ -1,0 +1,23 @@
+---
+services:
+  podgrab:
+    hostname: podgrab
+    container_name: podgrab
+    image: akhilrex/podgrab
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - CHECK_FREQUENCY=240
+    ports:
+      - 8080:8080/tcp
+    networks:
+      - proxy
+    volumes:
+      - :/config:rw
+      - :/assets:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

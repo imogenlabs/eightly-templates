@@ -1,0 +1,15 @@
+---
+services:
+  watchyourlan:
+    hostname: watchyourlan
+    container_name: watchyourlan
+    image: aceberg/watchyourlan
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - GUIPORT=8840
+    network_mode: host
+    volumes:
+      - :/data:rw

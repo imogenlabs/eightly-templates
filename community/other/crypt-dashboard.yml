@@ -1,0 +1,27 @@
+---
+services:
+  crypt-dashboard:
+    hostname: crypt-dashboard
+    container_name: crypt-dashboard
+    image: ghcr.io/dj3vil/crypt-dashboard:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=Europe/Berlin
+      - HOST_PROC=/host/proc
+      - HOST_SYS=/host/sys
+    ports:
+      - 3080:3000/tcp
+    networks:
+      - proxy
+    volumes:
+      - /var/run/docker.sock:/var/run/docker.sock:ro
+      - /opt/appdata/crypt-dashboard:/appdata:rw
+      - /proc:/host/proc:ro
+      - /sys:/host/sys:ro
+      - :/data/npm.sqlite:ro
+networks:
+  proxy:
+    driver: bridge
+    external: true

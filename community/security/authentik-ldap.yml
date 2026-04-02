@@ -1,0 +1,20 @@
+---
+services:
+  authentik-ldap:
+    hostname: authentik-ldap
+    container_name: authentik-ldap
+    image: ghcr.io/goauthentik/ldap:2025.8.1
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+    ports:
+      - 389:3389/tcp
+      - 636:6636/tcp
+    networks:
+      - proxy
+networks:
+  proxy:
+    driver: bridge
+    external: true

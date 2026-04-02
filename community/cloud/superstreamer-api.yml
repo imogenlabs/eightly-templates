@@ -1,0 +1,22 @@
+---
+services:
+  superstreamer-api:
+    hostname: superstreamer-api
+    container_name: superstreamer-api
+    image: superstreamerapp/api:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - REDIS_URI=redis://localhost:6379
+      - S3_REGION=us-east-1
+      - PORT=52001
+    ports:
+      - 52001:52001/tcp
+    networks:
+      - proxy
+networks:
+  proxy:
+    driver: bridge
+    external: true

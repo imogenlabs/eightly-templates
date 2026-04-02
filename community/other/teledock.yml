@@ -1,0 +1,21 @@
+---
+services:
+  teledock:
+    hostname: teledock
+    container_name: teledock
+    image: mrmarble/teledock
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - TELEDOCK_TOKEN=123456:ABC-DEF1234ghIkl-zyx57W2v1u123ew11
+      - TELEDOCK_SUPERADMINS=tg_userid
+    networks:
+      - proxy
+    volumes:
+      - /var/run/docker.sock:/var/run/docker.sock:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

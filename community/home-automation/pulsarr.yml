@@ -1,0 +1,31 @@
+---
+services:
+  pulsarr:
+    hostname: pulsarr
+    container_name: pulsarr
+    image: lakker/pulsarr:latest
+    restart: unless-stopped
+    environment:
+      - PGID=100
+      - PUID=99
+      - TZ=America/Los_Angeles
+      - cookieSecured=false
+      - basePath=/
+      - authenticationMethod=required
+      - allowIframes=false
+      - enableRequestLogging=false
+      - dbType=sqlite
+      - dbHost=localhost
+      - dbPort=5432
+      - dbName=pulsarr
+      - dbUser=postgres
+    ports:
+      - 3003:3003/tcp
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/pulsarr:/app/data:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

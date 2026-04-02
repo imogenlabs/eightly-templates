@@ -1,0 +1,41 @@
+---
+services:
+  qbit-manage:
+    hostname: qbit-manage
+    container_name: qbit-manage
+    image: ghcr.io/stuffanthings/qbit_manage:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - QBT_CONFIG_DIR=/config
+      - QBT_LOGFILE=qbit_manage.log
+      - QBT_RUN=False|True
+      - QBT_SCHEDULE=30
+      - QBT_WEB_SERVER=True|False
+      - QBT_PORT=8080
+      - QBT_RECHECK=False|True
+      - QBT_CAT_UPDATE=False|True
+      - QBT_TAG_UPDATE=False|True
+      - QBT_TAG_TRACKER_ERROR=False|True
+      - QBT_SHARE_LIMITS=False|True
+      - QBT_REM_UNREGISTERED=False|True
+      - QBT_REM_ORPHANED=False|True
+      - QBT_TAG_NOHARDLINKS=False|True
+      - QBT_SKIP_CLEANUP=False|True
+      - QBT_DRY_RUN=True|False
+      - QBT_LOG_LEVEL=INFO
+      - QBT_DIVIDER==
+      - QBT_WIDTH=100
+    ports:
+      - 8080:8080/tcp
+    networks:
+      - proxy
+    volumes:
+      - /mnt/user:/Same/path/as/qbittorrent/downloads/:rw
+      - /opt/appdata/qbit_manage:/config:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

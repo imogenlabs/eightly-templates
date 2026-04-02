@@ -1,0 +1,27 @@
+---
+services:
+  hoodik:
+    hostname: hoodik
+    container_name: hoodik
+    image: hudik/hoodik:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - SMTP_ADDRESS=smtp.gmail.com
+      - SMTP_USERNAME=username@gmail.com
+      - SMTP_PASSWORD=GOOGLE-APP-PASSWORD
+      - SMTP_PORT=465
+      - SMTP_DEFAULT_FROM_NAME=HoodikDrive - Unraid
+      - SMTP_DEFAULT_FROM_EMAIL=test@gmail.com
+    ports:
+      - 4554:5443/tcp
+    networks:
+      - proxy
+    volumes:
+      - /mnt/hoodik/:/data:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

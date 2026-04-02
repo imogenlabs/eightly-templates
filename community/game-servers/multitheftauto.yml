@@ -1,0 +1,23 @@
+---
+services:
+  multitheftauto:
+    hostname: multitheftauto
+    container_name: multitheftauto
+    image: ghcr.io/ich777/mtaserver
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+    ports:
+      - 22003:22003/udp
+      - 22126:22126/udp
+      - 22005:22005/tcp
+    networks:
+      - proxy
+    volumes:
+      - :/serverdata/serverfiles:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

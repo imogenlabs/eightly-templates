@@ -1,0 +1,25 @@
+---
+services:
+  norish:
+    hostname: norish
+    container_name: norish
+    image: norishapp/norish:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - AUTH_URL=https://norish.example.com
+      - DATABASE_URL=postgresql://user:password@host:port/database
+      - CHROME_WS_ENDPOINT=ws://IP_ADDRESS:PORT
+      - RECIPES_DISK_DIR=/app/uploads
+    ports:
+      - 3000:3000/tcp
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/norish/uploads:/app/uploads:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

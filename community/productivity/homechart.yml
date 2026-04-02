@@ -1,0 +1,21 @@
+---
+services:
+  homechart:
+    hostname: homechart
+    container_name: homechart
+    image: ghcr.io/candiddev/homechart:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - homechart_app_signupDisabled=false
+      - homechart_database_uri=postgresql://homechart:homechart@postgresql/homechart
+    ports:
+      - 3000:3000/tcp
+    networks:
+      - proxy
+networks:
+  proxy:
+    driver: bridge
+    external: true

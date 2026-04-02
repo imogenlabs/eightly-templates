@@ -1,0 +1,17 @@
+---
+services:
+  roonserver:
+    hostname: roonserver
+    container_name: roonserver
+    image: steefdebruijn/docker-roonserver
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+    network_mode: host
+    volumes:
+      - /mnt/cache/appdata/roonserver/app/:/app:rw
+      - /mnt/cache/appdata/roonserver/data/:/data:rw
+      - :/music:rw
+      - :/backup:rw

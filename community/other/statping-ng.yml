@@ -1,0 +1,21 @@
+---
+services:
+  statping-ng:
+    hostname: statping-ng
+    container_name: statping-ng
+    image: adamboutcher/statping-ng
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+    ports:
+      - 8366:8080/tcp
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/statping:/app:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

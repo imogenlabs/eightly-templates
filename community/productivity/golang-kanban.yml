@@ -1,0 +1,25 @@
+---
+services:
+  golang-kanban:
+    hostname: golang-kanban
+    container_name: golang-kanban
+    image: ghcr.io/nicolashaas/golang-kanban:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - DB_USER=user
+      - DB_PASS=password
+      - DB_HOST=postgres
+      - DB_PORT=5432
+      - DB_NAME=kanban
+      - SERVER_PORT=17808
+    ports:
+      - 17808:17808/tcp
+    networks:
+      - proxy
+networks:
+  proxy:
+    driver: bridge
+    external: true

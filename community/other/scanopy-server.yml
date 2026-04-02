@@ -1,0 +1,21 @@
+---
+services:
+  scanopy-server:
+    hostname: scanopy-server
+    container_name: scanopy-server
+    image: ghcr.io/scanopy/scanopy/server:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+    ports:
+      - 60072:60072/tcp
+    networks:
+      - proxy
+    volumes:
+      - :/data:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

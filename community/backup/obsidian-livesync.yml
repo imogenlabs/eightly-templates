@@ -1,0 +1,23 @@
+---
+services:
+  obsidian-livesync:
+    hostname: obsidian-livesync
+    container_name: obsidian-livesync
+    image: gotanaccount/obsidian-livesync
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - COUCHDB_USER=admin
+      - COUCHDB_PASSWORD=password
+    ports:
+      - 5984:5984/tcp
+    networks:
+      - proxy
+    volumes:
+      - :/opt/couchdb/data:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

@@ -1,0 +1,26 @@
+---
+services:
+  shinobi-nvidia:
+    hostname: shinobi-nvidia
+    container_name: shinobi-nvidia
+    image: ivaxor/shinobi:latest-nvidia
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+    ports:
+      - 8080:8080/tcp
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/shinobi/videos:/home/Shinobi/videos:rw
+      - /opt/appdata/shinobi/config:/config:rw
+      - /opt/appdata/shinobi/libs:/home/Shinobi/libs/customAutoLoad:rw
+      - /opt/appdata/shinobi/mysql:/var/lib/mysql:rw
+      - /opt/appdata/shinobi/plugins:/home/Shinobi/plugins:rw
+      - /etc/localtime:/etc/localtime:r
+networks:
+  proxy:
+    driver: bridge
+    external: true

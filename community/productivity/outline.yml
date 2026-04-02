@@ -1,0 +1,22 @@
+---
+services:
+  outline:
+    hostname: outline
+    container_name: outline
+    image: outlinewiki/outline:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - NODE_ENV=production
+    ports:
+      - 3000:3000/tcp
+    networks:
+      - proxy
+    volumes:
+      - :/var/lib/outline/data:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

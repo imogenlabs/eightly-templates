@@ -1,0 +1,21 @@
+---
+services:
+  emboxd:
+    hostname: emboxd
+    container_name: emboxd
+    image: ghcr.io/computer-geek64/emboxd:v0.1.0
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+    ports:
+      - 8080:80/tcp
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/emboxd/config:/config:ro
+networks:
+  proxy:
+    driver: bridge
+    external: true

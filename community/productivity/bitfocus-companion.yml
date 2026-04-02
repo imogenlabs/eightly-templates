@@ -1,0 +1,21 @@
+---
+services:
+  bitfocus-companion:
+    hostname: bitfocus-companion
+    container_name: bitfocus-companion
+    image: ghcr.io/bitfocus/companion/companion:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+    ports:
+      - 8000:8000/tcp
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/companion/:/companion/:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

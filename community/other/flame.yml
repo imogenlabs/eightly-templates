@@ -1,0 +1,22 @@
+---
+services:
+  flame:
+    hostname: flame
+    container_name: flame
+    image: pawelmalak/flame
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - PASSWORD=flame_password
+    ports:
+      - 5005:5005/tcp
+    networks:
+      - proxy
+    volumes:
+      - :/app/data:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

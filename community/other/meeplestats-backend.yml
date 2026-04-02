@@ -1,0 +1,33 @@
+---
+services:
+  meeplestats-backend:
+    hostname: meeplestats-backend
+    container_name: meeplestats-backend
+    image: ghcr.io/tommythehuman/meeplestats/backend:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - MONGO_URI=mongodb://root:password@IP_ADDRESS:27017/meeplestats?authSource=admin
+      - DB_NAME=meeplestats
+      - JWT_ACCESS_TOKEN_EXPIRES=28
+      - JWT_STORAGE=localstorage|cookie
+      - JWT_COOKIE_SECURE=True|False
+      - JWT_ACCESS_COOKIE_NAME=meeplestats
+      - JWT_COOKIE_CSRF_PROTECT=True|False
+      - STORAGE_TYPE=local|s3
+      - ENABLE_RAG=True|False
+      - EMBEDDING_TYPE=gemini|local
+      - PINECONE_DIMENSION=384
+      - UPLOAD_FOLDER=/data
+    ports:
+      - 5000:5000/tcp
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/meeplestats/backend/data:/data:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

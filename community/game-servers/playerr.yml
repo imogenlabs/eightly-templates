@@ -1,0 +1,22 @@
+---
+services:
+  playerr:
+    hostname: playerr
+    container_name: playerr
+    image: maikboarder/playerr:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+    ports:
+      - 2727:2727/tcp
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/playerr/config:/app/config:rw
+      - /mnt/games:/media:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

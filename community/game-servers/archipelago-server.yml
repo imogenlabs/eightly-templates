@@ -1,0 +1,21 @@
+---
+services:
+  archipelago-server:
+    hostname: archipelago-server
+    container_name: archipelago-server
+    image: pommejedusor/archipelago_server:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+    ports:
+      - 38281:38281/tcp
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/archipelago/output:/archipelago/Archipelago/output:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

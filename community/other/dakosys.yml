@@ -1,0 +1,23 @@
+---
+services:
+  dakosys:
+    hostname: dakosys
+    container_name: dakosys
+    image: ghcr.io/sahara101/dakosys:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+    ports:
+      - 8000:8000/tcp
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/dakosys/data:/app/data:rw
+      - :/kometa:rw
+      - /opt/appdata/dakosys/config:/app/config:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

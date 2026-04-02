@@ -1,0 +1,22 @@
+---
+services:
+  dbgate:
+    hostname: dbgate
+    container_name: dbgate
+    image: dbgate/dbgate
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - LOGIN=USER
+    ports:
+      - 3000:3000/tcp
+    networks:
+      - proxy
+    volumes:
+      - :/root/.dbgate:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

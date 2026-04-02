@@ -1,0 +1,21 @@
+---
+services:
+  jira-service-desk:
+    hostname: jira-service-desk
+    container_name: jira-service-desk
+    image: atlassian/jira-servicedesk
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+    ports:
+      - 8080:8080/tcp
+    networks:
+      - proxy
+    volumes:
+      - :/var/atlassian/application-data/jira:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

@@ -1,0 +1,38 @@
+---
+services:
+  binhex-minecraftserver:
+    hostname: binhex-minecraftserver
+    container_name: binhex-minecraftserver
+    image: ghcr.io/binhex/arch-minecraftserver
+    restart: unless-stopped
+    environment:
+      - PGID=100
+      - PUID=99
+      - TZ=UTC
+      - CREATE_BACKUP_HOURS=12
+      - PURGE_BACKUP_DAYS=14
+      - ENABLE_WEBUI_CONSOLE=yes|no
+      - ENABLE_WEBUI_AUTH=yes|no
+      - WEBUI_USER=admin
+      - WEBUI_PASS=admin
+      - WEBUI_CONSOLE_TITLE=Minecraft Java Server
+      - CUSTOM_JAR_PATH=/config/minecraft/minecraft_server.jar
+      - JAVA_VERSION=latest|21|17|11|8
+      - JAVA_INITIAL_HEAP_SIZE=512M
+      - JAVA_MAX_HEAP_SIZE=1024M
+      - JAVA_MAX_THREADS=1
+      - ENABLE_HEALTHCHECK=yes|no
+      - HEALTHCHECK_HOSTNAME=google.com
+      - UMASK=000
+    ports:
+      - 8222:8222/tcp
+      - 25565:25565/tcp
+      - 25565:25565/udp
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/minecraftbedrockserver:/config:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

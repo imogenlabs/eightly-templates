@@ -1,0 +1,22 @@
+---
+services:
+  cecil:
+    hostname: cecil
+    container_name: cecil
+    image: madeofpendletonwool/cecil:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - AUTH_URL=http://localhost:38355/api/oauth/redirect
+    ports:
+      - 38355:38355/tcp
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/cecil/config:/opt/cecil:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

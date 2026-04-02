@@ -1,0 +1,36 @@
+---
+services:
+  uup-dumper:
+    hostname: uup-dumper
+    container_name: uup-dumper
+    image: bobbintb/uup-dumper
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - BUILD=YES
+      - HOME=YES
+      - HOMEN=YES
+      - PRO=YES
+      - PRON=YES
+      - HOMESINGLE=NO
+      - PROFORWORK=NO
+      - PROEDU=NO
+      - EDU=NO
+      - ENT=NO
+      - ENTMS=NO
+      - IOTENT=NO
+      - IOTENTSUB=NO
+      - PRONFORWORK=NO
+      - PROEDUN=NO
+      - EDUN=NO
+      - ENTN=NO
+    networks:
+      - proxy
+    volumes:
+      - :/out:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

@@ -1,0 +1,34 @@
+---
+services:
+  binhex-minecraftbedrockserver:
+    hostname: binhex-minecraftbedrockserver
+    container_name: binhex-minecraftbedrockserver
+    image: ghcr.io/binhex/arch-minecraftbedrockserver
+    restart: unless-stopped
+    environment:
+      - PGID=100
+      - PUID=99
+      - TZ=UTC
+      - CREATE_BACKUP_HOURS=12
+      - PURGE_BACKUP_DAYS=14
+      - ENABLE_WEBUI_CONSOLE=yes|no
+      - ENABLE_WEBUI_AUTH=yes|no
+      - WEBUI_USER=admin
+      - WEBUI_CONSOLE_TITLE=Minecraft Bedrock
+      - ENABLE_HEALTHCHECK=yes|no
+      - HEALTHCHECK_HOSTNAME=google.com
+      - UMASK=000
+    ports:
+      - 8222:8222/tcp
+      - 19132:19132/tcp
+      - 19132:19132/udp
+      - 19133:19133/tcp
+      - 19133:19133/udp
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/minecraftbedrockserver:/config:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

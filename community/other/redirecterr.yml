@@ -1,0 +1,23 @@
+---
+services:
+  redirecterr:
+    hostname: redirecterr
+    container_name: redirecterr
+    image: varthe/redirecterr:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - LOG_LEVEL=info|debug|warn|error
+    ports:
+      - 8481:8481/tcp
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/redirecterr/config:/config:rw
+      - /opt/appdata/redirecterr/logs:/logs:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

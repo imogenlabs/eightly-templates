@@ -1,0 +1,21 @@
+---
+services:
+  zendo:
+    hostname: zendo
+    container_name: zendo
+    image: ghcr.io/rishikanthc/zendo:v0.2.0
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+    ports:
+      - 8080:8080/tcp
+    networks:
+      - proxy
+    volumes:
+      - :/app/storage:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

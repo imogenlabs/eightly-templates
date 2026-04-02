@@ -1,0 +1,20 @@
+---
+services:
+  whodb:
+    hostname: whodb
+    container_name: whodb
+    image: clidey/whodb:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - WHODB_OLLAMA_PORT=11434
+    ports:
+      - 8080:8080/tcp
+    networks:
+      - proxy
+networks:
+  proxy:
+    driver: bridge
+    external: true

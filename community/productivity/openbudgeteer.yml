@@ -1,0 +1,30 @@
+---
+services:
+  openbudgeteer:
+    hostname: openbudgeteer
+    container_name: openbudgeteer
+    image: axelander/openbudgeteer
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - CONNECTION_PROVIDER=mariadb
+      - CONNECTION_SERVER=localhost
+      - CONNECTION_PORT=3306
+      - CONNECTION_DATABASE=openbudgeteer
+      - CONNECTION_USER=openbudgeteer
+      - CONNECTION_REDIS_SERVER=localhost
+      - CONNECTION_REDIS_PORT=6379
+      - APPSETTINGS_AUTH_ENABLED=false
+      - APPSETTINGS_AUTH_SESSION_DAYS=7
+      - APPSETTINGS_CULTURE=en-US
+      - APPSETTINGS_DEMO_DATA=false
+    ports:
+      - 8080:8080/tcp
+    networks:
+      - proxy
+networks:
+  proxy:
+    driver: bridge
+    external: true

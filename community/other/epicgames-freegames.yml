@@ -1,0 +1,21 @@
+---
+services:
+  epicgames-freegames:
+    hostname: epicgames-freegames
+    container_name: epicgames-freegames
+    image: charlocharlie/epicgames-freegames:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+    ports:
+      - 3055:3000/tcp
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/epicgames-freegames/:/usr/app/config:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

@@ -1,0 +1,21 @@
+---
+services:
+  reticulum-meshchat:
+    hostname: reticulum-meshchat
+    container_name: reticulum-meshchat
+    image: ghcr.io/liamcottle/reticulum-meshchat:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+    ports:
+      - 8000:8000/tcp
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/reticulum_meshchat/config:/config:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

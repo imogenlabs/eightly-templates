@@ -1,0 +1,29 @@
+---
+services:
+  binhex-crafty-4:
+    hostname: binhex-crafty-4
+    container_name: binhex-crafty-4
+    image: ghcr.io/binhex/arch-crafty-4
+    restart: unless-stopped
+    environment:
+      - PGID=100
+      - PUID=99
+      - TZ=Etc/UTC
+      - JAVA_VERSION=latest|21|17|11|8
+      - ENABLE_HEALTHCHECK=yes|no
+      - HEALTHCHECK_HOSTNAME=google.com
+      - UMASK=000
+    ports:
+      - 8000:8000/tcp
+      - 8443:8443/tcp
+      - 19132-19232:19132-19232/tcp
+      - 19132-19232:19132-19232/udp
+      - 25565-25575:25565-25575/tcp
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/APPNAME:/config:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

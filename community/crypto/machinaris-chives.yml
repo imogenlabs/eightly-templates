@@ -1,0 +1,30 @@
+---
+services:
+  machinaris-chives:
+    hostname: machinaris-chives
+    container_name: machinaris-chives
+    image: ghcr.io/guydavis/machinaris-chives
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - plots_dir=/plots1
+      - mode=fullnode
+      - blockchains=chives
+      - blockchain_db_download=false
+    ports:
+      - 8931:8931/tcp
+      - 9699:9699/tcp
+      - 9647:9647/tcp
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/machinaris-chives:/root/.chia:rw
+      - /opt/appdata/machinaris/mnemonic.txt:/root/.chia/mnemonic.txt:ro
+      - :/plots1:rw
+      - :/plotting:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

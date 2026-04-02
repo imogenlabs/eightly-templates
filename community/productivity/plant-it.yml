@@ -1,0 +1,33 @@
+---
+services:
+  plant-it:
+    hostname: plant-it
+    container_name: plant-it
+    image: msdeluise/plant-it-server:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - MYSQL_HOST=localhost
+      - MYSQL_PORT=3306
+      - MYSQL_DATABASE=db
+      - CACHE_TTL=86400
+      - CACHE_HOST=localhost
+      - CACHE_PORT=6379
+      - JWT_EXP=1
+      - USERS_LIMIT=-1
+      - UPLOAD_DIR=/upload-dir
+      - ALLOWED_ORIGINS=*
+      - LOG_LEVEL=DEBUG
+    ports:
+      - 3000:3000/tcp
+      - 8080:8080/tcp
+    networks:
+      - proxy
+    volumes:
+      - :/upload-dir:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

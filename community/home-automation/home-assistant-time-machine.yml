@@ -1,0 +1,24 @@
+---
+services:
+  home-assistant-time-machine:
+    hostname: home-assistant-time-machine
+    container_name: home-assistant-time-machine
+    image: ghcr.io/saihgupr/homeassistanttimemachine:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - HOME_ASSISTANT_URL=http://localhost:8123
+    ports:
+      - 54000:54000/tcp
+    networks:
+      - proxy
+    volumes:
+      - :/media:rw
+      - /opt/appdata/home_assistant_time_machine/config:/config:rw
+      - /opt/appdata/home_assistant_time_machine/data:/data:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

@@ -1,0 +1,20 @@
+---
+services:
+  youdis:
+    hostname: youdis
+    container_name: youdis
+    image: eulaly/youdis
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+    networks:
+      - proxy
+    volumes:
+      - :/downloads:rw
+      - /opt/appdata/youdis/config:/config:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

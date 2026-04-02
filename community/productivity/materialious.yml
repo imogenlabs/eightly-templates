@@ -1,0 +1,22 @@
+---
+services:
+  materialious:
+    hostname: materialious
+    container_name: materialious
+    image: wardpearce/materialious:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - VITE_DEFAULT_INVIDIOUS_INSTANCE=https://invidious.materialio.us
+      - VITE_DEFAULT_DEARROW_INSTANCE=https://sponsor.ajay.app
+      - VITE_DEFAULT_DEARROW_THUMBNAIL_INSTANCE=https://dearrow-thumb.ajay.app
+    ports:
+      - 3001:80/tcp
+    networks:
+      - proxy
+networks:
+  proxy:
+    driver: bridge
+    external: true

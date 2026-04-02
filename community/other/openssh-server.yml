@@ -1,0 +1,23 @@
+---
+services:
+  openssh-server:
+    hostname: openssh-server
+    container_name: openssh-server
+    image: linuxserver/openssh-server
+    restart: unless-stopped
+    environment:
+      - PGID=100
+      - PUID=99
+      - TZ=UTC
+      - SUDO_ACCESS=true|false
+      - PASSWORD_ACCESS=true|false
+    ports:
+      - 2222:2222/tcp
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/openssh-server:/config:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

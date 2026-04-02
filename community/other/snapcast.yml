@@ -1,0 +1,19 @@
+---
+services:
+  snapcast:
+    hostname: snapcast
+    container_name: snapcast
+    image: kevineye/snapcast
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+    networks:
+      - proxy
+    volumes:
+      - :/data/:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

@@ -1,0 +1,23 @@
+---
+services:
+  beamng-mp:
+    hostname: beamng-mp
+    container_name: beamng-mp
+    image: ghcr.io/ich777/beamng-mp-server
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+    ports:
+      - 30814:30814/tcp
+      - 30814:30814/udp
+      - 8080:8080/tcp
+    networks:
+      - proxy
+    volumes:
+      - :/beamngmp:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

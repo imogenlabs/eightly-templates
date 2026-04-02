@@ -1,0 +1,29 @@
+---
+services:
+  rebuild-dndc:
+    hostname: rebuild-dndc
+    container_name: rebuild-dndc
+    image: eafxx/rebuild-dndc:unraid-m
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - mastercontconcheck=yes
+      - ping_ip=1.1.1.1
+      - ping_ip_alt=8.8.8.8
+      - ping_count=4
+      - sleep_secs=10
+      - run_startup=yes|no
+      - discord_notifications=no
+      - cron=*/5 * * * *
+    networks:
+      - proxy
+    volumes:
+      - /var/run/docker.sock:/var/run/docker.sock:rw
+      - /boot/config/plugins/dockerMan/templates-user:/config/docker-templates:ro
+      - /opt/appdata/rebuild-dndc:/config/rebuild-dndc:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

@@ -1,0 +1,23 @@
+---
+services:
+  rocket-chat:
+    hostname: rocket-chat
+    container_name: rocket-chat
+    image: library/rocket.chat
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - MONGO_URL=mongodb://mongo:27017/rocketchat
+      - ROOT_URL=http://localhost:3000
+    ports:
+      - 3000:3000/tcp
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/rocketchat:/app/uploads:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

@@ -1,0 +1,22 @@
+---
+services:
+  teslacam-browser:
+    hostname: teslacam-browser
+    container_name: teslacam-browser
+    image: theshulk/teslacam-browser
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+    ports:
+      - 8088:8088/tcp
+    networks:
+      - proxy
+    volumes:
+      - :/config:rw
+      - :/media/TeslaCam:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

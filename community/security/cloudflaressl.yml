@@ -1,0 +1,22 @@
+---
+services:
+  cloudflaressl:
+    hostname: cloudflaressl
+    container_name: cloudflaressl
+    image: tenasi/cloudflaressl:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - CERTBOT_KEY_TYPE=ecdsa
+      - RENEWAL_INTERVAL=43200
+    networks:
+      - proxy
+    volumes:
+      - /boot/config/ssl/certs/HOSTNAME_unraid_bundle.pem:/etc/ssl/unraid_bundle.pem:rw
+      - /opt/appdata/cloudflaressl:/etc/letsencrypt:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

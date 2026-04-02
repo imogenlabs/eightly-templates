@@ -1,0 +1,34 @@
+---
+services:
+  binhex-official-windows:
+    hostname: binhex-official-windows
+    container_name: binhex-official-windows
+    image: dockurr/windows
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - VERSION=11|11l|11e|10|10l|10e|8|8e|7e|ve|xp|2025|2022|2019|2016|2012|2008|2003
+      - DHCP=N
+      - DISK_SIZE=64G
+      - RAM_SIZE=4G
+      - CPU_CORES=2
+      - LANGUAGE=en-US
+      - REGION=en-US
+      - KEYBOARD=en-US
+    ports:
+      - 8006:8006/tcp
+      - 3389:3389/tcp
+      - 3389:3389/udp
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/official-windows/storage:/storage:rw
+      - /opt/appdata/official-windows/shared:/data:rw
+      - :/custom.iso:rw
+      - :/oem:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

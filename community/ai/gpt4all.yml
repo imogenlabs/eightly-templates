@@ -1,0 +1,23 @@
+---
+services:
+  gpt4all:
+    hostname: gpt4all
+    container_name: gpt4all
+    image: ghcr.io/huggingface/text-generation-inference:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - USE_FLASH_ATTENTION=false|true
+    ports:
+      - 8080:80/tcp
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/gpt4all/data:/data:rw
+    privileged: true
+networks:
+  proxy:
+    driver: bridge
+    external: true

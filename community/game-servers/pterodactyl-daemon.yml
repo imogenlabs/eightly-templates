@@ -1,0 +1,25 @@
+---
+services:
+  pterodactyl-daemon:
+    hostname: pterodactyl-daemon
+    container_name: pterodactyl-daemon
+    image: ccarney16/pterodactyl-daemon:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+    ports:
+      - 2022:2022/tcp
+      - 8080:8080/tcp
+    networks:
+      - proxy
+    volumes:
+      - /mnt/pterodactyl-node/:/etc/pterodactyl:rw
+      - /var/run/docker.sock:/var/run/docker.sock:rw
+      - /mnt/pterodactyl-node/data:/mnt/user/pterodactyl-node/data:rw
+      - /tmp/pterodactyl:/tmp/pterodactyl:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

@@ -1,0 +1,26 @@
+---
+services:
+  openclaw:
+    hostname: openclaw
+    container_name: openclaw
+    image: ghcr.io/openclaw/openclaw:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - OPENCLAW_GATEWAY_PORT=18789
+      - PATH=/home/linuxbrew/.linuxbrew/bin:/home/linuxbrew/.linuxbrew/sbin:/root/.bun/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
+    ports:
+      - 18789:18789/tcp
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/openclaw/config:/root/.openclaw:rw
+      - /opt/appdata/openclaw/workspace:/home/node/clawd:rw
+      - /opt/appdata/openclaw/projects:/projects:rw
+      - /opt/appdata/openclaw/homebrew:/home/linuxbrew/.linuxbrew:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

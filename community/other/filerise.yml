@@ -1,0 +1,28 @@
+---
+services:
+  filerise:
+    hostname: filerise
+    container_name: filerise
+    image: error311/filerise-docker:latest
+    restart: unless-stopped
+    environment:
+      - PGID=100
+      - PUID=99
+      - TZ=UTC
+      - CHOWN_ON_START=true
+      - SECURE=false
+      - LOG_STREAM=error
+    ports:
+      - 8080:80/tcp
+      - 8443:443/tcp
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/FileRise/uploads/:/var/www/uploads:rw
+      - /opt/appdata/FileRise/:/var/www/users:rw
+      - /opt/appdata/FileRise/:/var/www/metadata:rw
+      - /opt/appdata/FileRise/sessions/:/var/www/sessions:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

@@ -1,0 +1,22 @@
+---
+services:
+  speech-to-phrase:
+    hostname: speech-to-phrase
+    container_name: speech-to-phrase
+    image: rhasspy/wyoming-speech-to-phrase:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+    ports:
+      - 10300:10300/tcp
+    networks:
+      - proxy
+    volumes:
+      - :/models:rw
+      - :/train:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

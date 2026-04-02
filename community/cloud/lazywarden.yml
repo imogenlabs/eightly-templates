@@ -1,0 +1,21 @@
+---
+services:
+  lazywarden:
+    hostname: lazywarden
+    container_name: lazywarden
+    image: querylab/lazywarden:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - UNLOCK_VAULT=true|false
+      - /root/lazywarden/config=/mnt/user/appdata/lazywarden/config
+      - /app/.env=/mnt/user/appdata/lazywarden/.env
+      - /root/lazywarden/backup-drive=/mnt/user/appdata/lazywarden/backup
+    networks:
+      - proxy
+networks:
+  proxy:
+    driver: bridge
+    external: true

@@ -1,0 +1,25 @@
+---
+services:
+  podpeopledb:
+    hostname: podpeopledb
+    container_name: podpeopledb
+    image: madeofpendletonwool/podpeople_db:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - ADMIN_USERNAME=admin
+      - ADMIN_PASSWORD=password
+      - NTFY_URL=https://ntfy.sh
+      - SEARCH_API_URL=https://search.pinepods.online
+    ports:
+      - 8085:8085/tcp
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/pod_people_db/data:/app/podpeople-data:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

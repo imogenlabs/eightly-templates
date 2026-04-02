@@ -1,0 +1,23 @@
+---
+services:
+  quakelive:
+    hostname: quakelive
+    container_name: quakelive
+    image: ghcr.io/ich777/steamcmd:quakelive
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+    ports:
+      - 27960:27960/udp
+      - 28690:28690/tcp
+    networks:
+      - proxy
+    volumes:
+      - :/serverdata/steamcmd:rw
+      - :/serverdata/serverfiles:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

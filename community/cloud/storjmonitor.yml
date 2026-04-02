@@ -1,0 +1,26 @@
+---
+services:
+  storjmonitor:
+    hostname: storjmonitor
+    container_name: storjmonitor
+    image: zugz/r8mystorj:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - SHARE_SIZE=100GB
+      - RPCADDRESS=0.0.0.0
+      - NODE_COUNT=0
+      - NODE_DIR=Node_
+      - TUNNELING_REQUIRED=TRUE
+      - DEL_LOGS=FALSE
+      - DEL_LOGS_DAYS=7
+    networks:
+      - proxy
+    volumes:
+      - :/storj:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

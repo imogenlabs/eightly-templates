@@ -1,0 +1,41 @@
+---
+services:
+  dawarich:
+    hostname: dawarich
+    container_name: dawarich
+    image: freikin/dawarich:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - REDIS_URL=redis://redis:6379
+      - DATABASE_PORT=5432
+      - TIME_ZONE=UTC
+      - MIN_MINUTES_SPENT_IN_CITY=60
+      - STORE_GEODATA=true|false
+      - PHOTON_API_HOST=photon.komoot.io
+      - PHOTON_API_USE_HTTPS=true|false
+      - PROMETHEUS_EXPORTER_ENABLED=false|true
+      - ENABLE_TELEMETRY=false|true
+      - RAILS_ENV=production
+      - APPLICATION_HOSTS=localhost
+      - BACKGROUND_PROCESSING_CONCURRENCY=10
+      - APPLICATION_PROTOCOL=http
+      - SELF_HOSTED=true|false
+      - PROMETHEUS_EXPORTER_HOST=0.0.0.0
+      - PROMETHEUS_EXPORTER_PORT=9394
+    ports:
+      - 3000:3000/tcp
+      - 9394:9394/tcp
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/dawarich/imports:/var/app/tmp/imports/watched:rw
+      - /opt/appdata/dawarich/storage:/var/app/storage:rw
+      - /opt/appdata/dawarich/db_data:/dawarich_db_data:rw
+      - /opt/appdata/dawarich/wwwroot:/var/app/public:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

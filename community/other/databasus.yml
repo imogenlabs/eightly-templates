@@ -1,0 +1,21 @@
+---
+services:
+  databasus:
+    hostname: databasus
+    container_name: databasus
+    image: databasus/databasus:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+    ports:
+      - 4005:4005/tcp
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/databasus/data:/databasus-data:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

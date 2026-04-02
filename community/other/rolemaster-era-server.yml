@@ -1,0 +1,23 @@
+---
+services:
+  rolemaster-era-server:
+    hostname: rolemaster-era-server
+    container_name: rolemaster-era-server
+    image: blackfireweb/rolemaster-era-server
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+    ports:
+      - 7777:7777/tcp
+    networks:
+      - proxy
+    volumes:
+      - :/srv/ERA-Linux/:rw
+      - :/srv/Characters:rw
+      - :/srv/Modules:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

@@ -1,0 +1,25 @@
+---
+services:
+  p3r-openrgb:
+    hostname: p3r-openrgb
+    container_name: p3r-openrgb
+    image: p3rco/openrgb:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - DEFAULT_PROFILE=default.orp
+    ports:
+      - 5800:5800/tcp
+      - 5900:5900/tcp
+      - 6742:6742/tcp
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/P3R-OpenRGB/:/config:rw
+    privileged: true
+networks:
+  proxy:
+    driver: bridge
+    external: true

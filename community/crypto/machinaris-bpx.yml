@@ -1,0 +1,30 @@
+---
+services:
+  machinaris-bpx:
+    hostname: machinaris-bpx
+    container_name: machinaris-bpx
+    image: ghcr.io/guydavis/machinaris-bpx
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - plots_dir=/plots1
+      - mode=fullnode
+      - blockchains=bpx
+      - blockchain_db_download=false
+    ports:
+      - 8945:8945/tcp
+      - 27911:27911/tcp
+      - 27914:27914/tcp
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/machinaris-bpx:/root/.chia:rw
+      - /opt/appdata/machinaris/mnemonic.txt:/root/.chia/mnemonic.txt:ro
+      - :/plots1:rw
+      - :/plotting:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

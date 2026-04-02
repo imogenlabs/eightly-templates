@@ -1,0 +1,21 @@
+---
+services:
+  barcodebuddy:
+    hostname: barcodebuddy
+    container_name: barcodebuddy
+    image: f0rc3/barcodebuddy:latest
+    restart: unless-stopped
+    environment:
+      - PGID=100
+      - PUID=99
+      - TZ=UTC
+    ports:
+      - 80:80/tcp
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/barcodebuddy:/config:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

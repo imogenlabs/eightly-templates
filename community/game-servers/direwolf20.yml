@@ -1,0 +1,23 @@
+---
+services:
+  direwolf20:
+    hostname: direwolf20
+    container_name: direwolf20
+    image: ratomas/direwolf20
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - EULA=false
+      - JVM_OPTS=-Xms2048m -Xmx4096m
+    ports:
+      - 25565:25565/tcp
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/direwolf20/:/data:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

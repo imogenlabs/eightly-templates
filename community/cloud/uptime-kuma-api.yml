@@ -1,0 +1,21 @@
+---
+services:
+  uptime-kuma-api:
+    hostname: uptime-kuma-api
+    container_name: uptime-kuma-api
+    image: medaziz11/uptimekuma_restapi
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+    ports:
+      - 8000:8000/tcp
+    networks:
+      - proxy
+    volumes:
+      - :/db:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

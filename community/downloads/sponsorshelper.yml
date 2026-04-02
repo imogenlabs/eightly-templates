@@ -1,0 +1,21 @@
+---
+services:
+  sponsorshelper:
+    hostname: sponsorshelper
+    container_name: sponsorshelper
+    image: ghcr.io/rix1337/sponsors-helper:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=Europe/Berlin
+      - QUASARR_URL=http://192.168.0.1:8080
+      - FLARESOLVERR_URL=http://10.10.0.1:8191/v1
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/sponsorshelper:/config:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

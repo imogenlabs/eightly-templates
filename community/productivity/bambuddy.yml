@@ -1,0 +1,17 @@
+---
+services:
+  bambuddy:
+    hostname: bambuddy
+    container_name: bambuddy
+    image: ghcr.io/maziggy/bambuddy:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=America/Toronto
+      - PORT=8000
+    network_mode: host
+    volumes:
+      - :/app/data:rw
+      - :/app/logs:rw
+      - :/app/data/virtual_printer:rw

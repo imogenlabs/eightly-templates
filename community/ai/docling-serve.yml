@@ -1,0 +1,29 @@
+---
+services:
+  docling-serve:
+    hostname: docling-serve
+    container_name: docling-serve
+    image: quay.io/docling-project/docling-serve
+    restart: unless-stopped
+    environment:
+      - PGID=100
+      - PUID=99
+      - TZ=UTC
+      - DOCLING_SERVE_ENABLE_UI=1
+      - DOCLING_SERVE_ARTIFACTS_PATH=/opt/app-root/src/.cache/docling/models
+      - DOCLING_SERVE_IMAGE_TO_TEXT_MODEL=HuggingFaceTB/SmolVLM-256M-Instruct
+      - DOCLING_SERVE_PICTURE_CLASSIFICATION_MODEL=ds4sd/DocumentFigureClassifier
+      - NVIDIA_VISIBLE_DEVICES=all
+      - NVIDIA_DRIVER_CAPABILITIES=compute,utility
+    ports:
+      - 5001:5001/tcp
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/docling/models:/opt/app-root/src/.cache/docling/models:rw
+      - /opt/appdata/docling/huggingface_cache:/opt/app-root/src/.cache/huggingface:rw
+      - /opt/appdata/docling/easyocr_cache:/opt/app-root/.EasyOCR:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

@@ -1,0 +1,19 @@
+---
+services:
+  bytemark-smtp:
+    hostname: bytemark-smtp
+    container_name: bytemark-smtp
+    image: bytemark/smtp
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+    ports:
+      - 25:25/tcp
+    networks:
+      - proxy
+networks:
+  proxy:
+    driver: bridge
+    external: true

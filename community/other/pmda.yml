@@ -1,0 +1,27 @@
+---
+services:
+  pmda:
+    hostname: pmda
+    container_name: pmda
+    image: meaning/pmda:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - PMDA_AUTH_ENABLED=1
+      - PMDA_AUTH_TRUST_PROXY_HEADERS=false
+      - PMDA_AUTH_SESSION_COOKIE_SECURE=false
+      - PMDA_AUTH_ALLOW_PUBLIC_BOOTSTRAP=false
+    ports:
+      - 5005:5005/tcp
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/pmda:/config:rw
+      - /mnt/Music:/music:rw
+      - /mnt/PMDA/review:/dupes:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

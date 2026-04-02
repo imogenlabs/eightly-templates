@@ -1,0 +1,21 @@
+---
+services:
+  morphos:
+    hostname: morphos
+    container_name: morphos
+    image: ghcr.io/danvergara/morphos-server:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+    ports:
+      - 8080:8080/tcp
+    networks:
+      - proxy
+    volumes:
+      - /tmp:/tmp:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

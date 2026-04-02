@@ -1,0 +1,20 @@
+---
+services:
+  dd-bot:
+    hostname: dd-bot
+    container_name: dd-bot
+    image: assaro/ddbot:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/dd_bot/config:/app/settings:rw
+      - :/var/run/docker.sock:ro
+networks:
+  proxy:
+    driver: bridge
+    external: true

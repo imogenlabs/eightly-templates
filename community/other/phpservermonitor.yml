@@ -1,0 +1,27 @@
+---
+services:
+  phpservermonitor:
+    hostname: phpservermonitor
+    container_name: phpservermonitor
+    image: benoitpodwinski/phpservermon
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - PSM_DB_PORT=3306
+      - PSM_DB_NAME=phpservermon
+      - PSM_DB_USER=phpservermon
+      - PHP_TIMEZONE=UTC
+      - UPDATE_INTERVAL=120
+      - PSM_DB_PREFIX=psm_
+      - PHP_MEMORY_LIMIT=512M
+      - MAX_UPLOAD=128M
+    ports:
+      - 7139:80/tcp
+    networks:
+      - proxy
+networks:
+  proxy:
+    driver: bridge
+    external: true

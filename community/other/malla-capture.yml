@@ -1,0 +1,23 @@
+---
+services:
+  malla-capture:
+    hostname: malla-capture
+    container_name: malla-capture
+    image: ghcr.io/zenitram/malla:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - MALLA_MQTT_PORT=1883
+      - MALLA_MQTT_TOPIC_PREFIX=msh
+      - MALLA_MQTT_TOPIC_SUFFIX=/+/+/+/#
+      - MALLA_DATABASE_FILE=/app/data/meshtastic_history.db
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/malla/data:/app/data:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

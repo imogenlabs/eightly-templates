@@ -1,0 +1,20 @@
+---
+services:
+  plex-auto-languages:
+    hostname: plex-auto-languages
+    container_name: plex-auto-languages
+    image: remirigal/plex-auto-languages:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - PLEX_URL=http://IP_ADDRESS:32400
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/plex_auto_languages/config:/config:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

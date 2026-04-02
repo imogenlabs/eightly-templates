@@ -1,0 +1,26 @@
+---
+services:
+  quartz-builder:
+    hostname: quartz-builder
+    container_name: quartz-builder
+    image: typingpenguin/quartz_builder
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - VAULT_DIR=/vault
+      - OUTPUT_DIR=/output
+      - TIMER=20
+      - FOLDER=/public
+    ports:
+      - 3000:3000/tcp
+    networks:
+      - proxy
+    volumes:
+      - :/vault:ro
+      - /opt/appdata/quartz_builder/output:/output:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

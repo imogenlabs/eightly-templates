@@ -1,0 +1,35 @@
+---
+services:
+  romvault:
+    hostname: romvault
+    container_name: romvault
+    image: laromicas/romvault
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - USER_ID=99
+      - GROUP_ID=100
+      - UMASK=000
+      - DISPLAY_WIDTH=1280
+      - DISPLAY_HEIGHT=768
+      - SECURE_CONNECTION=0
+      - DARK_MODE=0
+      - TAKE_CONFIG_OWNERSHIP=0
+      - IONICE_CLASS=0
+      - IONICE_LEVEL=4
+    ports:
+      - 8801:5800/tcp
+      - 8901:5900/tcp
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/ROMVault/DatRoot:/config/DatRoot:rw,slave
+      - /opt/appdata/ROMVault/RomRoot:/config/RomRoot:rw,slave
+      - /opt/appdata/ROMVault/ToSort:/config/ToSort:rw
+      - /opt/appdata/ROMVault:/config:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

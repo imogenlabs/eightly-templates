@@ -1,0 +1,23 @@
+---
+services:
+  bookstack:
+    hostname: bookstack
+    container_name: bookstack
+    image: lscr.io/linuxserver/bookstack
+    restart: unless-stopped
+    environment:
+      - PGID=100
+      - PUID=99
+      - TZ=UTC
+      - DB_PORT=3306
+      - UMASK=022
+    ports:
+      - 6875:80/tcp
+    networks:
+      - proxy
+    volumes:
+      - :/config:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

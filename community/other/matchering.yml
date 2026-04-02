@@ -1,0 +1,21 @@
+---
+services:
+  matchering:
+    hostname: matchering
+    container_name: matchering
+    image: sergree/matchering-web
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+    ports:
+      - 8360:8360/tcp
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/mgw-data:/app/data:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

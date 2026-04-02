@@ -1,0 +1,22 @@
+---
+services:
+  bolt-diy:
+    hostname: bolt-diy
+    container_name: bolt-diy
+    image: ghcr.io/stackblitz-labs/bolt.diy:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - DEFAULT_NUM_CTX=6144
+      - NODE_ENV=production
+      - COMPOSE_PROFILES=production
+    ports:
+      - 5173:5173/tcp
+    networks:
+      - proxy
+networks:
+  proxy:
+    driver: bridge
+    external: true

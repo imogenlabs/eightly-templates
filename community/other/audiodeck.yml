@@ -1,0 +1,21 @@
+---
+services:
+  audiodeck:
+    hostname: audiodeck
+    container_name: audiodeck
+    image: casantosmu/audiodeck:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+    ports:
+      - 4747:4747/tcp
+    networks:
+      - proxy
+    volumes:
+      - /path/to/your/music:/media:ro
+networks:
+  proxy:
+    driver: bridge
+    external: true

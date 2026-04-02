@@ -1,0 +1,23 @@
+---
+services:
+  fertilizer:
+    hostname: fertilizer
+    container_name: fertilizer
+    image: ghcr.io/moleculekayak/fertilizer:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+    ports:
+      - 9713:9713/tcp
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/fertilizer:/config:rw
+      - :/data:rw
+      - :/torrents:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

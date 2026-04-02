@@ -1,0 +1,22 @@
+---
+services:
+  htpcmanager:
+    hostname: htpcmanager
+    container_name: htpcmanager
+    image: lscr.io/linuxserver/htpcmanager
+    restart: unless-stopped
+    environment:
+      - PGID=100
+      - PUID=99
+      - TZ=UTC
+      - UMASK=022
+    ports:
+      - 8085:8085/tcp
+    networks:
+      - proxy
+    volumes:
+      - :/config:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

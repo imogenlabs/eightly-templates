@@ -1,0 +1,26 @@
+---
+services:
+  telegraf:
+    hostname: telegraf
+    container_name: telegraf
+    image: telegraf:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - HOST_PROC=/rootfs/proc
+      - HOST_SYS=/rootfs/sys
+      - HOST_ETC=/rootfs/etc
+      - HOST_MOUNT_PREFIX=/rootfs
+    network_mode: host
+    volumes:
+      - /var/run/utmp:/var/run/utmp:ro
+      - /var/run/docker.sock:/var/run/docker.sock:ro
+      - /:/rootfs:ro
+      - /sys:/rootfs/sys:ro
+      - /etc:/rootfs/etc:ro
+      - /proc:/rootfs/proc:ro
+      - /opt/appdata/telegraf/telegraf.conf:/etc/telegraf/telegraf.conf:rw
+      - /run/udev:/run/udev:ro
+    privileged: true

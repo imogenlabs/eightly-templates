@@ -1,0 +1,24 @@
+---
+services:
+  birdnet-go:
+    hostname: birdnet-go
+    container_name: birdnet-go
+    image: ghcr.io/tphakala/birdnet-go:nightly
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - BIRDNET_UID=99
+      - BIRDNET_GID=100
+    ports:
+      - 8080:8080/tcp
+    networks:
+      - proxy
+    volumes:
+      - :/config:rw
+      - :/data:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

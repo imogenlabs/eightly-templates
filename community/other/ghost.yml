@@ -1,0 +1,25 @@
+---
+services:
+  ghost:
+    hostname: ghost
+    container_name: ghost
+    image: ghost:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - url=http://localhost:2368
+      - database__connection__port=3306
+      - NODE_ENV=production|development
+      - database__client=mysql
+    ports:
+      - 2368:2368/tcp
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/ghost/content:/var/lib/ghost/content:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

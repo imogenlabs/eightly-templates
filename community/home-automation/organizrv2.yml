@@ -1,0 +1,22 @@
+---
+services:
+  organizrv2:
+    hostname: organizrv2
+    container_name: organizrv2
+    image: organizr/organizr
+    restart: unless-stopped
+    environment:
+      - PGID=100
+      - PUID=99
+      - TZ=UTC
+      - branch=master|develop
+    ports:
+      - 80:80/tcp
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/organizr:/config:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

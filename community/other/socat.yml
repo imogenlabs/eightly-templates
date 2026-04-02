@@ -1,0 +1,20 @@
+---
+services:
+  socat:
+    hostname: socat
+    container_name: socat
+    image: tynor88/socat
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+    ports:
+      - 443:443/tcp
+      - 100:PGID/tcp
+    networks:
+      - proxy
+networks:
+  proxy:
+    driver: bridge
+    external: true

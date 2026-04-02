@@ -1,0 +1,28 @@
+---
+services:
+  lubelogger:
+    hostname: lubelogger
+    container_name: lubelogger
+    image: ghcr.io/hargata/lubelogger:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - LC_ALL=en_US.UTF-8
+      - LANG=en_US.UTF-8
+    ports:
+      - 8080:8080/tcp
+    networks:
+      - proxy
+    volumes:
+      - :/App/config:rw
+      - :/App/data:rw
+      - :/App/data/documents:rw
+      - :/App/data/images:rw
+      - :/App/log:rw
+      - :/root/.aspnet/DataProtection-Keys:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

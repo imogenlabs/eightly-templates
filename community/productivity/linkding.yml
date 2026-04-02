@@ -1,0 +1,21 @@
+---
+services:
+  linkding:
+    hostname: linkding
+    container_name: linkding
+    image: sissbruecker/linkding
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+    ports:
+      - 9090:9090/tcp
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/linkding/:/etc/linkding/data:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

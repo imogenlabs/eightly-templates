@@ -1,0 +1,25 @@
+---
+services:
+  dontstarvetogether:
+    hostname: dontstarvetogether
+    container_name: dontstarvetogether
+    image: ghcr.io/ich777/steamcmd:dontstarve
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+    ports:
+      - 10890:10890/udp
+      - 27016:27016/udp
+      - 8766:8766/udp
+    networks:
+      - proxy
+    volumes:
+      - :/serverdata/steamcmd:rw
+      - :/serverdata/serverfiles:rw
+      - :/serverdata/.klei/DoNotStarveTogether:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

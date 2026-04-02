@@ -1,0 +1,28 @@
+---
+services:
+  mattermost:
+    hostname: mattermost
+    container_name: mattermost
+    image: mattermost/mattermost-team-edition:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - MM_SQLSETTINGS_DATASOURCE=MM_USERNAME:MM_PASSWORD@tcp(DB_HOST:DB_PORT_NUMBER)/MM_DBNAME?charset=utf8mb4,utf8&amp;readTimeout=30s&amp;writeTimeout=30s
+      - MM_SERVICESETTINGS_SITEURL=http://192.168.100.100:8065
+    ports:
+      - 8065:8065/tcp
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/mattermost/data/:/mattermost/data:rw
+      - /opt/appdata/mattermost/logs/:/mattermost/logs:rw
+      - /opt/appdata/mattermost/config/:/mattermost/config:rw
+      - /opt/appdata/mattermost/plugins/:/mattermost/plugins:rw
+      - /opt/appdata/mattermost/client/plugins/:/mattermost/client/plugins:rw
+      - :/mattermost/bleve-indexes:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

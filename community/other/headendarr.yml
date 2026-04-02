@@ -1,0 +1,26 @@
+---
+services:
+  headendarr:
+    hostname: headendarr
+    container_name: headendarr
+    image: josh5/headendarr:latest
+    restart: unless-stopped
+    environment:
+      - PGID=100
+      - PUID=99
+      - TZ=Etc/UTC
+    ports:
+      - 9985:9985/tcp
+      - 9981:9981/tcp
+      - 9982:9982/tcp
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/headendarr:/config:rw
+      - /opt/appdata/headendarr/recordings:/recordings:rw
+      - /opt/appdata/headendarr/timeshift:/timeshift:rw
+      - /opt/appdata/headendarr/library:/library:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

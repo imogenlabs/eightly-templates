@@ -1,0 +1,21 @@
+---
+services:
+  mum:
+    hostname: mum
+    container_name: mum
+    image: ghcr.io/mrrobotjs/mum:latest
+    restart: unless-stopped
+    environment:
+      - PGID=100
+      - PUID=099
+      - TZ=UTC
+    ports:
+      - 5699:5000/tcp
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/mum/data:/app/instance:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

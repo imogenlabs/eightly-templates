@@ -1,0 +1,23 @@
+---
+services:
+  craftopia:
+    hostname: craftopia
+    container_name: craftopia
+    image: ghcr.io/ich777/steamcmd:craftopia
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+    ports:
+      - 8787:8787/tcp
+      - 8787:8787/udp
+    networks:
+      - proxy
+    volumes:
+      - :/serverdata/steamcmd:rw
+      - :/serverdata/serverfiles:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

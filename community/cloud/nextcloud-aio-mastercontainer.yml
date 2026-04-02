@@ -1,0 +1,24 @@
+---
+services:
+  nextcloud-aio-mastercontainer:
+    hostname: nextcloud-aio-mastercontainer
+    container_name: nextcloud-aio-mastercontainer
+    image: nextcloud/all-in-one:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - APACHE_PORT=11000
+      - SKIP_DOMAIN_VALIDATION=false|true
+    ports:
+      - 8080:8080/tcp
+    networks:
+      - proxy
+    volumes:
+      - /var/run/docker.sock:/var/run/docker.sock:ro
+      - nextcloud_aio_mastercontainer:/mnt/docker-aio-config:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

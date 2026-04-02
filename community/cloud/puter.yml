@@ -1,0 +1,22 @@
+---
+services:
+  puter:
+    hostname: puter
+    container_name: puter
+    image: ghcr.io/heyputer/puter:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+    ports:
+      - 4100:4100/tcp
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/puter/config:/etc/puter:rw
+      - /opt/appdata/puter/data:/var/puter:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

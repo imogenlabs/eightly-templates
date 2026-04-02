@@ -1,0 +1,23 @@
+---
+services:
+  nodecast-tv:
+    hostname: nodecast-tv
+    container_name: nodecast-tv
+    image: ghcr.io/technomancer702/nodecast-tv:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - NODE_ENV=production
+      - PORT=3000
+    ports:
+      - 3000:3000/tcp
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/nodecast_tv/data:/app/data:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

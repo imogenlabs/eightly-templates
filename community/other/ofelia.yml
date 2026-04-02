@@ -1,0 +1,20 @@
+---
+services:
+  ofelia:
+    hostname: ofelia
+    container_name: ofelia
+    image: mcuadros/ofelia:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+    networks:
+      - proxy
+    volumes:
+      - /var/run/docker.sock:/var/run/docker.sock:ro
+    privileged: true
+networks:
+  proxy:
+    driver: bridge
+    external: true

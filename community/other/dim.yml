@@ -1,0 +1,22 @@
+---
+services:
+  dim:
+    hostname: dim
+    container_name: dim
+    image: ghcr.io/dusk-labs/dim:dev
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+    ports:
+      - 8000:8000/tcp
+    networks:
+      - proxy
+    volumes:
+      - :/media:rw
+      - /opt/appdata/dim:/opt/dim/config:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

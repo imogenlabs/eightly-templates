@@ -1,0 +1,29 @@
+---
+services:
+  nadekobotv5-39:
+    hostname: nadekobotv5-39
+    container_name: nadekobotv5-39
+    image: disbedan015/nadekobotv4
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - LOCALREDIS=true
+      - DBTYPE=sqlite
+      - REDISOPT=localhost:6379,syncTimeout=30000,responseTimeout=30000,allowAdmin=true,password=
+      - CACHE=Redis
+      - SHARDCORDURL=http://localhost:3442
+      - SHARDS=1
+      - DBLOCATION=Data Source=data/NadekoBot.db
+    networks:
+      - proxy
+    volumes:
+      - :DISCORDBOTLIST:rw
+      - :/music/:ro
+      - :/data:rw,shared
+      - :/nadeko:rw,shared
+networks:
+  proxy:
+    driver: bridge
+    external: true

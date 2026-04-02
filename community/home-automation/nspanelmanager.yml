@@ -1,0 +1,21 @@
+---
+services:
+  nspanelmanager:
+    hostname: nspanelmanager
+    container_name: nspanelmanager
+    image: nspanelmanager/nspanelmanager-amd64
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+    ports:
+      - 8000:8000/tcp
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/nspanelmanager:/data:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

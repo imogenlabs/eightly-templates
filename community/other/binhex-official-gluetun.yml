@@ -1,0 +1,74 @@
+---
+services:
+  binhex-official-gluetun:
+    hostname: binhex-official-gluetun
+    container_name: binhex-official-gluetun
+    image: qmcgaw/gluetun
+    restart: unless-stopped
+    environment:
+      - PGID=100
+      - PUID=99
+      - TZ=UTC
+      - VPN_SERVICE_PROVIDER=private internet access|airvpn|cyberghost|expressvpn|fastestvpn|hidemyass|ipvanish|ivpn|mullvad|nordvpn|perfect privacy|privado|privatevpn|protonvpn|purevpn|slickvpn|surfshark|torguard|vpnsecure|vpn unlimited|vyprvpn|wevpn|windscribe|custom
+      - VPN_TYPE=openvpn|wireguard
+      - VPN_INTERFACE=tun0|en0
+      - PRIVATE_INTERNET_ACCESS_OPENVPN_ENCRYPTION_PRESET=normal|strong|none
+      - OPENVPN_PROTOCOL=udp|tcp
+      - OPENVPN_VERSION=2.6|2.5
+      - OPENVPN_VERBOSITY=1|2|3|4|5|6
+      - OPENVPN_ROOT=no|yes
+      - OPENVPN_MSSFIX=0
+      - WIREGUARD_ALLOWED_IPS=0.0.0.0/0,::/0
+      - WIREGUARD_IMPLEMENTATION=auto|kernelspace|userspace
+      - WIREGUARD_MTU=1400
+      - VPN_PORT_FORWARDING=off|on
+      - VPN_PORT_FORWARDING_STATUS_FILE=/gluetun/forwarded_port
+      - FIREWALL_DEBUG=off|on
+      - DNS_SERVER=on
+      - DNS_UPSTREAM_RESOLVER_TYPE=dot|doh|plain
+      - DNS_UPSTREAM_RESOLVERS=google
+      - DNS_CACHING=on|off
+      - DNS_BLOCK_IP_PREFIXES=127.0.0.1/8,10.0.0.0/8,172.16.0.0/12,192.168.0.0/16,169.254.0.0/16,::1/128,fc00::/7,fe80::/10,::ffff:7f00:1/104,::ffff:a00:0/104,::ffff:a9fe:0/112,::ffff:ac10:0/108,::ffff:c0a8:0/112
+      - DNS_UPSTREAM_IPV6=off|on
+      - DNS_UPDATE_PERIOD=24h
+      - DNS_ADDRESS=127.0.0.1
+      - DNS_KEEP_NAMESERVER=off|on
+      - BLOCK_MALICIOUS=on|off
+      - BLOCK_SURVEILLANCE=off|on
+      - BLOCK_ADS=off|on
+      - HTTPPROXY=off|on
+      - HTTPPROXY_LOG=off|on
+      - HTTPPROXY_LISTENING_ADDRESS=:8888
+      - HTTPPROXY_STEALTH=off|on
+      - SHADOWSOCKS=off|on
+      - SHADOWSOCKS_LOG=off|on
+      - SHADOWSOCKS_LISTENING_ADDRESS=:8388
+      - SHADOWSOCKS_CIPHER=chacha20-ietf-poly1305|aes-128-gcm|aes-256-gcm
+      - HTTP_CONTROL_SERVER_AUTH_DEFAULT_ROLE={"auth":"basic","username":"controlserver","password":"controlserver"}
+      - HTTP_CONTROL_SERVER_ADDRESS=:8000
+      - HTTP_CONTROL_SERVER_LOG=on|off
+      - HEALTH_TARGET_ADDRESSES=google.com:443
+      - HEALTH_VPN_DURATION_INITIAL=6s
+      - HEALTH_VPN_DURATION_ADDITION=5s
+      - HEALTH_SUCCESS_WAIT_DURATION=5s
+      - HEALTH_SERVER_ADDRESS=127.0.0.1:9999
+      - UPDATER_PERIOD=0
+      - UPDATER_MIN_RATIO=0.8
+      - STORAGE_FILEPATH=/gluetun/servers.json
+      - PUBLICIP_ENABLED=true
+      - PUBLICIP_API=ipinfo
+      - PUBLICIP_FILE=/gluetun/ip
+      - VERSION_INFORMATION=on
+    ports:
+      - 8000:8000/tcp
+      - 8888:8888/tcp
+      - 8388:8388/tcp
+      - 8388:8388/udp
+    networks:
+      - proxy
+    volumes:
+      - /mnt/cache/appdata/gluetun:/gluetun:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

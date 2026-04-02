@@ -1,0 +1,17 @@
+---
+services:
+  honeygain:
+    hostname: honeygain
+    container_name: honeygain
+    image: honeygain/honeygain
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+    networks:
+      - proxy
+networks:
+  proxy:
+    driver: bridge
+    external: true

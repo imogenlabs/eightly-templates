@@ -1,0 +1,33 @@
+---
+services:
+  windowsindocker:
+    hostname: windowsindocker
+    container_name: windowsindocker
+    image: dockurr/windows
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - VERSION=11|11l|11e|10|10l|10e|8e|7u|vu|xp|2k|2025|2022|2019|2016|2012|2008|2003
+      - DHCP=N|Y
+      - LANGUAGE=Arabic|Bulgarian|Chinese|Croatian|Czech|Danish|Dutch|English|Estonian|Finnish|French|German|Greek|Hebrew|Hungarian|Italian|Japanese|Korean|Latvian|Lithuanian|Norwegian|Polish|Portuguese|Romanian|Russian|Serbian|Slovak|Slovenian|Spanish|Swedish|Thai|Turkish|Ukrainian
+      - MANUAL=|Y
+      - EDITION=|core
+      - CPU_CORES=2
+      - RAM_SIZE=4G
+      - DISK_SIZE=64G
+    ports:
+      - 8006:8006/tcp
+      - 3389:3389/tcp
+      - 3389:3389/udp
+    networks:
+      - proxy
+    volumes:
+      - :/boot.iso:rw
+      - :/storage:rw
+      - :/data:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

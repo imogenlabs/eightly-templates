@@ -1,0 +1,15 @@
+---
+services:
+  go2rtc:
+    hostname: go2rtc
+    container_name: go2rtc
+    image: alexxit/go2rtc:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+    network_mode: host
+    volumes:
+      - :/config/go2rtc.yaml:ro
+      - /etc/localtime:/etc/localtime:rw

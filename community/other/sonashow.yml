@@ -1,0 +1,22 @@
+---
+services:
+  sonashow:
+    hostname: sonashow
+    container_name: sonashow
+    image: thewicklowwolf/sonashow:latest
+    restart: unless-stopped
+    environment:
+      - PGID=100
+      - PUID=99
+      - TZ=UTC
+    ports:
+      - 5000:5000/tcp
+    networks:
+      - proxy
+    volumes:
+      - :/sonashow/config:rw
+      - :/etc/localtime:ro
+networks:
+  proxy:
+    driver: bridge
+    external: true

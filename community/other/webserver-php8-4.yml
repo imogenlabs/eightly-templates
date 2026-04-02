@@ -1,0 +1,24 @@
+---
+services:
+  webserver-php8-4:
+    hostname: webserver-php8-4
+    container_name: webserver-php8-4
+    image: waazaafr/webserver-apache-php8:8.4
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - PUBLIC_FOLDER=false
+      - PROXY_EXTERNAL_IPS=192.168.1.23
+      - CA_TS_FALLBACK_DIR=/var/www
+    ports:
+      - 80:80/tcp
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/webserver:/var/www:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

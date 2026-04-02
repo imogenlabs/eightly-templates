@@ -1,0 +1,19 @@
+---
+services:
+  terraform-http-backend:
+    hostname: terraform-http-backend
+    container_name: terraform-http-backend
+    image: markcaudill/terraform-http-backend:1.0.3
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+    ports:
+      - 8080:8080/tcp
+    networks:
+      - proxy
+networks:
+  proxy:
+    driver: bridge
+    external: true

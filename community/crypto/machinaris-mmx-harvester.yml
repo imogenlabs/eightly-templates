@@ -1,0 +1,26 @@
+---
+services:
+  machinaris-mmx-harvester:
+    hostname: machinaris-mmx-harvester
+    container_name: machinaris-mmx-harvester
+    image: ghcr.io/guydavis/machinaris-mmx
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - plots_dir=/plots1
+      - farmer_port=11330
+      - mode=harvester
+      - blockchains=mmx
+    ports:
+      - 8940:8940/tcp
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/machinaris-mmx:/root/.chia:rw
+      - :/plots1:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

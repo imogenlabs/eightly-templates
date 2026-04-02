@@ -1,0 +1,28 @@
+---
+services:
+  budibase:
+    hostname: budibase
+    container_name: budibase
+    image: budibase/budibase
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - MINIO_ACCESS_KEY=CHANGE_ME_PLEASE
+      - MINIO_SECRET_KEY=CHANGE_ME_PLEASE
+      - REDIS_PASSWORD=CHANGE_ME_PLEASE
+      - INTERNAL_API_KEY=CHANGE_ME_PLEASE
+      - JWT_SECRET=CHANGE_ME_PLEASE
+    ports:
+      - 80:80/tcp
+      - 443:443/tcp
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/budibase/data/:/data:rw
+      - /opt/appdata/budibase/couchdb_data/:/opt/couchdb/data:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

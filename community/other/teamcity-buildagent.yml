@@ -1,0 +1,25 @@
+---
+services:
+  teamcity-buildagent:
+    hostname: teamcity-buildagent
+    container_name: teamcity-buildagent
+    image: jetbrains/teamcity-agent
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - AGENT_NAME=Nick Fury
+      - DOCKER_IN_DOCKER=start
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/teamcity-buildagent:/data/teamcity_agent/conf:rw
+      - :/opt/buildagent/work:rw
+      - :/opt/buildagent/temp:rw
+      - buildagent_volumes:/var/lib/docker:rw
+    privileged: true
+networks:
+  proxy:
+    driver: bridge
+    external: true

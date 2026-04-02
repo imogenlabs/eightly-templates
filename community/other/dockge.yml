@@ -1,0 +1,24 @@
+---
+services:
+  dockge:
+    hostname: dockge
+    container_name: dockge
+    image: louislam/dockge:1
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - DOCKGE_STACKS_DIR=/mnt/user/appdata/dockge/stacks
+    ports:
+      - 5001:5001/tcp
+    networks:
+      - proxy
+    volumes:
+      - /var/run/docker.sock:/var/run/docker.sock:rw
+      - /opt/appdata/dockge/data:/app/data:rw
+      - /opt/appdata/dockge/stacks:/mnt/user/appdata/dockge/stacks:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

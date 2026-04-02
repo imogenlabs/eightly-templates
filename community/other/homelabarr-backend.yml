@@ -1,0 +1,26 @@
+---
+services:
+  homelabarr-backend:
+    hostname: homelabarr-backend
+    container_name: homelabarr-backend
+    image: smashingtags/homelabarr-backend:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - NODE_ENV=production
+      - CORS_ORIGIN=*
+      - PORT=3001
+      - DOCKER_SOCKET=/var/run/docker.sock
+    ports:
+      - 3001:3001/tcp
+    networks:
+      - proxy
+    volumes:
+      - /var/run/docker.sock:/var/run/docker.sock:rw
+    privileged: true
+networks:
+  proxy:
+    driver: bridge
+    external: true

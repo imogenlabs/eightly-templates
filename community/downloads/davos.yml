@@ -1,0 +1,23 @@
+---
+services:
+  davos:
+    hostname: davos
+    container_name: davos
+    image: lscr.io/linuxserver/davos
+    restart: unless-stopped
+    environment:
+      - PGID=100
+      - PUID=99
+      - TZ=UTC
+      - UMASK=022
+    ports:
+      - 8080:8080/tcp
+    networks:
+      - proxy
+    volumes:
+      - :/config:rw
+      - :/download:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

@@ -1,0 +1,21 @@
+---
+services:
+  promtail-syslog:
+    hostname: promtail-syslog
+    container_name: promtail-syslog
+    image: mcjoppy/promtail-syslog
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+    ports:
+      - 1514:514/tcp
+      - 1514:514/udp
+      - 9080:9080/tcp
+    networks:
+      - proxy
+networks:
+  proxy:
+    driver: bridge
+    external: true

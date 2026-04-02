@@ -1,0 +1,22 @@
+---
+services:
+  teeworlds:
+    hostname: teeworlds
+    container_name: teeworlds
+    image: ghcr.io/ich777/teeworldsserver
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+    ports:
+      - 8303:8303/udp
+      - 8303:8303/tcp
+    networks:
+      - proxy
+    volumes:
+      - :/serverdata/serverfiles/:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

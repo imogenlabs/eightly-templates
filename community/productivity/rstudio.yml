@@ -1,0 +1,24 @@
+---
+services:
+  rstudio:
+    hostname: rstudio
+    container_name: rstudio
+    image: rocker/rstudio
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - PASSWORD=yourpasswordhere
+      - ROOT=FALSE
+    ports:
+      - 8787:8787/tcp
+      - 3838:3838/tcp
+    networks:
+      - proxy
+    volumes:
+      - /mnt/user:/home/rstudio/Documents:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

@@ -1,0 +1,22 @@
+---
+services:
+  n8n:
+    hostname: n8n
+    container_name: n8n
+    image: n8nio/n8n
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - GENERIC_TIMEZONE=America/Los_Angeles
+    ports:
+      - 5678:5678/tcp
+    networks:
+      - proxy
+    volumes:
+      - /mnt/cache/appdata/n8n:/home/node/.n8n:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

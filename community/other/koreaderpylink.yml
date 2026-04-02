@@ -1,0 +1,24 @@
+---
+services:
+  koreaderpylink:
+    hostname: koreaderpylink
+    container_name: koreaderpylink
+    image: ghcr.io/donkevlar/koreaderpylink:main
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - RECEIVE_RANDOM_DEVICE_ID=False
+      - OPEN_REGISTRATIONS=True
+      - WEBHOOK_ENABLED=False
+    ports:
+      - 8081:8081/tcp
+    networks:
+      - proxy
+    volumes:
+      - :/app/data:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

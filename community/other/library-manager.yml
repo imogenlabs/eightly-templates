@@ -1,0 +1,22 @@
+---
+services:
+  library-manager:
+    hostname: library-manager
+    container_name: library-manager
+    image: ghcr.io/deucebucket/library-manager:latest
+    restart: unless-stopped
+    environment:
+      - PGID=100
+      - PUID=99
+      - TZ=UTC
+    ports:
+      - 5757:5757/tcp
+    networks:
+      - proxy
+    volumes:
+      - /mnt/media/audiobooks:/audiobooks:rw
+      - /opt/appdata/library-manager:/data:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

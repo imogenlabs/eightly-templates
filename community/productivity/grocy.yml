@@ -1,0 +1,22 @@
+---
+services:
+  grocy:
+    hostname: grocy
+    container_name: grocy
+    image: lscr.io/linuxserver/grocy
+    restart: unless-stopped
+    environment:
+      - PGID=100
+      - PUID=99
+      - TZ=UTC
+      - UMASK=022
+    ports:
+      - 9283:80/tcp
+    networks:
+      - proxy
+    volumes:
+      - :/config:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

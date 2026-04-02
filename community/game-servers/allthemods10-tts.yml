@@ -1,0 +1,25 @@
+---
+services:
+  allthemods10-tts:
+    hostname: allthemods10-tts
+    container_name: allthemods10-tts
+    image: w3lfare/allthemods10-tts:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - JVM_OPTS=--Xms6144m -Xmx8192m
+      - ALLOW_FLIGHT=true
+      - ONLINE_MODE=true
+      - ENABLE_WHITELIST=true
+    ports:
+      - 25565:25565/tcp
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/allthemods10/:/data:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

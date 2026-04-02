@@ -1,0 +1,26 @@
+---
+services:
+  xyops:
+    hostname: xyops
+    container_name: xyops
+    image: ghcr.io/pixlcore/xyops:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=America/Los_Angeles
+      - XYOPS_xysat_local=true
+      - XYOPS_admin_user=admin
+      - XYOPS_admin_pass=admin
+    ports:
+      - 5522:5522/tcp
+      - 5523:5523/tcp
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/xyops/data:/opt/xyops/data:rw
+      - /var/run/docker.sock:/var/run/docker.sock:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

@@ -1,0 +1,23 @@
+---
+services:
+  release-feeds-to-discord:
+    hostname: release-feeds-to-discord
+    container_name: release-feeds-to-discord
+    image: waazaafr/release-feeds-to-discord:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - APP_SECRET_KEY=thisisabsolutelyfantastichetohaveamogwaiathome
+    ports:
+      - 6543:6543/tcp
+    networks:
+      - proxy
+    volumes:
+      - :/config:rw
+      - :/logs:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

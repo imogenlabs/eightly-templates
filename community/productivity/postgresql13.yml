@@ -1,0 +1,21 @@
+---
+services:
+  postgresql13:
+    hostname: postgresql13
+    container_name: postgresql13
+    image: postgres:13
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+    ports:
+      - 5432:5432/tcp
+    networks:
+      - proxy
+    volumes:
+      - /mnt/cache/appdata/postgresql13:/var/lib/postgresql/data:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

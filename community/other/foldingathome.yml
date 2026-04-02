@@ -1,0 +1,22 @@
+---
+services:
+  foldingathome:
+    hostname: foldingathome
+    container_name: foldingathome
+    image: mobiusnine/foldingathome
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+    ports:
+      - 36330:36330/tcp
+      - 7396:7396/tcp
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/FoldingAtHome:/config:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

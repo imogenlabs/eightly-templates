@@ -1,0 +1,21 @@
+---
+services:
+  redis-stack-server:
+    hostname: redis-stack-server
+    container_name: redis-stack-server
+    image: redis/redis-stack-server:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+    ports:
+      - 6379:6379/tcp
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/redis_stack_server/data:/data:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

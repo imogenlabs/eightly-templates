@@ -1,0 +1,23 @@
+---
+services:
+  dockwatch:
+    hostname: dockwatch
+    container_name: dockwatch
+    image: ghcr.io/notifiarr/dockwatch:main
+    restart: unless-stopped
+    environment:
+      - PGID=999
+      - PUID=1001
+      - TZ=UTC
+    ports:
+      - 9999:80/tcp
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/dockwatch/config:/config:rw
+      - /var/run/docker.sock:/var/run/docker.sock:ro
+    privileged: true
+networks:
+  proxy:
+    driver: bridge
+    external: true

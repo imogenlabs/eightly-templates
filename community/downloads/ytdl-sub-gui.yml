@@ -1,0 +1,25 @@
+---
+services:
+  ytdl-sub-gui:
+    hostname: ytdl-sub-gui
+    container_name: ytdl-sub-gui
+    image: ghcr.io/jmbannon/ytdl-sub-gui:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+    ports:
+      - 8443:8443/tcp
+    networks:
+      - proxy
+    volumes:
+      - :/config:rw
+      - :/tv_shows:rw
+      - :/music:rw
+      - :/music_videos:rw
+      - :/movies:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

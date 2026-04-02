@@ -1,0 +1,23 @@
+---
+services:
+  sillytavern:
+    hostname: sillytavern
+    container_name: sillytavern
+    image: ghcr.io/sillytavern/sillytavern:staging
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+    ports:
+      - 7598:8000/tcp
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/STConfig/Config:/home/node/app/config:rw
+      - /opt/appdata/STConfig/Plugins:/plugins:rw
+      - /opt/appdata/STConfig/Data:/home/node/app/data:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

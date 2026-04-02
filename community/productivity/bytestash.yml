@@ -1,0 +1,25 @@
+---
+services:
+  bytestash:
+    hostname: bytestash
+    container_name: bytestash
+    image: ghcr.io/jordan-dalby/bytestash:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - OIDC_ENABLED=false
+      - OIDC_CLIENT_ID=bytestash
+      - ALLOW_NEW_ACCOUNTS=true
+      - DEBUG=false
+    ports:
+      - 5000:5000/tcp
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/bytestash/snippets:/data/snippets:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

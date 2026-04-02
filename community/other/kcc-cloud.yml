@@ -1,0 +1,28 @@
+---
+services:
+  kcc-cloud:
+    hostname: kcc-cloud
+    container_name: kcc-cloud
+    image: nilsleo/kcc-cloud:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - USER_ID=99
+      - GROUP_ID=100
+      - NEXT_PUBLIC_MAX_FILES=10
+      - CELERY_WORKERS=4
+    ports:
+      - 8654:80/tcp
+    networks:
+      - proxy
+    volumes:
+      - :/data:rw
+      - :/data/outputs:rw
+      - :/data/uploads:rw
+      - :/data/tmp:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

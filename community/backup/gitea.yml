@@ -1,0 +1,22 @@
+---
+services:
+  gitea:
+    hostname: gitea
+    container_name: gitea
+    image: gitea/gitea
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+    ports:
+      - 22:22/tcp
+      - 3000:3000/tcp
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/gitea:/data:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

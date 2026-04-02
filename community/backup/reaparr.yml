@@ -1,0 +1,29 @@
+---
+services:
+  reaparr:
+    hostname: reaparr
+    container_name: reaparr
+    image: reaparr/reaparr
+    restart: unless-stopped
+    environment:
+      - PGID=100
+      - PUID=99
+      - TZ=UTC
+      - UNMASKED=false
+      - LOG_LEVEL=DEBUG
+    ports:
+      - 7000:7000/tcp
+    networks:
+      - proxy
+    volumes:
+      - :/Config:rw
+      - :/Downloads:rw
+      - :/Movies:rw
+      - :/TvShows:rw
+      - :/Music:rw
+      - :/Photos:rw
+      - :/Other:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

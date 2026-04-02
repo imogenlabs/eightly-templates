@@ -1,0 +1,22 @@
+---
+services:
+  owntracksrecorder:
+    hostname: owntracksrecorder
+    container_name: owntracksrecorder
+    image: owntracks/recorder
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - OTR_PORT=1883
+    ports:
+      - 8083:8083/tcp
+    networks:
+      - proxy
+    volumes:
+      - :/store:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

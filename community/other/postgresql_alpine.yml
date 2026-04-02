@@ -1,0 +1,24 @@
+---
+services:
+  postgresql-alpine:
+    hostname: postgresql-alpine
+    container_name: postgresql-alpine
+    image: postgres:alpine
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - POSTGRES_DB=postgres
+      - POSTGRES_USER=postgres
+      - POSTGRES_PASSWORD=postgres
+    ports:
+      - 5432:5432/tcp
+    networks:
+      - proxy
+    volumes:
+      - /mnt/cache/appdata/postgresql_alpine:/var/lib/postgresql/data:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

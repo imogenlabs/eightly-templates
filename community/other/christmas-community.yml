@@ -1,0 +1,37 @@
+---
+services:
+  christmas-community:
+    hostname: christmas-community
+    container_name: christmas-community
+    image: wingysam/christmas-community:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - LISTS_PUBLIC=false|true
+      - SINGLE_LIST=false|true
+      - TABLE=true|false
+      - SITE_TITLE=Christmas Community
+      - SHORT_TITLE=Christmas
+      - MARKDOWN=true|false
+      - UPDATE_CHECK=true|false
+      - PFP=true|false
+      - BULMASWATCH=default
+      - DB_PREFIX=/data/dbs
+      - PORT=80
+      - MAX_AGE=604800000
+      - ROOT_PATH=/
+      - TRUST_PROXY=loopback
+      - SMILE=false|true
+      - LANGUAGE=en-US
+    ports:
+      - 8080:80/tcp
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/christmas_community/data:/data:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

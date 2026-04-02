@@ -1,0 +1,23 @@
+---
+services:
+  everything-presence-mmwave-configurator:
+    hostname: everything-presence-mmwave-configurator
+    container_name: everything-presence-mmwave-configurator
+    image: everythingsmarthome/everything-presence-mmwave-configurator
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - HA_BASE_URL=http://ha-ip:8123
+      - HA_LONG_LIVED_TOKEN=LONG_LIVED_TOKEN
+    ports:
+      - 42069:42069/tcp
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/everything-presence-zone-configurator:/config/everything-presence-zone-configurator:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

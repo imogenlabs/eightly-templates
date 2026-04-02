@@ -1,0 +1,25 @@
+---
+services:
+  ring-mqtt:
+    hostname: ring-mqtt
+    container_name: ring-mqtt
+    image: tsightler/ring-mqtt
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - MQTTPORT=1883
+      - ENABLECAMERAS=false
+      - SNAPSHOTMODE=disabled
+      - ENABLEMODES=false
+      - ENABLEPANIC=false
+      - BEAMDURATION=0
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/ring-mqtt:/data:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

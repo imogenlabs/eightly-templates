@@ -1,0 +1,22 @@
+---
+services:
+  yacy:
+    hostname: yacy
+    container_name: yacy
+    image: yacy/yacy_search_server:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+    ports:
+      - 8090:8090/tcp
+      - 8443:8443/tcp
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/yacy/:/opt/yacy_search_server/DATA:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

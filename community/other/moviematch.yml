@@ -1,0 +1,19 @@
+---
+services:
+  moviematch:
+    hostname: moviematch
+    container_name: moviematch
+    image: lukechannings/moviematch
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+    ports:
+      - 8000:8000/tcp
+    networks:
+      - proxy
+networks:
+  proxy:
+    driver: bridge
+    external: true

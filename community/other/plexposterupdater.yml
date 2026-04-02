@@ -1,0 +1,17 @@
+---
+services:
+  plexposterupdater:
+    hostname: plexposterupdater
+    container_name: plexposterupdater
+    image: vwdewaal/plex_poster_updater
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - PLEX_URL=192.168.120.X:32400
+      - PLEX_TOKEN=xxx-xxx-xxx-xx
+      - TMDB_API_KEY=2l3j423lk4j2lk4j2l4k2j34lkj
+      - PLEX_LIBRARY=Movies
+      - TIME_RANGE=2 weeks
+    network_mode: host

@@ -1,0 +1,19 @@
+---
+services:
+  a-train:
+    hostname: a-train
+    container_name: a-train
+    image: ghcr.io/m-rots/a-train:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/a_train/data:/data:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

@@ -1,0 +1,24 @@
+---
+services:
+  ngpost:
+    hostname: ngpost
+    container_name: ngpost
+    image: ghcr.io/xompage/ngpost
+    restart: unless-stopped
+    environment:
+      - PGID=100
+      - PUID=99
+      - TZ=UTC
+      - UMASK=022
+    ports:
+      - 7070:7070/tcp
+    networks:
+      - proxy
+    volumes:
+      - :/config:rw
+      - :/output:rw
+      - :/storage:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

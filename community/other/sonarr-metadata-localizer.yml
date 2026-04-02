@@ -1,0 +1,37 @@
+---
+services:
+  sonarr-metadata-localizer:
+    hostname: sonarr-metadata-localizer
+    container_name: sonarr-metadata-localizer
+    image: waazaafr/sonarr-metadata-localizer:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - TMDB_LANGUAGE=fr_FR
+      - TMDB_IMAGE_LANGUAGE=fr,null
+      - CRON_CHECK_INTERVAL=0 6 * * *
+      - SONARR_ROOT_FOLDER=/tv
+      - DOWNLOAD_IMAGES=true
+      - SKIP_EMPTY=true
+      - DRY_RUN=true
+      - UPDATE_SHOW_TITLE=false
+      - SERIES_COVER_NAME=cover.jpg
+      - SERIES_POSTER_NAME=poster.jpg
+      - SERIES_BACKDROP_NAME=backdrop.jpg
+      - SERIES_LOGO_NAME=logo.png
+      - SLEEP_BETWEEN_REQUESTS=0.25
+      - HTTP_TIMEOUT=25
+      - ALLOWED_EVENT_TYPES=Download,Upgrade,Rename,SeriesAdd,SeriesEdit
+      - LOG_LEVEL=info
+    ports:
+      - 8787:8787/tcp
+    networks:
+      - proxy
+    volumes:
+      - :/tv:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

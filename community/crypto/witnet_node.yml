@@ -1,0 +1,21 @@
+---
+services:
+  witnet-node:
+    hostname: witnet-node
+    container_name: witnet-node
+    image: witnet/witnet-rust
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+    ports:
+      - 21337:21337/tcp
+    networks:
+      - proxy
+    volumes:
+      - :/.witnet:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

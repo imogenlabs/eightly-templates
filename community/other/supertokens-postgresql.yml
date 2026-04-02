@@ -1,0 +1,20 @@
+---
+services:
+  supertokens-postgresql:
+    hostname: supertokens-postgresql
+    container_name: supertokens-postgresql
+    image: registry.supertokens.io/supertokens/supertokens-postgresql:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - POSTGRESQL_CONNECTION_URI=postgresql://username:pass@IP_ADDRESS/dbName
+    ports:
+      - 3567:3567/tcp
+    networks:
+      - proxy
+networks:
+  proxy:
+    driver: bridge
+    external: true

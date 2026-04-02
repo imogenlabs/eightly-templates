@@ -1,0 +1,25 @@
+---
+services:
+  glances:
+    hostname: glances
+    container_name: glances
+    image: nicolargo/glances:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - GLANCES_OPT=-w
+    ports:
+      - 61208:61208/tcp
+    networks:
+      - proxy
+    volumes:
+      - /:/rootfs:ro
+      - :/var/run/docker.sock:ro
+      - :/etc/glances:rw
+      - :/etc/os-release:ro
+networks:
+  proxy:
+    driver: bridge
+    external: true

@@ -1,0 +1,22 @@
+---
+services:
+  electrs:
+    hostname: electrs
+    container_name: electrs
+    image: ghcr.io/anym001/docker-electrs:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+    ports:
+      - 50001:50001/tcp
+    networks:
+      - proxy
+    volumes:
+      - :/data:rw
+      - :/home/electrs/.bitcoin:ro
+networks:
+  proxy:
+    driver: bridge
+    external: true

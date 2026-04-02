@@ -1,0 +1,14 @@
+---
+services:
+  tsunami:
+    hostname: tsunami
+    container_name: tsunami
+    image: heywoodlh/tsunami:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+    network_mode: host
+    volumes:
+      - /opt/appdata/tsunami/logs:/usr/tsunami/logs:rw

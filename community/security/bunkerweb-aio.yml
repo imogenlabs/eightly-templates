@@ -1,0 +1,31 @@
+---
+services:
+  bunkerweb-aio:
+    hostname: bunkerweb-aio
+    container_name: bunkerweb-aio
+    image: bunkerity/bunkerweb-all-in-one:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - SERVICE_UI=yes|no
+      - SERVICE_SCHEDULER=yes|no
+      - SERVICE_API=no|yes
+      - AUTOCONF_MODE=no|yes
+      - USE_CROWDSEC=no|yes
+      - USE_REDIS=yes|no
+      - REDIS_HOST=127.0.0.1
+    ports:
+      - 8080:8080/tcp
+      - 8443:8443/tcp
+      - 8443:8443/udp
+      - 7000:7000/tcp
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/bunkerweb-aio:/data:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

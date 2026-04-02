@@ -1,0 +1,21 @@
+---
+services:
+  postgresql12:
+    hostname: postgresql12
+    container_name: postgresql12
+    image: postgres:12
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+    ports:
+      - 5432:5432/tcp
+    networks:
+      - proxy
+    volumes:
+      - /mnt/cache/appdata/postgresql12:/var/lib/postgresql/data:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

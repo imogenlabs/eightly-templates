@@ -1,0 +1,26 @@
+---
+services:
+  plex-randomizer:
+    hostname: plex-randomizer
+    container_name: plex-randomizer
+    image: pierredurrr/plex-randomizer:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - PLEX_SERVER_ADDRESS=http://plex
+      - PLEX_SERVER_PORT=32400
+      - AMOUNT_OF_WANTED_MOVIES=3
+      - ACTION_TYPE=symlink|copy
+      - SOURCE_FOLDER=/files/source
+      - DESTINATION_FOLDER=/files/destination
+    networks:
+      - proxy
+    volumes:
+      - :/files/source:rw
+      - :/files/destination:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

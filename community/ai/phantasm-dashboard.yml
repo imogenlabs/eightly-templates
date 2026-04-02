@@ -1,0 +1,19 @@
+---
+services:
+  phantasm-dashboard:
+    hostname: phantasm-dashboard
+    container_name: phantasm-dashboard
+    image: ghcr.io/phantasmlabs/phantasm/dashboard:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+    ports:
+      - 2515:2515/tcp
+    networks:
+      - proxy
+networks:
+  proxy:
+    driver: bridge
+    external: true

@@ -1,0 +1,17 @@
+---
+services:
+  willow-application-server:
+    hostname: willow-application-server
+    container_name: willow-application-server
+    image: ghcr.io/heywillow/willow-application-server:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - LOG_LEVEL=info|debug|warning|error|critical
+      - WAS_LOG_LEVEL=info|debug|warning|error|critical
+    network_mode: host
+    volumes:
+      - /opt/appdata/willow_application_server/app:/app:rw
+      - /opt/appdata/willow_application_server/storage:/app/storage:rw

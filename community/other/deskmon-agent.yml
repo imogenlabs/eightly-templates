@@ -1,0 +1,19 @@
+---
+services:
+  deskmon-agent:
+    hostname: deskmon-agent
+    container_name: deskmon-agent
+    image: ghcr.io/neur0map/deskmon-agent:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - DESKMON_HOST_ROOT=/hostfs
+      - DESKMON_HOST_SYS=/host/sys
+    network_mode: host
+    volumes:
+      - /:/hostfs:ro,rslave
+      - /sys:/host/sys:ro
+      - /var/run/docker.sock:/var/run/docker.sock:rw
+      - /etc/deskmon:/etc/deskmon:rw

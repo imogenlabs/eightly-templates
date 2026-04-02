@@ -1,0 +1,23 @@
+---
+services:
+  apcupsd-influxdb-exporter:
+    hostname: apcupsd-influxdb-exporter
+    container_name: apcupsd-influxdb-exporter
+    image: atribe/apcupsd-influxdb-exporter
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - HOSTNAME=unraid
+      - INFLUXDB_HOST=localhost
+      - APCUPSD_HOST=localhost
+      - INFLUXDB_PORT=8086
+      - INFLUXDB_DATABASE=apcupsd
+      - VERBOSE=false
+    networks:
+      - proxy
+networks:
+  proxy:
+    driver: bridge
+    external: true

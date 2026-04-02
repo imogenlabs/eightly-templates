@@ -1,0 +1,33 @@
+---
+services:
+  kokoro-fastapi-zh:
+    hostname: kokoro-fastapi-zh
+    container_name: kokoro-fastapi-zh
+    image: ghcr.io/hsiang-han/kokoro-fastapi-zh-cpu:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - PYTHONPATH=/app:/app/api
+      - PYTHONUNBUFFERED=1
+      - REPO_ID=hexgrad/Kokoro-82M-v1.1-zh
+      - DEFAULT_VOICE=zf_001
+      - DEFAULT_VOICE_CODE=z
+      - KOKORO_V1_FILE=v1_1_zh/kokoro-v1_1-zh.pth
+      - VOICES_DIR=/app/api/src/voices/v1_1_zh
+      - API_LOG_LEVEL=DEBUG
+      - USE_GPU=false
+      - NVIDIA_VISIBLE_DEVICES=all
+      - NVIDIA_DRIVER_CAPABILITIES=compute,utility
+    ports:
+      - 8880:8880/tcp
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/kokoro-fastapi-zh/models:/app/api/src/models:rw
+      - /opt/appdata/kokoro-fastapi-zh/voices:/app/api/src/voices:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

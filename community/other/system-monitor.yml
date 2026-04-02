@@ -1,0 +1,25 @@
+---
+services:
+  system-monitor:
+    hostname: system-monitor
+    container_name: system-monitor
+    image: shaneee/system-monitor
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+    ports:
+      - 3000:3000/tcp
+    networks:
+      - proxy
+    volumes:
+      - /proc:/host/proc:ro
+      - /sys:/host/sys:ro
+      - /mnt:/host/mnt:ro
+      - /var:/host/var:ro
+    privileged: true
+networks:
+  proxy:
+    driver: bridge
+    external: true

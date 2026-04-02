@@ -1,0 +1,17 @@
+---
+services:
+  ubuntu-xrdp:
+    hostname: ubuntu-xrdp
+    container_name: ubuntu-xrdp
+    image: snoopy86/desktop-dockers
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+    networks:
+      - proxy
+networks:
+  proxy:
+    driver: bridge
+    external: true

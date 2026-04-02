@@ -1,0 +1,19 @@
+---
+services:
+  parkpow-plate-recognizer-stream-gpu:
+    hostname: parkpow-plate-recognizer-stream-gpu
+    container_name: parkpow-plate-recognizer-stream-gpu
+    image: platerecognizer/alpr-stream:gpu
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/plate_recognizer/stream:/user-data:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

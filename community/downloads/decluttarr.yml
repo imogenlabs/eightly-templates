@@ -1,0 +1,19 @@
+---
+services:
+  decluttarr:
+    hostname: decluttarr
+    container_name: decluttarr
+    image: ghcr.io/manimatter/decluttarr:latest
+    restart: unless-stopped
+    environment:
+      - PGID=100
+      - PUID=099
+      - TZ=UTC
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/decluttarr/config.yaml:/app/config/config.yaml:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

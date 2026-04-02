@@ -1,0 +1,22 @@
+---
+services:
+  compose-craft:
+    hostname: compose-craft
+    container_name: compose-craft
+    image: composecraft/composecraft:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - URL=http://IP_ADDRESS:3000
+      - MONGO_URL=mongodb://USERNAME:PASSWORD@IP_ADDRESS:27017
+      - CORE_ONLY=true|false
+    ports:
+      - 3000:3000/tcp
+    networks:
+      - proxy
+networks:
+  proxy:
+    driver: bridge
+    external: true

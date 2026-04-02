@@ -1,0 +1,23 @@
+---
+services:
+  gluetun:
+    hostname: gluetun
+    container_name: gluetun
+    image: qmcgaw/gluetun:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+    ports:
+      - 8888:8888/tcp
+      - 8388:8388/tcp
+      - 8388:8388/udp
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/gluetun/data:/gluetun:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

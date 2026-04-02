@@ -1,0 +1,21 @@
+---
+services:
+  agendav:
+    hostname: agendav
+    container_name: agendav
+    image: vilhjalmr26/agendav
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+    ports:
+      - 80:80/tcp
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/agendav/:/config:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true
