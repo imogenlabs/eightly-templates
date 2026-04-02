@@ -1,0 +1,18 @@
+---
+services:
+  zerotier-router:
+    hostname: zerotier-router
+    container_name: zerotier-router
+    image: jgatringer/unraid_zerotier_router:latest
+    restart: unless-stopped
+    network_mode: host
+    privileged: true
+    cap_add:
+      - NET_ADMIN
+    environment:
+      - PUID=1000
+      - PGID=1000
+      - TZ=UTC
+      - ZEROTIER_NETWORK_ID=${ZEROTIER_NETWORK_ID:-}
+    volumes:
+      - /opt/appdata/zerotier-router:/var/lib/zerotier-one:rw
