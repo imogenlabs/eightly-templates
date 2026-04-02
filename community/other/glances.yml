@@ -16,9 +16,9 @@ services:
       - proxy
     volumes:
       - /:/rootfs:ro
-      - :/var/run/docker.sock:ro
-      - :/etc/glances:rw
-      - :/etc/os-release:ro
+      - /opt/appdata/glances/var/run/docker.sock:/var/run/docker.sock:ro
+      - /opt/appdata/glances/etc/glances:/etc/glances:rw
+      - /opt/appdata/glances/etc/os-release:/etc/os-release:ro
 networks:
   proxy:
     driver: bridge

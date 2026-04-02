@@ -12,11 +12,11 @@ services:
     networks:
       - proxy
     volumes:
-      - :/backups:rw
-      - :/media:rw
-      - :/certs:rw
-      - :/var/run/docker.sock:rw
-      - :/templates:rw
+      - /opt/appdata/authentik-worker/backups:/backups:rw
+      - /opt/appdata/authentik-worker/media:/media:rw
+      - /opt/appdata/authentik-worker/certs:/certs:rw
+      - /opt/appdata/authentik-worker/var/run/docker.sock:/var/run/docker.sock:rw
+      - /opt/appdata/authentik-worker/templates:/templates:rw
 networks:
   proxy:
     driver: bridge

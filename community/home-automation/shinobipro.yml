@@ -14,13 +14,13 @@ services:
     networks:
       - proxy
     volumes:
-      - :/opt/shinobi/videos:rw,slave
-      - :/dev/shm/streams:rw
+      - /opt/appdata/shinobipro/opt/shinobi/videos:/opt/shinobi/videos:rw,slave
+      - /opt/appdata/shinobipro/dev/shm/streams:/dev/shm/streams:rw
       - /opt/appdata/shinobipro:/config:rw
-      - :/var/lib/mysql:rw
-      - :/opt/shinobi/libs/customAutoLoad:rw
-      - :/usr/share/zoneinfo/:ro
-      - :/etc/localtime:ro
+      - /opt/appdata/shinobipro/var/lib/mysql:/var/lib/mysql:rw
+      - /opt/appdata/shinobipro/opt/shinobi/libs/customAutoLoad:/opt/shinobi/libs/customAutoLoad:rw
+      - /opt/appdata/shinobipro/usr/share/zoneinfo/:/usr/share/zoneinfo/:ro
+      - /opt/appdata/shinobipro/etc/localtime:/etc/localtime:ro
 networks:
   proxy:
     driver: bridge

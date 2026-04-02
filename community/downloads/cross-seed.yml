@@ -15,9 +15,9 @@ services:
       - proxy
     volumes:
       - /opt/appdata/cross-seed:/config:rw
-      - :/data:rw
-      - :/torrents:ro
-      - :/cross-seeds:rw
+      - /opt/appdata/cross-seed/data:/data:rw
+      - /opt/appdata/cross-seed/torrents:/torrents:ro
+      - /opt/appdata/cross-seed/cross-seeds:/cross-seeds:rw
 networks:
   proxy:
     driver: bridge

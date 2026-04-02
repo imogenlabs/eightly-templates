@@ -15,11 +15,11 @@ services:
     networks:
       - proxy
     volumes:
-      - :/var/lib/crowdsec/data:rw
-      - :/etc/crowdsec:rw
-      - :/var/log/auth.log:rw
-      - :/var/log/crowdsec:rw
-      - :/syslog:ro
+      - /opt/appdata/crowdsec/var/lib/crowdsec/data:/var/lib/crowdsec/data:rw
+      - /opt/appdata/crowdsec/etc/crowdsec:/etc/crowdsec:rw
+      - /opt/appdata/crowdsec/var/log/auth.log:/var/log/auth.log:rw
+      - /opt/appdata/crowdsec/var/log/crowdsec:/var/log/crowdsec:rw
+      - /opt/appdata/crowdsec/syslog:/syslog:ro
 networks:
   proxy:
     driver: bridge

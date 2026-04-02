@@ -15,15 +15,15 @@ services:
     networks:
       - proxy
     volumes:
-      - :/var/lib/monitoring-agent:rw
-      - :/var/log/monitoring-agent:rw
-      - :/var/run/docker.sock:ro
-      - :/host/proc:ro
-      - :/host/etc:ro
-      - :/host/sys:ro
-      - :/host/root:ro
-      - :/host/var/run:ro
-      - :/host/dev:ro
+      - /opt/appdata/checkcle-monitoring-agent/var/lib/monitoring-agent:/var/lib/monitoring-agent:rw
+      - /opt/appdata/checkcle-monitoring-agent/var/log/monitoring-agent:/var/log/monitoring-agent:rw
+      - /opt/appdata/checkcle-monitoring-agent/var/run/docker.sock:/var/run/docker.sock:ro
+      - /opt/appdata/checkcle-monitoring-agent/host/proc:/host/proc:ro
+      - /opt/appdata/checkcle-monitoring-agent/host/etc:/host/etc:ro
+      - /opt/appdata/checkcle-monitoring-agent/host/sys:/host/sys:ro
+      - /opt/appdata/checkcle-monitoring-agent/host/root:/host/root:ro
+      - /opt/appdata/checkcle-monitoring-agent/host/var/run:/host/var/run:ro
+      - /opt/appdata/checkcle-monitoring-agent/host/dev:/host/dev:ro
 networks:
   proxy:
     driver: bridge

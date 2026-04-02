@@ -15,9 +15,9 @@ services:
       - proxy
     volumes:
       - /opt/appdata/mqtt-explorer:/mqtt-explorer/config:rw
-      - :SSL_KEY_PATH:rw
-      - :SSL_CERT_PATH:rw
-      - :INITIAL_CONFIG:rw
+      - /opt/appdata/mqttexplorerSSL_KEY_PATH:SSL_KEY_PATH:rw
+      - /opt/appdata/mqttexplorerSSL_CERT_PATH:SSL_CERT_PATH:rw
+      - /opt/appdata/mqttexplorerINITIAL_CONFIG:INITIAL_CONFIG:rw
 networks:
   proxy:
     driver: bridge

@@ -21,9 +21,9 @@ services:
       - proxy
     volumes:
       - /opt/appdata/garage-s3-simple/meta:/meta:rw
-      - :/data:rw
-      - :/config:rw
-      - :/var/lib/tailscale:rw
+      - /opt/appdata/garage-s3-tailscale/data:/data:rw
+      - /opt/appdata/garage-s3-tailscale/config:/config:rw
+      - /opt/appdata/garage-s3-tailscale/var/lib/tailscale:/var/lib/tailscale:rw
 networks:
   proxy:
     driver: bridge

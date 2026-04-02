@@ -19,12 +19,12 @@ services:
     networks:
       - proxy
     volumes:
-      - :/data:rw
+      - /opt/appdata/stash-s6/data:/data:rw
       - /opt/appdata/stash-s6/config:/config:rw
       - /opt/appdata/stash-s6/pip-install:/pip-install:rw
-      - :/root/.stash:rw
-      - :/config/.stash:rw
-      - :/config/certs:ro
+      - /opt/appdata/stash-s6/root/.stash:/root/.stash:rw
+      - /opt/appdata/stash-s6/config/.stash:/config/.stash:rw
+      - /opt/appdata/stash-s6/config/certs:/config/certs:ro
 networks:
   proxy:
     driver: bridge
