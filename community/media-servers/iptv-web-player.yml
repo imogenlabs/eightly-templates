@@ -1,0 +1,22 @@
+---
+services:
+  iptv-web-player:
+    hostname: iptv-web-player
+    container_name: iptv-web-player
+    image: hauksi/iptv-web-player:latest
+    restart: unless-stopped
+    environment:
+      - PUID=1000
+      - PGID=1000
+      - TZ=UTC
+    ports:
+      - "3000:3000/tcp"
+    volumes:
+      - /opt/appdata/iptv-web-player/data:/app/data:rw
+      - /opt/appdata/iptv-web-player/uploads:/app/uploads:rw
+    networks:
+      - proxy
+networks:
+  proxy:
+    driver: bridge
+    external: true
