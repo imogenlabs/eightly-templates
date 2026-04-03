@@ -1,0 +1,14 @@
+version: "3"
+services:
+  cr-nmaster:
+    image: ghcr.io/fccview/cronmaster:latest
+    container_name: cr-nmaster
+    restart: unless-stopped
+    ports:
+      - 40123:3000
+    environment:
+      - PUID=${PUID}
+      - PGID=${PGID}
+      - TZ=${TZ}
+    volumes:
+      - ${APPFOLDER}/cr-nmaster:/config

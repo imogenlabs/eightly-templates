@@ -1,0 +1,12 @@
+version: "3"
+services:
+  withoutbg:
+    image: ghcr.io/withoutbg/withoutbg:latest
+    container_name: withoutbg
+    restart: unless-stopped
+    environment:
+      - PUID=${PUID}
+      - PGID=${PGID}
+      - TZ=${TZ}
+    volumes:
+      - ${APPFOLDER}/withoutbg:/config

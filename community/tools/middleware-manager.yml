@@ -1,0 +1,15 @@
+version: "3"
+services:
+  middleware-manager:
+    image: nginx:alpine
+    container_name: middleware-manager
+    restart: unless-stopped
+    ports:
+      - 3456:3456
+      - 3001:80
+    environment:
+      - PUID=${PUID}
+      - PGID=${PGID}
+      - TZ=${TZ}
+    volumes:
+      - ${APPFOLDER}/middleware-manager:/config

@@ -1,0 +1,12 @@
+version: "3"
+services:
+  uncloud:
+    image: ghcr.io/psviderski/uncloud:latest
+    container_name: uncloud
+    restart: unless-stopped
+    environment:
+      - PUID=${PUID}
+      - PGID=${PGID}
+      - TZ=${TZ}
+    volumes:
+      - ${APPFOLDER}/uncloud:/config

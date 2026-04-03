@@ -1,0 +1,12 @@
+version: "3"
+services:
+  crontab-guru:
+    image: alpine:latest
+    container_name: crontab-guru
+    restart: unless-stopped
+    environment:
+      - PUID=${PUID}
+      - PGID=${PGID}
+      - TZ=${TZ}
+    volumes:
+      - ${APPFOLDER}/crontab-guru:/config

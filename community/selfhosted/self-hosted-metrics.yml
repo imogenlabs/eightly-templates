@@ -1,0 +1,15 @@
+version: "3"
+services:
+  self-hosted-metrics:
+    image: ghcr.io/kolapsis/shm:latest
+    container_name: self-hosted-metrics
+    restart: unless-stopped
+    ports:
+      - 8080:8080
+      - 5432:5432
+    environment:
+      - PUID=${PUID}
+      - PGID=${PGID}
+      - TZ=${TZ}
+    volumes:
+      - ${APPFOLDER}/self-hosted-metrics:/config

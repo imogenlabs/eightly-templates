@@ -1,0 +1,15 @@
+version: "3"
+services:
+  piglet:
+    image: k3nd0x/piglet:latest
+    container_name: piglet
+    restart: unless-stopped
+    ports:
+      - 0:80
+      - 0:8080
+    environment:
+      - PUID=${PUID}
+      - PGID=${PGID}
+      - TZ=${TZ}
+    volumes:
+      - ${APPFOLDER}/piglet:/config

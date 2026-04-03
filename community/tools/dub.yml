@@ -1,0 +1,12 @@
+version: "3"
+services:
+  dub:
+    image: ghcr.io/dubinc/dub:latest
+    container_name: dub
+    restart: unless-stopped
+    environment:
+      - PUID=${PUID}
+      - PGID=${PGID}
+      - TZ=${TZ}
+    volumes:
+      - ${APPFOLDER}/dub:/config

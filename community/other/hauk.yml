@@ -1,0 +1,12 @@
+version: "3"
+services:
+  hauk:
+    image: ghcr.io/bilde2910/hauk:latest
+    container_name: hauk
+    restart: unless-stopped
+    environment:
+      - PUID=${PUID}
+      - PGID=${PGID}
+      - TZ=${TZ}
+    volumes:
+      - ${APPFOLDER}/hauk:/config

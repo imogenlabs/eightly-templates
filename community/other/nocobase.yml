@@ -1,0 +1,12 @@
+version: "3"
+services:
+  nocobase:
+    image: verdaccio/verdaccio
+    container_name: nocobase
+    restart: unless-stopped
+    environment:
+      - PUID=${PUID}
+      - PGID=${PGID}
+      - TZ=${TZ}
+    volumes:
+      - ${APPFOLDER}/nocobase:/config

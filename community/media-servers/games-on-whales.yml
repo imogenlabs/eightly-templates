@@ -1,0 +1,12 @@
+version: "3"
+services:
+  games-on-whales:
+    image: ghcr.io/games-on-whales/wolf:latest
+    container_name: games-on-whales
+    restart: unless-stopped
+    environment:
+      - PUID=${PUID}
+      - PGID=${PGID}
+      - TZ=${TZ}
+    volumes:
+      - ${APPFOLDER}/games-on-whales:/config

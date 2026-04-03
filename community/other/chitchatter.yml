@@ -1,0 +1,12 @@
+version: "3"
+services:
+  chitchatter:
+    image: ghcr.io/jeremyckahn/chitchatter:latest
+    container_name: chitchatter
+    restart: unless-stopped
+    environment:
+      - PUID=${PUID}
+      - PGID=${PGID}
+      - TZ=${TZ}
+    volumes:
+      - ${APPFOLDER}/chitchatter:/config

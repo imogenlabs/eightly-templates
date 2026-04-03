@@ -1,0 +1,16 @@
+version: "3"
+services:
+  gmail-cleaner:
+    image: works
+    container_name: gmail-cleaner
+    restart: unless-stopped
+    ports:
+      - 8766:8766
+      - 8767:8767
+      - 18767:8767
+    environment:
+      - PUID=${PUID}
+      - PGID=${PGID}
+      - TZ=${TZ}
+    volumes:
+      - ${APPFOLDER}/gmail-cleaner:/config

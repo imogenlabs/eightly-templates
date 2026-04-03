@@ -1,0 +1,12 @@
+version: "3"
+services:
+  movary:
+    image: ghcr.io/leepeuker/movary:latest
+    container_name: movary
+    restart: unless-stopped
+    environment:
+      - PUID=${PUID}
+      - PGID=${PGID}
+      - TZ=${TZ}
+    volumes:
+      - ${APPFOLDER}/movary:/config

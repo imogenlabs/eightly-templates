@@ -1,0 +1,12 @@
+version: "3"
+services:
+  vaultls:
+    image: ghcr.io/7ritn/vaultls:latest
+    container_name: vaultls
+    restart: unless-stopped
+    environment:
+      - PUID=${PUID}
+      - PGID=${PGID}
+      - TZ=${TZ}
+    volumes:
+      - ${APPFOLDER}/vaultls:/config

@@ -1,0 +1,12 @@
+version: "3"
+services:
+  typemill:
+    image: ghcr.io/typemill/typemill:latest
+    container_name: typemill
+    restart: unless-stopped
+    environment:
+      - PUID=${PUID}
+      - PGID=${PGID}
+      - TZ=${TZ}
+    volumes:
+      - ${APPFOLDER}/typemill:/config

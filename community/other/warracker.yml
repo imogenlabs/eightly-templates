@@ -1,0 +1,15 @@
+version: "3"
+services:
+  warracker:
+    image: postgres:15-alpine
+    container_name: warracker
+    restart: unless-stopped
+    ports:
+      - 8005:80
+      - 09:00
+    environment:
+      - PUID=${PUID}
+      - PGID=${PGID}
+      - TZ=${TZ}
+    volumes:
+      - ${APPFOLDER}/warracker:/config

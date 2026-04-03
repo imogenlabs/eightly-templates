@@ -1,0 +1,12 @@
+version: "3"
+services:
+  hi-events:
+    image: ghcr.io/hieventsdev/hi.events:latest
+    container_name: hi-events
+    restart: unless-stopped
+    environment:
+      - PUID=${PUID}
+      - PGID=${PGID}
+      - TZ=${TZ}
+    volumes:
+      - ${APPFOLDER}/hi-events:/config

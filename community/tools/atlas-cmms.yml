@@ -1,0 +1,16 @@
+version: "3"
+services:
+  atlas-cmms:
+    image: postgres:16-alpine
+    container_name: atlas-cmms
+    restart: unless-stopped
+    ports:
+      - 5432:5432
+      - 8080:8080
+      - 3000:3000
+    environment:
+      - PUID=${PUID}
+      - PGID=${PGID}
+      - TZ=${TZ}
+    volumes:
+      - ${APPFOLDER}/atlas-cmms:/config

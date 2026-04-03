@@ -1,0 +1,12 @@
+version: "3"
+services:
+  nforwardauth:
+    image: ghcr.io/nosduco/nforwardauth:latest
+    container_name: nforwardauth
+    restart: unless-stopped
+    environment:
+      - PUID=${PUID}
+      - PGID=${PGID}
+      - TZ=${TZ}
+    volumes:
+      - ${APPFOLDER}/nforwardauth:/config

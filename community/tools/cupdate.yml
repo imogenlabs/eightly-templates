@@ -1,0 +1,12 @@
+version: "3"
+services:
+  cupdate:
+    image: ghcr.io/alexgustafsson/cupdate:latest
+    container_name: cupdate
+    restart: unless-stopped
+    environment:
+      - PUID=${PUID}
+      - PGID=${PGID}
+      - TZ=${TZ}
+    volumes:
+      - ${APPFOLDER}/cupdate:/config

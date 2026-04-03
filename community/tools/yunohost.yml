@@ -1,0 +1,12 @@
+version: "3"
+services:
+  yunohost:
+    image: ghcr.io/yunohost/yunohost:latest
+    container_name: yunohost
+    restart: unless-stopped
+    environment:
+      - PUID=${PUID}
+      - PGID=${PGID}
+      - TZ=${TZ}
+    volumes:
+      - ${APPFOLDER}/yunohost:/config

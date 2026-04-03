@@ -1,0 +1,16 @@
+version: "3"
+services:
+  fitbit-health-dashboard:
+    image: thisisarpanghosh/fitbit-fetch-data:latest
+    container_name: fitbit-health-dashboard
+    restart: unless-stopped
+    ports:
+      - 8086:8086
+      - 8181:8181
+      - 1500:1500
+    environment:
+      - PUID=${PUID}
+      - PGID=${PGID}
+      - TZ=${TZ}
+    volumes:
+      - ${APPFOLDER}/fitbit-health-dashboard:/config

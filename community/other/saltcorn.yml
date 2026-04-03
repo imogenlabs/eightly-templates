@@ -1,0 +1,12 @@
+version: "3"
+services:
+  saltcorn:
+    image: ghcr.io/saltcorn/saltcorn:latest
+    container_name: saltcorn
+    restart: unless-stopped
+    environment:
+      - PUID=${PUID}
+      - PGID=${PGID}
+      - TZ=${TZ}
+    volumes:
+      - ${APPFOLDER}/saltcorn:/config

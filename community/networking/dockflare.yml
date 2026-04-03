@@ -1,0 +1,14 @@
+version: "3"
+services:
+  dockflare:
+    image: tecnativa/docker-socket-proxy:v0.4.1
+    container_name: dockflare
+    restart: unless-stopped
+    ports:
+      - 5000:5000
+    environment:
+      - PUID=${PUID}
+      - PGID=${PGID}
+      - TZ=${TZ}
+    volumes:
+      - ${APPFOLDER}/dockflare:/config

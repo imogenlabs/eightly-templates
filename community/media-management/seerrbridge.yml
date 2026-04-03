@@ -1,0 +1,16 @@
+version: "3"
+services:
+  seerrbridge:
+    image: ghcr.io/woahai321/seerrbridge:latest
+    container_name: seerrbridge
+    restart: unless-stopped
+    ports:
+      - 3307:3306
+      - 3777:3777
+      - 8777:8777
+    environment:
+      - PUID=${PUID}
+      - PGID=${PGID}
+      - TZ=${TZ}
+    volumes:
+      - ${APPFOLDER}/seerrbridge:/config

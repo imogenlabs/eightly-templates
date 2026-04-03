@@ -1,0 +1,15 @@
+version: "3"
+services:
+  caddymanager:
+    image: mongo:8.0
+    container_name: caddymanager
+    restart: unless-stopped
+    ports:
+      - 27017:27017
+      - 80:80
+    environment:
+      - PUID=${PUID}
+      - PGID=${PGID}
+      - TZ=${TZ}
+    volumes:
+      - ${APPFOLDER}/caddymanager:/config

@@ -1,0 +1,12 @@
+version: "3"
+services:
+  amnezia:
+    image: ghcr.io/amnezia-vpn/amnezia-client:latest
+    container_name: amnezia
+    restart: unless-stopped
+    environment:
+      - PUID=${PUID}
+      - PGID=${PGID}
+      - TZ=${TZ}
+    volumes:
+      - ${APPFOLDER}/amnezia:/config

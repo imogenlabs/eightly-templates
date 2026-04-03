@@ -1,0 +1,12 @@
+version: "3"
+services:
+  unregistry:
+    image: ghcr.io/psviderski/unregistry:latest
+    container_name: unregistry
+    restart: unless-stopped
+    environment:
+      - PUID=${PUID}
+      - PGID=${PGID}
+      - TZ=${TZ}
+    volumes:
+      - ${APPFOLDER}/unregistry:/config

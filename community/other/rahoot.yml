@@ -1,0 +1,14 @@
+version: "3"
+services:
+  rahoot:
+    image: ralex91/rahoot:latest
+    container_name: rahoot
+    restart: unless-stopped
+    ports:
+      - 3000:3000
+    environment:
+      - PUID=${PUID}
+      - PGID=${PGID}
+      - TZ=${TZ}
+    volumes:
+      - ${APPFOLDER}/rahoot:/config

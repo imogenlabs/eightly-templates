@@ -1,0 +1,12 @@
+version: "3"
+services:
+  jellyplist:
+    image: ghcr.io/kamilkosek/jellyplist:latest
+    container_name: jellyplist
+    restart: unless-stopped
+    environment:
+      - PUID=${PUID}
+      - PGID=${PGID}
+      - TZ=${TZ}
+    volumes:
+      - ${APPFOLDER}/jellyplist:/config

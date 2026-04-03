@@ -1,0 +1,12 @@
+version: "3"
+services:
+  erpnext:
+    image: ghcr.io/frappe/erpnext:latest
+    container_name: erpnext
+    restart: unless-stopped
+    environment:
+      - PUID=${PUID}
+      - PGID=${PGID}
+      - TZ=${TZ}
+    volumes:
+      - ${APPFOLDER}/erpnext:/config

@@ -1,0 +1,14 @@
+version: "3"
+services:
+  13ft-ladder:
+    image: ghcr.io/wasi-master/13ft:latest
+    container_name: 13ft-ladder
+    restart: unless-stopped
+    ports:
+      - 5000:5000
+    environment:
+      - PUID=${PUID}
+      - PGID=${PGID}
+      - TZ=${TZ}
+    volumes:
+      - ${APPFOLDER}/13ft-ladder:/config

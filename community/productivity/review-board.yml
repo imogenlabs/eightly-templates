@@ -1,0 +1,12 @@
+version: "3"
+services:
+  review-board:
+    image: ghcr.io/reviewboard/reviewboard:latest
+    container_name: review-board
+    restart: unless-stopped
+    environment:
+      - PUID=${PUID}
+      - PGID=${PGID}
+      - TZ=${TZ}
+    volumes:
+      - ${APPFOLDER}/review-board:/config

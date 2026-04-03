@@ -1,0 +1,14 @@
+version: "3"
+services:
+  mybibliotheca:
+    image: pickles4evaaaa/mybibliotheca:beta-latest
+    container_name: mybibliotheca
+    restart: unless-stopped
+    ports:
+      - 5054:5054
+    environment:
+      - PUID=${PUID}
+      - PGID=${PGID}
+      - TZ=${TZ}
+    volumes:
+      - ${APPFOLDER}/mybibliotheca:/config

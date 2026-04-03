@@ -1,0 +1,12 @@
+version: "3"
+services:
+  secrover:
+    image: ghcr.io/secrover/secrover:latest
+    container_name: secrover
+    restart: unless-stopped
+    environment:
+      - PUID=${PUID}
+      - PGID=${PGID}
+      - TZ=${TZ}
+    volumes:
+      - ${APPFOLDER}/secrover:/config

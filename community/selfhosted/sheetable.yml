@@ -1,0 +1,12 @@
+version: "3"
+services:
+  sheetable:
+    image: ghcr.io/sheetable/sheetable:latest
+    container_name: sheetable
+    restart: unless-stopped
+    environment:
+      - PUID=${PUID}
+      - PGID=${PGID}
+      - TZ=${TZ}
+    volumes:
+      - ${APPFOLDER}/sheetable:/config

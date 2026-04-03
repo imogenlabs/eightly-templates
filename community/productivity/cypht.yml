@@ -1,0 +1,12 @@
+version: "3"
+services:
+  cypht:
+    image: ghcr.io/cypht-org/cypht:latest
+    container_name: cypht
+    restart: unless-stopped
+    environment:
+      - PUID=${PUID}
+      - PGID=${PGID}
+      - TZ=${TZ}
+    volumes:
+      - ${APPFOLDER}/cypht:/config

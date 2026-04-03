@@ -1,0 +1,12 @@
+version: "3"
+services:
+  eigenfocus:
+    image: ghcr.io/eigenfocus/eigenfocus:latest
+    container_name: eigenfocus
+    restart: unless-stopped
+    environment:
+      - PUID=${PUID}
+      - PGID=${PGID}
+      - TZ=${TZ}
+    volumes:
+      - ${APPFOLDER}/eigenfocus:/config

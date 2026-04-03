@@ -1,0 +1,14 @@
+version: "3"
+services:
+  prunemate:
+    image: anoniemerd/prunemate:latest
+    container_name: prunemate
+    restart: unless-stopped
+    ports:
+      - 7676:8080
+    environment:
+      - PUID=${PUID}
+      - PGID=${PGID}
+      - TZ=${TZ}
+    volumes:
+      - ${APPFOLDER}/prunemate:/config

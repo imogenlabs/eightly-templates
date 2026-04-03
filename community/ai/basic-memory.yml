@@ -1,0 +1,14 @@
+version: "3"
+services:
+  basic-memory:
+    image: ghcr.io/basicmachines-co/basic-memory:latest
+    container_name: basic-memory
+    restart: unless-stopped
+    ports:
+      - 8000:8000
+    environment:
+      - PUID=${PUID}
+      - PGID=${PGID}
+      - TZ=${TZ}
+    volumes:
+      - ${APPFOLDER}/basic-memory:/config

@@ -1,0 +1,15 @@
+version: "3"
+services:
+  neko:
+    image: ghcr.io/m1k1o/neko/firefox:latest
+    container_name: neko
+    restart: unless-stopped
+    ports:
+      - 8080:8080
+      - 52100:52000
+    environment:
+      - PUID=${PUID}
+      - PGID=${PGID}
+      - TZ=${TZ}
+    volumes:
+      - ${APPFOLDER}/neko:/config

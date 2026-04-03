@@ -1,0 +1,16 @@
+version: "3"
+services:
+  notesnook:
+    image: vandot/alpine-bash
+    container_name: notesnook
+    restart: unless-stopped
+    ports:
+      - 9000:9000
+      - 3:9000
+      - 8264:8264
+    environment:
+      - PUID=${PUID}
+      - PGID=${PGID}
+      - TZ=${TZ}
+    volumes:
+      - ${APPFOLDER}/notesnook:/config

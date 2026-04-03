@@ -1,0 +1,16 @@
+version: "3"
+services:
+  markopolis:
+    image: ghcr.io/rishikanthc/markopolis:3.0.0
+    container_name: markopolis
+    restart: unless-stopped
+    ports:
+      - 8080:8080
+      - 3000:3000
+      - 1:8080
+    environment:
+      - PUID=${PUID}
+      - PGID=${PGID}
+      - TZ=${TZ}
+    volumes:
+      - ${APPFOLDER}/markopolis:/config

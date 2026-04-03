@@ -1,0 +1,12 @@
+version: "3"
+services:
+  standard-notes:
+    image: ghcr.io/standardnotes/app:latest
+    container_name: standard-notes
+    restart: unless-stopped
+    environment:
+      - PUID=${PUID}
+      - PGID=${PGID}
+      - TZ=${TZ}
+    volumes:
+      - ${APPFOLDER}/standard-notes:/config

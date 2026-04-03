@@ -1,0 +1,14 @@
+version: "3"
+services:
+  fittrackee:
+    image: postgis/postgis:17-3.5-alpine
+    container_name: fittrackee
+    restart: unless-stopped
+    ports:
+      - 1:5000
+    environment:
+      - PUID=${PUID}
+      - PGID=${PGID}
+      - TZ=${TZ}
+    volumes:
+      - ${APPFOLDER}/fittrackee:/config

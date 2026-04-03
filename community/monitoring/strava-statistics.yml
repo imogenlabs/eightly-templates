@@ -1,0 +1,15 @@
+version: "3"
+services:
+  statistics-for-strava:
+    image: ollama/ollama:latest
+    container_name: statistics-for-strava
+    restart: unless-stopped
+    ports:
+      - 8081:8080
+      - 11434:11434
+    environment:
+      - PUID=${PUID}
+      - PGID=${PGID}
+      - TZ=${TZ}
+    volumes:
+      - ${APPFOLDER}/statistics-for-strava:/config

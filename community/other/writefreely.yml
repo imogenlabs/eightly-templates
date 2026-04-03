@@ -1,0 +1,14 @@
+version: "3"
+services:
+  writefreely:
+    image: writeas/writefreely:latest
+    container_name: writefreely
+    restart: unless-stopped
+    ports:
+      - 8080:8080
+    environment:
+      - PUID=${PUID}
+      - PGID=${PGID}
+      - TZ=${TZ}
+    volumes:
+      - ${APPFOLDER}/writefreely:/config

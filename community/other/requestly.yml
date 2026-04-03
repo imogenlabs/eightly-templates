@@ -1,0 +1,12 @@
+version: "3"
+services:
+  requestly:
+    image: ghcr.io/requestly/requestly:latest
+    container_name: requestly
+    restart: unless-stopped
+    environment:
+      - PUID=${PUID}
+      - PGID=${PGID}
+      - TZ=${TZ}
+    volumes:
+      - ${APPFOLDER}/requestly:/config

@@ -1,0 +1,15 @@
+version: "3"
+services:
+  bulwark:
+    image: ghcr.io/bulwarkmail/webmail:latest
+    container_name: bulwark
+    restart: unless-stopped
+    ports:
+      - 3000:3000
+      - 1:3000
+    environment:
+      - PUID=${PUID}
+      - PGID=${PGID}
+      - TZ=${TZ}
+    volumes:
+      - ${APPFOLDER}/bulwark:/config

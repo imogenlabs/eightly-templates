@@ -1,0 +1,12 @@
+version: "3"
+services:
+  yarr:
+    image: ghcr.io/nkanaev/yarr:latest
+    container_name: yarr
+    restart: unless-stopped
+    environment:
+      - PUID=${PUID}
+      - PGID=${PGID}
+      - TZ=${TZ}
+    volumes:
+      - ${APPFOLDER}/yarr:/config

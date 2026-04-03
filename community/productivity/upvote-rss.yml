@@ -1,0 +1,12 @@
+version: "3"
+services:
+  upvote-rss:
+    image: ghcr.io/johnwarne/upvote-rss:latest
+    container_name: upvote-rss
+    restart: unless-stopped
+    environment:
+      - PUID=${PUID}
+      - PGID=${PGID}
+      - TZ=${TZ}
+    volumes:
+      - ${APPFOLDER}/upvote-rss:/config

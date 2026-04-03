@@ -1,0 +1,12 @@
+version: "3"
+services:
+  argus:
+    image: ghcr.io/release-argus/argus:latest
+    container_name: argus
+    restart: unless-stopped
+    environment:
+      - PUID=${PUID}
+      - PGID=${PGID}
+      - TZ=${TZ}
+    volumes:
+      - ${APPFOLDER}/argus:/config

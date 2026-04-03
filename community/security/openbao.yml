@@ -1,0 +1,12 @@
+version: "3"
+services:
+  openbao:
+    image: ghcr.io/openbao/openbao:latest
+    container_name: openbao
+    restart: unless-stopped
+    environment:
+      - PUID=${PUID}
+      - PGID=${PGID}
+      - TZ=${TZ}
+    volumes:
+      - ${APPFOLDER}/openbao:/config

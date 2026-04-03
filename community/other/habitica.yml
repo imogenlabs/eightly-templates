@@ -1,0 +1,16 @@
+version: "3"
+services:
+  habitica:
+    image: mongo:7.0
+    container_name: habitica
+    restart: unless-stopped
+    ports:
+      - 5173:5173
+      - 3000:3000
+      - 27017:27017
+    environment:
+      - PUID=${PUID}
+      - PGID=${PGID}
+      - TZ=${TZ}
+    volumes:
+      - ${APPFOLDER}/habitica:/config

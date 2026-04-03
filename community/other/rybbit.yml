@@ -1,0 +1,16 @@
+version: "3"
+services:
+  rybbit:
+    image: caddy:2.10.0
+    container_name: rybbit
+    restart: unless-stopped
+    ports:
+      - 80:80
+      - 443:443
+      - 443:443
+    environment:
+      - PUID=${PUID}
+      - PGID=${PGID}
+      - TZ=${TZ}
+    volumes:
+      - ${APPFOLDER}/rybbit:/config

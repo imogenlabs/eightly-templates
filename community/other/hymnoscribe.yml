@@ -1,0 +1,14 @@
+version: "3"
+services:
+  hymnoscribe:
+    image: revisoren/hymnoscribe:latest
+    container_name: hymnoscribe
+    restart: unless-stopped
+    ports:
+      - 9615:3000
+    environment:
+      - PUID=${PUID}
+      - PGID=${PGID}
+      - TZ=${TZ}
+    volumes:
+      - ${APPFOLDER}/hymnoscribe:/config

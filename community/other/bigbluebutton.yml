@@ -1,0 +1,12 @@
+version: "3"
+services:
+  bigbluebutton:
+    image: ghcr.io/bigbluebutton/bigbluebutton:latest
+    container_name: bigbluebutton
+    restart: unless-stopped
+    environment:
+      - PUID=${PUID}
+      - PGID=${PGID}
+      - TZ=${TZ}
+    volumes:
+      - ${APPFOLDER}/bigbluebutton:/config

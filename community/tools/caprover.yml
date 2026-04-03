@@ -1,0 +1,12 @@
+version: "3"
+services:
+  caprover:
+    image: ghcr.io/caprover/caprover:latest
+    container_name: caprover
+    restart: unless-stopped
+    environment:
+      - PUID=${PUID}
+      - PGID=${PGID}
+      - TZ=${TZ}
+    volumes:
+      - ${APPFOLDER}/caprover:/config

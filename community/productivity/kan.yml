@@ -1,0 +1,14 @@
+version: "3"
+services:
+  kan:
+    image: ghcr.io/kanbn/kan-migrate:latest
+    container_name: kan
+    restart: unless-stopped
+    ports:
+      - 5432:5432
+    environment:
+      - PUID=${PUID}
+      - PGID=${PGID}
+      - TZ=${TZ}
+    volumes:
+      - ${APPFOLDER}/kan:/config

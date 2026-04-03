@@ -1,0 +1,12 @@
+version: "3"
+services:
+  i-librarian:
+    image: ghcr.io/mkucej/i-librarian-free:latest
+    container_name: i-librarian
+    restart: unless-stopped
+    environment:
+      - PUID=${PUID}
+      - PGID=${PGID}
+      - TZ=${TZ}
+    volumes:
+      - ${APPFOLDER}/i-librarian:/config

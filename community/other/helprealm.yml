@@ -1,0 +1,12 @@
+version: "3"
+services:
+  helprealm:
+    image: ghcr.io/danielbrendel/dnyhelprealm:latest
+    container_name: helprealm
+    restart: unless-stopped
+    environment:
+      - PUID=${PUID}
+      - PGID=${PGID}
+      - TZ=${TZ}
+    volumes:
+      - ${APPFOLDER}/helprealm:/config

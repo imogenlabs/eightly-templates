@@ -1,0 +1,12 @@
+version: "3"
+services:
+  domainmod:
+    image: ghcr.io/domainmod/domainmod:latest
+    container_name: domainmod
+    restart: unless-stopped
+    environment:
+      - PUID=${PUID}
+      - PGID=${PGID}
+      - TZ=${TZ}
+    volumes:
+      - ${APPFOLDER}/domainmod:/config

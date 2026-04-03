@@ -1,0 +1,16 @@
+version: "3"
+services:
+  opencut:
+    image: postgres:17
+    container_name: opencut
+    restart: unless-stopped
+    ports:
+      - 5432:5432
+      - 6379:6379
+      - 8079:80
+    environment:
+      - PUID=${PUID}
+      - PGID=${PGID}
+      - TZ=${TZ}
+    volumes:
+      - ${APPFOLDER}/opencut:/config

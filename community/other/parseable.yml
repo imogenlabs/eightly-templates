@@ -1,0 +1,12 @@
+version: "3"
+services:
+  parseable:
+    image: ghcr.io/parseablehq/parseable:latest
+    container_name: parseable
+    restart: unless-stopped
+    environment:
+      - PUID=${PUID}
+      - PGID=${PGID}
+      - TZ=${TZ}
+    volumes:
+      - ${APPFOLDER}/parseable:/config

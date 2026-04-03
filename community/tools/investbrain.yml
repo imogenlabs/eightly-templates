@@ -1,0 +1,15 @@
+version: "3"
+services:
+  investbrain:
+    image: investbrainapp/investbrain:latest
+    container_name: investbrain
+    restart: unless-stopped
+    ports:
+      - 8000:80
+      - 5432:5432
+    environment:
+      - PUID=${PUID}
+      - PGID=${PGID}
+      - TZ=${TZ}
+    volumes:
+      - ${APPFOLDER}/investbrain:/config

@@ -1,0 +1,12 @@
+version: "3"
+services:
+  ente-auth:
+    image: ghcr.io/ente-io/ente:latest
+    container_name: ente-auth
+    restart: unless-stopped
+    environment:
+      - PUID=${PUID}
+      - PGID=${PGID}
+      - TZ=${TZ}
+    volumes:
+      - ${APPFOLDER}/ente-auth:/config

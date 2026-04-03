@@ -1,0 +1,12 @@
+version: "3"
+services:
+  owntracks-frontend:
+    image: ghcr.io/owntracks/frontend:latest
+    container_name: owntracks-frontend
+    restart: unless-stopped
+    environment:
+      - PUID=${PUID}
+      - PGID=${PGID}
+      - TZ=${TZ}
+    volumes:
+      - ${APPFOLDER}/owntracks-frontend:/config

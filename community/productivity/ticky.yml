@@ -1,0 +1,12 @@
+version: "3"
+services:
+  ticky:
+    image: ghcr.io/dkorecko/ticky:latest
+    container_name: ticky
+    restart: unless-stopped
+    environment:
+      - PUID=${PUID}
+      - PGID=${PGID}
+      - TZ=${TZ}
+    volumes:
+      - ${APPFOLDER}/ticky:/config

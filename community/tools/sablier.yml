@@ -1,0 +1,12 @@
+version: "3"
+services:
+  sablier:
+    image: ghcr.io/sablierapp/sablier:latest
+    container_name: sablier
+    restart: unless-stopped
+    environment:
+      - PUID=${PUID}
+      - PGID=${PGID}
+      - TZ=${TZ}
+    volumes:
+      - ${APPFOLDER}/sablier:/config

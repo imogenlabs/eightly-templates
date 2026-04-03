@@ -1,0 +1,14 @@
+version: "3"
+services:
+  tududi:
+    image: chrisvel/tududi:latest
+    container_name: tududi
+    restart: unless-stopped
+    ports:
+      - 3002:3002
+    environment:
+      - PUID=${PUID}
+      - PGID=${PGID}
+      - TZ=${TZ}
+    volumes:
+      - ${APPFOLDER}/tududi:/config

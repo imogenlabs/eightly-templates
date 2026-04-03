@@ -1,0 +1,14 @@
+version: "3"
+services:
+  nixopus:
+    image: ghcr.io/${GITHUB_REPOSITORY:-nixopus/nixopus}-api:latest
+    container_name: nixopus
+    restart: unless-stopped
+    ports:
+      - 1:7443
+    environment:
+      - PUID=${PUID}
+      - PGID=${PGID}
+      - TZ=${TZ}
+    volumes:
+      - ${APPFOLDER}/nixopus:/config

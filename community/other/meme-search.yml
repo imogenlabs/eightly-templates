@@ -1,0 +1,12 @@
+version: "3"
+services:
+  meme-search:
+    image: ghcr.io/neonwatty/meme_search:latest
+    container_name: meme-search
+    restart: unless-stopped
+    environment:
+      - PUID=${PUID}
+      - PGID=${PGID}
+      - TZ=${TZ}
+    volumes:
+      - ${APPFOLDER}/meme-search:/config

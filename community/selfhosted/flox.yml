@@ -1,0 +1,12 @@
+version: "3"
+services:
+  flox:
+    image: ghcr.io/simounet/flox:latest
+    container_name: flox
+    restart: unless-stopped
+    environment:
+      - PUID=${PUID}
+      - PGID=${PGID}
+      - TZ=${TZ}
+    volumes:
+      - ${APPFOLDER}/flox:/config

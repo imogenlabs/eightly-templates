@@ -1,0 +1,15 @@
+version: "3"
+services:
+  refeed:
+    image: refeed-web
+    container_name: refeed
+    restart: unless-stopped
+    ports:
+      - 3000:3000
+      - 4050:4050
+    environment:
+      - PUID=${PUID}
+      - PGID=${PGID}
+      - TZ=${TZ}
+    volumes:
+      - ${APPFOLDER}/refeed:/config

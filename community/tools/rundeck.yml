@@ -1,0 +1,12 @@
+version: "3"
+services:
+  rundeck:
+    image: ghcr.io/rundeck/rundeck:latest
+    container_name: rundeck
+    restart: unless-stopped
+    environment:
+      - PUID=${PUID}
+      - PGID=${PGID}
+      - TZ=${TZ}
+    volumes:
+      - ${APPFOLDER}/rundeck:/config

@@ -1,0 +1,12 @@
+version: "3"
+services:
+  librum:
+    image: ghcr.io/librum-reader/librum:latest
+    container_name: librum
+    restart: unless-stopped
+    environment:
+      - PUID=${PUID}
+      - PGID=${PGID}
+      - TZ=${TZ}
+    volumes:
+      - ${APPFOLDER}/librum:/config

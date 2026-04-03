@@ -1,0 +1,12 @@
+version: "3"
+services:
+  nortix-mail:
+    image: ghcr.io/zhoros/nortixmail:latest
+    container_name: nortix-mail
+    restart: unless-stopped
+    environment:
+      - PUID=${PUID}
+      - PGID=${PGID}
+      - TZ=${TZ}
+    volumes:
+      - ${APPFOLDER}/nortix-mail:/config

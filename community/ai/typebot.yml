@@ -1,0 +1,15 @@
+version: "3"
+services:
+  typebot:
+    image: postgres:16
+    container_name: typebot
+    restart: unless-stopped
+    ports:
+      - 8080:3000
+      - 8081:3000
+    environment:
+      - PUID=${PUID}
+      - PGID=${PGID}
+      - TZ=${TZ}
+    volumes:
+      - ${APPFOLDER}/typebot:/config

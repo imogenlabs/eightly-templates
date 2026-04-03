@@ -1,0 +1,12 @@
+version: "3"
+services:
+  logdy:
+    image: ghcr.io/logdyhq/logdy-core:latest
+    container_name: logdy
+    restart: unless-stopped
+    environment:
+      - PUID=${PUID}
+      - PGID=${PGID}
+      - TZ=${TZ}
+    volumes:
+      - ${APPFOLDER}/logdy:/config

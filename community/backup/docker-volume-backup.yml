@@ -1,0 +1,12 @@
+version: "3"
+services:
+  docker-volume-backup:
+    image: ghcr.io/offen/docker-volume-backup:latest
+    container_name: docker-volume-backup
+    restart: unless-stopped
+    environment:
+      - PUID=${PUID}
+      - PGID=${PGID}
+      - TZ=${TZ}
+    volumes:
+      - ${APPFOLDER}/docker-volume-backup:/config

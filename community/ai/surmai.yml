@@ -1,0 +1,14 @@
+version: "3"
+services:
+  surmai:
+    image: ghcr.io/rohitkumbhar/surmai:main
+    container_name: surmai
+    restart: unless-stopped
+    ports:
+      - 9090:8080
+    environment:
+      - PUID=${PUID}
+      - PGID=${PGID}
+      - TZ=${TZ}
+    volumes:
+      - ${APPFOLDER}/surmai:/config

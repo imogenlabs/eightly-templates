@@ -1,0 +1,14 @@
+version: "3"
+services:
+  nanote:
+    image: omarmir/nanote:latest
+    container_name: nanote
+    restart: unless-stopped
+    ports:
+      - 3030:3000
+    environment:
+      - PUID=${PUID}
+      - PGID=${PGID}
+      - TZ=${TZ}
+    volumes:
+      - ${APPFOLDER}/nanote:/config

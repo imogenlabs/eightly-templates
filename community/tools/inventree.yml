@@ -1,0 +1,12 @@
+version: "3"
+services:
+  inventree:
+    image: ghcr.io/inventree/inventree:latest
+    container_name: inventree
+    restart: unless-stopped
+    environment:
+      - PUID=${PUID}
+      - PGID=${PGID}
+      - TZ=${TZ}
+    volumes:
+      - ${APPFOLDER}/inventree:/config

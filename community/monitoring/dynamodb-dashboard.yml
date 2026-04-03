@@ -1,0 +1,15 @@
+version: "3"
+services:
+  dynamodb-dashboard:
+    image: amazon/dynamodb-local:latest
+    container_name: dynamodb-dashboard
+    restart: unless-stopped
+    ports:
+      - 8000:8000
+      - 8080:4567
+    environment:
+      - PUID=${PUID}
+      - PGID=${PGID}
+      - TZ=${TZ}
+    volumes:
+      - ${APPFOLDER}/dynamodb-dashboard:/config

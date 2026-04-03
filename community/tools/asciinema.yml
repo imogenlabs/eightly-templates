@@ -1,0 +1,12 @@
+version: "3"
+services:
+  asciinema:
+    image: ghcr.io/asciinema/asciinema:latest
+    container_name: asciinema
+    restart: unless-stopped
+    environment:
+      - PUID=${PUID}
+      - PGID=${PGID}
+      - TZ=${TZ}
+    volumes:
+      - ${APPFOLDER}/asciinema:/config

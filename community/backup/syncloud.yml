@@ -1,0 +1,12 @@
+version: "3"
+services:
+  syncloud:
+    image: ghcr.io/syncloud/platform:latest
+    container_name: syncloud
+    restart: unless-stopped
+    environment:
+      - PUID=${PUID}
+      - PGID=${PGID}
+      - TZ=${TZ}
+    volumes:
+      - ${APPFOLDER}/syncloud:/config

@@ -1,0 +1,14 @@
+version: "3"
+services:
+  ferrishare:
+    image: ghcr.io/tobiasmarschner/ferrishare:1
+    container_name: ferrishare
+    restart: unless-stopped
+    ports:
+      - 3000:80
+    environment:
+      - PUID=${PUID}
+      - PGID=${PGID}
+      - TZ=${TZ}
+    volumes:
+      - ${APPFOLDER}/ferrishare:/config

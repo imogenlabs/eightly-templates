@@ -1,0 +1,14 @@
+version: "3"
+services:
+  mediacms:
+    image: mediacms/mediacms:latest
+    container_name: mediacms
+    restart: unless-stopped
+    ports:
+      - 80:80
+    environment:
+      - PUID=${PUID}
+      - PGID=${PGID}
+      - TZ=${TZ}
+    volumes:
+      - ${APPFOLDER}/mediacms:/config

@@ -1,0 +1,12 @@
+version: "3"
+services:
+  papermark:
+    image: ghcr.io/mfts/papermark:latest
+    container_name: papermark
+    restart: unless-stopped
+    environment:
+      - PUID=${PUID}
+      - PGID=${PGID}
+      - TZ=${TZ}
+    volumes:
+      - ${APPFOLDER}/papermark:/config

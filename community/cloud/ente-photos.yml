@@ -1,0 +1,12 @@
+version: "3"
+services:
+  ente-photos:
+    image: ghcr.io/ente-io/ente:latest
+    container_name: ente-photos
+    restart: unless-stopped
+    environment:
+      - PUID=${PUID}
+      - PGID=${PGID}
+      - TZ=${TZ}
+    volumes:
+      - ${APPFOLDER}/ente-photos:/config

@@ -1,0 +1,12 @@
+version: "3"
+services:
+  gatus:
+    image: ghcr.io/twin/gatus:latest
+    container_name: gatus
+    restart: unless-stopped
+    environment:
+      - PUID=${PUID}
+      - PGID=${PGID}
+      - TZ=${TZ}
+    volumes:
+      - ${APPFOLDER}/gatus:/config

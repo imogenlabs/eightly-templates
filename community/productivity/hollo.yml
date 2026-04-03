@@ -1,0 +1,15 @@
+version: "3"
+services:
+  hollo:
+    image: ghcr.io/fedify-dev/hollo:canary
+    container_name: hollo
+    restart: unless-stopped
+    ports:
+      - 3000:3000
+      - 9000:9000
+    environment:
+      - PUID=${PUID}
+      - PGID=${PGID}
+      - TZ=${TZ}
+    volumes:
+      - ${APPFOLDER}/hollo:/config

@@ -1,0 +1,14 @@
+version: "3"
+services:
+  liquor-locker:
+    image: ghcr.io/nguyenjessev/liquor-locker:2
+    container_name: liquor-locker
+    restart: unless-stopped
+    ports:
+      - 8080:8080
+    environment:
+      - PUID=${PUID}
+      - PGID=${PGID}
+      - TZ=${TZ}
+    volumes:
+      - ${APPFOLDER}/liquor-locker:/config

@@ -1,0 +1,12 @@
+version: "3"
+services:
+  atlas:
+    image: ghcr.io/karam-ajaj/atlas:latest
+    container_name: atlas
+    restart: unless-stopped
+    environment:
+      - PUID=${PUID}
+      - PGID=${PGID}
+      - TZ=${TZ}
+    volumes:
+      - ${APPFOLDER}/atlas:/config

@@ -1,0 +1,12 @@
+version: "3"
+services:
+  planarally:
+    image: ghcr.io/kruptein/planarally:latest
+    container_name: planarally
+    restart: unless-stopped
+    environment:
+      - PUID=${PUID}
+      - PGID=${PGID}
+      - TZ=${TZ}
+    volumes:
+      - ${APPFOLDER}/planarally:/config

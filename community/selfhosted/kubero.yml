@@ -1,0 +1,14 @@
+version: "3"
+services:
+  kubero:
+    image: ghcr.io/kubero-dev/kubero/kubero:latest
+    container_name: kubero
+    restart: unless-stopped
+    ports:
+      - 8000:2000
+    environment:
+      - PUID=${PUID}
+      - PGID=${PGID}
+      - TZ=${TZ}
+    volumes:
+      - ${APPFOLDER}/kubero:/config

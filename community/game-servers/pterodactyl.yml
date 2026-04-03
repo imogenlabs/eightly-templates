@@ -1,0 +1,12 @@
+version: "3"
+services:
+  pterodactyl:
+    image: ghcr.io/pterodactyl/panel:latest
+    container_name: pterodactyl
+    restart: unless-stopped
+    environment:
+      - PUID=${PUID}
+      - PGID=${PGID}
+      - TZ=${TZ}
+    volumes:
+      - ${APPFOLDER}/pterodactyl:/config

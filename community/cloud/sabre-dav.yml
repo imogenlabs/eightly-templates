@@ -1,0 +1,12 @@
+version: "3"
+services:
+  sabre-dav:
+    image: ghcr.io/sabre-io/dav:latest
+    container_name: sabre-dav
+    restart: unless-stopped
+    environment:
+      - PUID=${PUID}
+      - PGID=${PGID}
+      - TZ=${TZ}
+    volumes:
+      - ${APPFOLDER}/sabre-dav:/config

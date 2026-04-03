@@ -1,0 +1,12 @@
+version: "3"
+services:
+  liwan:
+    image: ghcr.io/explodingcamera/liwan:latest
+    container_name: liwan
+    restart: unless-stopped
+    environment:
+      - PUID=${PUID}
+      - PGID=${PGID}
+      - TZ=${TZ}
+    volumes:
+      - ${APPFOLDER}/liwan:/config

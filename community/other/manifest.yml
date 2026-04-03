@@ -1,0 +1,12 @@
+version: "3"
+services:
+  manifest:
+    image: ghcr.io/mnfst/manifest:latest
+    container_name: manifest
+    restart: unless-stopped
+    environment:
+      - PUID=${PUID}
+      - PGID=${PGID}
+      - TZ=${TZ}
+    volumes:
+      - ${APPFOLDER}/manifest:/config

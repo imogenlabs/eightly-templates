@@ -1,0 +1,16 @@
+version: "3"
+services:
+  bitmagnet:
+    image: ghcr.io/bitmagnet-io/bitmagnet:latest
+    container_name: bitmagnet
+    restart: unless-stopped
+    ports:
+      - 3333:3333
+      - 3334:3334
+      - 3334:3334
+    environment:
+      - PUID=${PUID}
+      - PGID=${PGID}
+      - TZ=${TZ}
+    volumes:
+      - ${APPFOLDER}/bitmagnet:/config

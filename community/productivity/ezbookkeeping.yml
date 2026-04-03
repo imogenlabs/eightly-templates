@@ -1,0 +1,12 @@
+version: "3"
+services:
+  ezbookkeeping:
+    image: ghcr.io/mayswind/ezbookkeeping:latest
+    container_name: ezbookkeeping
+    restart: unless-stopped
+    environment:
+      - PUID=${PUID}
+      - PGID=${PGID}
+      - TZ=${TZ}
+    volumes:
+      - ${APPFOLDER}/ezbookkeeping:/config

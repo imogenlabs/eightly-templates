@@ -1,0 +1,12 @@
+version: "3"
+services:
+  minthcm:
+    image: ghcr.io/minthcm/minthcm:latest
+    container_name: minthcm
+    restart: unless-stopped
+    environment:
+      - PUID=${PUID}
+      - PGID=${PGID}
+      - TZ=${TZ}
+    volumes:
+      - ${APPFOLDER}/minthcm:/config

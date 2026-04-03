@@ -1,0 +1,12 @@
+version: "3"
+services:
+  stencilbox:
+    image: ghcr.io/jamesread/stencilbox:latest
+    container_name: stencilbox
+    restart: unless-stopped
+    environment:
+      - PUID=${PUID}
+      - PGID=${PGID}
+      - TZ=${TZ}
+    volumes:
+      - ${APPFOLDER}/stencilbox:/config

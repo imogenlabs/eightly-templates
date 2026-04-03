@@ -1,0 +1,12 @@
+version: "3"
+services:
+  excalidash:
+    image: ghcr.io/zimengxiong/excalidash:latest
+    container_name: excalidash
+    restart: unless-stopped
+    environment:
+      - PUID=${PUID}
+      - PGID=${PGID}
+      - TZ=${TZ}
+    volumes:
+      - ${APPFOLDER}/excalidash:/config

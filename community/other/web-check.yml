@@ -1,0 +1,14 @@
+version: "3"
+services:
+  web-check:
+    image: lissy93/web-check
+    container_name: web-check
+    restart: unless-stopped
+    ports:
+      - 3000:3000
+    environment:
+      - PUID=${PUID}
+      - PGID=${PGID}
+      - TZ=${TZ}
+    volumes:
+      - ${APPFOLDER}/web-check:/config

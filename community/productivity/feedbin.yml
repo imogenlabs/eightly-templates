@@ -1,0 +1,12 @@
+version: "3"
+services:
+  feedbin:
+    image: ghcr.io/feedbin/feedbin:latest
+    container_name: feedbin
+    restart: unless-stopped
+    environment:
+      - PUID=${PUID}
+      - PGID=${PGID}
+      - TZ=${TZ}
+    volumes:
+      - ${APPFOLDER}/feedbin:/config

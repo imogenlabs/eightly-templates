@@ -1,0 +1,12 @@
+version: "3"
+services:
+  eddrit:
+    image: ghcr.io/corenting/eddrit:latest
+    container_name: eddrit
+    restart: unless-stopped
+    environment:
+      - PUID=${PUID}
+      - PGID=${PGID}
+      - TZ=${TZ}
+    volumes:
+      - ${APPFOLDER}/eddrit:/config

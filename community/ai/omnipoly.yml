@@ -1,0 +1,12 @@
+version: "3"
+services:
+  omnipoly:
+    image: ghcr.io/kweglinski/omnipoly:latest
+    container_name: omnipoly
+    restart: unless-stopped
+    environment:
+      - PUID=${PUID}
+      - PGID=${PGID}
+      - TZ=${TZ}
+    volumes:
+      - ${APPFOLDER}/omnipoly:/config

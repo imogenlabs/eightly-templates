@@ -1,0 +1,14 @@
+version: "3"
+services:
+  loops:
+    image: mysql:9
+    container_name: loops
+    restart: unless-stopped
+    ports:
+      - 8080:8080
+    environment:
+      - PUID=${PUID}
+      - PGID=${PGID}
+      - TZ=${TZ}
+    volumes:
+      - ${APPFOLDER}/loops:/config

@@ -1,0 +1,12 @@
+version: "3"
+services:
+  novu:
+    image: ghcr.io/novuhq/novu:latest
+    container_name: novu
+    restart: unless-stopped
+    environment:
+      - PUID=${PUID}
+      - PGID=${PGID}
+      - TZ=${TZ}
+    volumes:
+      - ${APPFOLDER}/novu:/config

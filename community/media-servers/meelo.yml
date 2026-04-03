@@ -1,0 +1,14 @@
+version: "3"
+services:
+  meelo:
+    image: ghcr.io/zoriya/kyoo_transcoder:master
+    container_name: meelo
+    restart: unless-stopped
+    ports:
+      - 0:7700
+    environment:
+      - PUID=${PUID}
+      - PGID=${PGID}
+      - TZ=${TZ}
+    volumes:
+      - ${APPFOLDER}/meelo:/config

@@ -1,0 +1,16 @@
+version: "3"
+services:
+  portchecker:
+    image: ghcr.io/dsgnr/portcheckerio-web:latest
+    container_name: portchecker
+    restart: unless-stopped
+    ports:
+      - 8080:80
+      - 8000:8000
+      - 1:8000
+    environment:
+      - PUID=${PUID}
+      - PGID=${PGID}
+      - TZ=${TZ}
+    volumes:
+      - ${APPFOLDER}/portchecker:/config

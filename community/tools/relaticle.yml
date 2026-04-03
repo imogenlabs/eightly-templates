@@ -1,0 +1,12 @@
+version: "3"
+services:
+  relaticle:
+    image: ghcr.io/relaticle/relaticle:latest
+    container_name: relaticle
+    restart: unless-stopped
+    environment:
+      - PUID=${PUID}
+      - PGID=${PGID}
+      - TZ=${TZ}
+    volumes:
+      - ${APPFOLDER}/relaticle:/config

@@ -1,0 +1,12 @@
+version: "3"
+services:
+  moocup:
+    image: ghcr.io/jellydeck/moocup:latest
+    container_name: moocup
+    restart: unless-stopped
+    environment:
+      - PUID=${PUID}
+      - PGID=${PGID}
+      - TZ=${TZ}
+    volumes:
+      - ${APPFOLDER}/moocup:/config

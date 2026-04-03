@@ -1,0 +1,12 @@
+version: "3"
+services:
+  odoo:
+    image: ghcr.io/odoo/odoo:latest
+    container_name: odoo
+    restart: unless-stopped
+    environment:
+      - PUID=${PUID}
+      - PGID=${PGID}
+      - TZ=${TZ}
+    volumes:
+      - ${APPFOLDER}/odoo:/config

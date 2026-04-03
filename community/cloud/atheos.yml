@@ -1,0 +1,12 @@
+version: "3"
+services:
+  atheos:
+    image: ghcr.io/atheos/atheos:latest
+    container_name: atheos
+    restart: unless-stopped
+    environment:
+      - PUID=${PUID}
+      - PGID=${PGID}
+      - TZ=${TZ}
+    volumes:
+      - ${APPFOLDER}/atheos:/config

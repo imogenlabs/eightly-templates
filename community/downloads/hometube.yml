@@ -1,0 +1,12 @@
+version: "3"
+services:
+  hometube:
+    image: ghcr.io/egalitarianmonkey/hometube:latest
+    container_name: hometube
+    restart: unless-stopped
+    environment:
+      - PUID=${PUID}
+      - PGID=${PGID}
+      - TZ=${TZ}
+    volumes:
+      - ${APPFOLDER}/hometube:/config

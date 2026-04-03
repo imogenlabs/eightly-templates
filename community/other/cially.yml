@@ -1,0 +1,16 @@
+version: "3"
+services:
+  cially:
+    image: ghcr.io/cially/cially-bot:latest
+    container_name: cially
+    restart: unless-stopped
+    ports:
+      - 3001:3001
+      - 3000:3000
+      - 8090:8090
+    environment:
+      - PUID=${PUID}
+      - PGID=${PGID}
+      - TZ=${TZ}
+    volumes:
+      - ${APPFOLDER}/cially:/config

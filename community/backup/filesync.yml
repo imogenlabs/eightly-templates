@@ -1,0 +1,12 @@
+version: "3"
+services:
+  filesync:
+    image: ghcr.io/polius/filesync:latest
+    container_name: filesync
+    restart: unless-stopped
+    environment:
+      - PUID=${PUID}
+      - PGID=${PGID}
+      - TZ=${TZ}
+    volumes:
+      - ${APPFOLDER}/filesync:/config

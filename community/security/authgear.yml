@@ -1,0 +1,16 @@
+version: "3"
+services:
+  authgear:
+    image: edoburu/pgbouncer:v1.24.1-p1
+    container_name: authgear
+    restart: unless-stopped
+    ports:
+      - 6432:5432
+      - 5432:5432
+      - 6379:6379
+    environment:
+      - PUID=${PUID}
+      - PGID=${PGID}
+      - TZ=${TZ}
+    volumes:
+      - ${APPFOLDER}/authgear:/config

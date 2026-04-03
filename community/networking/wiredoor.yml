@@ -1,0 +1,12 @@
+version: "3"
+services:
+  wiredoor:
+    image: ghcr.io/wiredoor/wiredoor:latest
+    container_name: wiredoor
+    restart: unless-stopped
+    environment:
+      - PUID=${PUID}
+      - PGID=${PGID}
+      - TZ=${TZ}
+    volumes:
+      - ${APPFOLDER}/wiredoor:/config

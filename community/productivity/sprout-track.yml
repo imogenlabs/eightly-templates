@@ -1,0 +1,12 @@
+version: "3"
+services:
+  sprout-track:
+    image: sprouttrack/sprout-track:latest
+    container_name: sprout-track
+    restart: unless-stopped
+    environment:
+      - PUID=${PUID}
+      - PGID=${PGID}
+      - TZ=${TZ}
+    volumes:
+      - ${APPFOLDER}/sprout-track:/config

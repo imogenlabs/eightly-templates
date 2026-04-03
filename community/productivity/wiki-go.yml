@@ -1,0 +1,12 @@
+version: "3"
+services:
+  wiki-go:
+    image: ghcr.io/leomoon-studios/wiki-go:latest
+    container_name: wiki-go
+    restart: unless-stopped
+    environment:
+      - PUID=${PUID}
+      - PGID=${PGID}
+      - TZ=${TZ}
+    volumes:
+      - ${APPFOLDER}/wiki-go:/config

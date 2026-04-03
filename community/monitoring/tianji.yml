@@ -1,0 +1,14 @@
+version: "3"
+services:
+  tianji:
+    image: moonrailgun/tianji
+    container_name: tianji
+    restart: unless-stopped
+    ports:
+      - 12345:12345
+    environment:
+      - PUID=${PUID}
+      - PGID=${PGID}
+      - TZ=${TZ}
+    volumes:
+      - ${APPFOLDER}/tianji:/config

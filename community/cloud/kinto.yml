@@ -1,0 +1,14 @@
+version: "3"
+services:
+  kinto:
+    image: postgres:14
+    container_name: kinto
+    restart: unless-stopped
+    ports:
+      - 8888:8888
+    environment:
+      - PUID=${PUID}
+      - PGID=${PGID}
+      - TZ=${TZ}
+    volumes:
+      - ${APPFOLDER}/kinto:/config

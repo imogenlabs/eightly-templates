@@ -1,0 +1,12 @@
+version: "3"
+services:
+  sticky:
+    image: ghcr.io/hamzasaleem2/sticky:latest
+    container_name: sticky
+    restart: unless-stopped
+    environment:
+      - PUID=${PUID}
+      - PGID=${PGID}
+      - TZ=${TZ}
+    volumes:
+      - ${APPFOLDER}/sticky:/config

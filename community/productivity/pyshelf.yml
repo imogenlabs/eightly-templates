@@ -1,0 +1,12 @@
+version: "3"
+services:
+  pyshelf:
+    image: ghcr.io/th3r00t/pyshelf:latest
+    container_name: pyshelf
+    restart: unless-stopped
+    environment:
+      - PUID=${PUID}
+      - PGID=${PGID}
+      - TZ=${TZ}
+    volumes:
+      - ${APPFOLDER}/pyshelf:/config

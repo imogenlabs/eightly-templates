@@ -1,0 +1,12 @@
+version: "3"
+services:
+  stormkit:
+    image: ghcr.io/stormkit-io/app-stormkit-io:latest
+    container_name: stormkit
+    restart: unless-stopped
+    environment:
+      - PUID=${PUID}
+      - PGID=${PGID}
+      - TZ=${TZ}
+    volumes:
+      - ${APPFOLDER}/stormkit:/config

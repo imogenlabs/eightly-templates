@@ -1,0 +1,16 @@
+version: "3"
+services:
+  photofield:
+    image: photofield
+    container_name: photofield
+    restart: unless-stopped
+    ports:
+      - 8080:8080
+      - 9090:9090
+      - 4040:4040
+    environment:
+      - PUID=${PUID}
+      - PGID=${PGID}
+      - TZ=${TZ}
+    volumes:
+      - ${APPFOLDER}/photofield:/config

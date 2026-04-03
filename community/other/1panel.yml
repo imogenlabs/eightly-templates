@@ -1,0 +1,12 @@
+version: "3"
+services:
+  1panel:
+    image: ghcr.io/1panel-dev/1panel:latest
+    container_name: 1panel
+    restart: unless-stopped
+    environment:
+      - PUID=${PUID}
+      - PGID=${PGID}
+      - TZ=${TZ}
+    volumes:
+      - ${APPFOLDER}/1panel:/config

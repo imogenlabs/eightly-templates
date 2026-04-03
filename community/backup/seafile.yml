@@ -1,0 +1,12 @@
+version: "3"
+services:
+  seafile:
+    image: ghcr.io/haiwen/seafile:latest
+    container_name: seafile
+    restart: unless-stopped
+    environment:
+      - PUID=${PUID}
+      - PGID=${PGID}
+      - TZ=${TZ}
+    volumes:
+      - ${APPFOLDER}/seafile:/config

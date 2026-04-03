@@ -1,0 +1,15 @@
+version: "3"
+services:
+  revel:
+    image: axllent/mailpit:latest
+    container_name: revel
+    restart: unless-stopped
+    ports:
+      - 1:1025
+      - 1:8025
+    environment:
+      - PUID=${PUID}
+      - PGID=${PGID}
+      - TZ=${TZ}
+    volumes:
+      - ${APPFOLDER}/revel:/config

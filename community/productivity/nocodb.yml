@@ -1,0 +1,12 @@
+version: "3"
+services:
+  nocodb:
+    image: ghcr.io/nocodb/nocodb:latest
+    container_name: nocodb
+    restart: unless-stopped
+    environment:
+      - PUID=${PUID}
+      - PGID=${PGID}
+      - TZ=${TZ}
+    volumes:
+      - ${APPFOLDER}/nocodb:/config

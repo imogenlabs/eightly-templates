@@ -1,0 +1,12 @@
+version: "3"
+services:
+  pyload:
+    image: ghcr.io/pyload/pyload:latest
+    container_name: pyload
+    restart: unless-stopped
+    environment:
+      - PUID=${PUID}
+      - PGID=${PGID}
+      - TZ=${TZ}
+    volumes:
+      - ${APPFOLDER}/pyload:/config

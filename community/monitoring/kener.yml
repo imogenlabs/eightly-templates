@@ -1,0 +1,14 @@
+version: "3"
+services:
+  kener:
+    image: redis:7-alpine
+    container_name: kener
+    restart: unless-stopped
+    ports:
+      - 3000:3000
+    environment:
+      - PUID=${PUID}
+      - PGID=${PGID}
+      - TZ=${TZ}
+    volumes:
+      - ${APPFOLDER}/kener:/config

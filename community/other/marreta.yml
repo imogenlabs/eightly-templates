@@ -1,0 +1,16 @@
+version: "3"
+services:
+  marreta:
+    image: ghcr.io/manualdousuario/marreta:latest
+    container_name: marreta
+    restart: unless-stopped
+    ports:
+      - 80:80
+      - 4442:4442
+      - 4443:4443
+    environment:
+      - PUID=${PUID}
+      - PGID=${PGID}
+      - TZ=${TZ}
+    volumes:
+      - ${APPFOLDER}/marreta:/config

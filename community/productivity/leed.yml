@@ -1,0 +1,12 @@
+version: "3"
+services:
+  leed:
+    image: ghcr.io/leedrss/leed:latest
+    container_name: leed
+    restart: unless-stopped
+    environment:
+      - PUID=${PUID}
+      - PGID=${PGID}
+      - TZ=${TZ}
+    volumes:
+      - ${APPFOLDER}/leed:/config

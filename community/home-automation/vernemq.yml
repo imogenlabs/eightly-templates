@@ -1,0 +1,16 @@
+version: "3"
+services:
+  vernemq:
+    image: postgres
+    container_name: vernemq
+    restart: unless-stopped
+    ports:
+      - 5432:5432
+      - 3306:3306
+      - 11211:11211
+    environment:
+      - PUID=${PUID}
+      - PGID=${PGID}
+      - TZ=${TZ}
+    volumes:
+      - ${APPFOLDER}/vernemq:/config

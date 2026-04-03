@@ -1,0 +1,12 @@
+version: "3"
+services:
+  spacebar:
+    image: ghcr.io/spacebarchat/spacebarchat:latest
+    container_name: spacebar
+    restart: unless-stopped
+    environment:
+      - PUID=${PUID}
+      - PGID=${PGID}
+      - TZ=${TZ}
+    volumes:
+      - ${APPFOLDER}/spacebar:/config

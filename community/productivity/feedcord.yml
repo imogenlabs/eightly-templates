@@ -1,0 +1,12 @@
+version: "3"
+services:
+  feedcord:
+    image: ghcr.io/qolors/feedcord:latest
+    container_name: feedcord
+    restart: unless-stopped
+    environment:
+      - PUID=${PUID}
+      - PGID=${PGID}
+      - TZ=${TZ}
+    volumes:
+      - ${APPFOLDER}/feedcord:/config

@@ -1,0 +1,14 @@
+version: "3"
+services:
+  budget-board:
+    image: ghcr.io/teelur/budget-board/server:v3
+    container_name: budget-board
+    restart: unless-stopped
+    ports:
+      - 6252:5432
+    environment:
+      - PUID=${PUID}
+      - PGID=${PGID}
+      - TZ=${TZ}
+    volumes:
+      - ${APPFOLDER}/budget-board:/config

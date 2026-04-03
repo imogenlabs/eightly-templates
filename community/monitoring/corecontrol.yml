@@ -1,0 +1,12 @@
+version: "3"
+services:
+  corecontrol:
+    image: ghcr.io/crocofied/coreobs:latest
+    container_name: corecontrol
+    restart: unless-stopped
+    environment:
+      - PUID=${PUID}
+      - PGID=${PGID}
+      - TZ=${TZ}
+    volumes:
+      - ${APPFOLDER}/corecontrol:/config

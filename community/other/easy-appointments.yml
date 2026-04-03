@@ -1,0 +1,16 @@
+version: "3"
+services:
+  easy-appointments:
+    image: nginx:1.23.3-alpine
+    container_name: easy-appointments
+    restart: unless-stopped
+    ports:
+      - 80:80
+      - 3306:3306
+      - 8080:80
+    environment:
+      - PUID=${PUID}
+      - PGID=${PGID}
+      - TZ=${TZ}
+    volumes:
+      - ${APPFOLDER}/easy-appointments:/config

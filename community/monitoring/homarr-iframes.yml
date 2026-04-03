@@ -1,0 +1,15 @@
+version: "3"
+services:
+  homarr-iframes:
+    image: ghcr.io/diogovalentte/homarr-iframes:latest
+    container_name: homarr-iframes
+    restart: unless-stopped
+    ports:
+      - 1000:1000
+      - 8080:8080
+    environment:
+      - PUID=${PUID}
+      - PGID=${PGID}
+      - TZ=${TZ}
+    volumes:
+      - ${APPFOLDER}/homarr-iframes:/config

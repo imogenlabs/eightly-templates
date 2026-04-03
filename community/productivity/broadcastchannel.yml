@@ -1,0 +1,12 @@
+version: "3"
+services:
+  broadcastchannel:
+    image: ghcr.io/miantiao-me/broadcastchannel:latest
+    container_name: broadcastchannel
+    restart: unless-stopped
+    environment:
+      - PUID=${PUID}
+      - PGID=${PGID}
+      - TZ=${TZ}
+    volumes:
+      - ${APPFOLDER}/broadcastchannel:/config

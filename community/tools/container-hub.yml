@@ -1,0 +1,12 @@
+version: "3"
+services:
+  container-hub:
+    image: ghcr.io/eznix86/docker-registry-ui:latest
+    container_name: container-hub
+    restart: unless-stopped
+    environment:
+      - PUID=${PUID}
+      - PGID=${PGID}
+      - TZ=${TZ}
+    volumes:
+      - ${APPFOLDER}/container-hub:/config

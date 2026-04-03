@@ -1,0 +1,12 @@
+version: "3"
+services:
+  manage-my-damn-life:
+    image: ghcr.io/intri-in/manage-my-damn-life-nextjs:latest
+    container_name: manage-my-damn-life
+    restart: unless-stopped
+    environment:
+      - PUID=${PUID}
+      - PGID=${PGID}
+      - TZ=${TZ}
+    volumes:
+      - ${APPFOLDER}/manage-my-damn-life:/config

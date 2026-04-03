@@ -1,0 +1,12 @@
+version: "3"
+services:
+  openemr:
+    image: ghcr.io/openemr/openemr:latest
+    container_name: openemr
+    restart: unless-stopped
+    environment:
+      - PUID=${PUID}
+      - PGID=${PGID}
+      - TZ=${TZ}
+    volumes:
+      - ${APPFOLDER}/openemr:/config

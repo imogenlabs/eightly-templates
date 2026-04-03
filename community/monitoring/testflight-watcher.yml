@@ -1,0 +1,12 @@
+version: "3"
+services:
+  testflight-watcher:
+    image: ghcr.io/maximiliangt500/testflight-watcher:latest
+    container_name: testflight-watcher
+    restart: unless-stopped
+    environment:
+      - PUID=${PUID}
+      - PGID=${PGID}
+      - TZ=${TZ}
+    volumes:
+      - ${APPFOLDER}/testflight-watcher:/config

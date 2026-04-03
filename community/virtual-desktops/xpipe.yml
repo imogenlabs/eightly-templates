@@ -1,0 +1,12 @@
+version: "3"
+services:
+  xpipe:
+    image: ghcr.io/xpipe-io/xpipe:latest
+    container_name: xpipe
+    restart: unless-stopped
+    environment:
+      - PUID=${PUID}
+      - PGID=${PGID}
+      - TZ=${TZ}
+    volumes:
+      - ${APPFOLDER}/xpipe:/config

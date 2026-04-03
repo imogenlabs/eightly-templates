@@ -1,0 +1,14 @@
+version: "3"
+services:
+  apache-answer:
+    image: apache/answer
+    container_name: apache-answer
+    restart: unless-stopped
+    ports:
+      - 9080:80
+    environment:
+      - PUID=${PUID}
+      - PGID=${PGID}
+      - TZ=${TZ}
+    volumes:
+      - ${APPFOLDER}/apache-answer:/config

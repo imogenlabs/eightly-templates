@@ -1,0 +1,15 @@
+version: "3"
+services:
+  nodebb:
+    image: ghcr.io/nodebb/nodebb:latest
+    container_name: nodebb
+    restart: unless-stopped
+    ports:
+      - 4567:4567
+      - 27017:27017
+    environment:
+      - PUID=${PUID}
+      - PGID=${PGID}
+      - TZ=${TZ}
+    volumes:
+      - ${APPFOLDER}/nodebb:/config

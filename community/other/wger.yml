@@ -1,0 +1,12 @@
+version: "3"
+services:
+  wger:
+    image: ghcr.io/wger-project/wger:latest
+    container_name: wger
+    restart: unless-stopped
+    environment:
+      - PUID=${PUID}
+      - PGID=${PGID}
+      - TZ=${TZ}
+    volumes:
+      - ${APPFOLDER}/wger:/config

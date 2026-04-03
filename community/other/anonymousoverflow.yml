@@ -1,0 +1,12 @@
+version: "3"
+services:
+  anonymous-overflow:
+    image: ghcr.io/httpjamesm/anonymousoverflow:latest
+    container_name: anonymous-overflow
+    restart: unless-stopped
+    environment:
+      - PUID=${PUID}
+      - PGID=${PGID}
+      - TZ=${TZ}
+    volumes:
+      - ${APPFOLDER}/anonymous-overflow:/config

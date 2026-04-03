@@ -1,0 +1,12 @@
+version: "3"
+services:
+  guardian:
+    image: ghcr.io/hydroshieldmkii/guardian:latest
+    container_name: guardian
+    restart: unless-stopped
+    environment:
+      - PUID=${PUID}
+      - PGID=${PGID}
+      - TZ=${TZ}
+    volumes:
+      - ${APPFOLDER}/guardian:/config

@@ -1,0 +1,12 @@
+version: "3"
+services:
+  supabase:
+    image: ghcr.io/supabase/supabase:latest
+    container_name: supabase
+    restart: unless-stopped
+    environment:
+      - PUID=${PUID}
+      - PGID=${PGID}
+      - TZ=${TZ}
+    volumes:
+      - ${APPFOLDER}/supabase:/config

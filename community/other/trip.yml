@@ -1,0 +1,14 @@
+version: "3"
+services:
+  trip:
+    image: ghcr.io/itskovacs/trip:1
+    container_name: trip
+    restart: unless-stopped
+    ports:
+      - 1:8080
+    environment:
+      - PUID=${PUID}
+      - PGID=${PGID}
+      - TZ=${TZ}
+    volumes:
+      - ${APPFOLDER}/trip:/config

@@ -1,0 +1,16 @@
+version: "3"
+services:
+  url-to-png:
+    image: jasonraimondi/url-to-png
+    container_name: url-to-png
+    restart: unless-stopped
+    ports:
+      - 3089:3089
+      - 5984:5984
+      - 9000:9000
+    environment:
+      - PUID=${PUID}
+      - PGID=${PGID}
+      - TZ=${TZ}
+    volumes:
+      - ${APPFOLDER}/url-to-png:/config

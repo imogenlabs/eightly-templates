@@ -1,0 +1,12 @@
+version: "3"
+services:
+  gaseous:
+    image: ghcr.io/gaseous-project/gaseous-server:latest
+    container_name: gaseous
+    restart: unless-stopped
+    environment:
+      - PUID=${PUID}
+      - PGID=${PGID}
+      - TZ=${TZ}
+    volumes:
+      - ${APPFOLDER}/gaseous:/config

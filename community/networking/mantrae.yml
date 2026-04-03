@@ -1,0 +1,16 @@
+version: "3"
+services:
+  mantrae:
+    image: ghcr.io/mizuchilabs/mantrae:latest
+    container_name: mantrae
+    restart: unless-stopped
+    ports:
+      - 3000:3000
+      - 80:80
+      - 443:443
+    environment:
+      - PUID=${PUID}
+      - PGID=${PGID}
+      - TZ=${TZ}
+    volumes:
+      - ${APPFOLDER}/mantrae:/config

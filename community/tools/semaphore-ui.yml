@@ -1,0 +1,12 @@
+version: "3"
+services:
+  semaphore-ui:
+    image: ghcr.io/semaphoreui/semaphore:latest
+    container_name: semaphore-ui
+    restart: unless-stopped
+    environment:
+      - PUID=${PUID}
+      - PGID=${PGID}
+      - TZ=${TZ}
+    volumes:
+      - ${APPFOLDER}/semaphore-ui:/config

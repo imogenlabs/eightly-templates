@@ -1,0 +1,12 @@
+version: "3"
+services:
+  appflowy:
+    image: ghcr.io/appflowy-io/appflowy:latest
+    container_name: appflowy
+    restart: unless-stopped
+    environment:
+      - PUID=${PUID}
+      - PGID=${PGID}
+      - TZ=${TZ}
+    volumes:
+      - ${APPFOLDER}/appflowy:/config

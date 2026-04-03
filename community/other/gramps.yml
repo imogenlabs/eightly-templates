@@ -1,0 +1,12 @@
+version: "3"
+services:
+  gramps:
+    image: ghcr.io/gramps-project/gramps:latest
+    container_name: gramps
+    restart: unless-stopped
+    environment:
+      - PUID=${PUID}
+      - PGID=${PGID}
+      - TZ=${TZ}
+    volumes:
+      - ${APPFOLDER}/gramps:/config

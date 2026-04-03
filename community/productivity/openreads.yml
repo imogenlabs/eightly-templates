@@ -1,0 +1,12 @@
+version: "3"
+services:
+  openreads:
+    image: ghcr.io/mateusz-bak/openreads:latest
+    container_name: openreads
+    restart: unless-stopped
+    environment:
+      - PUID=${PUID}
+      - PGID=${PGID}
+      - TZ=${TZ}
+    volumes:
+      - ${APPFOLDER}/openreads:/config

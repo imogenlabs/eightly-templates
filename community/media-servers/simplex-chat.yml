@@ -1,0 +1,12 @@
+version: "3"
+services:
+  simplex-chat:
+    image: ghcr.io/simplex-chat/simplex-chat:latest
+    container_name: simplex-chat
+    restart: unless-stopped
+    environment:
+      - PUID=${PUID}
+      - PGID=${PGID}
+      - TZ=${TZ}
+    volumes:
+      - ${APPFOLDER}/simplex-chat:/config

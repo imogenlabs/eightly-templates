@@ -1,0 +1,12 @@
+version: "3"
+services:
+  git-sync:
+    image: ghcr.io/akashrajpurohit/git-sync:latest
+    container_name: git-sync
+    restart: unless-stopped
+    environment:
+      - PUID=${PUID}
+      - PGID=${PGID}
+      - TZ=${TZ}
+    volumes:
+      - ${APPFOLDER}/git-sync:/config

@@ -1,0 +1,12 @@
+version: "3"
+services:
+  sink:
+    image: ghcr.io/miantiao-me/sink:latest
+    container_name: sink
+    restart: unless-stopped
+    environment:
+      - PUID=${PUID}
+      - PGID=${PGID}
+      - TZ=${TZ}
+    volumes:
+      - ${APPFOLDER}/sink:/config

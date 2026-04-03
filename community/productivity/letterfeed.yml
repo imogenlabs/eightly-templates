@@ -1,0 +1,14 @@
+version: "3"
+services:
+  letterfeed:
+    image: ghcr.io/leonmuscoden/letterfeed-backend:latest
+    container_name: letterfeed
+    restart: unless-stopped
+    ports:
+      - 3000:3000
+    environment:
+      - PUID=${PUID}
+      - PGID=${PGID}
+      - TZ=${TZ}
+    volumes:
+      - ${APPFOLDER}/letterfeed:/config

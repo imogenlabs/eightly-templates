@@ -1,0 +1,16 @@
+version: "3"
+services:
+  quickwit:
+    image: localstack/localstack:${LOCALSTACK_VERSION:-3.5.0}
+    container_name: quickwit
+    restart: unless-stopped
+    ports:
+      - 4566:4566
+      - 4571:4571
+      - 8080:8080
+    environment:
+      - PUID=${PUID}
+      - PGID=${PGID}
+      - TZ=${TZ}
+    volumes:
+      - ${APPFOLDER}/quickwit:/config

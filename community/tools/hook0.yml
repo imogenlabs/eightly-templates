@@ -1,0 +1,16 @@
+version: "3"
+services:
+  hook0:
+    image: postgres:18
+    container_name: hook0
+    restart: unless-stopped
+    ports:
+      - 5432:5432
+      - 8025:8025
+      - 1025:1025
+    environment:
+      - PUID=${PUID}
+      - PGID=${PGID}
+      - TZ=${TZ}
+    volumes:
+      - ${APPFOLDER}/hook0:/config

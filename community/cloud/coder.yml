@@ -1,0 +1,16 @@
+version: "3"
+services:
+  coder:
+    image: ${CODER_REPO:-ghcr.io/coder/coder}:${CODER_VERSION:-latest}
+    container_name: coder
+    restart: unless-stopped
+    ports:
+      - 7080:7080
+      - 0:7080
+      - 5432:5432
+    environment:
+      - PUID=${PUID}
+      - PGID=${PGID}
+      - TZ=${TZ}
+    volumes:
+      - ${APPFOLDER}/coder:/config

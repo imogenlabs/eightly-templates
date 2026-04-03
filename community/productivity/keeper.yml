@@ -1,0 +1,16 @@
+version: "3"
+services:
+  keeper:
+    image: postgres:17
+    container_name: keeper
+    restart: unless-stopped
+    ports:
+      - 5432:5432
+      - 6379:6379
+      - 443:443
+    environment:
+      - PUID=${PUID}
+      - PGID=${PGID}
+      - TZ=${TZ}
+    volumes:
+      - ${APPFOLDER}/keeper:/config

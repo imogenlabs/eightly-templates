@@ -1,0 +1,12 @@
+version: "3"
+services:
+  polaris:
+    image: ghcr.io/agersant/polaris:latest
+    container_name: polaris
+    restart: unless-stopped
+    environment:
+      - PUID=${PUID}
+      - PGID=${PGID}
+      - TZ=${TZ}
+    volumes:
+      - ${APPFOLDER}/polaris:/config

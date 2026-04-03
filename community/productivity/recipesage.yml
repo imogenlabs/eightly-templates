@@ -1,0 +1,16 @@
+version: "3"
+services:
+  recipesage:
+    image: nginx
+    container_name: recipesage
+    restart: unless-stopped
+    ports:
+      - 80:80
+      - 8100:8100
+      - 5432:5432
+    environment:
+      - PUID=${PUID}
+      - PGID=${PGID}
+      - TZ=${TZ}
+    volumes:
+      - ${APPFOLDER}/recipesage:/config

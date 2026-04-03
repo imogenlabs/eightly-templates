@@ -1,0 +1,12 @@
+version: "3"
+services:
+  docspell:
+    image: ghcr.io/eikek/docspell:latest
+    container_name: docspell
+    restart: unless-stopped
+    environment:
+      - PUID=${PUID}
+      - PGID=${PGID}
+      - TZ=${TZ}
+    volumes:
+      - ${APPFOLDER}/docspell:/config

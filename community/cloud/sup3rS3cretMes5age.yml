@@ -1,0 +1,12 @@
+version: "3"
+services:
+  sup3r-s3cret-mes5age:
+    image: ghcr.io/algolia/sup3rs3cretmes5age:latest
+    container_name: sup3r-s3cret-mes5age
+    restart: unless-stopped
+    environment:
+      - PUID=${PUID}
+      - PGID=${PGID}
+      - TZ=${TZ}
+    volumes:
+      - ${APPFOLDER}/sup3r-s3cret-mes5age:/config

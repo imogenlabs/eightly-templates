@@ -1,0 +1,15 @@
+version: "3"
+services:
+  chiyogami:
+    image: ghcr.io/rhee876527/chiyogami
+    container_name: chiyogami
+    restart: unless-stopped
+    ports:
+      - 1000:1000
+      - 1:8000
+    environment:
+      - PUID=${PUID}
+      - PGID=${PGID}
+      - TZ=${TZ}
+    volumes:
+      - ${APPFOLDER}/chiyogami:/config

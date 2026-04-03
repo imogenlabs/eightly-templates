@@ -1,0 +1,16 @@
+version: "3"
+services:
+  fider:
+    image: mailhog/mailhog:latest
+    container_name: fider
+    restart: unless-stopped
+    ports:
+      - 8025:8025
+      - 1025:1025
+      - 5555:5432
+    environment:
+      - PUID=${PUID}
+      - PGID=${PGID}
+      - TZ=${TZ}
+    volumes:
+      - ${APPFOLDER}/fider:/config

@@ -1,0 +1,14 @@
+version: "3"
+services:
+  teemii:
+    image: dokkaner/teemii-frontend:latest
+    container_name: teemii
+    restart: unless-stopped
+    ports:
+      - 8080:80
+    environment:
+      - PUID=${PUID}
+      - PGID=${PGID}
+      - TZ=${TZ}
+    volumes:
+      - ${APPFOLDER}/teemii:/config

@@ -1,0 +1,12 @@
+version: "3"
+services:
+  replex:
+    image: ghcr.io/lostb1t/replex:latest
+    container_name: replex
+    restart: unless-stopped
+    environment:
+      - PUID=${PUID}
+      - PGID=${PGID}
+      - TZ=${TZ}
+    volumes:
+      - ${APPFOLDER}/replex:/config

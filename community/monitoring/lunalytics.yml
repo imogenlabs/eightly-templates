@@ -1,0 +1,12 @@
+version: "3"
+services:
+  lunalytics:
+    image: ghcr.io/ksjaay/lunalytics:latest
+    container_name: lunalytics
+    restart: unless-stopped
+    environment:
+      - PUID=${PUID}
+      - PGID=${PGID}
+      - TZ=${TZ}
+    volumes:
+      - ${APPFOLDER}/lunalytics:/config

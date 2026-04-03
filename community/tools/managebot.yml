@@ -1,0 +1,12 @@
+version: "3"
+services:
+  managebot:
+    image: ghcr.io/xdfnleaks/managebot:main
+    container_name: managebot
+    restart: unless-stopped
+    environment:
+      - PUID=${PUID}
+      - PGID=${PGID}
+      - TZ=${TZ}
+    volumes:
+      - ${APPFOLDER}/managebot:/config

@@ -1,0 +1,15 @@
+version: "3"
+services:
+  scanopy:
+    image: ghcr.io/scanopy/scanopy/daemon:latest
+    container_name: scanopy
+    restart: unless-stopped
+    ports:
+      - 1:60072
+      - 60072:60072
+    environment:
+      - PUID=${PUID}
+      - PGID=${PGID}
+      - TZ=${TZ}
+    volumes:
+      - ${APPFOLDER}/scanopy:/config

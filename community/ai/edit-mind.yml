@@ -1,0 +1,12 @@
+version: "3"
+services:
+  edit-mind:
+    image: ghcr.io/iliashad/edit-mind-background-jobs:latest
+    container_name: edit-mind
+    restart: unless-stopped
+    environment:
+      - PUID=${PUID}
+      - PGID=${PGID}
+      - TZ=${TZ}
+    volumes:
+      - ${APPFOLDER}/edit-mind:/config

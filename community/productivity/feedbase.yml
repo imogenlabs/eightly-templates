@@ -1,0 +1,12 @@
+version: "3"
+services:
+  feedbase:
+    image: ghcr.io/chroxify/feedbase:latest
+    container_name: feedbase
+    restart: unless-stopped
+    environment:
+      - PUID=${PUID}
+      - PGID=${PGID}
+      - TZ=${TZ}
+    volumes:
+      - ${APPFOLDER}/feedbase:/config

@@ -1,0 +1,14 @@
+version: "3"
+services:
+  subscription-manager:
+    image: dh1011/subscription-manager:latest
+    container_name: subscription-manager
+    restart: unless-stopped
+    ports:
+      - 3000:3000
+    environment:
+      - PUID=${PUID}
+      - PGID=${PGID}
+      - TZ=${TZ}
+    volumes:
+      - ${APPFOLDER}/subscription-manager:/config

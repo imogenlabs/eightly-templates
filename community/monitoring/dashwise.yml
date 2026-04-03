@@ -1,0 +1,16 @@
+version: "3"
+services:
+  dashwise:
+    image: andreasmolnardev/dashwise:stable
+    container_name: dashwise
+    restart: unless-stopped
+    ports:
+      - 3016:3000
+      - 8092:8090
+      - 3001:3001
+    environment:
+      - PUID=${PUID}
+      - PGID=${PGID}
+      - TZ=${TZ}
+    volumes:
+      - ${APPFOLDER}/dashwise:/config

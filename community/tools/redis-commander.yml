@@ -1,0 +1,14 @@
+version: "3"
+services:
+  redis-commander:
+    image: redis
+    container_name: redis-commander
+    restart: unless-stopped
+    ports:
+      - 8081:8081
+    environment:
+      - PUID=${PUID}
+      - PGID=${PGID}
+      - TZ=${TZ}
+    volumes:
+      - ${APPFOLDER}/redis-commander:/config

@@ -1,0 +1,12 @@
+version: "3"
+services:
+  goaway:
+    image: pommee/goaway:latest
+    container_name: goaway
+    restart: unless-stopped
+    environment:
+      - PUID=${PUID}
+      - PGID=${PGID}
+      - TZ=${TZ}
+    volumes:
+      - ${APPFOLDER}/goaway:/config

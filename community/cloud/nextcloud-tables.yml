@@ -1,0 +1,12 @@
+version: "3"
+services:
+  nextcloud-tables:
+    image: ghcr.io/nextcloud/tables:latest
+    container_name: nextcloud-tables
+    restart: unless-stopped
+    environment:
+      - PUID=${PUID}
+      - PGID=${PGID}
+      - TZ=${TZ}
+    volumes:
+      - ${APPFOLDER}/nextcloud-tables:/config

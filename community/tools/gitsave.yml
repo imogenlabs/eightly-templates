@@ -1,0 +1,12 @@
+version: "3"
+services:
+  gitsave:
+    image: ghcr.io/timwitzdam/gitsave:latest
+    container_name: gitsave
+    restart: unless-stopped
+    environment:
+      - PUID=${PUID}
+      - PGID=${PGID}
+      - TZ=${TZ}
+    volumes:
+      - ${APPFOLDER}/gitsave:/config

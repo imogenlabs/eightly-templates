@@ -1,0 +1,12 @@
+version: "3"
+services:
+  heyform:
+    image: ghcr.io/heyform/heyform:latest
+    container_name: heyform
+    restart: unless-stopped
+    environment:
+      - PUID=${PUID}
+      - PGID=${PGID}
+      - TZ=${TZ}
+    volumes:
+      - ${APPFOLDER}/heyform:/config

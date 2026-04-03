@@ -1,0 +1,12 @@
+version: "3"
+services:
+  lightweight-music-server:
+    image: ghcr.io/epoupon/lms:latest
+    container_name: lightweight-music-server
+    restart: unless-stopped
+    environment:
+      - PUID=${PUID}
+      - PGID=${PGID}
+      - TZ=${TZ}
+    volumes:
+      - ${APPFOLDER}/lightweight-music-server:/config

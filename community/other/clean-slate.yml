@@ -1,0 +1,12 @@
+version: "3"
+services:
+  clean-slate:
+    image: postgres:15
+    container_name: clean-slate
+    restart: unless-stopped
+    environment:
+      - PUID=${PUID}
+      - PGID=${PGID}
+      - TZ=${TZ}
+    volumes:
+      - ${APPFOLDER}/clean-slate:/config

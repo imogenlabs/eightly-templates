@@ -1,0 +1,12 @@
+version: "3"
+services:
+  ideon:
+    image: ghcr.io/3xpyth0n/ideon:latest
+    container_name: ideon
+    restart: unless-stopped
+    environment:
+      - PUID=${PUID}
+      - PGID=${PGID}
+      - TZ=${TZ}
+    volumes:
+      - ${APPFOLDER}/ideon:/config

@@ -1,0 +1,16 @@
+version: "3"
+services:
+  opensign:
+    image: opensign/opensignserver:main
+    container_name: opensign
+    restart: unless-stopped
+    ports:
+      - 8080:8080
+      - 27018:27017
+      - 3000:3000
+    environment:
+      - PUID=${PUID}
+      - PGID=${PGID}
+      - TZ=${TZ}
+    volumes:
+      - ${APPFOLDER}/opensign:/config

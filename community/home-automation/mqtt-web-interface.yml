@@ -1,0 +1,16 @@
+version: "3"
+services:
+  mqtt-web-interface:
+    image: eclipse-mosquitto:latest
+    container_name: mqtt-web-interface
+    restart: unless-stopped
+    ports:
+      - 1883:1883
+      - 9002:9001
+      - 1884:1883
+    environment:
+      - PUID=${PUID}
+      - PGID=${PGID}
+      - TZ=${TZ}
+    volumes:
+      - ${APPFOLDER}/mqtt-web-interface:/config

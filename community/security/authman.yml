@@ -1,0 +1,12 @@
+version: "3"
+services:
+  authman:
+    image: ghcr.io/simular/authman-server:latest
+    container_name: authman
+    restart: unless-stopped
+    environment:
+      - PUID=${PUID}
+      - PGID=${PGID}
+      - TZ=${TZ}
+    volumes:
+      - ${APPFOLDER}/authman:/config

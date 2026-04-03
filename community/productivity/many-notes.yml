@@ -1,0 +1,12 @@
+version: "3"
+services:
+  many-notes:
+    image: ghcr.io/brufdev/many-notes:latest
+    container_name: many-notes
+    restart: unless-stopped
+    environment:
+      - PUID=${PUID}
+      - PGID=${PGID}
+      - TZ=${TZ}
+    volumes:
+      - ${APPFOLDER}/many-notes:/config

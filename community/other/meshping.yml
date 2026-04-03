@@ -1,0 +1,12 @@
+version: "3"
+services:
+  meshping:
+    image: ghcr.io/svedrin/meshping:latest
+    container_name: meshping
+    restart: unless-stopped
+    environment:
+      - PUID=${PUID}
+      - PGID=${PGID}
+      - TZ=${TZ}
+    volumes:
+      - ${APPFOLDER}/meshping:/config

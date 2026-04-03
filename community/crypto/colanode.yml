@@ -1,0 +1,12 @@
+version: "3"
+services:
+  colanode:
+    image: ghcr.io/colanode/colanode:latest
+    container_name: colanode
+    restart: unless-stopped
+    environment:
+      - PUID=${PUID}
+      - PGID=${PGID}
+      - TZ=${TZ}
+    volumes:
+      - ${APPFOLDER}/colanode:/config

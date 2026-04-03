@@ -1,0 +1,12 @@
+version: "3"
+services:
+  drop:
+    image: ghcr.io/drop-oss/drop:latest
+    container_name: drop
+    restart: unless-stopped
+    environment:
+      - PUID=${PUID}
+      - PGID=${PGID}
+      - TZ=${TZ}
+    volumes:
+      - ${APPFOLDER}/drop:/config

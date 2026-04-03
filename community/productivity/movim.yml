@@ -1,0 +1,12 @@
+version: "3"
+services:
+  movim:
+    image: ghcr.io/movim/movim:latest
+    container_name: movim
+    restart: unless-stopped
+    environment:
+      - PUID=${PUID}
+      - PGID=${PGID}
+      - TZ=${TZ}
+    volumes:
+      - ${APPFOLDER}/movim:/config

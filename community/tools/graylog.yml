@@ -1,0 +1,12 @@
+version: "3"
+services:
+  graylog:
+    image: ghcr.io/graylog2/graylog2-server:latest
+    container_name: graylog
+    restart: unless-stopped
+    environment:
+      - PUID=${PUID}
+      - PGID=${PGID}
+      - TZ=${TZ}
+    volumes:
+      - ${APPFOLDER}/graylog:/config

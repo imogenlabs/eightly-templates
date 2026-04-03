@@ -1,0 +1,12 @@
+version: "3"
+services:
+  kanba:
+    image: ghcr.io/kanba-co/kanba:latest
+    container_name: kanba
+    restart: unless-stopped
+    environment:
+      - PUID=${PUID}
+      - PGID=${PGID}
+      - TZ=${TZ}
+    volumes:
+      - ${APPFOLDER}/kanba:/config

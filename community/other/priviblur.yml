@@ -1,0 +1,16 @@
+version: "3"
+services:
+  priviblur:
+    image: quay.io/syeopite/priviblur:latest
+    container_name: priviblur
+    restart: unless-stopped
+    ports:
+      - 1:8000
+      - 8000:8000
+      - 999:1000
+    environment:
+      - PUID=${PUID}
+      - PGID=${PGID}
+      - TZ=${TZ}
+    volumes:
+      - ${APPFOLDER}/priviblur:/config

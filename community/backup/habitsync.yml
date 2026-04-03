@@ -1,0 +1,16 @@
+version: "3"
+services:
+  habitsync:
+    image: ghcr.io/jofoerster/habitsync:latest
+    container_name: habitsync
+    restart: unless-stopped
+    ports:
+      - 6842:6842
+      - 6842:6842
+      - 6842:6842
+    environment:
+      - PUID=${PUID}
+      - PGID=${PGID}
+      - TZ=${TZ}
+    volumes:
+      - ${APPFOLDER}/habitsync:/config

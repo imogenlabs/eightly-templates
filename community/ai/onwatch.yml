@@ -1,0 +1,14 @@
+version: "3"
+services:
+  onwatch:
+    image: onwatch:latest
+    container_name: onwatch
+    restart: unless-stopped
+    ports:
+      - 65532:65532
+    environment:
+      - PUID=${PUID}
+      - PGID=${PGID}
+      - TZ=${TZ}
+    volumes:
+      - ${APPFOLDER}/onwatch:/config

@@ -1,0 +1,12 @@
+version: "3"
+services:
+  koel:
+    image: ghcr.io/koel/koel:latest
+    container_name: koel
+    restart: unless-stopped
+    environment:
+      - PUID=${PUID}
+      - PGID=${PGID}
+      - TZ=${TZ}
+    volumes:
+      - ${APPFOLDER}/koel:/config

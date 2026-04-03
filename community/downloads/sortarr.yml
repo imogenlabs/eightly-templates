@@ -1,0 +1,14 @@
+version: "3"
+services:
+  sortarr:
+    image: ghcr.io/jaredharper1/sortarr:latest
+    container_name: sortarr
+    restart: unless-stopped
+    ports:
+      - 9595:8787
+    environment:
+      - PUID=${PUID}
+      - PGID=${PGID}
+      - TZ=${TZ}
+    volumes:
+      - ${APPFOLDER}/sortarr:/config

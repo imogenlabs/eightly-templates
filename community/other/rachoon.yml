@@ -1,0 +1,14 @@
+version: "3"
+services:
+  rachoon:
+    image: ghcr.io/ad-on-is/rachoon
+    container_name: rachoon
+    restart: unless-stopped
+    ports:
+      - 8080:8080
+    environment:
+      - PUID=${PUID}
+      - PGID=${PGID}
+      - TZ=${TZ}
+    volumes:
+      - ${APPFOLDER}/rachoon:/config

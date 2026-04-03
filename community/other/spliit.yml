@@ -1,0 +1,14 @@
+version: "3"
+services:
+  spliit:
+    image: spliit:latest
+    container_name: spliit
+    restart: unless-stopped
+    ports:
+      - 3000:3000
+    environment:
+      - PUID=${PUID}
+      - PGID=${PGID}
+      - TZ=${TZ}
+    volumes:
+      - ${APPFOLDER}/spliit:/config

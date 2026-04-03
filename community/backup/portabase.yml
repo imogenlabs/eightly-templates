@@ -1,0 +1,16 @@
+version: "3"
+services:
+  portabase:
+    image: postgres:17-alpine
+    container_name: portabase
+    restart: unless-stopped
+    ports:
+      - 5433:5432
+      - 1080:8080
+      - 1000:1000
+    environment:
+      - PUID=${PUID}
+      - PGID=${PGID}
+      - TZ=${TZ}
+    volumes:
+      - ${APPFOLDER}/portabase:/config

@@ -1,0 +1,12 @@
+version: "3"
+services:
+  convoy:
+    image: ghcr.io/frain-dev/convoy:latest
+    container_name: convoy
+    restart: unless-stopped
+    environment:
+      - PUID=${PUID}
+      - PGID=${PGID}
+      - TZ=${TZ}
+    volumes:
+      - ${APPFOLDER}/convoy:/config

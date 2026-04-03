@@ -1,0 +1,12 @@
+version: "3"
+services:
+  oxker:
+    image: ghcr.io/mrjackwills/oxker:latest
+    container_name: oxker
+    restart: unless-stopped
+    environment:
+      - PUID=${PUID}
+      - PGID=${PGID}
+      - TZ=${TZ}
+    volumes:
+      - ${APPFOLDER}/oxker:/config

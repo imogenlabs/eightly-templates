@@ -1,0 +1,12 @@
+version: "3"
+services:
+  siyuan:
+    image: ghcr.io/siyuan-note/siyuan:latest
+    container_name: siyuan
+    restart: unless-stopped
+    environment:
+      - PUID=${PUID}
+      - PGID=${PGID}
+      - TZ=${TZ}
+    volumes:
+      - ${APPFOLDER}/siyuan:/config

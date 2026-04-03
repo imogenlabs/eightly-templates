@@ -1,0 +1,14 @@
+version: "3"
+services:
+  4ga-boards:
+    image: postgres:16-alpine
+    container_name: 4ga-boards
+    restart: unless-stopped
+    ports:
+      - 3000:1337
+    environment:
+      - PUID=${PUID}
+      - PGID=${PGID}
+      - TZ=${TZ}
+    volumes:
+      - ${APPFOLDER}/4ga-boards:/config

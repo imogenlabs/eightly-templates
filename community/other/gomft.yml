@@ -1,0 +1,12 @@
+version: "3"
+services:
+  gomft:
+    image: ghcr.io/starfleetcptn/gomft:latest
+    container_name: gomft
+    restart: unless-stopped
+    environment:
+      - PUID=${PUID}
+      - PGID=${PGID}
+      - TZ=${TZ}
+    volumes:
+      - ${APPFOLDER}/gomft:/config

@@ -1,0 +1,12 @@
+version: "3"
+services:
+  swing-music:
+    image: ghcr.io/swingmx/swingmusic:latest
+    container_name: swing-music
+    restart: unless-stopped
+    environment:
+      - PUID=${PUID}
+      - PGID=${PGID}
+      - TZ=${TZ}
+    volumes:
+      - ${APPFOLDER}/swing-music:/config

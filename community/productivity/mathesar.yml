@@ -1,0 +1,15 @@
+version: "3"
+services:
+  mathesar:
+    image: mathesar/mathesar:latest
+    container_name: mathesar
+    restart: unless-stopped
+    ports:
+      - 80:80
+      - 443:443
+    environment:
+      - PUID=${PUID}
+      - PGID=${PGID}
+      - TZ=${TZ}
+    volumes:
+      - ${APPFOLDER}/mathesar:/config

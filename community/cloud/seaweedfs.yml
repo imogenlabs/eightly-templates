@@ -1,0 +1,12 @@
+version: "3"
+services:
+  seaweedfs:
+    image: ghcr.io/seaweedfs/seaweedfs:latest
+    container_name: seaweedfs
+    restart: unless-stopped
+    environment:
+      - PUID=${PUID}
+      - PGID=${PGID}
+      - TZ=${TZ}
+    volumes:
+      - ${APPFOLDER}/seaweedfs:/config

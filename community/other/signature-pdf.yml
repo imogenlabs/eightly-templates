@@ -1,0 +1,12 @@
+version: "3"
+services:
+  signature-pdf:
+    image: ghcr.io/24eme/signaturepdf:latest
+    container_name: signature-pdf
+    restart: unless-stopped
+    environment:
+      - PUID=${PUID}
+      - PGID=${PGID}
+      - TZ=${TZ}
+    volumes:
+      - ${APPFOLDER}/signature-pdf:/config

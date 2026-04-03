@@ -1,0 +1,14 @@
+version: "3"
+services:
+  astuto:
+    image: postgres:14.5
+    container_name: astuto
+    restart: unless-stopped
+    ports:
+      - 3000:3000
+    environment:
+      - PUID=${PUID}
+      - PGID=${PGID}
+      - TZ=${TZ}
+    volumes:
+      - ${APPFOLDER}/astuto:/config

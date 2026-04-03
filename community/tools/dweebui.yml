@@ -1,0 +1,14 @@
+version: "3"
+services:
+  dweebui:
+    image: lllllllillllllillll/dweebui:v0.60
+    container_name: dweebui
+    restart: unless-stopped
+    ports:
+      - 8000:8000
+    environment:
+      - PUID=${PUID}
+      - PGID=${PGID}
+      - TZ=${TZ}
+    volumes:
+      - ${APPFOLDER}/dweebui:/config

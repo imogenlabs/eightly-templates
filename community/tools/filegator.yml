@@ -1,0 +1,14 @@
+version: "3"
+services:
+  filegator:
+    image: filegator:latest
+    container_name: filegator
+    restart: unless-stopped
+    ports:
+      - 8080:8080
+    environment:
+      - PUID=${PUID}
+      - PGID=${PGID}
+      - TZ=${TZ}
+    volumes:
+      - ${APPFOLDER}/filegator:/config

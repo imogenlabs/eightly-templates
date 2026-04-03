@@ -1,0 +1,12 @@
+version: "3"
+services:
+  pinkary:
+    image: sail-8.3/app
+    container_name: pinkary
+    restart: unless-stopped
+    environment:
+      - PUID=${PUID}
+      - PGID=${PGID}
+      - TZ=${TZ}
+    volumes:
+      - ${APPFOLDER}/pinkary:/config

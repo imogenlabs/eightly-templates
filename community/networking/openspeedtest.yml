@@ -1,0 +1,12 @@
+version: "3"
+services:
+  openspeedtest:
+    image: ghcr.io/openspeedtest/speed-test:latest
+    container_name: openspeedtest
+    restart: unless-stopped
+    environment:
+      - PUID=${PUID}
+      - PGID=${PGID}
+      - TZ=${TZ}
+    volumes:
+      - ${APPFOLDER}/openspeedtest:/config

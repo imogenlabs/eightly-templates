@@ -1,0 +1,12 @@
+version: "3"
+services:
+  nextcloud-mail:
+    image: ghcr.io/nextcloud/mail:latest
+    container_name: nextcloud-mail
+    restart: unless-stopped
+    environment:
+      - PUID=${PUID}
+      - PGID=${PGID}
+      - TZ=${TZ}
+    volumes:
+      - ${APPFOLDER}/nextcloud-mail:/config

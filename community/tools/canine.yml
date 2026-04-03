@@ -1,0 +1,16 @@
+version: "3"
+services:
+  canine:
+    image: postgres:16-bookworm@sha256:878977a5fe8d75ba7eab7610e4cf7e0c8626a683d89b3f9da965b8ceba952a09
+    container_name: canine
+    restart: unless-stopped
+    ports:
+      - 256:878977
+      - 5432:5432
+      - 3200:3200
+    environment:
+      - PUID=${PUID}
+      - PGID=${PGID}
+      - TZ=${TZ}
+    volumes:
+      - ${APPFOLDER}/canine:/config

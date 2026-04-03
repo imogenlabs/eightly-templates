@@ -1,0 +1,12 @@
+version: "3"
+services:
+  woocommerce:
+    image: ghcr.io/woocommerce/woocommerce:latest
+    container_name: woocommerce
+    restart: unless-stopped
+    environment:
+      - PUID=${PUID}
+      - PGID=${PGID}
+      - TZ=${TZ}
+    volumes:
+      - ${APPFOLDER}/woocommerce:/config

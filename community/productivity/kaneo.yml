@@ -1,0 +1,16 @@
+version: "3"
+services:
+  kaneo:
+    image: postgres:16-alpine
+    container_name: kaneo
+    restart: unless-stopped
+    ports:
+      - 5432:5432
+      - 1337:1337
+      - 5173:5173
+    environment:
+      - PUID=${PUID}
+      - PGID=${PGID}
+      - TZ=${TZ}
+    volumes:
+      - ${APPFOLDER}/kaneo:/config

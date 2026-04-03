@@ -1,0 +1,12 @@
+version: "3"
+services:
+  step-ca:
+    image: ghcr.io/smallstep/certificates:latest
+    container_name: step-ca
+    restart: unless-stopped
+    environment:
+      - PUID=${PUID}
+      - PGID=${PGID}
+      - TZ=${TZ}
+    volumes:
+      - ${APPFOLDER}/step-ca:/config

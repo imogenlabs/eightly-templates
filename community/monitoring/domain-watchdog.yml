@@ -1,0 +1,15 @@
+version: "3"
+services:
+  domain-watchdog:
+    image: maelgangloff/domain-watchdog:latest
+    container_name: domain-watchdog
+    restart: unless-stopped
+    ports:
+      - 1:8080
+      - 1:8086
+    environment:
+      - PUID=${PUID}
+      - PGID=${PGID}
+      - TZ=${TZ}
+    volumes:
+      - ${APPFOLDER}/domain-watchdog:/config

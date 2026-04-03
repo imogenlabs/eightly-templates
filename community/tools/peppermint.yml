@@ -1,0 +1,15 @@
+version: "3"
+services:
+  peppermint:
+    image: postgres:latest
+    container_name: peppermint
+    restart: unless-stopped
+    ports:
+      - 1000:3000
+      - 1001:5003
+    environment:
+      - PUID=${PUID}
+      - PGID=${PGID}
+      - TZ=${TZ}
+    volumes:
+      - ${APPFOLDER}/peppermint:/config

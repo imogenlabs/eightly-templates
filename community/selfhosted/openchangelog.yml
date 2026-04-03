@@ -1,0 +1,14 @@
+version: "3"
+services:
+  openchangelog:
+    image: ghcr.io/jonashiltl/openchangelog:0.7.1
+    container_name: openchangelog
+    restart: unless-stopped
+    ports:
+      - 6001:6001
+    environment:
+      - PUID=${PUID}
+      - PGID=${PGID}
+      - TZ=${TZ}
+    volumes:
+      - ${APPFOLDER}/openchangelog:/config

@@ -1,0 +1,12 @@
+version: "3"
+services:
+  nextcloud-notes:
+    image: ghcr.io/nextcloud/notes:latest
+    container_name: nextcloud-notes
+    restart: unless-stopped
+    environment:
+      - PUID=${PUID}
+      - PGID=${PGID}
+      - TZ=${TZ}
+    volumes:
+      - ${APPFOLDER}/nextcloud-notes:/config

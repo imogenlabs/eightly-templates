@@ -1,0 +1,15 @@
+version: "3"
+services:
+  mantium:
+    image: postgres:16-alpine
+    container_name: mantium
+    restart: unless-stopped
+    ports:
+      - 8080:8080
+      - 8501:8501
+    environment:
+      - PUID=${PUID}
+      - PGID=${PGID}
+      - TZ=${TZ}
+    volumes:
+      - ${APPFOLDER}/mantium:/config

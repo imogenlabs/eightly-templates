@@ -1,0 +1,14 @@
+version: "3"
+services:
+  unraid-guardian:
+    image: tecnativa/docker-socket-proxy:latest
+    container_name: unraid-guardian
+    restart: unless-stopped
+    ports:
+      - 7842:7842
+    environment:
+      - PUID=${PUID}
+      - PGID=${PGID}
+      - TZ=${TZ}
+    volumes:
+      - ${APPFOLDER}/unraid-guardian:/config

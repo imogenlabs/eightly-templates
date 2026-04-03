@@ -1,0 +1,16 @@
+version: "3"
+services:
+  fluxer:
+    image: valkey/valkey:8.0.6-alpine
+    container_name: fluxer
+    restart: unless-stopped
+    ports:
+      - 1:8080
+      - 0:7700
+      - 1:7700
+    environment:
+      - PUID=${PUID}
+      - PGID=${PGID}
+      - TZ=${TZ}
+    volumes:
+      - ${APPFOLDER}/fluxer:/config

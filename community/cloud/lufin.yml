@@ -1,0 +1,12 @@
+version: "3"
+services:
+  lufin:
+    image: ghcr.io/vityaschel/lufin:latest
+    container_name: lufin
+    restart: unless-stopped
+    environment:
+      - PUID=${PUID}
+      - PGID=${PGID}
+      - TZ=${TZ}
+    volumes:
+      - ${APPFOLDER}/lufin:/config

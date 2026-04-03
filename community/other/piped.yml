@@ -1,0 +1,12 @@
+version: "3"
+services:
+  piped:
+    image: ghcr.io/teampiped/piped:latest
+    container_name: piped
+    restart: unless-stopped
+    environment:
+      - PUID=${PUID}
+      - PGID=${PGID}
+      - TZ=${TZ}
+    volumes:
+      - ${APPFOLDER}/piped:/config

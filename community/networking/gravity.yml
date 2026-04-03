@@ -1,0 +1,12 @@
+version: "3"
+services:
+  gravity:
+    image: ghcr.io/beryju/gravity:stable
+    container_name: gravity
+    restart: unless-stopped
+    environment:
+      - PUID=${PUID}
+      - PGID=${PGID}
+      - TZ=${TZ}
+    volumes:
+      - ${APPFOLDER}/gravity:/config

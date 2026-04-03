@@ -1,0 +1,12 @@
+version: "3"
+services:
+  anycable:
+    image: ghcr.io/anycable/anycable:latest
+    container_name: anycable
+    restart: unless-stopped
+    environment:
+      - PUID=${PUID}
+      - PGID=${PGID}
+      - TZ=${TZ}
+    volumes:
+      - ${APPFOLDER}/anycable:/config

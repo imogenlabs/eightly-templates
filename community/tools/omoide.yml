@@ -1,0 +1,12 @@
+version: "3"
+services:
+  omoide:
+    image: einaeffchen/omoide:latest
+    container_name: omoide
+    restart: unless-stopped
+    environment:
+      - PUID=${PUID}
+      - PGID=${PGID}
+      - TZ=${TZ}
+    volumes:
+      - ${APPFOLDER}/omoide:/config

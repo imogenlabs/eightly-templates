@@ -1,0 +1,15 @@
+version: "3"
+services:
+  wapy-dev:
+    image: postgres:17.5
+    container_name: wapy-dev
+    restart: unless-stopped
+    ports:
+      - 5432:5432
+      - 3000:3000
+    environment:
+      - PUID=${PUID}
+      - PGID=${PGID}
+      - TZ=${TZ}
+    volumes:
+      - ${APPFOLDER}/wapy-dev:/config

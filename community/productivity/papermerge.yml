@@ -1,0 +1,12 @@
+version: "3"
+services:
+  papermerge:
+    image: ghcr.io/ciur/papermerge:latest
+    container_name: papermerge
+    restart: unless-stopped
+    environment:
+      - PUID=${PUID}
+      - PGID=${PGID}
+      - TZ=${TZ}
+    volumes:
+      - ${APPFOLDER}/papermerge:/config

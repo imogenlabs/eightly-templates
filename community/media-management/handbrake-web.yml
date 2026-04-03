@@ -1,0 +1,12 @@
+version: "3"
+services:
+  handbrake-web:
+    image: ghcr.io/thenickoftime/handbrake-web:latest
+    container_name: handbrake-web
+    restart: unless-stopped
+    environment:
+      - PUID=${PUID}
+      - PGID=${PGID}
+      - TZ=${TZ}
+    volumes:
+      - ${APPFOLDER}/handbrake-web:/config

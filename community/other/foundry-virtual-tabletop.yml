@@ -1,0 +1,12 @@
+version: "3"
+services:
+  foundry-virtual-tabletop:
+    image: ghcr.io/foundryvtt/foundryvtt:latest
+    container_name: foundry-virtual-tabletop
+    restart: unless-stopped
+    environment:
+      - PUID=${PUID}
+      - PGID=${PGID}
+      - TZ=${TZ}
+    volumes:
+      - ${APPFOLDER}/foundry-virtual-tabletop:/config

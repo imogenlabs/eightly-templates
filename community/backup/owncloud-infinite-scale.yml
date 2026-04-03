@@ -1,0 +1,12 @@
+version: "3"
+services:
+  owncloud-infinite-scale:
+    image: ghcr.io/owncloud/ocis:latest
+    container_name: owncloud-infinite-scale
+    restart: unless-stopped
+    environment:
+      - PUID=${PUID}
+      - PGID=${PGID}
+      - TZ=${TZ}
+    volumes:
+      - ${APPFOLDER}/owncloud-infinite-scale:/config

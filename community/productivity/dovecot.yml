@@ -1,0 +1,12 @@
+version: "3"
+services:
+  dovecot:
+    image: ghcr.io/dovecot/core:latest
+    container_name: dovecot
+    restart: unless-stopped
+    environment:
+      - PUID=${PUID}
+      - PGID=${PGID}
+      - TZ=${TZ}
+    volumes:
+      - ${APPFOLDER}/dovecot:/config

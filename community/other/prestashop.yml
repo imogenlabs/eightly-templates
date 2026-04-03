@@ -1,0 +1,16 @@
+version: "3"
+services:
+  prestashop:
+    image: mysql:8.4
+    container_name: prestashop
+    restart: unless-stopped
+    ports:
+      - 3306:3306
+      - 8001:80
+      - 8002:443
+    environment:
+      - PUID=${PUID}
+      - PGID=${PGID}
+      - TZ=${TZ}
+    volumes:
+      - ${APPFOLDER}/prestashop:/config

@@ -1,0 +1,12 @@
+version: "3"
+services:
+  surveyjs:
+    image: ghcr.io/surveyjs/survey-library:latest
+    container_name: surveyjs
+    restart: unless-stopped
+    environment:
+      - PUID=${PUID}
+      - PGID=${PGID}
+      - TZ=${TZ}
+    volumes:
+      - ${APPFOLDER}/surveyjs:/config

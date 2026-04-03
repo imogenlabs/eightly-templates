@@ -1,0 +1,12 @@
+version: "3"
+services:
+  dockstarter:
+    image: ghcr.io/ghostwriters/dockstarter:latest
+    container_name: dockstarter
+    restart: unless-stopped
+    environment:
+      - PUID=${PUID}
+      - PGID=${PGID}
+      - TZ=${TZ}
+    volumes:
+      - ${APPFOLDER}/dockstarter:/config

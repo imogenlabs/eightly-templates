@@ -1,0 +1,15 @@
+version: "3"
+services:
+  ots:
+    image: redis:alpine@sha256:81b6f81d6a6c5b9019231a2e8eb10085e3a139a34f833dcc965a8a959b040b72
+    container_name: ots
+    restart: unless-stopped
+    ports:
+      - 3000:3000
+      - 256:81
+    environment:
+      - PUID=${PUID}
+      - PGID=${PGID}
+      - TZ=${TZ}
+    volumes:
+      - ${APPFOLDER}/ots:/config

@@ -1,0 +1,14 @@
+version: "3"
+services:
+  rackula:
+    image: ${RACKULA_IMAGE:-ghcr.io/rackulalives/rackula:latest}
+    container_name: rackula
+    restart: unless-stopped
+    ports:
+      - 1001:1001
+    environment:
+      - PUID=${PUID}
+      - PGID=${PGID}
+      - TZ=${TZ}
+    volumes:
+      - ${APPFOLDER}/rackula:/config

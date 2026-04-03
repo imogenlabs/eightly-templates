@@ -1,0 +1,16 @@
+version: "3"
+services:
+  mox:
+    image: r.xmox.nl/mox:latest
+    container_name: mox
+    restart: unless-stopped
+    ports:
+      - 1:25
+      - 1:465
+      - 1:587
+    environment:
+      - PUID=${PUID}
+      - PGID=${PGID}
+      - TZ=${TZ}
+    volumes:
+      - ${APPFOLDER}/mox:/config

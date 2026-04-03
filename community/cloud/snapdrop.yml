@@ -1,0 +1,15 @@
+version: "3"
+services:
+  snapdrop:
+    image: node:lts-alpine
+    container_name: snapdrop
+    restart: unless-stopped
+    ports:
+      - 8080:80
+      - 443:443
+    environment:
+      - PUID=${PUID}
+      - PGID=${PGID}
+      - TZ=${TZ}
+    volumes:
+      - ${APPFOLDER}/snapdrop:/config

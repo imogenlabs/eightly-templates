@@ -1,0 +1,14 @@
+version: "3"
+services:
+  streamystats:
+    image: ghcr.io/fredrikburmester/streamystats-nextjs:${VERSION:-latest}
+    container_name: streamystats
+    restart: unless-stopped
+    ports:
+      - 3000:3000
+    environment:
+      - PUID=${PUID}
+      - PGID=${PGID}
+      - TZ=${TZ}
+    volumes:
+      - ${APPFOLDER}/streamystats:/config

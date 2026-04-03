@@ -1,0 +1,12 @@
+version: "3"
+services:
+  docassemble:
+    image: ghcr.io/jhpyle/docassemble:latest
+    container_name: docassemble
+    restart: unless-stopped
+    environment:
+      - PUID=${PUID}
+      - PGID=${PGID}
+      - TZ=${TZ}
+    volumes:
+      - ${APPFOLDER}/docassemble:/config

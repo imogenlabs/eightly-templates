@@ -1,0 +1,12 @@
+version: "3"
+services:
+  gerbera:
+    image: ghcr.io/gerbera/gerbera:latest
+    container_name: gerbera
+    restart: unless-stopped
+    environment:
+      - PUID=${PUID}
+      - PGID=${PGID}
+      - TZ=${TZ}
+    volumes:
+      - ${APPFOLDER}/gerbera:/config

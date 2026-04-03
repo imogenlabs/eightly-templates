@@ -1,0 +1,14 @@
+version: "3"
+services:
+  karakeep-homedash:
+    image: ghcr.io/codejawn/karakeep-homedash:latest
+    container_name: karakeep-homedash
+    restart: unless-stopped
+    ports:
+      - 8595:8595
+    environment:
+      - PUID=${PUID}
+      - PGID=${PGID}
+      - TZ=${TZ}
+    volumes:
+      - ${APPFOLDER}/karakeep-homedash:/config
