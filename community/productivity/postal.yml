@@ -1,0 +1,25 @@
+---
+services:
+  postal:
+    hostname: postal
+    container_name: postal
+    image: tiredofit/postal:latest
+    restart: unless-stopped
+    environment:
+      - PUID=1000
+      - PGID=1000
+      - TZ=UTC
+    ports:
+      - 25:25/tcp
+      - 587:587/tcp
+      - 465:465/tcp
+      - 8089:80/tcp
+    volumes:
+      - /opt/appdata/postal/data:/data:rw
+      - /opt/appdata/postal/config:/config:rw
+    networks:
+      - proxy
+networks:
+  proxy:
+    driver: bridge
+    external: true

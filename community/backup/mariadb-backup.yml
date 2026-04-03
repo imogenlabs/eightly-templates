@@ -1,0 +1,20 @@
+---
+services:
+  mariadb-backup:
+    hostname: mariadb-backup
+    container_name: mariadb-backup
+    image: tiredofit/mariadb-backup:latest
+    restart: unless-stopped
+    environment:
+      - PUID=1000
+      - PGID=1000
+      - TZ=UTC
+    volumes:
+      - /opt/appdata/mariadb-backup/backup:/backup:rw
+      - /opt/appdata/mariadb-backup/config:/config:rw
+    networks:
+      - proxy
+networks:
+  proxy:
+    driver: bridge
+    external: true

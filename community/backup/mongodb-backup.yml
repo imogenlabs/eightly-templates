@@ -1,0 +1,20 @@
+---
+services:
+  mongodb-backup:
+    hostname: mongodb-backup
+    container_name: mongodb-backup
+    image: tiredofit/mongodb-backup:latest
+    restart: unless-stopped
+    environment:
+      - PUID=1000
+      - PGID=1000
+      - TZ=UTC
+    volumes:
+      - /opt/appdata/mongodb-backup/backup:/backup:rw
+      - /opt/appdata/mongodb-backup/config:/config:rw
+    networks:
+      - proxy
+networks:
+  proxy:
+    driver: bridge
+    external: true

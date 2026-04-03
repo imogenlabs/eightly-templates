@@ -1,0 +1,22 @@
+---
+services:
+  teampass:
+    hostname: teampass
+    container_name: teampass
+    image: tiredofit/teampass:latest
+    restart: unless-stopped
+    environment:
+      - PUID=1000
+      - PGID=1000
+      - TZ=UTC
+    ports:
+      - 8082:80/tcp
+    volumes:
+      - /opt/appdata/teampass/data:/data:rw
+      - /opt/appdata/teampass/config:/config:rw
+    networks:
+      - proxy
+networks:
+  proxy:
+    driver: bridge
+    external: true

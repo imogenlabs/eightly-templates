@@ -1,0 +1,22 @@
+---
+services:
+  mailhog:
+    hostname: mailhog
+    container_name: mailhog
+    image: tiredofit/mailhog:latest
+    restart: unless-stopped
+    environment:
+      - PUID=1000
+      - PGID=1000
+      - TZ=UTC
+    ports:
+      - 1025:1025/tcp
+      - 8025:8025/tcp
+    volumes:
+      - /opt/appdata/mailhog/data:/data:rw
+    networks:
+      - proxy
+networks:
+  proxy:
+    driver: bridge
+    external: true

@@ -1,0 +1,22 @@
+---
+services:
+  staytus:
+    hostname: staytus
+    container_name: staytus
+    image: tiredofit/staytus:latest
+    restart: unless-stopped
+    environment:
+      - PUID=1000
+      - PGID=1000
+      - TZ=UTC
+    ports:
+      - 8787:80/tcp
+    volumes:
+      - /opt/appdata/staytus/data:/data:rw
+      - /opt/appdata/staytus/config:/config:rw
+    networks:
+      - proxy
+networks:
+  proxy:
+    driver: bridge
+    external: true

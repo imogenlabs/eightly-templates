@@ -1,0 +1,23 @@
+---
+services:
+  jitsi-meet:
+    hostname: jitsi-meet
+    container_name: jitsi-meet
+    image: tiredofit/jitsi-meet:latest
+    restart: unless-stopped
+    environment:
+      - PUID=1000
+      - PGID=1000
+      - TZ=UTC
+    ports:
+      - 8443:443/tcp
+      - 10000:10000/udp
+    volumes:
+      - /opt/appdata/jitsi-meet/config:/config:rw
+      - /opt/appdata/jitsi-meet/data:/data:rw
+    networks:
+      - proxy
+networks:
+  proxy:
+    driver: bridge
+    external: true
