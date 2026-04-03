@@ -1,6 +1,6 @@
 # HomelabARR Templates -- Full Catalog
 
-Generated: 2026-04-03T06:18:57.989998+00:00  
+Generated: 2026-04-03T06:21:11.862701+00:00  
 Total unique apps: **3,606**  
 Categories: **20**
 
@@ -3777,4 +3777,4 @@ Categories: **20**
 
 **Total unique apps:** 3,606  
 **Categories:** 20  
-**Generated:** 2026-04-03T06:18:57.989998+00:00
+**Generated:** 2026-04-03T06:21:11.862701+00:00
