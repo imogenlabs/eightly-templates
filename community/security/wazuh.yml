@@ -1,0 +1,24 @@
+---
+services:
+  wazuh:
+    hostname: wazuh
+    container_name: wazuh
+    image: wazuh/wazuh-manager:5.0.0
+    restart: unless-stopped
+    environment:
+      - PUID=1000
+      - PGID=1000
+      - TZ=UTC
+    ports:
+      - "1514:1514/tcp"
+      - "1515:1515/tcp"
+      - "514:514/udp"
+      - "55000:55000/tcp"
+    volumes:
+      - /opt/appdata/wazuh/data:/data:rw
+    networks:
+      - proxy
+networks:
+  proxy:
+    driver: bridge
+    external: true

@@ -1,0 +1,21 @@
+---
+services:
+  checkmate:
+    hostname: checkmate
+    container_name: checkmate
+    image: bluewaveuptime/uptime_server:latest
+    restart: unless-stopped
+    environment:
+      - PUID=1000
+      - PGID=1000
+      - TZ=UTC
+    ports:
+      - "5000:5000/tcp"
+    volumes:
+      - /opt/appdata/checkmate/data:/data:rw
+    networks:
+      - proxy
+networks:
+  proxy:
+    driver: bridge
+    external: true

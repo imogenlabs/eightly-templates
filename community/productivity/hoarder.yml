@@ -1,0 +1,22 @@
+---
+services:
+  hoarder:
+    hostname: hoarder
+    container_name: hoarder
+    image: ghcr.io/hoarder-app/hoarder:release
+    restart: unless-stopped
+    environment:
+      - PUID=1000
+      - PGID=1000
+      - TZ=UTC
+      - DATA_DIR=/data
+    ports:
+      - "3000:3000/tcp"
+    volumes:
+      - /opt/appdata/hoarder/data:/data:rw
+    networks:
+      - proxy
+networks:
+  proxy:
+    driver: bridge
+    external: true

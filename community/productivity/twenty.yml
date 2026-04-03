@@ -1,0 +1,21 @@
+---
+services:
+  twenty:
+    hostname: twenty
+    container_name: twenty
+    image: twentycrm/twenty:latest
+    restart: unless-stopped
+    environment:
+      - PUID=1000
+      - PGID=1000
+      - TZ=UTC
+    ports:
+      - "3000:3000/tcp"
+    volumes:
+      - /opt/appdata/twenty/data:/data:rw
+    networks:
+      - proxy
+networks:
+  proxy:
+    driver: bridge
+    external: true

@@ -1,0 +1,21 @@
+---
+services:
+  safeline:
+    hostname: safeline
+    container_name: safeline
+    image: chaitin/safeline-mgt:latest
+    restart: unless-stopped
+    environment:
+      - PUID=1000
+      - PGID=1000
+      - TZ=UTC
+    ports:
+      - "9443:1443/tcp"
+    volumes:
+      - /opt/appdata/safeline/data:/app/data:rw
+    networks:
+      - proxy
+networks:
+  proxy:
+    driver: bridge
+    external: true
