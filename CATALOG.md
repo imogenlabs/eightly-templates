@@ -1,6 +1,6 @@
 # HomelabARR Templates -- Full Catalog
 
-Generated: 2026-04-03T04:23:21.564763+00:00  
+Generated: 2026-04-03T04:33:11.817215+00:00  
 Total unique apps: **3,606**  
 Categories: **20**
 
@@ -66,7 +66,7 @@ Categories: **20**
 | File Wizard | `loredcast/filewizard:latest` | Gold | Yes | Yes | Community |
 | Flowise | `flowiseai/flowise` | Gold | Yes | Yes | Both |
 | Fooocus | `ghcr.io/lllyasviel/fooocus:main` | Gold | Yes | Yes | Curated |
-| Frigate Plate Recognizer | `lmerza/frigate_plate_recognizer:latest` | Silver | No | Yes | Both |
+| Frigate Plate Recognizer | `lmerza/frigate_plate_recognizer:latest` | Bronze | No | No | Both |
 | Gpt4all | `ghcr.io/huggingface/text-generation-inference:latest` | Gold | Yes | Yes | Both |
 | Immaculaterr | `ohmzii/immaculaterr:latest` | Gold | Yes | Yes | Both |
 | Intel Ipex Llm Ollama | `ghcr.io/justjoseorg/ollama-intel-gpu:main` | Gold | Yes | Yes | Both |
@@ -362,8 +362,8 @@ Categories: **20**
 | Garage | `ghcr.io/deuxfleurs-org/garage:latest` | Bronze | No | No | Community |
 | Garmin Grafana | `ghcr.io/arpanghosh8453/garmin-grafana:latest` | Bronze | No | No | Community |
 | Gigapaste | `ghcr.io/nricode/gigapaste:latest` | Bronze | No | No | Community |
-| Gitea Runner | `gitea/act_runner` | Silver | No | Yes | Both |
-| Gitlab | `sameersbn/gitlab` | Silver | No | Yes | Both |
+| Gitea Runner | `gitea/act_runner` | Bronze | No | No | Both |
+| Gitlab | `sameersbn/gitlab` | Bronze | No | No | Both |
 | Gogs | `gogs/gogs` | Bronze | No | No | Both |
 | Gollum | `gollumwiki/gollum:master` | Gold | Yes | Yes | Both |
 | Gossa | `pldubouilh/gossa:latest` | Gold | Yes | Yes | Both |
@@ -404,7 +404,7 @@ Categories: **20**
 | Mydrive | `kylehoell/mydrive:latest` | Bronze | No | No | Community |
 | Nextcloud | `nextcloud:latest` | Gold | Yes | Yes | Both |
 | Nextcloud Aio Mastercontainer | `nextcloud/all-in-one:latest` | Gold | Yes | Yes | Both |
-| Nextcloud Cronjob | `rcdailey/nextcloud-cronjob` | Silver | No | Yes | Both |
+| Nextcloud Cronjob | `rcdailey/nextcloud-cronjob` | Bronze | No | No | Both |
 | Nextcloud Deck | `ghcr.io/nextcloud/deck:latest` | Bronze | No | No | Community |
 | Nextcloud Ffmpeg | `kilrah/nextcloud-ffmpeg` | Gold | Yes | Yes | Both |
 | Nextcloud Forms | `ghcr.io/nextcloud/forms:latest` | Bronze | No | No | Community |
@@ -700,11 +700,11 @@ Categories: **20**
 | Nicotine Plus | `ghcr.io/fletchto99/nicotine-plus-docker:latest` | Gold | Yes | Yes | Both |
 | Nzbget | `ghcr.io/hotio/nzbget:latest` | Gold | Yes | Yes | Both |
 | Nzbget Ng | `nzbgetcom/nzbget` | Gold | Yes | Yes | Both |
-| Nzbgetvpn | `jshridha/docker-nzbgetvpn` | Silver | No | Yes | Both |
+| Nzbgetvpn | `jshridha/docker-nzbgetvpn` | Bronze | No | No | Both |
 | Nzbhydra | `lscr.io/linuxserver/nzbhydra2:version-v7.6.0` | Silver | Yes | No | Curated |
 | Nzbhydra2 | `ghcr.io/hotio/nzbhydra2:latest` | Gold | Yes | Yes | Both |
 | Offcloudbrid | `datpat/offcloudbrid` | Bronze | No | No | Both |
-| Owi2plex | `alturismo/owi2plex` | Silver | No | Yes | Both |
+| Owi2plex | `alturismo/owi2plex` | Bronze | No | No | Both |
 | Patbrid | `mgoodings/patbrid` | Bronze | No | No | Both |
 | Patbridnoaria | `datpat/patbridnoaria` | Bronze | No | No | Both |
 | Podgrab | `akhilrex/podgrab` | Gold | Yes | Yes | Both |
@@ -719,7 +719,7 @@ Categories: **20**
 | Qbitmanage | `ghcr.io/hotio/qbitmanage:latest` | Gold | Yes | Yes | Both |
 | Qbittorrent | `ghcr.io/hotio/qbittorrent:latest` | Gold | Yes | Yes | Both |
 | Qbittorrent Filebot | `imthai/qbittorrent-filebot` | Gold | Yes | Yes | Both |
-| Qbittorrent Gluetun | `qmcgaw/gluetun:v3.40.0` | Silver | No | Yes | Curated |
+| Qbittorrent Gluetun | `qmcgaw/gluetun:v3.40.0` | Bronze | No | No | Curated |
 | Qbittorrentvpn | `markusmcnugen/qbittorrentvpn` | Gold | Yes | Yes | Both |
 | Qbitwebui | `ghcr.io/maciejonos/qbitwebui:latest` | Gold | Yes | Yes | Both |
 | Quasarr | `ghcr.io/rix1337/quasarr:latest` | Gold | Yes | Yes | Both |
@@ -762,11 +762,11 @@ Categories: **20**
 | Telethon Downloader | `jsavargas/telethon_downloader` | Bronze | No | No | Both |
 | Tidaloader | `ghcr.io/rayz3r0/tidaloader:latest` | Gold | Yes | Yes | Both |
 | Tixati | `jlesage/tixati` | Gold | Yes | Yes | Both |
-| Torrents Manager | `registry.gitlab.com/h0st1ng/media/torrents-manager/master:latest` | Silver | No | Yes | Both |
+| Torrents Manager | `registry.gitlab.com/h0st1ng/media/torrents-manager/master:latest` | Bronze | No | No | Both |
 | Torrra | `linuxserver/jackett` | Gold | Yes | Yes | Community |
 | Transmission | `lscr.io/linuxserver/transmission` | Gold | Yes | Yes | Both |
-| Transmission Nzbtomedia | `thraxis/transmission-nzbtomedia` | Silver | No | Yes | Both |
-| Transmission Tracker Add | `andrewmhub/transmission-tracker-add` | Silver | No | Yes | Both |
+| Transmission Nzbtomedia | `thraxis/transmission-nzbtomedia` | Bronze | No | No | Both |
+| Transmission Tracker Add | `andrewmhub/transmission-tracker-add` | Bronze | No | No | Both |
 | Transmission VPN | `haugene/transmission-openvpn:dev` | Gold | Yes | Yes | Both |
 | Tubesync | `ghcr.io/meeb/tubesync:latest` | Gold | Yes | Yes | Both |
 | Umlautadaptarr | `pcjones/umlautadaptarr` | Gold | Yes | Yes | Both |
@@ -1125,7 +1125,7 @@ Categories: **20**
 | Hassactronqueneointegration | `mikejmcguire/hass-actronque-amd64` | Bronze | No | No | Both |
 | Hassconfigurator | `causticlab/hass-configurator-docker:x86_64` | Gold | Yes | Yes | Both |
 | Hikvisiondoorbell | `pergolafabio/hikvision-doorbell` | Bronze | No | No | Both |
-| Home Assistant Container | `ghcr.io/home-assistant/home-assistant:stable` | Silver | No | Yes | Both |
+| Home Assistant Container | `ghcr.io/home-assistant/home-assistant:stable` | Bronze | No | No | Both |
 | Home Assistant Time Machine | `ghcr.io/saihgupr/homeassistanttimemachine:latest` | Gold | Yes | Yes | Both |
 | Home Information | `ghcr.io/cassandra/home-information:latest` | Gold | Yes | Yes | Both |
 | Homeassistant | `lscr.io/linuxserver/homeassistant` | Bronze | No | No | Both |
@@ -1134,7 +1134,7 @@ Categories: **20**
 | Homey | `ghcr.io/athombv/homey-shs:latest` | Bronze | No | No | Both |
 | Hoobs | `hoobs/hoobs` | Gold | Yes | Yes | Both |
 | Huginn | `ghcr.io/huginn/huginn` | Gold | Yes | Yes | Both |
-| Hydroqc2mqtt | `registry.gitlab.com/hydroqc/hydroqc2mqtt:latest` | Silver | No | Yes | Both |
+| Hydroqc2mqtt | `registry.gitlab.com/hydroqc/hydroqc2mqtt:latest` | Bronze | No | No | Both |
 | Hyperion | `foorschtbar/hyperion` | Gold | Yes | Yes | Both |
 | Hyperion Ng | `nq00/hyperion-ng` | Gold | Yes | Yes | Both |
 | Iobroker | `buanet/iobroker` | Gold | Yes | Yes | Both |
@@ -1200,7 +1200,7 @@ Categories: **20**
 | Tasmobackup | `danmed/tasmobackupv1` | Gold | Yes | Yes | Both |
 | Tasmocompiler | `benzino77/tasmocompiler` | Gold | Yes | Yes | Both |
 | Teleinfo Exporter | `git.d3vyce.fr/d3vyce/teleinfo_exporter:latest` | Gold | Yes | Yes | Both |
-| Teleradarr | `ulisses1478/teleradarr` | Silver | No | Yes | Both |
+| Teleradarr | `ulisses1478/teleradarr` | Bronze | No | No | Both |
 | Tendacontroller | `ponylucky/tenda-controller` | Gold | Yes | Yes | Both |
 | Thingsboard Postgres | `thingsboard/tb-postgres` | Gold | Yes | Yes | Both |
 | Tronbyt Server | `ghcr.io/tronbyt/server:2` | Gold | Yes | Yes | Both |
@@ -1245,7 +1245,7 @@ Categories: **20**
 | Bitplay | `ghcr.io/aculix/bitplay:main` | Gold | Yes | Yes | Both |
 | Bookshelf | `ghcr.io/pennydreadful/bookshelf:softcover` | Gold | Yes | Yes | Both |
 | Boxarr | `ghcr.io/iongpt/boxarr:latest` | Gold | Yes | Yes | Both |
-| Calibre Web | `${CALIBREIMAGE}` | Gold | Yes | Yes | Curated |
+| Calibre Web | `${CALIBREIMAGE}` | Silver | Yes | No | Curated |
 | Chronoframe | `ghcr.io/hoshinosuzumi/chronoframe:latest` | Gold | Yes | Yes | Community |
 | Cinephage | `ghcr.io/moldytaint/cinephage:latest` | Gold | Yes | Yes | Community |
 | Circled Me | `ghcr.io/circled-me/server:latest` | Bronze | No | No | Community |
@@ -1296,7 +1296,7 @@ Categories: **20**
 | Pixelfed | `mysql:9` | Gold | Yes | Yes | Community |
 | Pixelfin | `ghcr.io/nothing2obvi/pixelfin:latest` | Gold | Yes | Yes | Community |
 | Prometheus Immich Exporter | `friendlyfriend/prometheus-immich-exporter` | Gold | Yes | Yes | Both |
-| Prowlarr | `${PROWLARRIMAGE}` | Gold | Yes | Yes | Curated |
+| Prowlarr | `${PROWLARRIMAGE}` | Silver | Yes | No | Curated |
 | Purgarr | `ghcr.io/steveharsant/purgarr:latest` | Bronze | No | No | Both |
 | Qbitrr | `feramance/qbitrr` | Bronze | No | No | Both |
 | Radarr | `${RADARRIMAGE}` | Silver | Yes | No | Curated |
@@ -1309,13 +1309,13 @@ Categories: **20**
 | Scraparr | `ghcr.io/thecfu/scraparr:latest` | Gold | Yes | Yes | Both |
 | Searcharr | `toddrob/searcharr` | Bronze | No | No | Both |
 | Seerrbridge | `ghcr.io/woahai321/seerrbridge:latest` | Silver | Yes | No | Community |
-| Sonarr | `${SONARRIMAGE}` | Gold | Yes | Yes | Curated |
+| Sonarr | `${SONARRIMAGE}` | Gold | Yes | No | Curated |
 | Sonashow | `thewicklowwolf/sonashow:latest` | Gold | Yes | Yes | Both |
 | Sonobarr | `ghcr.io/dodelidoo-labs/sonobarr:latest` | Gold | Yes | Yes | Both |
 | Syncarr | `syncarr/syncarr` | Bronze | No | No | Both |
-| Tautulli | `${TAUTULLIIMAGE}` | Gold | Yes | Yes | Curated |
+| Tautulli | `${TAUTULLIIMAGE}` | Silver | Yes | No | Curated |
 | Traktarr | `ghcr.io/smashingtags/docker-traktarr:1.0.0` | Bronze | No | No | Curated |
-| TV Show Status | `netplexflix/tssk:latest` | Silver | No | Yes | Both |
+| TV Show Status | `netplexflix/tssk:latest` | Bronze | No | No | Both |
 | Unpackerr | `golift/unpackerr` | Bronze | No | No | Both |
 | Whatseerr | `ghcr.io/sufxgit/whatseerr:latest` | Gold | Yes | Yes | Both |
 
@@ -1360,8 +1360,8 @@ Categories: **20**
 | Edition Manager | `entree3000/edition-manager` | Bronze | No | No | Both |
 | Emby | `lscr.io/linuxserver/emby` | Gold | Yes | Yes | Both |
 | Emby Sync | `lastelement21/emby-sync` | Gold | Yes | Yes | Both |
-| Embyserver | `emby/embyserver:latest` | Silver | No | Yes | Both |
-| Embyserverbeta | `emby/embyserver:beta` | Silver | No | Yes | Both |
+| Embyserver | `emby/embyserver:latest` | Bronze | No | No | Both |
+| Embyserverbeta | `emby/embyserver:beta` | Bronze | No | No | Both |
 | Eplustv | `m0ngr31/eplustv` | Gold | Yes | Yes | Both |
 | Finscope | `ghcr.io/netz-sg/finscope:latest` | Gold | Yes | Yes | Both |
 | Fladder | `ghcr.io/donutware/fladder:latest` | Gold | Yes | Yes | Both |
@@ -1386,12 +1386,12 @@ Categories: **20**
 | Jellemplex Dedupe | `spaceinvaderone/jellemplex-dedupe:latest` | Gold | Yes | Yes | Both |
 | Jellyfin | `jellyfin/jellyfin:latest` | Bronze | No | No | Both |
 | Jellyfin Discord Bot | `ghcr.io/manuel-rw/jellyfin-discord-music-bot:latest` | Gold | Yes | Yes | Both |
-| Jellyfin Newsletter | `ghcr.io/seaweedbraincy/jellyfin-newsletter:latest` | Silver | No | Yes | Both |
+| Jellyfin Newsletter | `ghcr.io/seaweedbraincy/jellyfin-newsletter:latest` | Bronze | No | No | Both |
 | Jellyfin Rewind | `chaphasilor/jellyfin-rewind:latest` | Gold | Yes | Yes | Both |
 | Jellyfin Vue Ssr | `jellyfin/jellyfin-vue:unstable-ssr` | Gold | Yes | Yes | Both |
 | Jellyfin Vue Static | `jellyfin/jellyfin-vue:unstable-static` | Gold | Yes | Yes | Both |
 | Jellyfin With Request | `soultaco83/jellyfin_with_request` | Gold | Yes | Yes | Both |
-| Jellyplex Watched | `luigi311/jellyplex-watched:latest` | Silver | No | Yes | Both |
+| Jellyplex Watched | `luigi311/jellyplex-watched:latest` | Bronze | No | No | Both |
 | Jellysearch | `domistyle/jellysearch:latest` | Bronze | No | No | Both |
 | Jellystat | `cyfershepard/jellystat:latest` | Gold | Yes | Yes | Both |
 | Jfa Go | `hrfee/jfa-go` | Gold | Yes | Yes | Both |
@@ -1436,23 +1436,23 @@ Categories: **20**
 | Pigeonpod | `ghcr.io/aizhimou/pigeon-pod:latest` | Bronze | No | No | Community |
 | Plaxt | `xanderstrike/goplaxt` | Gold | Yes | Yes | Both |
 | Plex | `ghcr.io/hotio/plex:latest` | Gold | Yes | Yes | Both |
-| Plex Auto Languages | `remirigal/plex-auto-languages:latest` | Silver | No | Yes | Both |
+| Plex Auto Languages | `remirigal/plex-auto-languages:latest` | Bronze | No | No | Both |
 | Plex Discord Role Management | `cyaondanet/plex_discord_role_management:latest` | Gold | Yes | Yes | Both |
 | Plex Generate Vid Previews | `stevezzau/plex_generate_vid_previews:latest` | Gold | Yes | Yes | Both |
 | Plex Gluetun | `${PLEXIMAGE}` | Silver | Yes | No | Curated |
-| Plex Media Server | `plexinc/pms-docker` | Silver | No | Yes | Both |
+| Plex Media Server | `plexinc/pms-docker` | Bronze | No | No | Both |
 | Plex Notifier | `jjermany/plex-notifier:latest` | Bronze | No | No | Both |
-| Plex Overlay | `mbirnbach/plex-overlay` | Silver | No | Yes | Both |
+| Plex Overlay | `mbirnbach/plex-overlay` | Bronze | No | No | Both |
 | Plex Prerolls | `nwithan8/plex_prerolls:latest` | Gold | Yes | Yes | Both |
-| Plex Randomizer | `pierredurrr/plex-randomizer:latest` | Silver | No | Yes | Both |
+| Plex Randomizer | `pierredurrr/plex-randomizer:latest` | Bronze | No | No | Both |
 | Plex Rewind | `ghcr.io/raunot/plex-rewind:latest` | Gold | Yes | Yes | Both |
 | Plex Tvtime | `zggis/plex-tvtime` | Gold | Yes | Yes | Both |
 | Plex Utills | `jkirkcaldy/plex-utills` | Gold | Yes | Yes | Both |
-| Plexautoskip | `ghcr.io/mdhiggins/plexautoskip-docker` | Silver | No | Yes | Both |
+| Plexautoskip | `ghcr.io/mdhiggins/plexautoskip-docker` | Bronze | No | No | Both |
 | Plexposterupdater | `vwdewaal/plex_poster_updater` | Bronze | No | No | Both |
-| Plexstatus2discord | `ghcr.io/fscorrupt/docker-plexstatus2discord` | Silver | No | Yes | Both |
-| Plextraktsync | `ghcr.io/taxel/plextraktsync:latest` | Silver | No | Yes | Both |
-| Plexwatch | `ghcr.io/nichtlegacy/plexwatch:latest` | Silver | No | Yes | Both |
+| Plexstatus2discord | `ghcr.io/fscorrupt/docker-plexstatus2discord` | Bronze | No | No | Both |
+| Plextraktsync | `ghcr.io/taxel/plextraktsync:latest` | Bronze | No | No | Both |
+| Plexwatch | `ghcr.io/nichtlegacy/plexwatch:latest` | Bronze | No | No | Both |
 | Plixmetrics | `ghcr.io/plix-labs/plixmetrics:latest` | Gold | Yes | Yes | Both |
 | Polaris | `ghcr.io/agersant/polaris:latest` | Bronze | No | No | Community |
 | Popcorn | `netpersona/popcorn:latest` | Gold | Yes | Yes | Both |
@@ -1488,7 +1488,7 @@ Categories: **20**
 | Tauticord | `nwithan8/tauticord:latest` | Gold | Yes | Yes | Both |
 | Tautulli | `tautulli/tautulli` | Gold | Yes | Yes | Both |
 | Tautulli Notification Digest | `foxxmd/tautulli-notification-digest` | Gold | Yes | Yes | Both |
-| Tautulli2discord | `ghcr.io/fscorrupt/docker-tautulli2discord` | Silver | No | Yes | Both |
+| Tautulli2discord | `ghcr.io/fscorrupt/docker-tautulli2discord` | Bronze | No | No | Both |
 | Tgraph Bot | `ghcr.io/engels74/tgraph-bot:nightly` | Bronze | No | No | Both |
 | Threadfin | `fyb3roptik/threadfin` | Gold | Yes | Yes | Both |
 | Tinymediamanager | `jlesage/tinymediamanager` | Gold | Yes | Yes | Both |
@@ -1539,8 +1539,8 @@ Categories: **20**
 | Fritzbox Exporter | `pdreker/fritz_exporter:2` | Gold | Yes | Yes | Both |
 | Fritzinfluxdb | `bbricardo/fritzinfluxdb:latest` | Silver | No | Yes | Both |
 | Gatus | `ghcr.io/twin/gatus:latest` | Bronze | No | No | Community |
-| Grafana | `grafana/grafana` | Silver | No | Yes | Both |
-| Grafana Loki Prometheus | `prom/prometheus:latest` | Gold | Yes | Yes | Curated |
+| Grafana | `grafana/grafana` | Bronze | No | No | Both |
+| Grafana Loki Prometheus | `prom/prometheus:latest` | Gold | Yes | No | Curated |
 | Grafanaloki | `grafana/loki:master` | Gold | Yes | Yes | Both |
 | Grafanapromtail | `grafana/promtail` | Gold | Yes | Yes | Both |
 | Hdhomerun Signal Web | `petelombardo/hdhomerun-signal-web` | Gold | Yes | Yes | Both |
@@ -1748,7 +1748,7 @@ Categories: **20**
 | Pritunl | `bashninja/docker-pritunl` | Gold | Yes | Yes | Both |
 | Proxy Server | `ghcr.io/ich777/proxy-server` | Gold | Yes | Yes | Both |
 | Proxy Wol Redirect | `waaman/proxy-wol-redirect:latest` | Bronze | No | No | Both |
-| Qbittorrent Auto Port Forward | `charlocharlie/qbittorrent-port-forward-file` | Silver | No | Yes | Both |
+| Qbittorrent Auto Port Forward | `charlocharlie/qbittorrent-port-forward-file` | Bronze | No | No | Both |
 | Rallly | `lukevella/rallly:latest` | Gold | Yes | Yes | Both |
 | Rebuild Dndc | `eafxx/rebuild-dndc:unraid-m` | Bronze | No | No | Both |
 | Remmina | `ghcr.io/ich777/remmina` | Gold | Yes | Yes | Both |
@@ -1980,7 +1980,7 @@ Categories: **20**
 | Eddrit | `ghcr.io/corenting/eddrit:latest` | Bronze | No | No | Community |
 | Eden | `lscr.io/linuxserver/eden` | Gold | Yes | Yes | Both |
 | Elasticsearch | `elasticsearch:6.6.2` | Gold | Yes | Yes | Both |
-| Elasticsearch 5 | `elastic/elasticsearch:5.6.14` | Silver | No | Yes | Both |
+| Elasticsearch 5 | `elastic/elasticsearch:5.6.14` | Bronze | No | No | Both |
 | Elastiflow | `elastiflow/flow-collector:5.3.4` | Bronze | No | No | Both |
 | Electerm Web | `zxdong262/electerm-web` | Gold | Yes | Yes | Both |
 | Emboxd | `ghcr.io/computer-geek64/emboxd:v0.1.0` | Gold | Yes | Yes | Both |
@@ -2179,7 +2179,7 @@ Categories: **20**
 | Microbin | `danielszabo99/microbin` | Gold | Yes | Yes | Both |
 | Mini Qr | `ghcr.io/lyqht/mini-qr:latest` | Gold | Yes | Yes | Community |
 | Miniflux | `miniflux/miniflux:latest` | Gold | Yes | Yes | Both |
-| Minio Client | `minio/mc:latest` | Silver | No | Yes | Both |
+| Minio Client | `minio/mc:latest` | Bronze | No | No | Both |
 | Minisatip | `lscr.io/linuxserver/minisatip` | Gold | Yes | Yes | Both |
 | Mixpost | `ghcr.io/inovector/mixpost:latest` | Bronze | No | No | Community |
 | Mjpg Streamer | `registry.gitlab.com/luckyturtledev/docker-mjpg-streamer:latest` | Gold | Yes | Yes | Both |
@@ -3095,7 +3095,7 @@ Categories: **20**
 | Authentik | `ghcr.io/goauthentik/server:2025.8.1` | Gold | Yes | Yes | Both |
 | Authentik Ldap | `ghcr.io/goauthentik/ldap:2025.8.1` | Gold | Yes | Yes | Both |
 | Authentik Server | `ghcr.io/goauthentik/server:2025.8.1` | Gold | Yes | Yes | Both |
-| Authentik Worker | `ghcr.io/goauthentik/server:2025.8.1` | Silver | No | Yes | Both |
+| Authentik Worker | `ghcr.io/goauthentik/server:2025.8.1` | Bronze | No | No | Both |
 | Authgear | `edoburu/pgbouncer:v1.24.1-p1` | Silver | Yes | No | Community |
 | Authman | `ghcr.io/simular/authman-server:latest` | Bronze | No | No | Community |
 | Bitwarden | `ghcr.io/bitwarden/server:latest` | Bronze | No | No | Community |
@@ -3222,13 +3222,13 @@ Categories: **20**
 | App Name | Image | Quality | Traefik | Health Check | Source |
 |----------|-------|---------|---------|--------------|--------|
 | Airtrail | `ghcr.io/johanohly/airtrail:latest` | Bronze | No | No | Community |
-| Bitwarden | `vaultwarden/server:1.31.0` | Gold | Yes | Yes | Curated |
+| Bitwarden | `vaultwarden/server:1.31.0` | Silver | Yes | No | Curated |
 | Booklogr | `mozzo/booklogr:v1.8.0` | Gold | Yes | Yes | Community |
 | Calorific | `mysql:latest` | Gold | Yes | Yes | Community |
-| Changedetection | `lscr.io/linuxserver/changedetection.io:latest` | Gold | Yes | Yes | Curated |
+| Changedetection | `lscr.io/linuxserver/changedetection.io:latest` | Silver | Yes | No | Curated |
 | Cloudbeaver | `dbeaver/cloudbeaver:25.0.0` | Silver | Yes | No | Curated |
 | Cloudflared | `ghcr.io/crazy-max/cloudflared:2025.5.0` | Gold | Yes | Yes | Curated |
-| Code Server | `lscr.io/linuxserver/code-server:version-4.93.1` | Gold | Yes | Yes | Curated |
+| Code Server | `lscr.io/linuxserver/code-server:version-4.93.1` | Silver | Yes | No | Curated |
 | Coder | `postgres:16-alpine` | Silver | No | Yes | Curated |
 | Converse | `ghcr.io/conversejs/converse.js:latest` | Bronze | No | No | Community |
 | Dashy | `ghcr.io/lissy93/dashy:3.1.1` | Gold | Yes | Yes | Curated |
@@ -3239,10 +3239,10 @@ Categories: **20**
 | Fittrackee | `postgis/postgis:17-3.5-alpine` | Gold | Yes | Yes | Community |
 | Flox | `ghcr.io/simounet/flox:latest` | Bronze | No | No | Community |
 | Freshrss | `lscr.io/linuxserver/freshrss:version-1.24.3` | Gold | Yes | Yes | Curated |
-| Gotify | `gotify/server:2.5.0` | Gold | Yes | Yes | Curated |
+| Gotify | `gotify/server:2.5.0` | Silver | Yes | No | Curated |
 | Guacamole | `jasonbean/guacamole:1.5.4` | Silver | Yes | No | Curated |
-| Homeassistant | `homeassistant/home-assistant:2025.1.6` | Gold | Yes | Yes | Curated |
-| Homepage | `ghcr.io/benphelps/homepage:latest` | Gold | Yes | Yes | Curated |
+| Homeassistant | `homeassistant/home-assistant:2025.1.6` | Silver | Yes | No | Curated |
+| Homepage | `ghcr.io/benphelps/homepage:latest` | Silver | Yes | No | Curated |
 | Honey | `ghcr.io/dani3l0/honey:latest` | Gold | Yes | Yes | Community |
 | Ignidash | `ghcr.io/get-convex/convex-backend:latest` | Gold | Yes | Yes | Community |
 | Iobroker | `buanet/iobroker:8.4.0` | Silver | Yes | No | Curated |
@@ -3257,7 +3257,7 @@ Categories: **20**
 | Nextcloud | `lscr.io/linuxserver/mariadb:alpine-version-10.5.11-r0` | Silver | No | Yes | Curated |
 | Olivetin | `jamesread/olivetin:latest` | Silver | Yes | No | Curated |
 | Openchangelog | `ghcr.io/jonashiltl/openchangelog:0.7.1` | Gold | Yes | Yes | Community |
-| Organizr | `organizr/organizr:2.1.2670` | Gold | Yes | Yes | Curated |
+| Organizr | `organizr/organizr:2.1.2670` | Silver | Yes | No | Curated |
 | Personal Management System | `mariadb:11.5.2` | Gold | Yes | Yes | Community |
 | Pihole | `${PIHOLEIMAGE}` | Gold | Yes | Yes | Curated |
 | Private Captcha | `ghcr.io/privatecaptcha/privatecaptcha:latest` | Bronze | No | No | Community |
@@ -3447,7 +3447,7 @@ Categories: **20**
 | Ghostdb | `maurosoft1973/alpine-mariadb` | Silver | No | Yes | Community |
 | Ghostfolio | `ghostfolio/ghostfolio` | Gold | Yes | Yes | Community |
 | Gitlab Ee | `tiredofit/gitlab-ee:latest` | Gold | Yes | Yes | Community |
-| Gitlab Runner | `tiredofit/gitlab-runner:latest` | Silver | No | Yes | Community |
+| Gitlab Runner | `tiredofit/gitlab-runner:latest` | Bronze | No | No | Community |
 | Gitsave | `ghcr.io/timwitzdam/gitsave:latest` | Bronze | No | No | Community |
 | Glances | `nicolargo/glances:latest` | Gold | Yes | Yes | Community |
 | Glimmr | `digitalhigh/glimmr` | Bronze | No | No | Community |
@@ -3595,7 +3595,7 @@ Categories: **20**
 | Photon | `rtuszik/photon-docker` | Gold | Yes | Yes | Community |
 | Phpmyadmin | `lscr.io/linuxserver/phpmyadmin` | Gold | Yes | Yes | Community |
 | Pictshare | `hascheksolutions/pictshare` | Gold | Yes | Yes | Community |
-| Plex Dbrepair | `bmmbmm01/plex-dbrepair` | Silver | No | Yes | Community |
+| Plex Dbrepair | `bmmbmm01/plex-dbrepair` | Bronze | No | No | Community |
 | Podsync | `ghcr.io/mxpv/podsync` | Gold | Yes | Yes | Community |
 | Pomerium Verify | `pomerium/verify` | Gold | Yes | Yes | Community |
 | Portainer | `ghcr.io/portainer/portainer:latest` | Bronze | No | No | Community |
@@ -3659,8 +3659,8 @@ Categories: **20**
 | Songkong | `songkong/songkong` | Gold | Yes | Yes | Community |
 | Spacebar | `ghcr.io/spacebarchat/spacebarchat:latest` | Bronze | No | No | Community |
 | Sparkybudget | `codewithcj/sparkybudget:latest` | Gold | Yes | Yes | Community |
-| Speedmon Influxdbv1 | `barrycarey/speedmon` | Silver | No | Yes | Community |
-| Speedmon Influxdbv2 | `barrycarey/speedmon` | Silver | No | Yes | Community |
+| Speedmon Influxdbv1 | `barrycarey/speedmon` | Bronze | No | No | Community |
+| Speedmon Influxdbv2 | `barrycarey/speedmon` | Bronze | No | No | Community |
 | Splitpro | `ossapps/splitpro:latest` | Gold | Yes | Yes | Community |
 | Sponsorblockcast | `ghcr.io/nichobi/sponsorblockcast:latest` | Bronze | No | No | Community |
 | Spoolman | `ghcr.io/donkie/spoolman:latest` | Gold | Yes | Yes | Community |
@@ -3777,4 +3777,4 @@ Categories: **20**
 
 **Total unique apps:** 3,606  
 **Categories:** 20  
-**Generated:** 2026-04-03T04:23:21.564763+00:00
+**Generated:** 2026-04-03T04:33:11.817215+00:00

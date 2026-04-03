@@ -6,17 +6,17 @@
 <p align="center">
   <img src="https://img.shields.io/badge/templates-6%2C133-blue?style=flat-square" alt="Templates" />
   <img src="https://img.shields.io/badge/unique_apps-3%2C476-green?style=flat-square" alt="Unique Apps" />
-  <img src="https://img.shields.io/badge/gold_tier-4%2C325-gold?style=flat-square" alt="Gold Tier" />
-  <img src="https://img.shields.io/badge/health_checks-4%2C449-brightgreen?style=flat-square" alt="Health Checks" />
-  <img src="https://img.shields.io/badge/traefik_ready-4%2C585-purple?style=flat-square" alt="Traefik Ready" />
+  <img src="https://img.shields.io/badge/gold_tier-4%2C315-gold?style=flat-square" alt="Gold Tier" />
+  <img src="https://img.shields.io/badge/health_checks-4%2C369-brightgreen?style=flat-square" alt="Health Checks" />
+  <img src="https://img.shields.io/badge/traefik_ready-4%2C593-purple?style=flat-square" alt="Traefik Ready" />
   <img src="https://img.shields.io/badge/categories-20-orange?style=flat-square" alt="Categories" />
 </p>
 
 The world's largest open collection of deployable Docker Compose templates for self-hosted applications.
 
-**3,400+ unique self-hosted apps** across 20 categories, backed by **6,100+ deployable Docker Compose YAMLs** (curated templates with Traefik/SSL support + community templates). Every template is a standard Docker Compose file that works anywhere Docker runs.
+**3,476+ unique self-hosted apps** across 20 categories, backed by **6,133+ deployable Docker Compose YAMLs** (curated templates with Traefik/SSL support + community templates). Every template is a standard Docker Compose file that works anywhere Docker runs.
 
-> For comparison: Umbrel has 301 apps. Runtipi has 273. All CasaOS stores combined have ~617. We have 3,400+.
+> For comparison: Umbrel has 301 apps. Runtipi has 273. All CasaOS stores combined have ~617. We have 3,476+.
 
 ## Quick Start
 
@@ -42,7 +42,7 @@ See [STATS.md](STATS.md) for detailed catalog statistics. See [examples/](exampl
 
 ## Categories
 
-### Curated Templates (2,617)
+### Curated Templates (2,614)
 
 Hand-maintained templates with Traefik labels, health checks, and tested configurations.
 
@@ -66,7 +66,7 @@ Hand-maintained templates with Traefik labels, health checks, and tested configu
 
 Plus: **Drivers** (6), **Self-Hosted** (34), **Transcoding** (6), **My Apps** (user-defined).
 
-### Community Apps (3,500+)
+### Community Apps (3,519)
 
 Auto-generated templates sourced from the self-hosted ecosystem. Organized under `community/<category>/`.
 
@@ -97,7 +97,7 @@ services:
       - TEMPLATES_PATH=/app/templates
 ```
 
-The web dashboard gives you search, category filtering, one-click deploy, and Traefik/Authelia integration across all 6,100+ apps.
+The web dashboard gives you search, category filtering, one-click deploy, and Traefik/Authelia integration across all 6,133+ apps.
 
 ### Standalone
 

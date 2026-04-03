@@ -23,12 +23,6 @@ services:
     volumes:
       - /opt/appdata/plex_Supply_the_Plex_appdata_folder_here:/config:rw
       - /var/run/docker.sock:/var/run/docker.sock:rw
-    healthcheck:
-      test: ["CMD-SHELL", "curl -f http://localhost:32400/identity || exit 1"]
-      interval: 30s
-      timeout: 10s
-      retries: 3
-      start_period: 120s
 networks:
   proxy:
     driver: bridge

@@ -20,12 +20,6 @@ services:
       - "${APPFOLDER}/calibre-web/config:/config:rw"
       - "${APPFOLDER}/calibre-web/books:/books:rw"
       - "unionfs:/mnt"
-    healthcheck:
-      test: ["CMD", "curl", "-f", "http://localhost:8083/login"]
-      interval: 60s
-      timeout: 10s
-      retries: 3
-      start_period: 30s
     labels:
       - "traefik.enable=true"
       - "traefik.docker.network=proxy"

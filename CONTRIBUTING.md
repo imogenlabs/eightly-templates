@@ -15,22 +15,28 @@ Want your Docker app in the HomelabARR Community App Store? Submit a pull reques
 
 Put it in the right category folder under `community/`:
 
-```
-community/
-├── ai/
-├── backup/
-├── cloud/
-├── downloads/
-├── game-servers/
-├── home-automation/
-├── media-management/
-├── media-servers/
-├── networking/
-├── productivity/
-├── security/
-├── tools/
-└── other/
-```
+| Category | What goes here |
+|---|---|
+| `ai/` | LLMs, vector databases, AI tooling |
+| `backup/` | Backup and disaster recovery |
+| `cloud/` | Cloud storage, sync, S3-compatible services |
+| `crypto/` | Blockchain nodes, wallets, mining tools |
+| `downloads/` | Torrent clients, Usenet, download managers |
+| `drivers/` | GPU drivers, hardware passthrough utilities |
+| `game-servers/` | Dedicated game servers and panels |
+| `home-automation/` | Home Assistant, Zigbee, smart home |
+| `media-management/` | Sonarr, Radarr, Lidarr, indexers |
+| `media-servers/` | Plex, Jellyfin, Emby, streaming |
+| `monitoring/` | Grafana, Prometheus, Uptime Kuma, dashboards |
+| `myapps/` | User-defined custom app stacks |
+| `networking/` | Reverse proxies, DNS, VPNs, firewalls |
+| `other/` | Anything that doesn't fit elsewhere |
+| `productivity/` | Wikis, note-taking, project management |
+| `security/` | Auth, secrets management, vulnerability scanning |
+| `self-hosted/` | General self-hosted web apps and services |
+| `system/` | OS-level utilities, container management |
+| `transcoding/` | Tdarr, Unmanic, media encoding |
+| `virtual-desktops/` | Kasm, Guacamole, remote desktop |
 
 Pick the closest category. If none fit, use `other/`.
 

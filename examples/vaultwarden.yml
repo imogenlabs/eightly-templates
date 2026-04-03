@@ -31,12 +31,8 @@ services:
       - traefik.http.routers.vaultwarden.entrypoints=websecure
       - traefik.http.routers.vaultwarden.tls.certresolver=letsencrypt
       - traefik.http.services.vaultwarden.loadbalancer.server.port=80
-      # WebSocket route — required for live sync between clients
-      - traefik.http.routers.vaultwarden-ws.rule=Host(`vault.${DOMAIN}`) && Path(`/notifications/hub`)
-      - traefik.http.routers.vaultwarden-ws.entrypoints=websecure
-      - traefik.http.routers.vaultwarden-ws.tls.certresolver=letsencrypt
-      - traefik.http.services.vaultwarden-ws.loadbalancer.server.port=3012
       # No Authelia — Vaultwarden handles its own auth, and SSO would break client apps
+      # WebSocket is served on the main port since Vaultwarden v1.29.0 — no separate route needed
 
     healthcheck:
       test: ["CMD", "curl", "-f", "http://localhost:80/alive"]  # lightweight alive check

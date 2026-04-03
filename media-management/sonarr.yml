@@ -13,12 +13,6 @@ services:
       - "TP_ADDON=sonarr-text-logo"
     image: "${SONARRIMAGE}"
     restart: "${RESTARTAPP}"
-    healthcheck:
-      test: ["CMD", "curl", "-f", "http://localhost:8989/ping"]
-      interval: 30s
-      timeout: 10s
-      retries: 3
-      start_period: 60s
     deploy:
       resources:
         limits:

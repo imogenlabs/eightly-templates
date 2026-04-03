@@ -17,7 +17,7 @@ services:
       - /opt/appdata/chibisafe-caddy/etc/caddy/Caddyfile:/etc/caddy/Caddyfile:ro
       - /opt/appdata/chibisafe-caddy/app/uploads:/app/uploads:ro
     healthcheck:
-      test: ["CMD-SHELL", "curl -f http://localhost:2019/config/ || exit 1"]
+      test: ["CMD-SHELL", "curl -f http://localhost:80/config/ || exit 1"]
       interval: 30s
       timeout: 10s
       retries: 3

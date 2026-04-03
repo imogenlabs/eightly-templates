@@ -14,12 +14,6 @@ services:
     volumes:
       - /opt/appdata/gitea-runner:/data:rw
       - /var/run/docker.sock:/var/run/docker.sock:ro
-    healthcheck:
-      test: ["CMD-SHELL", "curl -f http://localhost:3000/api/healthz || exit 1"]
-      interval: 30s
-      timeout: 10s
-      retries: 3
-      start_period: 120s
 networks:
   proxy:
     driver: bridge
