@@ -6,9 +6,9 @@ services:
     image: juchong/shapeshifter-docker
     restart: unless-stopped
     environment:
-      - PGID=1000
-      - PUID=1000
-      - TZ=UTC
+      - PGID=${PGID:-1000}
+      - PUID=${PUID:-1000}
+      - TZ=${TZ:-UTC}
       - ARGS=-transparent -server -state state -orport 127.0.0.1:3333 -transports obfs4 -bindaddr obfs4-0.0.0.0:2222 -logLevel DEBUG -enableLogging
     ports:
       - 2222:2222/tcp

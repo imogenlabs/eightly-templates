@@ -6,9 +6,9 @@ services:
     image: shayaantx/botdarr
     restart: unless-stopped
     environment:
-      - PGID=1000
-      - PUID=1000
-      - TZ=UTC
+      - PGID=${PGID:-1000}
+      - PUID=${PUID:-1000}
+      - TZ=${TZ:-UTC}
       - RADARR_DEFAULT_PROFILE=HD-1080p
       - RADARR_PATH=/media
       - COMMAND_PREFIX=!

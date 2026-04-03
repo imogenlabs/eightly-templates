@@ -6,9 +6,9 @@ services:
     image: ghcr.io/seanmorley15/adventurelog-backend:latest
     restart: unless-stopped
     environment:
-      - PGID=1000
-      - PUID=1000
-      - TZ=UTC
+      - PGID=${PGID:-1000}
+      - PUID=${PUID:-1000}
+      - TZ=${TZ:-UTC}
       - DJANGO_ADMIN_USERNAME=admin
       - PUBLIC_URL=http://IP_ADDRESS:8016
       - FRONTEND_URL=http://IP_ADDRESS:8015

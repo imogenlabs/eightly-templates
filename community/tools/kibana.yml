@@ -6,9 +6,9 @@ services:
     image: kibana:7.12.0
     restart: unless-stopped
     environment:
-      - PGID=1000
-      - PUID=1000
-      - TZ=UTC
+      - PGID=${PGID:-1000}
+      - PUID=${PUID:-1000}
+      - TZ=${TZ:-UTC}
     ports:
       - 5601:5601/tcp
     networks:

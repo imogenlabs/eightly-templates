@@ -6,9 +6,9 @@ services:
     image: synzen/monitorss
     restart: unless-stopped
     environment:
-      - PGID=1000
-      - PUID=1000
-      - TZ=UTC
+      - PGID=${PGID:-1000}
+      - PUID=${PUID:-1000}
+      - TZ=${TZ:-UTC}
       - DRSSWEB_BOT_CLIENTID=1111111111111
       - DRSSWEB_BOT_CLIENTSECRET=1111111111111
       - DRSSWEB_BOT_REDIRECTURI=https://domain.com/authorize

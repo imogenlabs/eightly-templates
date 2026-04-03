@@ -6,9 +6,9 @@ services:
     image: bmmbmm01/plex-dbrepair
     restart: unless-stopped
     environment:
-      - PGID=1000
-      - PUID=1000
-      - TZ=UTC
+      - PGID=${PGID:-1000}
+      - PUID=${PUID:-1000}
+      - TZ=${TZ:-UTC}
       - DBREPAIR_MODE=automatic
       - ALLOW_PLEX_KILL=true
       - PLEX_CONTAINER_MATCH=plex

@@ -6,9 +6,9 @@ services:
     image: codetheweb/muse
     restart: unless-stopped
     environment:
-      - PGID=1000
-      - PUID=1000
-      - TZ=UTC
+      - PGID=${PGID:-1000}
+      - PUID=${PUID:-1000}
+      - TZ=${TZ:-UTC}
       - BOT_STATUS=online|idle|dnd
       - BOT_ACTIVITY_TYPE=|PLAYING|LISTENING|WATCHING|STREAMING
       - CACHE_LIMIT=2GB

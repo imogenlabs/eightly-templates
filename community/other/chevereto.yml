@@ -6,9 +6,9 @@ services:
     image: ghcr.io/chevereto/chevereto
     restart: unless-stopped
     environment:
-      - PGID=1000
-      - PUID=1000
-      - TZ=UTC
+      - PGID=${PGID:-1000}
+      - PUID=${PUID:-1000}
+      - TZ=${TZ:-UTC}
       - CHEVERETO_DB_HOST=mariadb
       - CHEVERETO_DB_PORT=3306
       - CHEVERETO_DB_USER=chevereto

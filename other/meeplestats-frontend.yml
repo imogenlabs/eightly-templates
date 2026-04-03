@@ -6,9 +6,9 @@ services:
     image: ghcr.io/tommythehuman/meeplestats/frontend:latest
     restart: unless-stopped
     environment:
-      - PGID=1000
-      - PUID=1000
-      - TZ=UTC
+      - PGID=${PGID:-1000}
+      - PUID=${PUID:-1000}
+      - TZ=${TZ:-UTC}
       - VITE_API_URL=http://IP_ADDRESS:5000
       - VITE_JWT_STORAGE=localstorage|cookie
       - VITE_ENABLE_RAG=True|False

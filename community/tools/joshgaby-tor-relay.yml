@@ -6,9 +6,9 @@ services:
     image: joshgaby/tor-server
     restart: unless-stopped
     environment:
-      - PGID=1000
-      - PUID=1000
-      - TZ=UTC
+      - PGID=${PGID:-1000}
+      - PUID=${PUID:-1000}
+      - TZ=${TZ:-UTC}
       - TOR_NICKNAME=Tor4
     ports:
       - 9001:9001/tcp

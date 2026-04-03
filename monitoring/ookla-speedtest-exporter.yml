@@ -6,8 +6,8 @@ services:
     image: ccmpbll/ookla-speedtest-exporter
     restart: unless-stopped
     environment:
-      - PGID=1000
-      - PUID=1000
+      - PGID=${PGID:-1000}
+      - PUID=${PUID:-1000}
       - TZ=America/New_York
     ports:
       - 9142:9142/tcp

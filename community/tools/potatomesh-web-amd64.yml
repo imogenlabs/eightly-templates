@@ -6,9 +6,9 @@ services:
     image: ghcr.io/l5yth/potato-mesh-web-linux-amd64:latest
     restart: unless-stopped
     environment:
-      - PGID=1000
-      - PUID=1000
-      - TZ=UTC
+      - PGID=${PGID:-1000}
+      - PUID=${PUID:-1000}
+      - TZ=${TZ:-UTC}
       - SITE_NAME=PotatoMesh
       - CHANNEL=#LongFast
       - FREQUENCY=915MHz|868MHz|433MHz

@@ -6,9 +6,9 @@ services:
     image: ghcr.io/meshtastic/web
     restart: unless-stopped
     environment:
-      - PGID=1000
-      - PUID=1000
-      - TZ=UTC
+      - PGID=${PGID:-1000}
+      - PUID=${PUID:-1000}
+      - TZ=${TZ:-UTC}
       - ALLOWED_HOST=example.com
     ports:
       - 8080:8080/tcp

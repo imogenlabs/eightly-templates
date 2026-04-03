@@ -6,26 +6,26 @@ services:
     image: ghcr.io/zibbp/ganymede:latest
     restart: unless-stopped
     environment:
-      - PGID=1000
-      - PUID=1000
-      - TZ=UTC
+      - PGID=${PGID:-1000}
+      - PUID=${PUID:-1000}
+      - TZ=${TZ:-UTC}
       - DB_PORT=5432
       - DB_NAME=ganymede
       - DB_SSL=disable|enable
-      - REQUIRE_LOGIN=false|true
-      - OAUTH_ENABLED=false|true
-      - SHOW_SSO_LOGIN_BUTTON=false|true
-      - FORCE_SSO_AUTH=false|true
+      - REQUIRE_LOGIN=false
+      - OAUTH_ENABLED=false
+      - SHOW_SSO_LOGIN_BUTTON=false
+      - FORCE_SSO_AUTH=false
       - MAX_CHAT_DOWNLOAD_EXECUTIONS=1
       - MAX_CHAT_RENDER_EXECUTIONS=1
       - MAX_VIDEO_DOWNLOAD_EXECUTIONS=1
       - MAX_VIDEO_CONVERT_EXECUTIONS=1
-      - DEBUG=false|true
+      - DEBUG=false
       - VIDEOS_DIR=/data/videos
       - TEMP_DIR=/data/temp
       - LOGS_DIR=/data/logs
       - CONFIG_DIR=/data/config
-      - PATH_MIGRATION_ENABLED=true|false
+      - PATH_MIGRATION_ENABLED=true
     ports:
       - 4000:4000/tcp
     networks:

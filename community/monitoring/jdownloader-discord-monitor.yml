@@ -6,8 +6,8 @@ services:
     image: kroeberd/jdownloader-docker-monitor
     restart: unless-stopped
     environment:
-      - PGID=1000
-      - PUID=1000
+      - PGID=${PGID:-1000}
+      - PUID=${PUID:-1000}
       - TZ=Europe/Berlin
       - MYJD_DEVICES=HomeJD
       - INTERVAL=300

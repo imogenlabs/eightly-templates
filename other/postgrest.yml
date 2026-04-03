@@ -6,9 +6,9 @@ services:
     image: postgrest/postgrest:latest
     restart: unless-stopped
     environment:
-      - PGID=1000
-      - PUID=1000
-      - TZ=UTC
+      - PGID=${PGID:-1000}
+      - PUID=${PUID:-1000}
+      - TZ=${TZ:-UTC}
       - PGRST_DB_URI=postgres://USERNAME:PASSWORD@IP_ADDRESS:5432/database
       - PGRST_OPENAPI_SERVER_PROXY_URI=http://127.0.0.1:3000
     ports:

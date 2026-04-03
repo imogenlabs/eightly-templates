@@ -6,9 +6,9 @@ services:
     image: cookiecodedev/rika2mqtt
     restart: unless-stopped
     environment:
-      - PGID=1000
-      - PUID=1000
-      - TZ=UTC
+      - PGID=${PGID:-1000}
+      - PUID=${PUID:-1000}
+      - TZ=${TZ:-UTC}
       - MQTT_PORT=1883
       - MQTT_TELEMETRY_REPORT_TOPIC_NAME=tele/rika2mqtt
       - MQTT_NOTIFICATION_TOPIC_NAME=tele/rika2mqtt-notifications

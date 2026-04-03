@@ -6,9 +6,9 @@ services:
     image: ronnieroller/dahuavto2mqtt:latest
     restart: unless-stopped
     environment:
-      - PGID=1000
-      - PUID=1000
-      - TZ=UTC
+      - PGID=${PGID:-1000}
+      - PUID=${PUID:-1000}
+      - TZ=${TZ:-UTC}
       - DAHUA_VTO_HOST=192.168.1.210
       - DAHUA_VTO_USERNAME=admin
       - MQTT_BROKER_HOST=192.168.1.2

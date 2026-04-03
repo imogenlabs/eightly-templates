@@ -6,9 +6,9 @@ services:
     image: zocker160/handbrake-nvenc:latest
     restart: unless-stopped
     environment:
-      - PGID=1000
-      - PUID=1000
-      - TZ=UTC
+      - PGID=${PGID:-1000}
+      - PUID=${PUID:-1000}
+      - TZ=${TZ:-UTC}
       - AUTOMATED_CONVERSION_PRESET=General/Very Fast 1080p30
       - AUTOMATED_CONVERSION_FORMAT=mp4
       - AUTOMATED_CONVERSION_KEEP_SOURCE=1

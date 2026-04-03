@@ -6,9 +6,9 @@ services:
     image: dependencytrack/frontend
     restart: unless-stopped
     environment:
-      - PGID=1000
-      - PUID=1000
-      - TZ=UTC
+      - PGID=${PGID:-1000}
+      - PUID=${PUID:-1000}
+      - TZ=${TZ:-UTC}
       - API_BASE_URL=http://192.168.1.10:8081
     ports:
       - 8080:8080/tcp

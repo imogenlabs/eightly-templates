@@ -6,9 +6,9 @@ services:
     image: animai/public-pool
     restart: unless-stopped
     environment:
-      - PGID=1000
-      - PUID=1000
-      - TZ=UTC
+      - PGID=${PGID:-1000}
+      - PUID=${PUID:-1000}
+      - TZ=${TZ:-UTC}
       - BITCOIN_RPC_URL=http://192.168.1.100
       - BITCOIN_RPC_PORT=8332
       - BITCOIN_RPC_USER=rpcuser

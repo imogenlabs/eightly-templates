@@ -6,9 +6,9 @@ services:
     image: slskd/slskd:latest
     restart: unless-stopped
     environment:
-      - PGID=1000
-      - PUID=1000
-      - TZ=UTC
+      - PGID=${PGID:-1000}
+      - PUID=${PUID:-1000}
+      - TZ=${TZ:-UTC}
       - SLSKD_REMOTE_CONFIGURATION=false
       - SLSKD_UPLOAD_SPEED_LIMIT=1000
       - SLSKD_SLSK_DIAG_LEVEL=None|Warning|Info|Debug

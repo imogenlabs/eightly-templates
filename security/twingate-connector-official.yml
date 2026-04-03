@@ -6,9 +6,9 @@ services:
     image: twingate/connector:latest
     restart: unless-stopped
     environment:
-      - PGID=1000
-      - PUID=1000
-      - TZ=UTC
+      - PGID=${PGID:-1000}
+      - PUID=${PUID:-1000}
+      - TZ=${TZ:-UTC}
       - TWINGATE_LOG_LEVEL=3
       - TWINGATE_LABEL_DEPLOYED_BY=unraid
     networks:

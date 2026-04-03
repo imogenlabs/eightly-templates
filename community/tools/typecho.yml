@@ -6,9 +6,9 @@ services:
     image: 80x86/typecho
     restart: unless-stopped
     environment:
-      - PGID=1000
-      - PUID=1000
-      - TZ=UTC
+      - PGID=${PGID:-1000}
+      - PUID=${PUID:-1000}
+      - TZ=${TZ:-UTC}
       - HTTPD_USER=www
       - PHP_TZ=Asia/Shanghai
       - PHP_MAX_EXECUTION_TIME=600

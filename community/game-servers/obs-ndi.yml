@@ -6,9 +6,9 @@ services:
     image: asparon/obs-ndi
     restart: unless-stopped
     environment:
-      - PGID=1000
-      - PUID=1000
-      - TZ=UTC
+      - PGID=${PGID:-1000}
+      - PUID=${PUID:-1000}
+      - TZ=${TZ:-UTC}
       - VNC_PW=headless
     ports:
       - 5901:5901/tcp

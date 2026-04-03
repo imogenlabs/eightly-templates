@@ -6,9 +6,9 @@ services:
     image: ghcr.io/freeskier93/apcupsd2influx2.x:latest
     restart: unless-stopped
     environment:
-      - PGID=1000
-      - PUID=1000
-      - TZ=UTC
+      - PGID=${PGID:-1000}
+      - PUID=${PUID:-1000}
+      - TZ=${TZ:-UTC}
       - APCUPSD_HOST=127.0.0.1
       - INFLUXDB_HOST=127.0.0.1
       - INFLUXDB_PORT=8086

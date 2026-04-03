@@ -6,9 +6,9 @@ services:
     image: ghcr.io/home-operations/jbops:rolling
     restart: unless-stopped
     environment:
-      - PGID=1000
-      - PUID=1000
-      - TZ=UTC
+      - PGID=${PGID:-1000}
+      - PUID=${PUID:-1000}
+      - TZ=${TZ:-UTC}
       - JBOPS__SCRIPT_PATH=fun/plexapi_haiku.py
       - PLEXAPI_CONFIG_PATH=/config/config.ini
     networks:

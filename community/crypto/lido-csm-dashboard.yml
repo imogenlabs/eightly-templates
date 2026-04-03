@@ -6,9 +6,9 @@ services:
     image: 0xdespot/lido-csm-dashboard:latest
     restart: unless-stopped
     environment:
-      - PGID=1000
-      - PUID=1000
-      - TZ=UTC
+      - PGID=${PGID:-1000}
+      - PUID=${PUID:-1000}
+      - TZ=${TZ:-UTC}
       - ETH_RPC_URL=https://eth.llamarpc.com
       - BEACON_API_URL=https://beaconcha.in/api/v1
     ports:

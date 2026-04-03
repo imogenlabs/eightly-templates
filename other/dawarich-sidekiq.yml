@@ -6,24 +6,24 @@ services:
     image: freikin/dawarich:latest
     restart: unless-stopped
     environment:
-      - PGID=1000
-      - PUID=1000
-      - TZ=UTC
+      - PGID=${PGID:-1000}
+      - PUID=${PUID:-1000}
+      - TZ=${TZ:-UTC}
       - REDIS_URL=redis://IP_ADDRESS:6379
       - DATABASE_PORT=5432
       - TIME_ZONE=UTC
       - PHOTON_API_HOST=photon.komoot.io
-      - PHOTON_API_USE_HTTPS=true|false
-      - PROMETHEUS_EXPORTER_ENABLED=false|true
+      - PHOTON_API_USE_HTTPS=true
+      - PROMETHEUS_EXPORTER_ENABLED=false
       - PROMETHEUS_EXPORTER_HOST=0.0.0.0
       - PROMETHEUS_EXPORTER_PORT=3001
-      - ENABLE_TELEMETRY=false|true
+      - ENABLE_TELEMETRY=false
       - RAILS_ENV=development
       - APPLICATION_HOST=localhost
       - APPLICATION_HOSTS=localhost
       - BACKGROUND_PROCESSING_CONCURRENCY=10
       - APPLICATION_PROTOCOL=http
-      - SELF_HOSTED=true|false
+      - SELF_HOSTED=true
     networks:
       - proxy
     volumes:

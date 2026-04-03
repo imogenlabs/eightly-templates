@@ -6,9 +6,9 @@ services:
     image: tiredofit/gitlab-runner:latest
     restart: unless-stopped
     environment:
-      - PUID=1000
-      - PGID=1000
-      - TZ=UTC
+      - PUID=${PUID:-1000}
+      - PGID=${PGID:-1000}
+      - TZ=${TZ:-UTC}
     volumes:
       - /opt/appdata/gitlab-runner/config:/etc/gitlab-runner:rw
       - /var/run/docker.sock:/var/run/docker.sock:ro

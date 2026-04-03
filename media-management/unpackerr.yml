@@ -6,12 +6,12 @@ services:
     image: golift/unpackerr
     restart: unless-stopped
     environment:
-      - PGID=1000
-      - PUID=1000
-      - TZ=UTC
-      - UN_DEBUG=false|true
+      - PGID=${PGID:-1000}
+      - PUID=${PUID:-1000}
+      - TZ=${TZ:-UTC}
+      - UN_DEBUG=false
       - UN_TIMEOUT=10s|15s|20s|30s|1m
-      - UN_PARALLEL=1|2|3|4|5|6|7|8
+      - UN_PARALLEL=1|4|5|6|7|8
       - UN_INTERVAL=1m|2m|3m|4m|5m|10m|15m
       - UN_DELETE_DELAY=1m|5m|10m|15m|20m|30m|1h
       - UN_START_DELAY=1m|5m|10m|15m|20m|30m|1h

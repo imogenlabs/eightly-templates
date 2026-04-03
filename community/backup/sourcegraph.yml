@@ -6,9 +6,9 @@ services:
     image: sourcegraph/server:3.10.0
     restart: unless-stopped
     environment:
-      - PGID=1000
-      - PUID=1000
-      - TZ=UTC
+      - PGID=${PGID:-1000}
+      - PUID=${PUID:-1000}
+      - TZ=${TZ:-UTC}
     ports:
       - 7080:7080/tcp
       - 2633:2633/tcp

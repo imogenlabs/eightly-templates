@@ -6,19 +6,19 @@ services:
     image: basshous3/taggarr:latest
     restart: unless-stopped
     environment:
-      - PGID=1000
-      - PUID=1000
-      - TZ=UTC
-      - DRY_RUN=false|true
+      - PGID=${PGID:-1000}
+      - PUID=${PUID:-1000}
+      - TZ=${TZ:-UTC}
+      - DRY_RUN=false
       - TAG_DUB=dub
       - TAG_SEMI=semi-dub
       - TAG_WRONG_DUB=wrong-dub
-      - ADD_TAG_TO_GENRE=true|false
+      - ADD_TAG_TO_GENRE=true
       - TARGET_LANGUAGES=en,fr
       - RUN_INTERVAL_SECONDS=7200
-      - START_RUNNING=true|false
-      - QUICK_MODE=false|true
-      - WRITE_MODE=0|1|2
+      - START_RUNNING=true
+      - QUICK_MODE=false
+      - WRITE_MODE=0
       - LOG_LEVEL=INFO|WARNING|ERROR|DEBUG
     networks:
       - proxy

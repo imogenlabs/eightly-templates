@@ -6,9 +6,9 @@ services:
     image: ghcr.io/danielbrendel/hortusfox-web:latest
     restart: unless-stopped
     environment:
-      - PGID=1000
-      - PUID=1000
-      - TZ=UTC
+      - PGID=${PGID:-1000}
+      - PUID=${PUID:-1000}
+      - TZ=${TZ:-UTC}
       - APP_ADMIN_EMAIL=admin@example.com
       - APP_ADMIN_PASSWORD=password
       - DB_HOST=db

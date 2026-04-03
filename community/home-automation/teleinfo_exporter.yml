@@ -6,9 +6,9 @@ services:
     image: git.d3vyce.fr/d3vyce/teleinfo_exporter:latest
     restart: unless-stopped
     environment:
-      - PGID=1000
-      - PUID=1000
-      - TZ=UTC
+      - PGID=${PGID:-1000}
+      - PUID=${PUID:-1000}
+      - TZ=${TZ:-UTC}
       - BROKER_PORT=1883
       - BROKER_TOPIC=teleinfo/tele/SENSOR
     ports:

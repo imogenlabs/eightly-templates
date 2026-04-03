@@ -6,26 +6,26 @@ services:
     image: kometateam/kometa
     restart: unless-stopped
     environment:
-      - PGID=1000
-      - PUID=1000
-      - TZ=UTC
-      - KOMETA_TEST=false|true
-      - KOMETA_DEBUG=false|true
-      - KOMETA_TRACE=false|true
-      - KOMETA_LOG_REQUESTS=false|true
+      - PGID=${PGID:-1000}
+      - PUID=${PUID:-1000}
+      - TZ=${TZ:-UTC}
+      - KOMETA_TEST=false
+      - KOMETA_DEBUG=false
+      - KOMETA_TRACE=false
+      - KOMETA_LOG_REQUESTS=false
       - NO_VERIFY_SSL=False|True
-      - KOMETA_COLLECTIONS_ONLY=false|true
-      - KOMETA_METADATA_ONLY=false|true
-      - KOMETA_PLAYLISTS_ONLY=false|true
-      - KOMETA_OPERATIONS_ONLY=false|true
-      - KOMETA_OVERLAYS_ONLY=false|true
-      - KOMETA_IGNORE_SCHEDULES=false|true
-      - KOMETA_IGNORE_GHOST=false|true
-      - KOMETA_DELETE_LABELS=false|true
-      - KOMETA_NO_COUNTDOWN=false|true
-      - KOMETA_NO_MISSING=false|true
-      - KOMETA_NO_REPORT=false|true
-      - KOMETA_READ_ONLY_CONFIG=false|true
+      - KOMETA_COLLECTIONS_ONLY=false
+      - KOMETA_METADATA_ONLY=false
+      - KOMETA_PLAYLISTS_ONLY=false
+      - KOMETA_OPERATIONS_ONLY=false
+      - KOMETA_OVERLAYS_ONLY=false
+      - KOMETA_IGNORE_SCHEDULES=false
+      - KOMETA_IGNORE_GHOST=false
+      - KOMETA_DELETE_LABELS=false
+      - KOMETA_NO_COUNTDOWN=false
+      - KOMETA_NO_MISSING=false
+      - KOMETA_NO_REPORT=false
+      - KOMETA_READ_ONLY_CONFIG=false
       - LOW_PRIORITY=False|True
     networks:
       - proxy

@@ -6,9 +6,9 @@ services:
     image: koboldai/koboldcpp
     restart: unless-stopped
     environment:
-      - PGID=1000
-      - PUID=1000
-      - TZ=UTC
+      - PGID=${PGID:-1000}
+      - PUID=${PUID:-1000}
+      - TZ=${TZ:-UTC}
       - KCPP_DONT_TUNNEL=true
       - KCPP_ARGS=--model https://huggingface.co/concedo/KobbleTinyV2-1.1B-GGUF/resolve/main/KobbleTiny-Q4_K.gguf
       - KCPP_DONT_UPDATE=false

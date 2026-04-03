@@ -6,9 +6,9 @@ services:
     image: machinebox/videobox
     restart: unless-stopped
     environment:
-      - PGID=1000
-      - PUID=1000
-      - TZ=UTC
+      - PGID=${PGID:-1000}
+      - PUID=${PUID:-1000}
+      - TZ=${TZ:-UTC}
       - MB_ADDRESS=0.0.0.0
       - MB_DISABLE_CORS=false
       - MB_VIDEOBOX_RESULT_DURATION=1h

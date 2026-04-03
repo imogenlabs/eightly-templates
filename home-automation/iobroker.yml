@@ -6,9 +6,9 @@ services:
     image: buanet/iobroker
     restart: unless-stopped
     environment:
-      - PGID=1000
-      - PUID=1000
-      - TZ=UTC
+      - PGID=${PGID:-1000}
+      - PUID=${PUID:-1000}
+      - TZ=${TZ:-UTC}
     ports:
       - 5683:5683/udp
       - 8282:8282/tcp

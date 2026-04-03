@@ -6,9 +6,9 @@ services:
     image: ghcr.io/gitroomhq/postiz-app:latest
     restart: unless-stopped
     environment:
-      - PGID=1000
-      - PUID=1000
-      - TZ=UTC
+      - PGID=${PGID:-1000}
+      - PUID=${PUID:-1000}
+      - TZ=${TZ:-UTC}
       - MAIN_URL=https://SERVER_IP_ADDRESS:5000
       - FRONTEND_URL=https://SERVER_IP_ADDRESS:5000
       - NEXT_PUBLIC_BACKEND_URL=https://SERVER_IP_ADDRESS:5000/api
@@ -18,7 +18,7 @@ services:
       - CLOUDFLARE_BUCKETNAME=postiz
       - CLOUDFLARE_REGION=auto
       - FEE_AMOUNT=0.05
-      - NOT_SECURED=false|true
+      - NOT_SECURED=false
       - BACKEND_INTERNAL_URL=http://localhost:3000
       - IS_GENERAL=True|False
       - NEXT_PUBLIC_UPLOAD_DIRECTORY=/uploads

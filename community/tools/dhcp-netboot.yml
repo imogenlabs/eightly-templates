@@ -6,9 +6,9 @@ services:
     image: samdbmg/dhcp-netboot.xyz:latest
     restart: unless-stopped
     environment:
-      - PGID=1000
-      - PUID=1000
-      - TZ=UTC
+      - PGID=${PGID:-1000}
+      - PUID=${PUID:-1000}
+      - TZ=${TZ:-UTC}
       - DHCP_RANGE_START=192.168.0.1
     network_mode: host
     privileged: true

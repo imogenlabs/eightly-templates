@@ -6,12 +6,12 @@ services:
     image: ghcr.io/phantombot/phantombot:latest
     restart: unless-stopped
     environment:
-      - PGID=1000
-      - PUID=1000
-      - TZ=UTC
+      - PGID=${PGID:-1000}
+      - PUID=${PUID:-1000}
+      - TZ=${TZ:-UTC}
       - PHANTOMBOT_PANELUSER=Admin
       - PHANTOMBOT_PANELPASSWORD=changeme
-      - PHANTOMBOT_USEHTTPS=true|false
+      - PHANTOMBOT_USEHTTPS=true
     ports:
       - 2500:25000/tcp
     networks:

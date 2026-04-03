@@ -6,9 +6,9 @@ services:
     image: 4gray/iptvnator-backend:latest
     restart: unless-stopped
     environment:
-      - PGID=1000
-      - PUID=1000
-      - TZ=UTC
+      - PGID=${PGID:-1000}
+      - PUID=${PUID:-1000}
+      - TZ=${TZ:-UTC}
       - CLIENT_URL=http://localhost:4333
     ports:
       - 7333:3000/tcp

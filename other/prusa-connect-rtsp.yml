@@ -6,9 +6,9 @@ services:
     image: ghcr.io/beccazero/prusa-connect-rtsp:main
     restart: unless-stopped
     environment:
-      - PGID=1000
-      - PUID=1000
-      - TZ=UTC
+      - PGID=${PGID:-1000}
+      - PUID=${PUID:-1000}
+      - TZ=${TZ:-UTC}
       - PRUSA_CONNECT_URL=https://connect.prusa3d.com/c/snapshot
       - PRUSA_CONNECT_UPLOAD_INTERVAL=30
       - LOGURU_LEVEL=INFO|DEBUG

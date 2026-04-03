@@ -6,9 +6,9 @@ services:
     image: l4rm4nd/traefikshaper:latest
     restart: unless-stopped
     environment:
-      - PGID=1000
-      - PUID=1000
-      - TZ=UTC
+      - PGID=${PGID:-1000}
+      - PUID=${PUID:-1000}
+      - TZ=${TZ:-UTC}
       - APPURL=http://localhost:5000
       - DEFAULT_PRIVATE_CLASS_SOURCE_RANGE=True|False
       - IPSTRATEGY_DEPTH=0

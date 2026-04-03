@@ -6,9 +6,9 @@ services:
     image: nwithan8/ntfy-on-start:latest
     restart: unless-stopped
     environment:
-      - PGID=1000
-      - PUID=1000
-      - TZ=UTC
+      - PGID=${PGID:-1000}
+      - PUID=${PUID:-1000}
+      - TZ=${TZ:-UTC}
       - NTFY_URL=https://ntfy.sh
       - NTFY_TOPIC=server
       - NTFY_TITLE=Startup Complete

@@ -6,16 +6,16 @@ services:
     image: automatischio/automatisch:latest
     restart: unless-stopped
     environment:
-      - PGID=1000
-      - PUID=1000
-      - TZ=UTC
+      - PGID=${PGID:-1000}
+      - PUID=${PUID:-1000}
+      - TZ=${TZ:-UTC}
       - REDIS_HOST=localhost
       - REDIS_PORT=6379
       - POSTGRES_HOST=localhost
       - POSTGRES_PORT=5432
       - POSTGRES_DATABASE=automatisch
       - APP_ENV=production
-      - WORKER=true|false
+      - WORKER=true
     networks:
       - proxy
     volumes:

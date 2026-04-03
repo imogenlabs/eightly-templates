@@ -6,9 +6,9 @@ services:
     image: ghcr.io/invoke-ai/invokeai:latest
     restart: unless-stopped
     environment:
-      - PGID=1000
-      - PUID=1000
-      - TZ=UTC
+      - PGID=${PGID:-1000}
+      - PUID=${PUID:-1000}
+      - TZ=${TZ:-UTC}
       - INVOKEAI_ROOT=/invokeai_root
     ports:
       - 9090:9090/tcp

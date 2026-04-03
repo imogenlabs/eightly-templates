@@ -6,12 +6,12 @@ services:
     image: ghcr.io/lazztech/libre-closet:latest
     restart: unless-stopped
     environment:
-      - PGID=1000
-      - PUID=1000
-      - TZ=UTC
+      - PGID=${PGID:-1000}
+      - PUID=${PUID:-1000}
+      - TZ=${TZ:-UTC}
       - APP_NAME=Libre Closet
-      - AUTH_ENABLED=false|true
-      - PWA_ENABLED=false|true
+      - AUTH_ENABLED=false
+      - PWA_ENABLED=false
       - EMAIL_TRANSPORT=gmail|mailgun
       - DATA_PATH=./data
       - DATABASE_TYPE=sqlite

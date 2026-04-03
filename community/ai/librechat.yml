@@ -6,9 +6,9 @@ services:
     image: ghcr.io/danny-avila/librechat:latest
     restart: unless-stopped
     environment:
-      - PGID=1000
-      - PUID=1000
-      - TZ=UTC
+      - PGID=${PGID:-1000}
+      - PUID=${PUID:-1000}
+      - TZ=${TZ:-UTC}
       - HOST=0.0.0.0
       - DOMAIN_CLIENT=http://[IP]:[PORT:3080]
       - DOMAIN_SERVER=http://[IP]:[PORT:3080]

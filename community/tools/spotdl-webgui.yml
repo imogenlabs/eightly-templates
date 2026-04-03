@@ -6,9 +6,9 @@ services:
     image: spotdl/spotify-downloader
     restart: unless-stopped
     environment:
-      - PGID=1000
-      - PUID=1000
-      - TZ=UTC
+      - PGID=${PGID:-1000}
+      - PUID=${PUID:-1000}
+      - TZ=${TZ:-UTC}
       - /etc/spotdl/config.json=False
       - 0.0.0.0=0.0.0.0
     ports:

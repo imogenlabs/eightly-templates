@@ -6,9 +6,9 @@ services:
     image: machinebox/tagbox
     restart: unless-stopped
     environment:
-      - PGID=1000
-      - PUID=1000
-      - TZ=UTC
+      - PGID=${PGID:-1000}
+      - PUID=${PUID:-1000}
+      - TZ=${TZ:-UTC}
       - MB_ADDRESS=0.0.0.0
       - MB_TAGBOX_READ_ONLY=false
       - MB_TAGBOX_ONLY_CUSTOM_TAGS=false

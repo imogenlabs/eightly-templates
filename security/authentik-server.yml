@@ -6,9 +6,9 @@ services:
     image: ghcr.io/goauthentik/server:2025.8.1
     restart: unless-stopped
     environment:
-      - PGID=1000
-      - PUID=1000
-      - TZ=UTC
+      - PGID=${PGID:-1000}
+      - PUID=${PUID:-1000}
+      - TZ=${TZ:-UTC}
       - AUTHENTIK_REDIS__HOST=redis
       - AUTHENTIK_POSTGRESQL__HOST=postgresql16
       - AUTHENTIK_POSTGRESQL__USER=postgres

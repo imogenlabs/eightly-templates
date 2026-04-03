@@ -6,9 +6,9 @@ services:
     image: tmmrtn/mousehole:latest
     restart: unless-stopped
     environment:
-      - PGID=1000
-      - PUID=1000
-      - TZ=UTC
+      - PGID=${PGID:-1000}
+      - PUID=${PUID:-1000}
+      - TZ=${TZ:-UTC}
       - MOUSEHOLE_USER_AGENT=mousehole-by-timtimtim
       - MOUSEHOLE_CHECK_INTERVAL_SECONDS=300
       - MOUSEHOLE_STALE_RESPONSE_SECONDS=86400

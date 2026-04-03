@@ -6,9 +6,9 @@ services:
     image: dgongut/docker-controller-bot
     restart: unless-stopped
     environment:
-      - PGID=1000
-      - PUID=1000
-      - TZ=UTC
+      - PGID=${PGID:-1000}
+      - PUID=${PUID:-1000}
+      - TZ=${TZ:-UTC}
       - TELEGRAM_GROUP=abc
       - CONTAINER_NAME=Docker-Controller-Bot
       - TELEGRAM_THREAD=1

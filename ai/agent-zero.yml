@@ -6,9 +6,9 @@ services:
     image: agent0ai/agent-zero:latest
     restart: unless-stopped
     environment:
-      - PGID=1000
-      - PUID=1000
-      - TZ=UTC
+      - PGID=${PGID:-1000}
+      - PUID=${PUID:-1000}
+      - TZ=${TZ:-UTC}
       - NVIDIA_VISIBLE_DEVICES=all
       - OLLAMA_BASE_URL=http://localhost:11434
       - LM_STUDIO_BASE_URL=http://localhost:1234/v1

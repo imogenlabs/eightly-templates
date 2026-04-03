@@ -8,9 +8,9 @@ services:
     environment:
       - PGID=100
       - PUID=099
-      - TZ=UTC
+      - TZ=${TZ:-UTC}
       - CRON=0 2 * * *
-      - DOCKER=true|false
+      - DOCKER=true
     network_mode: host
     volumes:
       - /opt/appdata/umtk/app/kometa:/app/kometa:rw

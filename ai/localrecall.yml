@@ -6,9 +6,9 @@ services:
     image: quay.io/mudler/localrecall:latest
     restart: unless-stopped
     environment:
-      - PGID=1000
-      - PUID=1000
-      - TZ=UTC
+      - PGID=${PGID:-1000}
+      - PUID=${PUID:-1000}
+      - TZ=${TZ:-UTC}
       - EMBEDDING_MODEL=granite-embedding-107m-multilingual
       - OPENAI_BASE_URL=http://IP_ADDRESS:8080
       - DATABASE_URL=postgresql://USERNAME:PASSWORD@IP_ADDRESS:5432/localrecall?sslmode=disable

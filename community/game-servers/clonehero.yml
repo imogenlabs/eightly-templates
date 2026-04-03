@@ -6,9 +6,9 @@ services:
     image: ghcr.io/funkecoder23/clonehero-server-docker
     restart: unless-stopped
     environment:
-      - PGID=1000
-      - PUID=1000
-      - TZ=UTC
+      - PGID=${PGID:-1000}
+      - PUID=${PUID:-1000}
+      - TZ=${TZ:-UTC}
       - SERVER_NAME=CloneHeroServer
       - HOST=0.0.0.0
       - LOG_LEVEL=4|3|2|1|0

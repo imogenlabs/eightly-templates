@@ -6,9 +6,9 @@ services:
     image: aradd7/lightarr:latest
     restart: unless-stopped
     environment:
-      - PGID=1000
-      - PUID=1000
-      - TZ=UTC
+      - PGID=${PGID:-1000}
+      - PUID=${PUID:-1000}
+      - TZ=${TZ:-UTC}
       - WIZ_SUBNET=192.168.1.0/24
     ports:
       - 10100:10100/tcp

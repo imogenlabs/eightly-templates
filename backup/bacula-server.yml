@@ -6,8 +6,8 @@ services:
     image: pwa666/bacula-server:13-sqlite3-latest
     restart: unless-stopped
     environment:
-      - PGID=1000
-      - PUID=1000
+      - PGID=${PGID:-1000}
+      - PUID=${PUID:-1000}
       - TZ=Europe/Warsaw
       - WEB_User=admin
       - WEB_Password=difficult

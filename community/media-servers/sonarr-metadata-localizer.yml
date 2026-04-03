@@ -6,9 +6,9 @@ services:
     image: waazaafr/sonarr-metadata-localizer:latest
     restart: unless-stopped
     environment:
-      - PGID=1000
-      - PUID=1000
-      - TZ=UTC
+      - PGID=${PGID:-1000}
+      - PUID=${PUID:-1000}
+      - TZ=${TZ:-UTC}
       - TMDB_LANGUAGE=fr_FR
       - TMDB_IMAGE_LANGUAGE=fr,null
       - CRON_CHECK_INTERVAL=0 6 * * *

@@ -6,16 +6,16 @@ services:
     image: tedder42/browser-screenshot-service:latest
     restart: unless-stopped
     environment:
-      - PGID=1000
-      - PUID=1000
-      - TZ=UTC
+      - PGID=${PGID:-1000}
+      - PUID=${PUID:-1000}
+      - TZ=${TZ:-UTC}
       - BASE_URL=https://globe.adsb.fi/
       - MAP_ARGS=zoom=11&hideSidebar&hideButtons&mapDim=0.3
       - PAGE_ZOOM=150
       - WINDOW_SIZE=1200x1200
       - MAXTIME=30
-      - DISABLE_SHM=false|true
-      - DISABLE_VIZ=false|true
+      - DISABLE_SHM=false
+      - DISABLE_VIZ=false
       - LOAD_SLEEP_TIME=12
     ports:
       - 5042:5042/tcp

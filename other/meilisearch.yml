@@ -6,11 +6,11 @@ services:
     image: getmeili/meilisearch:v1.12
     restart: unless-stopped
     environment:
-      - PGID=1000
-      - PUID=1000
-      - TZ=UTC
+      - PGID=${PGID:-1000}
+      - PUID=${PUID:-1000}
+      - TZ=${TZ:-UTC}
       - MEILI_MASTER_KEY=masterykeymasterkeymasterkeymasterkey
-      - MEILI_NO_ANALYTICS=false|true
+      - MEILI_NO_ANALYTICS=false
       - MEILI_ENV=production
     ports:
       - 7700:7700/tcp

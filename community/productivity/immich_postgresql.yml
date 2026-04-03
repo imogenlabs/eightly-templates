@@ -6,9 +6,9 @@ services:
     image: ghcr.io/immich-app/postgres:18-vectorchord0.5.3-pgvector0.8.1
     restart: unless-stopped
     environment:
-      - PGID=1000
-      - PUID=1000
-      - TZ=UTC
+      - PGID=${PGID:-1000}
+      - PUID=${PUID:-1000}
+      - TZ=${TZ:-UTC}
       - PGDATA=/var/lib/postgresql/data
       - CA_TS_FALLBACK_DIR=/var/lib/postgresql/
     network_mode: host

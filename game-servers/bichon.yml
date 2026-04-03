@@ -6,9 +6,9 @@ services:
     image: rustmailer/bichon:latest
     restart: unless-stopped
     environment:
-      - PGID=1000
-      - PUID=1000
-      - TZ=UTC
+      - PGID=${PGID:-1000}
+      - PUID=${PUID:-1000}
+      - TZ=${TZ:-UTC}
       - BICHON_LOG_LEVEL=info
       - BICHON_ROOT_DIR=/data
       - BICHON_ENABLE_ACCESS_TOKEN=true

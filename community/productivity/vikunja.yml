@@ -6,21 +6,21 @@ services:
     image: vikunja/vikunja:latest
     restart: unless-stopped
     environment:
-      - PGID=1000
-      - PUID=1000
-      - TZ=UTC
-      - VIKUNJA_SERVICE_ENABLEREGISTRATION=true|false
+      - PGID=${PGID:-1000}
+      - PUID=${PUID:-1000}
+      - TZ=${TZ:-UTC}
+      - VIKUNJA_SERVICE_ENABLEREGISTRATION=true
       - VIKUNJA_DATABASE_TYPE=sqlite
       - VIKUNJA_DATABASE_PATH=/etc/vikunja/vikunja.db
       - VIKUNJA_DATABASE_DATABASE=vikunja
-      - VIKUNJA_MAILER_ENABLED=true|false
+      - VIKUNJA_MAILER_ENABLED=true
       - VIKUNJA_MAILER_PORT=465
       - VIKUNJA_MAILER_AUTHTYPE=plain
-      - VIKUNJA_MAILER_SKIPTLSVERIFY=true|false
-      - VIKUNJA_MAILER_FORCESSL=true|false
-      - VIKUNJA_SERVICE_ENABLEEMAILREMINDERS=true|false
-      - VIKUNJA_SERVICE_ENABLEUSERDELETION=true|false
-      - VIKUNJA_CORS_ENABLE=true|false
+      - VIKUNJA_MAILER_SKIPTLSVERIFY=true
+      - VIKUNJA_MAILER_FORCESSL=true
+      - VIKUNJA_SERVICE_ENABLEEMAILREMINDERS=true
+      - VIKUNJA_SERVICE_ENABLEUSERDELETION=true
+      - VIKUNJA_CORS_ENABLE=true
       - VIKUNJA_CORS_MAXAGE=0
     ports:
       - 3456:3456/tcp

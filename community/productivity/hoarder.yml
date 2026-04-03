@@ -6,9 +6,9 @@ services:
     image: ghcr.io/hoarder-app/hoarder:release
     restart: unless-stopped
     environment:
-      - PUID=1000
-      - PGID=1000
-      - TZ=UTC
+      - PUID=${PUID:-1000}
+      - PGID=${PGID:-1000}
+      - TZ=${TZ:-UTC}
       - DATA_DIR=/data
     ports:
       - "3000:3000/tcp"

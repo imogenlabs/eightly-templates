@@ -6,11 +6,11 @@ services:
     image: ghcr.io/atuinsh/atuin:100de6e
     restart: unless-stopped
     environment:
-      - PGID=1000
-      - PUID=1000
-      - TZ=UTC
+      - PGID=${PGID:-1000}
+      - PUID=${PUID:-1000}
+      - TZ=${TZ:-UTC}
       - ATUIN_DB_URI=postgres://$ATUIN_DB_USERNAME:$ATUIN_DB_PASSWORD@db/$ATUIN_DB_NAME
-      - ATUIN_OPEN_REGISTRATION=true|false
+      - ATUIN_OPEN_REGISTRATION=true
       - ATUIN_HOST=0.0.0.0
       - RUST_LOG=info,atuin_server=debug
     ports:

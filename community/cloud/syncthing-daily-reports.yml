@@ -6,9 +6,9 @@ services:
     image: waazaafr/syncthing-daily-reports:latest
     restart: unless-stopped
     environment:
-      - PGID=1000
-      - PUID=1000
-      - TZ=UTC
+      - PGID=${PGID:-1000}
+      - PUID=${PUID:-1000}
+      - TZ=${TZ:-UTC}
       - SYNCTHING_URL=http://syncthing
       - SYNCTHING_API_KEY=xxxxxxxx
       - SYNCTHING_DAYS_INACTIVE=30

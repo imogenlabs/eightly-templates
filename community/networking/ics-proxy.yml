@@ -6,9 +6,9 @@ services:
     image: ghcr.io/13hannes11/ics-proxy:latest
     restart: unless-stopped
     environment:
-      - PGID=1000
-      - PUID=1000
-      - TZ=UTC
+      - PGID=${PGID:-1000}
+      - PUID=${PUID:-1000}
+      - TZ=${TZ:-UTC}
       - PROTOCOL=http|https
       - BASE_URL=IP_ADDRESS:8080
       - DATABASE_URL=sqlite://db/db.db

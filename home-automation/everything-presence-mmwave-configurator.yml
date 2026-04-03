@@ -6,9 +6,9 @@ services:
     image: everythingsmarthome/everything-presence-mmwave-configurator
     restart: unless-stopped
     environment:
-      - PGID=1000
-      - PUID=1000
-      - TZ=UTC
+      - PGID=${PGID:-1000}
+      - PUID=${PUID:-1000}
+      - TZ=${TZ:-UTC}
       - HA_BASE_URL=http://ha-ip:8123
       - HA_LONG_LIVED_TOKEN=LONG_LIVED_TOKEN
     ports:

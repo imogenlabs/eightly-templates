@@ -6,13 +6,13 @@ services:
     image: ghcr.io/woahai321/list-sync:latest
     restart: unless-stopped
     environment:
-      - PGID=1000
-      - PUID=1000
-      - TZ=UTC
+      - PGID=${PGID:-1000}
+      - PUID=${PUID:-1000}
+      - TZ=${TZ:-UTC}
       - OVERSEERR_USER_ID=1
-      - OVERSEERR_4K=false|true
+      - OVERSEERR_4K=false
       - SYNC_INTERVAL=24
-      - AUTOMATED_MODE=true|false
+      - AUTOMATED_MODE=true
     networks:
       - proxy
     volumes:

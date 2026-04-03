@@ -8,9 +8,9 @@ services:
     cap_add:
       - MKNOD
     environment:
-      - PUID=1000
-      - PGID=1000
-      - TZ=UTC
+      - PUID=${PUID:-1000}
+      - PGID=${PGID:-1000}
+      - TZ=${TZ:-UTC}
     ports:
       - "9980:9980/tcp"
     volumes:

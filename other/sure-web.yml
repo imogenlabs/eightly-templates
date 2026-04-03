@@ -6,14 +6,14 @@ services:
     image: ghcr.io/we-promise/sure:latest
     restart: unless-stopped
     environment:
-      - PGID=1000
-      - PUID=1000
-      - TZ=UTC
+      - PGID=${PGID:-1000}
+      - PUID=${PUID:-1000}
+      - TZ=${TZ:-UTC}
       - DB_PORT=5432
       - REDIS_URL=redis://{YOUR-REDIS-IP}:6379/1
-      - SELF_HOSTING_ENABLED=true|false
-      - RAILS_FORCE_SSL=false|true
-      - RAILS_ASSUME_SSL=false|true
+      - SELF_HOSTING_ENABLED=true
+      - RAILS_FORCE_SSL=false
+      - RAILS_ASSUME_SSL=false
     ports:
       - 3000:3000/tcp
     networks:

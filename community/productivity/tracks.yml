@@ -6,9 +6,9 @@ services:
     image: tracksapp/tracks
     restart: unless-stopped
     environment:
-      - PGID=1000
-      - PUID=1000
-      - TZ=UTC
+      - PGID=${PGID:-1000}
+      - PUID=${PUID:-1000}
+      - TZ=${TZ:-UTC}
       - DATABASE_NAME=tracks
       - DATABASE_HOST=10.0.0.10
       - DATABASE_PORT=3306

@@ -6,9 +6,9 @@ services:
     image: rangeofmotion/budget:0.19.0
     restart: unless-stopped
     environment:
-      - PGID=1000
-      - PUID=1000
-      - TZ=UTC
+      - PGID=${PGID:-1000}
+      - PUID=${PUID:-1000}
+      - TZ=${TZ:-UTC}
       - APP_NAME=Budget
       - APP_URL=http://localhost:8000
       - DB_CONNECTION=mysql
@@ -25,7 +25,7 @@ services:
       - MAIL_PASSWORD=null
       - MAIL_ENCRYPTION=null
       - APP_ENV=production
-      - APP_DEBUG=false|true
+      - APP_DEBUG=false
       - APP_LOG_LEVEL=debug|error|info
       - BROADCAST_DRIVER=log
       - CACHE_DRIVER=file

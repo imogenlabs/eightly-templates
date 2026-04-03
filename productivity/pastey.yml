@@ -6,9 +6,9 @@ services:
     image: cesura/pastey
     restart: unless-stopped
     environment:
-      - PGID=1000
-      - PUID=1000
-      - TZ=UTC
+      - PGID=${PGID:-1000}
+      - PUID=${PUID:-1000}
+      - TZ=${TZ:-UTC}
       - PASTEY_RESTRICT_PASTING=False
       - PASTEY_RESTRICT_RAW_PASTING=True
       - PASTEY_RATE_LIMIT=5/hour

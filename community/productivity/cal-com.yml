@@ -6,9 +6,9 @@ services:
     image: calcom/cal.com:latest
     restart: unless-stopped
     environment:
-      - PGID=1000
-      - PUID=1000
-      - TZ=UTC
+      - PGID=${PGID:-1000}
+      - PUID=${PUID:-1000}
+      - TZ=${TZ:-UTC}
       - NEXT_PUBLIC_API_V2_URL=http://localhost:5555/api/v2
     ports:
       - 3000:3000/tcp

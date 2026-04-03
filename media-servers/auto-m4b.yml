@@ -6,9 +6,9 @@ services:
     image: seanap/auto-m4b
     restart: unless-stopped
     environment:
-      - PGID=1000
+      - PGID=${PGID:-1000}
       - PUID=99
-      - TZ=UTC
+      - TZ=${TZ:-UTC}
       - MAKE_BACKUP=N
       - SLEEPTIME=1m
     networks:

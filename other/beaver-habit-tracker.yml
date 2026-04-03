@@ -6,14 +6,14 @@ services:
     image: daya0576/beaverhabits:latest
     restart: unless-stopped
     environment:
-      - PGID=1000
-      - PUID=1000
-      - TZ=UTC
+      - PGID=${PGID:-1000}
+      - PUID=${PUID:-1000}
+      - TZ=${TZ:-UTC}
       - FIRST_DAY_OF_WEEK=0
       - MAX_USER_COUNT=1
-      - INDEX_SHOW_HABIT_COUNT=false|true
+      - INDEX_SHOW_HABIT_COUNT=false
       - HABITS_STORAGE=USER_DISK|DATABASE
-      - ENABLE_IOS_STANDALONE=false|true
+      - ENABLE_IOS_STANDALONE=false
     ports:
       - 8080:8080/tcp
     networks:

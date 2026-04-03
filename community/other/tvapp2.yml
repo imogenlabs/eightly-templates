@@ -6,9 +6,9 @@ services:
     image: ghcr.io/thebinaryninja/tvapp2:latest
     restart: unless-stopped
     environment:
-      - PGID=1000
-      - PUID=1000
-      - TZ=UTC
+      - PGID=${PGID:-1000}
+      - PUID=${PUID:-1000}
+      - TZ=${TZ:-UTC}
       - WEB_IP=0.0.0.0
       - WEB_PORT=4124
       - URL_REPO=https://git.binaryninja.net/BinaryNinja/

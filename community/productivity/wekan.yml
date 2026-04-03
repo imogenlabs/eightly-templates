@@ -6,9 +6,9 @@ services:
     image: wekanteam/wekan
     restart: unless-stopped
     environment:
-      - PGID=1000
-      - PUID=1000
-      - TZ=UTC
+      - PGID=${PGID:-1000}
+      - PUID=${PUID:-1000}
+      - TZ=${TZ:-UTC}
       - MONGO_URL=mongodb://db
     ports:
       - 5555:8080/tcp

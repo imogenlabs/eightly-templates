@@ -8,8 +8,8 @@ services:
     environment:
       - PGID=100
       - PUID=99
-      - TZ=UTC
-      - ACCEPT_EULA=false|true
+      - TZ=${TZ:-UTC}
+      - ACCEPT_EULA=false
     network_mode: host
     volumes:
       - /opt/appdata/minecraft-fabric/MCserver/world/:/MCserver/world/:rw,slave

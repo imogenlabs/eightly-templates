@@ -6,25 +6,25 @@ services:
     image: g0t3nks/amutorrent:latest
     restart: unless-stopped
     environment:
-      - PGID=1000
-      - PUID=1000
-      - TZ=UTC
-      - AMULE_ENABLED=false|true
+      - PGID=${PGID:-1000}
+      - PUID=${PUID:-1000}
+      - TZ=${TZ:-UTC}
+      - AMULE_ENABLED=false
       - AMULE_PORT=4712
-      - RTORRENT_ENABLED=false|true
+      - RTORRENT_ENABLED=false
       - RTORRENT_PORT=8000
-      - RTORRENT_USE_SSL=false|true
-      - QBITTORRENT_ENABLED=false|true
+      - RTORRENT_USE_SSL=false
+      - QBITTORRENT_ENABLED=false
       - QBITTORRENT_PORT=8080
       - QBITTORRENT_USERNAME=admin
-      - QBITTORRENT_USE_SSL=false|true
-      - DELUGE_ENABLED=false|true
+      - QBITTORRENT_USE_SSL=false
+      - DELUGE_ENABLED=false
       - DELUGE_PORT=8112
-      - DELUGE_USE_SSL=false|true
-      - TRANSMISSION_ENABLED=false|true
+      - DELUGE_USE_SSL=false
+      - TRANSMISSION_ENABLED=false
       - TRANSMISSION_PORT=9091
-      - TRANSMISSION_USE_SSL=false|true
-      - WEB_AUTH_ENABLED=true|false
+      - TRANSMISSION_USE_SSL=false
+      - WEB_AUTH_ENABLED=true
     ports:
       - 4000:4000/tcp
     networks:

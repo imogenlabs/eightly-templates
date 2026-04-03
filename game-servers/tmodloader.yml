@@ -6,9 +6,9 @@ services:
     image: jacobsmile/tmodloader1.4:latest
     restart: unless-stopped
     environment:
-      - PGID=1000
-      - PUID=1000
-      - TZ=UTC
+      - PGID=${PGID:-1000}
+      - PUID=${PUID:-1000}
+      - TZ=${TZ:-UTC}
       - TMOD_SHUTDOWN_MESSAGE=Server is shutting down NOW!
       - TMOD_AUTOSAVE_INTERVAL=10
       - TMOD_PASS=docker

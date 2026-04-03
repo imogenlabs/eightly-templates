@@ -6,13 +6,13 @@ services:
     image: voc0der/youtubedl-material:nightly
     restart: unless-stopped
     environment:
-      - PGID=1000
-      - PUID=1000
-      - TZ=UTC
+      - PGID=${PGID:-1000}
+      - PUID=${PUID:-1000}
+      - TZ=${TZ:-UTC}
       - ytdl_title_top=YoutubeDL Material
       - UID=99
       - GID=100
-      - ytdl_allow_advanced_download=true|false
+      - ytdl_allow_advanced_download=true
     ports:
       - 17442:17442/tcp
     networks:

@@ -6,9 +6,9 @@ services:
     image: mmartial/comfyui-nvidia-docker
     restart: unless-stopped
     environment:
-      - PGID=1000
-      - PUID=1000
-      - TZ=UTC
+      - PGID=${PGID:-1000}
+      - PUID=${PUID:-1000}
+      - TZ=${TZ:-UTC}
       - WANTED_UID=99
       - WANTED_GID=100
       - USE_UV=false

@@ -6,9 +6,9 @@ services:
     image: n8nio/n8n
     restart: unless-stopped
     environment:
-      - PGID=1000
-      - PUID=1000
-      - TZ=UTC
+      - PGID=${PGID:-1000}
+      - PUID=${PUID:-1000}
+      - TZ=${TZ:-UTC}
       - GENERIC_TIMEZONE=America/Los_Angeles
     ports:
       - 5678:5678/tcp

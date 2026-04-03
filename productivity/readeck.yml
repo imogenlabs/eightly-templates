@@ -6,9 +6,9 @@ services:
     image: codeberg.org/readeck/readeck:latest
     restart: unless-stopped
     environment:
-      - PGID=1000
-      - PUID=1000
-      - TZ=UTC
+      - PGID=${PGID:-1000}
+      - PUID=${PUID:-1000}
+      - TZ=${TZ:-UTC}
       - READECK_LOG_LEVEL=info
       - READECK_SERVER_HOST=0.0.0.0
       - READECK_SERVER_PREFIX=/

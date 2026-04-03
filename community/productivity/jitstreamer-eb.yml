@@ -6,9 +6,9 @@ services:
     image: jkcoxson/jitstreamer-eb:latest
     restart: unless-stopped
     environment:
-      - PGID=1000
-      - PUID=1000
-      - TZ=UTC
+      - PGID=${PGID:-1000}
+      - PUID=${PUID:-1000}
+      - TZ=${TZ:-UTC}
     ports:
       - 9172:9172/tcp
       - 51869:51869/udp

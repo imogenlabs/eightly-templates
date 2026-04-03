@@ -6,9 +6,9 @@ services:
     image: ghcr.io/moghtech/komodo-periphery:latest
     restart: unless-stopped
     environment:
-      - PGID=1000
-      - PUID=1000
-      - TZ=UTC
+      - PGID=${PGID:-1000}
+      - PUID=${PUID:-1000}
+      - TZ=${TZ:-UTC}
       - PERIPHERY_PASSKEYS=xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
       - PERIPHERY_INCLUDE_DISK_MOUNTS=/etc/hostname
       - PERIPHERY_ROOT_DIRECTORY=/etc/komodo

@@ -6,12 +6,12 @@ services:
     image: 2fauth/2fauth:latest
     restart: unless-stopped
     environment:
-      - PGID=1000
-      - PUID=1000
-      - TZ=UTC
-      - APP_DEBUG=false|true
+      - PGID=${PGID:-1000}
+      - PUID=${PUID:-1000}
+      - TZ=${TZ:-UTC}
+      - APP_DEBUG=false
       - LOG_LEVEL=info|debug|notice|warning|error|critical|alert|emergency
-      - MAIL_VERIFY_SSL_PEER=true|false
+      - MAIL_VERIFY_SSL_PEER=true
       - AUTHENTICATION_GUARD=web-guard|reverse-proxy-guard
       - WEBAUTHN_USER_VERIFICATION=preferred|required|discouraged
     ports:

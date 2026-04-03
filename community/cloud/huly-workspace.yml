@@ -6,13 +6,13 @@ services:
     image: hardcoreeng/workspace:latest
     restart: unless-stopped
     environment:
-      - PGID=1000
-      - PUID=1000
-      - TZ=UTC
+      - PGID=${PGID:-1000}
+      - PUID=${PUID:-1000}
+      - TZ=${TZ:-UTC}
       - MONGO_URL=mongodb://localhost:27017
       - TRANSACTOR_URL=ws://localhost:3333
       - ACCOUNTS_URL=http://localhost:3000
-      - NOTIFY_INBOX_ONLY=true|false
+      - NOTIFY_INBOX_ONLY=true
       - MODEL_ENABLED=*
     networks:
       - proxy

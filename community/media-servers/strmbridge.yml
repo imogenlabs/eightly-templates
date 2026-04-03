@@ -6,9 +6,9 @@ services:
     image: anthonymccann90/strmbridge:latest
     restart: unless-stopped
     environment:
-      - PGID=1000
-      - PUID=1000
-      - TZ=UTC
+      - PGID=${PGID:-1000}
+      - PUID=${PUID:-1000}
+      - TZ=${TZ:-UTC}
       - App__ServiceBaseUrl=http://[IP]:9847
       - Providers__RealDebrid__IsEnabled=false
       - Providers__Torbox__IsEnabled=false

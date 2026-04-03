@@ -6,9 +6,9 @@ services:
     image: jpyles0524/scraperr:latest
     restart: unless-stopped
     environment:
-      - PGID=1000
-      - PUID=1000
-      - TZ=UTC
+      - PGID=${PGID:-1000}
+      - PUID=${PUID:-1000}
+      - TZ=${TZ:-UTC}
       - NEXT_PUBLIC_API_URL=http://IP_ADDRESS:8000
       - SERVER_URL=http://IP_ADDRESS:8000
     ports:

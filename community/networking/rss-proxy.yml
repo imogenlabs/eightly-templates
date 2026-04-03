@@ -6,9 +6,9 @@ services:
     image: damoeb/rss-proxy:2
     restart: unless-stopped
     environment:
-      - PGID=1000
-      - PUID=1000
-      - TZ=UTC
+      - PGID=${PGID:-1000}
+      - PUID=${PUID:-1000}
+      - TZ=${TZ:-UTC}
       - APP_API_GATEWAY_URL=https://mydomain.com
       - LOG_LEVEL=info|error|warn|debug
     ports:

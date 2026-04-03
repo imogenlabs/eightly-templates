@@ -6,9 +6,9 @@ services:
     image: diygod/rsshub
     restart: unless-stopped
     environment:
-      - PGID=1000
-      - PUID=1000
-      - TZ=UTC
+      - PGID=${PGID:-1000}
+      - PUID=${PUID:-1000}
+      - TZ=${TZ:-UTC}
       - CACHE_TYPE=memory
       - CACHE_EXPIRE=5 * 60
       - REDIS_URL=redis://localhost:6379/

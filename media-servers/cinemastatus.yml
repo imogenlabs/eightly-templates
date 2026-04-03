@@ -6,9 +6,9 @@ services:
     image: keenaanee/cinemastatus:latest
     restart: unless-stopped
     environment:
-      - PGID=1000
-      - PUID=1000
-      - TZ=UTC
+      - PGID=${PGID:-1000}
+      - PUID=${PUID:-1000}
+      - TZ=${TZ:-UTC}
       - DISCORD_TOKEN=YOUR_BOT_TOKEN_HERE
       - PLEX_URL=http://127.0.0.1:32400
       - PLEX_TOKEN=YOUR_PLEX_TOKEN_HERE

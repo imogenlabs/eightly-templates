@@ -6,9 +6,9 @@ services:
     image: ghcr.io/tommythehuman/meeplestats/backend:latest
     restart: unless-stopped
     environment:
-      - PGID=1000
-      - PUID=1000
-      - TZ=UTC
+      - PGID=${PGID:-1000}
+      - PUID=${PUID:-1000}
+      - TZ=${TZ:-UTC}
       - MONGO_URI=mongodb://root:password@IP_ADDRESS:27017/meeplestats?authSource=admin
       - DB_NAME=meeplestats
       - JWT_ACCESS_TOKEN_EXPIRES=28

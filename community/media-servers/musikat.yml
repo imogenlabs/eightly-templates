@@ -6,11 +6,11 @@ services:
     image: ghcr.io/soggy8/musikat:latest
     restart: unless-stopped
     environment:
-      - PGID=1000
-      - PUID=1000
-      - TZ=UTC
+      - PGID=${PGID:-1000}
+      - PUID=${PUID:-1000}
+      - TZ=${TZ:-UTC}
       - NAVIDROME_API_URL=http://IP_ADDRESS:4533
-      - NAVIDROME_SYNC_ENABLED=false|true
+      - NAVIDROME_SYNC_ENABLED=false
       - SPOTIFY_REDIRECT_URI=http://localhost:8000/callback
       - OUTPUT_FORMAT=mp3
       - AUDIO_QUALITY=128

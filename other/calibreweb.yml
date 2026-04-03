@@ -6,10 +6,10 @@ services:
     image: technosoft2000/calibre-web
     restart: unless-stopped
     environment:
-      - PGID=1000
+      - PGID=${PGID:-1000}
       - PUID=99
-      - TZ=UTC
-      - SET_CONTAINER_TIMEZONE=true|false
+      - TZ=${TZ:-UTC}
+      - SET_CONTAINER_TIMEZONE=true
       - CONTAINER_TIMEZONE=UTC
     ports:
       - 8083:8083/tcp

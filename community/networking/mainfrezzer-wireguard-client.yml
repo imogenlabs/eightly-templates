@@ -6,9 +6,9 @@ services:
     image: ghcr.io/mainfrezzer/wg-bridge:latest
     restart: unless-stopped
     environment:
-      - PGID=1000
-      - PUID=1000
-      - TZ=UTC
+      - PGID=${PGID:-1000}
+      - PUID=${PUID:-1000}
+      - TZ=${TZ:-UTC}
       - LAN_NETWORK=192.168.2.0/24
       - LAN_NETWORK6=fd00::/64
       - HTTPPORT=8080

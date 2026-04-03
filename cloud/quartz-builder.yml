@@ -6,9 +6,9 @@ services:
     image: typingpenguin/quartz_builder
     restart: unless-stopped
     environment:
-      - PGID=1000
-      - PUID=1000
-      - TZ=UTC
+      - PGID=${PGID:-1000}
+      - PUID=${PUID:-1000}
+      - TZ=${TZ:-UTC}
       - VAULT_DIR=/vault
       - OUTPUT_DIR=/output
       - TIMER=20

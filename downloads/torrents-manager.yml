@@ -6,9 +6,9 @@ services:
     image: registry.gitlab.com/h0st1ng/media/torrents-manager/master:latest
     restart: unless-stopped
     environment:
-      - PGID=1000
-      - PUID=1000
-      - TZ=UTC
+      - PGID=${PGID:-1000}
+      - PUID=${PUID:-1000}
+      - TZ=${TZ:-UTC}
       - QBITTORRENT_URL=http://localhost:8080
       - QBITTORRENT_USERNAME=admin
       - DEFAULT_NIGHT_START=23:30

@@ -6,9 +6,9 @@ services:
     image: mailserver/docker-mailserver:latest
     restart: unless-stopped
     environment:
-      - PGID=1000
-      - PUID=1000
-      - TZ=UTC
+      - PGID=${PGID:-1000}
+      - PUID=${PUID:-1000}
+      - TZ=${TZ:-UTC}
       - ENABLE_POSTGREY=0
       - ENABLE_FAIL2BAN=0
       - ENABLE_CLAMAV=1

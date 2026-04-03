@@ -6,19 +6,19 @@ services:
     image: anirdev/slink:latest
     restart: unless-stopped
     environment:
-      - PGID=1000
-      - PUID=1000
-      - TZ=UTC
-      - USER_APPROVAL_REQUIRED=true|false
-      - USER_ALLOW_UNAUTHENTICATED_ACCESS=true|false
+      - PGID=${PGID:-1000}
+      - PUID=${PUID:-1000}
+      - TZ=${TZ:-UTC}
+      - USER_APPROVAL_REQUIRED=true
+      - USER_ALLOW_UNAUTHENTICATED_ACCESS=true
       - USER_PASSWORD_MIN_LENGTH=6
       - USER_PASSWORD_REQUIREMENTS=15
       - IMAGE_MAX_SIZE=15M
-      - IMAGE_STRIP_EXIF_METADATA=true|false
+      - IMAGE_STRIP_EXIF_METADATA=true
       - STORAGE_PROVIDER=local|smb|s3
       - ORIGIN=http://localhost:3000
       - SWOOLE_WORKER_NUM=4
-      - API_ENABLED=true|false
+      - API_ENABLED=true
     ports:
       - 3000:3000/tcp
     networks:

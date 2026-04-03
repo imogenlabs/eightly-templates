@@ -6,11 +6,11 @@ services:
     image: shlinkio/shlink:latest
     restart: unless-stopped
     environment:
-      - PGID=1000
-      - PUID=1000
-      - TZ=UTC
+      - PGID=${PGID:-1000}
+      - PUID=${PUID:-1000}
+      - TZ=${TZ:-UTC}
       - DEFAULT_DOMAIN=doma.in
-      - IS_HTTPS_ENABLED=true|false
+      - IS_HTTPS_ENABLED=true
       - DB_DRIVER=maria|mysql|postgres|mssql
       - DB_NAME=shlink
       - DB_USER=root

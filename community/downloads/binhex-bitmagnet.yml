@@ -8,14 +8,14 @@ services:
     environment:
       - PGID=100
       - PUID=99
-      - TZ=UTC
-      - POSTGRES_BACKUP_DB=false|true
+      - TZ=${TZ:-UTC}
+      - POSTGRES_BACKUP_DB=false
       - POSTGRES_BACKUP_RETENTION_DAYS=7
-      - POSTGRES_SCHEDULED_BACKUP=false|true
+      - POSTGRES_SCHEDULED_BACKUP=false
       - POSTGRES_SCHEDULED_BACKUP_INTERVAL_HOURS=48
-      - POSTGRES_RESTORE_DB=false|true
-      - POSTGRES_VACUUM_DB=false|true
-      - POSTGRES_REINDEX_DB=false|true
+      - POSTGRES_RESTORE_DB=false
+      - POSTGRES_VACUUM_DB=false
+      - POSTGRES_REINDEX_DB=false
       - PROCESSOR_CONCURRENCY=1
       - ENABLE_HEALTHCHECK=yes|no
       - HEALTHCHECK_HOSTNAME=google.com

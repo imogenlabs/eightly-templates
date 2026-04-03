@@ -6,9 +6,9 @@ services:
     image: ofsm/ofsm
     restart: unless-stopped
     environment:
-      - PGID=1000
-      - PUID=1000
-      - TZ=UTC
+      - PGID=${PGID:-1000}
+      - PUID=${PUID:-1000}
+      - TZ=${TZ:-UTC}
       - FACTORIO_VERSION=stable
     ports:
       - 80:80/tcp

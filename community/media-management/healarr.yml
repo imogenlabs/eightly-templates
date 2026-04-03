@@ -6,10 +6,10 @@ services:
     image: ghcr.io/mescon/healarr:latest
     restart: unless-stopped
     environment:
-      - PGID=1000
-      - PUID=1000
-      - TZ=UTC
-      - HEALARR_DRY_RUN=false|true
+      - PGID=${PGID:-1000}
+      - PUID=${PUID:-1000}
+      - TZ=${TZ:-UTC}
+      - HEALARR_DRY_RUN=false
       - HEALARR_RETENTION_DAYS=90
       - HEALARR_DEFAULT_MAX_RETRIES=3
       - HEALARR_VERIFICATION_TIMEOUT=72h

@@ -6,9 +6,9 @@ services:
     image: bitnami/keycloak:latest
     restart: unless-stopped
     environment:
-      - PGID=1000
-      - PUID=1000
-      - TZ=UTC
+      - PGID=${PGID:-1000}
+      - PUID=${PUID:-1000}
+      - TZ=${TZ:-UTC}
       - KEYCLOAK_ADMIN=admin
       - KEYCLOAK_ADMIN_PASSWORD=password
       - KEYCLOAK_DATABASE_HOST=192.168.100.100
@@ -16,8 +16,8 @@ services:
       - KEYCLOAK_DATABASE_USER=keyclock
       - KEYCLOAK_DATABASE_PASSWORD=password
       - KEYCLOAK_DATABASE_NAME=keyclock
-      - KEYCLOAK_PRODUCTION=true|false
-      - KEYCLOAK_HOSTNAME_STRICT=false|true
+      - KEYCLOAK_PRODUCTION=true
+      - KEYCLOAK_HOSTNAME_STRICT=false
     ports:
       - 8080:8080/tcp
     networks:

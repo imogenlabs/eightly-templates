@@ -6,25 +6,25 @@ services:
     image: ghcr.io/techarohq/anubis:latest
     restart: unless-stopped
     environment:
-      - PGID=1000
-      - PUID=1000
-      - TZ=UTC
+      - PGID=${PGID:-1000}
+      - PUID=${PUID:-1000}
+      - TZ=${TZ:-UTC}
       - TARGET=http://localhost:3923
       - BIND=:8923
       - BIND_NETWORK=tcp
-      - COOKIE_DYNAMIC_DOMAIN=false|true
+      - COOKIE_DYNAMIC_DOMAIN=false
       - COOKIE_EXPIRATION_TIME=168h
-      - COOKIE_PARTITIONED=false|true
-      - COOKIE_SECURE=true|false
+      - COOKIE_PARTITIONED=false
+      - COOKIE_SECURE=true
       - DIFFICULTY=4
       - METRICS_BIND=:9090
       - METRICS_BIND_NETWORK=tcp
       - OG_EXPIRY_TIME=24h
-      - OG_PASSTHROUGH=false|true
-      - OG_CACHE_CONSIDER_HOST=false|true
-      - SERVE_ROBOTS_TXT=false|true
-      - STRIP_BASE_PREFIX=false|true
-      - XFF_STRIP_PRIVATE=true|false
+      - OG_PASSTHROUGH=false
+      - OG_CACHE_CONSIDER_HOST=false
+      - SERVE_ROBOTS_TXT=false
+      - STRIP_BASE_PREFIX=false
+      - XFF_STRIP_PRIVATE=true
     ports:
       - 8923:8923/tcp
       - 9090:9090/tcp

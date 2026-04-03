@@ -6,9 +6,9 @@ services:
     image: openzwave/ozwdaemon:allinone-latest
     restart: unless-stopped
     environment:
-      - PGID=1000
-      - PUID=1000
-      - TZ=UTC
+      - PGID=${PGID:-1000}
+      - PUID=${PUID:-1000}
+      - TZ=${TZ:-UTC}
       - MQTT_PORT=1883
     ports:
       - 7800:7800/tcp

@@ -6,11 +6,11 @@ services:
     image: crazymax/diun:latest
     restart: unless-stopped
     environment:
-      - PGID=1000
-      - PUID=1000
-      - TZ=UTC
+      - PGID=${PGID:-1000}
+      - PUID=${PUID:-1000}
+      - TZ=${TZ:-UTC}
       - LOG_LEVEL=info|error|debug
-      - LOG_JSON=false|true
+      - LOG_JSON=false
     networks:
       - proxy
     volumes:

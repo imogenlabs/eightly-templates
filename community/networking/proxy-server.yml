@@ -6,11 +6,11 @@ services:
     image: ghcr.io/ich777/proxy-server
     restart: unless-stopped
     environment:
-      - PGID=1000
-      - PUID=1000
-      - TZ=UTC
-      - HTTP_PROXY=true|false
-      - SOCKS5_PROXY=true|false
+      - PGID=${PGID:-1000}
+      - PUID=${PUID:-1000}
+      - TZ=${TZ:-UTC}
+      - HTTP_PROXY=true
+      - SOCKS5_PROXY=true
       - SOCKS5_PROXY_PORT=1080
     ports:
       - 8118:8118/tcp

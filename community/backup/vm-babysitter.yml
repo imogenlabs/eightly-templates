@@ -6,9 +6,9 @@ services:
     image: ghcr.io/staffwerke/vm-babysitter
     restart: unless-stopped
     environment:
-      - PGID=1000
-      - PUID=1000
-      - TZ=UTC
+      - PGID=${PGID:-1000}
+      - PUID=${PUID:-1000}
+      - TZ=${TZ:-UTC}
       - MAX_BACKUPS_PER_CHAIN=30
       - BACKUP_SCHEDULE=@daily
       - LOCAL_BACKUP_CHAINS_TO_KEEP=1

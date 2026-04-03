@@ -6,9 +6,9 @@ services:
     image: olilanz/ai-yue-gp
     restart: unless-stopped
     environment:
-      - PGID=1000
-      - PUID=1000
-      - TZ=UTC
+      - PGID=${PGID:-1000}
+      - PUID=${PUID:-1000}
+      - TZ=${TZ:-UTC}
       - YUEGP_PROFILE=3
       - YUEGP_CUDA_IDX=0
       - YUEGP_ENABLE_ICL=0

@@ -6,15 +6,15 @@ services:
     image: mauricenino/dashdot:latest
     restart: unless-stopped
     environment:
-      - PGID=1000
-      - PUID=1000
-      - TZ=UTC
+      - PGID=${PGID:-1000}
+      - PUID=${PUID:-1000}
+      - TZ=${TZ:-UTC}
       - DASHDOT_PORT=3001
-      - DASHDOT_SHOW_HOST=true|false
-      - DASHDOT_ACCEPT_OOKLA_EULA=true|false
-      - DASHDOT_ENABLE_CPU_TEMPS=false|true
-      - DASHDOT_USE_IMPERIAL=false|true
-      - DASHDOT_ALWAYS_SHOW_PERCENTAGES=false|true
+      - DASHDOT_SHOW_HOST=true
+      - DASHDOT_ACCEPT_OOKLA_EULA=true
+      - DASHDOT_ENABLE_CPU_TEMPS=false
+      - DASHDOT_USE_IMPERIAL=false
+      - DASHDOT_ALWAYS_SHOW_PERCENTAGES=false
     ports:
       - 3001:3001/tcp
     networks:

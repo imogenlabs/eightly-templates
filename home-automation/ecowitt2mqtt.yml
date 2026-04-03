@@ -6,16 +6,16 @@ services:
     image: bachya/ecowitt2mqtt
     restart: unless-stopped
     environment:
-      - PGID=1000
-      - PUID=1000
-      - TZ=UTC
+      - PGID=${PGID:-1000}
+      - PUID=${PUID:-1000}
+      - TZ=${TZ:-UTC}
       - ECOWITT2MQTT_MQTT_USERNAME=ecowitt
       - ECOWITT2MQTT_MQTT_PASSWORD=ecowitt
       - ECOWITT2MQTT_MQTT_BROKER=mqtt
       - ECOWITT2MQTT_MQTT_PORT=1883
-      - ECOWITT2MQTT_HASS_DISCOVERY=true|false
+      - ECOWITT2MQTT_HASS_DISCOVERY=true
       - ECOWITT2MQTT_OUTPUT_UNIT_SYSTEM=imperial|metric
-      - ECOWITT2MQTT_VERBOSE=false|true
+      - ECOWITT2MQTT_VERBOSE=false
     ports:
       - 8080:8080/tcp
     networks:

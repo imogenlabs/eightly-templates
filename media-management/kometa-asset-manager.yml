@@ -6,8 +6,8 @@ services:
     image: ghcr.io/thedinz/kam:latest
     restart: unless-stopped
     environment:
-      - PGID=1000
-      - PUID=1000
+      - PGID=${PGID:-1000}
+      - PUID=${PUID:-1000}
       - TZ=America/New_York
     ports:
       - 7171:8000/tcp

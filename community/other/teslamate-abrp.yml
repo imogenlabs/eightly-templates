@@ -6,9 +6,9 @@ services:
     image: fetzu/teslamate-abrp:latest
     restart: unless-stopped
     environment:
-      - PGID=1000
-      - PUID=1000
-      - TZ=UTC
+      - PGID=${PGID:-1000}
+      - PUID=${PUID:-1000}
+      - TZ=${TZ:-UTC}
       - CAR_NUMBER=1
     networks:
       - proxy

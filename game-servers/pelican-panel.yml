@@ -6,11 +6,11 @@ services:
     image: ghcr.io/pelican-dev/panel:latest
     restart: unless-stopped
     environment:
-      - PGID=1000
-      - PUID=1000
-      - TZ=UTC
+      - PGID=${PGID:-1000}
+      - PUID=${PUID:-1000}
+      - TZ=${TZ:-UTC}
       - APP_URL=http://localhost
-      - BEHIND_PROXY=false|true
+      - BEHIND_PROXY=false
     ports:
       - 80:80/tcp
       - 443:443/tcp

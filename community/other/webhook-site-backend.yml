@@ -6,16 +6,16 @@ services:
     image: webhooksite/laravel-echo-server:latest
     restart: unless-stopped
     environment:
-      - PGID=1000
-      - PUID=1000
-      - TZ=UTC
+      - PGID=${PGID:-1000}
+      - PUID=${PUID:-1000}
+      - TZ=${TZ:-UTC}
       - LARAVEL_ECHO_SERVER_AUTH_HOST=http://localhost
       - ECHO_REDIS_HOSTNAME=localhost
       - ECHO_REDIS_PORT=6379
       - LARAVEL_ECHO_SERVER_HOST=0.0.0.0
       - LARAVEL_ECHO_SERVER_PORT=6001
       - ECHO_PROTOCOL=http
-      - ECHO_ALLOW_CORS=true|false
+      - ECHO_ALLOW_CORS=true
       - ECHO_ALLOW_ORIGIN=*
       - ECHO_ALLOW_METHODS=*
       - ECHO_ALLOW_HEADERS=*

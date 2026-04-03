@@ -8,7 +8,7 @@ services:
     environment:
       - PGID=100
       - PUID=99
-      - TZ=UTC
+      - TZ=${TZ:-UTC}
       - VPN_ENABLED=yes|no
       - VPN_PROV=pia|airvpn|protonvpn|custom
       - VPN_CLIENT=openvpn|wireguard
@@ -21,7 +21,7 @@ services:
       - SOCKS_PASS=socks
       - LAN_NETWORK=192.168.1.0/24
       - NAME_SERVERS=1.1.1.1,1.0.0.1
-      - DEBUG=false|true
+      - DEBUG=false
       - ENABLE_HEALTHCHECK=yes|no
       - HEALTHCHECK_HOSTNAME=google.com
       - UMASK=000

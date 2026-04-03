@@ -6,9 +6,9 @@ services:
     image: castopod/castopod:latest
     restart: unless-stopped
     environment:
-      - PGID=1000
-      - PUID=1000
-      - TZ=UTC
+      - PGID=${PGID:-1000}
+      - PUID=${PUID:-1000}
+      - TZ=${TZ:-UTC}
       - CP_BASEURL=http://localhost:8000
       - CP_REDIS_PORT=6379
       - CP_REDIS_DATABASE=0

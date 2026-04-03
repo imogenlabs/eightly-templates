@@ -6,9 +6,9 @@ services:
     image: registry.supertokens.io/supertokens/supertokens-postgresql:latest
     restart: unless-stopped
     environment:
-      - PGID=1000
-      - PUID=1000
-      - TZ=UTC
+      - PGID=${PGID:-1000}
+      - PUID=${PUID:-1000}
+      - TZ=${TZ:-UTC}
       - POSTGRESQL_CONNECTION_URI=postgresql://username:pass@IP_ADDRESS/dbName
     ports:
       - 3567:3567/tcp

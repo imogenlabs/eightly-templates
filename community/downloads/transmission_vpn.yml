@@ -6,22 +6,22 @@ services:
     image: haugene/transmission-openvpn:dev
     restart: unless-stopped
     environment:
-      - PGID=1000
-      - PUID=1000
-      - TZ=UTC
+      - PGID=${PGID:-1000}
+      - PUID=${PUID:-1000}
+      - TZ=${TZ:-UTC}
       - OPENVPN_USERNAME=vpn username
       - OPENVPN_PASSWORD=vpn password
       - OPENVPN_CONFIG=au_melbourne|au_sydney|brazil|ca_north_York|ca_toronto|denmark|finland|france|germany|hong_kong|india|ireland|israel|italy|japan|mexico|netherlands|new_zealand|norway|romania|singapore|sweden|switzerland|turkey|uk_london|uk_southampton|us_california|us_east|us_florida|us_midwest|us_new_york_city|us_seattle|us_silicon_valley|us_texas|us_west|default|
       - OPENVPN_PROVIDER=ANONINE|BTGUARD|CRYPTOSTORM|CUSTOM|FROOT|FROSTVPN|GIGANEWS|HIDEME|HIDEMYASS|INTEGRITYVPN|IPREDATOR|IPVANISH|IVACY|IVPN|NEWSHOSTING|NORDVPN|OVPN|PIA|PRIVATEVPN|PRIVADO|PROXPN|PUREVPN|RA4W|SLICKVPN|SMARTVPNTIGER|TORGUARD|TUNNELBEAR|USENETSERVER|WINDSCRIBE|VPNHT|VPNBOOK|VPNTUNNEL|VPNUNLIMITED|VYPRVPN|
       - TRANSMISSION_RPC_USERNAME=admin
       - TRANSMISSION_RPC_PASSWORD=password
-      - TRANSMISSION_RPC_AUTHENTICATION_REQUIRED=true|false
-      - TRANSMISSION_RATIO_LIMIT_ENABLED=true|false
+      - TRANSMISSION_RPC_AUTHENTICATION_REQUIRED=true
+      - TRANSMISSION_RATIO_LIMIT_ENABLED=true
       - TRANSMISSION_DOWNLOAD_QUEUE_SIZE=10
       - TRANSMISSION_CACHE_SIZE_MB=10
       - TRANSMISSION_INCOMPLETE_DIR=/downloads/incomplete
       - TRANSMISSION_WEB_UI=transmission-web-control|kettu|combustion
-      - GLOBAL_APPLY_PERMISSIONS=true|false
+      - GLOBAL_APPLY_PERMISSIONS=true
       - WEBPROXY_ENABLED=false
       - PIA_OPENVPN_CONFIG_BUNDLE=openvpn-tcp|openvpn|openvpn-strong|openvpn-strong-tcp
     ports:

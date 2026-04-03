@@ -7,8 +7,8 @@ services:
     restart: unless-stopped
     environment:
       - PGID=1001
-      - PUID=1000
-      - TZ=UTC
+      - PUID=${PUID:-1000}
+      - TZ=${TZ:-UTC}
       - PDS_HOSTNAME=example.com
       - PDS_EMAIL_SMTP_URL=smtps://resend:API_KEY_HERE@smtp.resend.com:465/
       - PDS_EMAIL_FROM_ADDRESS=admin@example.com

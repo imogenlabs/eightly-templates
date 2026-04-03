@@ -6,9 +6,9 @@ services:
     image: barassistant/server:v4
     restart: unless-stopped
     environment:
-      - PGID=1000
-      - PUID=1000
-      - TZ=UTC
+      - PGID=${PGID:-1000}
+      - PUID=${PUID:-1000}
+      - TZ=${TZ:-UTC}
       - APP_URL=http://IP_ADDRESS:8080/bar
       - MEILISEARCH_HOST=http://IP_ADDRESS:7700
       - CACHE_DRIVER=file|redis

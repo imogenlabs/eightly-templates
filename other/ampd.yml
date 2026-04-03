@@ -6,15 +6,15 @@ services:
     image: rain0r/ampd:latest
     restart: unless-stopped
     environment:
-      - PGID=1000
-      - PUID=1000
-      - TZ=UTC
+      - PGID=${PGID:-1000}
+      - PUID=${PUID:-1000}
+      - TZ=${TZ:-UTC}
       - MPD_PORT=6600
-      - LOCAL_COVER_CACHE=false|true
-      - MB_COVER_CACHE=false|true
-      - RESET_MODES_ON_CLEAR=false|true
-      - CREATE_NEW_PLAYLISTS=false|true
-      - DELETE_EXISTING_PLAYLISTS=false|true
+      - LOCAL_COVER_CACHE=false
+      - MB_COVER_CACHE=false
+      - RESET_MODES_ON_CLEAR=false
+      - CREATE_NEW_PLAYLISTS=false
+      - DELETE_EXISTING_PLAYLISTS=false
       - HOME_DIR=/opt/ampd/home
     ports:
       - 8080:8080/tcp

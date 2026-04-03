@@ -6,9 +6,9 @@ services:
     image: headscale/headscale:v0.26.1-debug
     restart: unless-stopped
     environment:
-      - PGID=1000
-      - PUID=1000
-      - TZ=UTC
+      - PGID=${PGID:-1000}
+      - PUID=${PUID:-1000}
+      - TZ=${TZ:-UTC}
     ports:
       - 8085:8085/tcp
       - 9090:9090/tcp

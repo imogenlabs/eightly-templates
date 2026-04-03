@@ -6,9 +6,9 @@ services:
     image: meaning/pmda:latest
     restart: unless-stopped
     environment:
-      - PGID=1000
-      - PUID=1000
-      - TZ=UTC
+      - PGID=${PGID:-1000}
+      - PUID=${PUID:-1000}
+      - TZ=${TZ:-UTC}
       - PMDA_AUTH_ENABLED=1
       - PMDA_AUTH_TRUST_PROXY_HEADERS=false
       - PMDA_AUTH_SESSION_COOKIE_SECURE=false

@@ -6,9 +6,9 @@ services:
     image: automatischio/automatisch:latest
     restart: unless-stopped
     environment:
-      - PGID=1000
-      - PUID=1000
-      - TZ=UTC
+      - PGID=${PGID:-1000}
+      - PUID=${PUID:-1000}
+      - TZ=${TZ:-UTC}
       - WEB_APP_URL=http://localhost:3000
       - REDIS_HOST=localhost
       - REDIS_PORT=6379

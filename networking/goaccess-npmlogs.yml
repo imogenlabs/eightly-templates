@@ -6,15 +6,15 @@ services:
     image: xavierh/goaccess-for-nginxproxymanager
     restart: unless-stopped
     environment:
-      - PGID=1000
-      - PUID=1000
-      - TZ=UTC
+      - PGID=${PGID:-1000}
+      - PUID=${PUID:-1000}
+      - TZ=${TZ:-UTC}
       - LOG_TYPE=NPM|NPM+R|NPM+ALL|TRAEFIK
-      - SKIP_ARCHIVED_LOGS=false|true
-      - BASIC_AUTH=true|false
+      - SKIP_ARCHIVED_LOGS=false
+      - BASIC_AUTH=true
       - BASIC_AUTH_USERNAME=False
       - BASIC_AUTH_PASSWORD=False
-      - DEBUG=false|true
+      - DEBUG=false
     ports:
       - 7880:7880/tcp
     networks:

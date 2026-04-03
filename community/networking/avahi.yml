@@ -6,9 +6,9 @@ services:
     image: bmmbmm01/avahi:latest
     restart: unless-stopped
     environment:
-      - PGID=1000
-      - PUID=1000
-      - TZ=UTC
+      - PGID=${PGID:-1000}
+      - PUID=${PUID:-1000}
+      - TZ=${TZ:-UTC}
       - REFLECTOR_ENABLE_REFLECTOR=yes
       - SERVER_USE_IPV4=yes
       - WIDE_AREA_ENABLE_WIDE_AREA=yes

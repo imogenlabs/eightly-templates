@@ -6,9 +6,9 @@ services:
     image: mgoodings/patbrid
     restart: unless-stopped
     environment:
-      - PGID=1000
-      - PUID=1000
-      - TZ=UTC
+      - PGID=${PGID:-1000}
+      - PUID=${PUID:-1000}
+      - TZ=${TZ:-UTC}
       - REAL_DEBRID_API_KEY=your real debrid apikey
       - WATCH_RATE=5000
       - ARIA2_URL=http://127.0.0.1:6800/jsonrpc

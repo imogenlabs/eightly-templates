@@ -8,7 +8,7 @@ services:
     environment:
       - PGID=100
       - PUID=99
-      - TZ=UTC
+      - TZ=${TZ:-UTC}
       - VPN_ENABLED=yes|no
       - VPN_PROV=pia|airvpn|protonvpn|custom
       - VPN_CLIENT=openvpn|wireguard
@@ -24,7 +24,7 @@ services:
       - DELUGE_DAEMON_LOG_LEVEL=info
       - DELUGE_WEB_LOG_LEVEL=info
       - DELUGE_ENABLE_WEBUI_PASSWORD=yes|no
-      - DEBUG=false|true
+      - DEBUG=false
       - ENABLE_HEALTHCHECK=yes|no
       - HEALTHCHECK_HOSTNAME=google.com
       - UMASK=000

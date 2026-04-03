@@ -6,9 +6,9 @@ services:
     image: ghcr.io/donkie/spoolman:latest
     restart: unless-stopped
     environment:
-      - PGID=1000
-      - PUID=1000
-      - TZ=UTC
+      - PGID=${PGID:-1000}
+      - PUID=${PUID:-1000}
+      - TZ=${TZ:-UTC}
       - SPOOLMAN_DB_TYPE=sqlite
       - SPOOLMAN_DB_HOST=remove variable if not used
       - SPOOLMAN_DB_PORT=remove variable if not used

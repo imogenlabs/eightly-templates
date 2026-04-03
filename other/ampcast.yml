@@ -6,13 +6,13 @@ services:
     image: ghcr.io/rekkyrosso/ampcast:latest
     restart: unless-stopped
     environment:
-      - PGID=1000
-      - PUID=1000
-      - TZ=UTC
-      - SINGLE_STREAMING_SERVICE=false|true
-      - SPOTIFY_DISABLED=false|true
-      - TIDAL_DISABLED=false|true
-      - YOUTUBE_DISABLED=false|true
+      - PGID=${PGID:-1000}
+      - PUID=${PUID:-1000}
+      - TZ=${TZ:-UTC}
+      - SINGLE_STREAMING_SERVICE=false
+      - SPOTIFY_DISABLED=false
+      - TIDAL_DISABLED=false
+      - YOUTUBE_DISABLED=false
     ports:
       - 8000:8000/tcp
     networks:

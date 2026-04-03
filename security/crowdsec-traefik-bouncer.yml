@@ -6,9 +6,9 @@ services:
     image: fbonalair/traefik-crowdsec-bouncer
     restart: unless-stopped
     environment:
-      - PGID=1000
-      - PUID=1000
-      - TZ=UTC
+      - PGID=${PGID:-1000}
+      - PUID=${PUID:-1000}
+      - TZ=${TZ:-UTC}
       - CROWDSEC_BOUNCER_API_KEY=xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
       - CROWDSEC_AGENT_HOST=192.168.0.10:8081
     networks:

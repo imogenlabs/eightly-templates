@@ -6,12 +6,12 @@ services:
     image: ndom91/briefkasten:latest
     restart: unless-stopped
     environment:
-      - PGID=1000
-      - PUID=1000
-      - TZ=UTC
+      - PGID=${PGID:-1000}
+      - PUID=${PUID:-1000}
+      - TZ=${TZ:-UTC}
       - DATABASE_URL=postgresql://user:password@host:port/dbname
-      - KEYCLOAK_DANGER_EMAIL_ACC_LINK=false|true
-      - AUTOLOGIN_FIRST_PROVIDER=false|true
+      - KEYCLOAK_DANGER_EMAIL_ACC_LINK=false
+      - AUTOLOGIN_FIRST_PROVIDER=false
       - NEXTAUTH_URL=http://localhost:3000
     ports:
       - 3000:3000/tcp

@@ -6,9 +6,9 @@ services:
     image: germannewsmaker/nexterm:latest
     restart: unless-stopped
     environment:
-      - PGID=1000
-      - PUID=1000
-      - TZ=UTC
+      - PGID=${PGID:-1000}
+      - PUID=${PUID:-1000}
+      - TZ=${TZ:-UTC}
       - AI_SYSTEM_PROMPT=You are an SSH next generation web terminal.
     ports:
       - 6989:6989/tcp

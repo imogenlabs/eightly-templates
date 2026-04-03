@@ -6,9 +6,9 @@ services:
     image: chadwpalm/coming-soon:latest
     restart: unless-stopped
     environment:
-      - PGID=1000
-      - PUID=1000
-      - TZ=UTC
+      - PGID=${PGID:-1000}
+      - PUID=${PUID:-1000}
+      - TZ=${TZ:-UTC}
       - CRON_SCHEDULE=0 0 * * *
       - INPUT_FILE=ComingSoon.mp4
       - FONT_FILE=MyFont.ttf
@@ -16,7 +16,7 @@ services:
       - FONT_COLOR=white
       - X_COORD=300
       - Y_COORD=150
-      - CENTER_TEXT=false|true
+      - CENTER_TEXT=false
       - LINE_SPACING=10
       - START_TIME=5
       - END_TIME=13

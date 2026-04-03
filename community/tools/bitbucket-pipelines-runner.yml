@@ -6,9 +6,9 @@ services:
     image: docker-public.packages.atlassian.com/sox/atlassian/bitbucket-pipelines-runner:latest
     restart: unless-stopped
     environment:
-      - PGID=1000
-      - PUID=1000
-      - TZ=UTC
+      - PGID=${PGID:-1000}
+      - PUID=${PUID:-1000}
+      - TZ=${TZ:-UTC}
       - RUNNER_NAME=unraid-runner-1
       - RUNNER_LABELS=unraid,linux.docker
       - WORKING_DIRECTORY=/runner

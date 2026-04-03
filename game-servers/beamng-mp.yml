@@ -6,9 +6,9 @@ services:
     image: ghcr.io/ich777/beamng-mp-server
     restart: unless-stopped
     environment:
-      - PGID=1000
-      - PUID=1000
-      - TZ=UTC
+      - PGID=${PGID:-1000}
+      - PUID=${PUID:-1000}
+      - TZ=${TZ:-UTC}
     ports:
       - 30814:30814/tcp
       - 30814:30814/udp

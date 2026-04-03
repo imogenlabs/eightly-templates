@@ -6,11 +6,11 @@ services:
     image: vaultwarden/server
     restart: unless-stopped
     environment:
-      - PGID=1000
-      - PUID=1000
-      - TZ=UTC
-      - SIGNUPS_ALLOWED=true|false
-      - INVITATIONS_ALLOWED=true|false
+      - PGID=${PGID:-1000}
+      - PUID=${PUID:-1000}
+      - TZ=${TZ:-UTC}
+      - SIGNUPS_ALLOWED=true
+      - INVITATIONS_ALLOWED=true
       - WEBSOCKET_ENABLED=false
     ports:
       - 4743:80/tcp

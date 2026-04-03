@@ -6,9 +6,9 @@ services:
     image: koillection/koillection
     restart: unless-stopped
     environment:
-      - PGID=1000
-      - PUID=1000
-      - TZ=UTC
+      - PGID=${PGID:-1000}
+      - PUID=${PUID:-1000}
+      - TZ=${TZ:-UTC}
       - PHP_TZ=America/Detroit
       - DB_DRIVER=pdo_pgsql
       - DB_NAME=koillection

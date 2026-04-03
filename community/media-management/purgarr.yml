@@ -6,9 +6,9 @@ services:
     image: ghcr.io/steveharsant/purgarr:latest
     restart: unless-stopped
     environment:
-      - PGID=1000
-      - PUID=1000
-      - TZ=UTC
+      - PGID=${PGID:-1000}
+      - PUID=${PUID:-1000}
+      - TZ=${TZ:-UTC}
       - PURGE_STALLED=True
       - PURGE_IMPORTED_INTERVAL=600
       - DELETE_FILES=True

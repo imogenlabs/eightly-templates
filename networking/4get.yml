@@ -6,9 +6,9 @@ services:
     image: luuul/4get:latest
     restart: unless-stopped
     environment:
-      - PGID=1000
-      - PUID=1000
-      - TZ=UTC
+      - PGID=${PGID:-1000}
+      - PUID=${PUID:-1000}
+      - TZ=${TZ:-UTC}
       - FOURGET_PROTO=http|https
     network_mode: host
     volumes:

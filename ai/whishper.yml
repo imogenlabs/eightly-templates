@@ -6,9 +6,9 @@ services:
     image: pluja/whishper:latest
     restart: unless-stopped
     environment:
-      - PGID=1000
-      - PUID=1000
-      - TZ=UTC
+      - PGID=${PGID:-1000}
+      - PUID=${PUID:-1000}
+      - TZ=${TZ:-UTC}
       - PUBLIC_WHISHPER_PROFILE=cpu|gpu
       - PUBLIC_TRANSLATION_API_HOST=http://libretranslate:8080
       - PUBLIC_API_HOST=localhost:8082

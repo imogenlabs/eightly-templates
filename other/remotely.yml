@@ -6,9 +6,9 @@ services:
     image: immybot/remotely
     restart: unless-stopped
     environment:
-      - PGID=1000
-      - PUID=1000
-      - TZ=UTC
+      - PGID=${PGID:-1000}
+      - PUID=${PUID:-1000}
+      - TZ=${TZ:-UTC}
       - ASPNETCORE_HTTP_PORTS=5000
       - Remotely_ApplicationOptions__DbProvider=SQLite
       - Remotely_ConnectionStrings__SQLite=Data Source=/app/AppData/Remotely.db

@@ -6,9 +6,9 @@ services:
     image: matomo
     restart: unless-stopped
     environment:
-      - PGID=1000
-      - PUID=1000
-      - TZ=UTC
+      - PGID=${PGID:-1000}
+      - PUID=${PUID:-1000}
+      - TZ=${TZ:-UTC}
       - MATOMO_DATABASE_HOST=192.168.1.100
       - MATOMO_DATABASE_PORT=3306
       - MATOMO_DATABASE_USERNAME=matomo

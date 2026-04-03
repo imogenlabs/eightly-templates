@@ -6,9 +6,9 @@ services:
     image: khairul169/garage-webui:latest
     restart: unless-stopped
     environment:
-      - PGID=1000
-      - PUID=1000
-      - TZ=UTC
+      - PGID=${PGID:-1000}
+      - PUID=${PUID:-1000}
+      - TZ=${TZ:-UTC}
       - API_ADMIN_KEY=change_this_to_an_hard_one
     ports:
       - 3909:3909/tcp

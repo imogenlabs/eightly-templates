@@ -6,9 +6,9 @@ services:
     image: waazaafr/garage-s3-tailscale:latest
     restart: unless-stopped
     environment:
-      - PGID=1000
-      - PUID=1000
-      - TZ=UTC
+      - PGID=${PGID:-1000}
+      - PUID=${PUID:-1000}
+      - TZ=${TZ:-UTC}
       - GATEWAY=0.0.0.0
       - TAILSCALE_FORCE_PORT=false
       - TAILSCALE_UDP_PORT=25565

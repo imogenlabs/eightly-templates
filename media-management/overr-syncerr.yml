@@ -6,25 +6,25 @@ services:
     image: gsariev/overr-syncerr:latest
     restart: unless-stopped
     environment:
-      - PGID=1000
-      - PUID=1000
-      - TZ=UTC
+      - PGID=${PGID:-1000}
+      - PUID=${PUID:-1000}
+      - TZ=${TZ:-UTC}
       - BAZARR_URL=http://IP_ADDRESS:PORT/api
       - BAZARR_4K_URL=http://IP_ADDRESS:PORT/api
       - RADARR_URL=http://IP_ADDRESS:PORT/api
       - RADARR_4K_URL=http://IP_ADDRESS:PORT/api/v3
       - SONARR_URL=http://IP_ADDRESS:PORT/api/v3
       - SONARR_4K_URL=http://IP_ADDRESS:PORT/api/v3
-      - SONARR_EP_TRACKING=false|true
+      - SONARR_EP_TRACKING=false
       - SONARR_TRACK_DELAY_SECONDS=10
       - OVERSEERR_URL=http://IP_ADDRESS:PORT/api/v1
       - PLEX_HOST=http://IP_ADDRESS:PORT
-      - ENABLE_GPT=false|true
+      - ENABLE_GPT=false
       - MODEL_GPT=gpt-4o
-      - ENABLE_KOMETA=false|true
-      - ENABLE_MEDIA_AVAILABLE_HANDLING=false|true
-      - ENABLE_AUDIO_PREF=false|true
-      - MONITOR_REQUESTS=false|true
+      - ENABLE_KOMETA=false
+      - ENABLE_MEDIA_AVAILABLE_HANDLING=false
+      - ENABLE_AUDIO_PREF=false
+      - MONITOR_REQUESTS=false
       - CHECK_REQUEST_INTERVAL=10
       - LANGUAGE_MAP={}
       - SYNC_KEYWORDS=[]

@@ -6,8 +6,8 @@ services:
     image: docker.n8n.io/n8nio/n8n
     restart: unless-stopped
     environment:
-      - PGID=1000
-      - PUID=1000
+      - PGID=${PGID:-1000}
+      - PUID=${PUID:-1000}
       - TZ=America/New_York
       - GENERIC_TIMEZONE=America/New_York
       - N8N_SECURE_COOKIE=true

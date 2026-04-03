@@ -6,9 +6,9 @@ services:
     image: ghcr.io/tatertotterson/tater:latest
     restart: unless-stopped
     environment:
-      - PGID=1000
-      - PUID=1000
-      - TZ=UTC
+      - PGID=${PGID:-1000}
+      - PUID=${PUID:-1000}
+      - TZ=${TZ:-UTC}
       - LLM_HOST=MY_IP_ADDRESS
       - LLM_PORT=11434
       - REDIS_HOST=MY_IP_ADDRESS

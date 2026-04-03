@@ -6,9 +6,9 @@ services:
     image: ghcr.io/ich777/unreal-tournament-99
     restart: unless-stopped
     environment:
-      - PGID=1000
-      - PUID=1000
-      - TZ=UTC
+      - PGID=${PGID:-1000}
+      - PUID=${PUID:-1000}
+      - TZ=${TZ:-UTC}
     ports:
       - 5080:5080/tcp
       - 7777-7778:7777-7778/udp

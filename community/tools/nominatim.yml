@@ -6,9 +6,9 @@ services:
     image: mediagis/nominatim:4.5
     restart: unless-stopped
     environment:
-      - PGID=1000
-      - PUID=1000
-      - TZ=UTC
+      - PGID=${PGID:-1000}
+      - PUID=${PUID:-1000}
+      - TZ=${TZ:-UTC}
       - PBF_URL=https://download.geofabrik.de/north-america/us-latest.osm.pbf
       - REPLICATION_URL=https://download.geofabrik.de/north-america/us-updates/
     ports:

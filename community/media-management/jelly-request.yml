@@ -6,9 +6,9 @@ services:
     image: tophat17/jelly-request:latest
     restart: unless-stopped
     environment:
-      - PGID=1000
-      - PUID=1000
-      - TZ=UTC
+      - PGID=${PGID:-1000}
+      - PUID=${PUID:-1000}
+      - TZ=${TZ:-UTC}
       - JELLYSEERR_URL=http://192.168.0.29:5054
       - IMDB_URL=https://www.imdb.com/chart/moviemeter
       - MOVIE_LIMIT=50

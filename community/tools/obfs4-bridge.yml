@@ -6,9 +6,9 @@ services:
     image: thetorproject/obfs4-bridge
     restart: unless-stopped
     environment:
-      - PGID=1000
-      - PUID=1000
-      - TZ=UTC
+      - PGID=${PGID:-1000}
+      - PUID=${PUID:-1000}
+      - TZ=${TZ:-UTC}
       - OR_PORT=9393
       - PT_PORT=9292
       - OBFS4_ENABLE_ADDITIONAL_VARIABLES=0

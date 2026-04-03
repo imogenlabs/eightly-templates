@@ -6,9 +6,9 @@ services:
     image: tommythebeast/arrstalledhandler
     restart: unless-stopped
     environment:
-      - PGID=1000
-      - PUID=1000
-      - TZ=UTC
+      - PGID=${PGID:-1000}
+      - PUID=${PUID:-1000}
+      - TZ=${TZ:-UTC}
       - STALLED_TIMEOUT=3600
       - STALLED_ACTION=BLOCKLIST_AND_SEARCH
       - RUN_INTERVAL=300

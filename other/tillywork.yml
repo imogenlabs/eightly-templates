@@ -6,20 +6,20 @@ services:
     image: tillywork/tillywork:latest
     restart: unless-stopped
     environment:
-      - PGID=1000
-      - PUID=1000
-      - TZ=UTC
+      - PGID=${PGID:-1000}
+      - PUID=${PUID:-1000}
+      - TZ=${TZ:-UTC}
       - TW_DB_PORT=5432
       - TW_DB_NAME=tillywork
       - TW_DB_USERNAME=postgres
-      - TW_DB_ENABLE_SSL=false|true
+      - TW_DB_ENABLE_SSL=false
       - TW_REDIS_PORT=6379
-      - TW_MAIL_ENABLE=false|true
+      - TW_MAIL_ENABLE=false
       - TW_MAIL_PORT=587
-      - TW_MAIL_SECURE=false|true
+      - TW_MAIL_SECURE=false
       - TW_FILE_STORAGE_TYPE=local|s3|azure
-      - TW_ENABLE_QUERY_LOGGING=false|true
-      - TW_ENABLE_REQ_BODY_LOGGING=false|true
+      - TW_ENABLE_QUERY_LOGGING=false
+      - TW_ENABLE_REQ_BODY_LOGGING=false
       - NODE_ENV=development|production|test
       - PORT=3000
     ports:

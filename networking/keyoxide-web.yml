@@ -6,11 +6,11 @@ services:
     image: codeberg.org/keyoxide/keyoxide-web:latest
     restart: unless-stopped
     environment:
-      - PGID=1000
-      - PUID=1000
-      - TZ=UTC
-      - ENABLE_EXPERIMENTAL_CACHE=false|true
-      - ENABLE_EXPERIMENTAL_RATE_LIMITER=false|true
+      - PGID=${PGID:-1000}
+      - PUID=${PUID:-1000}
+      - TZ=${TZ:-UTC}
+      - ENABLE_EXPERIMENTAL_CACHE=false
+      - ENABLE_EXPERIMENTAL_RATE_LIMITER=false
       - PORT=3000
       - ENABLE_PROXY_MODULE=false
     ports:

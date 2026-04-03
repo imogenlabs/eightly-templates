@@ -6,9 +6,9 @@ services:
     image: ghcr.io/windmill-labs/windmill:main
     restart: unless-stopped
     environment:
-      - PGID=1000
-      - PUID=1000
-      - TZ=UTC
+      - PGID=${PGID:-1000}
+      - PUID=${PUID:-1000}
+      - TZ=${TZ:-UTC}
       - DATABASE_URL=postgres://windmill:[password]>@[host]:5432/windmill?sslmode=disable
       - WORKER_GROUP=default
       - MODE=standalone|worker|server

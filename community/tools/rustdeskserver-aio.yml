@@ -6,11 +6,11 @@ services:
     image: ghcr.io/ich777/rustdesk-server-aio
     restart: unless-stopped
     environment:
-      - PGID=1000
-      - PUID=1000
-      - TZ=UTC
-      - HBBS_ENABLED=true|false
-      - HBBR_ENABLED=true|false
+      - PGID=${PGID:-1000}
+      - PUID=${PUID:-1000}
+      - TZ=${TZ:-UTC}
+      - HBBS_ENABLED=true
+      - HBBR_ENABLED=true
     ports:
       - 21115-21119:21115-21119/tcp
       - 21116:21116/udp

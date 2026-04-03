@@ -6,12 +6,12 @@ services:
     image: codewithcj/sparkyfitness_garmin:latest
     restart: unless-stopped
     environment:
-      - PGID=1000
-      - PUID=1000
-      - TZ=UTC
+      - PGID=${PGID:-1000}
+      - PUID=${PUID:-1000}
+      - TZ=${TZ:-UTC}
       - GARMIN_MICROSERVICE_URL=http://IP_ADDRESS:8000
       - GARMIN_SERVICE_PORT=8000
-      - GARMIN_SERVICE_IS_CN=false|true
+      - GARMIN_SERVICE_IS_CN=false
     ports:
       - 8000:8000/tcp
     networks:

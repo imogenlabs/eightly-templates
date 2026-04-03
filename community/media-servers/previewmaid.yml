@@ -6,9 +6,9 @@ services:
     image: fletchto99/preview-maid
     restart: unless-stopped
     environment:
-      - PGID=1000
-      - PUID=1000
-      - TZ=UTC
+      - PGID=${PGID:-1000}
+      - PUID=${PUID:-1000}
+      - TZ=${TZ:-UTC}
       - FIND_MISSING_THUMBNAIL_PREVIEWS=True|False
       - FIND_MISSING_VOICE_ACTIVITY=False|True
       - FIND_MISSING_INTRO_MARKERS=False|True

@@ -6,9 +6,9 @@ services:
     image: norishapp/norish:latest
     restart: unless-stopped
     environment:
-      - PGID=1000
-      - PUID=1000
-      - TZ=UTC
+      - PGID=${PGID:-1000}
+      - PUID=${PUID:-1000}
+      - TZ=${TZ:-UTC}
       - AUTH_URL=https://norish.example.com
       - DATABASE_URL=postgresql://user:password@host:port/database
       - CHROME_WS_ENDPOINT=ws://IP_ADDRESS:PORT

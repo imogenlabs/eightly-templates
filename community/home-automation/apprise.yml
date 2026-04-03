@@ -6,9 +6,9 @@ services:
     image: caronc/apprise:latest
     restart: unless-stopped
     environment:
-      - PGID=1000
-      - PUID=1000
-      - TZ=UTC
+      - PGID=${PGID:-1000}
+      - PUID=${PUID:-1000}
+      - TZ=${TZ:-UTC}
       - APPRISE_WORKER_COUNT=8
     ports:
       - 8000:8000/tcp

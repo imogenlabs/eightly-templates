@@ -6,11 +6,11 @@ services:
     image: linotp/linotp:3.4.4
     restart: unless-stopped
     environment:
-      - PGID=1000
-      - PUID=1000
-      - TZ=UTC
+      - PGID=${PGID:-1000}
+      - PUID=${PUID:-1000}
+      - TZ=${TZ:-UTC}
       - LINOTP_DATABASE_URI=postgresql://USERNAME:PASSWORD@IP_ADDRESS:5432/linotp
-      - LINOTP_SESSION_COOKIE_SECURE=false|true
+      - LINOTP_SESSION_COOKIE_SECURE=false
       - LINOTP_LOG_LEVEL=INFO|DEBUG|WARNING|ERROR|CRITICAL
     ports:
       - 5000:5000/tcp

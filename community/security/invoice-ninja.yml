@@ -6,9 +6,9 @@ services:
     image: invoiceninja/invoiceninja-debian
     restart: unless-stopped
     environment:
-      - PGID=1000
-      - PUID=1000
-      - TZ=UTC
+      - PGID=${PGID:-1000}
+      - PUID=${PUID:-1000}
+      - TZ=${TZ:-UTC}
       - REQUIRE_HTTPS=false
       - APP_ENV=production
       - APP_DEBUG=0

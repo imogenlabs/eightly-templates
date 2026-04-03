@@ -6,9 +6,9 @@ services:
     image: drone/drone
     restart: unless-stopped
     environment:
-      - PGID=1000
-      - PUID=1000
-      - TZ=UTC
+      - PGID=${PGID:-1000}
+      - PUID=${PUID:-1000}
+      - TZ=${TZ:-UTC}
       - DRONE_SERVER_HOST=drone.example.com
       - DRONE_SERVER_PROTO=https
     ports:

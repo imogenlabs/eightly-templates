@@ -6,13 +6,13 @@ services:
     image: dialmaster/youtarr:latest
     restart: unless-stopped
     environment:
-      - PGID=1000
-      - PUID=1000
-      - TZ=UTC
+      - PGID=${PGID:-1000}
+      - PUID=${PUID:-1000}
+      - TZ=${TZ:-UTC}
       - DB_HOST=localhost
       - DB_PORT=3306
       - DB_NAME=youtarr
-      - AUTH_ENABLED=false|true
+      - AUTH_ENABLED=false
       - LOG_LEVEL=info|warn|debug
       - IN_DOCKER_CONTAINER=1
     ports:

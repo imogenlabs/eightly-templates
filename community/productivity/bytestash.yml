@@ -6,9 +6,9 @@ services:
     image: ghcr.io/jordan-dalby/bytestash:latest
     restart: unless-stopped
     environment:
-      - PGID=1000
-      - PUID=1000
-      - TZ=UTC
+      - PGID=${PGID:-1000}
+      - PUID=${PUID:-1000}
+      - TZ=${TZ:-UTC}
       - OIDC_ENABLED=false
       - OIDC_CLIENT_ID=bytestash
       - ALLOW_NEW_ACCOUNTS=true

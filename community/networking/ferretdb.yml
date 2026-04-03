@@ -6,9 +6,9 @@ services:
     image: ghcr.io/ferretdb/ferretdb:2
     restart: unless-stopped
     environment:
-      - PGID=1000
-      - PUID=1000
-      - TZ=UTC
+      - PGID=${PGID:-1000}
+      - PUID=${PUID:-1000}
+      - TZ=${TZ:-UTC}
       - FERRETDB_POSTGRESQL_URL=postgres://ferretdb:password@127.0.0.1:5432/ferretdb
     ports:
       - 27017:27017/tcp

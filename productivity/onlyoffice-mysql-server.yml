@@ -6,9 +6,9 @@ services:
     image: xternet/onlyoffice-mysql-5.7
     restart: unless-stopped
     environment:
-      - PGID=1000
-      - PUID=1000
-      - TZ=UTC
+      - PGID=${PGID:-1000}
+      - PUID=${PUID:-1000}
+      - TZ=${TZ:-UTC}
       - MYSQL_ROOT_PASSWORD=my-secret-pw
       - MYSQL_DATABASE=onlyoffice
     ports:

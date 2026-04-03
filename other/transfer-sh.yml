@@ -6,9 +6,9 @@ services:
     image: dutchcoders/transfer.sh:edge
     restart: unless-stopped
     environment:
-      - PGID=1000
-      - PUID=1000
-      - TZ=UTC
+      - PGID=${PGID:-1000}
+      - PUID=${PUID:-1000}
+      - TZ=${TZ:-UTC}
       - PURGE_DAYS=7
       - PURGE_INTERVAL=6
       - MAX_UPLOAD_SIZE=10485761

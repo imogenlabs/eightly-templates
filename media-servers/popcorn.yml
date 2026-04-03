@@ -6,9 +6,9 @@ services:
     image: netpersona/popcorn:latest
     restart: unless-stopped
     environment:
-      - PGID=1000
-      - PUID=1000
-      - TZ=UTC
+      - PGID=${PGID:-1000}
+      - PUID=${PUID:-1000}
+      - TZ=${TZ:-UTC}
       - PLEX_URL=http://192.168.1.100:32400
     ports:
       - 5000:5000/tcp

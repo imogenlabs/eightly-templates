@@ -6,26 +6,26 @@ services:
     image: ghcr.io/open-webui/open-webui:main
     restart: unless-stopped
     environment:
-      - PGID=1000
-      - PUID=1000
-      - TZ=UTC
-      - ENABLE_OLLAMA_API=true|false
+      - PGID=${PGID:-1000}
+      - PUID=${PUID:-1000}
+      - TZ=${TZ:-UTC}
+      - ENABLE_OLLAMA_API=true
       - OLLAMA_BASE_URL=http://localhost:11434
-      - ENABLE_OPENAI_API=true|false
+      - ENABLE_OPENAI_API=true
       - OPENAI_API_BASE_URL=https://api.openai.com/v1
-      - WEBUI_AUTH=true|false
+      - WEBUI_AUTH=true
       - CORS_ALLOW_ORIGIN=*
-      - ENABLE_CHANNELS=false|true
-      - ENABLE_FOLDERS=true|false
-      - ENABLE_NOTES=true|false
-      - ENABLE_MEMORIES=true|false
-      - ENABLE_ADMIN_CHAT_ACCESS=true|false
-      - ENABLE_ADMIN_ANALYTICS=true|false
-      - ENABLE_EASTER_EGGS=true|false
+      - ENABLE_CHANNELS=false
+      - ENABLE_FOLDERS=true
+      - ENABLE_NOTES=true
+      - ENABLE_MEMORIES=true
+      - ENABLE_ADMIN_CHAT_ACCESS=true
+      - ENABLE_ADMIN_ANALYTICS=true
+      - ENABLE_EASTER_EGGS=true
       - GLOBAL_LOG_LEVEL=INFO|DEBUG|WARNING|ERROR|CRITICAL
-      - ENABLE_EVALUATION_ARENA_MODELS=true|false
-      - ENABLE_MESSAGE_RATING=true|false
-      - ENABLE_COMMUNITY_SHARING=true|false
+      - ENABLE_EVALUATION_ARENA_MODELS=true
+      - ENABLE_MESSAGE_RATING=true
+      - ENABLE_COMMUNITY_SHARING=true
     ports:
       - 8080:8080/tcp
     networks:

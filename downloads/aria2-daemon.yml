@@ -8,26 +8,26 @@ services:
     environment:
       - PGID=100
       - PUID=99
-      - TZ=UTC
+      - TZ=${TZ:-UTC}
       - aria2MaxConcurrentDownloads=5
       - aria2ListenPort=6889
       - aria2DhtListenPort=6881
       - aria2Secret=YOUR_SECRET_CODE
       - aria2LogLevel=debug|info|notice|warn|error
-      - aria2EnableDht=true|false
+      - aria2EnableDht=true
       - aria2SaveSessionInterval=10
-      - aria2BtRequireCrypto=true|false
+      - aria2BtRequireCrypto=true
       - aria2BtMinCryptoLevel=plain|arc4
-      - aria2BtSaveMetadata=true|false
-      - aria2BtLoadSavedMetadata=true|false
-      - aria2Continue=true|false
+      - aria2BtSaveMetadata=true
+      - aria2BtLoadSavedMetadata=true
+      - aria2Continue=true
       - aria2MinSplitSize=10M
       - aria2Split=5
       - aria2MaxConnectionPerServer=10
       - aria2SeedRatio=1.0
       - aria2SeedTime=0
-      - aria2DisableIpv6=true|false
-      - aria2ForceSave=true|false
+      - aria2DisableIpv6=true
+      - aria2ForceSave=true
       - aria2MaxDownloadLimit=0
       - aria2MaxOverallDownloadLimit=0
     ports:

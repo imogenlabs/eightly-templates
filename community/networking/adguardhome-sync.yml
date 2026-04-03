@@ -6,9 +6,9 @@ services:
     image: ghcr.io/bakito/adguardhome-sync
     restart: unless-stopped
     environment:
-      - PGID=1000
-      - PUID=1000
-      - TZ=UTC
+      - PGID=${PGID:-1000}
+      - PUID=${PUID:-1000}
+      - TZ=${TZ:-UTC}
       - CRON=0 */2 * * *
       - RUN_ON_START=true
     ports:

@@ -6,15 +6,15 @@ services:
     image: qmcgaw/gluetun
     restart: unless-stopped
     environment:
-      - PGID=1000
-      - PUID=1000
-      - TZ=UTC
+      - PGID=${PGID:-1000}
+      - PUID=${PUID:-1000}
+      - TZ=${TZ:-UTC}
       - VPN_SERVICE_PROVIDER=private internet access|airvpn|cyberghost|expressvpn|fastestvpn|hidemyass|ipvanish|ivpn|mullvad|nordvpn|perfect privacy|privado|privatevpn|protonvpn|purevpn|slickvpn|surfshark|torguard|vpnsecure|vpn unlimited|vyprvpn|wevpn|windscribe|custom
       - VPN_TYPE=openvpn|wireguard
       - VPN_INTERFACE=tun0
       - OPENVPN_PROTOCOL=udp|tcp
       - OPENVPN_VERSION=2.6|2.5
-      - OPENVPN_VERBOSITY=0|1|2|3|4|5|6
+      - OPENVPN_VERBOSITY=0|3|4|5|6
       - OPENVPN_PROCESS_USER=no|yes
       - OPENVPN_IPV6=off|on
       - WIREGUARD_IMPLEMENTATION=auto|userspace|kernelspace
@@ -47,7 +47,7 @@ services:
       - HEALTH_SERVER_ADDRESS=127.0.0.1:9999
       - HEALTH_TARGET_ADDRESS=cloudflare.com:443
       - PUBLICIP_FILE=/gluetun/ip
-      - PUBLICIP_ENABLED=true|false
+      - PUBLICIP_ENABLED=true
       - VERSION_INFORMATION=on|off
       - HTTP_CONTROL_SERVER_LOG=on|off
     ports:

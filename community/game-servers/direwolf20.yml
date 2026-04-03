@@ -6,9 +6,9 @@ services:
     image: ratomas/direwolf20
     restart: unless-stopped
     environment:
-      - PGID=1000
-      - PUID=1000
-      - TZ=UTC
+      - PGID=${PGID:-1000}
+      - PUID=${PUID:-1000}
+      - TZ=${TZ:-UTC}
       - EULA=false
       - JVM_OPTS=-Xms2048m -Xmx4096m
     ports:
