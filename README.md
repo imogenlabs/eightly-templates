@@ -1,89 +1,142 @@
 # HomelabARR Templates
 
-Community app templates for [HomelabARR CE](https://github.com/smashingtags/homelabarr-ce) and the HomelabARR CLI.
+The largest open collection of deployable Docker Compose templates for self-hosted applications.
 
-**125 Docker Compose templates** across 13 categories — ready to deploy.
+**3,500+ community apps and 2,600+ curated templates** across 18 categories — **6,100+ total deployable YAMLs.** Every template is a standard Docker Compose file that works anywhere Docker runs.
 
-## Categories
+> For comparison: Umbrel has 301 apps. Runtipi has 273. All CasaOS stores combined have ~617. We have 6,100+.
 
-| Category | Apps | Description |
-|----------|------|-------------|
-| ai | 14 | Ollama, Open WebUI, ComfyUI, Stable Diffusion, LocalAI, and more |
-| backup | 3 | Duplicati, Restic, backup utilities |
-| downloads | 8 | qBittorrent, SABnzbd, NZBGet, Transmission, and more |
-| media-management | 12 | Sonarr, Radarr, Lidarr, Prowlarr, Bazarr, Kometa, and more |
-| media-servers | 5 | Plex, Jellyfin, Emby, Navidrome, Tautulli |
-| monitoring | 6 | Uptime Kuma, Grafana, Prometheus, Netdata, Speedtest Tracker |
-| myapps | 0 | User-defined custom templates |
-| self-hosted | 30+ | Vaultwarden, Home Assistant, Nextcloud, n8n, Gitea, and more |
-| system | 10+ | Portainer, Watchtower, Dozzle, Traefik, Authelia |
-| transcoding | 5 | Tdarr, Handbrake, Unmanic, MakeMKV |
-| virtual-desktops | 10 | KasmWeb browsers and desktops (Chrome, Firefox, Steam, etc.) |
+## Quick Start
 
-## Usage
-
-### With HomelabARR CE (Web UI)
-
-Mount this repo as the templates volume:
-
-```yaml
-# In your homelabarr.yml
-services:
-  backend:
-    volumes:
-      - ./homelabarr-templates:/app/apps:ro
-```
-
-Or set `CLI_BRIDGE_HOST_PATH` to point at this directory.
-
-### With HomelabARR CLI
-
-Clone into your HomelabARR install:
-
-```bash
-git clone https://github.com/smashingtags/homelabarr-templates.git /opt/homelabarr/apps
-```
-
-### Standalone
-
-Each YAML is a standard Docker Compose file. Deploy directly:
+Deploy any app in one command:
 
 ```bash
 docker compose -f ai/ollama.yml up -d
 ```
 
-Templates use environment variables (`${DOMAIN}`, `${TZ}`, `${ID}`, etc.) — set them in your `.env` file or export before deploying.
+Or use the [HomelabARR CE](https://github.com/smashingtags/homelabarr-ce) web dashboard to browse, search, and deploy with a single click.
 
-## Template Structure
+## Categories
 
-Each template follows the HomelabARR convention:
+### Curated Templates (2,617)
+
+Hand-maintained templates with Traefik labels, health checks, and tested configurations.
+
+| Category | Apps | Highlights |
+|----------|------|------------|
+| **AI** | 109 | Ollama, Open WebUI, ComfyUI, Stable Diffusion, LocalAI, Whisper |
+| **Backup** | 120 | Duplicati, Restic, Borg, Kopia, Backrest |
+| **Cloud** | 132 | Nextcloud, Seafile, Syncthing, FileBrowser, ownCloud |
+| **Crypto** | 101 | Mining and blockchain node containers |
+| **Downloads** | 176 | qBittorrent, SABnzbd, NZBGet, Deluge, Transmission, Prowlarr |
+| **Game Servers** | 257 | Minecraft, Valheim, Satisfactory, Palworld, ARK, Terraria |
+| **Home Automation** | 147 | Home Assistant, Node-RED, Zigbee2MQTT, Frigate, ESPHome |
+| **Media Management** | 73 | Sonarr, Radarr, Lidarr, Bazarr, Prowlarr, Kometa, Overseerr |
+| **Media Servers** | 168 | Plex, Jellyfin, Emby, Navidrome, Tautulli, Audiobookshelf |
+| **Monitoring** | 67 | Grafana, Prometheus, Uptime Kuma, Netdata, Speedtest Tracker |
+| **Networking** | 157 | Pi-hole, AdGuard, WireGuard, Tailscale, Traefik, Nginx, Caddy |
+| **Productivity** | 396 | Paperless, BookStack, Mealie, Wiki.js, n8n, Vikunja |
+| **Security** | 99 | Vaultwarden, Authelia, CrowdSec, Fail2ban, authentik |
+| **Tools** | 12 | Portainer, Watchtower, Dozzle, Code Server |
+| **Virtual Desktops** | 10 | Kasm Workspaces — Firefox, Chrome, Steam, Tor Browser |
+
+Plus: **Drivers** (6), **Self-Hosted** (34), **Transcoding** (6), **My Apps** (user-defined).
+
+### Community Apps (3,500+)
+
+Auto-generated templates sourced from the self-hosted ecosystem. Organized under `community/<category>/`.
+
+| Category | Apps | | Category | Apps |
+|----------|------|-|----------|------|
+| AI | 122 | | Monitoring | 95 |
+| Backup | 142 | | Networking | 179 |
+| Cloud | 170 | | Productivity | 551 |
+| Crypto | 102 | | Security | 135 |
+| Downloads | 200 | | Self-Hosted | 25 |
+| Game Servers | 264 | | Tools | 443 |
+| Home Automation | 155 | | Virtual Desktops | 1 |
+| Media Management | 75 | | Other | 739 |
+| Media Servers | 192 | | |  |
+
+## Usage
+
+### With HomelabARR CE (recommended)
+
+Mount this repo as the templates volume in your `homelabarr.yml`:
 
 ```yaml
----
 services:
-  app-name:
-    hostname: "app-name"
-    container_name: "app-name"
-    image: "vendor/image:tag"
-    environment:
-      - "PGID=${ID}"
-      - "PUID=${ID}"
-      - "TZ=${TZ}"
+  backend:
     volumes:
-      - "${APPFOLDER}/app-name:/config:rw"
-    labels:
-      - "traefik.enable=true"
-      - "traefik.http.routers.app-rtr.rule=Host(`app.${DOMAIN}`)"
-      # ... traefik config
+      - ./homelabarr-templates:/app/templates:ro
+    environment:
+      - TEMPLATES_PATH=/app/templates
 ```
 
+The web dashboard gives you search, category filtering, one-click deploy, and Traefik/Authelia integration across all 6,100+ apps.
+
+### Standalone
+
+Every YAML is a standard Docker Compose file. Set your environment variables and deploy:
+
+```bash
+# Set your env
+export TZ=America/New_York
+export APPFOLDER=/opt/appdata
+export DOMAIN=yourdomain.com
+export PUID=1000
+export PGID=1000
+
+# Deploy
+docker compose -f media-servers/jellyfin.yml up -d
+docker compose -f community/productivity/bookstack.yml up -d
+```
+
+### With Portainer / Other Tools
+
+Clone the repo and point your stack manager at any YAML:
+
+```bash
+git clone https://github.com/smashingtags/homelabarr-templates.git
+```
+
+## Template Format
+
+```yaml
+version: "3"
+services:
+  app-name:
+    image: vendor/image:tag
+    container_name: app-name
+    restart: unless-stopped
+    environment:
+      - PUID=${PUID}
+      - PGID=${PGID}
+      - TZ=${TZ}
+    volumes:
+      - ${APPFOLDER}/app-name:/config
+    ports:
+      - 8080:8080
+```
+
+Curated templates also include Traefik labels for reverse proxy and SSL.
+
 ## Contributing
+
+We accept new templates via PR. See [CONTRIBUTING.md](CONTRIBUTING.md) for details.
 
 1. Fork the repo
 2. Add your template to the appropriate category directory
 3. Follow the naming convention: `app-name.yml`
-4. Ensure LSIO images are preferred when available
+4. Use LinuxServer.io images when available
 5. Submit a PR
+
+## Data Sources
+
+- **Curated templates**: Maintained by the HomelabARR community
+- **Community apps**: Originally seeded from [Unraid Community Applications](https://github.com/Squidly271/AppFeed) and [selfh.st/apps](https://selfh.st/apps/), now maintained independently
+
+Docker images are provided by their respective authors. HomelabARR is not affiliated with or endorsed by Lime Technology (Unraid), selfh.st, or any image maintainer.
 
 ## License
 
