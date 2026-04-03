@@ -1,0 +1,52 @@
+# ============================================
+# Grafana - Observability & Dashboard Platform
+# Default port: 3000
+# Docs: https://grafana.com/docs/grafana/latest/
+# ============================================
+
+services:
+  grafana:
+    image: grafana/grafana-oss:latest
+    container_name: grafana
+    restart: unless-stopped
+    user: "${PUID}"  # Grafana runs as this UID — must own the data volume
+
+    environment:
+      - TZ=${TZ}
+      - GF_SERVER_ROOT_URL=https://grafana.${DOMAIN}     # used in alert links and OAuth redirects
+      - GF_SECURITY_ADMIN_USER=admin
+      - GF_SECURITY_ADMIN_PASSWORD=${GRAFANA_ADMIN_PASS}  # change on first login or set via env
+      - GF_INSTALL_PLUGINS=                                # comma-separated list, e.g. grafana-clock-panel
+      # - GF_AUTH_GENERIC_OAUTH_ENABLED=true               # uncomment to configure Authelia/OIDC SSO natively
+
+    volumes:
+      - ${APPFOLDER}/grafana:/var/lib/grafana  # dashboards, datasources, plugins, SQLite DB
+
+    ports:
+      - 3000:3000
+
+    labels:
+      - traefik.enable=true
+      - traefik.http.routers.grafana.rule=Host(`grafana.${DOMAIN}`)
+      - traefik.http.routers.grafana.entrypoints=websecure
+      - traefik.http.routers.grafana.tls.certresolver=letsencrypt
+      - traefik.http.services.grafana.loadbalancer.server.port=3000
+      - traefik.http.routers.grafana.middlewares=authelia@docker              # extra layer — useful if you embed dashboards publicly
+
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:3000/api/health"]  # returns JSON with DB status and version
+      interval: 30s
+      timeout: 10s
+      retries: 3
+
+    deploy:
+      resources:
+        limits:
+          memory: 1G  # dashboards with many panels and heavy queries can use more
+
+    networks:
+      - proxy
+
+networks:
+  proxy:
+    external: true

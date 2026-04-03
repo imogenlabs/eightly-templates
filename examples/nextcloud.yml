@@ -1,0 +1,93 @@
+# ============================================
+# Nextcloud - Self-Hosted Cloud Platform
+# Default port: 80 (behind reverse proxy)
+# Docs: https://docs.nextcloud.com/
+# ============================================
+
+services:
+  nextcloud:
+    image: nextcloud:latest
+    container_name: nextcloud
+    restart: unless-stopped
+    depends_on:
+      nextcloud-db:
+        condition: service_healthy  # don't start until Postgres is actually ready
+
+    environment:
+      - TZ=${TZ}
+      - POSTGRES_HOST=nextcloud-db
+      - POSTGRES_DB=nextcloud
+      - POSTGRES_USER=nextcloud
+      - POSTGRES_PASSWORD=${NEXTCLOUD_DB_PASS}     # set in .env — never hardcode DB passwords
+      - NEXTCLOUD_TRUSTED_DOMAINS=nextcloud.${DOMAIN}  # prevents "access through untrusted domain" errors
+      - OVERWRITEPROTOCOL=https                    # required when behind HTTPS reverse proxy
+      - OVERWRITECLIURL=https://nextcloud.${DOMAIN}
+
+    volumes:
+      - ${APPFOLDER}/nextcloud/html:/var/www/html        # application files
+      - ${APPFOLDER}/nextcloud/data:/var/www/html/data   # user data — this is what you back up
+
+    ports:
+      - 8080:80
+
+    labels:
+      - traefik.enable=true
+      - traefik.http.routers.nextcloud.rule=Host(`nextcloud.${DOMAIN}`)
+      - traefik.http.routers.nextcloud.entrypoints=websecure
+      - traefik.http.routers.nextcloud.tls.certresolver=letsencrypt
+      - traefik.http.services.nextcloud.loadbalancer.server.port=80
+      # Nextcloud has its own auth — Authelia middleware is optional here
+      # - traefik.http.routers.nextcloud.middlewares=authelia@docker
+      # CalDAV/CardDAV redirect — required for mobile/desktop client discovery
+      - traefik.http.middlewares.nextcloud-dav.redirectregex.regex=https://(.*)/.well-known/(card|cal)dav
+      - traefik.http.middlewares.nextcloud-dav.redirectregex.replacement=https://$${1}/remote.php/dav/
+      - traefik.http.routers.nextcloud.middlewares=nextcloud-dav
+
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:80/status.php"]  # returns JSON with install/maintenance status
+      interval: 60s
+      timeout: 10s
+      retries: 3
+      start_period: 120s  # first-run install takes a while
+
+    deploy:
+      resources:
+        limits:
+          memory: 2G
+
+    networks:
+      - proxy
+      - nextcloud-internal  # DB traffic stays off the proxy network
+
+  nextcloud-db:
+    image: postgres:16-alpine
+    container_name: nextcloud-db
+    restart: unless-stopped
+
+    environment:
+      - POSTGRES_DB=nextcloud
+      - POSTGRES_USER=nextcloud
+      - POSTGRES_PASSWORD=${NEXTCLOUD_DB_PASS}
+
+    volumes:
+      - ${APPFOLDER}/nextcloud/db:/var/lib/postgresql/data
+
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U nextcloud"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+    deploy:
+      resources:
+        limits:
+          memory: 512M
+
+    networks:
+      - nextcloud-internal
+
+networks:
+  proxy:
+    external: true
+  nextcloud-internal:
+    driver: bridge  # isolated network for app <-> DB communication

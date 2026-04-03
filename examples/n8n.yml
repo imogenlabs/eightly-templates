@@ -1,0 +1,55 @@
+# ============================================
+# n8n - Workflow Automation Platform
+# Default port: 5678
+# Docs: https://docs.n8n.io/
+# ============================================
+
+services:
+  n8n:
+    image: n8nio/n8n:latest
+    container_name: n8n
+    restart: unless-stopped
+
+    environment:
+      - TZ=${TZ}
+      - N8N_HOST=n8n.${DOMAIN}
+      - N8N_PORT=5678
+      - N8N_PROTOCOL=https
+      - WEBHOOK_URL=https://n8n.${DOMAIN}/        # external URL for incoming webhooks — must be HTTPS
+      - N8N_EDITOR_BASE_URL=https://n8n.${DOMAIN}/
+      - GENERIC_TIMEZONE=${TZ}                     # used by cron trigger nodes
+      # - N8N_BASIC_AUTH_ACTIVE=true               # uncomment for basic auth if not using Authelia
+      # - N8N_BASIC_AUTH_USER=admin
+      # - N8N_BASIC_AUTH_PASSWORD=${N8N_PASSWORD}
+
+    volumes:
+      - ${APPFOLDER}/n8n:/home/node/.n8n  # workflows, credentials (encrypted), execution history
+
+    ports:
+      - 5678:5678
+
+    labels:
+      - traefik.enable=true
+      - traefik.http.routers.n8n.rule=Host(`n8n.${DOMAIN}`)
+      - traefik.http.routers.n8n.entrypoints=websecure
+      - traefik.http.routers.n8n.tls.certresolver=letsencrypt
+      - traefik.http.services.n8n.loadbalancer.server.port=5678
+      - traefik.http.routers.n8n.middlewares=authelia@docker                  # protect editor UI — webhook paths bypass auth by design
+
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:5678/healthz"]  # returns 200 when worker is ready
+      interval: 30s
+      timeout: 10s
+      retries: 3
+
+    deploy:
+      resources:
+        limits:
+          memory: 2G  # complex workflows with many nodes and executions need headroom
+
+    networks:
+      - proxy
+
+networks:
+  proxy:
+    external: true

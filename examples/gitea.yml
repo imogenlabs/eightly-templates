@@ -1,0 +1,93 @@
+# ============================================
+# Gitea - Lightweight Self-Hosted Git Service
+# Default port: 3000
+# Docs: https://docs.gitea.com/
+# ============================================
+
+services:
+  gitea:
+    image: gitea/gitea:latest
+    container_name: gitea
+    restart: unless-stopped
+    depends_on:
+      gitea-db:
+        condition: service_healthy
+
+    environment:
+      - USER_UID=${PUID}
+      - USER_GID=${PGID}
+      - TZ=${TZ}
+      - GITEA__database__DB_TYPE=postgres
+      - GITEA__database__HOST=gitea-db:5432
+      - GITEA__database__NAME=gitea
+      - GITEA__database__USER=gitea
+      - GITEA__database__PASSWD=${GITEA_DB_PASS}
+      - GITEA__server__ROOT_URL=https://git.${DOMAIN}/    # must match your external URL exactly
+      - GITEA__server__SSH_DOMAIN=git.${DOMAIN}
+      - GITEA__server__SSH_PORT=2222                       # non-standard to avoid conflict with host SSH
+
+    volumes:
+      - ${APPFOLDER}/gitea/data:/data       # repos, LFS, avatars
+      - /etc/timezone:/etc/timezone:ro
+      - /etc/localtime:/etc/localtime:ro
+
+    ports:
+      - 3000:3000    # web UI
+      - 2222:22      # SSH for git operations — map to non-standard host port
+
+    labels:
+      - traefik.enable=true
+      - traefik.http.routers.gitea.rule=Host(`git.${DOMAIN}`)
+      - traefik.http.routers.gitea.entrypoints=websecure
+      - traefik.http.routers.gitea.tls.certresolver=letsencrypt
+      - traefik.http.services.gitea.loadbalancer.server.port=3000
+      - traefik.http.routers.gitea.middlewares=authelia@docker                # SSO for web UI — git SSH/HTTP operations use token auth
+
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:3000/api/healthz"]  # dedicated health API
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 60s  # DB migrations on first boot
+
+    deploy:
+      resources:
+        limits:
+          memory: 1G
+
+    networks:
+      - proxy
+      - gitea-internal
+
+  gitea-db:
+    image: postgres:16-alpine
+    container_name: gitea-db
+    restart: unless-stopped
+
+    environment:
+      - POSTGRES_DB=gitea
+      - POSTGRES_USER=gitea
+      - POSTGRES_PASSWORD=${GITEA_DB_PASS}
+
+    volumes:
+      - ${APPFOLDER}/gitea/db:/var/lib/postgresql/data
+
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U gitea"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+    deploy:
+      resources:
+        limits:
+          memory: 512M
+
+    networks:
+      - gitea-internal
+
+networks:
+  proxy:
+    external: true
+  gitea-internal:
+    driver: bridge

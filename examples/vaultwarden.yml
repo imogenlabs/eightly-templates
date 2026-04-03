@@ -1,0 +1,57 @@
+# ============================================
+# Vaultwarden - Bitwarden-Compatible Password Manager
+# Default port: 80
+# Docs: https://github.com/dani-garcia/vaultwarden/wiki
+# ============================================
+
+services:
+  vaultwarden:
+    image: vaultwarden/server:latest
+    container_name: vaultwarden
+    restart: unless-stopped
+
+    environment:
+      - TZ=${TZ}
+      - DOMAIN=https://vault.${DOMAIN}           # required — used in email links and WebAuthn
+      - SIGNUPS_ALLOWED=false                     # disable after creating your account
+      - INVITATIONS_ALLOWED=true                  # allow inviting family/team members
+      - WEBSOCKET_ENABLED=true                    # live sync across devices
+      - LOG_LEVEL=warn                            # reduce noise in production
+      # - ADMIN_TOKEN=${VAULTWARDEN_ADMIN_TOKEN}  # uncomment to enable /admin panel — use argon2 hash, not plaintext
+
+    volumes:
+      - ${APPFOLDER}/vaultwarden:/data  # SQLite DB, attachments, RSA keys — back this up religiously
+
+    ports:
+      - 8888:80
+
+    labels:
+      - traefik.enable=true
+      - traefik.http.routers.vaultwarden.rule=Host(`vault.${DOMAIN}`)
+      - traefik.http.routers.vaultwarden.entrypoints=websecure
+      - traefik.http.routers.vaultwarden.tls.certresolver=letsencrypt
+      - traefik.http.services.vaultwarden.loadbalancer.server.port=80
+      # WebSocket route — required for live sync between clients
+      - traefik.http.routers.vaultwarden-ws.rule=Host(`vault.${DOMAIN}`) && Path(`/notifications/hub`)
+      - traefik.http.routers.vaultwarden-ws.entrypoints=websecure
+      - traefik.http.routers.vaultwarden-ws.tls.certresolver=letsencrypt
+      - traefik.http.services.vaultwarden-ws.loadbalancer.server.port=3012
+      # No Authelia — Vaultwarden handles its own auth, and SSO would break client apps
+
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:80/alive"]  # lightweight alive check
+      interval: 30s
+      timeout: 10s
+      retries: 3
+
+    deploy:
+      resources:
+        limits:
+          memory: 256M  # very lightweight — Rust binary with SQLite
+
+    networks:
+      - proxy
+
+networks:
+  proxy:
+    external: true

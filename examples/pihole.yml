@@ -1,0 +1,56 @@
+# ============================================
+# Pi-hole - Network-Wide DNS Ad Blocker
+# Default port: 80 (web), 53 (DNS)
+# Docs: https://docs.pi-hole.net/
+# ============================================
+
+services:
+  pihole:
+    image: pihole/pihole:latest
+    container_name: pihole
+    restart: unless-stopped
+
+    environment:
+      - TZ=${TZ}
+      - WEBPASSWORD=${PIHOLE_PASSWORD}       # admin panel password — set in .env
+      - FTLCONF_LOCAL_IPV4=${HOST_IP}        # your server's LAN IP — required for DNS responses
+      - DNSMASQ_LISTENING=all                # listen on all interfaces inside the container
+
+    volumes:
+      - ${APPFOLDER}/pihole/etc:/etc/pihole        # blocklists, settings, local DNS records
+      - ${APPFOLDER}/pihole/dnsmasq:/etc/dnsmasq.d # custom DNS/DHCP config
+
+    ports:
+      - 53:53/tcp      # DNS — must be 53 on host for clients to use it
+      - 53:53/udp      # DNS over UDP — this is what most clients use
+      - 8053:80        # web UI — non-standard host port to avoid conflicts
+
+    # If port 53 conflicts with systemd-resolved:
+    # sudo systemctl disable --now systemd-resolved
+    # or: edit /etc/systemd/resolved.conf, set DNSStubListener=no
+
+    labels:
+      - traefik.enable=true
+      - traefik.http.routers.pihole.rule=Host(`pihole.${DOMAIN}`)
+      - traefik.http.routers.pihole.entrypoints=websecure
+      - traefik.http.routers.pihole.tls.certresolver=letsencrypt
+      - traefik.http.services.pihole.loadbalancer.server.port=80
+      - traefik.http.routers.pihole.middlewares=authelia@docker               # admin panel behind SSO
+
+    healthcheck:
+      test: ["CMD-SHELL", "dig +norecurse +retry=0 @127.0.0.1 pi.hole || exit 1"]  # verifies DNS is actually resolving
+      interval: 30s
+      timeout: 10s
+      retries: 3
+
+    deploy:
+      resources:
+        limits:
+          memory: 512M  # Pi-hole is light but gravity DB updates can spike
+
+    networks:
+      - proxy
+
+networks:
+  proxy:
+    external: true

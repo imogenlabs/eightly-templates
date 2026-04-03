@@ -1,0 +1,55 @@
+# ============================================
+# Jellyfin - Open Source Media Server
+# Default port: 8096
+# Docs: https://jellyfin.org/docs/
+# ============================================
+
+services:
+  jellyfin:
+    image: jellyfin/jellyfin:latest
+    container_name: jellyfin
+    restart: unless-stopped  # survives reboots, stays down if you manually stop it
+
+    environment:
+      - PUID=${PUID}      # file ownership — match your host user
+      - PGID=${PGID}      # file group — match your host user
+      - TZ=${TZ}          # timestamps in logs and scheduled tasks
+
+    volumes:
+      - ${APPFOLDER}/jellyfin:/config          # database, metadata, settings
+      - /mnt/media/movies:/data/movies         # mount your media libraries read-only if you want safety
+      - /mnt/media/tv:/data/tv
+      - /mnt/media/music:/data/music
+
+    ports:
+      - 8096:8096          # web UI
+      # - 8920:8920        # optional HTTPS — uncomment if you terminate TLS here instead of reverse proxy
+      # - 7359:7359/udp    # optional client discovery on LAN
+
+    labels:
+      # -- Traefik reverse proxy --
+      - traefik.enable=true
+      - traefik.http.routers.jellyfin.rule=Host(`jellyfin.${DOMAIN}`)         # subdomain routing
+      - traefik.http.routers.jellyfin.entrypoints=websecure                   # HTTPS only
+      - traefik.http.routers.jellyfin.tls.certresolver=letsencrypt            # auto-provision TLS cert
+      - traefik.http.services.jellyfin.loadbalancer.server.port=8096          # container port Traefik forwards to
+      # -- Authelia SSO --
+      - traefik.http.routers.jellyfin.middlewares=authelia@docker              # protect behind SSO — remove if Jellyfin handles its own auth
+
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8096/health"]  # built-in health endpoint
+      interval: 30s
+      timeout: 10s
+      retries: 3
+
+    deploy:
+      resources:
+        limits:
+          memory: 4G  # transcoding is memory-hungry — adjust based on concurrent streams
+
+    networks:
+      - proxy
+
+networks:
+  proxy:
+    external: true  # created once globally, shared across all reverse-proxied services

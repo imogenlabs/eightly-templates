@@ -1,0 +1,50 @@
+# ============================================
+# Sonarr - TV Series Management (Arr Stack)
+# Default port: 8989
+# Docs: https://wiki.servarr.com/sonarr
+# ============================================
+
+services:
+  sonarr:
+    image: lscr.io/linuxserver/sonarr:latest
+    container_name: sonarr
+    restart: unless-stopped
+
+    environment:
+      - PUID=${PUID}
+      - PGID=${PGID}
+      - TZ=${TZ}
+
+    volumes:
+      - ${APPFOLDER}/sonarr:/config                # database, logs, settings
+      - /mnt/media/tv:/tv                          # where Sonarr moves completed downloads
+      - /mnt/downloads:/downloads                  # shared with your download client
+
+    ports:
+      - 8989:8989
+
+    labels:
+      - traefik.enable=true
+      - traefik.http.routers.sonarr.rule=Host(`sonarr.${DOMAIN}`)
+      - traefik.http.routers.sonarr.entrypoints=websecure
+      - traefik.http.routers.sonarr.tls.certresolver=letsencrypt
+      - traefik.http.services.sonarr.loadbalancer.server.port=8989
+      - traefik.http.routers.sonarr.middlewares=authelia@docker              # SSO — Sonarr has its own auth but Authelia adds network-level protection
+
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8989/ping"]  # lightweight ping endpoint, no auth needed
+      interval: 30s
+      timeout: 10s
+      retries: 3
+
+    deploy:
+      resources:
+        limits:
+          memory: 1G  # Sonarr is lightweight unless you have thousands of series
+
+    networks:
+      - proxy
+
+networks:
+  proxy:
+    external: true

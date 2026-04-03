@@ -1,0 +1,53 @@
+# ============================================
+# Home Assistant - Home Automation Platform
+# Default port: 8123
+# Docs: https://www.home-assistant.io/docs/
+# ============================================
+
+services:
+  home-assistant:
+    image: ghcr.io/home-assistant/home-assistant:stable
+    container_name: home-assistant
+    restart: unless-stopped
+    privileged: true  # required for USB device access (Zigbee/Z-Wave sticks, Bluetooth)
+
+    environment:
+      - TZ=${TZ}
+
+    volumes:
+      - ${APPFOLDER}/home-assistant:/config   # automations, dashboards, integrations, DB
+      - /run/dbus:/run/dbus:ro                # required for Bluetooth integration
+
+    ports:
+      - 8123:8123
+
+    # network_mode: host  # uncomment if you need mDNS/SSDP discovery (Chromecast, Sonos, etc.)
+    # removes port mapping — HA binds directly to host network
+
+    labels:
+      - traefik.enable=true
+      - traefik.http.routers.home-assistant.rule=Host(`ha.${DOMAIN}`)
+      - traefik.http.routers.home-assistant.entrypoints=websecure
+      - traefik.http.routers.home-assistant.tls.certresolver=letsencrypt
+      - traefik.http.services.home-assistant.loadbalancer.server.port=8123
+      # HA has its own robust auth system — Authelia would break the companion app
+      # - traefik.http.routers.home-assistant.middlewares=authelia@docker
+
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8123/"]  # returns 200 once onboarding/login page is ready
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 60s  # initial startup loads all integrations
+
+    deploy:
+      resources:
+        limits:
+          memory: 2G  # scales with number of integrations and automations
+
+    networks:
+      - proxy
+
+networks:
+  proxy:
+    external: true

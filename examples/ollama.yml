@@ -1,0 +1,60 @@
+# ============================================
+# Ollama - Local LLM Inference Server
+# Default port: 11434
+# Docs: https://github.com/ollama/ollama/blob/main/docs/README.md
+# ============================================
+
+services:
+  ollama:
+    image: ollama/ollama:latest
+    container_name: ollama
+    restart: unless-stopped
+
+    environment:
+      - TZ=${TZ}
+      - OLLAMA_HOST=0.0.0.0             # bind to all interfaces — required for container networking
+      # - OLLAMA_ORIGINS=*              # uncomment if you need CORS for web UIs like Open WebUI
+      # - OLLAMA_NUM_PARALLEL=2         # concurrent request slots — tune based on VRAM
+      # - OLLAMA_MAX_LOADED_MODELS=1    # how many models stay warm in memory
+
+    volumes:
+      - ${APPFOLDER}/ollama:/root/.ollama  # downloaded models live here — can be 10s of GB
+
+    ports:
+      - 11434:11434
+
+    # -- GPU passthrough (NVIDIA) --
+    # Uncomment the deploy section below if you have an NVIDIA GPU with nvidia-container-toolkit installed
+    # deploy:
+    #   resources:
+    #     reservations:
+    #       devices:
+    #         - driver: nvidia
+    #           count: all
+    #           capabilities: [gpu]
+
+    labels:
+      - traefik.enable=true
+      - traefik.http.routers.ollama.rule=Host(`ollama.${DOMAIN}`)
+      - traefik.http.routers.ollama.entrypoints=websecure
+      - traefik.http.routers.ollama.tls.certresolver=letsencrypt
+      - traefik.http.services.ollama.loadbalancer.server.port=11434
+      - traefik.http.routers.ollama.middlewares=authelia@docker               # API has no auth — SSO is essential if exposed
+
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:11434/"]  # returns "Ollama is running" when ready
+      interval: 30s
+      timeout: 10s
+      retries: 3
+
+    deploy:
+      resources:
+        limits:
+          memory: 8G  # CPU-only baseline — increase significantly for larger models
+
+    networks:
+      - proxy
+
+networks:
+  proxy:
+    external: true

@@ -1,0 +1,130 @@
+# ============================================
+# Immich - Self-Hosted Photo & Video Management
+# Default port: 2283
+# Docs: https://immich.app/docs/overview/introduction
+# ============================================
+# Immich requires multiple services. This follows the official recommended architecture.
+# Check https://github.com/immich-app/immich/releases for version compatibility.
+
+services:
+  immich:
+    image: ghcr.io/immich-app/immich-server:release
+    container_name: immich
+    restart: unless-stopped
+    depends_on:
+      immich-db:
+        condition: service_healthy
+      immich-redis:
+        condition: service_started
+
+    environment:
+      - TZ=${TZ}
+      - DB_HOSTNAME=immich-db
+      - DB_DATABASE_NAME=immich
+      - DB_USERNAME=immich
+      - DB_PASSWORD=${IMMICH_DB_PASS}
+      - REDIS_HOSTNAME=immich-redis
+
+    volumes:
+      - ${APPFOLDER}/immich/upload:/usr/src/app/upload   # photos and videos — this gets large, plan storage accordingly
+      - /etc/localtime:/etc/localtime:ro
+
+    ports:
+      - 2283:2283
+
+    labels:
+      - traefik.enable=true
+      - traefik.http.routers.immich.rule=Host(`photos.${DOMAIN}`)
+      - traefik.http.routers.immich.entrypoints=websecure
+      - traefik.http.routers.immich.tls.certresolver=letsencrypt
+      - traefik.http.services.immich.loadbalancer.server.port=2283
+      # No Authelia — Immich mobile app needs direct API access for background upload
+      # - traefik.http.routers.immich.middlewares=authelia@docker
+
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:2283/api/server/ping"]  # returns {"res":"pong"}
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 60s  # ML models load on first request, but server itself starts faster
+
+    deploy:
+      resources:
+        limits:
+          memory: 4G  # ML-based face/object recognition is memory-hungry
+
+    networks:
+      - proxy
+      - immich-internal
+
+  immich-machine-learning:
+    image: ghcr.io/immich-app/immich-machine-learning:release
+    container_name: immich-machine-learning
+    restart: unless-stopped
+
+    volumes:
+      - ${APPFOLDER}/immich/model-cache:/cache  # downloaded ML models — prevents re-download on restart
+
+    environment:
+      - TZ=${TZ}
+
+    deploy:
+      resources:
+        limits:
+          memory: 4G  # ML inference — adjust based on model size
+
+    networks:
+      - immich-internal
+
+  immich-redis:
+    image: redis:7-alpine
+    container_name: immich-redis
+    restart: unless-stopped
+
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+    deploy:
+      resources:
+        limits:
+          memory: 256M
+
+    networks:
+      - immich-internal
+
+  immich-db:
+    image: tensorchord/pgvecto-rs:pg16-v0.2.1  # Immich requires pgvecto.rs extension for ML embeddings
+    container_name: immich-db
+    restart: unless-stopped
+
+    environment:
+      - POSTGRES_DB=immich
+      - POSTGRES_USER=immich
+      - POSTGRES_PASSWORD=${IMMICH_DB_PASS}
+      - POSTGRES_INITDB_ARGS=--data-checksums  # data integrity protection
+
+    volumes:
+      - ${APPFOLDER}/immich/db:/var/lib/postgresql/data
+
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U immich -d immich"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+    deploy:
+      resources:
+        limits:
+          memory: 1G
+
+    networks:
+      - immich-internal
+
+networks:
+  proxy:
+    external: true
+  immich-internal:
+    driver: bridge  # keep DB and Redis off the internet
