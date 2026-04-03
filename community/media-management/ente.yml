@@ -1,0 +1,22 @@
+---
+services:
+  ente:
+    hostname: ente
+    container_name: ente
+    image: ghcr.io/ente-io/server:latest
+    restart: unless-stopped
+    environment:
+      - PUID=1000
+      - PGID=1000
+      - TZ=UTC
+    ports:
+      - "8080:8080/tcp"
+    volumes:
+      - /opt/appdata/ente/data:/data:rw
+      - /opt/appdata/ente/config:/config:rw
+    networks:
+      - proxy
+networks:
+  proxy:
+    driver: bridge
+    external: true
