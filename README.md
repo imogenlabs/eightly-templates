@@ -1,5 +1,7 @@
 # HomelabARR Templates
-<img width="1024" height="1024" alt="homelabarr-octopus-v2b-transparent" src="https://github.com/user-attachments/assets/e9536780-6a43-46ad-8d31-0f3a231ad543" />
+<p align="center">
+  <img width="200" alt="homelabarr-octopus-v2b-transparent" src="https://github.com/user-attachments/assets/e9536780-6a43-46ad-8d31-0f3a231ad543" />
+</p>
 
 The largest open collection of deployable Docker Compose templates for self-hosted applications.
 
