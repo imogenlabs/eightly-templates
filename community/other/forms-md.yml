@@ -1,0 +1,12 @@
+version: "3"
+services:
+  forms-md:
+    image: ghcr.io/formsmd/formsmd:latest
+    container_name: forms-md
+    restart: unless-stopped
+    environment:
+      - PUID=${PUID}
+      - PGID=${PGID}
+      - TZ=${TZ}
+    volumes:
+      - ${APPFOLDER}/forms-md:/config

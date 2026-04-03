@@ -1,0 +1,15 @@
+version: "3"
+services:
+  hister:
+    image: ghcr.io/asciimoo/hister:latest
+    container_name: hister
+    restart: unless-stopped
+    ports:
+      - 4433:4433
+      - 0:4433
+    environment:
+      - PUID=${PUID}
+      - PGID=${PGID}
+      - TZ=${TZ}
+    volumes:
+      - ${APPFOLDER}/hister:/config

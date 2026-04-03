@@ -1,0 +1,12 @@
+version: "3"
+services:
+  dockcheck:
+    image: ghcr.io/mag37/dockcheck:latest
+    container_name: dockcheck
+    restart: unless-stopped
+    environment:
+      - PUID=${PUID}
+      - PGID=${PGID}
+      - TZ=${TZ}
+    volumes:
+      - ${APPFOLDER}/dockcheck:/config

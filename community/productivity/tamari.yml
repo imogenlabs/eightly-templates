@@ -1,0 +1,12 @@
+version: "3"
+services:
+  tamari:
+    image: ghcr.io/alexbates/tamari:latest
+    container_name: tamari
+    restart: unless-stopped
+    environment:
+      - PUID=${PUID}
+      - PGID=${PGID}
+      - TZ=${TZ}
+    volumes:
+      - ${APPFOLDER}/tamari:/config

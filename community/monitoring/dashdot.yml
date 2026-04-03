@@ -1,0 +1,12 @@
+version: "3"
+services:
+  dash:
+    image: ghcr.io/mauricenino/dashdot:latest
+    container_name: dash
+    restart: unless-stopped
+    environment:
+      - PUID=${PUID}
+      - PGID=${PGID}
+      - TZ=${TZ}
+    volumes:
+      - ${APPFOLDER}/dash:/config

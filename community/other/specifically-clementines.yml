@@ -1,0 +1,12 @@
+version: "3"
+services:
+  specifically-clementines:
+    image: ghcr.io/davideshay/groceries:latest
+    container_name: specifically-clementines
+    restart: unless-stopped
+    environment:
+      - PUID=${PUID}
+      - PGID=${PGID}
+      - TZ=${TZ}
+    volumes:
+      - ${APPFOLDER}/specifically-clementines:/config

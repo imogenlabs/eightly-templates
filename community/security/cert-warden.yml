@@ -1,0 +1,16 @@
+version: "3"
+services:
+  cert-warden:
+    image: ghcr.io/gregtwallace/certwarden:latest
+    container_name: cert-warden
+    restart: unless-stopped
+    ports:
+      - 4050:4050
+      - 4055:4055
+      - 4060:4060
+    environment:
+      - PUID=${PUID}
+      - PGID=${PGID}
+      - TZ=${TZ}
+    volumes:
+      - ${APPFOLDER}/cert-warden:/config

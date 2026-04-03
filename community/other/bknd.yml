@@ -1,0 +1,12 @@
+version: "3"
+services:
+  bknd:
+    image: ghcr.io/bknd-io/bknd:latest
+    container_name: bknd
+    restart: unless-stopped
+    environment:
+      - PUID=${PUID}
+      - PGID=${PGID}
+      - TZ=${TZ}
+    volumes:
+      - ${APPFOLDER}/bknd:/config

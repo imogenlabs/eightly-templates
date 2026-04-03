@@ -1,0 +1,12 @@
+version: "3"
+services:
+  radarec:
+    image: ghcr.io/thewicklowwolf/radarec:latest
+    container_name: radarec
+    restart: unless-stopped
+    environment:
+      - PUID=${PUID}
+      - PGID=${PGID}
+      - TZ=${TZ}
+    volumes:
+      - ${APPFOLDER}/radarec:/config

@@ -1,0 +1,12 @@
+version: "3"
+services:
+  nextcloud-deck:
+    image: ghcr.io/nextcloud/deck:latest
+    container_name: nextcloud-deck
+    restart: unless-stopped
+    environment:
+      - PUID=${PUID}
+      - PGID=${PGID}
+      - TZ=${TZ}
+    volumes:
+      - ${APPFOLDER}/nextcloud-deck:/config

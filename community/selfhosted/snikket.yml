@@ -1,0 +1,12 @@
+version: "3"
+services:
+  snikket:
+    image: snikket/snikket-web-proxy:dev
+    container_name: snikket
+    restart: unless-stopped
+    environment:
+      - PUID=${PUID}
+      - PGID=${PGID}
+      - TZ=${TZ}
+    volumes:
+      - ${APPFOLDER}/snikket:/config

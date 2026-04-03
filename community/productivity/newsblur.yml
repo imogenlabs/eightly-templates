@@ -1,0 +1,16 @@
+version: "3"
+services:
+  newsblur:
+    image: newsblur/newsblur_${NEWSBLUR_BASE:-python3}:latest
+    container_name: newsblur
+    restart: unless-stopped
+    ports:
+      - 8000:8000
+      - 8008:8008
+      - 0:8088
+    environment:
+      - PUID=${PUID}
+      - PGID=${PGID}
+      - TZ=${TZ}
+    volumes:
+      - ${APPFOLDER}/newsblur:/config

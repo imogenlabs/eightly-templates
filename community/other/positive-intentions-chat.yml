@@ -1,0 +1,12 @@
+version: "3"
+services:
+  positive-intentions-chat:
+    image: ghcr.io/positive-intentions/chat:latest
+    container_name: positive-intentions-chat
+    restart: unless-stopped
+    environment:
+      - PUID=${PUID}
+      - PGID=${PGID}
+      - TZ=${TZ}
+    volumes:
+      - ${APPFOLDER}/positive-intentions-chat:/config

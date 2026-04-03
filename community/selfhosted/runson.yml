@@ -1,0 +1,12 @@
+version: "3"
+services:
+  runson:
+    image: ghcr.io/runs-on/runs-on:latest
+    container_name: runson
+    restart: unless-stopped
+    environment:
+      - PUID=${PUID}
+      - PGID=${PGID}
+      - TZ=${TZ}
+    volumes:
+      - ${APPFOLDER}/runson:/config

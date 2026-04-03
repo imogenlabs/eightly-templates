@@ -1,0 +1,12 @@
+version: "3"
+services:
+  melody-auth:
+    image: ghcr.io/valuemelody/melody-auth:latest
+    container_name: melody-auth
+    restart: unless-stopped
+    environment:
+      - PUID=${PUID}
+      - PGID=${PGID}
+      - TZ=${TZ}
+    volumes:
+      - ${APPFOLDER}/melody-auth:/config

@@ -1,0 +1,14 @@
+version: "3"
+services:
+  thrifty:
+    image: traefik:3.6
+    container_name: thrifty
+    restart: unless-stopped
+    ports:
+      - 9090:80
+    environment:
+      - PUID=${PUID}
+      - PGID=${PGID}
+      - TZ=${TZ}
+    volumes:
+      - ${APPFOLDER}/thrifty:/config

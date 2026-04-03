@@ -1,0 +1,12 @@
+version: "3"
+services:
+  perfice:
+    image: ghcr.io/p0lloc/perfice:latest
+    container_name: perfice
+    restart: unless-stopped
+    environment:
+      - PUID=${PUID}
+      - PGID=${PGID}
+      - TZ=${TZ}
+    volumes:
+      - ${APPFOLDER}/perfice:/config

@@ -1,0 +1,12 @@
+version: "3"
+services:
+  wingfit:
+    image: ghcr.io/itskovacs/wingfit:latest
+    container_name: wingfit
+    restart: unless-stopped
+    environment:
+      - PUID=${PUID}
+      - PGID=${PGID}
+      - TZ=${TZ}
+    volumes:
+      - ${APPFOLDER}/wingfit:/config

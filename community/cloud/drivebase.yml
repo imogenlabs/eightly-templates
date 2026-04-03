@@ -1,0 +1,16 @@
+version: "3"
+services:
+  drivebase:
+    image: pgvector/pgvector:pg17
+    container_name: drivebase
+    restart: unless-stopped
+    ports:
+      - 8900:8900
+      - 5432:5432
+      - 6379:6379
+    environment:
+      - PUID=${PUID}
+      - PGID=${PGID}
+      - TZ=${TZ}
+    volumes:
+      - ${APPFOLDER}/drivebase:/config

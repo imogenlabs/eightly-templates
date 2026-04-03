@@ -1,0 +1,14 @@
+version: "3"
+services:
+  anchor:
+    image: anchor
+    container_name: anchor
+    restart: unless-stopped
+    ports:
+      - 3000:3000
+    environment:
+      - PUID=${PUID}
+      - PGID=${PGID}
+      - TZ=${TZ}
+    volumes:
+      - ${APPFOLDER}/anchor:/config

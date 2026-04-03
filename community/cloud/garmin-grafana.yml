@@ -1,0 +1,12 @@
+version: "3"
+services:
+  garmin-grafana:
+    image: ghcr.io/arpanghosh8453/garmin-grafana:latest
+    container_name: garmin-grafana
+    restart: unless-stopped
+    environment:
+      - PUID=${PUID}
+      - PGID=${PGID}
+      - TZ=${TZ}
+    volumes:
+      - ${APPFOLDER}/garmin-grafana:/config

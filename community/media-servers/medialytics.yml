@@ -1,0 +1,15 @@
+version: "3"
+services:
+  medialytics:
+    image: ghcr.io/drewpeifer/medialytics:latest
+    container_name: medialytics
+    restart: unless-stopped
+    ports:
+      - 90:32400
+      - 8088:80
+    environment:
+      - PUID=${PUID}
+      - PGID=${PGID}
+      - TZ=${TZ}
+    volumes:
+      - ${APPFOLDER}/medialytics:/config

@@ -1,0 +1,12 @@
+version: "3"
+services:
+  deployrr:
+    image: ghcr.io/simplehomelab/deployrr:latest
+    container_name: deployrr
+    restart: unless-stopped
+    environment:
+      - PUID=${PUID}
+      - PGID=${PGID}
+      - TZ=${TZ}
+    volumes:
+      - ${APPFOLDER}/deployrr:/config

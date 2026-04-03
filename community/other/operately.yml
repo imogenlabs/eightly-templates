@@ -1,0 +1,12 @@
+version: "3"
+services:
+  operately:
+    image: operately/operately-dev:latest
+    container_name: operately
+    restart: unless-stopped
+    environment:
+      - PUID=${PUID}
+      - PGID=${PGID}
+      - TZ=${TZ}
+    volumes:
+      - ${APPFOLDER}/operately:/config

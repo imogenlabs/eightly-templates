@@ -1,0 +1,16 @@
+version: "3"
+services:
+  owlistic:
+    image: ghcr.io/owlistic-notes/owlistic:0.1.0
+    container_name: owlistic
+    restart: unless-stopped
+    ports:
+      - 8080:8080
+      - 80:80
+      - 5432:5432
+    environment:
+      - PUID=${PUID}
+      - PGID=${PGID}
+      - TZ=${TZ}
+    volumes:
+      - ${APPFOLDER}/owlistic:/config

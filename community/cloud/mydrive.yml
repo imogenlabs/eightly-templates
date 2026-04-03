@@ -1,0 +1,12 @@
+version: "3"
+services:
+  mydrive:
+    image: kylehoell/mydrive:latest
+    container_name: mydrive
+    restart: unless-stopped
+    environment:
+      - PUID=${PUID}
+      - PGID=${PGID}
+      - TZ=${TZ}
+    volumes:
+      - ${APPFOLDER}/mydrive:/config

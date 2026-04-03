@@ -1,0 +1,12 @@
+version: "3"
+services:
+  mixpost:
+    image: ghcr.io/inovector/mixpost:latest
+    container_name: mixpost
+    restart: unless-stopped
+    environment:
+      - PUID=${PUID}
+      - PGID=${PGID}
+      - TZ=${TZ}
+    volumes:
+      - ${APPFOLDER}/mixpost:/config

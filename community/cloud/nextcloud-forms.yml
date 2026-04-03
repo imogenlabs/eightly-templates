@@ -1,0 +1,12 @@
+version: "3"
+services:
+  nextcloud-forms:
+    image: ghcr.io/nextcloud/forms:latest
+    container_name: nextcloud-forms
+    restart: unless-stopped
+    environment:
+      - PUID=${PUID}
+      - PGID=${PGID}
+      - TZ=${TZ}
+    volumes:
+      - ${APPFOLDER}/nextcloud-forms:/config

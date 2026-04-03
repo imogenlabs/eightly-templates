@@ -1,0 +1,12 @@
+version: "3"
+services:
+  kill-the-newsletter:
+    image: ghcr.io/leafac/kill-the-newsletter:latest
+    container_name: kill-the-newsletter
+    restart: unless-stopped
+    environment:
+      - PUID=${PUID}
+      - PGID=${PGID}
+      - TZ=${TZ}
+    volumes:
+      - ${APPFOLDER}/kill-the-newsletter:/config

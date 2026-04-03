@@ -1,0 +1,12 @@
+version: "3"
+services:
+  woodpecker-ci:
+    image: ghcr.io/woodpecker-ci/woodpecker:latest
+    container_name: woodpecker-ci
+    restart: unless-stopped
+    environment:
+      - PUID=${PUID}
+      - PGID=${PGID}
+      - TZ=${TZ}
+    volumes:
+      - ${APPFOLDER}/woodpecker-ci:/config

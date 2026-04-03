@@ -1,0 +1,16 @@
+version: "3"
+services:
+  bewcloud:
+    image: ghcr.io/bewcloud/bewcloud:v4.2.0
+    container_name: bewcloud
+    restart: unless-stopped
+    ports:
+      - 1:8000
+      - 1:5432
+      - 1:5232
+    environment:
+      - PUID=${PUID}
+      - PGID=${PGID}
+      - TZ=${TZ}
+    volumes:
+      - ${APPFOLDER}/bewcloud:/config

@@ -1,0 +1,12 @@
+version: "3"
+services:
+  converse:
+    image: ghcr.io/conversejs/converse.js:latest
+    container_name: converse
+    restart: unless-stopped
+    environment:
+      - PUID=${PUID}
+      - PGID=${PGID}
+      - TZ=${TZ}
+    volumes:
+      - ${APPFOLDER}/converse:/config

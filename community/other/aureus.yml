@@ -1,0 +1,12 @@
+version: "3"
+services:
+  aureus:
+    image: ghcr.io/aureuserp/aureuserp:latest
+    container_name: aureus
+    restart: unless-stopped
+    environment:
+      - PUID=${PUID}
+      - PGID=${PGID}
+      - TZ=${TZ}
+    volumes:
+      - ${APPFOLDER}/aureus:/config

@@ -1,0 +1,12 @@
+version: "3"
+services:
+  cap:
+    image: ghcr.io/tiagozip/cap:latest
+    container_name: cap
+    restart: unless-stopped
+    environment:
+      - PUID=${PUID}
+      - PGID=${PGID}
+      - TZ=${TZ}
+    volumes:
+      - ${APPFOLDER}/cap:/config

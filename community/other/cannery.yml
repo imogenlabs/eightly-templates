@@ -1,0 +1,12 @@
+version: "3"
+services:
+  cannery:
+    image: ghcr.io/shibaobun/cannery:latest
+    container_name: cannery
+    restart: unless-stopped
+    environment:
+      - PUID=${PUID}
+      - PGID=${PGID}
+      - TZ=${TZ}
+    volumes:
+      - ${APPFOLDER}/cannery:/config

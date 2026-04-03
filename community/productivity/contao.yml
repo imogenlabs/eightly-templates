@@ -1,0 +1,12 @@
+version: "3"
+services:
+  contao:
+    image: ghcr.io/contao/contao:latest
+    container_name: contao
+    restart: unless-stopped
+    environment:
+      - PUID=${PUID}
+      - PGID=${PGID}
+      - TZ=${TZ}
+    volumes:
+      - ${APPFOLDER}/contao:/config

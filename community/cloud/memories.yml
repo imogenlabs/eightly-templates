@@ -1,0 +1,12 @@
+version: "3"
+services:
+  memories:
+    image: ghcr.io/pulsejet/memories:latest
+    container_name: memories
+    restart: unless-stopped
+    environment:
+      - PUID=${PUID}
+      - PGID=${PGID}
+      - TZ=${TZ}
+    volumes:
+      - ${APPFOLDER}/memories:/config

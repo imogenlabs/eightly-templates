@@ -1,0 +1,15 @@
+version: "3"
+services:
+  mkcert-web-ui:
+    image: jeffcaldwellca/mkcertweb:3.1.2
+    container_name: mkcert-web-ui
+    restart: unless-stopped
+    ports:
+      - 3000:3000
+      - 3443:3443
+    environment:
+      - PUID=${PUID}
+      - PGID=${PGID}
+      - TZ=${TZ}
+    volumes:
+      - ${APPFOLDER}/mkcert-web-ui:/config

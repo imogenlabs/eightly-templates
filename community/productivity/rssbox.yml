@@ -1,0 +1,12 @@
+version: "3"
+services:
+  rssbox:
+    image: ghcr.io/versun/rssbox:latest
+    container_name: rssbox
+    restart: unless-stopped
+    environment:
+      - PUID=${PUID}
+      - PGID=${PGID}
+      - TZ=${TZ}
+    volumes:
+      - ${APPFOLDER}/rssbox:/config

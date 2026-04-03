@@ -1,0 +1,12 @@
+version: "3"
+services:
+  teleport:
+    image: ghcr.io/gravitational/teleport:latest
+    container_name: teleport
+    restart: unless-stopped
+    environment:
+      - PUID=${PUID}
+      - PGID=${PGID}
+      - TZ=${TZ}
+    volumes:
+      - ${APPFOLDER}/teleport:/config

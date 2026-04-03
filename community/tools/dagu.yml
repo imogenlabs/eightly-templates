@@ -1,0 +1,12 @@
+version: "3"
+services:
+  dagu:
+    image: ghcr.io/dagu-org/dagu:latest
+    container_name: dagu
+    restart: unless-stopped
+    environment:
+      - PUID=${PUID}
+      - PGID=${PGID}
+      - TZ=${TZ}
+    volumes:
+      - ${APPFOLDER}/dagu:/config

@@ -1,0 +1,12 @@
+version: "3"
+services:
+  fasten-health:
+    image: ghcr.io/fastenhealth/fasten-onprem:latest
+    container_name: fasten-health
+    restart: unless-stopped
+    environment:
+      - PUID=${PUID}
+      - PGID=${PGID}
+      - TZ=${TZ}
+    volumes:
+      - ${APPFOLDER}/fasten-health:/config

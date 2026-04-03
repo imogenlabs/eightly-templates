@@ -1,0 +1,16 @@
+version: "3"
+services:
+  gocron:
+    image: node:25-alpine
+    container_name: gocron
+    restart: unless-stopped
+    ports:
+      - 8156:8156
+      - 1:5173
+      - 5173:5173
+    environment:
+      - PUID=${PUID}
+      - PGID=${PGID}
+      - TZ=${TZ}
+    volumes:
+      - ${APPFOLDER}/gocron:/config

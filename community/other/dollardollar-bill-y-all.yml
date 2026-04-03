@@ -1,0 +1,14 @@
+version: "3"
+services:
+  dollardollar-bill-y-all:
+    image: harung43/dollardollar:latest
+    container_name: dollardollar-bill-y-all
+    restart: unless-stopped
+    ports:
+      - 5006:5001
+    environment:
+      - PUID=${PUID}
+      - PGID=${PGID}
+      - TZ=${TZ}
+    volumes:
+      - ${APPFOLDER}/dollardollar-bill-y-all:/config

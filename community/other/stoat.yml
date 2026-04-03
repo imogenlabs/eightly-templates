@@ -1,0 +1,16 @@
+version: "3"
+services:
+  stoat:
+    image: eqalpha/keydb
+    container_name: stoat
+    restart: unless-stopped
+    ports:
+      - 6379:6379
+      - 27017:27017
+      - 14009:9000
+    environment:
+      - PUID=${PUID}
+      - PGID=${PGID}
+      - TZ=${TZ}
+    volumes:
+      - ${APPFOLDER}/stoat:/config

@@ -1,0 +1,15 @@
+version: "3"
+services:
+  file-wizard:
+    image: loredcast/filewizard:latest
+    container_name: file-wizard
+    restart: unless-stopped
+    ports:
+      - 1000:1000
+      - 6969:8000
+    environment:
+      - PUID=${PUID}
+      - PGID=${PGID}
+      - TZ=${TZ}
+    volumes:
+      - ${APPFOLDER}/file-wizard:/config

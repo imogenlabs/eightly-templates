@@ -1,0 +1,14 @@
+version: "3"
+services:
+  opnform:
+    image: jhumanj/opnform-api:latest
+    container_name: opnform
+    restart: unless-stopped
+    ports:
+      - 80:80
+    environment:
+      - PUID=${PUID}
+      - PGID=${PGID}
+      - TZ=${TZ}
+    volumes:
+      - ${APPFOLDER}/opnform:/config

@@ -1,0 +1,12 @@
+version: "3"
+services:
+  openvpn:
+    image: ghcr.io/openvpn/openvpn:latest
+    container_name: openvpn
+    restart: unless-stopped
+    environment:
+      - PUID=${PUID}
+      - PGID=${PGID}
+      - TZ=${TZ}
+    volumes:
+      - ${APPFOLDER}/openvpn:/config

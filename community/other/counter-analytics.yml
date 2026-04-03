@@ -1,0 +1,12 @@
+version: "3"
+services:
+  counter:
+    image: ghcr.io/ihucos/counter.dev-selfhost:latest
+    container_name: counter
+    restart: unless-stopped
+    environment:
+      - PUID=${PUID}
+      - PGID=${PGID}
+      - TZ=${TZ}
+    volumes:
+      - ${APPFOLDER}/counter:/config

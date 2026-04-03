@@ -1,0 +1,15 @@
+version: "3"
+services:
+  doco-cd:
+    image: ghcr.io/kimdre/doco-cd:latest
+    container_name: doco-cd
+    restart: unless-stopped
+    ports:
+      - 80:80
+      - 9120:9120
+    environment:
+      - PUID=${PUID}
+      - PGID=${PGID}
+      - TZ=${TZ}
+    volumes:
+      - ${APPFOLDER}/doco-cd:/config

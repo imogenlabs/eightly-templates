@@ -1,0 +1,12 @@
+version: "3"
+services:
+  ktistec:
+    image: ghcr.io/toddsundsted/ktistec:latest
+    container_name: ktistec
+    restart: unless-stopped
+    environment:
+      - PUID=${PUID}
+      - PGID=${PGID}
+      - TZ=${TZ}
+    volumes:
+      - ${APPFOLDER}/ktistec:/config

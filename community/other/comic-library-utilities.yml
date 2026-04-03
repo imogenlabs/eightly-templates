@@ -1,0 +1,14 @@
+version: "3"
+services:
+  comic-library-utilities:
+    image: allaboutduncan/comic-utils-web:latest
+    container_name: comic-library-utilities
+    restart: unless-stopped
+    ports:
+      - 5577:5577
+    environment:
+      - PUID=${PUID}
+      - PGID=${PGID}
+      - TZ=${TZ}
+    volumes:
+      - ${APPFOLDER}/comic-library-utilities:/config

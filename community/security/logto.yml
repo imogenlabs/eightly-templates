@@ -1,0 +1,15 @@
+version: "3"
+services:
+  logto:
+    image: svhd/logto:${TAG-latest}
+    container_name: logto
+    restart: unless-stopped
+    ports:
+      - 3001:3001
+      - 3002:3002
+    environment:
+      - PUID=${PUID}
+      - PGID=${PGID}
+      - TZ=${TZ}
+    volumes:
+      - ${APPFOLDER}/logto:/config

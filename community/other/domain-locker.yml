@@ -1,0 +1,12 @@
+version: "3"
+services:
+  domain-locker:
+    image: postgres:15-alpine
+    container_name: domain-locker
+    restart: unless-stopped
+    environment:
+      - PUID=${PUID}
+      - PGID=${PGID}
+      - TZ=${TZ}
+    volumes:
+      - ${APPFOLDER}/domain-locker:/config

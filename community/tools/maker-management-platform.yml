@@ -1,0 +1,12 @@
+version: "3"
+services:
+  maker-management-platform:
+    image: ghcr.io/maker-management-platform/agent:latest
+    container_name: maker-management-platform
+    restart: unless-stopped
+    environment:
+      - PUID=${PUID}
+      - PGID=${PGID}
+      - TZ=${TZ}
+    volumes:
+      - ${APPFOLDER}/maker-management-platform:/config

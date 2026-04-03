@@ -1,0 +1,15 @@
+version: "3"
+services:
+  hyvor-relay:
+    image: hyvor/smtp-simulator:latest
+    container_name: hyvor-relay
+    restart: unless-stopped
+    ports:
+      - 11025:25
+      - 11587:587
+    environment:
+      - PUID=${PUID}
+      - PGID=${PGID}
+      - TZ=${TZ}
+    volumes:
+      - ${APPFOLDER}/hyvor-relay:/config

@@ -1,0 +1,12 @@
+version: "3"
+services:
+  wastebin:
+    image: ghcr.io/matze/wastebin:latest
+    container_name: wastebin
+    restart: unless-stopped
+    environment:
+      - PUID=${PUID}
+      - PGID=${PGID}
+      - TZ=${TZ}
+    volumes:
+      - ${APPFOLDER}/wastebin:/config

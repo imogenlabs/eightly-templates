@@ -1,0 +1,12 @@
+version: "3"
+services:
+  poenskelisten:
+    image: ghcr.io/aunefyren/poenskelisten:latest
+    container_name: poenskelisten
+    restart: unless-stopped
+    environment:
+      - PUID=${PUID}
+      - PGID=${PGID}
+      - TZ=${TZ}
+    volumes:
+      - ${APPFOLDER}/poenskelisten:/config

@@ -1,0 +1,12 @@
+version: "3"
+services:
+  friendica:
+    image: ghcr.io/friendica/friendica:latest
+    container_name: friendica
+    restart: unless-stopped
+    environment:
+      - PUID=${PUID}
+      - PGID=${PGID}
+      - TZ=${TZ}
+    volumes:
+      - ${APPFOLDER}/friendica:/config

@@ -1,0 +1,12 @@
+version: "3"
+services:
+  ghostfile:
+    image: ghcr.io/jon6fingrs/ghostfile:latest
+    container_name: ghostfile
+    restart: unless-stopped
+    environment:
+      - PUID=${PUID}
+      - PGID=${PGID}
+      - TZ=${TZ}
+    volumes:
+      - ${APPFOLDER}/ghostfile:/config

@@ -1,0 +1,12 @@
+version: "3"
+services:
+  nextcloud-tasks:
+    image: ghcr.io/nextcloud/tasks:latest
+    container_name: nextcloud-tasks
+    restart: unless-stopped
+    environment:
+      - PUID=${PUID}
+      - PGID=${PGID}
+      - TZ=${TZ}
+    volumes:
+      - ${APPFOLDER}/nextcloud-tasks:/config

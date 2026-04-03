@@ -1,0 +1,14 @@
+version: "3"
+services:
+  kyoo:
+    image: ghcr.io/zoriya/kyoo_transcoder:edge
+    container_name: kyoo
+    restart: unless-stopped
+    ports:
+      - 8901:8901
+    environment:
+      - PUID=${PUID}
+      - PGID=${PGID}
+      - TZ=${TZ}
+    volumes:
+      - ${APPFOLDER}/kyoo:/config

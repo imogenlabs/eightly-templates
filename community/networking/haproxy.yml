@@ -1,0 +1,12 @@
+version: "3"
+services:
+  haproxy:
+    image: ghcr.io/haproxy/haproxy:latest
+    container_name: haproxy
+    restart: unless-stopped
+    environment:
+      - PUID=${PUID}
+      - PGID=${PGID}
+      - TZ=${TZ}
+    volumes:
+      - ${APPFOLDER}/haproxy:/config

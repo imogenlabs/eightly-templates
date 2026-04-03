@@ -1,0 +1,12 @@
+version: "3"
+services:
+  feedlynx:
+    image: ghcr.io/wezm/feedlynx:latest
+    container_name: feedlynx
+    restart: unless-stopped
+    environment:
+      - PUID=${PUID}
+      - PGID=${PGID}
+      - TZ=${TZ}
+    volumes:
+      - ${APPFOLDER}/feedlynx:/config

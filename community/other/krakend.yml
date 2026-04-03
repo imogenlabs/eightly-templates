@@ -1,0 +1,12 @@
+version: "3"
+services:
+  krakend:
+    image: ghcr.io/krakend/krakend-ce:latest
+    container_name: krakend
+    restart: unless-stopped
+    environment:
+      - PUID=${PUID}
+      - PGID=${PGID}
+      - TZ=${TZ}
+    volumes:
+      - ${APPFOLDER}/krakend:/config

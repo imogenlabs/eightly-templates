@@ -1,0 +1,12 @@
+version: "3"
+services:
+  sofe:
+    image: ghcr.io/chkpwd/sofe:latest
+    container_name: sofe
+    restart: unless-stopped
+    environment:
+      - PUID=${PUID}
+      - PGID=${PGID}
+      - TZ=${TZ}
+    volumes:
+      - ${APPFOLDER}/sofe:/config

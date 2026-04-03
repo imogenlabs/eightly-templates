@@ -1,0 +1,14 @@
+version: "3"
+services:
+  invoicerr:
+    image: ghcr.io/invoicerr-app/invoicerr:latest
+    container_name: invoicerr
+    restart: unless-stopped
+    ports:
+      - 80:80
+    environment:
+      - PUID=${PUID}
+      - PGID=${PGID}
+      - TZ=${TZ}
+    volumes:
+      - ${APPFOLDER}/invoicerr:/config

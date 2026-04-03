@@ -1,0 +1,12 @@
+version: "3"
+services:
+  silex:
+    image: ghcr.io/silexlabs/silex:latest
+    container_name: silex
+    restart: unless-stopped
+    environment:
+      - PUID=${PUID}
+      - PGID=${PGID}
+      - TZ=${TZ}
+    volumes:
+      - ${APPFOLDER}/silex:/config

@@ -1,0 +1,12 @@
+version: "3"
+services:
+  logseq:
+    image: ghcr.io/logseq/logseq:latest
+    container_name: logseq
+    restart: unless-stopped
+    environment:
+      - PUID=${PUID}
+      - PGID=${PGID}
+      - TZ=${TZ}
+    volumes:
+      - ${APPFOLDER}/logseq:/config

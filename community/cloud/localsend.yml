@@ -1,0 +1,12 @@
+version: "3"
+services:
+  localsend:
+    image: ghcr.io/localsend/localsend:latest
+    container_name: localsend
+    restart: unless-stopped
+    environment:
+      - PUID=${PUID}
+      - PGID=${PGID}
+      - TZ=${TZ}
+    volumes:
+      - ${APPFOLDER}/localsend:/config

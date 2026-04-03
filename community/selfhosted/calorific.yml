@@ -1,0 +1,14 @@
+version: "3"
+services:
+  calorific:
+    image: mysql:latest
+    container_name: calorific
+    restart: unless-stopped
+    ports:
+      - 1338:80
+    environment:
+      - PUID=${PUID}
+      - PGID=${PGID}
+      - TZ=${TZ}
+    volumes:
+      - ${APPFOLDER}/calorific:/config

@@ -1,0 +1,15 @@
+version: "3"
+services:
+  pad-ws:
+    image: postgres:16
+    container_name: pad-ws
+    restart: unless-stopped
+    ports:
+      - 6379:6379
+      - 0:7080
+    environment:
+      - PUID=${PUID}
+      - PGID=${PGID}
+      - TZ=${TZ}
+    volumes:
+      - ${APPFOLDER}/pad-ws:/config

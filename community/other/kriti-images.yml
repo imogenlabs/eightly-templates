@@ -1,0 +1,12 @@
+version: "3"
+services:
+  kriti-images:
+    image: ghcr.io/kritihq/kriti-images:latest
+    container_name: kriti-images
+    restart: unless-stopped
+    environment:
+      - PUID=${PUID}
+      - PGID=${PGID}
+      - TZ=${TZ}
+    volumes:
+      - ${APPFOLDER}/kriti-images:/config

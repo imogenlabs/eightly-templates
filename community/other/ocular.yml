@@ -1,0 +1,12 @@
+version: "3"
+services:
+  ocular:
+    image: ghcr.io/simonwep/ocular:latest
+    container_name: ocular
+    restart: unless-stopped
+    environment:
+      - PUID=${PUID}
+      - PGID=${PGID}
+      - TZ=${TZ}
+    volumes:
+      - ${APPFOLDER}/ocular:/config

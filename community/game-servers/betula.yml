@@ -1,0 +1,12 @@
+version: "3"
+services:
+  betula:
+    image: ghcr.io/bouncepaw/betula:latest
+    container_name: betula
+    restart: unless-stopped
+    environment:
+      - PUID=${PUID}
+      - PGID=${PGID}
+      - TZ=${TZ}
+    volumes:
+      - ${APPFOLDER}/betula:/config

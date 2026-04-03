@@ -1,0 +1,12 @@
+version: "3"
+services:
+  spooty:
+    image: ghcr.io/raiper34/spooty:latest
+    container_name: spooty
+    restart: unless-stopped
+    environment:
+      - PUID=${PUID}
+      - PGID=${PGID}
+      - TZ=${TZ}
+    volumes:
+      - ${APPFOLDER}/spooty:/config

@@ -1,0 +1,12 @@
+version: "3"
+services:
+  magicpack:
+    image: alexswki/magicpack
+    container_name: magicpack
+    restart: unless-stopped
+    environment:
+      - PUID=${PUID}
+      - PGID=${PGID}
+      - TZ=${TZ}
+    volumes:
+      - ${APPFOLDER}/magicpack:/config

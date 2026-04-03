@@ -1,0 +1,12 @@
+version: "3"
+services:
+  garage:
+    image: ghcr.io/deuxfleurs-org/garage:latest
+    container_name: garage
+    restart: unless-stopped
+    environment:
+      - PUID=${PUID}
+      - PGID=${PGID}
+      - TZ=${TZ}
+    volumes:
+      - ${APPFOLDER}/garage:/config

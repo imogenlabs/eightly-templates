@@ -1,0 +1,16 @@
+version: "3"
+services:
+  vuetorrent:
+    image: linuxserver/qbittorrent:latest
+    container_name: vuetorrent
+    restart: unless-stopped
+    ports:
+      - 8080:8080
+      - 6881:6881
+      - 6881:6881
+    environment:
+      - PUID=${PUID}
+      - PGID=${PGID}
+      - TZ=${TZ}
+    volumes:
+      - ${APPFOLDER}/vuetorrent:/config

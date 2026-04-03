@@ -1,0 +1,14 @@
+version: "3"
+services:
+  portnote:
+    image: haedlessdev/portnote:latest
+    container_name: portnote
+    restart: unless-stopped
+    ports:
+      - 3000:3000
+    environment:
+      - PUID=${PUID}
+      - PGID=${PGID}
+      - TZ=${TZ}
+    volumes:
+      - ${APPFOLDER}/portnote:/config

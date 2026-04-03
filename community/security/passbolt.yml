@@ -1,0 +1,12 @@
+version: "3"
+services:
+  passbolt:
+    image: ghcr.io/passbolt/passbolt_api:latest
+    container_name: passbolt
+    restart: unless-stopped
+    environment:
+      - PUID=${PUID}
+      - PGID=${PGID}
+      - TZ=${TZ}
+    volumes:
+      - ${APPFOLDER}/passbolt:/config

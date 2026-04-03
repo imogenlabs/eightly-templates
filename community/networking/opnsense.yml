@@ -1,0 +1,12 @@
+version: "3"
+services:
+  opnsense:
+    image: ghcr.io/opnsense/core:latest
+    container_name: opnsense
+    restart: unless-stopped
+    environment:
+      - PUID=${PUID}
+      - PGID=${PGID}
+      - TZ=${TZ}
+    volumes:
+      - ${APPFOLDER}/opnsense:/config

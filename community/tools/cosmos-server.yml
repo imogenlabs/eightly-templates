@@ -1,0 +1,12 @@
+version: "3"
+services:
+  cosmos:
+    image: ghcr.io/azukaar/cosmos-server:latest
+    container_name: cosmos
+    restart: unless-stopped
+    environment:
+      - PUID=${PUID}
+      - PGID=${PGID}
+      - TZ=${TZ}
+    volumes:
+      - ${APPFOLDER}/cosmos:/config

@@ -1,0 +1,12 @@
+version: "3"
+services:
+  discourse:
+    image: ghcr.io/discourse/discourse:latest
+    container_name: discourse
+    restart: unless-stopped
+    environment:
+      - PUID=${PUID}
+      - PGID=${PGID}
+      - TZ=${TZ}
+    volumes:
+      - ${APPFOLDER}/discourse:/config

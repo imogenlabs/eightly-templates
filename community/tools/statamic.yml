@@ -1,0 +1,12 @@
+version: "3"
+services:
+  statamic:
+    image: ghcr.io/statamic/cms:latest
+    container_name: statamic
+    restart: unless-stopped
+    environment:
+      - PUID=${PUID}
+      - PGID=${PGID}
+      - TZ=${TZ}
+    volumes:
+      - ${APPFOLDER}/statamic:/config

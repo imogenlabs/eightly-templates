@@ -1,0 +1,16 @@
+version: "3"
+services:
+  chatwoot:
+    image: chatwoot:development
+    container_name: chatwoot
+    restart: unless-stopped
+    ports:
+      - 3000:3000
+      - 3036:3036
+      - 5432:5432
+    environment:
+      - PUID=${PUID}
+      - PGID=${PGID}
+      - TZ=${TZ}
+    volumes:
+      - ${APPFOLDER}/chatwoot:/config

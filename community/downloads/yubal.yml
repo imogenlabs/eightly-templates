@@ -1,0 +1,15 @@
+version: "3"
+services:
+  yubal:
+    image: yubal:local
+    container_name: yubal
+    restart: unless-stopped
+    ports:
+      - 1000:1000
+      - 8000:8000
+    environment:
+      - PUID=${PUID}
+      - PGID=${PGID}
+      - TZ=${TZ}
+    volumes:
+      - ${APPFOLDER}/yubal:/config

@@ -1,0 +1,14 @@
+version: "3"
+services:
+  bbyen:
+    image: marcelrobitaille/bbyen:2.0.1
+    container_name: bbyen
+    restart: unless-stopped
+    ports:
+      - 3050:3050
+    environment:
+      - PUID=${PUID}
+      - PGID=${PGID}
+      - TZ=${TZ}
+    volumes:
+      - ${APPFOLDER}/bbyen:/config

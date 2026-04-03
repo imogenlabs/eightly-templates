@@ -1,0 +1,12 @@
+version: "3"
+services:
+  yeetfile:
+    image: ghcr.io/benbusby/yeetfile:latest
+    container_name: yeetfile
+    restart: unless-stopped
+    environment:
+      - PUID=${PUID}
+      - PGID=${PGID}
+      - TZ=${TZ}
+    volumes:
+      - ${APPFOLDER}/yeetfile:/config

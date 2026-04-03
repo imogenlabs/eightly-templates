@@ -1,0 +1,15 @@
+version: "3"
+services:
+  music-service:
+    image: thijstakken/musicservice:latest
+    container_name: music-service
+    restart: unless-stopped
+    ports:
+      - 5678:5678
+      - 6379:6379
+    environment:
+      - PUID=${PUID}
+      - PGID=${PGID}
+      - TZ=${TZ}
+    volumes:
+      - ${APPFOLDER}/music-service:/config

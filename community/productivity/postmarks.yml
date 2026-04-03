@@ -1,0 +1,12 @@
+version: "3"
+services:
+  postmarks:
+    image: ghcr.io/ckolderup/postmarks:latest
+    container_name: postmarks
+    restart: unless-stopped
+    environment:
+      - PUID=${PUID}
+      - PGID=${PGID}
+      - TZ=${TZ}
+    volumes:
+      - ${APPFOLDER}/postmarks:/config

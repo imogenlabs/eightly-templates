@@ -1,0 +1,15 @@
+version: "3"
+services:
+  ziit:
+    image: ghcr.io/0pandadev/ziit:v1.1.1
+    container_name: ziit
+    restart: unless-stopped
+    ports:
+      - 3000:3000
+      - 1000:1000
+    environment:
+      - PUID=${PUID}
+      - PGID=${PGID}
+      - TZ=${TZ}
+    volumes:
+      - ${APPFOLDER}/ziit:/config

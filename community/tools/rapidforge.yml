@@ -1,0 +1,12 @@
+version: "3"
+services:
+  rapidforge:
+    image: ghcr.io/rapidforge-io/rapidforge:latest
+    container_name: rapidforge
+    restart: unless-stopped
+    environment:
+      - PUID=${PUID}
+      - PGID=${PGID}
+      - TZ=${TZ}
+    volumes:
+      - ${APPFOLDER}/rapidforge:/config

@@ -1,0 +1,12 @@
+version: "3"
+services:
+  self-hosted-gateway:
+    image: ghcr.io/hintjen/selfhosted-gateway:latest
+    container_name: self-hosted-gateway
+    restart: unless-stopped
+    environment:
+      - PUID=${PUID}
+      - PGID=${PGID}
+      - TZ=${TZ}
+    volumes:
+      - ${APPFOLDER}/self-hosted-gateway:/config

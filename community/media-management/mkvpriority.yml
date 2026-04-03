@@ -1,0 +1,14 @@
+version: "3"
+services:
+  mkvpriority:
+    image: lscr.io/linuxserver/sonarr
+    container_name: mkvpriority
+    restart: unless-stopped
+    ports:
+      - 8989:8989
+    environment:
+      - PUID=${PUID}
+      - PGID=${PGID}
+      - TZ=${TZ}
+    volumes:
+      - ${APPFOLDER}/mkvpriority:/config

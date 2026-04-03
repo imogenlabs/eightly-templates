@@ -1,0 +1,14 @@
+version: "3"
+services:
+  solidinvoice:
+    image: mysql:8.0
+    container_name: solidinvoice
+    restart: unless-stopped
+    ports:
+      - 8765:8765
+    environment:
+      - PUID=${PUID}
+      - PGID=${PGID}
+      - TZ=${TZ}
+    volumes:
+      - ${APPFOLDER}/solidinvoice:/config

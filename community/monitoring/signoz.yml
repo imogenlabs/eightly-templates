@@ -1,0 +1,12 @@
+version: "3"
+services:
+  signoz:
+    image: ghcr.io/signoz/signoz:latest
+    container_name: signoz
+    restart: unless-stopped
+    environment:
+      - PUID=${PUID}
+      - PGID=${PGID}
+      - TZ=${TZ}
+    volumes:
+      - ${APPFOLDER}/signoz:/config

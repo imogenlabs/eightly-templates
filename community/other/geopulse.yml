@@ -1,0 +1,14 @@
+version: "3"
+services:
+  geopulse:
+    image: alpine:latest
+    container_name: geopulse
+    restart: unless-stopped
+    ports:
+      - 5555:80
+    environment:
+      - PUID=${PUID}
+      - PGID=${PGID}
+      - TZ=${TZ}
+    volumes:
+      - ${APPFOLDER}/geopulse:/config

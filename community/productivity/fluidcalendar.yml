@@ -1,0 +1,15 @@
+version: "3"
+services:
+  fluidcalendar:
+    image: eibrahim/fluid-calendar:latest
+    container_name: fluidcalendar
+    restart: unless-stopped
+    ports:
+      - 3000:3000
+      - 5432:5432
+    environment:
+      - PUID=${PUID}
+      - PGID=${PGID}
+      - TZ=${TZ}
+    volumes:
+      - ${APPFOLDER}/fluidcalendar:/config

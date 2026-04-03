@@ -1,0 +1,12 @@
+version: "3"
+services:
+  bookhaven:
+    image: ghcr.io/hrbingr/bookhaven:latest
+    container_name: bookhaven
+    restart: unless-stopped
+    environment:
+      - PUID=${PUID}
+      - PGID=${PGID}
+      - TZ=${TZ}
+    volumes:
+      - ${APPFOLDER}/bookhaven:/config

@@ -1,0 +1,14 @@
+version: "3"
+services:
+  poznote:
+    image: ghcr.io/timothepoznanski/poznote:5
+    container_name: poznote
+    restart: unless-stopped
+    ports:
+      - 1:8045
+    environment:
+      - PUID=${PUID}
+      - PGID=${PGID}
+      - TZ=${TZ}
+    volumes:
+      - ${APPFOLDER}/poznote:/config

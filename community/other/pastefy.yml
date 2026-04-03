@@ -1,0 +1,14 @@
+version: "3"
+services:
+  pastefy:
+    image: mariadb:10.11
+    container_name: pastefy
+    restart: unless-stopped
+    ports:
+      - 9999:80
+    environment:
+      - PUID=${PUID}
+      - PGID=${PGID}
+      - TZ=${TZ}
+    volumes:
+      - ${APPFOLDER}/pastefy:/config

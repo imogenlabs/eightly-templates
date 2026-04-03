@@ -1,0 +1,16 @@
+version: "3"
+services:
+  mailcow:
+    image: ghcr.io/mailcow/unbound:1.25
+    container_name: mailcow
+    restart: unless-stopped
+    ports:
+      - 1:13306
+      - 1:7654
+      - 6169:6
+    environment:
+      - PUID=${PUID}
+      - PGID=${PGID}
+      - TZ=${TZ}
+    volumes:
+      - ${APPFOLDER}/mailcow:/config

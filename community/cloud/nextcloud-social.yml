@@ -1,0 +1,12 @@
+version: "3"
+services:
+  nextcloud-social:
+    image: ghcr.io/nextcloud/social:latest
+    container_name: nextcloud-social
+    restart: unless-stopped
+    environment:
+      - PUID=${PUID}
+      - PGID=${PGID}
+      - TZ=${TZ}
+    volumes:
+      - ${APPFOLDER}/nextcloud-social:/config

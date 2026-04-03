@@ -1,0 +1,15 @@
+version: "3"
+services:
+  anyappstart:
+    image: aceberg/node-bootstrap
+    container_name: anyappstart
+    restart: unless-stopped
+    ports:
+      - 8850:8850
+      - 8855:8855
+    environment:
+      - PUID=${PUID}
+      - PGID=${PGID}
+      - TZ=${TZ}
+    volumes:
+      - ${APPFOLDER}/anyappstart:/config

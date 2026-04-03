@@ -1,0 +1,12 @@
+version: "3"
+services:
+  simplelogin:
+    image: ghcr.io/simple-login/app:latest
+    container_name: simplelogin
+    restart: unless-stopped
+    environment:
+      - PUID=${PUID}
+      - PGID=${PGID}
+      - TZ=${TZ}
+    volumes:
+      - ${APPFOLDER}/simplelogin:/config

@@ -1,0 +1,12 @@
+version: "3"
+services:
+  aliasvault:
+    image: ghcr.io/aliasvault/postgres:latest
+    container_name: aliasvault
+    restart: unless-stopped
+    environment:
+      - PUID=${PUID}
+      - PGID=${PGID}
+      - TZ=${TZ}
+    volumes:
+      - ${APPFOLDER}/aliasvault:/config

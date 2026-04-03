@@ -1,0 +1,12 @@
+version: "3"
+services:
+  eventcatalog:
+    image: ghcr.io/event-catalog/eventcatalog:latest
+    container_name: eventcatalog
+    restart: unless-stopped
+    environment:
+      - PUID=${PUID}
+      - PGID=${PGID}
+      - TZ=${TZ}
+    volumes:
+      - ${APPFOLDER}/eventcatalog:/config

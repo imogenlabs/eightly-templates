@@ -1,0 +1,12 @@
+version: "3"
+services:
+  vince:
+    image: ghcr.io/vinceanalytics/vince:latest
+    container_name: vince
+    restart: unless-stopped
+    environment:
+      - PUID=${PUID}
+      - PGID=${PGID}
+      - TZ=${TZ}
+    volumes:
+      - ${APPFOLDER}/vince:/config

@@ -1,0 +1,12 @@
+version: "3"
+services:
+  penpot:
+    image: ghcr.io/penpot/penpot:latest
+    container_name: penpot
+    restart: unless-stopped
+    environment:
+      - PUID=${PUID}
+      - PGID=${PGID}
+      - TZ=${TZ}
+    volumes:
+      - ${APPFOLDER}/penpot:/config

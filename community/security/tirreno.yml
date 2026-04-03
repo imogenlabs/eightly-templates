@@ -1,0 +1,12 @@
+version: "3"
+services:
+  tirreno:
+    image: ghcr.io/tirrenotechnologies/tirreno:latest
+    container_name: tirreno
+    restart: unless-stopped
+    environment:
+      - PUID=${PUID}
+      - PGID=${PGID}
+      - TZ=${TZ}
+    volumes:
+      - ${APPFOLDER}/tirreno:/config

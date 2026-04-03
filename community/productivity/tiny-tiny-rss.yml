@@ -1,0 +1,12 @@
+version: "3"
+services:
+  tiny-tiny-rss:
+    image: postgres:15-alpine
+    container_name: tiny-tiny-rss
+    restart: unless-stopped
+    environment:
+      - PUID=${PUID}
+      - PGID=${PGID}
+      - TZ=${TZ}
+    volumes:
+      - ${APPFOLDER}/tiny-tiny-rss:/config

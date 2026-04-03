@@ -1,0 +1,12 @@
+version: "3"
+services:
+  birdnet-analyzer:
+    image: ghcr.io/birdnet-team/birdnet-analyzer:latest
+    container_name: birdnet-analyzer
+    restart: unless-stopped
+    environment:
+      - PUID=${PUID}
+      - PGID=${PGID}
+      - TZ=${TZ}
+    volumes:
+      - ${APPFOLDER}/birdnet-analyzer:/config

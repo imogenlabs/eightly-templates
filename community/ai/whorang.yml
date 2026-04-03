@@ -1,0 +1,12 @@
+version: "3"
+services:
+  whorang:
+    image: ghcr.io/beast12/who-rang:latest
+    container_name: whorang
+    restart: unless-stopped
+    environment:
+      - PUID=${PUID}
+      - PGID=${PGID}
+      - TZ=${TZ}
+    volumes:
+      - ${APPFOLDER}/whorang:/config

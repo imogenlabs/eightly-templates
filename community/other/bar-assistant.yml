@@ -1,0 +1,16 @@
+version: "3"
+services:
+  bar-assistant:
+    image: nginx:alpine
+    container_name: bar-assistant
+    restart: unless-stopped
+    ports:
+      - 8000:80
+      - 7700:7700
+      - 9090:9090
+    environment:
+      - PUID=${PUID}
+      - PGID=${PGID}
+      - TZ=${TZ}
+    volumes:
+      - ${APPFOLDER}/bar-assistant:/config

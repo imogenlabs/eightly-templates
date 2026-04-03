@@ -1,0 +1,16 @@
+version: "3"
+services:
+  docker-registry-browser:
+    image: registry:2
+    container_name: docker-registry-browser
+    restart: unless-stopped
+    ports:
+      - 8080:8080
+      - 0:5555
+      - 5555:5555
+    environment:
+      - PUID=${PUID}
+      - PGID=${PGID}
+      - TZ=${TZ}
+    volumes:
+      - ${APPFOLDER}/docker-registry-browser:/config

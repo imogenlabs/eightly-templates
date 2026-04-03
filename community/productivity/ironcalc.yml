@@ -1,0 +1,14 @@
+version: "3"
+services:
+  ironcalc:
+    image: ghcr.io/ironcalc/ironcalc-server:0.7.1
+    container_name: ironcalc
+    restart: unless-stopped
+    ports:
+      - 2080:2080
+    environment:
+      - PUID=${PUID}
+      - PGID=${PGID}
+      - TZ=${TZ}
+    volumes:
+      - ${APPFOLDER}/ironcalc:/config

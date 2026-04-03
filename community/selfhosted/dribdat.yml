@@ -1,0 +1,12 @@
+version: "3"
+services:
+  dribdat:
+    image: ghcr.io/dribdat/dribdat:latest
+    container_name: dribdat
+    restart: unless-stopped
+    environment:
+      - PUID=${PUID}
+      - PGID=${PGID}
+      - TZ=${TZ}
+    volumes:
+      - ${APPFOLDER}/dribdat:/config

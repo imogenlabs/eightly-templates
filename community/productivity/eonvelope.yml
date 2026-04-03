@@ -1,0 +1,12 @@
+version: "3"
+services:
+  eonvelope:
+    image: ghcr.io/dacid99/eonvelope:latest
+    container_name: eonvelope
+    restart: unless-stopped
+    environment:
+      - PUID=${PUID}
+      - PGID=${PGID}
+      - TZ=${TZ}
+    volumes:
+      - ${APPFOLDER}/eonvelope:/config

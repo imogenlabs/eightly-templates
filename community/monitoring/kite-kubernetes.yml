@@ -1,0 +1,12 @@
+version: "3"
+services:
+  kite:
+    image: ghcr.io/kite-org/kite:latest
+    container_name: kite
+    restart: unless-stopped
+    environment:
+      - PUID=${PUID}
+      - PGID=${PGID}
+      - TZ=${TZ}
+    volumes:
+      - ${APPFOLDER}/kite:/config

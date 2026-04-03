@@ -1,0 +1,12 @@
+version: "3"
+services:
+  flood:
+    image: ghcr.io/jesec/flood:latest
+    container_name: flood
+    restart: unless-stopped
+    environment:
+      - PUID=${PUID}
+      - PGID=${PGID}
+      - TZ=${TZ}
+    volumes:
+      - ${APPFOLDER}/flood:/config

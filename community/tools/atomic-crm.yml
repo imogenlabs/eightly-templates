@@ -1,0 +1,12 @@
+version: "3"
+services:
+  atomic-crm:
+    image: ghcr.io/marmelab/atomic-crm:latest
+    container_name: atomic-crm
+    restart: unless-stopped
+    environment:
+      - PUID=${PUID}
+      - PGID=${PGID}
+      - TZ=${TZ}
+    volumes:
+      - ${APPFOLDER}/atomic-crm:/config

@@ -1,0 +1,14 @@
+version: "3"
+services:
+  ackee:
+    image: electerious/ackee
+    container_name: ackee
+    restart: unless-stopped
+    ports:
+      - 3000:3000
+    environment:
+      - PUID=${PUID}
+      - PGID=${PGID}
+      - TZ=${TZ}
+    volumes:
+      - ${APPFOLDER}/ackee:/config

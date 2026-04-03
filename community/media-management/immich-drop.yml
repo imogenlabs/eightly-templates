@@ -1,0 +1,12 @@
+version: "3"
+services:
+  immich-drop:
+    image: ghcr.io/nasogaa/immich-drop:latest
+    container_name: immich-drop
+    restart: unless-stopped
+    environment:
+      - PUID=${PUID}
+      - PGID=${PGID}
+      - TZ=${TZ}
+    volumes:
+      - ${APPFOLDER}/immich-drop:/config

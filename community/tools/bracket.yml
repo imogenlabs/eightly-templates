@@ -1,0 +1,14 @@
+version: "3"
+services:
+  bracket:
+    image: ghcr.io/evroon/bracket
+    container_name: bracket
+    restart: unless-stopped
+    ports:
+      - 8400:8400
+    environment:
+      - PUID=${PUID}
+      - PGID=${PGID}
+      - TZ=${TZ}
+    volumes:
+      - ${APPFOLDER}/bracket:/config

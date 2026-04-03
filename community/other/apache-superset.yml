@@ -1,0 +1,12 @@
+version: "3"
+services:
+  apache-superset:
+    image: nginx:latest
+    container_name: apache-superset
+    restart: unless-stopped
+    environment:
+      - PUID=${PUID}
+      - PGID=${PGID}
+      - TZ=${TZ}
+    volumes:
+      - ${APPFOLDER}/apache-superset:/config

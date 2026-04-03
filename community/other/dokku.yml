@@ -1,0 +1,12 @@
+version: "3"
+services:
+  dokku:
+    image: ghcr.io/dokku/dokku:latest
+    container_name: dokku
+    restart: unless-stopped
+    environment:
+      - PUID=${PUID}
+      - PGID=${PGID}
+      - TZ=${TZ}
+    volumes:
+      - ${APPFOLDER}/dokku:/config

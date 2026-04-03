@@ -1,0 +1,12 @@
+version: "3"
+services:
+  bunkerm:
+    image: ghcr.io/bunkeriot/bunkerm:latest
+    container_name: bunkerm
+    restart: unless-stopped
+    environment:
+      - PUID=${PUID}
+      - PGID=${PGID}
+      - TZ=${TZ}
+    volumes:
+      - ${APPFOLDER}/bunkerm:/config

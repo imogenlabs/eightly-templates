@@ -1,0 +1,12 @@
+version: "3"
+services:
+  xibo:
+    image: ghcr.io/xibosignage/xibo:latest
+    container_name: xibo
+    restart: unless-stopped
+    environment:
+      - PUID=${PUID}
+      - PGID=${PGID}
+      - TZ=${TZ}
+    volumes:
+      - ${APPFOLDER}/xibo:/config

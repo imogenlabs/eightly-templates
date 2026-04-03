@@ -1,0 +1,12 @@
+version: "3"
+services:
+  bookheaven:
+    image: ghcr.io/bookheaven/bookheaven.server:latest
+    container_name: bookheaven
+    restart: unless-stopped
+    environment:
+      - PUID=${PUID}
+      - PGID=${PGID}
+      - TZ=${TZ}
+    volumes:
+      - ${APPFOLDER}/bookheaven:/config

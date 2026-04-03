@@ -1,0 +1,12 @@
+version: "3"
+services:
+  livebook:
+    image: ghcr.io/livebook-dev/livebook:latest
+    container_name: livebook
+    restart: unless-stopped
+    environment:
+      - PUID=${PUID}
+      - PGID=${PGID}
+      - TZ=${TZ}
+    volumes:
+      - ${APPFOLDER}/livebook:/config

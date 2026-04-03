@@ -1,0 +1,12 @@
+version: "3"
+services:
+  maxun:
+    image: postgres:13
+    container_name: maxun
+    restart: unless-stopped
+    environment:
+      - PUID=${PUID}
+      - PGID=${PGID}
+      - TZ=${TZ}
+    volumes:
+      - ${APPFOLDER}/maxun:/config

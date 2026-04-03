@@ -1,0 +1,12 @@
+version: "3"
+services:
+  nextcloud-office:
+    image: ghcr.io/nextcloud/richdocuments:latest
+    container_name: nextcloud-office
+    restart: unless-stopped
+    environment:
+      - PUID=${PUID}
+      - PGID=${PGID}
+      - TZ=${TZ}
+    volumes:
+      - ${APPFOLDER}/nextcloud-office:/config

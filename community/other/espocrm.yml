@@ -1,0 +1,12 @@
+version: "3"
+services:
+  espocrm:
+    image: ghcr.io/espocrm/espocrm:latest
+    container_name: espocrm
+    restart: unless-stopped
+    environment:
+      - PUID=${PUID}
+      - PGID=${PGID}
+      - TZ=${TZ}
+    volumes:
+      - ${APPFOLDER}/espocrm:/config

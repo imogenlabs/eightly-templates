@@ -1,0 +1,12 @@
+version: "3"
+services:
+  storybook:
+    image: ghcr.io/storybookjs/storybook:latest
+    container_name: storybook
+    restart: unless-stopped
+    environment:
+      - PUID=${PUID}
+      - PGID=${PGID}
+      - TZ=${TZ}
+    volumes:
+      - ${APPFOLDER}/storybook:/config

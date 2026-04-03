@@ -1,0 +1,12 @@
+version: "3"
+services:
+  dynacat:
+    image: ghcr.io/panonim/dynacat:latest
+    container_name: dynacat
+    restart: unless-stopped
+    environment:
+      - PUID=${PUID}
+      - PGID=${PGID}
+      - TZ=${TZ}
+    volumes:
+      - ${APPFOLDER}/dynacat:/config

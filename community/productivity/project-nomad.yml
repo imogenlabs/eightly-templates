@@ -1,0 +1,12 @@
+version: "3"
+services:
+  project-n-o-m-a-d:
+    image: ghcr.io/crosstalk-solutions/project-nomad:latest
+    container_name: project-n-o-m-a-d
+    restart: unless-stopped
+    environment:
+      - PUID=${PUID}
+      - PGID=${PGID}
+      - TZ=${TZ}
+    volumes:
+      - ${APPFOLDER}/project-n-o-m-a-d:/config

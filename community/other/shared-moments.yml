@@ -1,0 +1,14 @@
+version: "3"
+services:
+  shared-moments:
+    image: techkev/sharedmoments
+    container_name: shared-moments
+    restart: unless-stopped
+    ports:
+      - 5001:5001
+    environment:
+      - PUID=${PUID}
+      - PGID=${PGID}
+      - TZ=${TZ}
+    volumes:
+      - ${APPFOLDER}/shared-moments:/config

@@ -1,0 +1,12 @@
+version: "3"
+services:
+  endurain:
+    image: ghcr.io/endurain-project/endurain:latest
+    container_name: endurain
+    restart: unless-stopped
+    environment:
+      - PUID=${PUID}
+      - PGID=${PGID}
+      - TZ=${TZ}
+    volumes:
+      - ${APPFOLDER}/endurain:/config

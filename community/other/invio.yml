@@ -1,0 +1,12 @@
+version: "3"
+services:
+  invio:
+    image: ghcr.io/kittendevv/invio-backend:latest
+    container_name: invio
+    restart: unless-stopped
+    environment:
+      - PUID=${PUID}
+      - PGID=${PGID}
+      - TZ=${TZ}
+    volumes:
+      - ${APPFOLDER}/invio:/config

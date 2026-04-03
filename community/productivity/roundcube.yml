@@ -1,0 +1,12 @@
+version: "3"
+services:
+  roundcube:
+    image: ghcr.io/roundcube/roundcubemail:latest
+    container_name: roundcube
+    restart: unless-stopped
+    environment:
+      - PUID=${PUID}
+      - PGID=${PGID}
+      - TZ=${TZ}
+    volumes:
+      - ${APPFOLDER}/roundcube:/config

@@ -1,0 +1,16 @@
+version: "3"
+services:
+  meet:
+    image: postgres:16
+    container_name: meet
+    restart: unless-stopped
+    ports:
+      - 15432:5432
+      - 1081:1080
+      - 9000:9000
+    environment:
+      - PUID=${PUID}
+      - PGID=${PGID}
+      - TZ=${TZ}
+    volumes:
+      - ${APPFOLDER}/meet:/config

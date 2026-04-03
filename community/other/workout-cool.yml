@@ -1,0 +1,12 @@
+version: "3"
+services:
+  workout-cool:
+    image: postgres:15
+    container_name: workout-cool
+    restart: unless-stopped
+    environment:
+      - PUID=${PUID}
+      - PGID=${PGID}
+      - TZ=${TZ}
+    volumes:
+      - ${APPFOLDER}/workout-cool:/config

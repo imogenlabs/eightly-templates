@@ -1,0 +1,12 @@
+version: "3"
+services:
+  lemmy:
+    image: ghcr.io/lemmynet/lemmy:latest
+    container_name: lemmy
+    restart: unless-stopped
+    environment:
+      - PUID=${PUID}
+      - PGID=${PGID}
+      - TZ=${TZ}
+    volumes:
+      - ${APPFOLDER}/lemmy:/config

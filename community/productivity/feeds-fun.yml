@@ -1,0 +1,16 @@
+version: "3"
+services:
+  feeds-fun:
+    image: ffun-backend-dev
+    container_name: feeds-fun
+    restart: unless-stopped
+    ports:
+      - 5432:5432
+      - 80:80
+      - 443:443
+    environment:
+      - PUID=${PUID}
+      - PGID=${PGID}
+      - TZ=${TZ}
+    volumes:
+      - ${APPFOLDER}/feeds-fun:/config

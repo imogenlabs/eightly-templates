@@ -1,0 +1,12 @@
+version: "3"
+services:
+  ferron:
+    image: ghcr.io/ferronweb/ferron:latest
+    container_name: ferron
+    restart: unless-stopped
+    environment:
+      - PUID=${PUID}
+      - PGID=${PGID}
+      - TZ=${TZ}
+    volumes:
+      - ${APPFOLDER}/ferron:/config

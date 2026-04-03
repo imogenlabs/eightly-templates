@@ -1,0 +1,12 @@
+version: "3"
+services:
+  etesync:
+    image: ghcr.io/etesync/server:latest
+    container_name: etesync
+    restart: unless-stopped
+    environment:
+      - PUID=${PUID}
+      - PGID=${PGID}
+      - TZ=${TZ}
+    volumes:
+      - ${APPFOLDER}/etesync:/config

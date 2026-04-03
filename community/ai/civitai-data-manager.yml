@@ -1,0 +1,12 @@
+version: "3"
+services:
+  civitai-data-manager:
+    image: ghcr.io/jmsltnv/civitai-data-manager:latest
+    container_name: civitai-data-manager
+    restart: unless-stopped
+    environment:
+      - PUID=${PUID}
+      - PGID=${PGID}
+      - TZ=${TZ}
+    volumes:
+      - ${APPFOLDER}/civitai-data-manager:/config

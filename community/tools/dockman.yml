@@ -1,0 +1,16 @@
+version: "3"
+services:
+  dockman:
+    image: caddy:alpine
+    container_name: dockman
+    restart: unless-stopped
+    ports:
+      - 8221:8866
+      - 80:80
+      - 443:443
+    environment:
+      - PUID=${PUID}
+      - PGID=${PGID}
+      - TZ=${TZ}
+    volumes:
+      - ${APPFOLDER}/dockman:/config

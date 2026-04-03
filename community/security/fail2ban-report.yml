@@ -1,0 +1,12 @@
+version: "3"
+services:
+  fail2ban-report:
+    image: ghcr.io/sublexble/fail2ban-report:latest
+    container_name: fail2ban-report
+    restart: unless-stopped
+    environment:
+      - PUID=${PUID}
+      - PGID=${PGID}
+      - TZ=${TZ}
+    volumes:
+      - ${APPFOLDER}/fail2ban-report:/config

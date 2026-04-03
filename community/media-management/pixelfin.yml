@@ -1,0 +1,14 @@
+version: "3"
+services:
+  pixelfin:
+    image: ghcr.io/nothing2obvi/pixelfin:latest
+    container_name: pixelfin
+    restart: unless-stopped
+    ports:
+      - 1280:1280
+    environment:
+      - PUID=${PUID}
+      - PGID=${PGID}
+      - TZ=${TZ}
+    volumes:
+      - ${APPFOLDER}/pixelfin:/config

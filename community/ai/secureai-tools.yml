@@ -1,0 +1,12 @@
+version: "3"
+services:
+  secureai-tools:
+    image: ghcr.io/secureai-tools/secureai-tools:latest
+    container_name: secureai-tools
+    restart: unless-stopped
+    environment:
+      - PUID=${PUID}
+      - PGID=${PGID}
+      - TZ=${TZ}
+    volumes:
+      - ${APPFOLDER}/secureai-tools:/config

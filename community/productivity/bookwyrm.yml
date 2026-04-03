@@ -1,0 +1,14 @@
+version: "3"
+services:
+  bookwyrm:
+    image: nginx:1.28.1
+    container_name: bookwyrm
+    restart: unless-stopped
+    ports:
+      - 443:443
+    environment:
+      - PUID=${PUID}
+      - PGID=${PGID}
+      - TZ=${TZ}
+    volumes:
+      - ${APPFOLDER}/bookwyrm:/config

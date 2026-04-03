@@ -1,0 +1,16 @@
+version: "3"
+services:
+  dittofeed:
+    image: temporalio/auto-setup:1.18.5
+    container_name: dittofeed
+    restart: unless-stopped
+    ports:
+      - 3000:3000
+      - 3001:3001
+      - 3000:3000
+    environment:
+      - PUID=${PUID}
+      - PGID=${PGID}
+      - TZ=${TZ}
+    volumes:
+      - ${APPFOLDER}/dittofeed:/config

@@ -1,0 +1,12 @@
+version: "3"
+services:
+  autokitteh:
+    image: ghcr.io/autokitteh/autokitteh:latest
+    container_name: autokitteh
+    restart: unless-stopped
+    environment:
+      - PUID=${PUID}
+      - PGID=${PGID}
+      - TZ=${TZ}
+    volumes:
+      - ${APPFOLDER}/autokitteh:/config

@@ -1,0 +1,14 @@
+version: "3"
+services:
+  hemmelig:
+    image: hemmeligapp/hemmelig:vX.X.X
+    container_name: hemmelig
+    restart: unless-stopped
+    ports:
+      - 3000:3000
+    environment:
+      - PUID=${PUID}
+      - PGID=${PGID}
+      - TZ=${TZ}
+    volumes:
+      - ${APPFOLDER}/hemmelig:/config

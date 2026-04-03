@@ -1,0 +1,12 @@
+version: "3"
+services:
+  pwgen:
+    image: ghcr.io/jocxfin/pwgen:latest
+    container_name: pwgen
+    restart: unless-stopped
+    environment:
+      - PUID=${PUID}
+      - PGID=${PGID}
+      - TZ=${TZ}
+    volumes:
+      - ${APPFOLDER}/pwgen:/config

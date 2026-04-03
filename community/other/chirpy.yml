@@ -1,0 +1,12 @@
+version: "3"
+services:
+  chirpy:
+    image: ghcr.io/devrsi0n/chirpy:latest
+    container_name: chirpy
+    restart: unless-stopped
+    environment:
+      - PUID=${PUID}
+      - PGID=${PGID}
+      - TZ=${TZ}
+    volumes:
+      - ${APPFOLDER}/chirpy:/config

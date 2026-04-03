@@ -1,0 +1,12 @@
+version: "3"
+services:
+  expenseowl:
+    image: ghcr.io/tanq16/expenseowl:latest
+    container_name: expenseowl
+    restart: unless-stopped
+    environment:
+      - PUID=${PUID}
+      - PGID=${PGID}
+      - TZ=${TZ}
+    volumes:
+      - ${APPFOLDER}/expenseowl:/config

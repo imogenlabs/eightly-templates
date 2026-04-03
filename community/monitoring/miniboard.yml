@@ -1,0 +1,14 @@
+version: "3"
+services:
+  miniboard:
+    image: aceberg/miniboard
+    container_name: miniboard
+    restart: unless-stopped
+    ports:
+      - 8849:8849
+    environment:
+      - PUID=${PUID}
+      - PGID=${PGID}
+      - TZ=${TZ}
+    volumes:
+      - ${APPFOLDER}/miniboard:/config

@@ -1,0 +1,12 @@
+version: "3"
+services:
+  komodo:
+    image: ghcr.io/moghtech/komodo:latest
+    container_name: komodo
+    restart: unless-stopped
+    environment:
+      - PUID=${PUID}
+      - PGID=${PGID}
+      - TZ=${TZ}
+    volumes:
+      - ${APPFOLDER}/komodo:/config

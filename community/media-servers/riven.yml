@@ -1,0 +1,16 @@
+version: "3"
+services:
+  riven:
+    image: spoked/riven-frontend:latest
+    container_name: riven
+    restart: unless-stopped
+    ports:
+      - 3000:3000
+      - 8080:8080
+      - 1000:1000
+    environment:
+      - PUID=${PUID}
+      - PGID=${PGID}
+      - TZ=${TZ}
+    volumes:
+      - ${APPFOLDER}/riven:/config

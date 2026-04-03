@@ -1,0 +1,12 @@
+version: "3"
+services:
+  runtipi:
+    image: ghcr.io/runtipi/runtipi:latest
+    container_name: runtipi
+    restart: unless-stopped
+    environment:
+      - PUID=${PUID}
+      - PGID=${PGID}
+      - TZ=${TZ}
+    volumes:
+      - ${APPFOLDER}/runtipi:/config

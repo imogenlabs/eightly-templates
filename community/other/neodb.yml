@@ -1,0 +1,16 @@
+version: "3"
+services:
+  neodb:
+    image: ${NEODB_IMAGE:-neodb/neodb:latest}
+    container_name: neodb
+    restart: unless-stopped
+    ports:
+      - 1:8108
+      - 18108:8108
+      - 0:8000
+    environment:
+      - PUID=${PUID}
+      - PGID=${PGID}
+      - TZ=${TZ}
+    volumes:
+      - ${APPFOLDER}/neodb:/config

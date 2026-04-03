@@ -1,0 +1,12 @@
+version: "3"
+services:
+  lowcoder:
+    image: ghcr.io/lowcoder-org/lowcoder:latest
+    container_name: lowcoder
+    restart: unless-stopped
+    environment:
+      - PUID=${PUID}
+      - PGID=${PGID}
+      - TZ=${TZ}
+    volumes:
+      - ${APPFOLDER}/lowcoder:/config

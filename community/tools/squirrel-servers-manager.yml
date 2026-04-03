@@ -1,0 +1,14 @@
+version: "3"
+services:
+  squirrel-servers-manager:
+    image: ghcr.io/squirrelcorporation/squirrelserversmanager-proxy:latest
+    container_name: squirrel-servers-manager
+    restart: unless-stopped
+    ports:
+      - 8000:8000
+    environment:
+      - PUID=${PUID}
+      - PGID=${PGID}
+      - TZ=${TZ}
+    volumes:
+      - ${APPFOLDER}/squirrel-servers-manager:/config

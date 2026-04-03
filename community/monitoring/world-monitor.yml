@@ -1,0 +1,14 @@
+version: "3"
+services:
+  world-monitor:
+    image: worldmonitor:latest
+    container_name: world-monitor
+    restart: unless-stopped
+    ports:
+      - 1:8079
+    environment:
+      - PUID=${PUID}
+      - PGID=${PGID}
+      - TZ=${TZ}
+    volumes:
+      - ${APPFOLDER}/world-monitor:/config

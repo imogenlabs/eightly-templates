@@ -1,0 +1,12 @@
+version: "3"
+services:
+  ara:
+    image: ghcr.io/ansible-community/ara:latest
+    container_name: ara
+    restart: unless-stopped
+    environment:
+      - PUID=${PUID}
+      - PGID=${PGID}
+      - TZ=${TZ}
+    volumes:
+      - ${APPFOLDER}/ara:/config

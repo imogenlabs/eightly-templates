@@ -1,0 +1,12 @@
+version: "3"
+services:
+  swetrix:
+    image: ghcr.io/swetrix/swetrix:latest
+    container_name: swetrix
+    restart: unless-stopped
+    environment:
+      - PUID=${PUID}
+      - PGID=${PGID}
+      - TZ=${TZ}
+    volumes:
+      - ${APPFOLDER}/swetrix:/config

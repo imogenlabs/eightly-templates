@@ -1,0 +1,12 @@
+version: "3"
+services:
+  shellhub:
+    image: shellhubio/ssh:${SHELLHUB_VERSION}
+    container_name: shellhub
+    restart: unless-stopped
+    environment:
+      - PUID=${PUID}
+      - PGID=${PGID}
+      - TZ=${TZ}
+    volumes:
+      - ${APPFOLDER}/shellhub:/config

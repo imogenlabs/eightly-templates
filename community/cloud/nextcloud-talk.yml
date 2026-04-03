@@ -1,0 +1,12 @@
+version: "3"
+services:
+  nextcloud-talk:
+    image: ghcr.io/nextcloud/spreed:latest
+    container_name: nextcloud-talk
+    restart: unless-stopped
+    environment:
+      - PUID=${PUID}
+      - PGID=${PGID}
+      - TZ=${TZ}
+    volumes:
+      - ${APPFOLDER}/nextcloud-talk:/config

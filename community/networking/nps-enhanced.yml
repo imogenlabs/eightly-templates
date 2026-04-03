@@ -1,0 +1,12 @@
+version: "3"
+services:
+  nps-enhanced:
+    image: ghcr.io/djylb/nps:latest
+    container_name: nps-enhanced
+    restart: unless-stopped
+    environment:
+      - PUID=${PUID}
+      - PGID=${PGID}
+      - TZ=${TZ}
+    volumes:
+      - ${APPFOLDER}/nps-enhanced:/config

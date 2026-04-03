@@ -1,0 +1,12 @@
+version: "3"
+services:
+  peekaping:
+    image: ghcr.io/0xfurai/peekaping:latest
+    container_name: peekaping
+    restart: unless-stopped
+    environment:
+      - PUID=${PUID}
+      - PGID=${PGID}
+      - TZ=${TZ}
+    volumes:
+      - ${APPFOLDER}/peekaping:/config

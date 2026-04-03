@@ -1,0 +1,12 @@
+version: "3"
+services:
+  willow:
+    image: ghcr.io/heywillow/willow:latest
+    container_name: willow
+    restart: unless-stopped
+    environment:
+      - PUID=${PUID}
+      - PGID=${PGID}
+      - TZ=${TZ}
+    volumes:
+      - ${APPFOLDER}/willow:/config

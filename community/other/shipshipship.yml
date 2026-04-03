@@ -1,0 +1,12 @@
+version: "3"
+services:
+  shipshipship:
+    image: ghcr.io/gauthiernelkinsky/shipshipship:latest
+    container_name: shipshipship
+    restart: unless-stopped
+    environment:
+      - PUID=${PUID}
+      - PGID=${PGID}
+      - TZ=${TZ}
+    volumes:
+      - ${APPFOLDER}/shipshipship:/config

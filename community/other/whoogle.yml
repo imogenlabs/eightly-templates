@@ -1,0 +1,14 @@
+version: "3"
+services:
+  whoogle:
+    image: ${WHOOGLE_IMAGE:-benbusby/whoogle-search}
+    container_name: whoogle
+    restart: unless-stopped
+    ports:
+      - 5000:5000
+    environment:
+      - PUID=${PUID}
+      - PGID=${PGID}
+      - TZ=${TZ}
+    volumes:
+      - ${APPFOLDER}/whoogle:/config

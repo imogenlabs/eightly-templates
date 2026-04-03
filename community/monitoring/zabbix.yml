@@ -1,0 +1,12 @@
+version: "3"
+services:
+  zabbix:
+    image: ghcr.io/zabbix/zabbix:latest
+    container_name: zabbix
+    restart: unless-stopped
+    environment:
+      - PUID=${PUID}
+      - PGID=${PGID}
+      - TZ=${TZ}
+    volumes:
+      - ${APPFOLDER}/zabbix:/config

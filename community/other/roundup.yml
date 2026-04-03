@@ -1,0 +1,12 @@
+version: "3"
+services:
+  roundup:
+    image: ghcr.io/roundup-tracker/roundup:latest
+    container_name: roundup
+    restart: unless-stopped
+    environment:
+      - PUID=${PUID}
+      - PGID=${PGID}
+      - TZ=${TZ}
+    volumes:
+      - ${APPFOLDER}/roundup:/config

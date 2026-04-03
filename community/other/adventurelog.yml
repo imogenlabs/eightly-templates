@@ -1,0 +1,12 @@
+version: "3"
+services:
+  adventurelog:
+    image: ghcr.io/seanmorley15/adventurelog-frontend:latest
+    container_name: adventurelog
+    restart: unless-stopped
+    environment:
+      - PUID=${PUID}
+      - PGID=${PGID}
+      - TZ=${TZ}
+    volumes:
+      - ${APPFOLDER}/adventurelog:/config

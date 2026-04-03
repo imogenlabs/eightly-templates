@@ -1,0 +1,16 @@
+version: "3"
+services:
+  litlyx:
+    image: mongo
+    container_name: litlyx
+    restart: unless-stopped
+    ports:
+      - 27017:27017
+      - 6379:6379
+      - 3001:3001
+    environment:
+      - PUID=${PUID}
+      - PGID=${PGID}
+      - TZ=${TZ}
+    volumes:
+      - ${APPFOLDER}/litlyx:/config

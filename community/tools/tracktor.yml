@@ -1,0 +1,12 @@
+version: "3"
+services:
+  tracktor:
+    image: ghcr.io/javedh-dev/tracktor:latest
+    container_name: tracktor
+    restart: unless-stopped
+    environment:
+      - PUID=${PUID}
+      - PGID=${PGID}
+      - TZ=${TZ}
+    volumes:
+      - ${APPFOLDER}/tracktor:/config

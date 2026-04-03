@@ -1,0 +1,12 @@
+version: "3"
+services:
+  amurex:
+    image: ghcr.io/thepersonalaicompany/amurex-backend:latest
+    container_name: amurex
+    restart: unless-stopped
+    environment:
+      - PUID=${PUID}
+      - PGID=${PGID}
+      - TZ=${TZ}
+    volumes:
+      - ${APPFOLDER}/amurex:/config

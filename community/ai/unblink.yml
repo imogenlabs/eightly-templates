@@ -1,0 +1,12 @@
+version: "3"
+services:
+  unblink:
+    image: unblink:local
+    container_name: unblink
+    restart: unless-stopped
+    environment:
+      - PUID=${PUID}
+      - PGID=${PGID}
+      - TZ=${TZ}
+    volumes:
+      - ${APPFOLDER}/unblink:/config

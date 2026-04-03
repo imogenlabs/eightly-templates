@@ -1,0 +1,12 @@
+version: "3"
+services:
+  webmin:
+    image: ghcr.io/webmin/webmin:latest
+    container_name: webmin
+    restart: unless-stopped
+    environment:
+      - PUID=${PUID}
+      - PGID=${PGID}
+      - TZ=${TZ}
+    volumes:
+      - ${APPFOLDER}/webmin:/config

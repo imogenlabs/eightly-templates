@@ -1,0 +1,12 @@
+version: "3"
+services:
+  transfer-zip:
+    image: mongo:8.0-noble
+    container_name: transfer-zip
+    restart: unless-stopped
+    environment:
+      - PUID=${PUID}
+      - PGID=${PGID}
+      - TZ=${TZ}
+    volumes:
+      - ${APPFOLDER}/transfer-zip:/config

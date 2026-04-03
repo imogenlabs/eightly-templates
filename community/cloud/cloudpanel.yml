@@ -1,0 +1,12 @@
+version: "3"
+services:
+  cloudpanel:
+    image: ghcr.io/cloudpanel-io/cloudpanel-ce:latest
+    container_name: cloudpanel
+    restart: unless-stopped
+    environment:
+      - PUID=${PUID}
+      - PGID=${PGID}
+      - TZ=${TZ}
+    volumes:
+      - ${APPFOLDER}/cloudpanel:/config

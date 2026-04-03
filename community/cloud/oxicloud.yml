@@ -1,0 +1,15 @@
+version: "3"
+services:
+  oxicloud:
+    image: postgres:18.2-alpine3.23
+    container_name: oxicloud
+    restart: unless-stopped
+    ports:
+      - 5432:5432
+      - 8086:8086
+    environment:
+      - PUID=${PUID}
+      - PGID=${PGID}
+      - TZ=${TZ}
+    volumes:
+      - ${APPFOLDER}/oxicloud:/config

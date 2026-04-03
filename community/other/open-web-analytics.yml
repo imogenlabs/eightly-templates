@@ -1,0 +1,12 @@
+version: "3"
+services:
+  open-web-analytics:
+    image: ghcr.io/open-web-analytics/open-web-analytics:latest
+    container_name: open-web-analytics
+    restart: unless-stopped
+    environment:
+      - PUID=${PUID}
+      - PGID=${PGID}
+      - TZ=${TZ}
+    volumes:
+      - ${APPFOLDER}/open-web-analytics:/config

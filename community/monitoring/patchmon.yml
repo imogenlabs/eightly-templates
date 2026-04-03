@@ -1,0 +1,12 @@
+version: "3"
+services:
+  patchmon:
+    image: ghcr.io/patchmon/patchmon:latest
+    container_name: patchmon
+    restart: unless-stopped
+    environment:
+      - PUID=${PUID}
+      - PGID=${PGID}
+      - TZ=${TZ}
+    volumes:
+      - ${APPFOLDER}/patchmon:/config

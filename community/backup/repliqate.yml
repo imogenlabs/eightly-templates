@@ -1,0 +1,12 @@
+version: "3"
+services:
+  repliqate:
+    image: ghcr.io/lminlone/repliqate:latest
+    container_name: repliqate
+    restart: unless-stopped
+    environment:
+      - PUID=${PUID}
+      - PGID=${PGID}
+      - TZ=${TZ}
+    volumes:
+      - ${APPFOLDER}/repliqate:/config

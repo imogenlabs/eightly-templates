@@ -1,0 +1,15 @@
+version: "3"
+services:
+  wagmios:
+    image: itzmizzle/wagmi:frontend-latest
+    container_name: wagmios
+    restart: unless-stopped
+    ports:
+      - 5174:5174
+      - 5179:5179
+    environment:
+      - PUID=${PUID}
+      - PGID=${PGID}
+      - TZ=${TZ}
+    volumes:
+      - ${APPFOLDER}/wagmios:/config

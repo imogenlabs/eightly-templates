@@ -1,0 +1,12 @@
+version: "3"
+services:
+  posthog:
+    image: ghcr.io/posthog/posthog:latest
+    container_name: posthog
+    restart: unless-stopped
+    environment:
+      - PUID=${PUID}
+      - PGID=${PGID}
+      - TZ=${TZ}
+    volumes:
+      - ${APPFOLDER}/posthog:/config

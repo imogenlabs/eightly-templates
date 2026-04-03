@@ -1,0 +1,15 @@
+version: "3"
+services:
+  yt-dlp-web-player:
+    image: matszwe02/ytdlp_web_player
+    container_name: yt-dlp-web-player
+    restart: unless-stopped
+    ports:
+      - 5000:5000
+      - 5001:443
+    environment:
+      - PUID=${PUID}
+      - PGID=${PGID}
+      - TZ=${TZ}
+    volumes:
+      - ${APPFOLDER}/yt-dlp-web-player:/config

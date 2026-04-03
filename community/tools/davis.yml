@@ -1,0 +1,12 @@
+version: "3"
+services:
+  davis:
+    image: ghcr.io/tchapi/davis:latest
+    container_name: davis
+    restart: unless-stopped
+    environment:
+      - PUID=${PUID}
+      - PGID=${PGID}
+      - TZ=${TZ}
+    volumes:
+      - ${APPFOLDER}/davis:/config

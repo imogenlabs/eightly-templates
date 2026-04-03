@@ -1,0 +1,12 @@
+version: "3"
+services:
+  docker-php-startpage:
+    image: ghcr.io/loganmarchione/docker-php-startpage:latest
+    container_name: docker-php-startpage
+    restart: unless-stopped
+    environment:
+      - PUID=${PUID}
+      - PGID=${PGID}
+      - TZ=${TZ}
+    volumes:
+      - ${APPFOLDER}/docker-php-startpage:/config

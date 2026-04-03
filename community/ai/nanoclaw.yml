@@ -1,0 +1,12 @@
+version: "3"
+services:
+  nanoclaw:
+    image: ghcr.io/qwibitai/nanoclaw:latest
+    container_name: nanoclaw
+    restart: unless-stopped
+    environment:
+      - PUID=${PUID}
+      - PGID=${PGID}
+      - TZ=${TZ}
+    volumes:
+      - ${APPFOLDER}/nanoclaw:/config

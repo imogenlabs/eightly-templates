@@ -1,0 +1,12 @@
+version: "3"
+services:
+  openpanel:
+    image: ghcr.io/stefanpejcic/openpanel:latest
+    container_name: openpanel
+    restart: unless-stopped
+    environment:
+      - PUID=${PUID}
+      - PGID=${PGID}
+      - TZ=${TZ}
+    volumes:
+      - ${APPFOLDER}/openpanel:/config

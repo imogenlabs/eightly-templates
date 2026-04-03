@@ -1,0 +1,12 @@
+version: "3"
+services:
+  mail-in-a-box:
+    image: ghcr.io/mail-in-a-box/mailinabox:latest
+    container_name: mail-in-a-box
+    restart: unless-stopped
+    environment:
+      - PUID=${PUID}
+      - PGID=${PGID}
+      - TZ=${TZ}
+    volumes:
+      - ${APPFOLDER}/mail-in-a-box:/config

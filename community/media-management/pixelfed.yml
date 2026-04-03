@@ -1,0 +1,14 @@
+version: "3"
+services:
+  pixelfed:
+    image: mysql:9
+    container_name: pixelfed
+    restart: unless-stopped
+    ports:
+      - 8080:8080
+    environment:
+      - PUID=${PUID}
+      - PGID=${PGID}
+      - TZ=${TZ}
+    volumes:
+      - ${APPFOLDER}/pixelfed:/config

@@ -1,0 +1,12 @@
+version: "3"
+services:
+  pigeonpod:
+    image: ghcr.io/aizhimou/pigeon-pod:latest
+    container_name: pigeonpod
+    restart: unless-stopped
+    environment:
+      - PUID=${PUID}
+      - PGID=${PGID}
+      - TZ=${TZ}
+    volumes:
+      - ${APPFOLDER}/pigeonpod:/config

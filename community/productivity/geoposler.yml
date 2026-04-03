@@ -1,0 +1,12 @@
+version: "3"
+services:
+  geoposler:
+    image: ghcr.io/garanda21/geoposler:latest
+    container_name: geoposler
+    restart: unless-stopped
+    environment:
+      - PUID=${PUID}
+      - PGID=${PGID}
+      - TZ=${TZ}
+    volumes:
+      - ${APPFOLDER}/geoposler:/config

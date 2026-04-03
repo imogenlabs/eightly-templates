@@ -1,0 +1,14 @@
+version: "3"
+services:
+  elysian:
+    image: aadityajoshi151/elysian:latest
+    container_name: elysian
+    restart: unless-stopped
+    ports:
+      - 6161:6161
+    environment:
+      - PUID=${PUID}
+      - PGID=${PGID}
+      - TZ=${TZ}
+    volumes:
+      - ${APPFOLDER}/elysian:/config

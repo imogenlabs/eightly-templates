@@ -1,0 +1,12 @@
+version: "3"
+services:
+  readarr:
+    image: ghcr.io/readarr/readarr:latest
+    container_name: readarr
+    restart: unless-stopped
+    environment:
+      - PUID=${PUID}
+      - PGID=${PGID}
+      - TZ=${TZ}
+    volumes:
+      - ${APPFOLDER}/readarr:/config

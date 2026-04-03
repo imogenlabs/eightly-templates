@@ -1,0 +1,12 @@
+version: "3"
+services:
+  tinyfeed:
+    image: ghcr.io/thebigroomxxl/tinyfeed:latest
+    container_name: tinyfeed
+    restart: unless-stopped
+    environment:
+      - PUID=${PUID}
+      - PGID=${PGID}
+      - TZ=${TZ}
+    volumes:
+      - ${APPFOLDER}/tinyfeed:/config

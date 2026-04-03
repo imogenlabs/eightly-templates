@@ -1,0 +1,12 @@
+version: "3"
+services:
+  infisical:
+    image: ghcr.io/infisical/infisical:latest
+    container_name: infisical
+    restart: unless-stopped
+    environment:
+      - PUID=${PUID}
+      - PGID=${PGID}
+      - TZ=${TZ}
+    volumes:
+      - ${APPFOLDER}/infisical:/config

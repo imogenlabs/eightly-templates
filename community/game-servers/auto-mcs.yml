@@ -1,0 +1,12 @@
+version: "3"
+services:
+  auto-mcs:
+    image: ghcr.io/macarooni-man/auto-mcs:latest
+    container_name: auto-mcs
+    restart: unless-stopped
+    environment:
+      - PUID=${PUID}
+      - PGID=${PGID}
+      - TZ=${TZ}
+    volumes:
+      - ${APPFOLDER}/auto-mcs:/config

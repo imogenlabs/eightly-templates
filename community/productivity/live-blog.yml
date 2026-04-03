@@ -1,0 +1,12 @@
+version: "3"
+services:
+  live-blog:
+    image: ghcr.io/liveblog/liveblog:latest
+    container_name: live-blog
+    restart: unless-stopped
+    environment:
+      - PUID=${PUID}
+      - PGID=${PGID}
+      - TZ=${TZ}
+    volumes:
+      - ${APPFOLDER}/live-blog:/config

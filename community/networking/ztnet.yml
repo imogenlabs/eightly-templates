@@ -1,0 +1,16 @@
+version: "3"
+services:
+  ztnet:
+    image: postgres:15.2-alpine
+    container_name: ztnet
+    restart: unless-stopped
+    ports:
+      - 9993:9993
+      - 3000:3000
+      - 1:3000
+    environment:
+      - PUID=${PUID}
+      - PGID=${PGID}
+      - TZ=${TZ}
+    volumes:
+      - ${APPFOLDER}/ztnet:/config

@@ -1,0 +1,12 @@
+version: "3"
+services:
+  flint:
+    image: ghcr.io/ccheshirecat/flint:latest
+    container_name: flint
+    restart: unless-stopped
+    environment:
+      - PUID=${PUID}
+      - PGID=${PGID}
+      - TZ=${TZ}
+    volumes:
+      - ${APPFOLDER}/flint:/config

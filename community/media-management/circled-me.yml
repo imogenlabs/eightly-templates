@@ -1,0 +1,12 @@
+version: "3"
+services:
+  circled-me:
+    image: ghcr.io/circled-me/server:latest
+    container_name: circled-me
+    restart: unless-stopped
+    environment:
+      - PUID=${PUID}
+      - PGID=${PGID}
+      - TZ=${TZ}
+    volumes:
+      - ${APPFOLDER}/circled-me:/config

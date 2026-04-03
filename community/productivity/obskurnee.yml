@@ -1,0 +1,12 @@
+version: "3"
+services:
+  obskurnee:
+    image: ghcr.io/zblesk/obskurnee:latest
+    container_name: obskurnee
+    restart: unless-stopped
+    environment:
+      - PUID=${PUID}
+      - PGID=${PGID}
+      - TZ=${TZ}
+    volumes:
+      - ${APPFOLDER}/obskurnee:/config

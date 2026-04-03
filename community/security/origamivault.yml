@@ -1,0 +1,12 @@
+version: "3"
+services:
+  origamivault:
+    image: ghcr.io/origamivault/origamivault:latest
+    container_name: origamivault
+    restart: unless-stopped
+    environment:
+      - PUID=${PUID}
+      - PGID=${PGID}
+      - TZ=${TZ}
+    volumes:
+      - ${APPFOLDER}/origamivault:/config

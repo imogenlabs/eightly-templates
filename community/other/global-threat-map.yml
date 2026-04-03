@@ -1,0 +1,12 @@
+version: "3"
+services:
+  global-threat-map:
+    image: ghcr.io/unicodeveloper/globalthreatmap:latest
+    container_name: global-threat-map
+    restart: unless-stopped
+    environment:
+      - PUID=${PUID}
+      - PGID=${PGID}
+      - TZ=${TZ}
+    volumes:
+      - ${APPFOLDER}/global-threat-map:/config

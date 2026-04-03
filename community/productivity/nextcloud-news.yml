@@ -1,0 +1,12 @@
+version: "3"
+services:
+  nextcloud-news:
+    image: ghcr.io/nextcloud/news:latest
+    container_name: nextcloud-news
+    restart: unless-stopped
+    environment:
+      - PUID=${PUID}
+      - PGID=${PGID}
+      - TZ=${TZ}
+    volumes:
+      - ${APPFOLDER}/nextcloud-news:/config

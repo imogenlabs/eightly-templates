@@ -1,0 +1,16 @@
+version: "3"
+services:
+  glpi:
+    image: mariadb:11.8
+    container_name: glpi
+    restart: unless-stopped
+    ports:
+      - 8080:80
+      - 8090:8090
+      - 9637:9637
+    environment:
+      - PUID=${PUID}
+      - PGID=${PGID}
+      - TZ=${TZ}
+    volumes:
+      - ${APPFOLDER}/glpi:/config

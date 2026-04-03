@@ -1,0 +1,16 @@
+version: "3"
+services:
+  mbin:
+    image: ghcr.io/mbinorg/mbin:latest
+    container_name: mbin
+    restart: unless-stopped
+    ports:
+      - 80:80
+      - 443:443
+      - 443:443
+    environment:
+      - PUID=${PUID}
+      - PGID=${PGID}
+      - TZ=${TZ}
+    volumes:
+      - ${APPFOLDER}/mbin:/config

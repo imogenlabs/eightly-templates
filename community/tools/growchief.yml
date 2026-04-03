@@ -1,0 +1,16 @@
+version: "3"
+services:
+  growchief:
+    image: ghcr.io/growchief/growchief:latest
+    container_name: growchief
+    restart: unless-stopped
+    ports:
+      - 5002:5000
+      - 7233:7233
+      - 1:3000
+    environment:
+      - PUID=${PUID}
+      - PGID=${PGID}
+      - TZ=${TZ}
+    volumes:
+      - ${APPFOLDER}/growchief:/config

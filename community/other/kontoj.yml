@@ -1,0 +1,12 @@
+version: "3"
+services:
+  kontoj:
+    image: ghcr.io/galaksiotech/kontoj:latest
+    container_name: kontoj
+    restart: unless-stopped
+    environment:
+      - PUID=${PUID}
+      - PGID=${PGID}
+      - TZ=${TZ}
+    volumes:
+      - ${APPFOLDER}/kontoj:/config

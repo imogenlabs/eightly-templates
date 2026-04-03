@@ -1,0 +1,14 @@
+version: "3"
+services:
+  usertour:
+    image: postgres:15-alpine
+    container_name: usertour
+    restart: unless-stopped
+    ports:
+      - 8011:80
+    environment:
+      - PUID=${PUID}
+      - PGID=${PGID}
+      - TZ=${TZ}
+    volumes:
+      - ${APPFOLDER}/usertour:/config

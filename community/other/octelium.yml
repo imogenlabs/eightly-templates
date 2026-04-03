@@ -1,0 +1,12 @@
+version: "3"
+services:
+  octelium:
+    image: ghcr.io/octelium/octelium:latest
+    container_name: octelium
+    restart: unless-stopped
+    environment:
+      - PUID=${PUID}
+      - PGID=${PGID}
+      - TZ=${TZ}
+    volumes:
+      - ${APPFOLDER}/octelium:/config

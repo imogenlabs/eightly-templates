@@ -1,0 +1,12 @@
+version: "3"
+services:
+  worklenz:
+    image: postgres:15.10-alpine
+    container_name: worklenz
+    restart: unless-stopped
+    environment:
+      - PUID=${PUID}
+      - PGID=${PGID}
+      - TZ=${TZ}
+    volumes:
+      - ${APPFOLDER}/worklenz:/config

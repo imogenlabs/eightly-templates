@@ -1,0 +1,12 @@
+version: "3"
+services:
+  payload:
+    image: ghcr.io/payloadcms/payload:latest
+    container_name: payload
+    restart: unless-stopped
+    environment:
+      - PUID=${PUID}
+      - PGID=${PGID}
+      - TZ=${TZ}
+    volumes:
+      - ${APPFOLDER}/payload:/config

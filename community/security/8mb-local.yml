@@ -1,0 +1,15 @@
+version: "3"
+services:
+  8mb-local:
+    image: jms1717/8mblocal:latest
+    container_name: 8mb-local
+    restart: unless-stopped
+    ports:
+      - 8001:8001
+      - 1:6379
+    environment:
+      - PUID=${PUID}
+      - PGID=${PGID}
+      - TZ=${TZ}
+    volumes:
+      - ${APPFOLDER}/8mb-local:/config

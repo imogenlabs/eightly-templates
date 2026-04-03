@@ -1,0 +1,14 @@
+version: "3"
+services:
+  oneuptime:
+    image: oneuptime/app:${APP_TAG}
+    container_name: oneuptime
+    restart: unless-stopped
+    ports:
+      - 5400:5432
+    environment:
+      - PUID=${PUID}
+      - PGID=${PGID}
+      - TZ=${TZ}
+    volumes:
+      - ${APPFOLDER}/oneuptime:/config

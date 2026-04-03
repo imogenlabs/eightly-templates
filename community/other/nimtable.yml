@@ -1,0 +1,12 @@
+version: "3"
+services:
+  nimtable:
+    image: ghcr.io/nimtable/nimtable:latest
+    container_name: nimtable
+    restart: unless-stopped
+    environment:
+      - PUID=${PUID}
+      - PGID=${PGID}
+      - TZ=${TZ}
+    volumes:
+      - ${APPFOLDER}/nimtable:/config

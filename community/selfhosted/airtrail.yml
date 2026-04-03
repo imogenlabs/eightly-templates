@@ -1,0 +1,12 @@
+version: "3"
+services:
+  airtrail:
+    image: ghcr.io/johanohly/airtrail:latest
+    container_name: airtrail
+    restart: unless-stopped
+    environment:
+      - PUID=${PUID}
+      - PGID=${PGID}
+      - TZ=${TZ}
+    volumes:
+      - ${APPFOLDER}/airtrail:/config

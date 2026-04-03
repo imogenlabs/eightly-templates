@@ -1,0 +1,16 @@
+version: "3"
+services:
+  laudspeaker:
+    image: redis:alpine
+    container_name: laudspeaker
+    restart: unless-stopped
+    ports:
+      - 6379:6379
+      - 5432:5432
+      - 27017:27017
+    environment:
+      - PUID=${PUID}
+      - PGID=${PGID}
+      - TZ=${TZ}
+    volumes:
+      - ${APPFOLDER}/laudspeaker:/config

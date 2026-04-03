@@ -1,0 +1,12 @@
+version: "3"
+services:
+  ansible:
+    image: ghcr.io/ansible/ansible:latest
+    container_name: ansible
+    restart: unless-stopped
+    environment:
+      - PUID=${PUID}
+      - PGID=${PGID}
+      - TZ=${TZ}
+    volumes:
+      - ${APPFOLDER}/ansible:/config

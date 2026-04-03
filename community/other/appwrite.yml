@@ -1,0 +1,16 @@
+version: "3"
+services:
+  appwrite:
+    image: traefik:2.11
+    container_name: appwrite
+    restart: unless-stopped
+    ports:
+      - 80:80
+      - 8080:80
+      - 443:443
+    environment:
+      - PUID=${PUID}
+      - PGID=${PGID}
+      - TZ=${TZ}
+    volumes:
+      - ${APPFOLDER}/appwrite:/config

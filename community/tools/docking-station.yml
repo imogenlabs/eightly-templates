@@ -1,0 +1,12 @@
+version: "3"
+services:
+  docking-station:
+    image: ghcr.io/loolzzz/docking-station:latest
+    container_name: docking-station
+    restart: unless-stopped
+    environment:
+      - PUID=${PUID}
+      - PGID=${PGID}
+      - TZ=${TZ}
+    volumes:
+      - ${APPFOLDER}/docking-station:/config

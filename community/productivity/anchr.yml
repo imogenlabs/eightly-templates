@@ -1,0 +1,12 @@
+version: "3"
+services:
+  anchr:
+    image: anchr:latest
+    container_name: anchr
+    restart: unless-stopped
+    environment:
+      - PUID=${PUID}
+      - PGID=${PGID}
+      - TZ=${TZ}
+    volumes:
+      - ${APPFOLDER}/anchr:/config

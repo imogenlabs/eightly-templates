@@ -1,0 +1,14 @@
+version: "3"
+services:
+  countly:
+    image: bitnami/mongodb:latest
+    container_name: countly
+    restart: unless-stopped
+    ports:
+      - 80:8080
+    environment:
+      - PUID=${PUID}
+      - PGID=${PGID}
+      - TZ=${TZ}
+    volumes:
+      - ${APPFOLDER}/countly:/config

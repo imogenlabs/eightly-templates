@@ -1,0 +1,12 @@
+version: "3"
+services:
+  pepperminty-wiki:
+    image: ghcr.io/sbrl/pepperminty-wiki:latest
+    container_name: pepperminty-wiki
+    restart: unless-stopped
+    environment:
+      - PUID=${PUID}
+      - PGID=${PGID}
+      - TZ=${TZ}
+    volumes:
+      - ${APPFOLDER}/pepperminty-wiki:/config

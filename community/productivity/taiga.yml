@@ -1,0 +1,14 @@
+version: "3"
+services:
+  taiga:
+    image: postgres:12.3
+    container_name: taiga
+    restart: unless-stopped
+    ports:
+      - 9000:80
+    environment:
+      - PUID=${PUID}
+      - PGID=${PGID}
+      - TZ=${TZ}
+    volumes:
+      - ${APPFOLDER}/taiga:/config

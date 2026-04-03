@@ -1,0 +1,12 @@
+version: "3"
+services:
+  frames:
+    image: ghcr.io/eleven-am/frames:latest
+    container_name: frames
+    restart: unless-stopped
+    environment:
+      - PUID=${PUID}
+      - PGID=${PGID}
+      - TZ=${TZ}
+    volumes:
+      - ${APPFOLDER}/frames:/config

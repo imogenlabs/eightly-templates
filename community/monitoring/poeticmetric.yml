@@ -1,0 +1,12 @@
+version: "3"
+services:
+  poeticmetric:
+    image: ghcr.io/th0th/poeticmetric:latest
+    container_name: poeticmetric
+    restart: unless-stopped
+    environment:
+      - PUID=${PUID}
+      - PGID=${PGID}
+      - TZ=${TZ}
+    volumes:
+      - ${APPFOLDER}/poeticmetric:/config

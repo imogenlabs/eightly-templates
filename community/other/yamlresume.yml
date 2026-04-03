@@ -1,0 +1,12 @@
+version: "3"
+services:
+  yamlresume:
+    image: ghcr.io/yamlresume/yamlresume:latest
+    container_name: yamlresume
+    restart: unless-stopped
+    environment:
+      - PUID=${PUID}
+      - PGID=${PGID}
+      - TZ=${TZ}
+    volumes:
+      - ${APPFOLDER}/yamlresume:/config

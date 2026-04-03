@@ -1,0 +1,12 @@
+version: "3"
+services:
+  logchef:
+    image: ghcr.io/mr-karan/logchef:latest
+    container_name: logchef
+    restart: unless-stopped
+    environment:
+      - PUID=${PUID}
+      - PGID=${PGID}
+      - TZ=${TZ}
+    volumes:
+      - ${APPFOLDER}/logchef:/config

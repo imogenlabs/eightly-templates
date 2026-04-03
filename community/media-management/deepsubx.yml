@@ -1,0 +1,15 @@
+version: "3"
+services:
+  deepsubx:
+    image: ghcr.io/garanda21/deepsubx:latest
+    container_name: deepsubx
+    restart: unless-stopped
+    ports:
+      - 3000:3000
+      - 5173:5173
+    environment:
+      - PUID=${PUID}
+      - PGID=${PGID}
+      - TZ=${TZ}
+    volumes:
+      - ${APPFOLDER}/deepsubx:/config
