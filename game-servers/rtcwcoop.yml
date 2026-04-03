@@ -16,6 +16,16 @@ services:
     volumes:
       - /opt/appdata/rtcw/main:/home/rtcw/main:rw
       - /opt/appdata/rtcw/coopmain:/home/rtcw/coopmain:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.rtcwcoop-rtr.entrypoints=https"
+      - "traefik.http.routers.rtcwcoop-rtr.rule=Host(`rtcwcoop.${DOMAIN}`)"
+      - "traefik.http.routers.rtcwcoop-rtr.tls=true"
+      - "traefik.http.routers.rtcwcoop-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.rtcwcoop-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.rtcwcoop-rtr.service=rtcwcoop-svc"
+      - "traefik.http.services.rtcwcoop-svc.loadbalancer.server.port=27960"
 networks:
   proxy:
     driver: bridge

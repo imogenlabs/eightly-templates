@@ -15,6 +15,16 @@ services:
       - proxy
     volumes:
       - /opt/appdata/mediagoblin/:/var/lib/mediagoblin:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.mediagoblin-rtr.entrypoints=https"
+      - "traefik.http.routers.mediagoblin-rtr.rule=Host(`mediagoblin.${DOMAIN}`)"
+      - "traefik.http.routers.mediagoblin-rtr.tls=true"
+      - "traefik.http.routers.mediagoblin-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.mediagoblin-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.mediagoblin-rtr.service=mediagoblin-svc"
+      - "traefik.http.services.mediagoblin-svc.loadbalancer.server.port=6543"
 networks:
   proxy:
     driver: bridge

@@ -20,6 +20,17 @@ services:
       - proxy
     volumes:
       - /opt/appdata/2fauth/2fauth:/2fauth:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.2fauth-rtr.entrypoints=https"
+      - "traefik.http.routers.2fauth-rtr.rule=Host(`2fauth.${DOMAIN}`)"
+      - "traefik.http.routers.2fauth-rtr.tls=true"
+      - "traefik.http.routers.2fauth-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.2fauth-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.2fauth-rtr.service=2fauth-svc"
+      - "traefik.http.services.2fauth-svc.loadbalancer.server.port=8000"
+
 networks:
   proxy:
     driver: bridge

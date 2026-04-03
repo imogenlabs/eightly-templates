@@ -15,6 +15,16 @@ services:
       - proxy
     volumes:
       - /opt/appdata/dumbpad/app/data:/app/data:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.dumbpad-rtr.entrypoints=https"
+      - "traefik.http.routers.dumbpad-rtr.rule=Host(`dumbpad.${DOMAIN}`)"
+      - "traefik.http.routers.dumbpad-rtr.tls=true"
+      - "traefik.http.routers.dumbpad-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.dumbpad-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.dumbpad-rtr.service=dumbpad-svc"
+      - "traefik.http.services.dumbpad-svc.loadbalancer.server.port=3000"
 networks:
   proxy:
     driver: bridge

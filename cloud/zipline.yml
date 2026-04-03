@@ -19,6 +19,16 @@ services:
       - /opt/appdata/zipline/uploads:/zipline/uploads:rw
       - /opt/appdata/zipline/public:/zipline/public:rw
       - /opt/appdata/zipline/themes:/zipline/themes:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.zipline-rtr.entrypoints=https"
+      - "traefik.http.routers.zipline-rtr.rule=Host(`zipline.${DOMAIN}`)"
+      - "traefik.http.routers.zipline-rtr.tls=true"
+      - "traefik.http.routers.zipline-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.zipline-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.zipline-rtr.service=zipline-svc"
+      - "traefik.http.services.zipline-svc.loadbalancer.server.port=3000"
 networks:
   proxy:
     driver: bridge

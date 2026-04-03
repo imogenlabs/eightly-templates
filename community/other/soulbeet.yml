@@ -22,6 +22,16 @@ services:
       - /opt/appdata/soulbeet/music:/music:rw
       - /opt/appdata/soulbeetNAVIDROME_URL:NAVIDROME_URL:rw
       - /opt/appdata/soulbeet/data:/data:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.soulbeet-rtr.entrypoints=https"
+      - "traefik.http.routers.soulbeet-rtr.rule=Host(`soulbeet.${DOMAIN}`)"
+      - "traefik.http.routers.soulbeet-rtr.tls=true"
+      - "traefik.http.routers.soulbeet-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.soulbeet-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.soulbeet-rtr.service=soulbeet-svc"
+      - "traefik.http.services.soulbeet-svc.loadbalancer.server.port=9765"
 networks:
   proxy:
     driver: bridge

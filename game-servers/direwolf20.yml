@@ -17,6 +17,16 @@ services:
       - proxy
     volumes:
       - /opt/appdata/direwolf20/:/data:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.direwolf20-rtr.entrypoints=https"
+      - "traefik.http.routers.direwolf20-rtr.rule=Host(`direwolf20.${DOMAIN}`)"
+      - "traefik.http.routers.direwolf20-rtr.tls=true"
+      - "traefik.http.routers.direwolf20-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.direwolf20-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.direwolf20-rtr.service=direwolf20-svc"
+      - "traefik.http.services.direwolf20-svc.loadbalancer.server.port=25565"
 networks:
   proxy:
     driver: bridge

@@ -14,3 +14,19 @@ services:
       - TZ=${TZ}
     volumes:
       - ${APPFOLDER}/recipesage:/config
+    networks:
+      - proxy
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.recipesage-rtr.entrypoints=https"
+      - "traefik.http.routers.recipesage-rtr.rule=Host(`recipesage.${DOMAIN}`)"
+      - "traefik.http.routers.recipesage-rtr.tls=true"
+      - "traefik.http.routers.recipesage-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.recipesage-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.recipesage-rtr.service=recipesage-svc"
+      - "traefik.http.services.recipesage-svc.loadbalancer.server.port=80"
+networks:
+  proxy:
+    driver: bridge
+    external: true

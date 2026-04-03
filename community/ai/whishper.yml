@@ -23,6 +23,16 @@ services:
     volumes:
       - /opt/appdata/whishper/uploads:/app/uploads:rw
       - /opt/appdata/whishper/logs:/var/log/whishper:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.whishper-rtr.entrypoints=https"
+      - "traefik.http.routers.whishper-rtr.rule=Host(`whishper.${DOMAIN}`)"
+      - "traefik.http.routers.whishper-rtr.tls=true"
+      - "traefik.http.routers.whishper-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.whishper-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.whishper-rtr.service=whishper-svc"
+      - "traefik.http.services.whishper-svc.loadbalancer.server.port=8082"
 networks:
   proxy:
     driver: bridge

@@ -15,6 +15,16 @@ services:
       - proxy
     volumes:
       - /opt/appdata/exercise-dairy/data/ExerciseDiary:/data/ExerciseDiary:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.exercise-dairy-rtr.entrypoints=https"
+      - "traefik.http.routers.exercise-dairy-rtr.rule=Host(`exercise-dairy.${DOMAIN}`)"
+      - "traefik.http.routers.exercise-dairy-rtr.tls=true"
+      - "traefik.http.routers.exercise-dairy-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.exercise-dairy-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.exercise-dairy-rtr.service=exercise-dairy-svc"
+      - "traefik.http.services.exercise-dairy-svc.loadbalancer.server.port=8851"
 networks:
   proxy:
     driver: bridge

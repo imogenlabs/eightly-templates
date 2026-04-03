@@ -16,6 +16,16 @@ services:
       - proxy
     volumes:
       - /opt/appdata/firefly-iii/var/www/html/storage/upload:/var/www/html/storage/upload:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.firefly-iii-rtr.entrypoints=https"
+      - "traefik.http.routers.firefly-iii-rtr.rule=Host(`firefly-iii.${DOMAIN}`)"
+      - "traefik.http.routers.firefly-iii-rtr.tls=true"
+      - "traefik.http.routers.firefly-iii-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.firefly-iii-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.firefly-iii-rtr.service=firefly-iii-svc"
+      - "traefik.http.services.firefly-iii-svc.loadbalancer.server.port=8080"
 networks:
   proxy:
     driver: bridge

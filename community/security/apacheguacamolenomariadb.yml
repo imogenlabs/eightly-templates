@@ -25,6 +25,16 @@ services:
       - proxy
     volumes:
       - /opt/appdata/ApacheGuacamole:/config:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.apacheguacamolenomariadb-rtr.entrypoints=https"
+      - "traefik.http.routers.apacheguacamolenomariadb-rtr.rule=Host(`apacheguacamolenomariadb.${DOMAIN}`)"
+      - "traefik.http.routers.apacheguacamolenomariadb-rtr.tls=true"
+      - "traefik.http.routers.apacheguacamolenomariadb-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.apacheguacamolenomariadb-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.apacheguacamolenomariadb-rtr.service=apacheguacamolenomariadb-svc"
+      - "traefik.http.services.apacheguacamolenomariadb-svc.loadbalancer.server.port=8080"
 networks:
   proxy:
     driver: bridge

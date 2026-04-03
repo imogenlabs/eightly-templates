@@ -17,6 +17,16 @@ services:
       - proxy
     volumes:
       - /opt/appdata/bitcoincore/config:/config:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.bitcoincoregui-rtr.entrypoints=https"
+      - "traefik.http.routers.bitcoincoregui-rtr.rule=Host(`bitcoincoregui.${DOMAIN}`)"
+      - "traefik.http.routers.bitcoincoregui-rtr.tls=true"
+      - "traefik.http.routers.bitcoincoregui-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.bitcoincoregui-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.bitcoincoregui-rtr.service=bitcoincoregui-svc"
+      - "traefik.http.services.bitcoincoregui-svc.loadbalancer.server.port=5900"
 networks:
   proxy:
     driver: bridge

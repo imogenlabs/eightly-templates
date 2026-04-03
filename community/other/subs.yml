@@ -17,6 +17,16 @@ services:
       - proxy
     volumes:
       - /opt/appdata/subs/database:/database:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.subs-rtr.entrypoints=https"
+      - "traefik.http.routers.subs-rtr.rule=Host(`subs.${DOMAIN}`)"
+      - "traefik.http.routers.subs-rtr.tls=true"
+      - "traefik.http.routers.subs-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.subs-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.subs-rtr.service=subs-svc"
+      - "traefik.http.services.subs-svc.loadbalancer.server.port=3000"
 networks:
   proxy:
     driver: bridge

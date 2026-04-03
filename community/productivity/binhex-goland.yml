@@ -23,6 +23,16 @@ services:
     volumes:
       - /opt/appdata/goland:/config:rw
       - /opt/appdata/binhex-goland/data:/data:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.binhex-goland-rtr.entrypoints=https"
+      - "traefik.http.routers.binhex-goland-rtr.rule=Host(`binhex-goland.${DOMAIN}`)"
+      - "traefik.http.routers.binhex-goland-rtr.tls=true"
+      - "traefik.http.routers.binhex-goland-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.binhex-goland-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.binhex-goland-rtr.service=binhex-goland-svc"
+      - "traefik.http.services.binhex-goland-svc.loadbalancer.server.port=5900"
 networks:
   proxy:
     driver: bridge

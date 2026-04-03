@@ -15,6 +15,16 @@ services:
       - proxy
     volumes:
       - /opt/appdata/sidequests:/app/instance:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.sidequests-rtr.entrypoints=https"
+      - "traefik.http.routers.sidequests-rtr.rule=Host(`sidequests.${DOMAIN}`)"
+      - "traefik.http.routers.sidequests-rtr.tls=true"
+      - "traefik.http.routers.sidequests-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.sidequests-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.sidequests-rtr.service=sidequests-svc"
+      - "traefik.http.services.sidequests-svc.loadbalancer.server.port=8080"
 networks:
   proxy:
     driver: bridge

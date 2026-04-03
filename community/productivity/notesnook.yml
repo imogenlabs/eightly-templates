@@ -14,3 +14,19 @@ services:
       - TZ=${TZ}
     volumes:
       - ${APPFOLDER}/notesnook:/config
+    networks:
+      - proxy
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.notesnook-rtr.entrypoints=https"
+      - "traefik.http.routers.notesnook-rtr.rule=Host(`notesnook.${DOMAIN}`)"
+      - "traefik.http.routers.notesnook-rtr.tls=true"
+      - "traefik.http.routers.notesnook-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.notesnook-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.notesnook-rtr.service=notesnook-svc"
+      - "traefik.http.services.notesnook-svc.loadbalancer.server.port=9000"
+networks:
+  proxy:
+    driver: bridge
+    external: true

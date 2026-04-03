@@ -13,3 +13,19 @@ services:
       - TZ=${TZ}
     volumes:
       - ${APPFOLDER}/domain-watchdog:/config
+    networks:
+      - proxy
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.domain-watchdog-rtr.entrypoints=https"
+      - "traefik.http.routers.domain-watchdog-rtr.rule=Host(`domain-watchdog.${DOMAIN}`)"
+      - "traefik.http.routers.domain-watchdog-rtr.tls=true"
+      - "traefik.http.routers.domain-watchdog-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.domain-watchdog-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.domain-watchdog-rtr.service=domain-watchdog-svc"
+      - "traefik.http.services.domain-watchdog-svc.loadbalancer.server.port=8080"
+networks:
+  proxy:
+    driver: bridge
+    external: true

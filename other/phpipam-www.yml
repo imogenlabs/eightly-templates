@@ -25,6 +25,16 @@ services:
       - 80:80/tcp
     networks:
       - proxy
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.phpipam-www-rtr.entrypoints=https"
+      - "traefik.http.routers.phpipam-www-rtr.rule=Host(`phpipam-www.${DOMAIN}`)"
+      - "traefik.http.routers.phpipam-www-rtr.tls=true"
+      - "traefik.http.routers.phpipam-www-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.phpipam-www-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.phpipam-www-rtr.service=phpipam-www-svc"
+      - "traefik.http.services.phpipam-www-svc.loadbalancer.server.port=80"
 networks:
   proxy:
     driver: bridge

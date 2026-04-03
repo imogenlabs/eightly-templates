@@ -17,6 +17,16 @@ services:
     volumes:
       - /opt/appdata/cssource/serverdata/steamcmd:/serverdata/steamcmd:rw
       - /opt/appdata/cssource/serverdata/serverfiles:/serverdata/serverfiles:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.cssource-rtr.entrypoints=https"
+      - "traefik.http.routers.cssource-rtr.rule=Host(`cssource.${DOMAIN}`)"
+      - "traefik.http.routers.cssource-rtr.tls=true"
+      - "traefik.http.routers.cssource-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.cssource-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.cssource-rtr.service=cssource-svc"
+      - "traefik.http.services.cssource-svc.loadbalancer.server.port=27015"
 networks:
   proxy:
     driver: bridge

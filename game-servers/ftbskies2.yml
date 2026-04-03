@@ -19,6 +19,16 @@ services:
       - proxy
     volumes:
       - /opt/appdata/ftbskies2/:/data:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.ftbskies2-rtr.entrypoints=https"
+      - "traefik.http.routers.ftbskies2-rtr.rule=Host(`ftbskies2.${DOMAIN}`)"
+      - "traefik.http.routers.ftbskies2-rtr.tls=true"
+      - "traefik.http.routers.ftbskies2-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.ftbskies2-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.ftbskies2-rtr.service=ftbskies2-svc"
+      - "traefik.http.services.ftbskies2-svc.loadbalancer.server.port=25565"
 networks:
   proxy:
     driver: bridge

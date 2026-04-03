@@ -13,6 +13,16 @@ services:
       - 3000:3000/tcp
     networks:
       - proxy
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.terrateam-setup-rtr.entrypoints=https"
+      - "traefik.http.routers.terrateam-setup-rtr.rule=Host(`terrateam-setup.${DOMAIN}`)"
+      - "traefik.http.routers.terrateam-setup-rtr.tls=true"
+      - "traefik.http.routers.terrateam-setup-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.terrateam-setup-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.terrateam-setup-rtr.service=terrateam-setup-svc"
+      - "traefik.http.services.terrateam-setup-svc.loadbalancer.server.port=3000"
 networks:
   proxy:
     driver: bridge

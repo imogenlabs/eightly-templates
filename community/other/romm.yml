@@ -42,6 +42,16 @@ services:
       - /opt/appdata/romm/romm/assets/:/romm/assets/:rw
       - /opt/appdata/romm/romm/config/:/romm/config/:rw
       - /opt/appdata/romm/redis-data:/redis-data:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.romm-rtr.entrypoints=https"
+      - "traefik.http.routers.romm-rtr.rule=Host(`romm.${DOMAIN}`)"
+      - "traefik.http.routers.romm-rtr.tls=true"
+      - "traefik.http.routers.romm-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.romm-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.romm-rtr.service=romm-svc"
+      - "traefik.http.services.romm-svc.loadbalancer.server.port=8080"
 networks:
   proxy:
     driver: bridge

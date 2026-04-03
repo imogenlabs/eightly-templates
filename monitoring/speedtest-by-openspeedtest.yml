@@ -13,6 +13,16 @@ services:
       - 3000:3000/tcp
     networks:
       - proxy
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.speedtest-by-openspeedtest-rtr.entrypoints=https"
+      - "traefik.http.routers.speedtest-by-openspeedtest-rtr.rule=Host(`speedtest-by-openspeedtest.${DOMAIN}`)"
+      - "traefik.http.routers.speedtest-by-openspeedtest-rtr.tls=true"
+      - "traefik.http.routers.speedtest-by-openspeedtest-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.speedtest-by-openspeedtest-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.speedtest-by-openspeedtest-rtr.service=speedtest-by-openspeedtest-svc"
+      - "traefik.http.services.speedtest-by-openspeedtest-svc.loadbalancer.server.port=3000"
 networks:
   proxy:
     driver: bridge

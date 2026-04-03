@@ -16,6 +16,16 @@ services:
     volumes:
       - /opt/appdata/plik/data:/data:rw
       - /opt/appdata/plik/home/plik/server/plikd.cfg:/home/plik/server/plikd.cfg:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.plik-rtr.entrypoints=https"
+      - "traefik.http.routers.plik-rtr.rule=Host(`plik.${DOMAIN}`)"
+      - "traefik.http.routers.plik-rtr.tls=true"
+      - "traefik.http.routers.plik-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.plik-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.plik-rtr.service=plik-svc"
+      - "traefik.http.services.plik-svc.loadbalancer.server.port=8080"
 networks:
   proxy:
     driver: bridge

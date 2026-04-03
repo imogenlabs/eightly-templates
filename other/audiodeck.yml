@@ -15,6 +15,16 @@ services:
       - proxy
     volumes:
       - /path/to/your/music:/media:ro
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.audiodeck-rtr.entrypoints=https"
+      - "traefik.http.routers.audiodeck-rtr.rule=Host(`audiodeck.${DOMAIN}`)"
+      - "traefik.http.routers.audiodeck-rtr.tls=true"
+      - "traefik.http.routers.audiodeck-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.audiodeck-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.audiodeck-rtr.service=audiodeck-svc"
+      - "traefik.http.services.audiodeck-svc.loadbalancer.server.port=4747"
 networks:
   proxy:
     driver: bridge

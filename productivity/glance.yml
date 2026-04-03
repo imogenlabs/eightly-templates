@@ -17,6 +17,16 @@ services:
       - /etc/localtime:/etc/localtime:ro
       - /opt/appdata/glance/config:/app/config/:rw
       - /opt/appdata/glance/assets:/app/assets:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.glance-rtr.entrypoints=https"
+      - "traefik.http.routers.glance-rtr.rule=Host(`glance.${DOMAIN}`)"
+      - "traefik.http.routers.glance-rtr.tls=true"
+      - "traefik.http.routers.glance-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.glance-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.glance-rtr.service=glance-svc"
+      - "traefik.http.services.glance-svc.loadbalancer.server.port=8080"
 networks:
   proxy:
     driver: bridge

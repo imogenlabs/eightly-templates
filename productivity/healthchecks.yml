@@ -19,6 +19,16 @@ services:
       - proxy
     volumes:
       - /opt/appdata/healthchecks/config:/config:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.healthchecks-rtr.entrypoints=https"
+      - "traefik.http.routers.healthchecks-rtr.rule=Host(`healthchecks.${DOMAIN}`)"
+      - "traefik.http.routers.healthchecks-rtr.tls=true"
+      - "traefik.http.routers.healthchecks-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.healthchecks-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.healthchecks-rtr.service=healthchecks-svc"
+      - "traefik.http.services.healthchecks-svc.loadbalancer.server.port=8000"
 networks:
   proxy:
     driver: bridge

@@ -16,6 +16,16 @@ services:
     volumes:
       - /opt/appdata/guacamole/var/lib/guacamole/recordings:/var/lib/guacamole/recordings:rw
       - /opt/appdata/Guacamole:/config:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.guacamole-rtr.entrypoints=https"
+      - "traefik.http.routers.guacamole-rtr.rule=Host(`guacamole.${DOMAIN}`)"
+      - "traefik.http.routers.guacamole-rtr.tls=true"
+      - "traefik.http.routers.guacamole-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.guacamole-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.guacamole-rtr.service=guacamole-svc"
+      - "traefik.http.services.guacamole-svc.loadbalancer.server.port=8080"
 networks:
   proxy:
     driver: bridge

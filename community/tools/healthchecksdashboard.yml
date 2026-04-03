@@ -13,6 +13,16 @@ services:
       - 2105:2015/tcp
     networks:
       - proxy
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.healthchecksdashboard-rtr.entrypoints=https"
+      - "traefik.http.routers.healthchecksdashboard-rtr.rule=Host(`healthchecksdashboard.${DOMAIN}`)"
+      - "traefik.http.routers.healthchecksdashboard-rtr.tls=true"
+      - "traefik.http.routers.healthchecksdashboard-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.healthchecksdashboard-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.healthchecksdashboard-rtr.service=healthchecksdashboard-svc"
+      - "traefik.http.services.healthchecksdashboard-svc.loadbalancer.server.port=2015"
 networks:
   proxy:
     driver: bridge

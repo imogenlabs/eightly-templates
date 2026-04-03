@@ -21,6 +21,16 @@ services:
       - /opt/appdata/bragibooks/output:/output:rw
       - /opt/appdata/bragibooks/done:/done:rw
       - /opt/appdata/bragibooks/config:/config:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.bragibooks-rtr.entrypoints=https"
+      - "traefik.http.routers.bragibooks-rtr.rule=Host(`bragibooks.${DOMAIN}`)"
+      - "traefik.http.routers.bragibooks-rtr.tls=true"
+      - "traefik.http.routers.bragibooks-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.bragibooks-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.bragibooks-rtr.service=bragibooks-svc"
+      - "traefik.http.services.bragibooks-svc.loadbalancer.server.port=8000"
 networks:
   proxy:
     driver: bridge

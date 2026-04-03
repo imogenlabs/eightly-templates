@@ -17,6 +17,16 @@ services:
       - /opt/appdata/ripper/out:/out:rw
       - /opt/appdata/ripper:/config:rw
     privileged: true
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.ripper-rtr.entrypoints=https"
+      - "traefik.http.routers.ripper-rtr.rule=Host(`ripper.${DOMAIN}`)"
+      - "traefik.http.routers.ripper-rtr.tls=true"
+      - "traefik.http.routers.ripper-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.ripper-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.ripper-rtr.service=ripper-svc"
+      - "traefik.http.services.ripper-svc.loadbalancer.server.port=9090"
 networks:
   proxy:
     driver: bridge

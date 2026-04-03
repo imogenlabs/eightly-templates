@@ -12,3 +12,19 @@ services:
       - TZ=${TZ}
     volumes:
       - ${APPFOLDER}/gokapi:/config
+    networks:
+      - proxy
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.gokapi-rtr.entrypoints=https"
+      - "traefik.http.routers.gokapi-rtr.rule=Host(`gokapi.${DOMAIN}`)"
+      - "traefik.http.routers.gokapi-rtr.tls=true"
+      - "traefik.http.routers.gokapi-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.gokapi-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.gokapi-rtr.service=gokapi-svc"
+      - "traefik.http.services.gokapi-svc.loadbalancer.server.port=53842"
+networks:
+  proxy:
+    driver: bridge
+    external: true

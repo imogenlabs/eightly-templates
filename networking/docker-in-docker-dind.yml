@@ -19,6 +19,16 @@ services:
       - /mnt/cache/appdata/dind/certs:/certs:rw
       - /mnt/cache/appdata/dind/docker:/var/lib/docker:rw
     privileged: true
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.docker-in-docker-dind-rtr.entrypoints=https"
+      - "traefik.http.routers.docker-in-docker-dind-rtr.rule=Host(`docker-in-docker-dind.${DOMAIN}`)"
+      - "traefik.http.routers.docker-in-docker-dind-rtr.tls=true"
+      - "traefik.http.routers.docker-in-docker-dind-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.docker-in-docker-dind-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.docker-in-docker-dind-rtr.service=docker-in-docker-dind-svc"
+      - "traefik.http.services.docker-in-docker-dind-svc.loadbalancer.server.port=2376"
 networks:
   proxy:
     driver: bridge

@@ -19,6 +19,16 @@ services:
       - 9618:9618/tcp
     networks:
       - proxy
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.adguard-exporter-rtr.entrypoints=https"
+      - "traefik.http.routers.adguard-exporter-rtr.rule=Host(`adguard-exporter.${DOMAIN}`)"
+      - "traefik.http.routers.adguard-exporter-rtr.tls=true"
+      - "traefik.http.routers.adguard-exporter-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.adguard-exporter-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.adguard-exporter-rtr.service=adguard-exporter-svc"
+      - "traefik.http.services.adguard-exporter-svc.loadbalancer.server.port=9618"
 networks:
   proxy:
     driver: bridge

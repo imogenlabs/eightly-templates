@@ -18,6 +18,16 @@ services:
     volumes:
       - /opt/appdata/tubesync:/config:rw
       - /opt/appdata/tubesync/downloads:/downloads:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.tubesync-rtr.entrypoints=https"
+      - "traefik.http.routers.tubesync-rtr.rule=Host(`tubesync.${DOMAIN}`)"
+      - "traefik.http.routers.tubesync-rtr.tls=true"
+      - "traefik.http.routers.tubesync-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.tubesync-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.tubesync-rtr.service=tubesync-svc"
+      - "traefik.http.services.tubesync-svc.loadbalancer.server.port=4848"
 networks:
   proxy:
     driver: bridge

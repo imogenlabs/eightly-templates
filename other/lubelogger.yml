@@ -22,6 +22,16 @@ services:
       - /opt/appdata/lubelogger/App/data/images:/App/data/images:rw
       - /opt/appdata/lubelogger/App/log:/App/log:rw
       - /opt/appdata/lubelogger/root/.aspnet/DataProtection-Keys:/root/.aspnet/DataProtection-Keys:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.lubelogger-rtr.entrypoints=https"
+      - "traefik.http.routers.lubelogger-rtr.rule=Host(`lubelogger.${DOMAIN}`)"
+      - "traefik.http.routers.lubelogger-rtr.tls=true"
+      - "traefik.http.routers.lubelogger-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.lubelogger-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.lubelogger-rtr.service=lubelogger-svc"
+      - "traefik.http.services.lubelogger-svc.loadbalancer.server.port=8080"
 networks:
   proxy:
     driver: bridge

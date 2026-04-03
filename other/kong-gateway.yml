@@ -32,6 +32,16 @@ services:
       - proxy
     volumes:
       - /opt/appdata/kong:/kong/declarative:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.kong-gateway-rtr.entrypoints=https"
+      - "traefik.http.routers.kong-gateway-rtr.rule=Host(`kong-gateway.${DOMAIN}`)"
+      - "traefik.http.routers.kong-gateway-rtr.tls=true"
+      - "traefik.http.routers.kong-gateway-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.kong-gateway-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.kong-gateway-rtr.service=kong-gateway-svc"
+      - "traefik.http.services.kong-gateway-svc.loadbalancer.server.port=28000"
 networks:
   proxy:
     driver: bridge

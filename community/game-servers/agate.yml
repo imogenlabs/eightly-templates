@@ -16,6 +16,16 @@ services:
     volumes:
       - /opt/appdata/agate/content:/gmi:ro
       - /opt/appdata/agate/certs:/certs:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.agate-rtr.entrypoints=https"
+      - "traefik.http.routers.agate-rtr.rule=Host(`agate.${DOMAIN}`)"
+      - "traefik.http.routers.agate-rtr.tls=true"
+      - "traefik.http.routers.agate-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.agate-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.agate-rtr.service=agate-svc"
+      - "traefik.http.services.agate-svc.loadbalancer.server.port=1965"
 networks:
   proxy:
     driver: bridge

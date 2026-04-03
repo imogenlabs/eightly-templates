@@ -16,6 +16,16 @@ services:
     volumes:
       - /opt/appdata/terratech-worlds/serverdata/steamcmd:/serverdata/steamcmd:rw
       - /opt/appdata/terratech-worlds/serverdata/serverfiles:/serverdata/serverfiles:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.terratech-worlds-rtr.entrypoints=https"
+      - "traefik.http.routers.terratech-worlds-rtr.rule=Host(`terratech-worlds.${DOMAIN}`)"
+      - "traefik.http.routers.terratech-worlds-rtr.tls=true"
+      - "traefik.http.routers.terratech-worlds-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.terratech-worlds-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.terratech-worlds-rtr.service=terratech-worlds-svc"
+      - "traefik.http.services.terratech-worlds-svc.loadbalancer.server.port=7777"
 networks:
   proxy:
     driver: bridge

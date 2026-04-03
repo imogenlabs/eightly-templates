@@ -39,6 +39,16 @@ services:
       - /opt/appdata/unifi-os-server/var-lib-mongodb:/var/lib/mongodb:rw
       - /opt/appdata/unifi-os-server/etc-rabbitmq-ssl:/etc/rabbitmq/ssl:rw
     privileged: true
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.privileged-unifi-os-server-rtr.entrypoints=https"
+      - "traefik.http.routers.privileged-unifi-os-server-rtr.rule=Host(`privileged-unifi-os-server.${DOMAIN}`)"
+      - "traefik.http.routers.privileged-unifi-os-server-rtr.tls=true"
+      - "traefik.http.routers.privileged-unifi-os-server-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.privileged-unifi-os-server-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.privileged-unifi-os-server-rtr.service=privileged-unifi-os-server-svc"
+      - "traefik.http.services.privileged-unifi-os-server-svc.loadbalancer.server.port=443"
 networks:
   proxy:
     driver: bridge

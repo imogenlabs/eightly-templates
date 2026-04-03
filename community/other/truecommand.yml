@@ -15,6 +15,16 @@ services:
       - proxy
     volumes:
       - /opt/appdata/truecommand/data:/data:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.truecommand-rtr.entrypoints=https"
+      - "traefik.http.routers.truecommand-rtr.rule=Host(`truecommand.${DOMAIN}`)"
+      - "traefik.http.routers.truecommand-rtr.tls=true"
+      - "traefik.http.routers.truecommand-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.truecommand-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.truecommand-rtr.service=truecommand-svc"
+      - "traefik.http.services.truecommand-svc.loadbalancer.server.port=80"
 networks:
   proxy:
     driver: bridge

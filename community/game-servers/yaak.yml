@@ -17,6 +17,16 @@ services:
       - proxy
     volumes:
       - /opt/appdata/yaak/config:/config:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.yaak-rtr.entrypoints=https"
+      - "traefik.http.routers.yaak-rtr.rule=Host(`yaak.${DOMAIN}`)"
+      - "traefik.http.routers.yaak-rtr.tls=true"
+      - "traefik.http.routers.yaak-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.yaak-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.yaak-rtr.service=yaak-svc"
+      - "traefik.http.services.yaak-svc.loadbalancer.server.port=3000"
 networks:
   proxy:
     driver: bridge

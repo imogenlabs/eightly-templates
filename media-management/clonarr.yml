@@ -15,6 +15,16 @@ services:
       - proxy
     volumes:
       - /opt/appdata/clonarr:/config:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.clonarr-rtr.entrypoints=https"
+      - "traefik.http.routers.clonarr-rtr.rule=Host(`clonarr.${DOMAIN}`)"
+      - "traefik.http.routers.clonarr-rtr.tls=true"
+      - "traefik.http.routers.clonarr-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.clonarr-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.clonarr-rtr.service=clonarr-svc"
+      - "traefik.http.services.clonarr-svc.loadbalancer.server.port=6060"
 networks:
   proxy:
     driver: bridge

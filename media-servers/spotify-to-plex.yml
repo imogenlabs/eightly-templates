@@ -15,6 +15,16 @@ services:
       - proxy
     volumes:
       - /opt/appdata/spotify-to-plex/app/config:/app/config:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.spotify-to-plex-rtr.entrypoints=https"
+      - "traefik.http.routers.spotify-to-plex-rtr.rule=Host(`spotify-to-plex.${DOMAIN}`)"
+      - "traefik.http.routers.spotify-to-plex-rtr.tls=true"
+      - "traefik.http.routers.spotify-to-plex-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.spotify-to-plex-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.spotify-to-plex-rtr.service=spotify-to-plex-svc"
+      - "traefik.http.services.spotify-to-plex-svc.loadbalancer.server.port=9030"
 networks:
   proxy:
     driver: bridge

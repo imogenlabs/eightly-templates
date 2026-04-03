@@ -15,6 +15,16 @@ services:
       - proxy
     volumes:
       - /opt/appdata/alexa_subwatch/config:/config:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.alexa-subwatch-rtr.entrypoints=https"
+      - "traefik.http.routers.alexa-subwatch-rtr.rule=Host(`alexa-subwatch.${DOMAIN}`)"
+      - "traefik.http.routers.alexa-subwatch-rtr.tls=true"
+      - "traefik.http.routers.alexa-subwatch-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.alexa-subwatch-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.alexa-subwatch-rtr.service=alexa-subwatch-svc"
+      - "traefik.http.services.alexa-subwatch-svc.loadbalancer.server.port=5000"
 networks:
   proxy:
     driver: bridge

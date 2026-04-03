@@ -18,6 +18,16 @@ services:
       - /opt/appdata/xteve-vpn/config:/config:rw
       - /opt/appdata/xteve-vpn/tmp/xteve:/tmp/xteve:rw
     privileged: true
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.xteve-vpn-rtr.entrypoints=https"
+      - "traefik.http.routers.xteve-vpn-rtr.rule=Host(`xteve-vpn.${DOMAIN}`)"
+      - "traefik.http.routers.xteve-vpn-rtr.tls=true"
+      - "traefik.http.routers.xteve-vpn-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.xteve-vpn-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.xteve-vpn-rtr.service=xteve-vpn-svc"
+      - "traefik.http.services.xteve-vpn-svc.loadbalancer.server.port=34400"
 networks:
   proxy:
     driver: bridge

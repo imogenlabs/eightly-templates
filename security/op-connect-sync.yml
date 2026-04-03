@@ -16,6 +16,16 @@ services:
     volumes:
       - /opt/appdata/op-connect-sync/home/opuser/.op/data:/home/opuser/.op/data:rw
       - /opt/appdata/op-connect-sync/home/opuser/.op/1password-credentials.json:/home/opuser/.op/1password-credentials.json:ro
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.op-connect-sync-rtr.entrypoints=https"
+      - "traefik.http.routers.op-connect-sync-rtr.rule=Host(`op-connect-sync.${DOMAIN}`)"
+      - "traefik.http.routers.op-connect-sync-rtr.tls=true"
+      - "traefik.http.routers.op-connect-sync-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.op-connect-sync-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.op-connect-sync-rtr.service=op-connect-sync-svc"
+      - "traefik.http.services.op-connect-sync-svc.loadbalancer.server.port=8080"
 networks:
   proxy:
     driver: bridge

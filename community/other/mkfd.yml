@@ -15,6 +15,16 @@ services:
       - proxy
     volumes:
       - /opt/appdata/mkfd/feeds:/public/feeds:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.mkfd-rtr.entrypoints=https"
+      - "traefik.http.routers.mkfd-rtr.rule=Host(`mkfd.${DOMAIN}`)"
+      - "traefik.http.routers.mkfd-rtr.tls=true"
+      - "traefik.http.routers.mkfd-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.mkfd-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.mkfd-rtr.service=mkfd-svc"
+      - "traefik.http.services.mkfd-svc.loadbalancer.server.port=5000"
 networks:
   proxy:
     driver: bridge

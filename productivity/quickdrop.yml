@@ -17,6 +17,16 @@ services:
       - /opt/appdata/quickdrop/app/db:/app/db:rw
       - /opt/appdata/quickdrop/app/log:/app/log:rw
       - /opt/appdata/quickdrop/files:/files:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.quickdrop-rtr.entrypoints=https"
+      - "traefik.http.routers.quickdrop-rtr.rule=Host(`quickdrop.${DOMAIN}`)"
+      - "traefik.http.routers.quickdrop-rtr.tls=true"
+      - "traefik.http.routers.quickdrop-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.quickdrop-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.quickdrop-rtr.service=quickdrop-svc"
+      - "traefik.http.services.quickdrop-svc.loadbalancer.server.port=8080"
 networks:
   proxy:
     driver: bridge

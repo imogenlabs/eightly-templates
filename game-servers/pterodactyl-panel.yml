@@ -25,6 +25,16 @@ services:
       - /opt/appdata/pteropanel/var:/app/var:rw
       - /opt/appdata/pterodactyl-panel/app/nginx/http.d/:/app/nginx/http.d/:rw
       - /opt/appdata/pteropanel/logs:/app/storage/logs:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.pterodactyl-panel-rtr.entrypoints=https"
+      - "traefik.http.routers.pterodactyl-panel-rtr.rule=Host(`pterodactyl-panel.${DOMAIN}`)"
+      - "traefik.http.routers.pterodactyl-panel-rtr.tls=true"
+      - "traefik.http.routers.pterodactyl-panel-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.pterodactyl-panel-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.pterodactyl-panel-rtr.service=pterodactyl-panel-svc"
+      - "traefik.http.services.pterodactyl-panel-svc.loadbalancer.server.port=80"
 networks:
   proxy:
     driver: bridge

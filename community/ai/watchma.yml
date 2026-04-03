@@ -19,6 +19,16 @@ services:
       - proxy
     volumes:
       - /opt/appdata/watchma/data:/data:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.watchma-rtr.entrypoints=https"
+      - "traefik.http.routers.watchma-rtr.rule=Host(`watchma.${DOMAIN}`)"
+      - "traefik.http.routers.watchma-rtr.tls=true"
+      - "traefik.http.routers.watchma-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.watchma-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.watchma-rtr.service=watchma-svc"
+      - "traefik.http.services.watchma-svc.loadbalancer.server.port=58008"
 networks:
   proxy:
     driver: bridge

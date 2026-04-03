@@ -17,6 +17,16 @@ services:
       - proxy
     volumes:
       - /opt/appdata/openttd/serverdata/serverfiles:/serverdata/serverfiles:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.openttd-rtr.entrypoints=https"
+      - "traefik.http.routers.openttd-rtr.rule=Host(`openttd.${DOMAIN}`)"
+      - "traefik.http.routers.openttd-rtr.tls=true"
+      - "traefik.http.routers.openttd-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.openttd-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.openttd-rtr.service=openttd-svc"
+      - "traefik.http.services.openttd-svc.loadbalancer.server.port=3979"
 networks:
   proxy:
     driver: bridge

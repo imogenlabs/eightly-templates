@@ -15,6 +15,16 @@ services:
       - proxy
     volumes:
       - /opt/appdata/kiwix-serve/data:/data:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.kiwix-serve-rtr.entrypoints=https"
+      - "traefik.http.routers.kiwix-serve-rtr.rule=Host(`kiwix-serve.${DOMAIN}`)"
+      - "traefik.http.routers.kiwix-serve-rtr.tls=true"
+      - "traefik.http.routers.kiwix-serve-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.kiwix-serve-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.kiwix-serve-rtr.service=kiwix-serve-svc"
+      - "traefik.http.services.kiwix-serve-svc.loadbalancer.server.port=8080"
 networks:
   proxy:
     driver: bridge

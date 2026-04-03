@@ -36,6 +36,16 @@ services:
       - /opt/appdata/slskd:/config:rw
       - /mnt/user:/media:rw
       - /opt/appdata/binhex-slskd/data:/data:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.binhex-slskd-rtr.entrypoints=https"
+      - "traefik.http.routers.binhex-slskd-rtr.rule=Host(`binhex-slskd.${DOMAIN}`)"
+      - "traefik.http.routers.binhex-slskd-rtr.tls=true"
+      - "traefik.http.routers.binhex-slskd-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.binhex-slskd-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.binhex-slskd-rtr.service=binhex-slskd-svc"
+      - "traefik.http.services.binhex-slskd-svc.loadbalancer.server.port=8980"
 networks:
   proxy:
     driver: bridge

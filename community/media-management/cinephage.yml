@@ -12,3 +12,19 @@ services:
       - TZ=${TZ}
     volumes:
       - ${APPFOLDER}/cinephage:/config
+    networks:
+      - proxy
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.cinephage-rtr.entrypoints=https"
+      - "traefik.http.routers.cinephage-rtr.rule=Host(`cinephage.${DOMAIN}`)"
+      - "traefik.http.routers.cinephage-rtr.tls=true"
+      - "traefik.http.routers.cinephage-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.cinephage-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.cinephage-rtr.service=cinephage-svc"
+      - "traefik.http.services.cinephage-svc.loadbalancer.server.port=3000"
+networks:
+  proxy:
+    driver: bridge
+    external: true

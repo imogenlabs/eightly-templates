@@ -16,6 +16,16 @@ services:
       - proxy
     volumes:
       - /opt/appdata/postfix-relay/var/spool/postfix:/var/spool/postfix:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.postfix-relay-rtr.entrypoints=https"
+      - "traefik.http.routers.postfix-relay-rtr.rule=Host(`postfix-relay.${DOMAIN}`)"
+      - "traefik.http.routers.postfix-relay-rtr.tls=true"
+      - "traefik.http.routers.postfix-relay-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.postfix-relay-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.postfix-relay-rtr.service=postfix-relay-svc"
+      - "traefik.http.services.postfix-relay-svc.loadbalancer.server.port=25"
 networks:
   proxy:
     driver: bridge

@@ -17,6 +17,16 @@ services:
       - proxy
     volumes:
       - /opt/appdata/rustic-waters-ii/:/data:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.rustic-waters-ii-rtr.entrypoints=https"
+      - "traefik.http.routers.rustic-waters-ii-rtr.rule=Host(`rustic-waters-ii.${DOMAIN}`)"
+      - "traefik.http.routers.rustic-waters-ii-rtr.tls=true"
+      - "traefik.http.routers.rustic-waters-ii-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.rustic-waters-ii-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.rustic-waters-ii-rtr.service=rustic-waters-ii-svc"
+      - "traefik.http.services.rustic-waters-ii-svc.loadbalancer.server.port=25565"
 networks:
   proxy:
     driver: bridge

@@ -17,6 +17,16 @@ services:
       - proxy
     volumes:
       - /mnt/archive/websites/:/root/websites:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.httrack-rtr.entrypoints=https"
+      - "traefik.http.routers.httrack-rtr.rule=Host(`httrack.${DOMAIN}`)"
+      - "traefik.http.routers.httrack-rtr.tls=true"
+      - "traefik.http.routers.httrack-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.httrack-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.httrack-rtr.service=httrack-svc"
+      - "traefik.http.services.httrack-svc.loadbalancer.server.port=5800"
 networks:
   proxy:
     driver: bridge

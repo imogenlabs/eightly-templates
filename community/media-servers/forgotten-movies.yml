@@ -30,6 +30,16 @@ services:
       - proxy
     volumes:
       - /opt/appdata/forgotten_movies/data:/app/data:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.forgotten-movies-rtr.entrypoints=https"
+      - "traefik.http.routers.forgotten-movies-rtr.rule=Host(`forgotten-movies.${DOMAIN}`)"
+      - "traefik.http.routers.forgotten-movies-rtr.tls=true"
+      - "traefik.http.routers.forgotten-movies-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.forgotten-movies-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.forgotten-movies-rtr.service=forgotten-movies-svc"
+      - "traefik.http.services.forgotten-movies-svc.loadbalancer.server.port=8741"
 networks:
   proxy:
     driver: bridge

@@ -27,6 +27,16 @@ services:
       - proxy
     volumes:
       - /opt/appdata/healarr/config:/config:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.healarr-rtr.entrypoints=https"
+      - "traefik.http.routers.healarr-rtr.rule=Host(`healarr.${DOMAIN}`)"
+      - "traefik.http.routers.healarr-rtr.tls=true"
+      - "traefik.http.routers.healarr-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.healarr-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.healarr-rtr.service=healarr-svc"
+      - "traefik.http.services.healarr-svc.loadbalancer.server.port=3090"
 networks:
   proxy:
     driver: bridge

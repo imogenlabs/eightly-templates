@@ -17,6 +17,16 @@ services:
       - proxy
     volumes:
       - /opt/appdata/calligra/config:/config:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.calligra-rtr.entrypoints=https"
+      - "traefik.http.routers.calligra-rtr.rule=Host(`calligra.${DOMAIN}`)"
+      - "traefik.http.routers.calligra-rtr.tls=true"
+      - "traefik.http.routers.calligra-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.calligra-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.calligra-rtr.service=calligra-svc"
+      - "traefik.http.services.calligra-svc.loadbalancer.server.port=3000"
 networks:
   proxy:
     driver: bridge

@@ -17,6 +17,16 @@ services:
       - proxy
     volumes:
       - /opt/appdata/everything-presence-zone-configurator:/config/everything-presence-zone-configurator:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.everything-presence-mmwave-configurator-rtr.entrypoints=https"
+      - "traefik.http.routers.everything-presence-mmwave-configurator-rtr.rule=Host(`everything-presence-mmwave-configurator.${DOMAIN}`)"
+      - "traefik.http.routers.everything-presence-mmwave-configurator-rtr.tls=true"
+      - "traefik.http.routers.everything-presence-mmwave-configurator-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.everything-presence-mmwave-configurator-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.everything-presence-mmwave-configurator-rtr.service=everything-presence-mmwave-configurator-svc"
+      - "traefik.http.services.everything-presence-mmwave-configurator-svc.loadbalancer.server.port=42069"
 networks:
   proxy:
     driver: bridge

@@ -16,6 +16,16 @@ services:
     volumes:
       - /mnt/media/sheetmusic:/library:rw
       - /opt/appdata/notenregal:/data:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.notenregal-rtr.entrypoints=https"
+      - "traefik.http.routers.notenregal-rtr.rule=Host(`notenregal.${DOMAIN}`)"
+      - "traefik.http.routers.notenregal-rtr.tls=true"
+      - "traefik.http.routers.notenregal-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.notenregal-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.notenregal-rtr.service=notenregal-svc"
+      - "traefik.http.services.notenregal-svc.loadbalancer.server.port=3001"
 networks:
   proxy:
     driver: bridge

@@ -16,6 +16,16 @@ services:
       - proxy
     volumes:
       - /opt/appdata/always-bring-a-gift:/app/storage:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.alwaysbringagift-rtr.entrypoints=https"
+      - "traefik.http.routers.alwaysbringagift-rtr.rule=Host(`alwaysbringagift.${DOMAIN}`)"
+      - "traefik.http.routers.alwaysbringagift-rtr.tls=true"
+      - "traefik.http.routers.alwaysbringagift-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.alwaysbringagift-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.alwaysbringagift-rtr.service=alwaysbringagift-svc"
+      - "traefik.http.services.alwaysbringagift-svc.loadbalancer.server.port=8000"
 networks:
   proxy:
     driver: bridge

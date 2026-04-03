@@ -26,6 +26,16 @@ services:
     volumes:
       - /opt/appdata/itzg-minecraft-server/data:/data:rw
       - /opt/appdata/itzg-minecraft-server/downloads:/downloads:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.itzg-minecraft-server-rtr.entrypoints=https"
+      - "traefik.http.routers.itzg-minecraft-server-rtr.rule=Host(`itzg-minecraft-server.${DOMAIN}`)"
+      - "traefik.http.routers.itzg-minecraft-server-rtr.tls=true"
+      - "traefik.http.routers.itzg-minecraft-server-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.itzg-minecraft-server-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.itzg-minecraft-server-rtr.service=itzg-minecraft-server-svc"
+      - "traefik.http.services.itzg-minecraft-server-svc.loadbalancer.server.port=25565"
 networks:
   proxy:
     driver: bridge

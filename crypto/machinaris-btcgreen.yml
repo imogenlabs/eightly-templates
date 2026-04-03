@@ -24,6 +24,16 @@ services:
       - /opt/appdata/machinaris/mnemonic.txt:/root/.chia/mnemonic.txt:ro
       - /opt/appdata/machinaris-btcgreen/plots1:/plots1:rw
       - /opt/appdata/machinaris-btcgreen/plotting:/plotting:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.machinaris-btcgreen-rtr.entrypoints=https"
+      - "traefik.http.routers.machinaris-btcgreen-rtr.rule=Host(`machinaris-btcgreen.${DOMAIN}`)"
+      - "traefik.http.routers.machinaris-btcgreen-rtr.tls=true"
+      - "traefik.http.routers.machinaris-btcgreen-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.machinaris-btcgreen-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.machinaris-btcgreen-rtr.service=machinaris-btcgreen-svc"
+      - "traefik.http.services.machinaris-btcgreen-svc.loadbalancer.server.port=8938"
 networks:
   proxy:
     driver: bridge

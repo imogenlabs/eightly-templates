@@ -29,6 +29,16 @@ services:
     volumes:
       - /opt/appdata/vikunja:/app/vikunja/files:rw
       - /opt/appdata/vikunja/config:/etc/vikunja:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.vikunja-rtr.entrypoints=https"
+      - "traefik.http.routers.vikunja-rtr.rule=Host(`vikunja.${DOMAIN}`)"
+      - "traefik.http.routers.vikunja-rtr.tls=true"
+      - "traefik.http.routers.vikunja-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.vikunja-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.vikunja-rtr.service=vikunja-svc"
+      - "traefik.http.services.vikunja-svc.loadbalancer.server.port=3456"
 networks:
   proxy:
     driver: bridge

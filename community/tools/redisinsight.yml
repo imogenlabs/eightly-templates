@@ -15,6 +15,16 @@ services:
       - proxy
     volumes:
       - /opt/appdata/redisinsight/data:/data:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.redisinsight-rtr.entrypoints=https"
+      - "traefik.http.routers.redisinsight-rtr.rule=Host(`redisinsight.${DOMAIN}`)"
+      - "traefik.http.routers.redisinsight-rtr.tls=true"
+      - "traefik.http.routers.redisinsight-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.redisinsight-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.redisinsight-rtr.service=redisinsight-svc"
+      - "traefik.http.services.redisinsight-svc.loadbalancer.server.port=5540"
 networks:
   proxy:
     driver: bridge

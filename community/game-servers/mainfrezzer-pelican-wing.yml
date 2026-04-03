@@ -19,6 +19,16 @@ services:
       - /opt/appdata/mainfrezzer-pelican-wing/etc/pelican:/etc/pelican:rw
       - /opt/appdata/mainfrezzer-pelican-wing/tmp/pelican/:/tmp/pelican/:rw
       - /opt/appdata/mainfrezzer-pelican-wing/mnt/user/appdata/pelican-wing/data:/mnt/user/appdata/pelican-wing/data:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.mainfrezzer-pelican-wing-rtr.entrypoints=https"
+      - "traefik.http.routers.mainfrezzer-pelican-wing-rtr.rule=Host(`mainfrezzer-pelican-wing.${DOMAIN}`)"
+      - "traefik.http.routers.mainfrezzer-pelican-wing-rtr.tls=true"
+      - "traefik.http.routers.mainfrezzer-pelican-wing-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.mainfrezzer-pelican-wing-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.mainfrezzer-pelican-wing-rtr.service=mainfrezzer-pelican-wing-svc"
+      - "traefik.http.services.mainfrezzer-pelican-wing-svc.loadbalancer.server.port=8080"
 networks:
   proxy:
     driver: bridge

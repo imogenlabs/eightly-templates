@@ -16,6 +16,16 @@ services:
       - proxy
     volumes:
       - /opt/appdata/terraria/serverdata/serverfiles:/serverdata/serverfiles:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.terraria-rtr.entrypoints=https"
+      - "traefik.http.routers.terraria-rtr.rule=Host(`terraria.${DOMAIN}`)"
+      - "traefik.http.routers.terraria-rtr.tls=true"
+      - "traefik.http.routers.terraria-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.terraria-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.terraria-rtr.service=terraria-svc"
+      - "traefik.http.services.terraria-svc.loadbalancer.server.port=7777"
 networks:
   proxy:
     driver: bridge

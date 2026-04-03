@@ -17,6 +17,16 @@ services:
     volumes:
       - /opt/appdata/quakelive/serverdata/steamcmd:/serverdata/steamcmd:rw
       - /opt/appdata/quakelive/serverdata/serverfiles:/serverdata/serverfiles:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.quakelive-rtr.entrypoints=https"
+      - "traefik.http.routers.quakelive-rtr.rule=Host(`quakelive.${DOMAIN}`)"
+      - "traefik.http.routers.quakelive-rtr.tls=true"
+      - "traefik.http.routers.quakelive-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.quakelive-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.quakelive-rtr.service=quakelive-svc"
+      - "traefik.http.services.quakelive-svc.loadbalancer.server.port=27960"
 networks:
   proxy:
     driver: bridge

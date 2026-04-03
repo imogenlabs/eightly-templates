@@ -23,6 +23,16 @@ services:
     volumes:
       - /opt/appdata/pycharm:/config:rw
       - /opt/appdata/binhex-pycharm/data:/data:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.binhex-pycharm-rtr.entrypoints=https"
+      - "traefik.http.routers.binhex-pycharm-rtr.rule=Host(`binhex-pycharm.${DOMAIN}`)"
+      - "traefik.http.routers.binhex-pycharm-rtr.tls=true"
+      - "traefik.http.routers.binhex-pycharm-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.binhex-pycharm-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.binhex-pycharm-rtr.service=binhex-pycharm-svc"
+      - "traefik.http.services.binhex-pycharm-svc.loadbalancer.server.port=5900"
 networks:
   proxy:
     driver: bridge

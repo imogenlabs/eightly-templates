@@ -17,6 +17,16 @@ services:
       - proxy
     volumes:
       - /opt/appdata/weixin/config:/config:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.weixin-rtr.entrypoints=https"
+      - "traefik.http.routers.weixin-rtr.rule=Host(`weixin.${DOMAIN}`)"
+      - "traefik.http.routers.weixin-rtr.tls=true"
+      - "traefik.http.routers.weixin-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.weixin-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.weixin-rtr.service=weixin-svc"
+      - "traefik.http.services.weixin-svc.loadbalancer.server.port=3000"
 networks:
   proxy:
     driver: bridge

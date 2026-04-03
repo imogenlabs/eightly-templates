@@ -13,6 +13,16 @@ services:
       - 8028:8000/tcp
     networks:
       - proxy
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.prometheus-immich-exporter-rtr.entrypoints=https"
+      - "traefik.http.routers.prometheus-immich-exporter-rtr.rule=Host(`prometheus-immich-exporter.${DOMAIN}`)"
+      - "traefik.http.routers.prometheus-immich-exporter-rtr.tls=true"
+      - "traefik.http.routers.prometheus-immich-exporter-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.prometheus-immich-exporter-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.prometheus-immich-exporter-rtr.service=prometheus-immich-exporter-svc"
+      - "traefik.http.services.prometheus-immich-exporter-svc.loadbalancer.server.port=8000"
 networks:
   proxy:
     driver: bridge

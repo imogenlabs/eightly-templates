@@ -16,6 +16,16 @@ services:
       - proxy
     volumes:
       - /mnt/groestlcoin/:/root/.groestlcoin/:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.groestlcoind-rtr.entrypoints=https"
+      - "traefik.http.routers.groestlcoind-rtr.rule=Host(`groestlcoind.${DOMAIN}`)"
+      - "traefik.http.routers.groestlcoind-rtr.tls=true"
+      - "traefik.http.routers.groestlcoind-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.groestlcoind-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.groestlcoind-rtr.service=groestlcoind-svc"
+      - "traefik.http.services.groestlcoind-svc.loadbalancer.server.port=1331"
 networks:
   proxy:
     driver: bridge

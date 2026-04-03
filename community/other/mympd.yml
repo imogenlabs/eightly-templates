@@ -22,6 +22,16 @@ services:
       - /opt/appdata/mympd/cache:/var/cache/mympd:rw
       - /opt/appdata/mympd/var/lib/mpd/music:/var/lib/mpd/music:ro
       - /opt/appdata/mympd/var/lib/mpd/playlists:/var/lib/mpd/playlists:ro
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.mympd-rtr.entrypoints=https"
+      - "traefik.http.routers.mympd-rtr.rule=Host(`mympd.${DOMAIN}`)"
+      - "traefik.http.routers.mympd-rtr.tls=true"
+      - "traefik.http.routers.mympd-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.mympd-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.mympd-rtr.service=mympd-svc"
+      - "traefik.http.services.mympd-svc.loadbalancer.server.port=8080"
 networks:
   proxy:
     driver: bridge

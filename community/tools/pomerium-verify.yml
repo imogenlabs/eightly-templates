@@ -13,6 +13,16 @@ services:
       - 8800:8000/tcp
     networks:
       - proxy
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.pomerium-verify-rtr.entrypoints=https"
+      - "traefik.http.routers.pomerium-verify-rtr.rule=Host(`pomerium-verify.${DOMAIN}`)"
+      - "traefik.http.routers.pomerium-verify-rtr.tls=true"
+      - "traefik.http.routers.pomerium-verify-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.pomerium-verify-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.pomerium-verify-rtr.service=pomerium-verify-svc"
+      - "traefik.http.services.pomerium-verify-svc.loadbalancer.server.port=8000"
 networks:
   proxy:
     driver: bridge

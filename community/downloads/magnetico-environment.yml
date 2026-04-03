@@ -23,6 +23,16 @@ services:
       - proxy
     volumes:
       - /opt/appdata/magnetico:/root/.local/share/magneticod:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.magnetico-environment-rtr.entrypoints=https"
+      - "traefik.http.routers.magnetico-environment-rtr.rule=Host(`magnetico-environment.${DOMAIN}`)"
+      - "traefik.http.routers.magnetico-environment-rtr.tls=true"
+      - "traefik.http.routers.magnetico-environment-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.magnetico-environment-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.magnetico-environment-rtr.service=magnetico-environment-svc"
+      - "traefik.http.services.magnetico-environment-svc.loadbalancer.server.port=8080"
 networks:
   proxy:
     driver: bridge

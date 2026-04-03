@@ -13,6 +13,16 @@ services:
       - 80:80/tcp
     networks:
       - proxy
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.storedown-rtr.entrypoints=https"
+      - "traefik.http.routers.storedown-rtr.rule=Host(`storedown.${DOMAIN}`)"
+      - "traefik.http.routers.storedown-rtr.tls=true"
+      - "traefik.http.routers.storedown-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.storedown-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.storedown-rtr.service=storedown-svc"
+      - "traefik.http.services.storedown-svc.loadbalancer.server.port=80"
 networks:
   proxy:
     driver: bridge

@@ -18,6 +18,16 @@ services:
       - proxy
     volumes:
       - /opt/appdata/ftbunstable120/:/data:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.ftb-unstable-1-20-forge-rtr.entrypoints=https"
+      - "traefik.http.routers.ftb-unstable-1-20-forge-rtr.rule=Host(`ftb-unstable-1-20-forge.${DOMAIN}`)"
+      - "traefik.http.routers.ftb-unstable-1-20-forge-rtr.tls=true"
+      - "traefik.http.routers.ftb-unstable-1-20-forge-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.ftb-unstable-1-20-forge-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.ftb-unstable-1-20-forge-rtr.service=ftb-unstable-1-20-forge-svc"
+      - "traefik.http.services.ftb-unstable-1-20-forge-svc.loadbalancer.server.port=25565"
 networks:
   proxy:
     driver: bridge

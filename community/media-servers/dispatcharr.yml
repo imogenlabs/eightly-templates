@@ -15,6 +15,16 @@ services:
       - proxy
     volumes:
       - /opt/appdata/dispatcharr/data:/data:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.dispatcharr-rtr.entrypoints=https"
+      - "traefik.http.routers.dispatcharr-rtr.rule=Host(`dispatcharr.${DOMAIN}`)"
+      - "traefik.http.routers.dispatcharr-rtr.tls=true"
+      - "traefik.http.routers.dispatcharr-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.dispatcharr-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.dispatcharr-rtr.service=dispatcharr-svc"
+      - "traefik.http.services.dispatcharr-svc.loadbalancer.server.port=9191"
 networks:
   proxy:
     driver: bridge

@@ -16,6 +16,16 @@ services:
     volumes:
       - /opt/appdata/shoko/mnt/anime:/mnt/anime:rw
       - /opt/appdata/shoko/config:/home/shoko/.shoko:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.shoko-rtr.entrypoints=https"
+      - "traefik.http.routers.shoko-rtr.rule=Host(`shoko.${DOMAIN}`)"
+      - "traefik.http.routers.shoko-rtr.tls=true"
+      - "traefik.http.routers.shoko-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.shoko-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.shoko-rtr.service=shoko-svc"
+      - "traefik.http.services.shoko-svc.loadbalancer.server.port=8111"
 networks:
   proxy:
     driver: bridge

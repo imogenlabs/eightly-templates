@@ -16,6 +16,16 @@ services:
     volumes:
       - /opt/appdata/metabase/data:/metabase-data:rw
       - /opt/appdata/metabase/plugins:/plugins:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.metabase-rtr.entrypoints=https"
+      - "traefik.http.routers.metabase-rtr.rule=Host(`metabase.${DOMAIN}`)"
+      - "traefik.http.routers.metabase-rtr.tls=true"
+      - "traefik.http.routers.metabase-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.metabase-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.metabase-rtr.service=metabase-svc"
+      - "traefik.http.services.metabase-svc.loadbalancer.server.port=3000"
 networks:
   proxy:
     driver: bridge

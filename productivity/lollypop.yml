@@ -17,6 +17,16 @@ services:
       - proxy
     volumes:
       - /opt/appdata/lollypop/config:/config:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.lollypop-rtr.entrypoints=https"
+      - "traefik.http.routers.lollypop-rtr.rule=Host(`lollypop.${DOMAIN}`)"
+      - "traefik.http.routers.lollypop-rtr.tls=true"
+      - "traefik.http.routers.lollypop-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.lollypop-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.lollypop-rtr.service=lollypop-svc"
+      - "traefik.http.services.lollypop-svc.loadbalancer.server.port=3000"
 networks:
   proxy:
     driver: bridge

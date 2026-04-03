@@ -37,6 +37,16 @@ services:
     volumes:
       - /opt/appdata/tinymediamanager:/config:rw
       - /mnt/user:/storage:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.tinymediamanager-rtr.entrypoints=https"
+      - "traefik.http.routers.tinymediamanager-rtr.rule=Host(`tinymediamanager.${DOMAIN}`)"
+      - "traefik.http.routers.tinymediamanager-rtr.tls=true"
+      - "traefik.http.routers.tinymediamanager-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.tinymediamanager-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.tinymediamanager-rtr.service=tinymediamanager-svc"
+      - "traefik.http.services.tinymediamanager-svc.loadbalancer.server.port=5800"
 networks:
   proxy:
     driver: bridge

@@ -30,6 +30,16 @@ services:
       - proxy
     volumes:
       - /opt/appdata/immich_kiosk/config.yaml:/config.yaml:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.immich-kiosk-rtr.entrypoints=https"
+      - "traefik.http.routers.immich-kiosk-rtr.rule=Host(`immich-kiosk.${DOMAIN}`)"
+      - "traefik.http.routers.immich-kiosk-rtr.tls=true"
+      - "traefik.http.routers.immich-kiosk-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.immich-kiosk-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.immich-kiosk-rtr.service=immich-kiosk-svc"
+      - "traefik.http.services.immich-kiosk-svc.loadbalancer.server.port=3000"
 networks:
   proxy:
     driver: bridge

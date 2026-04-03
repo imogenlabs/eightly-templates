@@ -25,6 +25,16 @@ services:
     volumes:
       - /mnt/:/drive_d/:rw
       - /mnt/cache/appdata/backblaze_personal_backup/:/config:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.backblaze-personal-backup-rtr.entrypoints=https"
+      - "traefik.http.routers.backblaze-personal-backup-rtr.rule=Host(`backblaze-personal-backup.${DOMAIN}`)"
+      - "traefik.http.routers.backblaze-personal-backup-rtr.tls=true"
+      - "traefik.http.routers.backblaze-personal-backup-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.backblaze-personal-backup-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.backblaze-personal-backup-rtr.service=backblaze-personal-backup-svc"
+      - "traefik.http.services.backblaze-personal-backup-svc.loadbalancer.server.port=5800"
 networks:
   proxy:
     driver: bridge

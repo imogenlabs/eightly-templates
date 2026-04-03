@@ -14,3 +14,19 @@ services:
       - TZ=${TZ}
     volumes:
       - ${APPFOLDER}/gmail-cleaner:/config
+    networks:
+      - proxy
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.gmail-cleaner-rtr.entrypoints=https"
+      - "traefik.http.routers.gmail-cleaner-rtr.rule=Host(`gmail-cleaner.${DOMAIN}`)"
+      - "traefik.http.routers.gmail-cleaner-rtr.tls=true"
+      - "traefik.http.routers.gmail-cleaner-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.gmail-cleaner-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.gmail-cleaner-rtr.service=gmail-cleaner-svc"
+      - "traefik.http.services.gmail-cleaner-svc.loadbalancer.server.port=8766"
+networks:
+  proxy:
+    driver: bridge
+    external: true

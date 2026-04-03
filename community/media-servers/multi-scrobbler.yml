@@ -15,6 +15,16 @@ services:
       - proxy
     volumes:
       - /opt/appdata/multi-scrobbler/config:/config:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.multi-scrobbler-rtr.entrypoints=https"
+      - "traefik.http.routers.multi-scrobbler-rtr.rule=Host(`multi-scrobbler.${DOMAIN}`)"
+      - "traefik.http.routers.multi-scrobbler-rtr.tls=true"
+      - "traefik.http.routers.multi-scrobbler-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.multi-scrobbler-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.multi-scrobbler-rtr.service=multi-scrobbler-svc"
+      - "traefik.http.services.multi-scrobbler-svc.loadbalancer.server.port=9078"
 networks:
   proxy:
     driver: bridge

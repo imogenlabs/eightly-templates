@@ -13,6 +13,16 @@ services:
       - 6379:6379/tcp
     networks:
       - proxy
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.valkey-rtr.entrypoints=https"
+      - "traefik.http.routers.valkey-rtr.rule=Host(`valkey.${DOMAIN}`)"
+      - "traefik.http.routers.valkey-rtr.tls=true"
+      - "traefik.http.routers.valkey-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.valkey-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.valkey-rtr.service=valkey-svc"
+      - "traefik.http.services.valkey-svc.loadbalancer.server.port=6379"
 networks:
   proxy:
     driver: bridge

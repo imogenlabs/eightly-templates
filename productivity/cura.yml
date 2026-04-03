@@ -17,6 +17,16 @@ services:
       - proxy
     volumes:
       - /opt/appdata/cura/config:/config:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.cura-rtr.entrypoints=https"
+      - "traefik.http.routers.cura-rtr.rule=Host(`cura.${DOMAIN}`)"
+      - "traefik.http.routers.cura-rtr.tls=true"
+      - "traefik.http.routers.cura-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.cura-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.cura-rtr.service=cura-svc"
+      - "traefik.http.services.cura-svc.loadbalancer.server.port=3000"
 networks:
   proxy:
     driver: bridge

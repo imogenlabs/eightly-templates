@@ -17,6 +17,16 @@ services:
       - 52002:52002/tcp
     networks:
       - proxy
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.superstreamer-stitcher-rtr.entrypoints=https"
+      - "traefik.http.routers.superstreamer-stitcher-rtr.rule=Host(`superstreamer-stitcher.${DOMAIN}`)"
+      - "traefik.http.routers.superstreamer-stitcher-rtr.tls=true"
+      - "traefik.http.routers.superstreamer-stitcher-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.superstreamer-stitcher-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.superstreamer-stitcher-rtr.service=superstreamer-stitcher-svc"
+      - "traefik.http.services.superstreamer-stitcher-svc.loadbalancer.server.port=52002"
 networks:
   proxy:
     driver: bridge

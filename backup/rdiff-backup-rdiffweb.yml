@@ -22,6 +22,16 @@ services:
       - /opt/appdata/rdiff-backup/:/app:rw
       - /opt/appdata/rdiff-backup-rdiffweb/backups:/backups:rw
       - /opt/appdata/rdiff-backup-rdiffweb/source:/source:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.rdiff-backup-rdiffweb-rtr.entrypoints=https"
+      - "traefik.http.routers.rdiff-backup-rdiffweb-rtr.rule=Host(`rdiff-backup-rdiffweb.${DOMAIN}`)"
+      - "traefik.http.routers.rdiff-backup-rdiffweb-rtr.tls=true"
+      - "traefik.http.routers.rdiff-backup-rdiffweb-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.rdiff-backup-rdiffweb-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.rdiff-backup-rdiffweb-rtr.service=rdiff-backup-rdiffweb-svc"
+      - "traefik.http.services.rdiff-backup-rdiffweb-svc.loadbalancer.server.port=8080"
 networks:
   proxy:
     driver: bridge

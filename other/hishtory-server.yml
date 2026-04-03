@@ -16,6 +16,16 @@ services:
       - 8080:8080/tcp
     networks:
       - proxy
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.hishtory-server-rtr.entrypoints=https"
+      - "traefik.http.routers.hishtory-server-rtr.rule=Host(`hishtory-server.${DOMAIN}`)"
+      - "traefik.http.routers.hishtory-server-rtr.tls=true"
+      - "traefik.http.routers.hishtory-server-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.hishtory-server-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.hishtory-server-rtr.service=hishtory-server-svc"
+      - "traefik.http.services.hishtory-server-svc.loadbalancer.server.port=8080"
 networks:
   proxy:
     driver: bridge

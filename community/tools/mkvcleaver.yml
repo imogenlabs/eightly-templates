@@ -37,6 +37,16 @@ services:
     volumes:
       - /opt/appdata/mkvcleaver:/config:rw
       - /mnt/user:/storage:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.mkvcleaver-rtr.entrypoints=https"
+      - "traefik.http.routers.mkvcleaver-rtr.rule=Host(`mkvcleaver.${DOMAIN}`)"
+      - "traefik.http.routers.mkvcleaver-rtr.tls=true"
+      - "traefik.http.routers.mkvcleaver-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.mkvcleaver-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.mkvcleaver-rtr.service=mkvcleaver-svc"
+      - "traefik.http.services.mkvcleaver-svc.loadbalancer.server.port=5800"
 networks:
   proxy:
     driver: bridge

@@ -14,3 +14,19 @@ services:
       - TZ=${TZ}
     volumes:
       - ${APPFOLDER}/habitsync:/config
+    networks:
+      - proxy
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.habitsync-rtr.entrypoints=https"
+      - "traefik.http.routers.habitsync-rtr.rule=Host(`habitsync.${DOMAIN}`)"
+      - "traefik.http.routers.habitsync-rtr.tls=true"
+      - "traefik.http.routers.habitsync-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.habitsync-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.habitsync-rtr.service=habitsync-svc"
+      - "traefik.http.services.habitsync-svc.loadbalancer.server.port=6842"
+networks:
+  proxy:
+    driver: bridge
+    external: true

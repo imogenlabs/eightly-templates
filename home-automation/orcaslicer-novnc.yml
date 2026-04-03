@@ -17,6 +17,16 @@ services:
     volumes:
       - /opt/appdata/orcaslicer:/configs/:rw
       - /mnt/3D Printing/:/prints/:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.orcaslicer-novnc-rtr.entrypoints=https"
+      - "traefik.http.routers.orcaslicer-novnc-rtr.rule=Host(`orcaslicer-novnc.${DOMAIN}`)"
+      - "traefik.http.routers.orcaslicer-novnc-rtr.tls=true"
+      - "traefik.http.routers.orcaslicer-novnc-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.orcaslicer-novnc-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.orcaslicer-novnc-rtr.service=orcaslicer-novnc-svc"
+      - "traefik.http.services.orcaslicer-novnc-svc.loadbalancer.server.port=8080"
 networks:
   proxy:
     driver: bridge

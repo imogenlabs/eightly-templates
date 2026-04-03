@@ -12,3 +12,19 @@ services:
       - TZ=${TZ}
     volumes:
       - ${APPFOLDER}/rackula:/config
+    networks:
+      - proxy
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.rackula-rtr.entrypoints=https"
+      - "traefik.http.routers.rackula-rtr.rule=Host(`rackula.${DOMAIN}`)"
+      - "traefik.http.routers.rackula-rtr.tls=true"
+      - "traefik.http.routers.rackula-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.rackula-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.rackula-rtr.service=rackula-svc"
+      - "traefik.http.services.rackula-svc.loadbalancer.server.port=1001"
+networks:
+  proxy:
+    driver: bridge
+    external: true

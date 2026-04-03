@@ -16,6 +16,16 @@ services:
       - proxy
     volumes:
       - /opt/appdata/unreal-tournament-99/ut99:/ut99:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.unreal-tournament-99-rtr.entrypoints=https"
+      - "traefik.http.routers.unreal-tournament-99-rtr.rule=Host(`unreal-tournament-99.${DOMAIN}`)"
+      - "traefik.http.routers.unreal-tournament-99-rtr.tls=true"
+      - "traefik.http.routers.unreal-tournament-99-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.unreal-tournament-99-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.unreal-tournament-99-rtr.service=unreal-tournament-99-svc"
+      - "traefik.http.services.unreal-tournament-99-svc.loadbalancer.server.port=5080"
 networks:
   proxy:
     driver: bridge

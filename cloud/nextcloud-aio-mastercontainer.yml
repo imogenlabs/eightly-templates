@@ -18,6 +18,16 @@ services:
     volumes:
       - /var/run/docker.sock:/var/run/docker.sock:ro
       - nextcloud_aio_mastercontainer:/mnt/docker-aio-config:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.nextcloud-aio-mastercontainer-rtr.entrypoints=https"
+      - "traefik.http.routers.nextcloud-aio-mastercontainer-rtr.rule=Host(`nextcloud-aio-mastercontainer.${DOMAIN}`)"
+      - "traefik.http.routers.nextcloud-aio-mastercontainer-rtr.tls=true"
+      - "traefik.http.routers.nextcloud-aio-mastercontainer-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.nextcloud-aio-mastercontainer-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.nextcloud-aio-mastercontainer-rtr.service=nextcloud-aio-mastercontainer-svc"
+      - "traefik.http.services.nextcloud-aio-mastercontainer-svc.loadbalancer.server.port=8080"
 networks:
   proxy:
     driver: bridge

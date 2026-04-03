@@ -16,6 +16,16 @@ services:
       - 9180:9180/tcp
     networks:
       - proxy
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.feishin-rtr.entrypoints=https"
+      - "traefik.http.routers.feishin-rtr.rule=Host(`feishin.${DOMAIN}`)"
+      - "traefik.http.routers.feishin-rtr.tls=true"
+      - "traefik.http.routers.feishin-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.feishin-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.feishin-rtr.service=feishin-svc"
+      - "traefik.http.services.feishin-svc.loadbalancer.server.port=9180"
 networks:
   proxy:
     driver: bridge

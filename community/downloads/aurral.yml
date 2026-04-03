@@ -16,6 +16,16 @@ services:
     volumes:
       - /opt/appdata/aurral:/app/backend/data:rw
       - /opt/appdata/aurral/app/downloads:/app/downloads:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.aurral-rtr.entrypoints=https"
+      - "traefik.http.routers.aurral-rtr.rule=Host(`aurral.${DOMAIN}`)"
+      - "traefik.http.routers.aurral-rtr.tls=true"
+      - "traefik.http.routers.aurral-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.aurral-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.aurral-rtr.service=aurral-svc"
+      - "traefik.http.services.aurral-svc.loadbalancer.server.port=3001"
 networks:
   proxy:
     driver: bridge

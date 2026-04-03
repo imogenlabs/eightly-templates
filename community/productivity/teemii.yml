@@ -12,3 +12,19 @@ services:
       - TZ=${TZ}
     volumes:
       - ${APPFOLDER}/teemii:/config
+    networks:
+      - proxy
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.teemii-rtr.entrypoints=https"
+      - "traefik.http.routers.teemii-rtr.rule=Host(`teemii.${DOMAIN}`)"
+      - "traefik.http.routers.teemii-rtr.tls=true"
+      - "traefik.http.routers.teemii-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.teemii-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.teemii-rtr.service=teemii-svc"
+      - "traefik.http.services.teemii-svc.loadbalancer.server.port=80"
+networks:
+  proxy:
+    driver: bridge
+    external: true

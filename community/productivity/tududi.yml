@@ -12,3 +12,19 @@ services:
       - TZ=${TZ}
     volumes:
       - ${APPFOLDER}/tududi:/config
+    networks:
+      - proxy
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.tududi-rtr.entrypoints=https"
+      - "traefik.http.routers.tududi-rtr.rule=Host(`tududi.${DOMAIN}`)"
+      - "traefik.http.routers.tududi-rtr.tls=true"
+      - "traefik.http.routers.tududi-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.tududi-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.tududi-rtr.service=tududi-svc"
+      - "traefik.http.services.tududi-svc.loadbalancer.server.port=3002"
+networks:
+  proxy:
+    driver: bridge
+    external: true

@@ -16,6 +16,16 @@ services:
       - proxy
     volumes:
       - /opt/appdata/nexterm:/app/data:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.nexterm-rtr.entrypoints=https"
+      - "traefik.http.routers.nexterm-rtr.rule=Host(`nexterm.${DOMAIN}`)"
+      - "traefik.http.routers.nexterm-rtr.tls=true"
+      - "traefik.http.routers.nexterm-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.nexterm-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.nexterm-rtr.service=nexterm-svc"
+      - "traefik.http.services.nexterm-svc.loadbalancer.server.port=6989"
 networks:
   proxy:
     driver: bridge

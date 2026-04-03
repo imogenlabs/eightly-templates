@@ -19,6 +19,16 @@ services:
       - /opt/appdata/directus/uploads/:/directus/uploads/:rw
       - /opt/appdata/directus/extensions/:/directus/extensions/:rw
       - /opt/appdata/directus/database/:/directus/database/:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.directus-rtr.entrypoints=https"
+      - "traefik.http.routers.directus-rtr.rule=Host(`directus.${DOMAIN}`)"
+      - "traefik.http.routers.directus-rtr.tls=true"
+      - "traefik.http.routers.directus-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.directus-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.directus-rtr.service=directus-svc"
+      - "traefik.http.services.directus-svc.loadbalancer.server.port=8055"
 networks:
   proxy:
     driver: bridge

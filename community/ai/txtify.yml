@@ -13,6 +13,16 @@ services:
       - 8011:8011/tcp
     networks:
       - proxy
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.txtify-rtr.entrypoints=https"
+      - "traefik.http.routers.txtify-rtr.rule=Host(`txtify.${DOMAIN}`)"
+      - "traefik.http.routers.txtify-rtr.tls=true"
+      - "traefik.http.routers.txtify-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.txtify-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.txtify-rtr.service=txtify-svc"
+      - "traefik.http.services.txtify-svc.loadbalancer.server.port=8011"
 networks:
   proxy:
     driver: bridge

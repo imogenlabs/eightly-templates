@@ -13,3 +13,19 @@ services:
       - TZ=${TZ}
     volumes:
       - ${APPFOLDER}/peppermint:/config
+    networks:
+      - proxy
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.peppermint-rtr.entrypoints=https"
+      - "traefik.http.routers.peppermint-rtr.rule=Host(`peppermint.${DOMAIN}`)"
+      - "traefik.http.routers.peppermint-rtr.tls=true"
+      - "traefik.http.routers.peppermint-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.peppermint-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.peppermint-rtr.service=peppermint-svc"
+      - "traefik.http.services.peppermint-svc.loadbalancer.server.port=3000"
+networks:
+  proxy:
+    driver: bridge
+    external: true

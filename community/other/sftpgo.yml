@@ -28,6 +28,16 @@ services:
       - /opt/appdata/sftpgo/backups:/srv/sftpgo/backups:rw
       - /opt/appdata/sftpgo/config:/var/lib/sftpgo:rw
       - /mnt/user:/unraid:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.sftpgo-rtr.entrypoints=https"
+      - "traefik.http.routers.sftpgo-rtr.rule=Host(`sftpgo.${DOMAIN}`)"
+      - "traefik.http.routers.sftpgo-rtr.tls=true"
+      - "traefik.http.routers.sftpgo-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.sftpgo-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.sftpgo-rtr.service=sftpgo-svc"
+      - "traefik.http.services.sftpgo-svc.loadbalancer.server.port=8080"
 networks:
   proxy:
     driver: bridge

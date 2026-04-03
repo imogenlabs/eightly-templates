@@ -14,3 +14,19 @@ services:
       - TZ=${TZ}
     volumes:
       - ${APPFOLDER}/url-to-png:/config
+    networks:
+      - proxy
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.url-to-png-rtr.entrypoints=https"
+      - "traefik.http.routers.url-to-png-rtr.rule=Host(`url-to-png.${DOMAIN}`)"
+      - "traefik.http.routers.url-to-png-rtr.tls=true"
+      - "traefik.http.routers.url-to-png-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.url-to-png-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.url-to-png-rtr.service=url-to-png-svc"
+      - "traefik.http.services.url-to-png-svc.loadbalancer.server.port=3089"
+networks:
+  proxy:
+    driver: bridge
+    external: true

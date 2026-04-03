@@ -15,6 +15,16 @@ services:
       - proxy
     volumes:
       - /opt/appdata/shimmie2:/app/data:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.shimmie2-rtr.entrypoints=https"
+      - "traefik.http.routers.shimmie2-rtr.rule=Host(`shimmie2.${DOMAIN}`)"
+      - "traefik.http.routers.shimmie2-rtr.tls=true"
+      - "traefik.http.routers.shimmie2-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.shimmie2-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.shimmie2-rtr.service=shimmie2-svc"
+      - "traefik.http.services.shimmie2-svc.loadbalancer.server.port=8000"
 networks:
   proxy:
     driver: bridge

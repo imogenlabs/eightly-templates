@@ -18,6 +18,16 @@ services:
     volumes:
       - /opt/appdata/crowdsec/data/:/metabase-data/:rw
       - /opt/appdata/crowdsec/dashboard/:/data/:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.crowdsec-dashboard-rtr.entrypoints=https"
+      - "traefik.http.routers.crowdsec-dashboard-rtr.rule=Host(`crowdsec-dashboard.${DOMAIN}`)"
+      - "traefik.http.routers.crowdsec-dashboard-rtr.tls=true"
+      - "traefik.http.routers.crowdsec-dashboard-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.crowdsec-dashboard-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.crowdsec-dashboard-rtr.service=crowdsec-dashboard-svc"
+      - "traefik.http.services.crowdsec-dashboard-svc.loadbalancer.server.port=3000"
 networks:
   proxy:
     driver: bridge

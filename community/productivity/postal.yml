@@ -19,6 +19,16 @@ services:
       - /opt/appdata/postal/config:/config:rw
     networks:
       - proxy
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.postal-rtr.entrypoints=https"
+      - "traefik.http.routers.postal-rtr.rule=Host(`postal.${DOMAIN}`)"
+      - "traefik.http.routers.postal-rtr.tls=true"
+      - "traefik.http.routers.postal-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.postal-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.postal-rtr.service=postal-svc"
+      - "traefik.http.services.postal-svc.loadbalancer.server.port=25"
 networks:
   proxy:
     driver: bridge

@@ -17,6 +17,16 @@ services:
       - proxy
     volumes:
       - /opt/appdata/mindustry/mindustry:/mindustry:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.mindustry-rtr.entrypoints=https"
+      - "traefik.http.routers.mindustry-rtr.rule=Host(`mindustry.${DOMAIN}`)"
+      - "traefik.http.routers.mindustry-rtr.tls=true"
+      - "traefik.http.routers.mindustry-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.mindustry-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.mindustry-rtr.service=mindustry-svc"
+      - "traefik.http.services.mindustry-svc.loadbalancer.server.port=6567"
 networks:
   proxy:
     driver: bridge

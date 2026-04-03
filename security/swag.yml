@@ -24,6 +24,16 @@ services:
       - proxy
     volumes:
       - /opt/appdata/swag/config:/config:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.swag-rtr.entrypoints=https"
+      - "traefik.http.routers.swag-rtr.rule=Host(`swag.${DOMAIN}`)"
+      - "traefik.http.routers.swag-rtr.tls=true"
+      - "traefik.http.routers.swag-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.swag-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.swag-rtr.service=swag-svc"
+      - "traefik.http.services.swag-svc.loadbalancer.server.port=443"
 networks:
   proxy:
     driver: bridge

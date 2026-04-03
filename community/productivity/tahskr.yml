@@ -15,6 +15,16 @@ services:
       - proxy
     volumes:
       - /opt/appdata/tahskr:/app/data/:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.tahskr-rtr.entrypoints=https"
+      - "traefik.http.routers.tahskr-rtr.rule=Host(`tahskr.${DOMAIN}`)"
+      - "traefik.http.routers.tahskr-rtr.tls=true"
+      - "traefik.http.routers.tahskr-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.tahskr-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.tahskr-rtr.service=tahskr-svc"
+      - "traefik.http.services.tahskr-svc.loadbalancer.server.port=8080"
 networks:
   proxy:
     driver: bridge

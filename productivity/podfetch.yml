@@ -19,6 +19,16 @@ services:
     volumes:
       - /opt/appdata/podfetch/db:/app/db:rw
       - /opt/appdata/podfetch/app/podcasts:/app/podcasts:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.podfetch-rtr.entrypoints=https"
+      - "traefik.http.routers.podfetch-rtr.rule=Host(`podfetch.${DOMAIN}`)"
+      - "traefik.http.routers.podfetch-rtr.tls=true"
+      - "traefik.http.routers.podfetch-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.podfetch-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.podfetch-rtr.service=podfetch-svc"
+      - "traefik.http.services.podfetch-svc.loadbalancer.server.port=8000"
 networks:
   proxy:
     driver: bridge

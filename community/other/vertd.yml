@@ -15,6 +15,16 @@ services:
       - 24153:24153/tcp
     networks:
       - proxy
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.vertd-rtr.entrypoints=https"
+      - "traefik.http.routers.vertd-rtr.rule=Host(`vertd.${DOMAIN}`)"
+      - "traefik.http.routers.vertd-rtr.tls=true"
+      - "traefik.http.routers.vertd-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.vertd-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.vertd-rtr.service=vertd-svc"
+      - "traefik.http.services.vertd-svc.loadbalancer.server.port=24153"
 networks:
   proxy:
     driver: bridge

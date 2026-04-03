@@ -15,6 +15,16 @@ services:
       - 3000:3000/tcp
     networks:
       - proxy
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.scraperr-rtr.entrypoints=https"
+      - "traefik.http.routers.scraperr-rtr.rule=Host(`scraperr.${DOMAIN}`)"
+      - "traefik.http.routers.scraperr-rtr.tls=true"
+      - "traefik.http.routers.scraperr-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.scraperr-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.scraperr-rtr.service=scraperr-svc"
+      - "traefik.http.services.scraperr-svc.loadbalancer.server.port=3000"
 networks:
   proxy:
     driver: bridge

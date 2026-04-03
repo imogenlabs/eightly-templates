@@ -13,6 +13,16 @@ services:
       - 2020:80/tcp
     networks:
       - proxy
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.homelablabelmaker-rtr.entrypoints=https"
+      - "traefik.http.routers.homelablabelmaker-rtr.rule=Host(`homelablabelmaker.${DOMAIN}`)"
+      - "traefik.http.routers.homelablabelmaker-rtr.tls=true"
+      - "traefik.http.routers.homelablabelmaker-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.homelablabelmaker-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.homelablabelmaker-rtr.service=homelablabelmaker-svc"
+      - "traefik.http.services.homelablabelmaker-svc.loadbalancer.server.port=80"
 networks:
   proxy:
     driver: bridge

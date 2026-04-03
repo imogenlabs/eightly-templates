@@ -15,6 +15,16 @@ services:
       - proxy
     volumes:
       - /opt/appdata/unstructured/input:/mnt/input:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.unstructuredapi-rtr.entrypoints=https"
+      - "traefik.http.routers.unstructuredapi-rtr.rule=Host(`unstructuredapi.${DOMAIN}`)"
+      - "traefik.http.routers.unstructuredapi-rtr.tls=true"
+      - "traefik.http.routers.unstructuredapi-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.unstructuredapi-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.unstructuredapi-rtr.service=unstructuredapi-svc"
+      - "traefik.http.services.unstructuredapi-svc.loadbalancer.server.port=8000"
 networks:
   proxy:
     driver: bridge

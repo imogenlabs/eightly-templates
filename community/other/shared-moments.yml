@@ -12,3 +12,19 @@ services:
       - TZ=${TZ}
     volumes:
       - ${APPFOLDER}/shared-moments:/config
+    networks:
+      - proxy
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.shared-moments-rtr.entrypoints=https"
+      - "traefik.http.routers.shared-moments-rtr.rule=Host(`shared-moments.${DOMAIN}`)"
+      - "traefik.http.routers.shared-moments-rtr.tls=true"
+      - "traefik.http.routers.shared-moments-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.shared-moments-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.shared-moments-rtr.service=shared-moments-svc"
+      - "traefik.http.services.shared-moments-svc.loadbalancer.server.port=5001"
+networks:
+  proxy:
+    driver: bridge
+    external: true

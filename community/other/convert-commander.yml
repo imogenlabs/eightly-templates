@@ -17,6 +17,16 @@ services:
     volumes:
       - /opt/appdata/convert_commander/uploads:/app/uploads:rw
       - /opt/appdata/convert_commander/converts:/app/convert:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.convert-commander-rtr.entrypoints=https"
+      - "traefik.http.routers.convert-commander-rtr.rule=Host(`convert-commander.${DOMAIN}`)"
+      - "traefik.http.routers.convert-commander-rtr.tls=true"
+      - "traefik.http.routers.convert-commander-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.convert-commander-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.convert-commander-rtr.service=convert-commander-svc"
+      - "traefik.http.services.convert-commander-svc.loadbalancer.server.port=5000"
 networks:
   proxy:
     driver: bridge

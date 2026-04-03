@@ -20,6 +20,16 @@ services:
     volumes:
       - /opt/appdata/machinaris-cryptodoge:/root/.chia:rw
       - /opt/appdata/machinaris-cryptodoge-harvester/plots1:/plots1:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.machinaris-cryptodoge-harvester-rtr.entrypoints=https"
+      - "traefik.http.routers.machinaris-cryptodoge-harvester-rtr.rule=Host(`machinaris-cryptodoge-harvester.${DOMAIN}`)"
+      - "traefik.http.routers.machinaris-cryptodoge-harvester-rtr.tls=true"
+      - "traefik.http.routers.machinaris-cryptodoge-harvester-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.machinaris-cryptodoge-harvester-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.machinaris-cryptodoge-harvester-rtr.service=machinaris-cryptodoge-harvester-svc"
+      - "traefik.http.services.machinaris-cryptodoge-harvester-svc.loadbalancer.server.port=8937"
 networks:
   proxy:
     driver: bridge

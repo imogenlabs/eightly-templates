@@ -24,6 +24,16 @@ services:
       - proxy
     volumes:
       - /mnt/poste:/data:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.poste-rtr.entrypoints=https"
+      - "traefik.http.routers.poste-rtr.rule=Host(`poste.${DOMAIN}`)"
+      - "traefik.http.routers.poste-rtr.tls=true"
+      - "traefik.http.routers.poste-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.poste-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.poste-rtr.service=poste-svc"
+      - "traefik.http.services.poste-svc.loadbalancer.server.port=25"
 networks:
   proxy:
     driver: bridge

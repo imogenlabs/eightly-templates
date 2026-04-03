@@ -17,6 +17,16 @@ services:
     volumes:
       - /opt/appdata/cs2/serverdata/steamcmd:/serverdata/steamcmd:rw
       - /opt/appdata/cs2/serverdata/serverfiles:/serverdata/serverfiles:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.cs2-rtr.entrypoints=https"
+      - "traefik.http.routers.cs2-rtr.rule=Host(`cs2.${DOMAIN}`)"
+      - "traefik.http.routers.cs2-rtr.tls=true"
+      - "traefik.http.routers.cs2-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.cs2-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.cs2-rtr.service=cs2-svc"
+      - "traefik.http.services.cs2-svc.loadbalancer.server.port=27015"
 networks:
   proxy:
     driver: bridge

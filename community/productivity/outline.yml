@@ -16,6 +16,16 @@ services:
       - proxy
     volumes:
       - /opt/appdata/outline/var/lib/outline/data:/var/lib/outline/data:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.outline-rtr.entrypoints=https"
+      - "traefik.http.routers.outline-rtr.rule=Host(`outline.${DOMAIN}`)"
+      - "traefik.http.routers.outline-rtr.tls=true"
+      - "traefik.http.routers.outline-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.outline-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.outline-rtr.service=outline-svc"
+      - "traefik.http.services.outline-svc.loadbalancer.server.port=3000"
 networks:
   proxy:
     driver: bridge

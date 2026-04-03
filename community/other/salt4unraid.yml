@@ -21,6 +21,16 @@ services:
       - /opt/appdata/salt4unraid/mnt/user/domains:/mnt/user/domains:ro
       - /opt/appdata/salt4unraid/var/run/libvirt/libvirt-sock:/var/run/libvirt/libvirt-sock:rw
       - /opt/appdata/salt4unraid/var/run/docker.sock:/var/run/docker.sock:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.salt4unraid-rtr.entrypoints=https"
+      - "traefik.http.routers.salt4unraid-rtr.rule=Host(`salt4unraid.${DOMAIN}`)"
+      - "traefik.http.routers.salt4unraid-rtr.tls=true"
+      - "traefik.http.routers.salt4unraid-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.salt4unraid-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.salt4unraid-rtr.service=salt4unraid-svc"
+      - "traefik.http.services.salt4unraid-svc.loadbalancer.server.port=3333"
 networks:
   proxy:
     driver: bridge

@@ -26,6 +26,16 @@ services:
       - proxy
     volumes:
       - /opt/appdata/hedgedoc/config:/config:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.hedgedoc-rtr.entrypoints=https"
+      - "traefik.http.routers.hedgedoc-rtr.rule=Host(`hedgedoc.${DOMAIN}`)"
+      - "traefik.http.routers.hedgedoc-rtr.tls=true"
+      - "traefik.http.routers.hedgedoc-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.hedgedoc-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.hedgedoc-rtr.service=hedgedoc-svc"
+      - "traefik.http.services.hedgedoc-svc.loadbalancer.server.port=3000"
 networks:
   proxy:
     driver: bridge

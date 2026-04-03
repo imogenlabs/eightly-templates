@@ -23,6 +23,16 @@ services:
     volumes:
       - /opt/appdata/Seafile/notification-server/config:/shared:rw
       - /opt/appdata/Seafile/notification-server/logs:/shared/logs:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.seafile-notification-server-rtr.entrypoints=https"
+      - "traefik.http.routers.seafile-notification-server-rtr.rule=Host(`seafile-notification-server.${DOMAIN}`)"
+      - "traefik.http.routers.seafile-notification-server-rtr.tls=true"
+      - "traefik.http.routers.seafile-notification-server-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.seafile-notification-server-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.seafile-notification-server-rtr.service=seafile-notification-server-svc"
+      - "traefik.http.services.seafile-notification-server-svc.loadbalancer.server.port=8083"
 networks:
   proxy:
     driver: bridge

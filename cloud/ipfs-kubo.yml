@@ -19,6 +19,16 @@ services:
     volumes:
       - /opt/appdata/ipfs-kubo/staging:/export:rw
       - /opt/appdata/ipfs-kubo/data:/data/ipfs:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.ipfs-kubo-rtr.entrypoints=https"
+      - "traefik.http.routers.ipfs-kubo-rtr.rule=Host(`ipfs-kubo.${DOMAIN}`)"
+      - "traefik.http.routers.ipfs-kubo-rtr.tls=true"
+      - "traefik.http.routers.ipfs-kubo-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.ipfs-kubo-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.ipfs-kubo-rtr.service=ipfs-kubo-svc"
+      - "traefik.http.services.ipfs-kubo-svc.loadbalancer.server.port=4001"
 networks:
   proxy:
     driver: bridge

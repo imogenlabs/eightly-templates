@@ -17,6 +17,16 @@ services:
       - /opt/appdata/rapidphotodownloader/rapidphotodownloader:/rapidphotodownloader:rw
       - /opt/appdata/rapidphotodownloader/media/source:/media/source:rw
       - /opt/appdata/rapidphotodownloader/media/destination:/media/destination:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.rapidphotodownloader-rtr.entrypoints=https"
+      - "traefik.http.routers.rapidphotodownloader-rtr.rule=Host(`rapidphotodownloader.${DOMAIN}`)"
+      - "traefik.http.routers.rapidphotodownloader-rtr.tls=true"
+      - "traefik.http.routers.rapidphotodownloader-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.rapidphotodownloader-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.rapidphotodownloader-rtr.service=rapidphotodownloader-svc"
+      - "traefik.http.services.rapidphotodownloader-svc.loadbalancer.server.port=8080"
 networks:
   proxy:
     driver: bridge

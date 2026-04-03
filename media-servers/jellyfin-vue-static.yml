@@ -13,6 +13,16 @@ services:
       - 80:80/tcp
     networks:
       - proxy
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.jellyfin-vue-static-rtr.entrypoints=https"
+      - "traefik.http.routers.jellyfin-vue-static-rtr.rule=Host(`jellyfin-vue-static.${DOMAIN}`)"
+      - "traefik.http.routers.jellyfin-vue-static-rtr.tls=true"
+      - "traefik.http.routers.jellyfin-vue-static-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.jellyfin-vue-static-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.jellyfin-vue-static-rtr.service=jellyfin-vue-static-svc"
+      - "traefik.http.services.jellyfin-vue-static-svc.loadbalancer.server.port=80"
 networks:
   proxy:
     driver: bridge

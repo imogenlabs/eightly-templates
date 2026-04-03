@@ -17,6 +17,16 @@ services:
       - /opt/appdata/doku/var/run/docker.sock:/var/run/docker.sock:rw
       - /opt/appdata/doku/hostroot/mnt/user:/hostroot/mnt/user:ro
       - /opt/appdata/doku/hostroot/var/lib/docker/:/hostroot/var/lib/docker/:ro
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.doku-rtr.entrypoints=https"
+      - "traefik.http.routers.doku-rtr.rule=Host(`doku.${DOMAIN}`)"
+      - "traefik.http.routers.doku-rtr.tls=true"
+      - "traefik.http.routers.doku-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.doku-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.doku-rtr.service=doku-svc"
+      - "traefik.http.services.doku-svc.loadbalancer.server.port=9090"
 networks:
   proxy:
     driver: bridge

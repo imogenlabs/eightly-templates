@@ -16,6 +16,16 @@ services:
       - 9192:80/tcp
     networks:
       - proxy
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.prometheus-phoenixstats-rtr.entrypoints=https"
+      - "traefik.http.routers.prometheus-phoenixstats-rtr.rule=Host(`prometheus-phoenixstats.${DOMAIN}`)"
+      - "traefik.http.routers.prometheus-phoenixstats-rtr.tls=true"
+      - "traefik.http.routers.prometheus-phoenixstats-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.prometheus-phoenixstats-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.prometheus-phoenixstats-rtr.service=prometheus-phoenixstats-svc"
+      - "traefik.http.services.prometheus-phoenixstats-svc.loadbalancer.server.port=80"
 networks:
   proxy:
     driver: bridge

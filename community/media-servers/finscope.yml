@@ -15,6 +15,16 @@ services:
       - proxy
     volumes:
       - /opt/appdata/finscope/data:/data:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.finscope-rtr.entrypoints=https"
+      - "traefik.http.routers.finscope-rtr.rule=Host(`finscope.${DOMAIN}`)"
+      - "traefik.http.routers.finscope-rtr.tls=true"
+      - "traefik.http.routers.finscope-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.finscope-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.finscope-rtr.service=finscope-svc"
+      - "traefik.http.services.finscope-svc.loadbalancer.server.port=80"
 networks:
   proxy:
     driver: bridge

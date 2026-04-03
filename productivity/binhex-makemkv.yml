@@ -24,6 +24,16 @@ services:
       - /opt/appdata/makemkv:/config:rw
       - /opt/appdata/binhex-makemkv/data:/data:rw
       - /mnt/user:/media:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.binhex-makemkv-rtr.entrypoints=https"
+      - "traefik.http.routers.binhex-makemkv-rtr.rule=Host(`binhex-makemkv.${DOMAIN}`)"
+      - "traefik.http.routers.binhex-makemkv-rtr.tls=true"
+      - "traefik.http.routers.binhex-makemkv-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.binhex-makemkv-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.binhex-makemkv-rtr.service=binhex-makemkv-svc"
+      - "traefik.http.services.binhex-makemkv-svc.loadbalancer.server.port=5900"
 networks:
   proxy:
     driver: bridge

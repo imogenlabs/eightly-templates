@@ -16,6 +16,16 @@ services:
       - 443:443/tcp
     networks:
       - proxy
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.netbird-dashboard-rtr.entrypoints=https"
+      - "traefik.http.routers.netbird-dashboard-rtr.rule=Host(`netbird-dashboard.${DOMAIN}`)"
+      - "traefik.http.routers.netbird-dashboard-rtr.tls=true"
+      - "traefik.http.routers.netbird-dashboard-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.netbird-dashboard-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.netbird-dashboard-rtr.service=netbird-dashboard-svc"
+      - "traefik.http.services.netbird-dashboard-svc.loadbalancer.server.port=80"
 networks:
   proxy:
     driver: bridge

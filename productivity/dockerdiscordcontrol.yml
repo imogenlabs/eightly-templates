@@ -17,6 +17,16 @@ services:
       - /opt/appdata/dockerdiscordcontrol/config:/app/config:rw
       - /opt/appdata/dockerdiscordcontrol/logs:/app/logs:rw
       - /var/run/docker.sock:/var/run/docker.sock:ro
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.dockerdiscordcontrol-rtr.entrypoints=https"
+      - "traefik.http.routers.dockerdiscordcontrol-rtr.rule=Host(`dockerdiscordcontrol.${DOMAIN}`)"
+      - "traefik.http.routers.dockerdiscordcontrol-rtr.tls=true"
+      - "traefik.http.routers.dockerdiscordcontrol-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.dockerdiscordcontrol-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.dockerdiscordcontrol-rtr.service=dockerdiscordcontrol-svc"
+      - "traefik.http.services.dockerdiscordcontrol-svc.loadbalancer.server.port=9374"
 networks:
   proxy:
     driver: bridge

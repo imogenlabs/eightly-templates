@@ -16,6 +16,16 @@ services:
       - 3078:3078/tcp
     networks:
       - proxy
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.huly-collaborator-rtr.entrypoints=https"
+      - "traefik.http.routers.huly-collaborator-rtr.rule=Host(`huly-collaborator.${DOMAIN}`)"
+      - "traefik.http.routers.huly-collaborator-rtr.tls=true"
+      - "traefik.http.routers.huly-collaborator-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.huly-collaborator-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.huly-collaborator-rtr.service=huly-collaborator-svc"
+      - "traefik.http.services.huly-collaborator-svc.loadbalancer.server.port=3078"
 networks:
   proxy:
     driver: bridge

@@ -15,6 +15,16 @@ services:
       - proxy
     volumes:
       - /opt/appdata/gollum:/wiki:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.gollum-rtr.entrypoints=https"
+      - "traefik.http.routers.gollum-rtr.rule=Host(`gollum.${DOMAIN}`)"
+      - "traefik.http.routers.gollum-rtr.tls=true"
+      - "traefik.http.routers.gollum-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.gollum-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.gollum-rtr.service=gollum-svc"
+      - "traefik.http.services.gollum-svc.loadbalancer.server.port=4567"
 networks:
   proxy:
     driver: bridge

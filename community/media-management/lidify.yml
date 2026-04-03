@@ -15,6 +15,16 @@ services:
       - proxy
     volumes:
       - /opt/appdata/lidify/lidify/config:/lidify/config:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.lidify-rtr.entrypoints=https"
+      - "traefik.http.routers.lidify-rtr.rule=Host(`lidify.${DOMAIN}`)"
+      - "traefik.http.routers.lidify-rtr.tls=true"
+      - "traefik.http.routers.lidify-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.lidify-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.lidify-rtr.service=lidify-svc"
+      - "traefik.http.services.lidify-svc.loadbalancer.server.port=5000"
 networks:
   proxy:
     driver: bridge

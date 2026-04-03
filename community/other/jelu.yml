@@ -18,6 +18,16 @@ services:
       - /opt/appdata/jelu/database:/database:rw
       - /opt/appdata/jelu/files/images:/files/images:rw
       - /opt/appdata/jelu/files/imports:/files/imports:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.jelu-rtr.entrypoints=https"
+      - "traefik.http.routers.jelu-rtr.rule=Host(`jelu.${DOMAIN}`)"
+      - "traefik.http.routers.jelu-rtr.tls=true"
+      - "traefik.http.routers.jelu-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.jelu-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.jelu-rtr.service=jelu-svc"
+      - "traefik.http.services.jelu-svc.loadbalancer.server.port=11111"
 networks:
   proxy:
     driver: bridge

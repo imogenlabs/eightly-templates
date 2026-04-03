@@ -15,6 +15,16 @@ services:
       - /opt/appdata/privatebin/data:/srv/data:rw
     networks:
       - proxy
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.privatebin-rtr.entrypoints=https"
+      - "traefik.http.routers.privatebin-rtr.rule=Host(`privatebin.${DOMAIN}`)"
+      - "traefik.http.routers.privatebin-rtr.tls=true"
+      - "traefik.http.routers.privatebin-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.privatebin-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.privatebin-rtr.service=privatebin-svc"
+      - "traefik.http.services.privatebin-svc.loadbalancer.server.port=8080"
 networks:
   proxy:
     driver: bridge

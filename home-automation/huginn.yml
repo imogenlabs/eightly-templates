@@ -15,6 +15,16 @@ services:
       - proxy
     volumes:
       - /opt/appdata/huginn:/var/lib/mysql:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.huginn-rtr.entrypoints=https"
+      - "traefik.http.routers.huginn-rtr.rule=Host(`huginn.${DOMAIN}`)"
+      - "traefik.http.routers.huginn-rtr.tls=true"
+      - "traefik.http.routers.huginn-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.huginn-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.huginn-rtr.service=huginn-svc"
+      - "traefik.http.services.huginn-svc.loadbalancer.server.port=3000"
 networks:
   proxy:
     driver: bridge

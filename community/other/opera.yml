@@ -18,6 +18,16 @@ services:
       - proxy
     volumes:
       - /opt/appdata/opera/config:/config:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.opera-rtr.entrypoints=https"
+      - "traefik.http.routers.opera-rtr.rule=Host(`opera.${DOMAIN}`)"
+      - "traefik.http.routers.opera-rtr.tls=true"
+      - "traefik.http.routers.opera-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.opera-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.opera-rtr.service=opera-svc"
+      - "traefik.http.services.opera-svc.loadbalancer.server.port=3000"
 networks:
   proxy:
     driver: bridge

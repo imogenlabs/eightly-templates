@@ -17,6 +17,16 @@ services:
     volumes:
       - /opt/appdata/dvwa-web/var/www/html/config/:/var/www/html/config/:rw
       - /opt/appdata/dvwa-web/var/www/html/php.ini:/var/www/html/php.ini:ro
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.dvwa-web-rtr.entrypoints=https"
+      - "traefik.http.routers.dvwa-web-rtr.rule=Host(`dvwa-web.${DOMAIN}`)"
+      - "traefik.http.routers.dvwa-web-rtr.tls=true"
+      - "traefik.http.routers.dvwa-web-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.dvwa-web-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.dvwa-web-rtr.service=dvwa-web-svc"
+      - "traefik.http.services.dvwa-web-svc.loadbalancer.server.port=80"
 networks:
   proxy:
     driver: bridge

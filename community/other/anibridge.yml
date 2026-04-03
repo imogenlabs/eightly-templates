@@ -16,6 +16,16 @@ services:
       - proxy
     volumes:
       - /opt/appdata/anibridge:/config:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.anibridge-rtr.entrypoints=https"
+      - "traefik.http.routers.anibridge-rtr.rule=Host(`anibridge.${DOMAIN}`)"
+      - "traefik.http.routers.anibridge-rtr.tls=true"
+      - "traefik.http.routers.anibridge-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.anibridge-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.anibridge-rtr.service=anibridge-svc"
+      - "traefik.http.services.anibridge-svc.loadbalancer.server.port=4848"
 networks:
   proxy:
     driver: bridge

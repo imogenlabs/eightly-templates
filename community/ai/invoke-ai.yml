@@ -16,6 +16,16 @@ services:
       - proxy
     volumes:
       - /opt/appdata/invoke_ai:/invokeai_root:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.invoke-ai-rtr.entrypoints=https"
+      - "traefik.http.routers.invoke-ai-rtr.rule=Host(`invoke-ai.${DOMAIN}`)"
+      - "traefik.http.routers.invoke-ai-rtr.tls=true"
+      - "traefik.http.routers.invoke-ai-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.invoke-ai-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.invoke-ai-rtr.service=invoke-ai-svc"
+      - "traefik.http.services.invoke-ai-svc.loadbalancer.server.port=9090"
 networks:
   proxy:
     driver: bridge

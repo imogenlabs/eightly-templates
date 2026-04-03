@@ -15,6 +15,16 @@ services:
       - proxy
     volumes:
       - /opt/appdata/mediathekarr/app/downloads:/app/downloads:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.mediathekarr-rtr.entrypoints=https"
+      - "traefik.http.routers.mediathekarr-rtr.rule=Host(`mediathekarr.${DOMAIN}`)"
+      - "traefik.http.routers.mediathekarr-rtr.tls=true"
+      - "traefik.http.routers.mediathekarr-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.mediathekarr-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.mediathekarr-rtr.service=mediathekarr-svc"
+      - "traefik.http.services.mediathekarr-svc.loadbalancer.server.port=5007"
 networks:
   proxy:
     driver: bridge

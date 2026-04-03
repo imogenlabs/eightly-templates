@@ -19,6 +19,16 @@ services:
     volumes:
       - /opt/appdata/nzbget:/config:rw
       - /opt/appdata/binhex-nzbget/data:/data:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.binhex-nzbget-rtr.entrypoints=https"
+      - "traefik.http.routers.binhex-nzbget-rtr.rule=Host(`binhex-nzbget.${DOMAIN}`)"
+      - "traefik.http.routers.binhex-nzbget-rtr.tls=true"
+      - "traefik.http.routers.binhex-nzbget-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.binhex-nzbget-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.binhex-nzbget-rtr.service=binhex-nzbget-svc"
+      - "traefik.http.services.binhex-nzbget-svc.loadbalancer.server.port=6789"
 networks:
   proxy:
     driver: bridge

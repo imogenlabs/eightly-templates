@@ -17,6 +17,16 @@ services:
       - proxy
     volumes:
       - /opt/appdata/camviewerplus:/usr/src/camviewerplus/conf:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.camviewerplus-rtr.entrypoints=https"
+      - "traefik.http.routers.camviewerplus-rtr.rule=Host(`camviewerplus.${DOMAIN}`)"
+      - "traefik.http.routers.camviewerplus-rtr.tls=true"
+      - "traefik.http.routers.camviewerplus-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.camviewerplus-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.camviewerplus-rtr.service=camviewerplus-svc"
+      - "traefik.http.services.camviewerplus-svc.loadbalancer.server.port=6900"
 networks:
   proxy:
     driver: bridge

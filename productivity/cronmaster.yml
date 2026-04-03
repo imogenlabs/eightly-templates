@@ -24,6 +24,16 @@ services:
       - /opt/appdata/cronmaster/data:/app/data:rw
       - /opt/appdata/cronmaster/snippets:/app/snippets:rw
     privileged: true
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.cronmaster-rtr.entrypoints=https"
+      - "traefik.http.routers.cronmaster-rtr.rule=Host(`cronmaster.${DOMAIN}`)"
+      - "traefik.http.routers.cronmaster-rtr.tls=true"
+      - "traefik.http.routers.cronmaster-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.cronmaster-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.cronmaster-rtr.service=cronmaster-svc"
+      - "traefik.http.services.cronmaster-svc.loadbalancer.server.port=3000"
 networks:
   proxy:
     driver: bridge

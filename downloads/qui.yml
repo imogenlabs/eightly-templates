@@ -25,6 +25,16 @@ services:
       - proxy
     volumes:
       - /opt/appdata/qui/config:/config:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.qui-rtr.entrypoints=https"
+      - "traefik.http.routers.qui-rtr.rule=Host(`qui.${DOMAIN}`)"
+      - "traefik.http.routers.qui-rtr.tls=true"
+      - "traefik.http.routers.qui-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.qui-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.qui-rtr.service=qui-svc"
+      - "traefik.http.services.qui-svc.loadbalancer.server.port=7476"
 networks:
   proxy:
     driver: bridge

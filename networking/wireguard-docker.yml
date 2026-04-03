@@ -20,6 +20,16 @@ services:
     volumes:
       - /opt/appdata/wireguard-docker/config:/config:rw
       - /lib/modules:/lib/modules:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.wireguard-docker-rtr.entrypoints=https"
+      - "traefik.http.routers.wireguard-docker-rtr.rule=Host(`wireguard-docker.${DOMAIN}`)"
+      - "traefik.http.routers.wireguard-docker-rtr.tls=true"
+      - "traefik.http.routers.wireguard-docker-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.wireguard-docker-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.wireguard-docker-rtr.service=wireguard-docker-svc"
+      - "traefik.http.services.wireguard-docker-svc.loadbalancer.server.port=51820"
 networks:
   proxy:
     driver: bridge

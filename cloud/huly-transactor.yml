@@ -23,6 +23,16 @@ services:
       - 3333:3333/tcp
     networks:
       - proxy
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.huly-transactor-rtr.entrypoints=https"
+      - "traefik.http.routers.huly-transactor-rtr.rule=Host(`huly-transactor.${DOMAIN}`)"
+      - "traefik.http.routers.huly-transactor-rtr.tls=true"
+      - "traefik.http.routers.huly-transactor-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.huly-transactor-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.huly-transactor-rtr.service=huly-transactor-svc"
+      - "traefik.http.services.huly-transactor-svc.loadbalancer.server.port=3333"
 networks:
   proxy:
     driver: bridge

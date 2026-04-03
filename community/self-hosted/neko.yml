@@ -1,0 +1,31 @@
+version: "3"
+services:
+  neko:
+    image: ghcr.io/m1k1o/neko/firefox:latest
+    container_name: neko
+    restart: unless-stopped
+    ports:
+      - 8080:8080
+      - 52100:52000
+    environment:
+      - PUID=${PUID}
+      - PGID=${PGID}
+      - TZ=${TZ}
+    volumes:
+      - ${APPFOLDER}/neko:/config
+    networks:
+      - proxy
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.neko-rtr.entrypoints=https"
+      - "traefik.http.routers.neko-rtr.rule=Host(`neko.${DOMAIN}`)"
+      - "traefik.http.routers.neko-rtr.tls=true"
+      - "traefik.http.routers.neko-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.neko-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.neko-rtr.service=neko-svc"
+      - "traefik.http.services.neko-svc.loadbalancer.server.port=8080"
+networks:
+  proxy:
+    driver: bridge
+    external: true

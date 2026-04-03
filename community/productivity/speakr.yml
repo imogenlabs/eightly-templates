@@ -47,6 +47,16 @@ services:
       - /opt/appdata/speakr/instance:/data/instance:rw
       - /opt/appdata/speakr/exports:/data/exports:rw
       - /opt/appdata/speakr/auto-process:/data/auto-process:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.speakr-rtr.entrypoints=https"
+      - "traefik.http.routers.speakr-rtr.rule=Host(`speakr.${DOMAIN}`)"
+      - "traefik.http.routers.speakr-rtr.tls=true"
+      - "traefik.http.routers.speakr-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.speakr-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.speakr-rtr.service=speakr-svc"
+      - "traefik.http.services.speakr-svc.loadbalancer.server.port=8899"
 networks:
   proxy:
     driver: bridge

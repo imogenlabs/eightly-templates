@@ -20,6 +20,16 @@ services:
       - /opt/appdata/openclaw/workspace:/home/node/clawd:rw
       - /opt/appdata/openclaw/projects:/projects:rw
       - /opt/appdata/openclaw/homebrew:/home/linuxbrew/.linuxbrew:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.openclaw-rtr.entrypoints=https"
+      - "traefik.http.routers.openclaw-rtr.rule=Host(`openclaw.${DOMAIN}`)"
+      - "traefik.http.routers.openclaw-rtr.tls=true"
+      - "traefik.http.routers.openclaw-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.openclaw-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.openclaw-rtr.service=openclaw-svc"
+      - "traefik.http.services.openclaw-svc.loadbalancer.server.port=18789"
 networks:
   proxy:
     driver: bridge

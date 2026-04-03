@@ -20,6 +20,16 @@ services:
     volumes:
       - /opt/appdata/dolibarr/documents:/var/www/documents/:rw
       - /opt/appdata/dolibarr/modules:/var/www/html/custom:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.dolibarr-rtr.entrypoints=https"
+      - "traefik.http.routers.dolibarr-rtr.rule=Host(`dolibarr.${DOMAIN}`)"
+      - "traefik.http.routers.dolibarr-rtr.tls=true"
+      - "traefik.http.routers.dolibarr-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.dolibarr-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.dolibarr-rtr.service=dolibarr-svc"
+      - "traefik.http.services.dolibarr-svc.loadbalancer.server.port=80"
 networks:
   proxy:
     driver: bridge

@@ -20,6 +20,16 @@ services:
     volumes:
       - /opt/appdata/strmbridge/data:/app/data/:rw
       - /opt/appdata/strmbridge/media:/app/media/:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.strmbridge-rtr.entrypoints=https"
+      - "traefik.http.routers.strmbridge-rtr.rule=Host(`strmbridge.${DOMAIN}`)"
+      - "traefik.http.routers.strmbridge-rtr.tls=true"
+      - "traefik.http.routers.strmbridge-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.strmbridge-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.strmbridge-rtr.service=strmbridge-svc"
+      - "traefik.http.services.strmbridge-svc.loadbalancer.server.port=9847"
 networks:
   proxy:
     driver: bridge

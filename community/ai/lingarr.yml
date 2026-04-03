@@ -29,6 +29,16 @@ services:
       - proxy
     volumes:
       - /opt/appdata/lingarr/config:/app/config:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.lingarr-rtr.entrypoints=https"
+      - "traefik.http.routers.lingarr-rtr.rule=Host(`lingarr.${DOMAIN}`)"
+      - "traefik.http.routers.lingarr-rtr.tls=true"
+      - "traefik.http.routers.lingarr-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.lingarr-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.lingarr-rtr.service=lingarr-svc"
+      - "traefik.http.services.lingarr-svc.loadbalancer.server.port=8080"
 networks:
   proxy:
     driver: bridge

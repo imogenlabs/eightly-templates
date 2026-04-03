@@ -29,6 +29,16 @@ services:
       - proxy
     volumes:
       - /opt/appdata/bitmagnet:/config:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.binhex-bitmagnet-rtr.entrypoints=https"
+      - "traefik.http.routers.binhex-bitmagnet-rtr.rule=Host(`binhex-bitmagnet.${DOMAIN}`)"
+      - "traefik.http.routers.binhex-bitmagnet-rtr.tls=true"
+      - "traefik.http.routers.binhex-bitmagnet-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.binhex-bitmagnet-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.binhex-bitmagnet-rtr.service=binhex-bitmagnet-svc"
+      - "traefik.http.services.binhex-bitmagnet-svc.loadbalancer.server.port=3333"
 networks:
   proxy:
     driver: bridge

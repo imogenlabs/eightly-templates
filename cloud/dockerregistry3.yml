@@ -15,6 +15,16 @@ services:
       - proxy
     volumes:
       - /opt/appdata/registry:/var/lib/registry:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.dockerregistry3-rtr.entrypoints=https"
+      - "traefik.http.routers.dockerregistry3-rtr.rule=Host(`dockerregistry3.${DOMAIN}`)"
+      - "traefik.http.routers.dockerregistry3-rtr.tls=true"
+      - "traefik.http.routers.dockerregistry3-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.dockerregistry3-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.dockerregistry3-rtr.service=dockerregistry3-svc"
+      - "traefik.http.services.dockerregistry3-svc.loadbalancer.server.port=5000"
 networks:
   proxy:
     driver: bridge

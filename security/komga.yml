@@ -17,6 +17,16 @@ services:
     volumes:
       - /opt/appdata/komga/:/config:rw
       - /mnt/Media/books:/books:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.komga-rtr.entrypoints=https"
+      - "traefik.http.routers.komga-rtr.rule=Host(`komga.${DOMAIN}`)"
+      - "traefik.http.routers.komga-rtr.tls=true"
+      - "traefik.http.routers.komga-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.komga-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.komga-rtr.service=komga-svc"
+      - "traefik.http.services.komga-svc.loadbalancer.server.port=25600"
 networks:
   proxy:
     driver: bridge

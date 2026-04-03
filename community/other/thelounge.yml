@@ -16,6 +16,16 @@ services:
       - proxy
     volumes:
       - /opt/appdata/thelounge/config:/config:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.thelounge-rtr.entrypoints=https"
+      - "traefik.http.routers.thelounge-rtr.rule=Host(`thelounge.${DOMAIN}`)"
+      - "traefik.http.routers.thelounge-rtr.tls=true"
+      - "traefik.http.routers.thelounge-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.thelounge-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.thelounge-rtr.service=thelounge-svc"
+      - "traefik.http.services.thelounge-svc.loadbalancer.server.port=9000"
 networks:
   proxy:
     driver: bridge

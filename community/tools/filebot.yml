@@ -56,6 +56,16 @@ services:
       - /mnt/user:/storage:rw
       - /opt/appdata/filebot/watch:/watch:rw
       - /opt/appdata/filebot/output:/output:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.filebot-rtr.entrypoints=https"
+      - "traefik.http.routers.filebot-rtr.rule=Host(`filebot.${DOMAIN}`)"
+      - "traefik.http.routers.filebot-rtr.tls=true"
+      - "traefik.http.routers.filebot-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.filebot-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.filebot-rtr.service=filebot-svc"
+      - "traefik.http.services.filebot-svc.loadbalancer.server.port=5800"
 networks:
   proxy:
     driver: bridge

@@ -25,6 +25,16 @@ services:
       - proxy
     volumes:
       - /opt/appdata/dsmrreader/home/dsmr/app/backups:/home/dsmr/app/backups:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.dsmrreader-rtr.entrypoints=https"
+      - "traefik.http.routers.dsmrreader-rtr.rule=Host(`dsmrreader.${DOMAIN}`)"
+      - "traefik.http.routers.dsmrreader-rtr.tls=true"
+      - "traefik.http.routers.dsmrreader-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.dsmrreader-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.dsmrreader-rtr.service=dsmrreader-svc"
+      - "traefik.http.services.dsmrreader-svc.loadbalancer.server.port=80"
 networks:
   proxy:
     driver: bridge

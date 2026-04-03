@@ -16,6 +16,16 @@ services:
       - proxy
     volumes:
       - /opt/appdata/nodered:/data:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.noderedv2beta-rtr.entrypoints=https"
+      - "traefik.http.routers.noderedv2beta-rtr.rule=Host(`noderedv2beta.${DOMAIN}`)"
+      - "traefik.http.routers.noderedv2beta-rtr.tls=true"
+      - "traefik.http.routers.noderedv2beta-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.noderedv2beta-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.noderedv2beta-rtr.service=noderedv2beta-svc"
+      - "traefik.http.services.noderedv2beta-svc.loadbalancer.server.port=1880"
 networks:
   proxy:
     driver: bridge

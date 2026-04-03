@@ -15,6 +15,16 @@ services:
       - proxy
     volumes:
       - /opt/appdata/send/uploads:/uploads:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.send-rtr.entrypoints=https"
+      - "traefik.http.routers.send-rtr.rule=Host(`send.${DOMAIN}`)"
+      - "traefik.http.routers.send-rtr.tls=true"
+      - "traefik.http.routers.send-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.send-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.send-rtr.service=send-svc"
+      - "traefik.http.services.send-svc.loadbalancer.server.port=1443"
 networks:
   proxy:
     driver: bridge

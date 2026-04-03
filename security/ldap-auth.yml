@@ -15,6 +15,16 @@ services:
       - 9000:9000/tcp
     networks:
       - proxy
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.ldap-auth-rtr.entrypoints=https"
+      - "traefik.http.routers.ldap-auth-rtr.rule=Host(`ldap-auth.${DOMAIN}`)"
+      - "traefik.http.routers.ldap-auth-rtr.tls=true"
+      - "traefik.http.routers.ldap-auth-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.ldap-auth-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.ldap-auth-rtr.service=ldap-auth-svc"
+      - "traefik.http.services.ldap-auth-svc.loadbalancer.server.port=8888"
 networks:
   proxy:
     driver: bridge

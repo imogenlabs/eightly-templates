@@ -18,6 +18,16 @@ services:
       - /opt/appdata/ts3musicbot/app/ts3mb_tmp:/app/ts3mb_tmp:rw
       - /opt/appdata/ts3musicbot/app/ts3mb_core:/app/ts3mb_core:rw
       - /opt/appdata/ts3musicbot/ts3mb_media:/ts3mb_media:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.ts3musicbot-rtr.entrypoints=https"
+      - "traefik.http.routers.ts3musicbot-rtr.rule=Host(`ts3musicbot.${DOMAIN}`)"
+      - "traefik.http.routers.ts3musicbot-rtr.tls=true"
+      - "traefik.http.routers.ts3musicbot-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.ts3musicbot-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.ts3musicbot-rtr.service=ts3musicbot-svc"
+      - "traefik.http.services.ts3musicbot-svc.loadbalancer.server.port=8080"
 networks:
   proxy:
     driver: bridge

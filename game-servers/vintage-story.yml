@@ -15,6 +15,16 @@ services:
       - proxy
     volumes:
       - /opt/appdata/vintage-story/vintagestory:/vintagestory:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.vintage-story-rtr.entrypoints=https"
+      - "traefik.http.routers.vintage-story-rtr.rule=Host(`vintage-story.${DOMAIN}`)"
+      - "traefik.http.routers.vintage-story-rtr.tls=true"
+      - "traefik.http.routers.vintage-story-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.vintage-story-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.vintage-story-rtr.service=vintage-story-svc"
+      - "traefik.http.services.vintage-story-svc.loadbalancer.server.port=42420"
 networks:
   proxy:
     driver: bridge

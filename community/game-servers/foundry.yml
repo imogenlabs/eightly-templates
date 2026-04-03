@@ -25,6 +25,16 @@ services:
       - proxy
     volumes:
       - /opt/appdata/foundry/data:/data:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.foundry-rtr.entrypoints=https"
+      - "traefik.http.routers.foundry-rtr.rule=Host(`foundry.${DOMAIN}`)"
+      - "traefik.http.routers.foundry-rtr.tls=true"
+      - "traefik.http.routers.foundry-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.foundry-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.foundry-rtr.service=foundry-svc"
+      - "traefik.http.services.foundry-svc.loadbalancer.server.port=30000"
 networks:
   proxy:
     driver: bridge

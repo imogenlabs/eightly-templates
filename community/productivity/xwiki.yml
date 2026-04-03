@@ -15,6 +15,16 @@ services:
       - proxy
     volumes:
       - /opt/appdata/xwiki/usr/local/xwiki:/usr/local/xwiki:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.xwiki-rtr.entrypoints=https"
+      - "traefik.http.routers.xwiki-rtr.rule=Host(`xwiki.${DOMAIN}`)"
+      - "traefik.http.routers.xwiki-rtr.tls=true"
+      - "traefik.http.routers.xwiki-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.xwiki-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.xwiki-rtr.service=xwiki-svc"
+      - "traefik.http.services.xwiki-svc.loadbalancer.server.port=8080"
 networks:
   proxy:
     driver: bridge

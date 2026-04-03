@@ -14,3 +14,19 @@ services:
       - TZ=${TZ}
     volumes:
       - ${APPFOLDER}/quickwit:/config
+    networks:
+      - proxy
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.quickwit-rtr.entrypoints=https"
+      - "traefik.http.routers.quickwit-rtr.rule=Host(`quickwit.${DOMAIN}`)"
+      - "traefik.http.routers.quickwit-rtr.tls=true"
+      - "traefik.http.routers.quickwit-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.quickwit-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.quickwit-rtr.service=quickwit-svc"
+      - "traefik.http.services.quickwit-svc.loadbalancer.server.port=4566"
+networks:
+  proxy:
+    driver: bridge
+    external: true

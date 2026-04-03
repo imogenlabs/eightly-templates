@@ -20,6 +20,16 @@ services:
     volumes:
       - /opt/appdata/machinaris-pipscoin:/root/.chia:rw
       - /opt/appdata/machinaris-pipscoin-harvester/plots1:/plots1:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.machinaris-pipscoin-harvester-rtr.entrypoints=https"
+      - "traefik.http.routers.machinaris-pipscoin-harvester-rtr.rule=Host(`machinaris-pipscoin-harvester.${DOMAIN}`)"
+      - "traefik.http.routers.machinaris-pipscoin-harvester-rtr.tls=true"
+      - "traefik.http.routers.machinaris-pipscoin-harvester-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.machinaris-pipscoin-harvester-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.machinaris-pipscoin-harvester-rtr.service=machinaris-pipscoin-harvester-svc"
+      - "traefik.http.services.machinaris-pipscoin-harvester-svc.loadbalancer.server.port=8958"
 networks:
   proxy:
     driver: bridge

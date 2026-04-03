@@ -20,6 +20,16 @@ services:
     volumes:
       - /opt/appdata/machinaris-gigahorse:/root/.chia:rw
       - /opt/appdata/machinaris-gigahorse-harvester/plots1:/plots1:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.machinaris-gigahorse-harvester-rtr.entrypoints=https"
+      - "traefik.http.routers.machinaris-gigahorse-harvester-rtr.rule=Host(`machinaris-gigahorse-harvester.${DOMAIN}`)"
+      - "traefik.http.routers.machinaris-gigahorse-harvester-rtr.tls=true"
+      - "traefik.http.routers.machinaris-gigahorse-harvester-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.machinaris-gigahorse-harvester-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.machinaris-gigahorse-harvester-rtr.service=machinaris-gigahorse-harvester-svc"
+      - "traefik.http.services.machinaris-gigahorse-harvester-svc.loadbalancer.server.port=8959"
 networks:
   proxy:
     driver: bridge

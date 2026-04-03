@@ -22,6 +22,16 @@ services:
       - /opt/appdata/spotizerr-phoenix/app/downloads:/app/downloads:rw
       - /opt/appdata/spotizerr/logs:/app/logs:rw
       - /opt/appdata/spotizerr-phoenix/cache:/app/.cache:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.spotizerr-phoenix-rtr.entrypoints=https"
+      - "traefik.http.routers.spotizerr-phoenix-rtr.rule=Host(`spotizerr-phoenix.${DOMAIN}`)"
+      - "traefik.http.routers.spotizerr-phoenix-rtr.tls=true"
+      - "traefik.http.routers.spotizerr-phoenix-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.spotizerr-phoenix-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.spotizerr-phoenix-rtr.service=spotizerr-phoenix-svc"
+      - "traefik.http.services.spotizerr-phoenix-svc.loadbalancer.server.port=7171"
 networks:
   proxy:
     driver: bridge

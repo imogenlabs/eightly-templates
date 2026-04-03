@@ -18,6 +18,16 @@ services:
       - 5000:5000/tcp
     networks:
       - proxy
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.cryptgeon-redis-rtr.entrypoints=https"
+      - "traefik.http.routers.cryptgeon-redis-rtr.rule=Host(`cryptgeon-redis.${DOMAIN}`)"
+      - "traefik.http.routers.cryptgeon-redis-rtr.tls=true"
+      - "traefik.http.routers.cryptgeon-redis-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.cryptgeon-redis-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.cryptgeon-redis-rtr.service=cryptgeon-redis-svc"
+      - "traefik.http.services.cryptgeon-redis-svc.loadbalancer.server.port=5000"
 networks:
   proxy:
     driver: bridge

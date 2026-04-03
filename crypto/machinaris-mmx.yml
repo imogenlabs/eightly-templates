@@ -24,6 +24,16 @@ services:
       - /opt/appdata/machinaris-mmx:/root/.chia:rw
       - /opt/appdata/machinaris-mmx/plots1:/plots1:rw
       - /opt/appdata/machinaris-mmx/plotting:/plotting:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.machinaris-mmx-rtr.entrypoints=https"
+      - "traefik.http.routers.machinaris-mmx-rtr.rule=Host(`machinaris-mmx.${DOMAIN}`)"
+      - "traefik.http.routers.machinaris-mmx-rtr.tls=true"
+      - "traefik.http.routers.machinaris-mmx-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.machinaris-mmx-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.machinaris-mmx-rtr.service=machinaris-mmx-svc"
+      - "traefik.http.services.machinaris-mmx-svc.loadbalancer.server.port=8940"
 networks:
   proxy:
     driver: bridge

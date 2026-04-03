@@ -21,6 +21,16 @@ services:
       - proxy
     volumes:
       - /opt/appdata/code-server/config:/config:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.code-server-rtr.entrypoints=https"
+      - "traefik.http.routers.code-server-rtr.rule=Host(`code-server.${DOMAIN}`)"
+      - "traefik.http.routers.code-server-rtr.tls=true"
+      - "traefik.http.routers.code-server-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.code-server-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.code-server-rtr.service=code-server-svc"
+      - "traefik.http.services.code-server-svc.loadbalancer.server.port=8443"
 networks:
   proxy:
     driver: bridge

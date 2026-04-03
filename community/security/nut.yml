@@ -18,6 +18,16 @@ services:
       - /opt/appdata/nut/nut/conf:/nut/conf:rw
       - /opt/appdata/nut/nut/_NSPOUT:/nut/_NSPOUT:rw
       - /opt/appdata/nut/nut/titledb:/nut/titledb:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.nut-rtr.entrypoints=https"
+      - "traefik.http.routers.nut-rtr.rule=Host(`nut.${DOMAIN}`)"
+      - "traefik.http.routers.nut-rtr.tls=true"
+      - "traefik.http.routers.nut-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.nut-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.nut-rtr.service=nut-svc"
+      - "traefik.http.services.nut-svc.loadbalancer.server.port=9000"
 networks:
   proxy:
     driver: bridge

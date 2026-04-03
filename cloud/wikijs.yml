@@ -23,6 +23,16 @@ services:
       - proxy
     volumes:
       - /opt/appdata/wikijs/logs:/logs:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.wikijs-rtr.entrypoints=https"
+      - "traefik.http.routers.wikijs-rtr.rule=Host(`wikijs.${DOMAIN}`)"
+      - "traefik.http.routers.wikijs-rtr.tls=true"
+      - "traefik.http.routers.wikijs-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.wikijs-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.wikijs-rtr.service=wikijs-svc"
+      - "traefik.http.services.wikijs-svc.loadbalancer.server.port=3000"
 networks:
   proxy:
     driver: bridge

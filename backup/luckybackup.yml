@@ -17,6 +17,16 @@ services:
     volumes:
       - /opt/appdata/luckybackup/luckybackup:/luckybackup:rw
       - /opt/appdata/luckybackup/mnt/user:/mnt/user:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.luckybackup-rtr.entrypoints=https"
+      - "traefik.http.routers.luckybackup-rtr.rule=Host(`luckybackup.${DOMAIN}`)"
+      - "traefik.http.routers.luckybackup-rtr.tls=true"
+      - "traefik.http.routers.luckybackup-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.luckybackup-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.luckybackup-rtr.service=luckybackup-svc"
+      - "traefik.http.services.luckybackup-svc.loadbalancer.server.port=8080"
 networks:
   proxy:
     driver: bridge

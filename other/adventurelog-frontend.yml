@@ -16,6 +16,16 @@ services:
       - 8015:3000/tcp
     networks:
       - proxy
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.adventurelog-frontend-rtr.entrypoints=https"
+      - "traefik.http.routers.adventurelog-frontend-rtr.rule=Host(`adventurelog-frontend.${DOMAIN}`)"
+      - "traefik.http.routers.adventurelog-frontend-rtr.tls=true"
+      - "traefik.http.routers.adventurelog-frontend-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.adventurelog-frontend-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.adventurelog-frontend-rtr.service=adventurelog-frontend-svc"
+      - "traefik.http.services.adventurelog-frontend-svc.loadbalancer.server.port=3000"
 networks:
   proxy:
     driver: bridge

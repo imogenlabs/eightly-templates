@@ -22,6 +22,16 @@ services:
       - proxy
     volumes:
       - /opt/appdata/libre_closet/data:/app/data:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.libre-closet-rtr.entrypoints=https"
+      - "traefik.http.routers.libre-closet-rtr.rule=Host(`libre-closet.${DOMAIN}`)"
+      - "traefik.http.routers.libre-closet-rtr.tls=true"
+      - "traefik.http.routers.libre-closet-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.libre-closet-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.libre-closet-rtr.service=libre-closet-svc"
+      - "traefik.http.services.libre-closet-svc.loadbalancer.server.port=3000"
 networks:
   proxy:
     driver: bridge

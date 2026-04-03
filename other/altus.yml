@@ -17,6 +17,16 @@ services:
       - proxy
     volumes:
       - /opt/appdata/altus/config:/config:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.altus-rtr.entrypoints=https"
+      - "traefik.http.routers.altus-rtr.rule=Host(`altus.${DOMAIN}`)"
+      - "traefik.http.routers.altus-rtr.tls=true"
+      - "traefik.http.routers.altus-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.altus-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.altus-rtr.service=altus-svc"
+      - "traefik.http.services.altus-svc.loadbalancer.server.port=3000"
 networks:
   proxy:
     driver: bridge

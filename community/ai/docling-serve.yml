@@ -23,6 +23,16 @@ services:
       - /opt/appdata/docling/models:/opt/app-root/src/.cache/docling/models:rw
       - /opt/appdata/docling/huggingface_cache:/opt/app-root/src/.cache/huggingface:rw
       - /opt/appdata/docling/easyocr_cache:/opt/app-root/.EasyOCR:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.docling-serve-rtr.entrypoints=https"
+      - "traefik.http.routers.docling-serve-rtr.rule=Host(`docling-serve.${DOMAIN}`)"
+      - "traefik.http.routers.docling-serve-rtr.tls=true"
+      - "traefik.http.routers.docling-serve-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.docling-serve-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.docling-serve-rtr.service=docling-serve-svc"
+      - "traefik.http.services.docling-serve-svc.loadbalancer.server.port=5001"
 networks:
   proxy:
     driver: bridge

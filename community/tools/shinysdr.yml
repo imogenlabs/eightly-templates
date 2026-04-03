@@ -16,6 +16,16 @@ services:
       - proxy
     volumes:
       - /opt/appdata/shinysdr/config:/config:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.shinysdr-rtr.entrypoints=https"
+      - "traefik.http.routers.shinysdr-rtr.rule=Host(`shinysdr.${DOMAIN}`)"
+      - "traefik.http.routers.shinysdr-rtr.tls=true"
+      - "traefik.http.routers.shinysdr-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.shinysdr-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.shinysdr-rtr.service=shinysdr-svc"
+      - "traefik.http.services.shinysdr-svc.loadbalancer.server.port=8100"
 networks:
   proxy:
     driver: bridge

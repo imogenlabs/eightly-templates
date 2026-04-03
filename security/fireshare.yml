@@ -23,6 +23,16 @@ services:
       - /opt/appdata/fireshare/data:/data:rw
       - /opt/appdata/fireshare/videos:/videos:rw
       - /opt/appdata/fireshare/processed:/processed:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.fireshare-rtr.entrypoints=https"
+      - "traefik.http.routers.fireshare-rtr.rule=Host(`fireshare.${DOMAIN}`)"
+      - "traefik.http.routers.fireshare-rtr.tls=true"
+      - "traefik.http.routers.fireshare-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.fireshare-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.fireshare-rtr.service=fireshare-svc"
+      - "traefik.http.services.fireshare-svc.loadbalancer.server.port=80"
 networks:
   proxy:
     driver: bridge

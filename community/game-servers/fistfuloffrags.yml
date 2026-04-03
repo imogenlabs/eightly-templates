@@ -17,6 +17,16 @@ services:
     volumes:
       - /opt/appdata/fistfuloffrags/serverdata/steamcmd:/serverdata/steamcmd:rw
       - /opt/appdata/fistfuloffrags/serverdata/serverfiles:/serverdata/serverfiles:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.fistfuloffrags-rtr.entrypoints=https"
+      - "traefik.http.routers.fistfuloffrags-rtr.rule=Host(`fistfuloffrags.${DOMAIN}`)"
+      - "traefik.http.routers.fistfuloffrags-rtr.tls=true"
+      - "traefik.http.routers.fistfuloffrags-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.fistfuloffrags-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.fistfuloffrags-rtr.service=fistfuloffrags-svc"
+      - "traefik.http.services.fistfuloffrags-svc.loadbalancer.server.port=27015"
 networks:
   proxy:
     driver: bridge

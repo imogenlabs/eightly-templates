@@ -17,6 +17,16 @@ services:
       - proxy
     volumes:
       - /opt/appdata/hydroxide/root/.config/hydroxide:/root/.config/hydroxide:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.hydroxide-rtr.entrypoints=https"
+      - "traefik.http.routers.hydroxide-rtr.rule=Host(`hydroxide.${DOMAIN}`)"
+      - "traefik.http.routers.hydroxide-rtr.tls=true"
+      - "traefik.http.routers.hydroxide-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.hydroxide-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.hydroxide-rtr.service=hydroxide-svc"
+      - "traefik.http.services.hydroxide-svc.loadbalancer.server.port=1025"
 networks:
   proxy:
     driver: bridge

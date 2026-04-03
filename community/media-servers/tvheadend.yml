@@ -18,6 +18,16 @@ services:
     volumes:
       - /opt/appdata/tvheadend/config:/config:rw
       - /opt/appdata/tvheadend/recordings:/recordings:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.tvheadend-rtr.entrypoints=https"
+      - "traefik.http.routers.tvheadend-rtr.rule=Host(`tvheadend.${DOMAIN}`)"
+      - "traefik.http.routers.tvheadend-rtr.tls=true"
+      - "traefik.http.routers.tvheadend-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.tvheadend-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.tvheadend-rtr.service=tvheadend-svc"
+      - "traefik.http.services.tvheadend-svc.loadbalancer.server.port=9981"
 networks:
   proxy:
     driver: bridge

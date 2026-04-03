@@ -17,6 +17,16 @@ services:
     volumes:
       - /opt/appdata/rdesktop/var/run/docker.sock:/var/run/docker.sock:rw
       - /opt/appdata/rdesktop/config:/config:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.rdesktop-rtr.entrypoints=https"
+      - "traefik.http.routers.rdesktop-rtr.rule=Host(`rdesktop.${DOMAIN}`)"
+      - "traefik.http.routers.rdesktop-rtr.tls=true"
+      - "traefik.http.routers.rdesktop-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.rdesktop-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.rdesktop-rtr.service=rdesktop-svc"
+      - "traefik.http.services.rdesktop-svc.loadbalancer.server.port=3389"
 networks:
   proxy:
     driver: bridge

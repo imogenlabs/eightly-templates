@@ -22,6 +22,16 @@ services:
       - 4080:80/tcp
     networks:
       - proxy
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.davical-rtr.entrypoints=https"
+      - "traefik.http.routers.davical-rtr.rule=Host(`davical.${DOMAIN}`)"
+      - "traefik.http.routers.davical-rtr.tls=true"
+      - "traefik.http.routers.davical-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.davical-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.davical-rtr.service=davical-svc"
+      - "traefik.http.services.davical-svc.loadbalancer.server.port=80"
 networks:
   proxy:
     driver: bridge

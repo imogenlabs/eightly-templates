@@ -18,6 +18,16 @@ services:
     volumes:
       - /opt/appdata/automatic1111/data:/data:rw
       - /opt/appdata/automatic1111/output:/output:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.automatic1111-stable-diffusion-web-ui-rtr.entrypoints=https"
+      - "traefik.http.routers.automatic1111-stable-diffusion-web-ui-rtr.rule=Host(`automatic1111-stable-diffusion-web-ui.${DOMAIN}`)"
+      - "traefik.http.routers.automatic1111-stable-diffusion-web-ui-rtr.tls=true"
+      - "traefik.http.routers.automatic1111-stable-diffusion-web-ui-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.automatic1111-stable-diffusion-web-ui-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.automatic1111-stable-diffusion-web-ui-rtr.service=automatic1111-stable-diffusion-web-ui-svc"
+      - "traefik.http.services.automatic1111-stable-diffusion-web-ui-svc.loadbalancer.server.port=7860"
 networks:
   proxy:
     driver: bridge

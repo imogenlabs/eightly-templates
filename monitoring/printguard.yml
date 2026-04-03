@@ -16,6 +16,16 @@ services:
     volumes:
       - /opt/appdata/printguard/data:/data:rw
     privileged: true
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.printguard-rtr.entrypoints=https"
+      - "traefik.http.routers.printguard-rtr.rule=Host(`printguard.${DOMAIN}`)"
+      - "traefik.http.routers.printguard-rtr.tls=true"
+      - "traefik.http.routers.printguard-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.printguard-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.printguard-rtr.service=printguard-svc"
+      - "traefik.http.services.printguard-svc.loadbalancer.server.port=8000"
 networks:
   proxy:
     driver: bridge

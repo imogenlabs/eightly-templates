@@ -19,6 +19,16 @@ services:
     volumes:
       - /opt/appdata/syslog-ng/config:/config:rw
       - /opt/appdata/syslog-ng/var/log:/var/log:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.syslog-ng-rtr.entrypoints=https"
+      - "traefik.http.routers.syslog-ng-rtr.rule=Host(`syslog-ng.${DOMAIN}`)"
+      - "traefik.http.routers.syslog-ng-rtr.tls=true"
+      - "traefik.http.routers.syslog-ng-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.syslog-ng-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.syslog-ng-rtr.service=syslog-ng-svc"
+      - "traefik.http.services.syslog-ng-svc.loadbalancer.server.port=5514"
 networks:
   proxy:
     driver: bridge

@@ -15,6 +15,16 @@ services:
       - proxy
     volumes:
       - /opt/appdata/nspanelmanager:/data:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.nspanelmanager-rtr.entrypoints=https"
+      - "traefik.http.routers.nspanelmanager-rtr.rule=Host(`nspanelmanager.${DOMAIN}`)"
+      - "traefik.http.routers.nspanelmanager-rtr.tls=true"
+      - "traefik.http.routers.nspanelmanager-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.nspanelmanager-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.nspanelmanager-rtr.service=nspanelmanager-svc"
+      - "traefik.http.services.nspanelmanager-svc.loadbalancer.server.port=8000"
 networks:
   proxy:
     driver: bridge

@@ -25,6 +25,16 @@ services:
       - /opt/appdata/tdarr/logs:/app/logs:rw
       - /opt/appdata/tdarr/mnt/media:/mnt/media:rw
       - /opt/appdata/tdarr/temp:/temp:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.tdarr-rtr.entrypoints=https"
+      - "traefik.http.routers.tdarr-rtr.rule=Host(`tdarr.${DOMAIN}`)"
+      - "traefik.http.routers.tdarr-rtr.tls=true"
+      - "traefik.http.routers.tdarr-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.tdarr-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.tdarr-rtr.service=tdarr-svc"
+      - "traefik.http.services.tdarr-svc.loadbalancer.server.port=8266"
 networks:
   proxy:
     driver: bridge

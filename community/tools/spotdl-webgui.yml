@@ -19,6 +19,16 @@ services:
       - /mnt/music:/music:rw
       - /opt/appdata/spotdl:/appdata:rw
       - /opt/appdata/spotdl/cookies.txt:/appdata/cookies.txt:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.spotdl-webgui-rtr.entrypoints=https"
+      - "traefik.http.routers.spotdl-webgui-rtr.rule=Host(`spotdl-webgui.${DOMAIN}`)"
+      - "traefik.http.routers.spotdl-webgui-rtr.tls=true"
+      - "traefik.http.routers.spotdl-webgui-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.spotdl-webgui-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.spotdl-webgui-rtr.service=spotdl-webgui-svc"
+      - "traefik.http.services.spotdl-webgui-svc.loadbalancer.server.port=8800"
 networks:
   proxy:
     driver: bridge

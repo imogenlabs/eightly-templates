@@ -18,6 +18,16 @@ services:
       - proxy
     volumes:
       - /opt/appdata/mosquitto/config:/config:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.mosquitto-rtr.entrypoints=https"
+      - "traefik.http.routers.mosquitto-rtr.rule=Host(`mosquitto.${DOMAIN}`)"
+      - "traefik.http.routers.mosquitto-rtr.tls=true"
+      - "traefik.http.routers.mosquitto-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.mosquitto-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.mosquitto-rtr.service=mosquitto-svc"
+      - "traefik.http.services.mosquitto-svc.loadbalancer.server.port=1883"
 networks:
   proxy:
     driver: bridge

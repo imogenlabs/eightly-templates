@@ -15,6 +15,16 @@ services:
       - proxy
     volumes:
       - /opt/appdata/plaxt/app/keystore:/app/keystore:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.plaxt-rtr.entrypoints=https"
+      - "traefik.http.routers.plaxt-rtr.rule=Host(`plaxt.${DOMAIN}`)"
+      - "traefik.http.routers.plaxt-rtr.tls=true"
+      - "traefik.http.routers.plaxt-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.plaxt-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.plaxt-rtr.service=plaxt-svc"
+      - "traefik.http.services.plaxt-svc.loadbalancer.server.port=8000"
 networks:
   proxy:
     driver: bridge

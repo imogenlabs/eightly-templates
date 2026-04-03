@@ -14,3 +14,19 @@ services:
       - TZ=${TZ}
     volumes:
       - ${APPFOLDER}/vocard:/config
+    networks:
+      - proxy
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.vocard-rtr.entrypoints=https"
+      - "traefik.http.routers.vocard-rtr.rule=Host(`vocard.${DOMAIN}`)"
+      - "traefik.http.routers.vocard-rtr.tls=true"
+      - "traefik.http.routers.vocard-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.vocard-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.vocard-rtr.service=vocard-svc"
+      - "traefik.http.services.vocard-svc.loadbalancer.server.port=49152"
+networks:
+  proxy:
+    driver: bridge
+    external: true

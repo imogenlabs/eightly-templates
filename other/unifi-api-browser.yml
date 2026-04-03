@@ -22,6 +22,16 @@ services:
       - 8080:8000/tcp
     networks:
       - proxy
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.unifi-api-browser-rtr.entrypoints=https"
+      - "traefik.http.routers.unifi-api-browser-rtr.rule=Host(`unifi-api-browser.${DOMAIN}`)"
+      - "traefik.http.routers.unifi-api-browser-rtr.tls=true"
+      - "traefik.http.routers.unifi-api-browser-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.unifi-api-browser-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.unifi-api-browser-rtr.service=unifi-api-browser-svc"
+      - "traefik.http.services.unifi-api-browser-svc.loadbalancer.server.port=8000"
 networks:
   proxy:
     driver: bridge

@@ -17,6 +17,16 @@ services:
       - proxy
     volumes:
       - /opt/appdata/allthemods8/:/data:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.allthemods8-rtr.entrypoints=https"
+      - "traefik.http.routers.allthemods8-rtr.rule=Host(`allthemods8.${DOMAIN}`)"
+      - "traefik.http.routers.allthemods8-rtr.tls=true"
+      - "traefik.http.routers.allthemods8-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.allthemods8-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.allthemods8-rtr.service=allthemods8-svc"
+      - "traefik.http.services.allthemods8-svc.loadbalancer.server.port=25565"
 networks:
   proxy:
     driver: bridge

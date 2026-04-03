@@ -17,6 +17,16 @@ services:
       - proxy
     volumes:
       - /opt/appdata/atm9/:/data:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.all-the-mods-9-mohistmc-rtr.entrypoints=https"
+      - "traefik.http.routers.all-the-mods-9-mohistmc-rtr.rule=Host(`all-the-mods-9-mohistmc.${DOMAIN}`)"
+      - "traefik.http.routers.all-the-mods-9-mohistmc-rtr.tls=true"
+      - "traefik.http.routers.all-the-mods-9-mohistmc-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.all-the-mods-9-mohistmc-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.all-the-mods-9-mohistmc-rtr.service=all-the-mods-9-mohistmc-svc"
+      - "traefik.http.services.all-the-mods-9-mohistmc-svc.loadbalancer.server.port=25565"
 networks:
   proxy:
     driver: bridge

@@ -13,6 +13,16 @@ services:
       - 9222:9222/tcp
     networks:
       - proxy
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.chrome-rtr.entrypoints=https"
+      - "traefik.http.routers.chrome-rtr.rule=Host(`chrome.${DOMAIN}`)"
+      - "traefik.http.routers.chrome-rtr.tls=true"
+      - "traefik.http.routers.chrome-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.chrome-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.chrome-rtr.service=chrome-svc"
+      - "traefik.http.services.chrome-svc.loadbalancer.server.port=9222"
 networks:
   proxy:
     driver: bridge

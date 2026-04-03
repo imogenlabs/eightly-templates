@@ -24,6 +24,16 @@ services:
     volumes:
       - /opt/appdata/koillection/conf:/conf:rw
       - /opt/appdata/koillection/uploads:/uploads:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.koillection-rtr.entrypoints=https"
+      - "traefik.http.routers.koillection-rtr.rule=Host(`koillection.${DOMAIN}`)"
+      - "traefik.http.routers.koillection-rtr.tls=true"
+      - "traefik.http.routers.koillection-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.koillection-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.koillection-rtr.service=koillection-svc"
+      - "traefik.http.services.koillection-svc.loadbalancer.server.port=80"
 networks:
   proxy:
     driver: bridge

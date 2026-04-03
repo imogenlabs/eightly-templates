@@ -21,6 +21,16 @@ services:
     volumes:
       - /opt/appdata/homarr/appdata:/appdata:rw
       - /opt/appdata/homarr/var/run/docker.sock:/var/run/docker.sock:ro
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.homarr-rtr.entrypoints=https"
+      - "traefik.http.routers.homarr-rtr.rule=Host(`homarr.${DOMAIN}`)"
+      - "traefik.http.routers.homarr-rtr.tls=true"
+      - "traefik.http.routers.homarr-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.homarr-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.homarr-rtr.service=homarr-svc"
+      - "traefik.http.services.homarr-svc.loadbalancer.server.port=7575"
 networks:
   proxy:
     driver: bridge

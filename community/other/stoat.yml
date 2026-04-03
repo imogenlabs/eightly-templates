@@ -14,3 +14,19 @@ services:
       - TZ=${TZ}
     volumes:
       - ${APPFOLDER}/stoat:/config
+    networks:
+      - proxy
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.stoat-rtr.entrypoints=https"
+      - "traefik.http.routers.stoat-rtr.rule=Host(`stoat.${DOMAIN}`)"
+      - "traefik.http.routers.stoat-rtr.tls=true"
+      - "traefik.http.routers.stoat-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.stoat-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.stoat-rtr.service=stoat-svc"
+      - "traefik.http.services.stoat-svc.loadbalancer.server.port=6379"
+networks:
+  proxy:
+    driver: bridge
+    external: true

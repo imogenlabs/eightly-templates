@@ -17,6 +17,16 @@ services:
       - proxy
     volumes:
       - /opt/appdata/atm9sky/:/data:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.all-the-mods-9-to-the-sky-rtr.entrypoints=https"
+      - "traefik.http.routers.all-the-mods-9-to-the-sky-rtr.rule=Host(`all-the-mods-9-to-the-sky.${DOMAIN}`)"
+      - "traefik.http.routers.all-the-mods-9-to-the-sky-rtr.tls=true"
+      - "traefik.http.routers.all-the-mods-9-to-the-sky-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.all-the-mods-9-to-the-sky-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.all-the-mods-9-to-the-sky-rtr.service=all-the-mods-9-to-the-sky-svc"
+      - "traefik.http.services.all-the-mods-9-to-the-sky-svc.loadbalancer.server.port=25565"
 networks:
   proxy:
     driver: bridge

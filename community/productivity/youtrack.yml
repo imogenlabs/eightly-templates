@@ -18,6 +18,16 @@ services:
       - /opt/appdata/youtrack/opt/youtrack/logs/:/opt/youtrack/logs/:rw
       - /opt/appdata/youtrack/opt/youtrack/backups/:/opt/youtrack/backups/:rw
       - /opt/appdata/youtrack/opt/youtrack/conf/:/opt/youtrack/conf/:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.youtrack-rtr.entrypoints=https"
+      - "traefik.http.routers.youtrack-rtr.rule=Host(`youtrack.${DOMAIN}`)"
+      - "traefik.http.routers.youtrack-rtr.tls=true"
+      - "traefik.http.routers.youtrack-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.youtrack-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.youtrack-rtr.service=youtrack-svc"
+      - "traefik.http.services.youtrack-svc.loadbalancer.server.port=8080"
 networks:
   proxy:
     driver: bridge

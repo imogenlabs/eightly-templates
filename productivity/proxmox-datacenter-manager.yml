@@ -20,6 +20,16 @@ services:
       - /opt/appdata/proxmox-datacenter-manager/data:/var/log/proxmox-datacenter-manager:rw
       - /opt/appdata/proxmox-datacenter-manager/root:/root:rw
       - /sys/fs/cgroup:/sys/fs/cgroup:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.proxmox-datacenter-manager-rtr.entrypoints=https"
+      - "traefik.http.routers.proxmox-datacenter-manager-rtr.rule=Host(`proxmox-datacenter-manager.${DOMAIN}`)"
+      - "traefik.http.routers.proxmox-datacenter-manager-rtr.tls=true"
+      - "traefik.http.routers.proxmox-datacenter-manager-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.proxmox-datacenter-manager-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.proxmox-datacenter-manager-rtr.service=proxmox-datacenter-manager-svc"
+      - "traefik.http.services.proxmox-datacenter-manager-svc.loadbalancer.server.port=8443"
 networks:
   proxy:
     driver: bridge

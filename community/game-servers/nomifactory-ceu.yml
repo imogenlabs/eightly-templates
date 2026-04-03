@@ -17,6 +17,16 @@ services:
       - proxy
     volumes:
       - /opt/appdata/nomifactoryceu/:/data:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.nomifactory-ceu-rtr.entrypoints=https"
+      - "traefik.http.routers.nomifactory-ceu-rtr.rule=Host(`nomifactory-ceu.${DOMAIN}`)"
+      - "traefik.http.routers.nomifactory-ceu-rtr.tls=true"
+      - "traefik.http.routers.nomifactory-ceu-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.nomifactory-ceu-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.nomifactory-ceu-rtr.service=nomifactory-ceu-svc"
+      - "traefik.http.services.nomifactory-ceu-svc.loadbalancer.server.port=25565"
 networks:
   proxy:
     driver: bridge

@@ -17,6 +17,16 @@ services:
     volumes:
       - /opt/appdata/facet/data:/data:rw
       - /opt/appdata/facet/uploads:/uploads:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.facet-rtr.entrypoints=https"
+      - "traefik.http.routers.facet-rtr.rule=Host(`facet.${DOMAIN}`)"
+      - "traefik.http.routers.facet-rtr.tls=true"
+      - "traefik.http.routers.facet-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.facet-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.facet-rtr.service=facet-svc"
+      - "traefik.http.services.facet-svc.loadbalancer.server.port=8080"
 networks:
   proxy:
     driver: bridge

@@ -15,6 +15,16 @@ services:
       - proxy
     volumes:
       - /opt/appdata/suistartpage/:/usr/share/nginx/html:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.suistartpage-rtr.entrypoints=https"
+      - "traefik.http.routers.suistartpage-rtr.rule=Host(`suistartpage.${DOMAIN}`)"
+      - "traefik.http.routers.suistartpage-rtr.tls=true"
+      - "traefik.http.routers.suistartpage-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.suistartpage-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.suistartpage-rtr.service=suistartpage-svc"
+      - "traefik.http.services.suistartpage-svc.loadbalancer.server.port=80"
 networks:
   proxy:
     driver: bridge

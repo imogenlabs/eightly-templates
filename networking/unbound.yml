@@ -16,6 +16,16 @@ services:
       - proxy
     volumes:
       - /opt/appdata/unbound/opt/unbound/etc/unbound/:/opt/unbound/etc/unbound/:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.unbound-rtr.entrypoints=https"
+      - "traefik.http.routers.unbound-rtr.rule=Host(`unbound.${DOMAIN}`)"
+      - "traefik.http.routers.unbound-rtr.tls=true"
+      - "traefik.http.routers.unbound-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.unbound-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.unbound-rtr.service=unbound-svc"
+      - "traefik.http.services.unbound-svc.loadbalancer.server.port=53"
 networks:
   proxy:
     driver: bridge

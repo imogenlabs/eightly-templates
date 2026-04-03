@@ -18,6 +18,16 @@ services:
       - proxy
     volumes:
       - /opt/appdata/sox-player/data:/data:ro
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.sox-player-rtr.entrypoints=https"
+      - "traefik.http.routers.sox-player-rtr.rule=Host(`sox-player.${DOMAIN}`)"
+      - "traefik.http.routers.sox-player-rtr.tls=true"
+      - "traefik.http.routers.sox-player-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.sox-player-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.sox-player-rtr.service=sox-player-svc"
+      - "traefik.http.services.sox-player-svc.loadbalancer.server.port=3859"
 networks:
   proxy:
     driver: bridge

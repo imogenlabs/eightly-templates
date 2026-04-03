@@ -13,6 +13,16 @@ services:
       - 8000:8000/tcp
     networks:
       - proxy
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.fass-rtr.entrypoints=https"
+      - "traefik.http.routers.fass-rtr.rule=Host(`fass.${DOMAIN}`)"
+      - "traefik.http.routers.fass-rtr.tls=true"
+      - "traefik.http.routers.fass-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.fass-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.fass-rtr.service=fass-svc"
+      - "traefik.http.services.fass-svc.loadbalancer.server.port=8000"
 networks:
   proxy:
     driver: bridge

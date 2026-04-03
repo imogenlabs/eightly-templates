@@ -20,6 +20,16 @@ services:
       - proxy
     volumes:
       - /opt/appdata/unmanic-central-datastore:/config:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.unmanic-central-datastore-rtr.entrypoints=https"
+      - "traefik.http.routers.unmanic-central-datastore-rtr.rule=Host(`unmanic-central-datastore.${DOMAIN}`)"
+      - "traefik.http.routers.unmanic-central-datastore-rtr.tls=true"
+      - "traefik.http.routers.unmanic-central-datastore-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.unmanic-central-datastore-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.unmanic-central-datastore-rtr.service=unmanic-central-datastore-svc"
+      - "traefik.http.services.unmanic-central-datastore-svc.loadbalancer.server.port=8889"
 networks:
   proxy:
     driver: bridge

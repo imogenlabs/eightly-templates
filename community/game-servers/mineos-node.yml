@@ -20,6 +20,16 @@ services:
     volumes:
       - /opt/appdata/minecraft/:/var/games/minecraft:rw
       - /mnt/cache/minecraft:/mnt/data:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.mineos-node-rtr.entrypoints=https"
+      - "traefik.http.routers.mineos-node-rtr.rule=Host(`mineos-node.${DOMAIN}`)"
+      - "traefik.http.routers.mineos-node-rtr.tls=true"
+      - "traefik.http.routers.mineos-node-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.mineos-node-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.mineos-node-rtr.service=mineos-node-svc"
+      - "traefik.http.services.mineos-node-svc.loadbalancer.server.port=25565"
 networks:
   proxy:
     driver: bridge

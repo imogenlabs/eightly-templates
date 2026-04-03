@@ -28,6 +28,16 @@ services:
       - /opt/appdata/official-windows/shared:/data:rw
       - /opt/appdata/binhex-official-windows/custom.iso:/custom.iso:rw
       - /opt/appdata/binhex-official-windows/oem:/oem:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.binhex-official-windows-rtr.entrypoints=https"
+      - "traefik.http.routers.binhex-official-windows-rtr.rule=Host(`binhex-official-windows.${DOMAIN}`)"
+      - "traefik.http.routers.binhex-official-windows-rtr.tls=true"
+      - "traefik.http.routers.binhex-official-windows-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.binhex-official-windows-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.binhex-official-windows-rtr.service=binhex-official-windows-svc"
+      - "traefik.http.services.binhex-official-windows-svc.loadbalancer.server.port=8006"
 networks:
   proxy:
     driver: bridge

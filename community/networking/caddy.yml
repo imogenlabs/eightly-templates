@@ -26,6 +26,16 @@ services:
       - proxy
     volumes:
       - /opt/appdata/caddy/config:/config:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.caddy-rtr.entrypoints=https"
+      - "traefik.http.routers.caddy-rtr.rule=Host(`caddy.${DOMAIN}`)"
+      - "traefik.http.routers.caddy-rtr.tls=true"
+      - "traefik.http.routers.caddy-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.caddy-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.caddy-rtr.service=caddy-svc"
+      - "traefik.http.services.caddy-svc.loadbalancer.server.port=8080"
 networks:
   proxy:
     driver: bridge

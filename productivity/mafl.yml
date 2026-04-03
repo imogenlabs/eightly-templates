@@ -17,6 +17,16 @@ services:
       - /opt/appdata/mafl/config.yaml:/app/data/config.yml:ro
       - /opt/appdata/mafl/favicons:/app/public/favicons:rw
       - /opt/appdata/mafl/icons:/app/public/icons:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.mafl-rtr.entrypoints=https"
+      - "traefik.http.routers.mafl-rtr.rule=Host(`mafl.${DOMAIN}`)"
+      - "traefik.http.routers.mafl-rtr.tls=true"
+      - "traefik.http.routers.mafl-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.mafl-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.mafl-rtr.service=mafl-svc"
+      - "traefik.http.services.mafl-svc.loadbalancer.server.port=3000"
 networks:
   proxy:
     driver: bridge

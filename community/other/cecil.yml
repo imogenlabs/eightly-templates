@@ -16,6 +16,16 @@ services:
       - proxy
     volumes:
       - /opt/appdata/cecil/config:/opt/cecil:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.cecil-rtr.entrypoints=https"
+      - "traefik.http.routers.cecil-rtr.rule=Host(`cecil.${DOMAIN}`)"
+      - "traefik.http.routers.cecil-rtr.tls=true"
+      - "traefik.http.routers.cecil-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.cecil-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.cecil-rtr.service=cecil-svc"
+      - "traefik.http.services.cecil-svc.loadbalancer.server.port=38355"
 networks:
   proxy:
     driver: bridge

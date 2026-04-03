@@ -27,6 +27,16 @@ services:
     volumes:
       - /mnt/cache/appdata/openconnect/:/config:rw
     privileged: true
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.openconnectserver-rtr.entrypoints=https"
+      - "traefik.http.routers.openconnectserver-rtr.rule=Host(`openconnectserver.${DOMAIN}`)"
+      - "traefik.http.routers.openconnectserver-rtr.tls=true"
+      - "traefik.http.routers.openconnectserver-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.openconnectserver-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.openconnectserver-rtr.service=openconnectserver-svc"
+      - "traefik.http.services.openconnectserver-svc.loadbalancer.server.port=4443"
 networks:
   proxy:
     driver: bridge

@@ -15,6 +15,16 @@ services:
       - 5173:5173/tcp
     networks:
       - proxy
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.grimoire-rtr.entrypoints=https"
+      - "traefik.http.routers.grimoire-rtr.rule=Host(`grimoire.${DOMAIN}`)"
+      - "traefik.http.routers.grimoire-rtr.tls=true"
+      - "traefik.http.routers.grimoire-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.grimoire-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.grimoire-rtr.service=grimoire-svc"
+      - "traefik.http.services.grimoire-svc.loadbalancer.server.port=5173"
 networks:
   proxy:
     driver: bridge

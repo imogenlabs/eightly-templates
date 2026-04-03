@@ -17,6 +17,16 @@ services:
       - proxy
     volumes:
       - /mnt/cache/appdata/signal-api:/home/.local/share/signal-cli:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.signal-api-rtr.entrypoints=https"
+      - "traefik.http.routers.signal-api-rtr.rule=Host(`signal-api.${DOMAIN}`)"
+      - "traefik.http.routers.signal-api-rtr.tls=true"
+      - "traefik.http.routers.signal-api-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.signal-api-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.signal-api-rtr.service=signal-api-svc"
+      - "traefik.http.services.signal-api-svc.loadbalancer.server.port=8080"
 networks:
   proxy:
     driver: bridge

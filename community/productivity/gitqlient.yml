@@ -17,6 +17,16 @@ services:
       - proxy
     volumes:
       - /opt/appdata/gitqlient/config:/config:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.gitqlient-rtr.entrypoints=https"
+      - "traefik.http.routers.gitqlient-rtr.rule=Host(`gitqlient.${DOMAIN}`)"
+      - "traefik.http.routers.gitqlient-rtr.tls=true"
+      - "traefik.http.routers.gitqlient-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.gitqlient-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.gitqlient-rtr.service=gitqlient-svc"
+      - "traefik.http.services.gitqlient-svc.loadbalancer.server.port=3000"
 networks:
   proxy:
     driver: bridge

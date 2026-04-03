@@ -18,6 +18,16 @@ services:
       - proxy
     volumes:
       - /opt/appdata/obico/config:/config:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.obico-rtr.entrypoints=https"
+      - "traefik.http.routers.obico-rtr.rule=Host(`obico.${DOMAIN}`)"
+      - "traefik.http.routers.obico-rtr.tls=true"
+      - "traefik.http.routers.obico-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.obico-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.obico-rtr.service=obico-svc"
+      - "traefik.http.services.obico-svc.loadbalancer.server.port=3334"
 networks:
   proxy:
     driver: bridge

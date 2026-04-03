@@ -18,6 +18,16 @@ services:
     volumes:
       - /opt/appdata/brainrotguard/db:/app/db:rw
       - /opt/appdata/brainrotguard/app/config.yaml:/app/config.yaml:ro
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.brainrotguard-rtr.entrypoints=https"
+      - "traefik.http.routers.brainrotguard-rtr.rule=Host(`brainrotguard.${DOMAIN}`)"
+      - "traefik.http.routers.brainrotguard-rtr.tls=true"
+      - "traefik.http.routers.brainrotguard-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.brainrotguard-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.brainrotguard-rtr.service=brainrotguard-svc"
+      - "traefik.http.services.brainrotguard-svc.loadbalancer.server.port=8080"
 networks:
   proxy:
     driver: bridge

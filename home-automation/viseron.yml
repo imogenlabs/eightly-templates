@@ -15,6 +15,16 @@ services:
       - proxy
     volumes:
       - /opt/appdata/viseron/config:/config:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.viseron-rtr.entrypoints=https"
+      - "traefik.http.routers.viseron-rtr.rule=Host(`viseron.${DOMAIN}`)"
+      - "traefik.http.routers.viseron-rtr.tls=true"
+      - "traefik.http.routers.viseron-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.viseron-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.viseron-rtr.service=viseron-svc"
+      - "traefik.http.services.viseron-svc.loadbalancer.server.port=8888"
 networks:
   proxy:
     driver: bridge

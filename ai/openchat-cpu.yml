@@ -18,6 +18,16 @@ services:
       - proxy
     volumes:
       - /opt/appdata/models:/models:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.openchat-cpu-rtr.entrypoints=https"
+      - "traefik.http.routers.openchat-cpu-rtr.rule=Host(`openchat-cpu.${DOMAIN}`)"
+      - "traefik.http.routers.openchat-cpu-rtr.tls=true"
+      - "traefik.http.routers.openchat-cpu-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.openchat-cpu-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.openchat-cpu-rtr.service=openchat-cpu-svc"
+      - "traefik.http.services.openchat-cpu-svc.loadbalancer.server.port=3000"
 networks:
   proxy:
     driver: bridge

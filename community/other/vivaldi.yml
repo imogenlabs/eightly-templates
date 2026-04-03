@@ -18,6 +18,16 @@ services:
       - proxy
     volumes:
       - /opt/appdata/vivaldi/config:/config:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.vivaldi-rtr.entrypoints=https"
+      - "traefik.http.routers.vivaldi-rtr.rule=Host(`vivaldi.${DOMAIN}`)"
+      - "traefik.http.routers.vivaldi-rtr.tls=true"
+      - "traefik.http.routers.vivaldi-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.vivaldi-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.vivaldi-rtr.service=vivaldi-svc"
+      - "traefik.http.services.vivaldi-svc.loadbalancer.server.port=3000"
 networks:
   proxy:
     driver: bridge

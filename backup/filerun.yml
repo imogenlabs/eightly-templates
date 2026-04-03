@@ -18,6 +18,16 @@ services:
     volumes:
       - /opt/appdata/filerun/:/var/www/html:rw
       - /opt/appdata/filerun/user-files:/user-files:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.filerun-rtr.entrypoints=https"
+      - "traefik.http.routers.filerun-rtr.rule=Host(`filerun.${DOMAIN}`)"
+      - "traefik.http.routers.filerun-rtr.tls=true"
+      - "traefik.http.routers.filerun-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.filerun-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.filerun-rtr.service=filerun-svc"
+      - "traefik.http.services.filerun-svc.loadbalancer.server.port=80"
 networks:
   proxy:
     driver: bridge

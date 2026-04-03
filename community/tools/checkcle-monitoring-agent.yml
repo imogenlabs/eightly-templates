@@ -24,6 +24,16 @@ services:
       - /opt/appdata/checkcle-monitoring-agent/host/root:/host/root:ro
       - /opt/appdata/checkcle-monitoring-agent/host/var/run:/host/var/run:ro
       - /opt/appdata/checkcle-monitoring-agent/host/dev:/host/dev:ro
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.checkcle-monitoring-agent-rtr.entrypoints=https"
+      - "traefik.http.routers.checkcle-monitoring-agent-rtr.rule=Host(`checkcle-monitoring-agent.${DOMAIN}`)"
+      - "traefik.http.routers.checkcle-monitoring-agent-rtr.tls=true"
+      - "traefik.http.routers.checkcle-monitoring-agent-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.checkcle-monitoring-agent-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.checkcle-monitoring-agent-rtr.service=checkcle-monitoring-agent-svc"
+      - "traefik.http.services.checkcle-monitoring-agent-svc.loadbalancer.server.port=8081"
 networks:
   proxy:
     driver: bridge

@@ -15,6 +15,16 @@ services:
       - proxy
     volumes:
       - /opt/appdata/traggo/opt/traggo/data:/opt/traggo/data:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.traggo-rtr.entrypoints=https"
+      - "traefik.http.routers.traggo-rtr.rule=Host(`traggo.${DOMAIN}`)"
+      - "traefik.http.routers.traggo-rtr.tls=true"
+      - "traefik.http.routers.traggo-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.traggo-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.traggo-rtr.service=traggo-svc"
+      - "traefik.http.services.traggo-svc.loadbalancer.server.port=3030"
 networks:
   proxy:
     driver: bridge

@@ -16,6 +16,16 @@ services:
       - proxy
     volumes:
       - /opt/appdata/patreon-credits/output:/app/output:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.patreoncredits-rtr.entrypoints=https"
+      - "traefik.http.routers.patreoncredits-rtr.rule=Host(`patreoncredits.${DOMAIN}`)"
+      - "traefik.http.routers.patreoncredits-rtr.tls=true"
+      - "traefik.http.routers.patreoncredits-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.patreoncredits-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.patreoncredits-rtr.service=patreoncredits-svc"
+      - "traefik.http.services.patreoncredits-svc.loadbalancer.server.port=8787"
 networks:
   proxy:
     driver: bridge

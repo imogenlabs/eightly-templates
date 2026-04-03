@@ -13,3 +13,19 @@ services:
       - TZ=${TZ}
     volumes:
       - ${APPFOLDER}/revel:/config
+    networks:
+      - proxy
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.revel-rtr.entrypoints=https"
+      - "traefik.http.routers.revel-rtr.rule=Host(`revel.${DOMAIN}`)"
+      - "traefik.http.routers.revel-rtr.tls=true"
+      - "traefik.http.routers.revel-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.revel-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.revel-rtr.service=revel-svc"
+      - "traefik.http.services.revel-svc.loadbalancer.server.port=1025"
+networks:
+  proxy:
+    driver: bridge
+    external: true

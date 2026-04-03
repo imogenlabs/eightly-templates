@@ -17,6 +17,16 @@ services:
       - proxy
     volumes:
       - /mnt/seafile/:/shared/:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.seafile-12-rtr.entrypoints=https"
+      - "traefik.http.routers.seafile-12-rtr.rule=Host(`seafile-12.${DOMAIN}`)"
+      - "traefik.http.routers.seafile-12-rtr.tls=true"
+      - "traefik.http.routers.seafile-12-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.seafile-12-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.seafile-12-rtr.service=seafile-12-svc"
+      - "traefik.http.services.seafile-12-svc.loadbalancer.server.port=80"
 networks:
   proxy:
     driver: bridge

@@ -17,6 +17,16 @@ services:
       - proxy
     volumes:
       - /opt/appdata/adguardhome-sync/config:/config:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.adguardhome-sync-rtr.entrypoints=https"
+      - "traefik.http.routers.adguardhome-sync-rtr.rule=Host(`adguardhome-sync.${DOMAIN}`)"
+      - "traefik.http.routers.adguardhome-sync-rtr.tls=true"
+      - "traefik.http.routers.adguardhome-sync-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.adguardhome-sync-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.adguardhome-sync-rtr.service=adguardhome-sync-svc"
+      - "traefik.http.services.adguardhome-sync-svc.loadbalancer.server.port=8080"
 networks:
   proxy:
     driver: bridge

@@ -15,6 +15,16 @@ services:
       - 52000:52000/tcp
     networks:
       - proxy
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.superstreamer-app-rtr.entrypoints=https"
+      - "traefik.http.routers.superstreamer-app-rtr.rule=Host(`superstreamer-app.${DOMAIN}`)"
+      - "traefik.http.routers.superstreamer-app-rtr.tls=true"
+      - "traefik.http.routers.superstreamer-app-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.superstreamer-app-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.superstreamer-app-rtr.service=superstreamer-app-svc"
+      - "traefik.http.services.superstreamer-app-svc.loadbalancer.server.port=52000"
 networks:
   proxy:
     driver: bridge

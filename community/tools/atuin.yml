@@ -19,6 +19,16 @@ services:
       - proxy
     volumes:
       - /opt/appdata/atuin/config:/config:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.atuin-rtr.entrypoints=https"
+      - "traefik.http.routers.atuin-rtr.rule=Host(`atuin.${DOMAIN}`)"
+      - "traefik.http.routers.atuin-rtr.tls=true"
+      - "traefik.http.routers.atuin-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.atuin-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.atuin-rtr.service=atuin-svc"
+      - "traefik.http.services.atuin-svc.loadbalancer.server.port=8888"
 networks:
   proxy:
     driver: bridge

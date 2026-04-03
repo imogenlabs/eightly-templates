@@ -16,6 +16,16 @@ services:
       - proxy
     volumes:
       - /opt/appdata/rclone:/config/rclone:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.nacho-rclone-native-gui-rtr.entrypoints=https"
+      - "traefik.http.routers.nacho-rclone-native-gui-rtr.rule=Host(`nacho-rclone-native-gui.${DOMAIN}`)"
+      - "traefik.http.routers.nacho-rclone-native-gui-rtr.tls=true"
+      - "traefik.http.routers.nacho-rclone-native-gui-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.nacho-rclone-native-gui-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.nacho-rclone-native-gui-rtr.service=nacho-rclone-native-gui-svc"
+      - "traefik.http.services.nacho-rclone-native-gui-svc.loadbalancer.server.port=5572"
 networks:
   proxy:
     driver: bridge

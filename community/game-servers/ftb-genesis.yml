@@ -18,6 +18,16 @@ services:
       - proxy
     volumes:
       - /opt/appdata/ftbgenesis/:/data:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.ftb-genesis-rtr.entrypoints=https"
+      - "traefik.http.routers.ftb-genesis-rtr.rule=Host(`ftb-genesis.${DOMAIN}`)"
+      - "traefik.http.routers.ftb-genesis-rtr.tls=true"
+      - "traefik.http.routers.ftb-genesis-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.ftb-genesis-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.ftb-genesis-rtr.service=ftb-genesis-svc"
+      - "traefik.http.services.ftb-genesis-svc.loadbalancer.server.port=25565"
 networks:
   proxy:
     driver: bridge

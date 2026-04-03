@@ -32,6 +32,16 @@ services:
       - proxy
     volumes:
       - /opt/appdata/metube/downloads:/downloads:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.metube-rtr.entrypoints=https"
+      - "traefik.http.routers.metube-rtr.rule=Host(`metube.${DOMAIN}`)"
+      - "traefik.http.routers.metube-rtr.tls=true"
+      - "traefik.http.routers.metube-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.metube-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.metube-rtr.service=metube-svc"
+      - "traefik.http.services.metube-svc.loadbalancer.server.port=8081"
 networks:
   proxy:
     driver: bridge

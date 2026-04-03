@@ -18,6 +18,16 @@ services:
       - /opt/appdata/plex-generate-vid-previews/data/movies:/data/movies:ro
       - /opt/appdata/plex-generate-vid-previews/data/tv:/data/tv:ro
       - /opt/appdata/plex-generate-vid-previews/config:/config:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.plex-generate-vid-previews-rtr.entrypoints=https"
+      - "traefik.http.routers.plex-generate-vid-previews-rtr.rule=Host(`plex-generate-vid-previews.${DOMAIN}`)"
+      - "traefik.http.routers.plex-generate-vid-previews-rtr.tls=true"
+      - "traefik.http.routers.plex-generate-vid-previews-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.plex-generate-vid-previews-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.plex-generate-vid-previews-rtr.service=plex-generate-vid-previews-svc"
+      - "traefik.http.services.plex-generate-vid-previews-svc.loadbalancer.server.port=8080"
 networks:
   proxy:
     driver: bridge

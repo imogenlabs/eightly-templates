@@ -16,6 +16,16 @@ services:
     volumes:
       - /opt/appdata/koshelf/books:/books:ro
       - /opt/appdata/koshelf/settings:/settings:ro
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.koshelf-rtr.entrypoints=https"
+      - "traefik.http.routers.koshelf-rtr.rule=Host(`koshelf.${DOMAIN}`)"
+      - "traefik.http.routers.koshelf-rtr.tls=true"
+      - "traefik.http.routers.koshelf-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.koshelf-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.koshelf-rtr.service=koshelf-svc"
+      - "traefik.http.services.koshelf-svc.loadbalancer.server.port=3000"
 networks:
   proxy:
     driver: bridge

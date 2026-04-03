@@ -17,6 +17,16 @@ services:
       - proxy
     volumes:
       - /opt/appdata/episodes/db:/app/db:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.episodes-rtr.entrypoints=https"
+      - "traefik.http.routers.episodes-rtr.rule=Host(`episodes.${DOMAIN}`)"
+      - "traefik.http.routers.episodes-rtr.tls=true"
+      - "traefik.http.routers.episodes-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.episodes-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.episodes-rtr.service=episodes-svc"
+      - "traefik.http.services.episodes-svc.loadbalancer.server.port=3000"
 networks:
   proxy:
     driver: bridge

@@ -18,6 +18,16 @@ services:
       - proxy
     volumes:
       - /opt/appdata/lemmy/postgres:/var/lib/postgresql/data:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.lemmy-postgres-rtr.entrypoints=https"
+      - "traefik.http.routers.lemmy-postgres-rtr.rule=Host(`lemmy-postgres.${DOMAIN}`)"
+      - "traefik.http.routers.lemmy-postgres-rtr.tls=true"
+      - "traefik.http.routers.lemmy-postgres-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.lemmy-postgres-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.lemmy-postgres-rtr.service=lemmy-postgres-svc"
+      - "traefik.http.services.lemmy-postgres-svc.loadbalancer.server.port=5432"
 networks:
   proxy:
     driver: bridge

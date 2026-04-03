@@ -18,6 +18,16 @@ services:
       - proxy
     volumes:
       - /opt/appdata/ftbstoneblock4/:/data:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.ftb-stoneblock-4-rtr.entrypoints=https"
+      - "traefik.http.routers.ftb-stoneblock-4-rtr.rule=Host(`ftb-stoneblock-4.${DOMAIN}`)"
+      - "traefik.http.routers.ftb-stoneblock-4-rtr.tls=true"
+      - "traefik.http.routers.ftb-stoneblock-4-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.ftb-stoneblock-4-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.ftb-stoneblock-4-rtr.service=ftb-stoneblock-4-svc"
+      - "traefik.http.services.ftb-stoneblock-4-svc.loadbalancer.server.port=25565"
 networks:
   proxy:
     driver: bridge

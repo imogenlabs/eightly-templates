@@ -20,6 +20,16 @@ services:
     volumes:
       - /opt/appdata/machinaris-cactus:/root/.chia:rw
       - /opt/appdata/machinaris-cactus-harvester/plots1:/plots1:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.machinaris-cactus-harvester-rtr.entrypoints=https"
+      - "traefik.http.routers.machinaris-cactus-harvester-rtr.rule=Host(`machinaris-cactus-harvester.${DOMAIN}`)"
+      - "traefik.http.routers.machinaris-cactus-harvester-rtr.tls=true"
+      - "traefik.http.routers.machinaris-cactus-harvester-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.machinaris-cactus-harvester-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.machinaris-cactus-harvester-rtr.service=machinaris-cactus-harvester-svc"
+      - "traefik.http.services.machinaris-cactus-harvester-svc.loadbalancer.server.port=8936"
 networks:
   proxy:
     driver: bridge

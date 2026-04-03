@@ -14,6 +14,16 @@ services:
       - 8221:8221/tcp
     networks:
       - proxy
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.storm-rtr.entrypoints=https"
+      - "traefik.http.routers.storm-rtr.rule=Host(`storm.${DOMAIN}`)"
+      - "traefik.http.routers.storm-rtr.tls=true"
+      - "traefik.http.routers.storm-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.storm-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.storm-rtr.service=storm-svc"
+      - "traefik.http.services.storm-svc.loadbalancer.server.port=8221"
 networks:
   proxy:
     driver: bridge

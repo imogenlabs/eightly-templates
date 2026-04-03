@@ -15,6 +15,16 @@ services:
       - proxy
     volumes:
       - /opt/appdata/compreface/var/lib/postgresql/data:/var/lib/postgresql/data:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.compreface-rtr.entrypoints=https"
+      - "traefik.http.routers.compreface-rtr.rule=Host(`compreface.${DOMAIN}`)"
+      - "traefik.http.routers.compreface-rtr.tls=true"
+      - "traefik.http.routers.compreface-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.compreface-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.compreface-rtr.service=compreface-svc"
+      - "traefik.http.services.compreface-svc.loadbalancer.server.port=80"
 networks:
   proxy:
     driver: bridge

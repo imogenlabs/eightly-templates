@@ -16,6 +16,16 @@ services:
     volumes:
       - /mnt/fdm-monster/media:/app/media:rw
       - /mnt/fdm-monster/database:/app/database:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.fdm-monster-rtr.entrypoints=https"
+      - "traefik.http.routers.fdm-monster-rtr.rule=Host(`fdm-monster.${DOMAIN}`)"
+      - "traefik.http.routers.fdm-monster-rtr.tls=true"
+      - "traefik.http.routers.fdm-monster-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.fdm-monster-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.fdm-monster-rtr.service=fdm-monster-svc"
+      - "traefik.http.services.fdm-monster-svc.loadbalancer.server.port=4000"
 networks:
   proxy:
     driver: bridge

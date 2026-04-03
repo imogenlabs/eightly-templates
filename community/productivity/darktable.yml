@@ -17,6 +17,16 @@ services:
     volumes:
       - /opt/appdata/darktable:/config:rw
       - /mnt/:/images:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.darktable-rtr.entrypoints=https"
+      - "traefik.http.routers.darktable-rtr.rule=Host(`darktable.${DOMAIN}`)"
+      - "traefik.http.routers.darktable-rtr.tls=true"
+      - "traefik.http.routers.darktable-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.darktable-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.darktable-rtr.service=darktable-svc"
+      - "traefik.http.services.darktable-svc.loadbalancer.server.port=8080"
 networks:
   proxy:
     driver: bridge

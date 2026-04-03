@@ -14,6 +14,16 @@ services:
       - 3567:3567/tcp
     networks:
       - proxy
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.supertokens-postgresql-rtr.entrypoints=https"
+      - "traefik.http.routers.supertokens-postgresql-rtr.rule=Host(`supertokens-postgresql.${DOMAIN}`)"
+      - "traefik.http.routers.supertokens-postgresql-rtr.tls=true"
+      - "traefik.http.routers.supertokens-postgresql-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.supertokens-postgresql-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.supertokens-postgresql-rtr.service=supertokens-postgresql-svc"
+      - "traefik.http.services.supertokens-postgresql-svc.loadbalancer.server.port=3567"
 networks:
   proxy:
     driver: bridge

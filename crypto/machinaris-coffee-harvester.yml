@@ -20,6 +20,16 @@ services:
     volumes:
       - /opt/appdata/machinaris-coffee:/root/.chia:rw
       - /opt/appdata/machinaris-coffee-harvester/plots1:/plots1:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.machinaris-coffee-harvester-rtr.entrypoints=https"
+      - "traefik.http.routers.machinaris-coffee-harvester-rtr.rule=Host(`machinaris-coffee-harvester.${DOMAIN}`)"
+      - "traefik.http.routers.machinaris-coffee-harvester-rtr.tls=true"
+      - "traefik.http.routers.machinaris-coffee-harvester-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.machinaris-coffee-harvester-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.machinaris-coffee-harvester-rtr.service=machinaris-coffee-harvester-svc"
+      - "traefik.http.services.machinaris-coffee-harvester-svc.loadbalancer.server.port=8954"
 networks:
   proxy:
     driver: bridge

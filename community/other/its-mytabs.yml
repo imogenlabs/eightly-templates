@@ -12,3 +12,19 @@ services:
       - TZ=${TZ}
     volumes:
       - ${APPFOLDER}/it-s-mytabs:/config
+    networks:
+      - proxy
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.its-mytabs-rtr.entrypoints=https"
+      - "traefik.http.routers.its-mytabs-rtr.rule=Host(`its-mytabs.${DOMAIN}`)"
+      - "traefik.http.routers.its-mytabs-rtr.tls=true"
+      - "traefik.http.routers.its-mytabs-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.its-mytabs-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.its-mytabs-rtr.service=its-mytabs-svc"
+      - "traefik.http.services.its-mytabs-svc.loadbalancer.server.port=47777"
+networks:
+  proxy:
+    driver: bridge
+    external: true

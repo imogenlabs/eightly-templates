@@ -16,6 +16,16 @@ services:
     volumes:
       - /opt/appdata/colonysurvival/serverdata/steamcmd:/serverdata/steamcmd:rw
       - /opt/appdata/colonysurvival/serverdata/serverfiles:/serverdata/serverfiles:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.colonysurvival-rtr.entrypoints=https"
+      - "traefik.http.routers.colonysurvival-rtr.rule=Host(`colonysurvival.${DOMAIN}`)"
+      - "traefik.http.routers.colonysurvival-rtr.tls=true"
+      - "traefik.http.routers.colonysurvival-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.colonysurvival-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.colonysurvival-rtr.service=colonysurvival-svc"
+      - "traefik.http.services.colonysurvival-svc.loadbalancer.server.port=27016"
 networks:
   proxy:
     driver: bridge

@@ -16,6 +16,16 @@ services:
     volumes:
       - /opt/appdata/kavita/kavita/config:/kavita/config:rw
       - /opt/appdata/kavita/library:/library:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.kavita-rtr.entrypoints=https"
+      - "traefik.http.routers.kavita-rtr.rule=Host(`kavita.${DOMAIN}`)"
+      - "traefik.http.routers.kavita-rtr.tls=true"
+      - "traefik.http.routers.kavita-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.kavita-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.kavita-rtr.service=kavita-svc"
+      - "traefik.http.services.kavita-svc.loadbalancer.server.port=5000"
 networks:
   proxy:
     driver: bridge

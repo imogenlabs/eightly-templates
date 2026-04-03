@@ -22,6 +22,16 @@ services:
       - /opt/appdata/aperture/aperture-libraries:/aperture-libraries:rw
       - /opt/appdata/aperture/media:/media:ro
       - /opt/appdata/aperture/backups:/backups:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.aperture-rtr.entrypoints=https"
+      - "traefik.http.routers.aperture-rtr.rule=Host(`aperture.${DOMAIN}`)"
+      - "traefik.http.routers.aperture-rtr.tls=true"
+      - "traefik.http.routers.aperture-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.aperture-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.aperture-rtr.service=aperture-svc"
+      - "traefik.http.services.aperture-svc.loadbalancer.server.port=3456"
 networks:
   proxy:
     driver: bridge

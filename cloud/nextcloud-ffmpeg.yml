@@ -16,6 +16,16 @@ services:
     volumes:
       - /opt/appdata/nextcloud-ffmpeg:/var/www/html:rw
       - /opt/appdata/nextcloud-ffmpeg/var/www/html/data:/var/www/html/data:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.nextcloud-ffmpeg-rtr.entrypoints=https"
+      - "traefik.http.routers.nextcloud-ffmpeg-rtr.rule=Host(`nextcloud-ffmpeg.${DOMAIN}`)"
+      - "traefik.http.routers.nextcloud-ffmpeg-rtr.tls=true"
+      - "traefik.http.routers.nextcloud-ffmpeg-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.nextcloud-ffmpeg-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.nextcloud-ffmpeg-rtr.service=nextcloud-ffmpeg-svc"
+      - "traefik.http.services.nextcloud-ffmpeg-svc.loadbalancer.server.port=80"
 networks:
   proxy:
     driver: bridge

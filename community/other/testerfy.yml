@@ -15,6 +15,16 @@ services:
       - proxy
     volumes:
       - /opt/appdata/testerfy/data:/data:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.testerfy-rtr.entrypoints=https"
+      - "traefik.http.routers.testerfy-rtr.rule=Host(`testerfy.${DOMAIN}`)"
+      - "traefik.http.routers.testerfy-rtr.tls=true"
+      - "traefik.http.routers.testerfy-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.testerfy-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.testerfy-rtr.service=testerfy-svc"
+      - "traefik.http.services.testerfy-svc.loadbalancer.server.port=5247"
 networks:
   proxy:
     driver: bridge

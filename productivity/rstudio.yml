@@ -18,6 +18,16 @@ services:
       - proxy
     volumes:
       - /mnt/user:/home/rstudio/Documents:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.rstudio-rtr.entrypoints=https"
+      - "traefik.http.routers.rstudio-rtr.rule=Host(`rstudio.${DOMAIN}`)"
+      - "traefik.http.routers.rstudio-rtr.tls=true"
+      - "traefik.http.routers.rstudio-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.rstudio-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.rstudio-rtr.service=rstudio-svc"
+      - "traefik.http.services.rstudio-svc.loadbalancer.server.port=8787"
 networks:
   proxy:
     driver: bridge

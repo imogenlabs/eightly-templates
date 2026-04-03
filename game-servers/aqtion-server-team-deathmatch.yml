@@ -32,6 +32,16 @@ services:
       - /opt/appdata/aqtion_server_tdm/maps:/aq2server/action/maps:rw
       - /opt/appdata/aqtion_server_tdm/logs:/aq2server/action/logs:rw
       - /opt/appdata/aqtion_server_tdm/demos:/aq2server/action/demos:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.aqtion-server-team-deathmatch-rtr.entrypoints=https"
+      - "traefik.http.routers.aqtion-server-team-deathmatch-rtr.rule=Host(`aqtion-server-team-deathmatch.${DOMAIN}`)"
+      - "traefik.http.routers.aqtion-server-team-deathmatch-rtr.tls=true"
+      - "traefik.http.routers.aqtion-server-team-deathmatch-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.aqtion-server-team-deathmatch-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.aqtion-server-team-deathmatch-rtr.service=aqtion-server-team-deathmatch-svc"
+      - "traefik.http.services.aqtion-server-team-deathmatch-svc.loadbalancer.server.port=27940"
 networks:
   proxy:
     driver: bridge

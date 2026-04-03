@@ -17,6 +17,16 @@ services:
       - proxy
     volumes:
       - /opt/appdata/zotero/config:/config:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.zotero-rtr.entrypoints=https"
+      - "traefik.http.routers.zotero-rtr.rule=Host(`zotero.${DOMAIN}`)"
+      - "traefik.http.routers.zotero-rtr.tls=true"
+      - "traefik.http.routers.zotero-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.zotero-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.zotero-rtr.service=zotero-svc"
+      - "traefik.http.services.zotero-svc.loadbalancer.server.port=3000"
 networks:
   proxy:
     driver: bridge

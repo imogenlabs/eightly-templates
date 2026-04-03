@@ -17,6 +17,16 @@ services:
     volumes:
       - /opt/appdata/openrgb-gui-unraid/config:/config:rw
     privileged: true
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.openrgb-gui-unraid-rtr.entrypoints=https"
+      - "traefik.http.routers.openrgb-gui-unraid-rtr.rule=Host(`openrgb-gui-unraid.${DOMAIN}`)"
+      - "traefik.http.routers.openrgb-gui-unraid-rtr.tls=true"
+      - "traefik.http.routers.openrgb-gui-unraid-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.openrgb-gui-unraid-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.openrgb-gui-unraid-rtr.service=openrgb-gui-unraid-svc"
+      - "traefik.http.services.openrgb-gui-unraid-svc.loadbalancer.server.port=5900"
 networks:
   proxy:
     driver: bridge

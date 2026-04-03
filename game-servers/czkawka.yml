@@ -37,6 +37,16 @@ services:
     volumes:
       - /opt/appdata/czkawka:/config:rw
       - /mnt/user:/storage:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.czkawka-rtr.entrypoints=https"
+      - "traefik.http.routers.czkawka-rtr.rule=Host(`czkawka.${DOMAIN}`)"
+      - "traefik.http.routers.czkawka-rtr.tls=true"
+      - "traefik.http.routers.czkawka-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.czkawka-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.czkawka-rtr.service=czkawka-svc"
+      - "traefik.http.services.czkawka-svc.loadbalancer.server.port=5800"
 networks:
   proxy:
     driver: bridge

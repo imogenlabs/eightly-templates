@@ -17,6 +17,16 @@ services:
     volumes:
       - /opt/appdata/lancache/logs:/data/logs:rw
       - /opt/appdata/lancache/cache:/data/cache/:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.lancache-rtr.entrypoints=https"
+      - "traefik.http.routers.lancache-rtr.rule=Host(`lancache.${DOMAIN}`)"
+      - "traefik.http.routers.lancache-rtr.tls=true"
+      - "traefik.http.routers.lancache-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.lancache-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.lancache-rtr.service=lancache-svc"
+      - "traefik.http.services.lancache-svc.loadbalancer.server.port=80"
 networks:
   proxy:
     driver: bridge

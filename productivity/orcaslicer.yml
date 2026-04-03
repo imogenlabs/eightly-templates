@@ -17,6 +17,16 @@ services:
       - proxy
     volumes:
       - /opt/appdata/orcaslicer/config:/config:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.orcaslicer-rtr.entrypoints=https"
+      - "traefik.http.routers.orcaslicer-rtr.rule=Host(`orcaslicer.${DOMAIN}`)"
+      - "traefik.http.routers.orcaslicer-rtr.tls=true"
+      - "traefik.http.routers.orcaslicer-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.orcaslicer-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.orcaslicer-rtr.service=orcaslicer-svc"
+      - "traefik.http.services.orcaslicer-svc.loadbalancer.server.port=3000"
 networks:
   proxy:
     driver: bridge

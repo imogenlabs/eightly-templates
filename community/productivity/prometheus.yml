@@ -16,6 +16,16 @@ services:
     volumes:
       - /opt/appdata/prometheus/data:/prometheus:rw
       - /opt/appdata/prometheus/etc:/etc/prometheus/:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.prometheus-rtr.entrypoints=https"
+      - "traefik.http.routers.prometheus-rtr.rule=Host(`prometheus.${DOMAIN}`)"
+      - "traefik.http.routers.prometheus-rtr.tls=true"
+      - "traefik.http.routers.prometheus-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.prometheus-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.prometheus-rtr.service=prometheus-svc"
+      - "traefik.http.services.prometheus-svc.loadbalancer.server.port=9090"
 networks:
   proxy:
     driver: bridge

@@ -17,6 +17,16 @@ services:
       - proxy
     volumes:
       - /opt/appdata/babybuddy/config:/config:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.babybuddy-rtr.entrypoints=https"
+      - "traefik.http.routers.babybuddy-rtr.rule=Host(`babybuddy.${DOMAIN}`)"
+      - "traefik.http.routers.babybuddy-rtr.tls=true"
+      - "traefik.http.routers.babybuddy-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.babybuddy-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.babybuddy-rtr.service=babybuddy-svc"
+      - "traefik.http.services.babybuddy-svc.loadbalancer.server.port=8000"
 networks:
   proxy:
     driver: bridge

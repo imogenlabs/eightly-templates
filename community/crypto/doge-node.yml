@@ -15,6 +15,16 @@ services:
       - proxy
     volumes:
       - /opt/appdata/doge-node/:/etc/doge/:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.doge-node-rtr.entrypoints=https"
+      - "traefik.http.routers.doge-node-rtr.rule=Host(`doge-node.${DOMAIN}`)"
+      - "traefik.http.routers.doge-node-rtr.tls=true"
+      - "traefik.http.routers.doge-node-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.doge-node-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.doge-node-rtr.service=doge-node-svc"
+      - "traefik.http.services.doge-node-svc.loadbalancer.server.port=22556"
 networks:
   proxy:
     driver: bridge

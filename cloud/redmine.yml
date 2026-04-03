@@ -20,6 +20,16 @@ services:
     volumes:
       - /opt/appdata/redmine/plugins:/usr/src/redmine/files:rw
       - /opt/appdata/redmine/themes:/usr/src/redmine/public/themes:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.redmine-rtr.entrypoints=https"
+      - "traefik.http.routers.redmine-rtr.rule=Host(`redmine.${DOMAIN}`)"
+      - "traefik.http.routers.redmine-rtr.tls=true"
+      - "traefik.http.routers.redmine-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.redmine-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.redmine-rtr.service=redmine-svc"
+      - "traefik.http.services.redmine-svc.loadbalancer.server.port=3000"
 networks:
   proxy:
     driver: bridge

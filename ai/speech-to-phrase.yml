@@ -16,6 +16,16 @@ services:
     volumes:
       - /opt/appdata/speech-to-phrase/models:/models:rw
       - /opt/appdata/speech-to-phrase/train:/train:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.speech-to-phrase-rtr.entrypoints=https"
+      - "traefik.http.routers.speech-to-phrase-rtr.rule=Host(`speech-to-phrase.${DOMAIN}`)"
+      - "traefik.http.routers.speech-to-phrase-rtr.tls=true"
+      - "traefik.http.routers.speech-to-phrase-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.speech-to-phrase-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.speech-to-phrase-rtr.service=speech-to-phrase-svc"
+      - "traefik.http.services.speech-to-phrase-svc.loadbalancer.server.port=10300"
 networks:
   proxy:
     driver: bridge

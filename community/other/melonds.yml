@@ -17,6 +17,16 @@ services:
       - proxy
     volumes:
       - /opt/appdata/melonds/config:/config:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.melonds-rtr.entrypoints=https"
+      - "traefik.http.routers.melonds-rtr.rule=Host(`melonds.${DOMAIN}`)"
+      - "traefik.http.routers.melonds-rtr.tls=true"
+      - "traefik.http.routers.melonds-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.melonds-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.melonds-rtr.service=melonds-svc"
+      - "traefik.http.services.melonds-svc.loadbalancer.server.port=3000"
 networks:
   proxy:
     driver: bridge

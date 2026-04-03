@@ -20,6 +20,16 @@ services:
       - /opt/appdata/fmd2-wine/data:/app/FMD2/data:rw
       - /opt/appdata/fmd2-wine/wine:/config/.wine:rw
       - /opt/appdata/fmd2-wine/userdata:/app/FMD2/userdata:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.fmd2-wine-rtr.entrypoints=https"
+      - "traefik.http.routers.fmd2-wine-rtr.rule=Host(`fmd2-wine.${DOMAIN}`)"
+      - "traefik.http.routers.fmd2-wine-rtr.tls=true"
+      - "traefik.http.routers.fmd2-wine-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.fmd2-wine-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.fmd2-wine-rtr.service=fmd2-wine-svc"
+      - "traefik.http.services.fmd2-wine-svc.loadbalancer.server.port=6080"
 networks:
   proxy:
     driver: bridge

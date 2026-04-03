@@ -27,6 +27,16 @@ services:
       - /opt/appdata/windowsindocker/boot.iso:/boot.iso:rw
       - /opt/appdata/windowsindocker/storage:/storage:rw
       - /opt/appdata/windowsindocker/data:/data:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.windowsindocker-rtr.entrypoints=https"
+      - "traefik.http.routers.windowsindocker-rtr.rule=Host(`windowsindocker.${DOMAIN}`)"
+      - "traefik.http.routers.windowsindocker-rtr.tls=true"
+      - "traefik.http.routers.windowsindocker-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.windowsindocker-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.windowsindocker-rtr.service=windowsindocker-svc"
+      - "traefik.http.services.windowsindocker-svc.loadbalancer.server.port=8006"
 networks:
   proxy:
     driver: bridge

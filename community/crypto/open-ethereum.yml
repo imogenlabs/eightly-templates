@@ -18,6 +18,16 @@ services:
       - proxy
     volumes:
       - /opt/appdata/openethereum:/home/openethereum/.local/share/openethereum/:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.open-ethereum-rtr.entrypoints=https"
+      - "traefik.http.routers.open-ethereum-rtr.rule=Host(`open-ethereum.${DOMAIN}`)"
+      - "traefik.http.routers.open-ethereum-rtr.tls=true"
+      - "traefik.http.routers.open-ethereum-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.open-ethereum-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.open-ethereum-rtr.service=open-ethereum-svc"
+      - "traefik.http.services.open-ethereum-svc.loadbalancer.server.port=8545"
 networks:
   proxy:
     driver: bridge

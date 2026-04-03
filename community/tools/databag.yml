@@ -15,6 +15,16 @@ services:
       - proxy
     volumes:
       - /opt/appdata/databag/var/lib/databag:/var/lib/databag:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.databag-rtr.entrypoints=https"
+      - "traefik.http.routers.databag-rtr.rule=Host(`databag.${DOMAIN}`)"
+      - "traefik.http.routers.databag-rtr.tls=true"
+      - "traefik.http.routers.databag-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.databag-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.databag-rtr.service=databag-svc"
+      - "traefik.http.services.databag-svc.loadbalancer.server.port=7000"
 networks:
   proxy:
     driver: bridge

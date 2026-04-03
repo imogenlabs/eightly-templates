@@ -18,6 +18,16 @@ services:
       - proxy
     volumes:
       - /opt/appdata/koreaderpylink/app/data:/app/data:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.koreaderpylink-rtr.entrypoints=https"
+      - "traefik.http.routers.koreaderpylink-rtr.rule=Host(`koreaderpylink.${DOMAIN}`)"
+      - "traefik.http.routers.koreaderpylink-rtr.tls=true"
+      - "traefik.http.routers.koreaderpylink-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.koreaderpylink-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.koreaderpylink-rtr.service=koreaderpylink-svc"
+      - "traefik.http.services.koreaderpylink-svc.loadbalancer.server.port=8081"
 networks:
   proxy:
     driver: bridge

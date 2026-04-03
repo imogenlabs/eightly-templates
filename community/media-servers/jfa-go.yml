@@ -17,6 +17,16 @@ services:
       - /opt/appdata/jfa-go:/data:rw
       - /opt/appdata/jellyfin/:/jf:rw
       - /etc/localtime:/etc/localtime:ro
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.jfa-go-rtr.entrypoints=https"
+      - "traefik.http.routers.jfa-go-rtr.rule=Host(`jfa-go.${DOMAIN}`)"
+      - "traefik.http.routers.jfa-go-rtr.tls=true"
+      - "traefik.http.routers.jfa-go-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.jfa-go-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.jfa-go-rtr.service=jfa-go-svc"
+      - "traefik.http.services.jfa-go-svc.loadbalancer.server.port=8056"
 networks:
   proxy:
     driver: bridge

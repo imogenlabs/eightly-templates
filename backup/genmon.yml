@@ -15,6 +15,16 @@ services:
       - proxy
     volumes:
       - /opt/appdata/genmon:/etc/genmon:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.genmon-rtr.entrypoints=https"
+      - "traefik.http.routers.genmon-rtr.rule=Host(`genmon.${DOMAIN}`)"
+      - "traefik.http.routers.genmon-rtr.tls=true"
+      - "traefik.http.routers.genmon-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.genmon-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.genmon-rtr.service=genmon-svc"
+      - "traefik.http.services.genmon-svc.loadbalancer.server.port=8000"
 networks:
   proxy:
     driver: bridge

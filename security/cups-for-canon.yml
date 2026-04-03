@@ -17,6 +17,16 @@ services:
     volumes:
       - /var/run/dbus:/var/run/dbus:rw
       - /opt/appdata/cups/:/etc/cups/:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.cups-for-canon-rtr.entrypoints=https"
+      - "traefik.http.routers.cups-for-canon-rtr.rule=Host(`cups-for-canon.${DOMAIN}`)"
+      - "traefik.http.routers.cups-for-canon-rtr.tls=true"
+      - "traefik.http.routers.cups-for-canon-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.cups-for-canon-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.cups-for-canon-rtr.service=cups-for-canon-svc"
+      - "traefik.http.services.cups-for-canon-svc.loadbalancer.server.port=631"
 networks:
   proxy:
     driver: bridge

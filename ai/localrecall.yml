@@ -24,6 +24,16 @@ services:
     volumes:
       - /opt/appdata/local_recall/db:/db:rw
       - /opt/appdata/local_recall/assets:/assets:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.localrecall-rtr.entrypoints=https"
+      - "traefik.http.routers.localrecall-rtr.rule=Host(`localrecall.${DOMAIN}`)"
+      - "traefik.http.routers.localrecall-rtr.tls=true"
+      - "traefik.http.routers.localrecall-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.localrecall-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.localrecall-rtr.service=localrecall-svc"
+      - "traefik.http.services.localrecall-svc.loadbalancer.server.port=8080"
 networks:
   proxy:
     driver: bridge

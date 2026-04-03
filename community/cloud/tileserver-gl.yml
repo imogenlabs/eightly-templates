@@ -15,6 +15,16 @@ services:
       - proxy
     volumes:
       - /opt/appdata/TileServer-GL/:/data/:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.tileserver-gl-rtr.entrypoints=https"
+      - "traefik.http.routers.tileserver-gl-rtr.rule=Host(`tileserver-gl.${DOMAIN}`)"
+      - "traefik.http.routers.tileserver-gl-rtr.tls=true"
+      - "traefik.http.routers.tileserver-gl-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.tileserver-gl-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.tileserver-gl-rtr.service=tileserver-gl-svc"
+      - "traefik.http.services.tileserver-gl-svc.loadbalancer.server.port=8080"
 networks:
   proxy:
     driver: bridge

@@ -13,6 +13,16 @@ services:
       - 8080:80/tcp
     networks:
       - proxy
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.homelabarr-frontend-rtr.entrypoints=https"
+      - "traefik.http.routers.homelabarr-frontend-rtr.rule=Host(`homelabarr-frontend.${DOMAIN}`)"
+      - "traefik.http.routers.homelabarr-frontend-rtr.tls=true"
+      - "traefik.http.routers.homelabarr-frontend-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.homelabarr-frontend-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.homelabarr-frontend-rtr.service=homelabarr-frontend-svc"
+      - "traefik.http.services.homelabarr-frontend-svc.loadbalancer.server.port=80"
 networks:
   proxy:
     driver: bridge

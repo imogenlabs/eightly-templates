@@ -15,6 +15,16 @@ services:
       - proxy
     volumes:
       - /opt/appdata/adguardbuddy/app/.data:/app/.data:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.adguardbuddy-rtr.entrypoints=https"
+      - "traefik.http.routers.adguardbuddy-rtr.rule=Host(`adguardbuddy.${DOMAIN}`)"
+      - "traefik.http.routers.adguardbuddy-rtr.tls=true"
+      - "traefik.http.routers.adguardbuddy-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.adguardbuddy-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.adguardbuddy-rtr.service=adguardbuddy-svc"
+      - "traefik.http.services.adguardbuddy-svc.loadbalancer.server.port=3000"
 networks:
   proxy:
     driver: bridge

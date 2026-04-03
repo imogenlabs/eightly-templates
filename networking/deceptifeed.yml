@@ -18,6 +18,16 @@ services:
       - proxy
     volumes:
       - /opt/appdata/deceptifeed/config:/data:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.deceptifeed-rtr.entrypoints=https"
+      - "traefik.http.routers.deceptifeed-rtr.rule=Host(`deceptifeed.${DOMAIN}`)"
+      - "traefik.http.routers.deceptifeed-rtr.tls=true"
+      - "traefik.http.routers.deceptifeed-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.deceptifeed-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.deceptifeed-rtr.service=deceptifeed-svc"
+      - "traefik.http.services.deceptifeed-svc.loadbalancer.server.port=9000"
 networks:
   proxy:
     driver: bridge

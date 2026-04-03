@@ -17,6 +17,16 @@ services:
     volumes:
       - /opt/appdata/reubah/tmp:/app/tmp:rw
       - /opt/appdata/reubah/doc_tmp:/tmp:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.reubah-rtr.entrypoints=https"
+      - "traefik.http.routers.reubah-rtr.rule=Host(`reubah.${DOMAIN}`)"
+      - "traefik.http.routers.reubah-rtr.tls=true"
+      - "traefik.http.routers.reubah-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.reubah-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.reubah-rtr.service=reubah-svc"
+      - "traefik.http.services.reubah-svc.loadbalancer.server.port=8081"
 networks:
   proxy:
     driver: bridge

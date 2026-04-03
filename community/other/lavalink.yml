@@ -20,6 +20,16 @@ services:
       - proxy
     volumes:
       - /opt/appdata/lavalink/opt/Lavalink/application.yml:/opt/Lavalink/application.yml:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.lavalink-rtr.entrypoints=https"
+      - "traefik.http.routers.lavalink-rtr.rule=Host(`lavalink.${DOMAIN}`)"
+      - "traefik.http.routers.lavalink-rtr.tls=true"
+      - "traefik.http.routers.lavalink-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.lavalink-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.lavalink-rtr.service=lavalink-svc"
+      - "traefik.http.services.lavalink-svc.loadbalancer.server.port=2333"
 networks:
   proxy:
     driver: bridge

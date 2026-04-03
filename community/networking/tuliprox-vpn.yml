@@ -29,6 +29,16 @@ services:
       - /opt/appdata/tuliprox-vpn/backup:/app/backup:rw
       - /opt/appdata/tuliprox-vpn/downloads:/app/downloads:rw
       - /opt/appdata/tuliprox-vpn/epg:/app/epg:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.tuliprox-vpn-rtr.entrypoints=https"
+      - "traefik.http.routers.tuliprox-vpn-rtr.rule=Host(`tuliprox-vpn.${DOMAIN}`)"
+      - "traefik.http.routers.tuliprox-vpn-rtr.tls=true"
+      - "traefik.http.routers.tuliprox-vpn-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.tuliprox-vpn-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.tuliprox-vpn-rtr.service=tuliprox-vpn-svc"
+      - "traefik.http.services.tuliprox-vpn-svc.loadbalancer.server.port=8901"
 networks:
   proxy:
     driver: bridge

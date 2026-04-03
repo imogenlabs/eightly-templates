@@ -17,6 +17,16 @@ services:
       - proxy
     volumes:
       - /opt/appdata/createreflavored/:/data:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.create-re-flavored-rtr.entrypoints=https"
+      - "traefik.http.routers.create-re-flavored-rtr.rule=Host(`create-re-flavored.${DOMAIN}`)"
+      - "traefik.http.routers.create-re-flavored-rtr.tls=true"
+      - "traefik.http.routers.create-re-flavored-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.create-re-flavored-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.create-re-flavored-rtr.service=create-re-flavored-svc"
+      - "traefik.http.services.create-re-flavored-svc.loadbalancer.server.port=25565"
 networks:
   proxy:
     driver: bridge

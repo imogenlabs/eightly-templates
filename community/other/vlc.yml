@@ -18,6 +18,16 @@ services:
       - proxy
     volumes:
       - /opt/appdata/vlc/config:/config:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.vlc-rtr.entrypoints=https"
+      - "traefik.http.routers.vlc-rtr.rule=Host(`vlc.${DOMAIN}`)"
+      - "traefik.http.routers.vlc-rtr.tls=true"
+      - "traefik.http.routers.vlc-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.vlc-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.vlc-rtr.service=vlc-svc"
+      - "traefik.http.services.vlc-svc.loadbalancer.server.port=3000"
 networks:
   proxy:
     driver: bridge

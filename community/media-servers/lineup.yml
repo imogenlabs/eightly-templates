@@ -18,6 +18,16 @@ services:
     volumes:
       - /opt/appdata/lineup:/config:rw
       - /opt/appdata/lineup/xmltv:/xmltv:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.lineup-rtr.entrypoints=https"
+      - "traefik.http.routers.lineup-rtr.rule=Host(`lineup.${DOMAIN}`)"
+      - "traefik.http.routers.lineup-rtr.tls=true"
+      - "traefik.http.routers.lineup-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.lineup-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.lineup-rtr.service=lineup-svc"
+      - "traefik.http.services.lineup-svc.loadbalancer.server.port=8080"
 networks:
   proxy:
     driver: bridge

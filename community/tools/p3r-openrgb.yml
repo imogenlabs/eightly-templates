@@ -19,6 +19,16 @@ services:
     volumes:
       - /opt/appdata/P3R-OpenRGB/:/config:rw
     privileged: true
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.p3r-openrgb-rtr.entrypoints=https"
+      - "traefik.http.routers.p3r-openrgb-rtr.rule=Host(`p3r-openrgb.${DOMAIN}`)"
+      - "traefik.http.routers.p3r-openrgb-rtr.tls=true"
+      - "traefik.http.routers.p3r-openrgb-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.p3r-openrgb-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.p3r-openrgb-rtr.service=p3r-openrgb-svc"
+      - "traefik.http.services.p3r-openrgb-svc.loadbalancer.server.port=5800"
 networks:
   proxy:
     driver: bridge

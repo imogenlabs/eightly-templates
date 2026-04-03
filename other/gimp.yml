@@ -17,6 +17,16 @@ services:
       - proxy
     volumes:
       - /opt/appdata/gimp/config:/config:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.gimp-rtr.entrypoints=https"
+      - "traefik.http.routers.gimp-rtr.rule=Host(`gimp.${DOMAIN}`)"
+      - "traefik.http.routers.gimp-rtr.tls=true"
+      - "traefik.http.routers.gimp-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.gimp-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.gimp-rtr.service=gimp-svc"
+      - "traefik.http.services.gimp-svc.loadbalancer.server.port=3000"
 networks:
   proxy:
     driver: bridge

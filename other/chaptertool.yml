@@ -13,6 +13,16 @@ services:
       - 8989:8989/tcp
     networks:
       - proxy
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.chaptertool-rtr.entrypoints=https"
+      - "traefik.http.routers.chaptertool-rtr.rule=Host(`chaptertool.${DOMAIN}`)"
+      - "traefik.http.routers.chaptertool-rtr.tls=true"
+      - "traefik.http.routers.chaptertool-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.chaptertool-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.chaptertool-rtr.service=chaptertool-svc"
+      - "traefik.http.services.chaptertool-svc.loadbalancer.server.port=8989"
 networks:
   proxy:
     driver: bridge

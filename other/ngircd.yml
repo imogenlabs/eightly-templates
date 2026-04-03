@@ -16,6 +16,16 @@ services:
       - proxy
     volumes:
       - /opt/appdata/ngircd/config:/config:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.ngircd-rtr.entrypoints=https"
+      - "traefik.http.routers.ngircd-rtr.rule=Host(`ngircd.${DOMAIN}`)"
+      - "traefik.http.routers.ngircd-rtr.tls=true"
+      - "traefik.http.routers.ngircd-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.ngircd-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.ngircd-rtr.service=ngircd-svc"
+      - "traefik.http.services.ngircd-svc.loadbalancer.server.port=6667"
 networks:
   proxy:
     driver: bridge

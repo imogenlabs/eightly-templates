@@ -16,6 +16,16 @@ services:
     volumes:
       - /opt/appdata/fredy/conf:/conf:rw
       - /opt/appdata/fredy/db:/db:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.fredy-rtr.entrypoints=https"
+      - "traefik.http.routers.fredy-rtr.rule=Host(`fredy.${DOMAIN}`)"
+      - "traefik.http.routers.fredy-rtr.tls=true"
+      - "traefik.http.routers.fredy-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.fredy-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.fredy-rtr.service=fredy-svc"
+      - "traefik.http.services.fredy-svc.loadbalancer.server.port=9998"
 networks:
   proxy:
     driver: bridge

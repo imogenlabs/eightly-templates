@@ -17,6 +17,16 @@ services:
       - proxy
     volumes:
       - /var/run/docker.sock:/var/run/docker.sock:ro
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.dockpeek-rtr.entrypoints=https"
+      - "traefik.http.routers.dockpeek-rtr.rule=Host(`dockpeek.${DOMAIN}`)"
+      - "traefik.http.routers.dockpeek-rtr.tls=true"
+      - "traefik.http.routers.dockpeek-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.dockpeek-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.dockpeek-rtr.service=dockpeek-svc"
+      - "traefik.http.services.dockpeek-svc.loadbalancer.server.port=8000"
 networks:
   proxy:
     driver: bridge

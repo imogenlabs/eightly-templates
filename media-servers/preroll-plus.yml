@@ -16,6 +16,16 @@ services:
     volumes:
       - /opt/appdata/preroll-plus/prerolls:/prerolls:rw
       - /opt/appdata/prerolls_plus/config:/config:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.preroll-plus-rtr.entrypoints=https"
+      - "traefik.http.routers.preroll-plus-rtr.rule=Host(`preroll-plus.${DOMAIN}`)"
+      - "traefik.http.routers.preroll-plus-rtr.tls=true"
+      - "traefik.http.routers.preroll-plus-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.preroll-plus-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.preroll-plus-rtr.service=preroll-plus-svc"
+      - "traefik.http.services.preroll-plus-svc.loadbalancer.server.port=4949"
 networks:
   proxy:
     driver: bridge

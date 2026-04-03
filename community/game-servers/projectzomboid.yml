@@ -17,6 +17,16 @@ services:
     volumes:
       - /opt/appdata/projectzomboid/serverdata/steamcmd:/serverdata/steamcmd:rw
       - /opt/appdata/projectzomboid/serverdata/serverfiles:/serverdata/serverfiles:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.projectzomboid-rtr.entrypoints=https"
+      - "traefik.http.routers.projectzomboid-rtr.rule=Host(`projectzomboid.${DOMAIN}`)"
+      - "traefik.http.routers.projectzomboid-rtr.tls=true"
+      - "traefik.http.routers.projectzomboid-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.projectzomboid-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.projectzomboid-rtr.service=projectzomboid-svc"
+      - "traefik.http.services.projectzomboid-svc.loadbalancer.server.port=16261"
 networks:
   proxy:
     driver: bridge

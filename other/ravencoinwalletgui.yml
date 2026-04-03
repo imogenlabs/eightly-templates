@@ -25,6 +25,16 @@ services:
       - proxy
     volumes:
       - /opt/appdata/RavencoinWallet/:/storage/.raven/:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.ravencoinwalletgui-rtr.entrypoints=https"
+      - "traefik.http.routers.ravencoinwalletgui-rtr.rule=Host(`ravencoinwalletgui.${DOMAIN}`)"
+      - "traefik.http.routers.ravencoinwalletgui-rtr.tls=true"
+      - "traefik.http.routers.ravencoinwalletgui-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.ravencoinwalletgui-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.ravencoinwalletgui-rtr.service=ravencoinwalletgui-svc"
+      - "traefik.http.services.ravencoinwalletgui-svc.loadbalancer.server.port=5800"
 networks:
   proxy:
     driver: bridge

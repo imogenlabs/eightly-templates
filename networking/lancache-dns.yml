@@ -13,6 +13,16 @@ services:
       - 53:53/udp
     networks:
       - proxy
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.lancache-dns-rtr.entrypoints=https"
+      - "traefik.http.routers.lancache-dns-rtr.rule=Host(`lancache-dns.${DOMAIN}`)"
+      - "traefik.http.routers.lancache-dns-rtr.tls=true"
+      - "traefik.http.routers.lancache-dns-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.lancache-dns-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.lancache-dns-rtr.service=lancache-dns-svc"
+      - "traefik.http.services.lancache-dns-svc.loadbalancer.server.port=53"
 networks:
   proxy:
     driver: bridge

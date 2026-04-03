@@ -15,6 +15,16 @@ services:
       - proxy
     volumes:
       - /opt/appdata/enclosed/data:/app/.data:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.enclosed-rtr.entrypoints=https"
+      - "traefik.http.routers.enclosed-rtr.rule=Host(`enclosed.${DOMAIN}`)"
+      - "traefik.http.routers.enclosed-rtr.tls=true"
+      - "traefik.http.routers.enclosed-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.enclosed-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.enclosed-rtr.service=enclosed-svc"
+      - "traefik.http.services.enclosed-svc.loadbalancer.server.port=8787"
 networks:
   proxy:
     driver: bridge

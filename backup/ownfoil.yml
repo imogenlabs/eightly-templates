@@ -16,6 +16,16 @@ services:
     volumes:
       - /opt/appdata/ownfoil/games:/games:rw
       - /opt/appdata/ownfoil/config:/app/config:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.ownfoil-rtr.entrypoints=https"
+      - "traefik.http.routers.ownfoil-rtr.rule=Host(`ownfoil.${DOMAIN}`)"
+      - "traefik.http.routers.ownfoil-rtr.tls=true"
+      - "traefik.http.routers.ownfoil-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.ownfoil-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.ownfoil-rtr.service=ownfoil-svc"
+      - "traefik.http.services.ownfoil-svc.loadbalancer.server.port=8465"
 networks:
   proxy:
     driver: bridge

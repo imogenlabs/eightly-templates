@@ -25,6 +25,16 @@ services:
     volumes:
       - /etc/localtime:/etc/localtime:ro
       - /opt/appdata/mumble:/data:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.mumble-rtr.entrypoints=https"
+      - "traefik.http.routers.mumble-rtr.rule=Host(`mumble.${DOMAIN}`)"
+      - "traefik.http.routers.mumble-rtr.tls=true"
+      - "traefik.http.routers.mumble-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.mumble-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.mumble-rtr.service=mumble-svc"
+      - "traefik.http.services.mumble-svc.loadbalancer.server.port=64738"
 networks:
   proxy:
     driver: bridge

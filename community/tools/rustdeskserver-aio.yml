@@ -18,6 +18,16 @@ services:
       - proxy
     volumes:
       - /opt/appdata/rustdeskserver-aio/rustdesk-server:/rustdesk-server:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.rustdeskserver-aio-rtr.entrypoints=https"
+      - "traefik.http.routers.rustdeskserver-aio-rtr.rule=Host(`rustdeskserver-aio.${DOMAIN}`)"
+      - "traefik.http.routers.rustdeskserver-aio-rtr.tls=true"
+      - "traefik.http.routers.rustdeskserver-aio-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.rustdeskserver-aio-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.rustdeskserver-aio-rtr.service=rustdeskserver-aio-svc"
+      - "traefik.http.services.rustdeskserver-aio-svc.loadbalancer.server.port=21115"
 networks:
   proxy:
     driver: bridge

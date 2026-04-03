@@ -17,6 +17,16 @@ services:
     volumes:
       - /opt/appdata/macreplayv2/data:/app/data:rw
       - /opt/appdata/macreplayv2/logs:/app/logs:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.macreplayv2-rtr.entrypoints=https"
+      - "traefik.http.routers.macreplayv2-rtr.rule=Host(`macreplayv2.${DOMAIN}`)"
+      - "traefik.http.routers.macreplayv2-rtr.tls=true"
+      - "traefik.http.routers.macreplayv2-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.macreplayv2-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.macreplayv2-rtr.service=macreplayv2-svc"
+      - "traefik.http.services.macreplayv2-svc.loadbalancer.server.port=8001"
 networks:
   proxy:
     driver: bridge

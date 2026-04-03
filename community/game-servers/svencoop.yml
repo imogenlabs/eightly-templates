@@ -17,6 +17,16 @@ services:
     volumes:
       - /opt/appdata/svencoop/serverdata/steamcmd:/serverdata/steamcmd:rw
       - /opt/appdata/svencoop/serverdata/serverfiles:/serverdata/serverfiles:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.svencoop-rtr.entrypoints=https"
+      - "traefik.http.routers.svencoop-rtr.rule=Host(`svencoop.${DOMAIN}`)"
+      - "traefik.http.routers.svencoop-rtr.tls=true"
+      - "traefik.http.routers.svencoop-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.svencoop-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.svencoop-rtr.service=svencoop-svc"
+      - "traefik.http.services.svencoop-svc.loadbalancer.server.port=27015"
 networks:
   proxy:
     driver: bridge

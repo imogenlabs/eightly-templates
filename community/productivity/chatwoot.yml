@@ -14,3 +14,19 @@ services:
       - TZ=${TZ}
     volumes:
       - ${APPFOLDER}/chatwoot:/config
+    networks:
+      - proxy
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.chatwoot-rtr.entrypoints=https"
+      - "traefik.http.routers.chatwoot-rtr.rule=Host(`chatwoot.${DOMAIN}`)"
+      - "traefik.http.routers.chatwoot-rtr.tls=true"
+      - "traefik.http.routers.chatwoot-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.chatwoot-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.chatwoot-rtr.service=chatwoot-svc"
+      - "traefik.http.services.chatwoot-svc.loadbalancer.server.port=3000"
+networks:
+  proxy:
+    driver: bridge
+    external: true

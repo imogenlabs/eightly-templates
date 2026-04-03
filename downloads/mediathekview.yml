@@ -21,6 +21,16 @@ services:
       - /opt/appdata/mediathekview5900:5900:rw
       - /mnt/cache/appdata/Mediathekview/config:/config:rw
       - /opt/appdata/mediathekview/output:/output:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.mediathekview-rtr.entrypoints=https"
+      - "traefik.http.routers.mediathekview-rtr.rule=Host(`mediathekview.${DOMAIN}`)"
+      - "traefik.http.routers.mediathekview-rtr.tls=true"
+      - "traefik.http.routers.mediathekview-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.mediathekview-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.mediathekview-rtr.service=mediathekview-svc"
+      - "traefik.http.services.mediathekview-svc.loadbalancer.server.port=5800"
 networks:
   proxy:
     driver: bridge

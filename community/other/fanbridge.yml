@@ -18,6 +18,16 @@ services:
       - /var/local/emhttp:/unraid:ro
       - /dev/ttyACM0:/dev/ttyACM0:rw
       - /var/local/emhttp/disks.ini:/unraid/disks.ini:ro
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.fanbridge-rtr.entrypoints=https"
+      - "traefik.http.routers.fanbridge-rtr.rule=Host(`fanbridge.${DOMAIN}`)"
+      - "traefik.http.routers.fanbridge-rtr.tls=true"
+      - "traefik.http.routers.fanbridge-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.fanbridge-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.fanbridge-rtr.service=fanbridge-svc"
+      - "traefik.http.services.fanbridge-svc.loadbalancer.server.port=8080"
 networks:
   proxy:
     driver: bridge

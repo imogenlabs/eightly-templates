@@ -16,6 +16,16 @@ services:
     volumes:
       - /opt/appdata/yacreaderlibraryserver/comics:/comics:rw
       - /opt/appdata/yacreaderlibraryserver/config:/config:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.yacreaderlibraryserver-rtr.entrypoints=https"
+      - "traefik.http.routers.yacreaderlibraryserver-rtr.rule=Host(`yacreaderlibraryserver.${DOMAIN}`)"
+      - "traefik.http.routers.yacreaderlibraryserver-rtr.tls=true"
+      - "traefik.http.routers.yacreaderlibraryserver-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.yacreaderlibraryserver-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.yacreaderlibraryserver-rtr.service=yacreaderlibraryserver-svc"
+      - "traefik.http.services.yacreaderlibraryserver-svc.loadbalancer.server.port=8080"
 networks:
   proxy:
     driver: bridge

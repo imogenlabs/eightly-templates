@@ -16,6 +16,16 @@ services:
     volumes:
       - /opt/appdata/cura:/home/cura/:rw
       - /mnt/3D Printing/:/prints/:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.cura-novnc-rtr.entrypoints=https"
+      - "traefik.http.routers.cura-novnc-rtr.rule=Host(`cura-novnc.${DOMAIN}`)"
+      - "traefik.http.routers.cura-novnc-rtr.tls=true"
+      - "traefik.http.routers.cura-novnc-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.cura-novnc-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.cura-novnc-rtr.service=cura-novnc-svc"
+      - "traefik.http.services.cura-novnc-svc.loadbalancer.server.port=8080"
 networks:
   proxy:
     driver: bridge

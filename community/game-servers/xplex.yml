@@ -14,6 +14,16 @@ services:
       - 1935:1935/tcp
     networks:
       - proxy
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.xplex-rtr.entrypoints=https"
+      - "traefik.http.routers.xplex-rtr.rule=Host(`xplex.${DOMAIN}`)"
+      - "traefik.http.routers.xplex-rtr.tls=true"
+      - "traefik.http.routers.xplex-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.xplex-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.xplex-rtr.service=xplex-svc"
+      - "traefik.http.services.xplex-svc.loadbalancer.server.port=80"
 networks:
   proxy:
     driver: bridge

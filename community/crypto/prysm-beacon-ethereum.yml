@@ -18,6 +18,16 @@ services:
       - proxy
     volumes:
       - /opt/appdata/prysm:/data:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.prysm-beacon-ethereum-rtr.entrypoints=https"
+      - "traefik.http.routers.prysm-beacon-ethereum-rtr.rule=Host(`prysm-beacon-ethereum.${DOMAIN}`)"
+      - "traefik.http.routers.prysm-beacon-ethereum-rtr.tls=true"
+      - "traefik.http.routers.prysm-beacon-ethereum-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.prysm-beacon-ethereum-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.prysm-beacon-ethereum-rtr.service=prysm-beacon-ethereum-svc"
+      - "traefik.http.services.prysm-beacon-ethereum-svc.loadbalancer.server.port=3500"
 networks:
   proxy:
     driver: bridge

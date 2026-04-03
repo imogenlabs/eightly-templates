@@ -15,6 +15,16 @@ services:
       - proxy
     volumes:
       - /opt/appdata/whisper_api_server/cache:/root/.cache:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.whisper-api-server-rtr.entrypoints=https"
+      - "traefik.http.routers.whisper-api-server-rtr.rule=Host(`whisper-api-server.${DOMAIN}`)"
+      - "traefik.http.routers.whisper-api-server-rtr.tls=true"
+      - "traefik.http.routers.whisper-api-server-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.whisper-api-server-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.whisper-api-server-rtr.service=whisper-api-server-svc"
+      - "traefik.http.services.whisper-api-server-svc.loadbalancer.server.port=8000"
 networks:
   proxy:
     driver: bridge

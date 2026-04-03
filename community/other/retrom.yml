@@ -17,6 +17,16 @@ services:
     volumes:
       - /opt/appdata/retrom/library:/library:rw
       - /opt/appdata/retrom/config:/config:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.retrom-rtr.entrypoints=https"
+      - "traefik.http.routers.retrom-rtr.rule=Host(`retrom.${DOMAIN}`)"
+      - "traefik.http.routers.retrom-rtr.tls=true"
+      - "traefik.http.routers.retrom-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.retrom-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.retrom-rtr.service=retrom-svc"
+      - "traefik.http.services.retrom-svc.loadbalancer.server.port=3000"
 networks:
   proxy:
     driver: bridge

@@ -16,6 +16,16 @@ services:
       - proxy
     volumes:
       - /opt/appdata/raneto/config:/config:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.raneto-rtr.entrypoints=https"
+      - "traefik.http.routers.raneto-rtr.rule=Host(`raneto.${DOMAIN}`)"
+      - "traefik.http.routers.raneto-rtr.tls=true"
+      - "traefik.http.routers.raneto-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.raneto-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.raneto-rtr.service=raneto-svc"
+      - "traefik.http.services.raneto-svc.loadbalancer.server.port=3000"
 networks:
   proxy:
     driver: bridge

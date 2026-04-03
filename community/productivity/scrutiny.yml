@@ -21,6 +21,16 @@ services:
       - /opt/appdata/scrutiny/config:/opt/scrutiny/config:rw
       - /opt/appdata/scrutiny/influxdb:/opt/scrutiny/influxdb:rw
       - /run/udev:/run/udev:ro
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.scrutiny-rtr.entrypoints=https"
+      - "traefik.http.routers.scrutiny-rtr.rule=Host(`scrutiny.${DOMAIN}`)"
+      - "traefik.http.routers.scrutiny-rtr.tls=true"
+      - "traefik.http.routers.scrutiny-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.scrutiny-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.scrutiny-rtr.service=scrutiny-svc"
+      - "traefik.http.services.scrutiny-svc.loadbalancer.server.port=8080"
 networks:
   proxy:
     driver: bridge

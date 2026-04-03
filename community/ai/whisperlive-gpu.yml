@@ -13,6 +13,16 @@ services:
       - 9090:9090/tcp
     networks:
       - proxy
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.whisperlive-gpu-rtr.entrypoints=https"
+      - "traefik.http.routers.whisperlive-gpu-rtr.rule=Host(`whisperlive-gpu.${DOMAIN}`)"
+      - "traefik.http.routers.whisperlive-gpu-rtr.tls=true"
+      - "traefik.http.routers.whisperlive-gpu-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.whisperlive-gpu-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.whisperlive-gpu-rtr.service=whisperlive-gpu-svc"
+      - "traefik.http.services.whisperlive-gpu-svc.loadbalancer.server.port=9090"
 networks:
   proxy:
     driver: bridge

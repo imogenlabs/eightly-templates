@@ -12,3 +12,19 @@ services:
       - TZ=${TZ}
     volumes:
       - ${APPFOLDER}/autocaliweb:/config
+    networks:
+      - proxy
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.autocaliweb-rtr.entrypoints=https"
+      - "traefik.http.routers.autocaliweb-rtr.rule=Host(`autocaliweb.${DOMAIN}`)"
+      - "traefik.http.routers.autocaliweb-rtr.tls=true"
+      - "traefik.http.routers.autocaliweb-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.autocaliweb-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.autocaliweb-rtr.service=autocaliweb-svc"
+      - "traefik.http.services.autocaliweb-svc.loadbalancer.server.port=8083"
+networks:
+  proxy:
+    driver: bridge
+    external: true

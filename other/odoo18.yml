@@ -17,6 +17,16 @@ services:
       - /opt/appdata/odoo18/var/lib/odoo:/var/lib/odoo:rw
       - /opt/appdata/odoo18/etc/odoo:/etc/odoo:rw
       - /opt/appdata/odoo18/mnt/extra-addons:/mnt/extra-addons:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.odoo18-rtr.entrypoints=https"
+      - "traefik.http.routers.odoo18-rtr.rule=Host(`odoo18.${DOMAIN}`)"
+      - "traefik.http.routers.odoo18-rtr.tls=true"
+      - "traefik.http.routers.odoo18-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.odoo18-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.odoo18-rtr.service=odoo18-svc"
+      - "traefik.http.services.odoo18-svc.loadbalancer.server.port=8069"
 networks:
   proxy:
     driver: bridge

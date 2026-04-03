@@ -25,6 +25,16 @@ services:
       - /opt/appdata/jackettvpn/blackhole:/blackhole:rw
       - /opt/appdata/jackettvpn/:/config:rw
     privileged: true
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.jackettvpn-rtr.entrypoints=https"
+      - "traefik.http.routers.jackettvpn-rtr.rule=Host(`jackettvpn.${DOMAIN}`)"
+      - "traefik.http.routers.jackettvpn-rtr.tls=true"
+      - "traefik.http.routers.jackettvpn-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.jackettvpn-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.jackettvpn-rtr.service=jackettvpn-svc"
+      - "traefik.http.services.jackettvpn-svc.loadbalancer.server.port=9117"
 networks:
   proxy:
     driver: bridge

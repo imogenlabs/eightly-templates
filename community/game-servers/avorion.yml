@@ -20,6 +20,16 @@ services:
     volumes:
       - /opt/appdata/avorion/serverdata/steamcmd:/serverdata/steamcmd:rw
       - /opt/appdata/avorion/serverdata/serverfiles:/serverdata/serverfiles:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.avorion-rtr.entrypoints=https"
+      - "traefik.http.routers.avorion-rtr.rule=Host(`avorion.${DOMAIN}`)"
+      - "traefik.http.routers.avorion-rtr.tls=true"
+      - "traefik.http.routers.avorion-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.avorion-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.avorion-rtr.service=avorion-svc"
+      - "traefik.http.services.avorion-svc.loadbalancer.server.port=27000"
 networks:
   proxy:
     driver: bridge

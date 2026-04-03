@@ -21,6 +21,16 @@ services:
       - 4337:4337/tcp
     networks:
       - proxy
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.operational-rtr.entrypoints=https"
+      - "traefik.http.routers.operational-rtr.rule=Host(`operational.${DOMAIN}`)"
+      - "traefik.http.routers.operational-rtr.tls=true"
+      - "traefik.http.routers.operational-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.operational-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.operational-rtr.service=operational-svc"
+      - "traefik.http.services.operational-svc.loadbalancer.server.port=80"
 networks:
   proxy:
     driver: bridge

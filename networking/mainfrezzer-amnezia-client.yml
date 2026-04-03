@@ -20,6 +20,16 @@ services:
       - proxy
     volumes:
       - /opt/appdata/mainfrezzer-amnezia-client/etc/amnezia/amneziawg/:/etc/amnezia/amneziawg/:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.mainfrezzer-amnezia-client-rtr.entrypoints=https"
+      - "traefik.http.routers.mainfrezzer-amnezia-client-rtr.rule=Host(`mainfrezzer-amnezia-client.${DOMAIN}`)"
+      - "traefik.http.routers.mainfrezzer-amnezia-client-rtr.tls=true"
+      - "traefik.http.routers.mainfrezzer-amnezia-client-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.mainfrezzer-amnezia-client-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.mainfrezzer-amnezia-client-rtr.service=mainfrezzer-amnezia-client-svc"
+      - "traefik.http.services.mainfrezzer-amnezia-client-svc.loadbalancer.server.port=1080"
 networks:
   proxy:
     driver: bridge

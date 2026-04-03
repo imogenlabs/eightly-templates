@@ -18,6 +18,16 @@ services:
       - /opt/appdata/freefilesync-vnc-v2/path1:/path1:ro
       - /opt/appdata/freefilesync-vnc-v2/path2:/path2:rw
       - /opt/appdata/freefilesync:/home/freefilesync/:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.freefilesync-vnc-v2-rtr.entrypoints=https"
+      - "traefik.http.routers.freefilesync-vnc-v2-rtr.rule=Host(`freefilesync-vnc-v2.${DOMAIN}`)"
+      - "traefik.http.routers.freefilesync-vnc-v2-rtr.tls=true"
+      - "traefik.http.routers.freefilesync-vnc-v2-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.freefilesync-vnc-v2-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.freefilesync-vnc-v2-rtr.service=freefilesync-vnc-v2-svc"
+      - "traefik.http.services.freefilesync-vnc-v2-svc.loadbalancer.server.port=8080"
 networks:
   proxy:
     driver: bridge

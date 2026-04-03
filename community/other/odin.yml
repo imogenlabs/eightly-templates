@@ -17,6 +17,16 @@ services:
       - proxy
     volumes:
       - /opt/appdata/odin/data:/pb_data:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.odin-rtr.entrypoints=https"
+      - "traefik.http.routers.odin-rtr.rule=Host(`odin.${DOMAIN}`)"
+      - "traefik.http.routers.odin-rtr.tls=true"
+      - "traefik.http.routers.odin-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.odin-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.odin-rtr.service=odin-svc"
+      - "traefik.http.services.odin-svc.loadbalancer.server.port=6060"
 networks:
   proxy:
     driver: bridge

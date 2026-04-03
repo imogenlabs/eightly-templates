@@ -16,6 +16,16 @@ services:
     volumes:
       - /opt/appdata/radicale/config:/etc/radicale:rw
       - /opt/appdata/radicale/data:/var/lib/radicale:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.radicale-rtr.entrypoints=https"
+      - "traefik.http.routers.radicale-rtr.rule=Host(`radicale.${DOMAIN}`)"
+      - "traefik.http.routers.radicale-rtr.tls=true"
+      - "traefik.http.routers.radicale-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.radicale-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.radicale-rtr.service=radicale-svc"
+      - "traefik.http.services.radicale-svc.loadbalancer.server.port=5232"
 networks:
   proxy:
     driver: bridge

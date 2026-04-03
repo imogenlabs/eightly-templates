@@ -15,6 +15,16 @@ services:
       - proxy
     volumes:
       - /opt/appdata/pt-helper/data:/data:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.pt-helper-rtr.entrypoints=https"
+      - "traefik.http.routers.pt-helper-rtr.rule=Host(`pt-helper.${DOMAIN}`)"
+      - "traefik.http.routers.pt-helper-rtr.tls=true"
+      - "traefik.http.routers.pt-helper-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.pt-helper-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.pt-helper-rtr.service=pt-helper-svc"
+      - "traefik.http.services.pt-helper-svc.loadbalancer.server.port=8192"
 networks:
   proxy:
     driver: bridge

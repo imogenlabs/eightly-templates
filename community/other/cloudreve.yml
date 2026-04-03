@@ -22,6 +22,16 @@ services:
       - proxy
     volumes:
       - /opt/appdata/cloudreve/data:/cloudreve/data:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.cloudreve-rtr.entrypoints=https"
+      - "traefik.http.routers.cloudreve-rtr.rule=Host(`cloudreve.${DOMAIN}`)"
+      - "traefik.http.routers.cloudreve-rtr.tls=true"
+      - "traefik.http.routers.cloudreve-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.cloudreve-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.cloudreve-rtr.service=cloudreve-svc"
+      - "traefik.http.services.cloudreve-svc.loadbalancer.server.port=5212"
 networks:
   proxy:
     driver: bridge

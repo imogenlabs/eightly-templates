@@ -17,6 +17,16 @@ services:
       - proxy
     volumes:
       - /opt/appdata/astropolis/:/data:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.astropolis-rtr.entrypoints=https"
+      - "traefik.http.routers.astropolis-rtr.rule=Host(`astropolis.${DOMAIN}`)"
+      - "traefik.http.routers.astropolis-rtr.tls=true"
+      - "traefik.http.routers.astropolis-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.astropolis-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.astropolis-rtr.service=astropolis-svc"
+      - "traefik.http.services.astropolis-svc.loadbalancer.server.port=25565"
 networks:
   proxy:
     driver: bridge

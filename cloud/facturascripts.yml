@@ -15,6 +15,16 @@ services:
       - proxy
     volumes:
       - /opt/appdata/facturascripts/var/www/html:/var/www/html:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.facturascripts-rtr.entrypoints=https"
+      - "traefik.http.routers.facturascripts-rtr.rule=Host(`facturascripts.${DOMAIN}`)"
+      - "traefik.http.routers.facturascripts-rtr.tls=true"
+      - "traefik.http.routers.facturascripts-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.facturascripts-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.facturascripts-rtr.service=facturascripts-svc"
+      - "traefik.http.services.facturascripts-svc.loadbalancer.server.port=80"
 networks:
   proxy:
     driver: bridge

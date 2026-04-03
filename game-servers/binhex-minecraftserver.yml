@@ -32,6 +32,16 @@ services:
       - proxy
     volumes:
       - /opt/appdata/minecraftbedrockserver:/config:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.binhex-minecraftserver-rtr.entrypoints=https"
+      - "traefik.http.routers.binhex-minecraftserver-rtr.rule=Host(`binhex-minecraftserver.${DOMAIN}`)"
+      - "traefik.http.routers.binhex-minecraftserver-rtr.tls=true"
+      - "traefik.http.routers.binhex-minecraftserver-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.binhex-minecraftserver-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.binhex-minecraftserver-rtr.service=binhex-minecraftserver-svc"
+      - "traefik.http.services.binhex-minecraftserver-svc.loadbalancer.server.port=8222"
 networks:
   proxy:
     driver: bridge

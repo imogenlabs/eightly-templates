@@ -15,6 +15,16 @@ services:
       - proxy
     volumes:
       - /opt/appdata/whisper-cpp-server/models/model.bin:/models/model.bin:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.whisper-cpp-server-rtr.entrypoints=https"
+      - "traefik.http.routers.whisper-cpp-server-rtr.rule=Host(`whisper-cpp-server.${DOMAIN}`)"
+      - "traefik.http.routers.whisper-cpp-server-rtr.tls=true"
+      - "traefik.http.routers.whisper-cpp-server-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.whisper-cpp-server-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.whisper-cpp-server-rtr.service=whisper-cpp-server-svc"
+      - "traefik.http.services.whisper-cpp-server-svc.loadbalancer.server.port=8080"
 networks:
   proxy:
     driver: bridge

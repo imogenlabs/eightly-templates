@@ -17,6 +17,16 @@ services:
       - /opt/appdata/zurg/config.yml:/app/config.yml:rw
       - /opt/appdata/zurg/app/plex_update.sh:/app/plex_update.sh:rw
       - /opt/appdata/zurg/data:/app/data:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.zurg-rtr.entrypoints=https"
+      - "traefik.http.routers.zurg-rtr.rule=Host(`zurg.${DOMAIN}`)"
+      - "traefik.http.routers.zurg-rtr.tls=true"
+      - "traefik.http.routers.zurg-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.zurg-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.zurg-rtr.service=zurg-svc"
+      - "traefik.http.services.zurg-svc.loadbalancer.server.port=9999"
 networks:
   proxy:
     driver: bridge

@@ -18,6 +18,16 @@ services:
     volumes:
       - /mnt/bitcoin/electrs:/data/:rw
       - /mnt/bitcoin/core:/data/.bitcoin/:ro
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.electrs-rtr.entrypoints=https"
+      - "traefik.http.routers.electrs-rtr.rule=Host(`electrs.${DOMAIN}`)"
+      - "traefik.http.routers.electrs-rtr.tls=true"
+      - "traefik.http.routers.electrs-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.electrs-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.electrs-rtr.service=electrs-svc"
+      - "traefik.http.services.electrs-svc.loadbalancer.server.port=50001"
 networks:
   proxy:
     driver: bridge

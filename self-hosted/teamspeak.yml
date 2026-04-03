@@ -23,6 +23,16 @@ services:
       - "${APPFOLDER}/teamspeak:/var/ts3server/:rw"
     labels:
       - "dockupdater.enable=true"
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.teamspeak-rtr.entrypoints=https"
+      - "traefik.http.routers.teamspeak-rtr.rule=Host(`teamspeak.${DOMAIN}`)"
+      - "traefik.http.routers.teamspeak-rtr.tls=true"
+      - "traefik.http.routers.teamspeak-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.teamspeak-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.teamspeak-rtr.service=teamspeak-svc"
+      - "traefik.http.services.teamspeak-svc.loadbalancer.server.port=9987"
 networks:
   proxy:
     driver: bridge

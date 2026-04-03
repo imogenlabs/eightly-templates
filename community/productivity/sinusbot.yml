@@ -19,6 +19,16 @@ services:
     volumes:
       - /opt/appdata/sinusbot/scripts:/opt/sinusbot/scripts:rw
       - /opt/appdata/sinusbot/data:/opt/sinusbot/data:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.sinusbot-rtr.entrypoints=https"
+      - "traefik.http.routers.sinusbot-rtr.rule=Host(`sinusbot.${DOMAIN}`)"
+      - "traefik.http.routers.sinusbot-rtr.tls=true"
+      - "traefik.http.routers.sinusbot-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.sinusbot-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.sinusbot-rtr.service=sinusbot-svc"
+      - "traefik.http.services.sinusbot-svc.loadbalancer.server.port=8087"
 networks:
   proxy:
     driver: bridge

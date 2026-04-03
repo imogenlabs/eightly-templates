@@ -16,6 +16,16 @@ services:
     volumes:
       - /opt/appdata/trilium:/home/node/trilium-data:rw
       - /opt/appdata/trilium/backup:/home/node/trilium-data/backup:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.trilium-rtr.entrypoints=https"
+      - "traefik.http.routers.trilium-rtr.rule=Host(`trilium.${DOMAIN}`)"
+      - "traefik.http.routers.trilium-rtr.tls=true"
+      - "traefik.http.routers.trilium-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.trilium-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.trilium-rtr.service=trilium-svc"
+      - "traefik.http.services.trilium-svc.loadbalancer.server.port=8080"
 networks:
   proxy:
     driver: bridge

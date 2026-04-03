@@ -25,6 +25,16 @@ services:
       - /opt/appdata/machinaris/mnemonic.txt:/root/.chia/mnemonic.txt:ro
       - /opt/appdata/machinaris-gigahorse/plots1:/plots1:rw
       - /opt/appdata/machinaris-gigahorse/plotting:/plotting:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.machinaris-gigahorse-rtr.entrypoints=https"
+      - "traefik.http.routers.machinaris-gigahorse-rtr.rule=Host(`machinaris-gigahorse.${DOMAIN}`)"
+      - "traefik.http.routers.machinaris-gigahorse-rtr.tls=true"
+      - "traefik.http.routers.machinaris-gigahorse-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.machinaris-gigahorse-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.machinaris-gigahorse-rtr.service=machinaris-gigahorse-svc"
+      - "traefik.http.services.machinaris-gigahorse-svc.loadbalancer.server.port=8959"
 networks:
   proxy:
     driver: bridge

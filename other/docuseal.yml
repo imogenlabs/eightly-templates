@@ -16,6 +16,16 @@ services:
       - proxy
     volumes:
       - /opt/appdata/docuseal/data:/data:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.docuseal-rtr.entrypoints=https"
+      - "traefik.http.routers.docuseal-rtr.rule=Host(`docuseal.${DOMAIN}`)"
+      - "traefik.http.routers.docuseal-rtr.tls=true"
+      - "traefik.http.routers.docuseal-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.docuseal-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.docuseal-rtr.service=docuseal-svc"
+      - "traefik.http.services.docuseal-svc.loadbalancer.server.port=3000"
 networks:
   proxy:
     driver: bridge

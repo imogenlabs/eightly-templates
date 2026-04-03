@@ -13,6 +13,16 @@ services:
       - 2322:2322/tcp
     networks:
       - proxy
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.photon-rtr.entrypoints=https"
+      - "traefik.http.routers.photon-rtr.rule=Host(`photon.${DOMAIN}`)"
+      - "traefik.http.routers.photon-rtr.tls=true"
+      - "traefik.http.routers.photon-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.photon-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.photon-rtr.service=photon-svc"
+      - "traefik.http.services.photon-svc.loadbalancer.server.port=2322"
 networks:
   proxy:
     driver: bridge

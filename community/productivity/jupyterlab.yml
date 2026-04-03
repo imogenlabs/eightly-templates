@@ -16,6 +16,16 @@ services:
     volumes:
       - /opt/appdata/jupyterlab/notebooks:/opt/app/data:rw
       - /opt/appdata/jupyterlab/config:/appdata:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.jupyterlab-rtr.entrypoints=https"
+      - "traefik.http.routers.jupyterlab-rtr.rule=Host(`jupyterlab.${DOMAIN}`)"
+      - "traefik.http.routers.jupyterlab-rtr.tls=true"
+      - "traefik.http.routers.jupyterlab-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.jupyterlab-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.jupyterlab-rtr.service=jupyterlab-svc"
+      - "traefik.http.services.jupyterlab-svc.loadbalancer.server.port=8888"
 networks:
   proxy:
     driver: bridge

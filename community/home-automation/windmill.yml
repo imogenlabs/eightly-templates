@@ -21,6 +21,16 @@ services:
       - /opt/appdata/windmill/logs:/tmp/windmill/logs:rw
       - /opt/appdata/windmill/cache:/tmp/windmill/cache:rw
       - /var/run/docker.sock:/var/run/docker.sock:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.windmill-rtr.entrypoints=https"
+      - "traefik.http.routers.windmill-rtr.rule=Host(`windmill.${DOMAIN}`)"
+      - "traefik.http.routers.windmill-rtr.tls=true"
+      - "traefik.http.routers.windmill-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.windmill-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.windmill-rtr.service=windmill-svc"
+      - "traefik.http.services.windmill-svc.loadbalancer.server.port=8000"
 networks:
   proxy:
     driver: bridge

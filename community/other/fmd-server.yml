@@ -16,6 +16,16 @@ services:
     volumes:
       - /opt/appdata/fmd_server/config.yml:/etc/fmd-server/config.yml:ro
       - /opt/appdata/fmd_server/db:/var/lib/fmd-server/db/:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.fmd-server-rtr.entrypoints=https"
+      - "traefik.http.routers.fmd-server-rtr.rule=Host(`fmd-server.${DOMAIN}`)"
+      - "traefik.http.routers.fmd-server-rtr.tls=true"
+      - "traefik.http.routers.fmd-server-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.fmd-server-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.fmd-server-rtr.service=fmd-server-svc"
+      - "traefik.http.services.fmd-server-svc.loadbalancer.server.port=8080"
 networks:
   proxy:
     driver: bridge

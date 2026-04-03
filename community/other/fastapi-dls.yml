@@ -21,6 +21,16 @@ services:
     volumes:
       - /opt/appdata/fastapi-dls/cert:/app/cert:rw
       - /opt/appdata/fastapi-dls/data:/app/database:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.fastapi-dls-rtr.entrypoints=https"
+      - "traefik.http.routers.fastapi-dls-rtr.rule=Host(`fastapi-dls.${DOMAIN}`)"
+      - "traefik.http.routers.fastapi-dls-rtr.tls=true"
+      - "traefik.http.routers.fastapi-dls-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.fastapi-dls-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.fastapi-dls-rtr.service=fastapi-dls-svc"
+      - "traefik.http.services.fastapi-dls-svc.loadbalancer.server.port=443"
 networks:
   proxy:
     driver: bridge

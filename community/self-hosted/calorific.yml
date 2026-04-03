@@ -1,0 +1,30 @@
+version: "3"
+services:
+  calorific:
+    image: mysql:latest
+    container_name: calorific
+    restart: unless-stopped
+    ports:
+      - 1338:80
+    environment:
+      - PUID=${PUID}
+      - PGID=${PGID}
+      - TZ=${TZ}
+    volumes:
+      - ${APPFOLDER}/calorific:/config
+    networks:
+      - proxy
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.calorific-rtr.entrypoints=https"
+      - "traefik.http.routers.calorific-rtr.rule=Host(`calorific.${DOMAIN}`)"
+      - "traefik.http.routers.calorific-rtr.tls=true"
+      - "traefik.http.routers.calorific-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.calorific-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.calorific-rtr.service=calorific-svc"
+      - "traefik.http.services.calorific-svc.loadbalancer.server.port=80"
+networks:
+  proxy:
+    driver: bridge
+    external: true

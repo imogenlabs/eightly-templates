@@ -17,6 +17,16 @@ services:
     volumes:
       - /opt/appdata/rmlint/data:/data:rw
       - /opt/appdata/rmlint/config:/config:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.rmlint-rtr.entrypoints=https"
+      - "traefik.http.routers.rmlint-rtr.rule=Host(`rmlint.${DOMAIN}`)"
+      - "traefik.http.routers.rmlint-rtr.tls=true"
+      - "traefik.http.routers.rmlint-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.rmlint-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.rmlint-rtr.service=rmlint-svc"
+      - "traefik.http.services.rmlint-svc.loadbalancer.server.port=8322"
 networks:
   proxy:
     driver: bridge

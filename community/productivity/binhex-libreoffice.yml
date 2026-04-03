@@ -23,6 +23,16 @@ services:
     volumes:
       - /opt/appdata/libreoffice:/config:rw
       - /opt/appdata/binhex-libreoffice/data:/data:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.binhex-libreoffice-rtr.entrypoints=https"
+      - "traefik.http.routers.binhex-libreoffice-rtr.rule=Host(`binhex-libreoffice.${DOMAIN}`)"
+      - "traefik.http.routers.binhex-libreoffice-rtr.tls=true"
+      - "traefik.http.routers.binhex-libreoffice-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.binhex-libreoffice-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.binhex-libreoffice-rtr.service=binhex-libreoffice-svc"
+      - "traefik.http.services.binhex-libreoffice-svc.loadbalancer.server.port=5900"
 networks:
   proxy:
     driver: bridge

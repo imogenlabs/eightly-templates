@@ -19,6 +19,16 @@ services:
     volumes:
       - /opt/appdata/rust/serverdata/steamcmd:/serverdata/steamcmd:rw
       - /opt/appdata/rust/serverdata/serverfiles:/serverdata/serverfiles:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.rust-rtr.entrypoints=https"
+      - "traefik.http.routers.rust-rtr.rule=Host(`rust.${DOMAIN}`)"
+      - "traefik.http.routers.rust-rtr.tls=true"
+      - "traefik.http.routers.rust-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.rust-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.rust-rtr.service=rust-svc"
+      - "traefik.http.services.rust-svc.loadbalancer.server.port=28015"
 networks:
   proxy:
     driver: bridge

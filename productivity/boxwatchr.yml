@@ -17,6 +17,16 @@ services:
     volumes:
       - /opt/appdata/boxwatchr/config:/app/config:rw
       - /opt/appdata/boxwatchr/data:/app/data:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.boxwatchr-rtr.entrypoints=https"
+      - "traefik.http.routers.boxwatchr-rtr.rule=Host(`boxwatchr.${DOMAIN}`)"
+      - "traefik.http.routers.boxwatchr-rtr.tls=true"
+      - "traefik.http.routers.boxwatchr-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.boxwatchr-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.boxwatchr-rtr.service=boxwatchr-svc"
+      - "traefik.http.services.boxwatchr-svc.loadbalancer.server.port=8143"
 networks:
   proxy:
     driver: bridge

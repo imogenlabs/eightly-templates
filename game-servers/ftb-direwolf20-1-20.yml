@@ -18,6 +18,16 @@ services:
       - proxy
     volumes:
       - /opt/appdata/ftbdirewolf20_120/:/data:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.ftb-direwolf20-1-20-rtr.entrypoints=https"
+      - "traefik.http.routers.ftb-direwolf20-1-20-rtr.rule=Host(`ftb-direwolf20-1-20.${DOMAIN}`)"
+      - "traefik.http.routers.ftb-direwolf20-1-20-rtr.tls=true"
+      - "traefik.http.routers.ftb-direwolf20-1-20-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.ftb-direwolf20-1-20-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.ftb-direwolf20-1-20-rtr.service=ftb-direwolf20-1-20-svc"
+      - "traefik.http.services.ftb-direwolf20-1-20-svc.loadbalancer.server.port=25565"
 networks:
   proxy:
     driver: bridge

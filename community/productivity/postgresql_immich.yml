@@ -15,6 +15,16 @@ services:
       - proxy
     volumes:
       - /opt/appdata/postgresql_immich:/var/lib/postgresql/data:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.postgresql-immich-rtr.entrypoints=https"
+      - "traefik.http.routers.postgresql-immich-rtr.rule=Host(`postgresql-immich.${DOMAIN}`)"
+      - "traefik.http.routers.postgresql-immich-rtr.tls=true"
+      - "traefik.http.routers.postgresql-immich-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.postgresql-immich-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.postgresql-immich-rtr.service=postgresql-immich-svc"
+      - "traefik.http.services.postgresql-immich-svc.loadbalancer.server.port=5432"
 networks:
   proxy:
     driver: bridge

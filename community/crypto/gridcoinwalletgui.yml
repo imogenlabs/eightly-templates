@@ -18,6 +18,16 @@ services:
     volumes:
       - /opt/appdata/gridcoinwalletgui/headless/.GridcoinResearch/:/headless/.GridcoinResearch/:rw,slave
       - /opt/appdata/gridcoinwalletgui/var/lib/boinc-client/:/var/lib/boinc-client/:rw,slave
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.gridcoinwalletgui-rtr.entrypoints=https"
+      - "traefik.http.routers.gridcoinwalletgui-rtr.rule=Host(`gridcoinwalletgui.${DOMAIN}`)"
+      - "traefik.http.routers.gridcoinwalletgui-rtr.tls=true"
+      - "traefik.http.routers.gridcoinwalletgui-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.gridcoinwalletgui-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.gridcoinwalletgui-rtr.service=gridcoinwalletgui-svc"
+      - "traefik.http.services.gridcoinwalletgui-svc.loadbalancer.server.port=6901"
 networks:
   proxy:
     driver: bridge

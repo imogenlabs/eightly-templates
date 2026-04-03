@@ -21,6 +21,16 @@ services:
       - /opt/appdata/ecodms/srv/restore:/srv/restore:rw
       - /opt/appdata/ecodms/srv/backup:/srv/backup:rw
       - /opt/appdata/ecodms/srv/data:/srv/data:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.ecodms-rtr.entrypoints=https"
+      - "traefik.http.routers.ecodms-rtr.rule=Host(`ecodms.${DOMAIN}`)"
+      - "traefik.http.routers.ecodms-rtr.tls=true"
+      - "traefik.http.routers.ecodms-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.ecodms-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.ecodms-rtr.service=ecodms-svc"
+      - "traefik.http.services.ecodms-svc.loadbalancer.server.port=17001"
 networks:
   proxy:
     driver: bridge

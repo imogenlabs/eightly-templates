@@ -17,6 +17,16 @@ services:
       - proxy
     volumes:
       - /opt/appdata/timelite/config:/config:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.timelite-rtr.entrypoints=https"
+      - "traefik.http.routers.timelite-rtr.rule=Host(`timelite.${DOMAIN}`)"
+      - "traefik.http.routers.timelite-rtr.tls=true"
+      - "traefik.http.routers.timelite-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.timelite-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.timelite-rtr.service=timelite-svc"
+      - "traefik.http.services.timelite-svc.loadbalancer.server.port=80"
 networks:
   proxy:
     driver: bridge

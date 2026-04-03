@@ -15,6 +15,16 @@ services:
       - proxy
     volumes:
       - /opt/appdata/pgadmin4/var/lib/pgadmin:/var/lib/pgadmin:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.pgadmin4-rtr.entrypoints=https"
+      - "traefik.http.routers.pgadmin4-rtr.rule=Host(`pgadmin4.${DOMAIN}`)"
+      - "traefik.http.routers.pgadmin4-rtr.tls=true"
+      - "traefik.http.routers.pgadmin4-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.pgadmin4-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.pgadmin4-rtr.service=pgadmin4-svc"
+      - "traefik.http.services.pgadmin4-svc.loadbalancer.server.port=80"
 networks:
   proxy:
     driver: bridge

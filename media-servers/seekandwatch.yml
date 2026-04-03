@@ -16,6 +16,16 @@ services:
       - proxy
     volumes:
       - /opt/appdata/seekandwatch:/config:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.seekandwatch-rtr.entrypoints=https"
+      - "traefik.http.routers.seekandwatch-rtr.rule=Host(`seekandwatch.${DOMAIN}`)"
+      - "traefik.http.routers.seekandwatch-rtr.tls=true"
+      - "traefik.http.routers.seekandwatch-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.seekandwatch-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.seekandwatch-rtr.service=seekandwatch-svc"
+      - "traefik.http.services.seekandwatch-svc.loadbalancer.server.port=5000"
 networks:
   proxy:
     driver: bridge

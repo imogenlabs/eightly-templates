@@ -27,6 +27,16 @@ services:
     volumes:
       - /opt/appdata/rflood/config:/config:rw
       - /opt/appdata/rflood/data:/data:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.rflood-rtr.entrypoints=https"
+      - "traefik.http.routers.rflood-rtr.rule=Host(`rflood.${DOMAIN}`)"
+      - "traefik.http.routers.rflood-rtr.tls=true"
+      - "traefik.http.routers.rflood-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.rflood-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.rflood-rtr.service=rflood-svc"
+      - "traefik.http.services.rflood-svc.loadbalancer.server.port=3000"
 networks:
   proxy:
     driver: bridge

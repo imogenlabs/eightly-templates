@@ -13,6 +13,16 @@ services:
       - 8888:80/tcp
     networks:
       - proxy
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.mocodo-mcd-rtr.entrypoints=https"
+      - "traefik.http.routers.mocodo-mcd-rtr.rule=Host(`mocodo-mcd.${DOMAIN}`)"
+      - "traefik.http.routers.mocodo-mcd-rtr.tls=true"
+      - "traefik.http.routers.mocodo-mcd-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.mocodo-mcd-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.mocodo-mcd-rtr.service=mocodo-mcd-svc"
+      - "traefik.http.services.mocodo-mcd-svc.loadbalancer.server.port=80"
 networks:
   proxy:
     driver: bridge

@@ -34,6 +34,16 @@ services:
       - proxy
     volumes:
       - /opt/appdata/octo_fiesta/downloads:/app/downloads:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.octo-fiesta-rtr.entrypoints=https"
+      - "traefik.http.routers.octo-fiesta-rtr.rule=Host(`octo-fiesta.${DOMAIN}`)"
+      - "traefik.http.routers.octo-fiesta-rtr.tls=true"
+      - "traefik.http.routers.octo-fiesta-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.octo-fiesta-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.octo-fiesta-rtr.service=octo-fiesta-svc"
+      - "traefik.http.services.octo-fiesta-svc.loadbalancer.server.port=8080"
 networks:
   proxy:
     driver: bridge

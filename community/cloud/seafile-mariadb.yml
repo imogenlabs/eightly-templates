@@ -19,6 +19,16 @@ services:
       - proxy
     volumes:
       - /opt/appdata/mariadb:/config:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.seafile-mariadb-rtr.entrypoints=https"
+      - "traefik.http.routers.seafile-mariadb-rtr.rule=Host(`seafile-mariadb.${DOMAIN}`)"
+      - "traefik.http.routers.seafile-mariadb-rtr.tls=true"
+      - "traefik.http.routers.seafile-mariadb-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.seafile-mariadb-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.seafile-mariadb-rtr.service=seafile-mariadb-svc"
+      - "traefik.http.services.seafile-mariadb-svc.loadbalancer.server.port=3306"
 networks:
   proxy:
     driver: bridge

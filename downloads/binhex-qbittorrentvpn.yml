@@ -38,6 +38,16 @@ services:
       - /opt/appdata/qbittorrentvpn:/config:rw
       - /opt/appdata/binhex-qbittorrentvpn/data:/data:rw
     privileged: true
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.binhex-qbittorrentvpn-rtr.entrypoints=https"
+      - "traefik.http.routers.binhex-qbittorrentvpn-rtr.rule=Host(`binhex-qbittorrentvpn.${DOMAIN}`)"
+      - "traefik.http.routers.binhex-qbittorrentvpn-rtr.tls=true"
+      - "traefik.http.routers.binhex-qbittorrentvpn-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.binhex-qbittorrentvpn-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.binhex-qbittorrentvpn-rtr.service=binhex-qbittorrentvpn-svc"
+      - "traefik.http.services.binhex-qbittorrentvpn-svc.loadbalancer.server.port=8080"
 networks:
   proxy:
     driver: bridge

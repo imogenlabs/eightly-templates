@@ -24,6 +24,16 @@ services:
       - proxy
     volumes:
       - /opt/appdata/stalwart/opt/stalwart:/opt/stalwart:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.stalwart-rtr.entrypoints=https"
+      - "traefik.http.routers.stalwart-rtr.rule=Host(`stalwart.${DOMAIN}`)"
+      - "traefik.http.routers.stalwart-rtr.tls=true"
+      - "traefik.http.routers.stalwart-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.stalwart-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.stalwart-rtr.service=stalwart-svc"
+      - "traefik.http.services.stalwart-svc.loadbalancer.server.port=443"
 networks:
   proxy:
     driver: bridge

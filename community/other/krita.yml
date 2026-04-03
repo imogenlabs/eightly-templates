@@ -17,6 +17,16 @@ services:
       - proxy
     volumes:
       - /opt/appdata/krita/config:/config:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.krita-rtr.entrypoints=https"
+      - "traefik.http.routers.krita-rtr.rule=Host(`krita.${DOMAIN}`)"
+      - "traefik.http.routers.krita-rtr.tls=true"
+      - "traefik.http.routers.krita-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.krita-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.krita-rtr.service=krita-svc"
+      - "traefik.http.services.krita-svc.loadbalancer.server.port=3000"
 networks:
   proxy:
     driver: bridge

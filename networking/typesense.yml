@@ -17,6 +17,16 @@ services:
       - proxy
     volumes:
       - /opt/appdata/typesense/data:/data:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.typesense-rtr.entrypoints=https"
+      - "traefik.http.routers.typesense-rtr.rule=Host(`typesense.${DOMAIN}`)"
+      - "traefik.http.routers.typesense-rtr.tls=true"
+      - "traefik.http.routers.typesense-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.typesense-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.typesense-rtr.service=typesense-svc"
+      - "traefik.http.services.typesense-svc.loadbalancer.server.port=8108"
 networks:
   proxy:
     driver: bridge

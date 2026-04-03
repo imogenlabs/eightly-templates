@@ -19,6 +19,16 @@ services:
       - /opt/appdata/belabox-receiver/app/config.json:/app/config.json:rw
       - /opt/appdata/belabox-receiver/etc/sls/sls.conf:/etc/sls/sls.conf:rw
       - /opt/appdata/belabox-receiver/app/.env:/app/.env:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.belabox-receiver-rtr.entrypoints=https"
+      - "traefik.http.routers.belabox-receiver-rtr.rule=Host(`belabox-receiver.${DOMAIN}`)"
+      - "traefik.http.routers.belabox-receiver-rtr.tls=true"
+      - "traefik.http.routers.belabox-receiver-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.belabox-receiver-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.belabox-receiver-rtr.service=belabox-receiver-svc"
+      - "traefik.http.services.belabox-receiver-svc.loadbalancer.server.port=5000"
 networks:
   proxy:
     driver: bridge

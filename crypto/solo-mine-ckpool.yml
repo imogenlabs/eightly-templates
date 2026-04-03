@@ -20,6 +20,16 @@ services:
     volumes:
       - /opt/appdata/ckpool/config:/srv/ckpool/conf:rw
       - /opt/appdata/ckpool/logs:/srv/ckpool/logs:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.solo-mine-ckpool-rtr.entrypoints=https"
+      - "traefik.http.routers.solo-mine-ckpool-rtr.rule=Host(`solo-mine-ckpool.${DOMAIN}`)"
+      - "traefik.http.routers.solo-mine-ckpool-rtr.tls=true"
+      - "traefik.http.routers.solo-mine-ckpool-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.solo-mine-ckpool-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.solo-mine-ckpool-rtr.service=solo-mine-ckpool-svc"
+      - "traefik.http.services.solo-mine-ckpool-svc.loadbalancer.server.port=3333"
 networks:
   proxy:
     driver: bridge

@@ -17,6 +17,16 @@ services:
       - proxy
     volumes:
       - /opt/appdata/nominatim/data:/var/lib/postgresql/16/main:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.nominatim-rtr.entrypoints=https"
+      - "traefik.http.routers.nominatim-rtr.rule=Host(`nominatim.${DOMAIN}`)"
+      - "traefik.http.routers.nominatim-rtr.tls=true"
+      - "traefik.http.routers.nominatim-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.nominatim-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.nominatim-rtr.service=nominatim-svc"
+      - "traefik.http.services.nominatim-svc.loadbalancer.server.port=8080"
 networks:
   proxy:
     driver: bridge

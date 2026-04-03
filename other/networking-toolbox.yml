@@ -13,6 +13,16 @@ services:
       - 3000:3000/tcp
     networks:
       - proxy
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.networking-toolbox-rtr.entrypoints=https"
+      - "traefik.http.routers.networking-toolbox-rtr.rule=Host(`networking-toolbox.${DOMAIN}`)"
+      - "traefik.http.routers.networking-toolbox-rtr.tls=true"
+      - "traefik.http.routers.networking-toolbox-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.networking-toolbox-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.networking-toolbox-rtr.service=networking-toolbox-svc"
+      - "traefik.http.services.networking-toolbox-svc.loadbalancer.server.port=3000"
 networks:
   proxy:
     driver: bridge

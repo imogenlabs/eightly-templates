@@ -16,6 +16,16 @@ services:
     volumes:
       - /opt/appdata/americantrucksimulator/serverdata/steamcmd:/serverdata/steamcmd:rw
       - /opt/appdata/americantrucksimulator/serverdata/serverfiles:/serverdata/serverfiles:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.americantrucksimulator-rtr.entrypoints=https"
+      - "traefik.http.routers.americantrucksimulator-rtr.rule=Host(`americantrucksimulator.${DOMAIN}`)"
+      - "traefik.http.routers.americantrucksimulator-rtr.tls=true"
+      - "traefik.http.routers.americantrucksimulator-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.americantrucksimulator-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.americantrucksimulator-rtr.service=americantrucksimulator-svc"
+      - "traefik.http.services.americantrucksimulator-svc.loadbalancer.server.port=27015"
 networks:
   proxy:
     driver: bridge

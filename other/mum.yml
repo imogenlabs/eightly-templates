@@ -15,6 +15,16 @@ services:
       - proxy
     volumes:
       - /opt/appdata/mum/data:/app/instance:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.mum-rtr.entrypoints=https"
+      - "traefik.http.routers.mum-rtr.rule=Host(`mum.${DOMAIN}`)"
+      - "traefik.http.routers.mum-rtr.tls=true"
+      - "traefik.http.routers.mum-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.mum-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.mum-rtr.service=mum-svc"
+      - "traefik.http.services.mum-svc.loadbalancer.server.port=5000"
 networks:
   proxy:
     driver: bridge

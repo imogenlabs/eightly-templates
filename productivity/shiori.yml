@@ -16,6 +16,16 @@ services:
       - proxy
     volumes:
       - /mnt/cacte/appdata/shirori/:/shiori:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.shiori-rtr.entrypoints=https"
+      - "traefik.http.routers.shiori-rtr.rule=Host(`shiori.${DOMAIN}`)"
+      - "traefik.http.routers.shiori-rtr.tls=true"
+      - "traefik.http.routers.shiori-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.shiori-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.shiori-rtr.service=shiori-svc"
+      - "traefik.http.services.shiori-svc.loadbalancer.server.port=8080"
 networks:
   proxy:
     driver: bridge

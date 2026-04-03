@@ -17,6 +17,16 @@ services:
     volumes:
       - /opt/appdata/prusaslicer:/configs/:rw
       - /mnt/3D Printing/:/prints/:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.prusaslicer-novnc-rtr.entrypoints=https"
+      - "traefik.http.routers.prusaslicer-novnc-rtr.rule=Host(`prusaslicer-novnc.${DOMAIN}`)"
+      - "traefik.http.routers.prusaslicer-novnc-rtr.tls=true"
+      - "traefik.http.routers.prusaslicer-novnc-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.prusaslicer-novnc-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.prusaslicer-novnc-rtr.service=prusaslicer-novnc-svc"
+      - "traefik.http.services.prusaslicer-novnc-svc.loadbalancer.server.port=8080"
 networks:
   proxy:
     driver: bridge

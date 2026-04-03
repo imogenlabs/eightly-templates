@@ -24,6 +24,16 @@ services:
       - /opt/appdata/machinaris/mnemonic.txt:/root/.chia/mnemonic.txt:ro
       - /opt/appdata/machinaris-chives/plots1:/plots1:rw
       - /opt/appdata/machinaris-chives/plotting:/plotting:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.machinaris-chives-rtr.entrypoints=https"
+      - "traefik.http.routers.machinaris-chives-rtr.rule=Host(`machinaris-chives.${DOMAIN}`)"
+      - "traefik.http.routers.machinaris-chives-rtr.tls=true"
+      - "traefik.http.routers.machinaris-chives-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.machinaris-chives-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.machinaris-chives-rtr.service=machinaris-chives-svc"
+      - "traefik.http.services.machinaris-chives-svc.loadbalancer.server.port=8931"
 networks:
   proxy:
     driver: bridge

@@ -18,6 +18,16 @@ services:
       - proxy
     volumes:
       - /opt/appdata/comfy-ui:/storage:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.comfyui-magic-rtr.entrypoints=https"
+      - "traefik.http.routers.comfyui-magic-rtr.rule=Host(`comfyui-magic.${DOMAIN}`)"
+      - "traefik.http.routers.comfyui-magic-rtr.tls=true"
+      - "traefik.http.routers.comfyui-magic-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.comfyui-magic-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.comfyui-magic-rtr.service=comfyui-magic-svc"
+      - "traefik.http.services.comfyui-magic-svc.loadbalancer.server.port=8188"
 networks:
   proxy:
     driver: bridge

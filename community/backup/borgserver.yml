@@ -16,6 +16,16 @@ services:
     volumes:
       - /opt/appdata/borgserver/sshkeys:/sshkeys:rw
       - /opt/appdata/borgserver/backup:/backup:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.borgserver-rtr.entrypoints=https"
+      - "traefik.http.routers.borgserver-rtr.rule=Host(`borgserver.${DOMAIN}`)"
+      - "traefik.http.routers.borgserver-rtr.tls=true"
+      - "traefik.http.routers.borgserver-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.borgserver-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.borgserver-rtr.service=borgserver-svc"
+      - "traefik.http.services.borgserver-svc.loadbalancer.server.port=22"
 networks:
   proxy:
     driver: bridge

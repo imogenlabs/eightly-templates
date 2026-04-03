@@ -15,6 +15,16 @@ services:
       - proxy
     volumes:
       - /opt/appdata/mongodb/:/data/db:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.mongodb-rtr.entrypoints=https"
+      - "traefik.http.routers.mongodb-rtr.rule=Host(`mongodb.${DOMAIN}`)"
+      - "traefik.http.routers.mongodb-rtr.tls=true"
+      - "traefik.http.routers.mongodb-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.mongodb-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.mongodb-rtr.service=mongodb-svc"
+      - "traefik.http.services.mongodb-svc.loadbalancer.server.port=27017"
 networks:
   proxy:
     driver: bridge

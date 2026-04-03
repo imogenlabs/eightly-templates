@@ -15,6 +15,16 @@ services:
       - proxy
     volumes:
       - /mnt/cache/appdata/mp4forge/runtime:/app/runtime:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.mp4forge-rtr.entrypoints=https"
+      - "traefik.http.routers.mp4forge-rtr.rule=Host(`mp4forge.${DOMAIN}`)"
+      - "traefik.http.routers.mp4forge-rtr.tls=true"
+      - "traefik.http.routers.mp4forge-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.mp4forge-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.mp4forge-rtr.service=mp4forge-svc"
+      - "traefik.http.services.mp4forge-svc.loadbalancer.server.port=8000"
 networks:
   proxy:
     driver: bridge

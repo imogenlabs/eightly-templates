@@ -16,6 +16,16 @@ services:
       - proxy
     volumes:
       - /opt/appdata/postgis:/var/lib/postgresql/data:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.postgis-rtr.entrypoints=https"
+      - "traefik.http.routers.postgis-rtr.rule=Host(`postgis.${DOMAIN}`)"
+      - "traefik.http.routers.postgis-rtr.tls=true"
+      - "traefik.http.routers.postgis-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.postgis-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.postgis-rtr.service=postgis-svc"
+      - "traefik.http.services.postgis-svc.loadbalancer.server.port=5432"
 networks:
   proxy:
     driver: bridge

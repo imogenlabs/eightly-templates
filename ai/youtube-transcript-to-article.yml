@@ -13,6 +13,16 @@ services:
       - 5000:5000/tcp
     networks:
       - proxy
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.youtube-transcript-to-article-rtr.entrypoints=https"
+      - "traefik.http.routers.youtube-transcript-to-article-rtr.rule=Host(`youtube-transcript-to-article.${DOMAIN}`)"
+      - "traefik.http.routers.youtube-transcript-to-article-rtr.tls=true"
+      - "traefik.http.routers.youtube-transcript-to-article-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.youtube-transcript-to-article-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.youtube-transcript-to-article-rtr.service=youtube-transcript-to-article-svc"
+      - "traefik.http.services.youtube-transcript-to-article-svc.loadbalancer.server.port=5000"
 networks:
   proxy:
     driver: bridge

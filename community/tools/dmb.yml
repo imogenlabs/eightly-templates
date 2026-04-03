@@ -32,6 +32,16 @@ services:
       - /opt/appdata/DMB/cli_debrid:/cli_debrid/data:rw
       - /opt/appdata/DMB/phalanx_db:/phalanx_db/data:rw
       - /opt/appdata/DMB/decypharr:/decypharr:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.dmb-rtr.entrypoints=https"
+      - "traefik.http.routers.dmb-rtr.rule=Host(`dmb.${DOMAIN}`)"
+      - "traefik.http.routers.dmb-rtr.tls=true"
+      - "traefik.http.routers.dmb-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.dmb-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.dmb-rtr.service=dmb-svc"
+      - "traefik.http.services.dmb-svc.loadbalancer.server.port=5050"
 networks:
   proxy:
     driver: bridge

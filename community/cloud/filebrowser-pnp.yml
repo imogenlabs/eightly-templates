@@ -18,6 +18,16 @@ services:
       - /mnt/user:/srv:rw
       - /opt/appdata/FileBrowser-PNP:/config:rw
       - /opt/appdata/FileBrowser-PNP/filebrowser.db:/database.db:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.filebrowser-pnp-rtr.entrypoints=https"
+      - "traefik.http.routers.filebrowser-pnp-rtr.rule=Host(`filebrowser-pnp.${DOMAIN}`)"
+      - "traefik.http.routers.filebrowser-pnp-rtr.tls=true"
+      - "traefik.http.routers.filebrowser-pnp-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.filebrowser-pnp-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.filebrowser-pnp-rtr.service=filebrowser-pnp-svc"
+      - "traefik.http.services.filebrowser-pnp-svc.loadbalancer.server.port=80"
 networks:
   proxy:
     driver: bridge

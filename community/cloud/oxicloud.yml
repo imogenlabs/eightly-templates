@@ -13,3 +13,19 @@ services:
       - TZ=${TZ}
     volumes:
       - ${APPFOLDER}/oxicloud:/config
+    networks:
+      - proxy
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.oxicloud-rtr.entrypoints=https"
+      - "traefik.http.routers.oxicloud-rtr.rule=Host(`oxicloud.${DOMAIN}`)"
+      - "traefik.http.routers.oxicloud-rtr.tls=true"
+      - "traefik.http.routers.oxicloud-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.oxicloud-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.oxicloud-rtr.service=oxicloud-svc"
+      - "traefik.http.services.oxicloud-svc.loadbalancer.server.port=5432"
+networks:
+  proxy:
+    driver: bridge
+    external: true

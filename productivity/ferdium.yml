@@ -17,6 +17,16 @@ services:
       - proxy
     volumes:
       - /opt/appdata/ferdium/config:/config:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.ferdium-rtr.entrypoints=https"
+      - "traefik.http.routers.ferdium-rtr.rule=Host(`ferdium.${DOMAIN}`)"
+      - "traefik.http.routers.ferdium-rtr.tls=true"
+      - "traefik.http.routers.ferdium-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.ferdium-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.ferdium-rtr.service=ferdium-svc"
+      - "traefik.http.services.ferdium-svc.loadbalancer.server.port=3000"
 networks:
   proxy:
     driver: bridge

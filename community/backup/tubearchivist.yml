@@ -16,6 +16,16 @@ services:
     volumes:
       - /youtube:/youtube:rw
       - /cache:/cache:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.tubearchivist-rtr.entrypoints=https"
+      - "traefik.http.routers.tubearchivist-rtr.rule=Host(`tubearchivist.${DOMAIN}`)"
+      - "traefik.http.routers.tubearchivist-rtr.tls=true"
+      - "traefik.http.routers.tubearchivist-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.tubearchivist-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.tubearchivist-rtr.service=tubearchivist-svc"
+      - "traefik.http.services.tubearchivist-svc.loadbalancer.server.port=8000"
 networks:
   proxy:
     driver: bridge

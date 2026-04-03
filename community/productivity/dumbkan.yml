@@ -15,6 +15,16 @@ services:
       - proxy
     volumes:
       - /opt/appdata/dumbkan/app/data:/app/data:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.dumbkan-rtr.entrypoints=https"
+      - "traefik.http.routers.dumbkan-rtr.rule=Host(`dumbkan.${DOMAIN}`)"
+      - "traefik.http.routers.dumbkan-rtr.tls=true"
+      - "traefik.http.routers.dumbkan-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.dumbkan-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.dumbkan-rtr.service=dumbkan-svc"
+      - "traefik.http.services.dumbkan-svc.loadbalancer.server.port=3000"
 networks:
   proxy:
     driver: bridge

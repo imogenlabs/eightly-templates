@@ -17,6 +17,16 @@ services:
       - proxy
     volumes:
       - /opt/appdata/amp/home/amp/:/home/amp/:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.amp-rtr.entrypoints=https"
+      - "traefik.http.routers.amp-rtr.rule=Host(`amp.${DOMAIN}`)"
+      - "traefik.http.routers.amp-rtr.tls=true"
+      - "traefik.http.routers.amp-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.amp-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.amp-rtr.service=amp-svc"
+      - "traefik.http.services.amp-svc.loadbalancer.server.port=8080"
 networks:
   proxy:
     driver: bridge

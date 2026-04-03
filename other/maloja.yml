@@ -16,6 +16,16 @@ services:
       - proxy
     volumes:
       - /opt/appdata/maloja/config:/config:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.maloja-rtr.entrypoints=https"
+      - "traefik.http.routers.maloja-rtr.rule=Host(`maloja.${DOMAIN}`)"
+      - "traefik.http.routers.maloja-rtr.tls=true"
+      - "traefik.http.routers.maloja-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.maloja-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.maloja-rtr.service=maloja-svc"
+      - "traefik.http.services.maloja-svc.loadbalancer.server.port=42010"
 networks:
   proxy:
     driver: bridge

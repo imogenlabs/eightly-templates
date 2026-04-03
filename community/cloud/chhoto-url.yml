@@ -15,6 +15,16 @@ services:
       - proxy
     volumes:
       - /opt/appdata/chhoto-url/urls.sqlite:/urls.sqlite:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.chhoto-url-rtr.entrypoints=https"
+      - "traefik.http.routers.chhoto-url-rtr.rule=Host(`chhoto-url.${DOMAIN}`)"
+      - "traefik.http.routers.chhoto-url-rtr.tls=true"
+      - "traefik.http.routers.chhoto-url-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.chhoto-url-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.chhoto-url-rtr.service=chhoto-url-svc"
+      - "traefik.http.services.chhoto-url-svc.loadbalancer.server.port=4567"
 networks:
   proxy:
     driver: bridge

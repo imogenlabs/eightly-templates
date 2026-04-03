@@ -17,6 +17,16 @@ services:
       - proxy
     volumes:
       - /opt/appdata/libreoffice/config:/config:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.libreoffice-rtr.entrypoints=https"
+      - "traefik.http.routers.libreoffice-rtr.rule=Host(`libreoffice.${DOMAIN}`)"
+      - "traefik.http.routers.libreoffice-rtr.tls=true"
+      - "traefik.http.routers.libreoffice-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.libreoffice-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.libreoffice-rtr.service=libreoffice-svc"
+      - "traefik.http.services.libreoffice-svc.loadbalancer.server.port=3000"
 networks:
   proxy:
     driver: bridge

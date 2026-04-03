@@ -12,3 +12,19 @@ services:
       - TZ=${TZ}
     volumes:
       - ${APPFOLDER}/karakeep-homedash:/config
+    networks:
+      - proxy
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.karakeep-homedash-rtr.entrypoints=https"
+      - "traefik.http.routers.karakeep-homedash-rtr.rule=Host(`karakeep-homedash.${DOMAIN}`)"
+      - "traefik.http.routers.karakeep-homedash-rtr.tls=true"
+      - "traefik.http.routers.karakeep-homedash-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.karakeep-homedash-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.karakeep-homedash-rtr.service=karakeep-homedash-svc"
+      - "traefik.http.services.karakeep-homedash-svc.loadbalancer.server.port=8595"
+networks:
+  proxy:
+    driver: bridge
+    external: true

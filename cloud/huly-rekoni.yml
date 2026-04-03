@@ -13,6 +13,16 @@ services:
       - 4004:4004/tcp
     networks:
       - proxy
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.huly-rekoni-rtr.entrypoints=https"
+      - "traefik.http.routers.huly-rekoni-rtr.rule=Host(`huly-rekoni.${DOMAIN}`)"
+      - "traefik.http.routers.huly-rekoni-rtr.tls=true"
+      - "traefik.http.routers.huly-rekoni-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.huly-rekoni-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.huly-rekoni-rtr.service=huly-rekoni-svc"
+      - "traefik.http.services.huly-rekoni-svc.loadbalancer.server.port=4004"
 networks:
   proxy:
     driver: bridge

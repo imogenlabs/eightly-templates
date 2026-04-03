@@ -12,3 +12,19 @@ services:
       - TZ=${TZ}
     volumes:
       - ${APPFOLDER}/taxhacker:/config
+    networks:
+      - proxy
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.taxhacker-rtr.entrypoints=https"
+      - "traefik.http.routers.taxhacker-rtr.rule=Host(`taxhacker.${DOMAIN}`)"
+      - "traefik.http.routers.taxhacker-rtr.tls=true"
+      - "traefik.http.routers.taxhacker-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.taxhacker-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.taxhacker-rtr.service=taxhacker-svc"
+      - "traefik.http.services.taxhacker-svc.loadbalancer.server.port=7331"
+networks:
+  proxy:
+    driver: bridge
+    external: true

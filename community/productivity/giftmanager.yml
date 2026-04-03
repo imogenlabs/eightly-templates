@@ -16,6 +16,16 @@ services:
     volumes:
       - /opt/appdata/giftmanager/app/data:/app/data:rw
       - /var/run/docker.sock:/var/run/docker.sock:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.giftmanager-rtr.entrypoints=https"
+      - "traefik.http.routers.giftmanager-rtr.rule=Host(`giftmanager.${DOMAIN}`)"
+      - "traefik.http.routers.giftmanager-rtr.tls=true"
+      - "traefik.http.routers.giftmanager-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.giftmanager-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.giftmanager-rtr.service=giftmanager-svc"
+      - "traefik.http.services.giftmanager-svc.loadbalancer.server.port=5000"
 networks:
   proxy:
     driver: bridge

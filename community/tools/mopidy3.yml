@@ -23,6 +23,16 @@ services:
       - /opt/appdata/Mopidy3/data:/data/:rw
       - /opt/appdata/mopidy3/media:/media:rw
       - /opt/appdata/Mopidy3/share:/home/.local/share/mopidy/:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.mopidy3-rtr.entrypoints=https"
+      - "traefik.http.routers.mopidy3-rtr.rule=Host(`mopidy3.${DOMAIN}`)"
+      - "traefik.http.routers.mopidy3-rtr.tls=true"
+      - "traefik.http.routers.mopidy3-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.mopidy3-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.mopidy3-rtr.service=mopidy3-svc"
+      - "traefik.http.services.mopidy3-svc.loadbalancer.server.port=6600"
 networks:
   proxy:
     driver: bridge

@@ -16,6 +16,16 @@ services:
     volumes:
       - /opt/appdata/gitness/var/run/docker.sock:/var/run/docker.sock:rw
       - /opt/appdata/gitness/data:/data:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.gitness-rtr.entrypoints=https"
+      - "traefik.http.routers.gitness-rtr.rule=Host(`gitness.${DOMAIN}`)"
+      - "traefik.http.routers.gitness-rtr.tls=true"
+      - "traefik.http.routers.gitness-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.gitness-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.gitness-rtr.service=gitness-svc"
+      - "traefik.http.services.gitness-svc.loadbalancer.server.port=3000"
 networks:
   proxy:
     driver: bridge

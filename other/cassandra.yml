@@ -15,6 +15,16 @@ services:
       - proxy
     volumes:
       - /opt/appdata/cassandra/var/lib/cassandra:/var/lib/cassandra:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.cassandra-rtr.entrypoints=https"
+      - "traefik.http.routers.cassandra-rtr.rule=Host(`cassandra.${DOMAIN}`)"
+      - "traefik.http.routers.cassandra-rtr.tls=true"
+      - "traefik.http.routers.cassandra-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.cassandra-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.cassandra-rtr.service=cassandra-svc"
+      - "traefik.http.services.cassandra-svc.loadbalancer.server.port=9042"
 networks:
   proxy:
     driver: bridge

@@ -16,6 +16,16 @@ services:
       - proxy
     volumes:
       - /opt/appdata/shrtn:/data:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.shrtn-rtr.entrypoints=https"
+      - "traefik.http.routers.shrtn-rtr.rule=Host(`shrtn.${DOMAIN}`)"
+      - "traefik.http.routers.shrtn-rtr.tls=true"
+      - "traefik.http.routers.shrtn-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.shrtn-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.shrtn-rtr.service=shrtn-svc"
+      - "traefik.http.services.shrtn-svc.loadbalancer.server.port=3001"
 networks:
   proxy:
     driver: bridge

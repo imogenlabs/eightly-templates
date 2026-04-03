@@ -14,3 +14,19 @@ services:
       - TZ=${TZ}
     volumes:
       - ${APPFOLDER}/vuetorrent:/config
+    networks:
+      - proxy
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.vuetorrent-rtr.entrypoints=https"
+      - "traefik.http.routers.vuetorrent-rtr.rule=Host(`vuetorrent.${DOMAIN}`)"
+      - "traefik.http.routers.vuetorrent-rtr.tls=true"
+      - "traefik.http.routers.vuetorrent-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.vuetorrent-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.vuetorrent-rtr.service=vuetorrent-svc"
+      - "traefik.http.services.vuetorrent-svc.loadbalancer.server.port=8080"
+networks:
+  proxy:
+    driver: bridge
+    external: true

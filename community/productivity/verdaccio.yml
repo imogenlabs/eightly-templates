@@ -15,6 +15,16 @@ services:
       - proxy
     volumes:
       - /opt/appdata/verdaccio/verdaccio/conf:/verdaccio/conf:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.verdaccio-rtr.entrypoints=https"
+      - "traefik.http.routers.verdaccio-rtr.rule=Host(`verdaccio.${DOMAIN}`)"
+      - "traefik.http.routers.verdaccio-rtr.tls=true"
+      - "traefik.http.routers.verdaccio-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.verdaccio-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.verdaccio-rtr.service=verdaccio-svc"
+      - "traefik.http.services.verdaccio-svc.loadbalancer.server.port=4873"
 networks:
   proxy:
     driver: bridge

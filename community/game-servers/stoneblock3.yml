@@ -18,6 +18,16 @@ services:
       - proxy
     volumes:
       - /opt/appdata/stoneblock3/:/data:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.stoneblock3-rtr.entrypoints=https"
+      - "traefik.http.routers.stoneblock3-rtr.rule=Host(`stoneblock3.${DOMAIN}`)"
+      - "traefik.http.routers.stoneblock3-rtr.tls=true"
+      - "traefik.http.routers.stoneblock3-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.stoneblock3-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.stoneblock3-rtr.service=stoneblock3-svc"
+      - "traefik.http.services.stoneblock3-svc.loadbalancer.server.port=25565"
 networks:
   proxy:
     driver: bridge

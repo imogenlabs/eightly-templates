@@ -18,6 +18,16 @@ services:
       - /opt/appdata/alloy/etc/alloy:/etc/alloy:rw
       - /opt/appdata/alloy/var/lib/alloy/data:/var/lib/alloy/data:rw
       - /var/run/docker.sock:/var/run/docker.sock:ro
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.alloy-rtr.entrypoints=https"
+      - "traefik.http.routers.alloy-rtr.rule=Host(`alloy.${DOMAIN}`)"
+      - "traefik.http.routers.alloy-rtr.tls=true"
+      - "traefik.http.routers.alloy-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.alloy-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.alloy-rtr.service=alloy-svc"
+      - "traefik.http.services.alloy-svc.loadbalancer.server.port=514"
 networks:
   proxy:
     driver: bridge

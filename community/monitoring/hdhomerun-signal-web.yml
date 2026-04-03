@@ -15,6 +15,16 @@ services:
       - 3000:3000/tcp
     networks:
       - proxy
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.hdhomerun-signal-web-rtr.entrypoints=https"
+      - "traefik.http.routers.hdhomerun-signal-web-rtr.rule=Host(`hdhomerun-signal-web.${DOMAIN}`)"
+      - "traefik.http.routers.hdhomerun-signal-web-rtr.tls=true"
+      - "traefik.http.routers.hdhomerun-signal-web-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.hdhomerun-signal-web-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.hdhomerun-signal-web-rtr.service=hdhomerun-signal-web-svc"
+      - "traefik.http.services.hdhomerun-signal-web-svc.loadbalancer.server.port=3000"
 networks:
   proxy:
     driver: bridge

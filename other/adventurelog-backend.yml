@@ -20,6 +20,16 @@ services:
       - proxy
     volumes:
       - /opt/appdata/adventurelog/media:/code/media:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.adventurelog-backend-rtr.entrypoints=https"
+      - "traefik.http.routers.adventurelog-backend-rtr.rule=Host(`adventurelog-backend.${DOMAIN}`)"
+      - "traefik.http.routers.adventurelog-backend-rtr.tls=true"
+      - "traefik.http.routers.adventurelog-backend-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.adventurelog-backend-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.adventurelog-backend-rtr.service=adventurelog-backend-svc"
+      - "traefik.http.services.adventurelog-backend-svc.loadbalancer.server.port=80"
 networks:
   proxy:
     driver: bridge

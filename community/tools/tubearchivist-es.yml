@@ -16,6 +16,16 @@ services:
       - proxy
     volumes:
       - /opt/appdata/tubearchivist-es/usr/share/elasticsearch/data:/usr/share/elasticsearch/data:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.tubearchivist-es-rtr.entrypoints=https"
+      - "traefik.http.routers.tubearchivist-es-rtr.rule=Host(`tubearchivist-es.${DOMAIN}`)"
+      - "traefik.http.routers.tubearchivist-es-rtr.tls=true"
+      - "traefik.http.routers.tubearchivist-es-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.tubearchivist-es-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.tubearchivist-es-rtr.service=tubearchivist-es-svc"
+      - "traefik.http.services.tubearchivist-es-svc.loadbalancer.server.port=9200"
 networks:
   proxy:
     driver: bridge

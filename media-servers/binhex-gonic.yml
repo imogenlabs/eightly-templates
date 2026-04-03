@@ -22,6 +22,16 @@ services:
     volumes:
       - /opt/appdata/gonic:/config:rw
       - /mnt/user:/media:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.binhex-gonic-rtr.entrypoints=https"
+      - "traefik.http.routers.binhex-gonic-rtr.rule=Host(`binhex-gonic.${DOMAIN}`)"
+      - "traefik.http.routers.binhex-gonic-rtr.tls=true"
+      - "traefik.http.routers.binhex-gonic-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.binhex-gonic-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.binhex-gonic-rtr.service=binhex-gonic-svc"
+      - "traefik.http.services.binhex-gonic-svc.loadbalancer.server.port=4747"
 networks:
   proxy:
     driver: bridge

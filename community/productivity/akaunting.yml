@@ -16,6 +16,16 @@ services:
       - 80:80/tcp
     networks:
       - proxy
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.akaunting-rtr.entrypoints=https"
+      - "traefik.http.routers.akaunting-rtr.rule=Host(`akaunting.${DOMAIN}`)"
+      - "traefik.http.routers.akaunting-rtr.tls=true"
+      - "traefik.http.routers.akaunting-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.akaunting-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.akaunting-rtr.service=akaunting-svc"
+      - "traefik.http.services.akaunting-svc.loadbalancer.server.port=80"
 networks:
   proxy:
     driver: bridge

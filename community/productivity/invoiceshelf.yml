@@ -31,6 +31,16 @@ services:
     volumes:
       - /opt/appdata/invoiceshelf/config:/config:rw
       - /opt/appdata/invoiceshelf/conf:/conf:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.invoiceshelf-rtr.entrypoints=https"
+      - "traefik.http.routers.invoiceshelf-rtr.rule=Host(`invoiceshelf.${DOMAIN}`)"
+      - "traefik.http.routers.invoiceshelf-rtr.tls=true"
+      - "traefik.http.routers.invoiceshelf-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.invoiceshelf-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.invoiceshelf-rtr.service=invoiceshelf-svc"
+      - "traefik.http.services.invoiceshelf-svc.loadbalancer.server.port=80"
 networks:
   proxy:
     driver: bridge

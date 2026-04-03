@@ -18,6 +18,16 @@ services:
     volumes:
       - /opt/appdata/wreckfest/serverdata/steamcmd:/serverdata/steamcmd:rw
       - /opt/appdata/wreckfest/serverdata/serverfiles:/serverdata/serverfiles:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.wreckfest-rtr.entrypoints=https"
+      - "traefik.http.routers.wreckfest-rtr.rule=Host(`wreckfest.${DOMAIN}`)"
+      - "traefik.http.routers.wreckfest-rtr.tls=true"
+      - "traefik.http.routers.wreckfest-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.wreckfest-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.wreckfest-rtr.service=wreckfest-svc"
+      - "traefik.http.services.wreckfest-svc.loadbalancer.server.port=33540"
 networks:
   proxy:
     driver: bridge

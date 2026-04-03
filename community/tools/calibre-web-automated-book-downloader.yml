@@ -34,6 +34,16 @@ services:
     volumes:
       - /opt/appdata/calibre-web-automated-book-downloader/:/var/log/cwa-book-downloader:rw
       - /mnt/calibre_library/import/:/cwa-book-ingest:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.calibre-web-automated-book-downloader-rtr.entrypoints=https"
+      - "traefik.http.routers.calibre-web-automated-book-downloader-rtr.rule=Host(`calibre-web-automated-book-downloader.${DOMAIN}`)"
+      - "traefik.http.routers.calibre-web-automated-book-downloader-rtr.tls=true"
+      - "traefik.http.routers.calibre-web-automated-book-downloader-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.calibre-web-automated-book-downloader-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.calibre-web-automated-book-downloader-rtr.service=calibre-web-automated-book-downloader-svc"
+      - "traefik.http.services.calibre-web-automated-book-downloader-svc.loadbalancer.server.port=8084"
 networks:
   proxy:
     driver: bridge

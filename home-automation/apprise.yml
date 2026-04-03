@@ -16,6 +16,16 @@ services:
       - proxy
     volumes:
       - /opt/appdata/apprise/:/config:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.apprise-rtr.entrypoints=https"
+      - "traefik.http.routers.apprise-rtr.rule=Host(`apprise.${DOMAIN}`)"
+      - "traefik.http.routers.apprise-rtr.tls=true"
+      - "traefik.http.routers.apprise-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.apprise-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.apprise-rtr.service=apprise-svc"
+      - "traefik.http.services.apprise-svc.loadbalancer.server.port=8000"
 networks:
   proxy:
     driver: bridge

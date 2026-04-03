@@ -15,6 +15,16 @@ services:
       - proxy
     volumes:
       - /opt/appdata/netiso/mnt:/mnt:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.netiso-rtr.entrypoints=https"
+      - "traefik.http.routers.netiso-rtr.rule=Host(`netiso.${DOMAIN}`)"
+      - "traefik.http.routers.netiso-rtr.tls=true"
+      - "traefik.http.routers.netiso-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.netiso-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.netiso-rtr.service=netiso-svc"
+      - "traefik.http.services.netiso-svc.loadbalancer.server.port=4323"
 networks:
   proxy:
     driver: bridge

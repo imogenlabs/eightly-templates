@@ -19,6 +19,16 @@ services:
       - proxy
     volumes:
       - /opt/appdata/castopod/media:/var/www/castopod/public/media:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.castopod-rtr.entrypoints=https"
+      - "traefik.http.routers.castopod-rtr.rule=Host(`castopod.${DOMAIN}`)"
+      - "traefik.http.routers.castopod-rtr.tls=true"
+      - "traefik.http.routers.castopod-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.castopod-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.castopod-rtr.service=castopod-svc"
+      - "traefik.http.services.castopod-svc.loadbalancer.server.port=8000"
 networks:
   proxy:
     driver: bridge

@@ -16,6 +16,16 @@ services:
     volumes:
       - /opt/appdata/droppy:/config:rw
       - /opt/appdata/droppy/files:/files:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.droppy-rtr.entrypoints=https"
+      - "traefik.http.routers.droppy-rtr.rule=Host(`droppy.${DOMAIN}`)"
+      - "traefik.http.routers.droppy-rtr.tls=true"
+      - "traefik.http.routers.droppy-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.droppy-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.droppy-rtr.service=droppy-svc"
+      - "traefik.http.services.droppy-svc.loadbalancer.server.port=8989"
 networks:
   proxy:
     driver: bridge

@@ -18,6 +18,16 @@ services:
       - proxy
     volumes:
       - /opt/appdata/meilisearch:/meili_data:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.meilisearch-rtr.entrypoints=https"
+      - "traefik.http.routers.meilisearch-rtr.rule=Host(`meilisearch.${DOMAIN}`)"
+      - "traefik.http.routers.meilisearch-rtr.tls=true"
+      - "traefik.http.routers.meilisearch-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.meilisearch-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.meilisearch-rtr.service=meilisearch-svc"
+      - "traefik.http.services.meilisearch-svc.loadbalancer.server.port=7700"
 networks:
   proxy:
     driver: bridge

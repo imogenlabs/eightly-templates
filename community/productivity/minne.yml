@@ -13,3 +13,19 @@ services:
       - TZ=${TZ}
     volumes:
       - ${APPFOLDER}/minne:/config
+    networks:
+      - proxy
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.minne-rtr.entrypoints=https"
+      - "traefik.http.routers.minne-rtr.rule=Host(`minne.${DOMAIN}`)"
+      - "traefik.http.routers.minne-rtr.tls=true"
+      - "traefik.http.routers.minne-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.minne-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.minne-rtr.service=minne-svc"
+      - "traefik.http.services.minne-svc.loadbalancer.server.port=3000"
+networks:
+  proxy:
+    driver: bridge
+    external: true

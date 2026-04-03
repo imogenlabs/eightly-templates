@@ -24,6 +24,16 @@ services:
       - 5000:5000/tcp
     networks:
       - proxy
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.docker-wyze-bridge-rtr.entrypoints=https"
+      - "traefik.http.routers.docker-wyze-bridge-rtr.rule=Host(`docker-wyze-bridge.${DOMAIN}`)"
+      - "traefik.http.routers.docker-wyze-bridge-rtr.tls=true"
+      - "traefik.http.routers.docker-wyze-bridge-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.docker-wyze-bridge-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.docker-wyze-bridge-rtr.service=docker-wyze-bridge-svc"
+      - "traefik.http.services.docker-wyze-bridge-svc.loadbalancer.server.port=8554"
 networks:
   proxy:
     driver: bridge

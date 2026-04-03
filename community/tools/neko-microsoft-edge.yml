@@ -16,6 +16,16 @@ services:
       - proxy
     volumes:
       - /opt/appdata/neko/config.yaml:/etc/neko/neko.yaml:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.neko-microsoft-edge-rtr.entrypoints=https"
+      - "traefik.http.routers.neko-microsoft-edge-rtr.rule=Host(`neko-microsoft-edge.${DOMAIN}`)"
+      - "traefik.http.routers.neko-microsoft-edge-rtr.tls=true"
+      - "traefik.http.routers.neko-microsoft-edge-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.neko-microsoft-edge-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.neko-microsoft-edge-rtr.service=neko-microsoft-edge-svc"
+      - "traefik.http.services.neko-microsoft-edge-svc.loadbalancer.server.port=8080"
 networks:
   proxy:
     driver: bridge

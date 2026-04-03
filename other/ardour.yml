@@ -17,6 +17,16 @@ services:
       - proxy
     volumes:
       - /opt/appdata/ardour/config:/config:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.ardour-rtr.entrypoints=https"
+      - "traefik.http.routers.ardour-rtr.rule=Host(`ardour.${DOMAIN}`)"
+      - "traefik.http.routers.ardour-rtr.tls=true"
+      - "traefik.http.routers.ardour-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.ardour-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.ardour-rtr.service=ardour-svc"
+      - "traefik.http.services.ardour-svc.loadbalancer.server.port=3000"
 networks:
   proxy:
     driver: bridge

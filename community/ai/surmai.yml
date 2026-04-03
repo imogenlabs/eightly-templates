@@ -12,3 +12,19 @@ services:
       - TZ=${TZ}
     volumes:
       - ${APPFOLDER}/surmai:/config
+    networks:
+      - proxy
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.surmai-rtr.entrypoints=https"
+      - "traefik.http.routers.surmai-rtr.rule=Host(`surmai.${DOMAIN}`)"
+      - "traefik.http.routers.surmai-rtr.tls=true"
+      - "traefik.http.routers.surmai-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.surmai-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.surmai-rtr.service=surmai-svc"
+      - "traefik.http.services.surmai-svc.loadbalancer.server.port=8080"
+networks:
+  proxy:
+    driver: bridge
+    external: true

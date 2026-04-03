@@ -17,6 +17,16 @@ services:
       - proxy
     volumes:
       - /opt/appdata/calibreweb/books:/books:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.calibreweb-rtr.entrypoints=https"
+      - "traefik.http.routers.calibreweb-rtr.rule=Host(`calibreweb.${DOMAIN}`)"
+      - "traefik.http.routers.calibreweb-rtr.tls=true"
+      - "traefik.http.routers.calibreweb-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.calibreweb-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.calibreweb-rtr.service=calibreweb-svc"
+      - "traefik.http.services.calibreweb-svc.loadbalancer.server.port=8083"
 networks:
   proxy:
     driver: bridge

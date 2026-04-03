@@ -17,6 +17,16 @@ services:
     volumes:
       - /opt/appdata/cstrike1-6/serverdata/steamcmd:/serverdata/steamcmd:rw
       - /opt/appdata/cstrike1-6/serverdata/serverfiles:/serverdata/serverfiles:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.cstrike1-6-rtr.entrypoints=https"
+      - "traefik.http.routers.cstrike1-6-rtr.rule=Host(`cstrike1-6.${DOMAIN}`)"
+      - "traefik.http.routers.cstrike1-6-rtr.tls=true"
+      - "traefik.http.routers.cstrike1-6-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.cstrike1-6-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.cstrike1-6-rtr.service=cstrike1-6-svc"
+      - "traefik.http.services.cstrike1-6-svc.loadbalancer.server.port=27015"
 networks:
   proxy:
     driver: bridge

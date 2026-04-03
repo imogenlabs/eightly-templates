@@ -16,6 +16,16 @@ services:
       - proxy
     volumes:
       - /opt/appdata/release_bot/data:/app/data:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.release-bot-rtr.entrypoints=https"
+      - "traefik.http.routers.release-bot-rtr.rule=Host(`release-bot.${DOMAIN}`)"
+      - "traefik.http.routers.release-bot-rtr.tls=true"
+      - "traefik.http.routers.release-bot-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.release-bot-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.release-bot-rtr.service=release-bot-svc"
+      - "traefik.http.services.release-bot-svc.loadbalancer.server.port=5000"
 networks:
   proxy:
     driver: bridge

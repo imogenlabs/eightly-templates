@@ -15,6 +15,16 @@ services:
       - proxy
     volumes:
       - /opt/appdata/openbooks/books:/books:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.openbooks-rtr.entrypoints=https"
+      - "traefik.http.routers.openbooks-rtr.rule=Host(`openbooks.${DOMAIN}`)"
+      - "traefik.http.routers.openbooks-rtr.tls=true"
+      - "traefik.http.routers.openbooks-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.openbooks-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.openbooks-rtr.service=openbooks-svc"
+      - "traefik.http.services.openbooks-svc.loadbalancer.server.port=80"
 networks:
   proxy:
     driver: bridge

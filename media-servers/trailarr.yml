@@ -17,6 +17,16 @@ services:
       - /opt/appdata/trailarr:/config:rw
       - /opt/appdata/trailarrRADARR_ROOT_FOLDER:RADARR_ROOT_FOLDER:rw
       - /opt/appdata/trailarrSONARR_ROOT_FOLDER:SONARR_ROOT_FOLDER:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.trailarr-rtr.entrypoints=https"
+      - "traefik.http.routers.trailarr-rtr.rule=Host(`trailarr.${DOMAIN}`)"
+      - "traefik.http.routers.trailarr-rtr.tls=true"
+      - "traefik.http.routers.trailarr-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.trailarr-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.trailarr-rtr.service=trailarr-svc"
+      - "traefik.http.services.trailarr-svc.loadbalancer.server.port=7889"
 networks:
   proxy:
     driver: bridge

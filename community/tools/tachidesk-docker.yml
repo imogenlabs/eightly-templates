@@ -23,6 +23,16 @@ services:
       - /opt/appdata/tachidesk-docker/home/suwayomi/.local/share/Tachidesk/downloads:/home/suwayomi/.local/share/Tachidesk/downloads:rw
       - /opt/appdata/tachidesk-docker/home/suwayomi/.local/share/Tachidesk/local:/home/suwayomi/.local/share/Tachidesk/local:rw
       - /opt/appdata/tachidesk-docker/tmp/Tachidesk:/tmp/Tachidesk:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.tachidesk-docker-rtr.entrypoints=https"
+      - "traefik.http.routers.tachidesk-docker-rtr.rule=Host(`tachidesk-docker.${DOMAIN}`)"
+      - "traefik.http.routers.tachidesk-docker-rtr.tls=true"
+      - "traefik.http.routers.tachidesk-docker-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.tachidesk-docker-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.tachidesk-docker-rtr.service=tachidesk-docker-svc"
+      - "traefik.http.services.tachidesk-docker-svc.loadbalancer.server.port=4567"
 networks:
   proxy:
     driver: bridge

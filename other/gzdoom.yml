@@ -17,6 +17,16 @@ services:
       - proxy
     volumes:
       - /opt/appdata/gzdoom/config:/config:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.gzdoom-rtr.entrypoints=https"
+      - "traefik.http.routers.gzdoom-rtr.rule=Host(`gzdoom.${DOMAIN}`)"
+      - "traefik.http.routers.gzdoom-rtr.tls=true"
+      - "traefik.http.routers.gzdoom-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.gzdoom-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.gzdoom-rtr.service=gzdoom-svc"
+      - "traefik.http.services.gzdoom-svc.loadbalancer.server.port=3000"
 networks:
   proxy:
     driver: bridge

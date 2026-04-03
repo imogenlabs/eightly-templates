@@ -16,6 +16,16 @@ services:
     volumes:
       - /opt/appdata/goaccess/var/log:/var/log:rw
       - /opt/appdata/goaccess/var/www/goaccess:/var/www/goaccess:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.goaccess-rtr.entrypoints=https"
+      - "traefik.http.routers.goaccess-rtr.rule=Host(`goaccess.${DOMAIN}`)"
+      - "traefik.http.routers.goaccess-rtr.tls=true"
+      - "traefik.http.routers.goaccess-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.goaccess-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.goaccess-rtr.service=goaccess-svc"
+      - "traefik.http.services.goaccess-svc.loadbalancer.server.port=7890"
 networks:
   proxy:
     driver: bridge

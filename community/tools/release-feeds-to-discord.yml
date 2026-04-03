@@ -17,6 +17,16 @@ services:
     volumes:
       - /opt/appdata/release-feeds-to-discord/config:/config:rw
       - /opt/appdata/release-feeds-to-discord/logs:/logs:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.release-feeds-to-discord-rtr.entrypoints=https"
+      - "traefik.http.routers.release-feeds-to-discord-rtr.rule=Host(`release-feeds-to-discord.${DOMAIN}`)"
+      - "traefik.http.routers.release-feeds-to-discord-rtr.tls=true"
+      - "traefik.http.routers.release-feeds-to-discord-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.release-feeds-to-discord-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.release-feeds-to-discord-rtr.service=release-feeds-to-discord-svc"
+      - "traefik.http.services.release-feeds-to-discord-svc.loadbalancer.server.port=6543"
 networks:
   proxy:
     driver: bridge

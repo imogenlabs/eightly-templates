@@ -17,6 +17,16 @@ services:
     volumes:
       - /opt/appdata/portainer-be/var/run/docker.sock:/var/run/docker.sock:rw
       - /opt/appdata/portainer-be/data:/data:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.portainer-be-rtr.entrypoints=https"
+      - "traefik.http.routers.portainer-be-rtr.rule=Host(`portainer-be.${DOMAIN}`)"
+      - "traefik.http.routers.portainer-be-rtr.tls=true"
+      - "traefik.http.routers.portainer-be-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.portainer-be-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.portainer-be-rtr.service=portainer-be-svc"
+      - "traefik.http.services.portainer-be-svc.loadbalancer.server.port=9000"
 networks:
   proxy:
     driver: bridge

@@ -17,6 +17,16 @@ services:
     volumes:
       - /opt/appdata/xen-orchestra/xo-server:/var/lib/xo-server:rw
       - /opt/appdata/xen-orchestra/redis:/var/lib/redis:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.xenorchestra-rtr.entrypoints=https"
+      - "traefik.http.routers.xenorchestra-rtr.rule=Host(`xenorchestra.${DOMAIN}`)"
+      - "traefik.http.routers.xenorchestra-rtr.tls=true"
+      - "traefik.http.routers.xenorchestra-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.xenorchestra-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.xenorchestra-rtr.service=xenorchestra-svc"
+      - "traefik.http.services.xenorchestra-svc.loadbalancer.server.port=80"
 networks:
   proxy:
     driver: bridge

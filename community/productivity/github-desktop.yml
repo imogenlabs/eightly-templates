@@ -17,6 +17,16 @@ services:
       - proxy
     volumes:
       - /opt/appdata/github-desktop/config:/config:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.github-desktop-rtr.entrypoints=https"
+      - "traefik.http.routers.github-desktop-rtr.rule=Host(`github-desktop.${DOMAIN}`)"
+      - "traefik.http.routers.github-desktop-rtr.tls=true"
+      - "traefik.http.routers.github-desktop-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.github-desktop-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.github-desktop-rtr.service=github-desktop-svc"
+      - "traefik.http.services.github-desktop-svc.loadbalancer.server.port=3000"
 networks:
   proxy:
     driver: bridge

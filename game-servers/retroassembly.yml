@@ -15,6 +15,16 @@ services:
       - proxy
     volumes:
       - /opt/appdata/retroassembly:/app/data:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.retroassembly-rtr.entrypoints=https"
+      - "traefik.http.routers.retroassembly-rtr.rule=Host(`retroassembly.${DOMAIN}`)"
+      - "traefik.http.routers.retroassembly-rtr.tls=true"
+      - "traefik.http.routers.retroassembly-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.retroassembly-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.retroassembly-rtr.service=retroassembly-svc"
+      - "traefik.http.services.retroassembly-svc.loadbalancer.server.port=8000"
 networks:
   proxy:
     driver: bridge

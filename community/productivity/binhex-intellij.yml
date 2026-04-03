@@ -23,6 +23,16 @@ services:
     volumes:
       - /opt/appdata/intelliJ:/config:rw
       - /opt/appdata/binhex-intellij/data:/data:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.binhex-intellij-rtr.entrypoints=https"
+      - "traefik.http.routers.binhex-intellij-rtr.rule=Host(`binhex-intellij.${DOMAIN}`)"
+      - "traefik.http.routers.binhex-intellij-rtr.tls=true"
+      - "traefik.http.routers.binhex-intellij-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.binhex-intellij-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.binhex-intellij-rtr.service=binhex-intellij-svc"
+      - "traefik.http.services.binhex-intellij-svc.loadbalancer.server.port=5900"
 networks:
   proxy:
     driver: bridge

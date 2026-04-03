@@ -21,6 +21,16 @@ services:
     volumes:
       - /opt/appdata/jenkins:/config:rw
     privileged: true
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.binhex-jenkins-rtr.entrypoints=https"
+      - "traefik.http.routers.binhex-jenkins-rtr.rule=Host(`binhex-jenkins.${DOMAIN}`)"
+      - "traefik.http.routers.binhex-jenkins-rtr.tls=true"
+      - "traefik.http.routers.binhex-jenkins-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.binhex-jenkins-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.binhex-jenkins-rtr.service=binhex-jenkins-svc"
+      - "traefik.http.services.binhex-jenkins-svc.loadbalancer.server.port=8090"
 networks:
   proxy:
     driver: bridge

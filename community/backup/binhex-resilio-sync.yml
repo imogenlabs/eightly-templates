@@ -21,6 +21,16 @@ services:
     volumes:
       - /opt/appdata/resilio-sync:/config:rw
       - /mnt/user:/media:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.binhex-resilio-sync-rtr.entrypoints=https"
+      - "traefik.http.routers.binhex-resilio-sync-rtr.rule=Host(`binhex-resilio-sync.${DOMAIN}`)"
+      - "traefik.http.routers.binhex-resilio-sync-rtr.tls=true"
+      - "traefik.http.routers.binhex-resilio-sync-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.binhex-resilio-sync-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.binhex-resilio-sync-rtr.service=binhex-resilio-sync-svc"
+      - "traefik.http.services.binhex-resilio-sync-svc.loadbalancer.server.port=8888"
 networks:
   proxy:
     driver: bridge

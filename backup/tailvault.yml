@@ -16,6 +16,16 @@ services:
     volumes:
       - /opt/appdata/tailvault/backups:/backups:rw
       - /opt/appdata/tailvault/config:/config:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.tailvault-rtr.entrypoints=https"
+      - "traefik.http.routers.tailvault-rtr.rule=Host(`tailvault.${DOMAIN}`)"
+      - "traefik.http.routers.tailvault-rtr.tls=true"
+      - "traefik.http.routers.tailvault-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.tailvault-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.tailvault-rtr.service=tailvault-svc"
+      - "traefik.http.services.tailvault-svc.loadbalancer.server.port=22"
 networks:
   proxy:
     driver: bridge

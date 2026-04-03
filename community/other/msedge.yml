@@ -18,6 +18,16 @@ services:
       - proxy
     volumes:
       - /opt/appdata/msedge/config:/config:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.msedge-rtr.entrypoints=https"
+      - "traefik.http.routers.msedge-rtr.rule=Host(`msedge.${DOMAIN}`)"
+      - "traefik.http.routers.msedge-rtr.tls=true"
+      - "traefik.http.routers.msedge-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.msedge-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.msedge-rtr.service=msedge-svc"
+      - "traefik.http.services.msedge-svc.loadbalancer.server.port=3000"
 networks:
   proxy:
     driver: bridge

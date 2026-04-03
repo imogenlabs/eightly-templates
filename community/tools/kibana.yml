@@ -13,6 +13,16 @@ services:
       - 5601:5601/tcp
     networks:
       - proxy
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.kibana-rtr.entrypoints=https"
+      - "traefik.http.routers.kibana-rtr.rule=Host(`kibana.${DOMAIN}`)"
+      - "traefik.http.routers.kibana-rtr.tls=true"
+      - "traefik.http.routers.kibana-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.kibana-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.kibana-rtr.service=kibana-svc"
+      - "traefik.http.services.kibana-svc.loadbalancer.server.port=5601"
 networks:
   proxy:
     driver: bridge

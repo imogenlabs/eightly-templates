@@ -48,6 +48,16 @@ services:
       - /opt/appdata/makemkv:/config:rw
       - /mnt/user:/storage:ro
       - /opt/appdata/makemkv/output:/output:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.makemkv-rtr.entrypoints=https"
+      - "traefik.http.routers.makemkv-rtr.rule=Host(`makemkv.${DOMAIN}`)"
+      - "traefik.http.routers.makemkv-rtr.tls=true"
+      - "traefik.http.routers.makemkv-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.makemkv-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.makemkv-rtr.service=makemkv-svc"
+      - "traefik.http.services.makemkv-svc.loadbalancer.server.port=5800"
 networks:
   proxy:
     driver: bridge

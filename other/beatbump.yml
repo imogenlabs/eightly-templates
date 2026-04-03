@@ -13,6 +13,16 @@ services:
       - 3000:3000/tcp
     networks:
       - proxy
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.beatbump-rtr.entrypoints=https"
+      - "traefik.http.routers.beatbump-rtr.rule=Host(`beatbump.${DOMAIN}`)"
+      - "traefik.http.routers.beatbump-rtr.tls=true"
+      - "traefik.http.routers.beatbump-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.beatbump-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.beatbump-rtr.service=beatbump-svc"
+      - "traefik.http.services.beatbump-svc.loadbalancer.server.port=3000"
 networks:
   proxy:
     driver: bridge

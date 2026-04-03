@@ -17,6 +17,16 @@ services:
       - proxy
     volumes:
       - /opt/appdata/luanti/config/.minetest:/config/.minetest:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.luanti-rtr.entrypoints=https"
+      - "traefik.http.routers.luanti-rtr.rule=Host(`luanti.${DOMAIN}`)"
+      - "traefik.http.routers.luanti-rtr.tls=true"
+      - "traefik.http.routers.luanti-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.luanti-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.luanti-rtr.service=luanti-svc"
+      - "traefik.http.services.luanti-svc.loadbalancer.server.port=30000"
 networks:
   proxy:
     driver: bridge

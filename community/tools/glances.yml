@@ -19,6 +19,16 @@ services:
       - /opt/appdata/glances/var/run/docker.sock:/var/run/docker.sock:ro
       - /opt/appdata/glances/etc/glances:/etc/glances:rw
       - /opt/appdata/glances/etc/os-release:/etc/os-release:ro
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.glances-rtr.entrypoints=https"
+      - "traefik.http.routers.glances-rtr.rule=Host(`glances.${DOMAIN}`)"
+      - "traefik.http.routers.glances-rtr.tls=true"
+      - "traefik.http.routers.glances-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.glances-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.glances-rtr.service=glances-svc"
+      - "traefik.http.services.glances-svc.loadbalancer.server.port=61208"
 networks:
   proxy:
     driver: bridge

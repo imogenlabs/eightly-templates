@@ -15,6 +15,16 @@ services:
       - proxy
     volumes:
       - /opt/appdata/electrum/electrum:/electrum:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.electrum-rtr.entrypoints=https"
+      - "traefik.http.routers.electrum-rtr.rule=Host(`electrum.${DOMAIN}`)"
+      - "traefik.http.routers.electrum-rtr.tls=true"
+      - "traefik.http.routers.electrum-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.electrum-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.electrum-rtr.service=electrum-svc"
+      - "traefik.http.services.electrum-svc.loadbalancer.server.port=8080"
 networks:
   proxy:
     driver: bridge

@@ -26,6 +26,16 @@ services:
       - proxy
     volumes:
       - /mnt/cache/appdata/linkwarden:/data/data:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.linkwarden-rtr.entrypoints=https"
+      - "traefik.http.routers.linkwarden-rtr.rule=Host(`linkwarden.${DOMAIN}`)"
+      - "traefik.http.routers.linkwarden-rtr.tls=true"
+      - "traefik.http.routers.linkwarden-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.linkwarden-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.linkwarden-rtr.service=linkwarden-svc"
+      - "traefik.http.services.linkwarden-svc.loadbalancer.server.port=3000"
 networks:
   proxy:
     driver: bridge

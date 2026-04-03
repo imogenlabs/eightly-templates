@@ -25,6 +25,16 @@ services:
       - proxy
     volumes:
       - /opt/appdata/semaphore:/etc/semaphore:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.semaphore-rtr.entrypoints=https"
+      - "traefik.http.routers.semaphore-rtr.rule=Host(`semaphore.${DOMAIN}`)"
+      - "traefik.http.routers.semaphore-rtr.tls=true"
+      - "traefik.http.routers.semaphore-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.semaphore-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.semaphore-rtr.service=semaphore-svc"
+      - "traefik.http.services.semaphore-svc.loadbalancer.server.port=3000"
 networks:
   proxy:
     driver: bridge

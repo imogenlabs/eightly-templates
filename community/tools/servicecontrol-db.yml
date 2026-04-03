@@ -16,6 +16,16 @@ services:
     volumes:
       - /mnt/cache/appdata/servicecontrol_db/:/var/lib/ravendb/config:rw
       - /mnt/cache/appdata/servicecontrol_db/data/:/var/lib/ravendb/data:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.servicecontrol-db-rtr.entrypoints=https"
+      - "traefik.http.routers.servicecontrol-db-rtr.rule=Host(`servicecontrol-db.${DOMAIN}`)"
+      - "traefik.http.routers.servicecontrol-db-rtr.tls=true"
+      - "traefik.http.routers.servicecontrol-db-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.servicecontrol-db-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.servicecontrol-db-rtr.service=servicecontrol-db-svc"
+      - "traefik.http.services.servicecontrol-db-svc.loadbalancer.server.port=8080"
 networks:
   proxy:
     driver: bridge

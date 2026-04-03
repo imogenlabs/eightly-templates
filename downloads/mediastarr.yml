@@ -15,6 +15,16 @@ services:
       - proxy
     volumes:
       - /opt/appdata/mediastarr:/data:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.mediastarr-rtr.entrypoints=https"
+      - "traefik.http.routers.mediastarr-rtr.rule=Host(`mediastarr.${DOMAIN}`)"
+      - "traefik.http.routers.mediastarr-rtr.tls=true"
+      - "traefik.http.routers.mediastarr-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.mediastarr-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.mediastarr-rtr.service=mediastarr-svc"
+      - "traefik.http.services.mediastarr-svc.loadbalancer.server.port=7979"
 networks:
   proxy:
     driver: bridge

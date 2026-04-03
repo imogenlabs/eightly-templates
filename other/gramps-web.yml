@@ -23,6 +23,16 @@ services:
       - /opt/appdata/gramps/database:/root/.gramps/grampsdb:rw
       - /opt/appdata/gramps/media:/app/media:rw
       - /opt/appdata/gramps/tmp:/tmp:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.gramps-web-rtr.entrypoints=https"
+      - "traefik.http.routers.gramps-web-rtr.rule=Host(`gramps-web.${DOMAIN}`)"
+      - "traefik.http.routers.gramps-web-rtr.tls=true"
+      - "traefik.http.routers.gramps-web-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.gramps-web-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.gramps-web-rtr.service=gramps-web-svc"
+      - "traefik.http.services.gramps-web-svc.loadbalancer.server.port=5000"
 networks:
   proxy:
     driver: bridge

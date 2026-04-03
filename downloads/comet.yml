@@ -17,6 +17,16 @@ services:
       - proxy
     volumes:
       - /opt/appdata/comet/app/data:/app/data:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.comet-rtr.entrypoints=https"
+      - "traefik.http.routers.comet-rtr.rule=Host(`comet.${DOMAIN}`)"
+      - "traefik.http.routers.comet-rtr.tls=true"
+      - "traefik.http.routers.comet-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.comet-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.comet-rtr.service=comet-svc"
+      - "traefik.http.services.comet-svc.loadbalancer.server.port=8000"
 networks:
   proxy:
     driver: bridge

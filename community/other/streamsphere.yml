@@ -18,6 +18,16 @@ services:
     volumes:
       - /opt/appdata/streamsphere/app/content:/app/content:rw
       - /opt/appdata/streamsphere/db:/app/database/db:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.streamsphere-rtr.entrypoints=https"
+      - "traefik.http.routers.streamsphere-rtr.rule=Host(`streamsphere.${DOMAIN}`)"
+      - "traefik.http.routers.streamsphere-rtr.tls=true"
+      - "traefik.http.routers.streamsphere-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.streamsphere-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.streamsphere-rtr.service=streamsphere-svc"
+      - "traefik.http.services.streamsphere-svc.loadbalancer.server.port=3000"
 networks:
   proxy:
     driver: bridge

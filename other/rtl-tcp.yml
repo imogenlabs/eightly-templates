@@ -21,6 +21,16 @@ services:
     networks:
       - proxy
     privileged: true
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.rtl-tcp-rtr.entrypoints=https"
+      - "traefik.http.routers.rtl-tcp-rtr.rule=Host(`rtl-tcp.${DOMAIN}`)"
+      - "traefik.http.routers.rtl-tcp-rtr.tls=true"
+      - "traefik.http.routers.rtl-tcp-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.rtl-tcp-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.rtl-tcp-rtr.service=rtl-tcp-svc"
+      - "traefik.http.services.rtl-tcp-svc.loadbalancer.server.port=1234"
 networks:
   proxy:
     driver: bridge

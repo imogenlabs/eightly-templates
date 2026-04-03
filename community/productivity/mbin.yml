@@ -14,3 +14,19 @@ services:
       - TZ=${TZ}
     volumes:
       - ${APPFOLDER}/mbin:/config
+    networks:
+      - proxy
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.mbin-rtr.entrypoints=https"
+      - "traefik.http.routers.mbin-rtr.rule=Host(`mbin.${DOMAIN}`)"
+      - "traefik.http.routers.mbin-rtr.tls=true"
+      - "traefik.http.routers.mbin-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.mbin-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.mbin-rtr.service=mbin-svc"
+      - "traefik.http.services.mbin-svc.loadbalancer.server.port=80"
+networks:
+  proxy:
+    driver: bridge
+    external: true

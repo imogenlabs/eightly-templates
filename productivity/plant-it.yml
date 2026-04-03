@@ -27,6 +27,16 @@ services:
       - proxy
     volumes:
       - /opt/appdata/plant-it/upload-dir:/upload-dir:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.plant-it-rtr.entrypoints=https"
+      - "traefik.http.routers.plant-it-rtr.rule=Host(`plant-it.${DOMAIN}`)"
+      - "traefik.http.routers.plant-it-rtr.tls=true"
+      - "traefik.http.routers.plant-it-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.plant-it-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.plant-it-rtr.service=plant-it-svc"
+      - "traefik.http.services.plant-it-svc.loadbalancer.server.port=3000"
 networks:
   proxy:
     driver: bridge

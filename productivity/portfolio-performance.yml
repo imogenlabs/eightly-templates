@@ -15,6 +15,16 @@ services:
       - proxy
     volumes:
       - /opt/appdata/portfolio-performance/portfolio:/portfolio:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.portfolio-performance-rtr.entrypoints=https"
+      - "traefik.http.routers.portfolio-performance-rtr.rule=Host(`portfolio-performance.${DOMAIN}`)"
+      - "traefik.http.routers.portfolio-performance-rtr.tls=true"
+      - "traefik.http.routers.portfolio-performance-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.portfolio-performance-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.portfolio-performance-rtr.service=portfolio-performance-svc"
+      - "traefik.http.services.portfolio-performance-svc.loadbalancer.server.port=8080"
 networks:
   proxy:
     driver: bridge

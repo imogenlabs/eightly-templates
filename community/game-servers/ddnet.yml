@@ -16,6 +16,16 @@ services:
       - proxy
     volumes:
       - /opt/appdata/ddnet/serverdata/serverfiles/:/serverdata/serverfiles/:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.ddnet-rtr.entrypoints=https"
+      - "traefik.http.routers.ddnet-rtr.rule=Host(`ddnet.${DOMAIN}`)"
+      - "traefik.http.routers.ddnet-rtr.tls=true"
+      - "traefik.http.routers.ddnet-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.ddnet-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.ddnet-rtr.service=ddnet-svc"
+      - "traefik.http.services.ddnet-svc.loadbalancer.server.port=8303"
 networks:
   proxy:
     driver: bridge

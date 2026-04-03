@@ -18,6 +18,16 @@ services:
       - proxy
     volumes:
       - /opt/appdata/uisp:/config:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.dockeruisp-rtr.entrypoints=https"
+      - "traefik.http.routers.dockeruisp-rtr.rule=Host(`dockeruisp.${DOMAIN}`)"
+      - "traefik.http.routers.dockeruisp-rtr.tls=true"
+      - "traefik.http.routers.dockeruisp-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.dockeruisp-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.dockeruisp-rtr.service=dockeruisp-svc"
+      - "traefik.http.services.dockeruisp-svc.loadbalancer.server.port=80"
 networks:
   proxy:
     driver: bridge

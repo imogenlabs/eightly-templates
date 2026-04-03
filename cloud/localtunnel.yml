@@ -13,6 +13,16 @@ services:
       - 3000:3000/tcp
     networks:
       - proxy
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.localtunnel-rtr.entrypoints=https"
+      - "traefik.http.routers.localtunnel-rtr.rule=Host(`localtunnel.${DOMAIN}`)"
+      - "traefik.http.routers.localtunnel-rtr.tls=true"
+      - "traefik.http.routers.localtunnel-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.localtunnel-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.localtunnel-rtr.service=localtunnel-svc"
+      - "traefik.http.services.localtunnel-svc.loadbalancer.server.port=3000"
 networks:
   proxy:
     driver: bridge

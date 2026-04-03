@@ -24,6 +24,16 @@ services:
       - /dev/kvm:/dev/kvm:rw
       - /dev/net/tun:/dev/net/tun:rw
     privileged: true
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.macos-rtr.entrypoints=https"
+      - "traefik.http.routers.macos-rtr.rule=Host(`macos.${DOMAIN}`)"
+      - "traefik.http.routers.macos-rtr.tls=true"
+      - "traefik.http.routers.macos-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.macos-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.macos-rtr.service=macos-svc"
+      - "traefik.http.services.macos-svc.loadbalancer.server.port=8006"
 networks:
   proxy:
     driver: bridge

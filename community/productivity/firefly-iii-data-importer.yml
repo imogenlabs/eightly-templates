@@ -13,6 +13,16 @@ services:
       - 8080:8080/tcp
     networks:
       - proxy
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.firefly-iii-data-importer-rtr.entrypoints=https"
+      - "traefik.http.routers.firefly-iii-data-importer-rtr.rule=Host(`firefly-iii-data-importer.${DOMAIN}`)"
+      - "traefik.http.routers.firefly-iii-data-importer-rtr.tls=true"
+      - "traefik.http.routers.firefly-iii-data-importer-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.firefly-iii-data-importer-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.firefly-iii-data-importer-rtr.service=firefly-iii-data-importer-svc"
+      - "traefik.http.services.firefly-iii-data-importer-svc.loadbalancer.server.port=8080"
 networks:
   proxy:
     driver: bridge

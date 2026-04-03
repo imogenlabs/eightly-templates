@@ -22,6 +22,16 @@ services:
       - /opt/appdata/dropbox:/dropbox:rw
       - /mnt/cache/Dropbox:/dropbox/Dropbox:rw
       - /etc/localtime:/etc/localtime:ro
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.dropbox-rtr.entrypoints=https"
+      - "traefik.http.routers.dropbox-rtr.rule=Host(`dropbox.${DOMAIN}`)"
+      - "traefik.http.routers.dropbox-rtr.tls=true"
+      - "traefik.http.routers.dropbox-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.dropbox-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.dropbox-rtr.service=dropbox-svc"
+      - "traefik.http.services.dropbox-svc.loadbalancer.server.port=17500"
 networks:
   proxy:
     driver: bridge

@@ -13,6 +13,16 @@ services:
       - 3181:80/tcp
     networks:
       - proxy
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.genea-rtr.entrypoints=https"
+      - "traefik.http.routers.genea-rtr.rule=Host(`genea.${DOMAIN}`)"
+      - "traefik.http.routers.genea-rtr.tls=true"
+      - "traefik.http.routers.genea-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.genea-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.genea-rtr.service=genea-svc"
+      - "traefik.http.services.genea-svc.loadbalancer.server.port=80"
 networks:
   proxy:
     driver: bridge

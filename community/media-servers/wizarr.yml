@@ -16,6 +16,16 @@ services:
       - proxy
     volumes:
       - /opt/appdata/wizarr/database:/data/database:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.wizarr-rtr.entrypoints=https"
+      - "traefik.http.routers.wizarr-rtr.rule=Host(`wizarr.${DOMAIN}`)"
+      - "traefik.http.routers.wizarr-rtr.tls=true"
+      - "traefik.http.routers.wizarr-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.wizarr-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.wizarr-rtr.service=wizarr-svc"
+      - "traefik.http.services.wizarr-svc.loadbalancer.server.port=5690"
 networks:
   proxy:
     driver: bridge

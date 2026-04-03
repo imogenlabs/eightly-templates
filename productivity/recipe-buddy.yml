@@ -16,6 +16,16 @@ services:
       - proxy
     volumes:
       - /opt/appdata/recipe-buddy/data:/home/node/app/data:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.recipe-buddy-rtr.entrypoints=https"
+      - "traefik.http.routers.recipe-buddy-rtr.rule=Host(`recipe-buddy.${DOMAIN}`)"
+      - "traefik.http.routers.recipe-buddy-rtr.tls=true"
+      - "traefik.http.routers.recipe-buddy-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.recipe-buddy-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.recipe-buddy-rtr.service=recipe-buddy-svc"
+      - "traefik.http.services.recipe-buddy-svc.loadbalancer.server.port=3000"
 networks:
   proxy:
     driver: bridge

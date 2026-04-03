@@ -17,6 +17,16 @@ services:
       - /opt/appdata/codex-docs/usr/src/app/docs-config.yaml:/usr/src/app/docs-config.yaml:rw
       - /opt/appdata/codex-docs/usr/src/app/uploads:/usr/src/app/uploads:rw
       - /opt/appdata/codex-docs/usr/src/app/db:/usr/src/app/db:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.codex-docs-rtr.entrypoints=https"
+      - "traefik.http.routers.codex-docs-rtr.rule=Host(`codex-docs.${DOMAIN}`)"
+      - "traefik.http.routers.codex-docs-rtr.tls=true"
+      - "traefik.http.routers.codex-docs-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.codex-docs-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.codex-docs-rtr.service=codex-docs-svc"
+      - "traefik.http.services.codex-docs-svc.loadbalancer.server.port=3000"
 networks:
   proxy:
     driver: bridge

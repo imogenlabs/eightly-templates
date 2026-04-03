@@ -15,6 +15,16 @@ services:
       - /opt/appdata/safeline/data:/app/data:rw
     networks:
       - proxy
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.safeline-rtr.entrypoints=https"
+      - "traefik.http.routers.safeline-rtr.rule=Host(`safeline.${DOMAIN}`)"
+      - "traefik.http.routers.safeline-rtr.tls=true"
+      - "traefik.http.routers.safeline-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.safeline-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.safeline-rtr.service=safeline-svc"
+      - "traefik.http.services.safeline-svc.loadbalancer.server.port=1443"
 networks:
   proxy:
     driver: bridge

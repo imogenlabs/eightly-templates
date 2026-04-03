@@ -16,6 +16,16 @@ services:
     volumes:
       - /opt/appdata/alertmanager/storage:/alertmanager:rw
       - /opt/appdata/alertmanager/alertmanager.yaml:/etc/alertmanager/alertmanager.yaml:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.prom-alertmanager-rtr.entrypoints=https"
+      - "traefik.http.routers.prom-alertmanager-rtr.rule=Host(`prom-alertmanager.${DOMAIN}`)"
+      - "traefik.http.routers.prom-alertmanager-rtr.tls=true"
+      - "traefik.http.routers.prom-alertmanager-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.prom-alertmanager-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.prom-alertmanager-rtr.service=prom-alertmanager-svc"
+      - "traefik.http.services.prom-alertmanager-svc.loadbalancer.server.port=9093"
 networks:
   proxy:
     driver: bridge

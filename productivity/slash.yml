@@ -15,6 +15,16 @@ services:
       - proxy
     volumes:
       - /opt/appdata/slash/var/opt/slash:/var/opt/slash:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.slash-rtr.entrypoints=https"
+      - "traefik.http.routers.slash-rtr.rule=Host(`slash.${DOMAIN}`)"
+      - "traefik.http.routers.slash-rtr.tls=true"
+      - "traefik.http.routers.slash-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.slash-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.slash-rtr.service=slash-svc"
+      - "traefik.http.services.slash-svc.loadbalancer.server.port=5231"
 networks:
   proxy:
     driver: bridge

@@ -15,6 +15,16 @@ services:
       - proxy
     volumes:
       - /opt/appdata/serpbear:/app/data:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.serpbear-rtr.entrypoints=https"
+      - "traefik.http.routers.serpbear-rtr.rule=Host(`serpbear.${DOMAIN}`)"
+      - "traefik.http.routers.serpbear-rtr.tls=true"
+      - "traefik.http.routers.serpbear-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.serpbear-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.serpbear-rtr.service=serpbear-svc"
+      - "traefik.http.services.serpbear-svc.loadbalancer.server.port=3000"
 networks:
   proxy:
     driver: bridge

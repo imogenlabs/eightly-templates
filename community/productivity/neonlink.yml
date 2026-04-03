@@ -16,6 +16,16 @@ services:
     volumes:
       - /opt/appdata/neonlink/app/data:/app/data:rw
       - /opt/appdata/neonlink/app/public/static/media/background:/app/public/static/media/background:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.neonlink-rtr.entrypoints=https"
+      - "traefik.http.routers.neonlink-rtr.rule=Host(`neonlink.${DOMAIN}`)"
+      - "traefik.http.routers.neonlink-rtr.tls=true"
+      - "traefik.http.routers.neonlink-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.neonlink-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.neonlink-rtr.service=neonlink-svc"
+      - "traefik.http.services.neonlink-svc.loadbalancer.server.port=3333"
 networks:
   proxy:
     driver: bridge

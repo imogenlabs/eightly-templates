@@ -17,6 +17,16 @@ services:
       - proxy
     volumes:
       - /opt/appdata/kitchenowl:/data:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.kitchenowl-rtr.entrypoints=https"
+      - "traefik.http.routers.kitchenowl-rtr.rule=Host(`kitchenowl.${DOMAIN}`)"
+      - "traefik.http.routers.kitchenowl-rtr.tls=true"
+      - "traefik.http.routers.kitchenowl-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.kitchenowl-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.kitchenowl-rtr.service=kitchenowl-svc"
+      - "traefik.http.services.kitchenowl-svc.loadbalancer.server.port=5000"
 networks:
   proxy:
     driver: bridge

@@ -17,6 +17,16 @@ services:
       - proxy
     volumes:
       - /opt/appdata/dolphin/config:/config:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.dolphin-rtr.entrypoints=https"
+      - "traefik.http.routers.dolphin-rtr.rule=Host(`dolphin.${DOMAIN}`)"
+      - "traefik.http.routers.dolphin-rtr.tls=true"
+      - "traefik.http.routers.dolphin-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.dolphin-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.dolphin-rtr.service=dolphin-svc"
+      - "traefik.http.services.dolphin-svc.loadbalancer.server.port=3000"
 networks:
   proxy:
     driver: bridge

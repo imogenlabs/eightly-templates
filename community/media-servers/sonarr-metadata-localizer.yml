@@ -31,6 +31,16 @@ services:
       - proxy
     volumes:
       - /opt/appdata/sonarr-metadata-localizer/tv:/tv:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.sonarr-metadata-localizer-rtr.entrypoints=https"
+      - "traefik.http.routers.sonarr-metadata-localizer-rtr.rule=Host(`sonarr-metadata-localizer.${DOMAIN}`)"
+      - "traefik.http.routers.sonarr-metadata-localizer-rtr.tls=true"
+      - "traefik.http.routers.sonarr-metadata-localizer-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.sonarr-metadata-localizer-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.sonarr-metadata-localizer-rtr.service=sonarr-metadata-localizer-svc"
+      - "traefik.http.services.sonarr-metadata-localizer-svc.loadbalancer.server.port=8787"
 networks:
   proxy:
     driver: bridge

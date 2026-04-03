@@ -22,6 +22,16 @@ services:
     volumes:
       - /opt/appdata/rustrover:/config:rw
       - /opt/appdata/binhex-rustrover/data:/data:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.binhex-rustrover-rtr.entrypoints=https"
+      - "traefik.http.routers.binhex-rustrover-rtr.rule=Host(`binhex-rustrover.${DOMAIN}`)"
+      - "traefik.http.routers.binhex-rustrover-rtr.tls=true"
+      - "traefik.http.routers.binhex-rustrover-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.binhex-rustrover-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.binhex-rustrover-rtr.service=binhex-rustrover-svc"
+      - "traefik.http.services.binhex-rustrover-svc.loadbalancer.server.port=6080"
 networks:
   proxy:
     driver: bridge

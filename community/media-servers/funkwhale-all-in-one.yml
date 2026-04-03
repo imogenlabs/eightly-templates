@@ -17,6 +17,16 @@ services:
     volumes:
       - /opt/appdata/funkwhale-all-in-one/music:/music:ro
       - /opt/appdata/funkwhale-all-in-one/data:/data:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.funkwhale-all-in-one-rtr.entrypoints=https"
+      - "traefik.http.routers.funkwhale-all-in-one-rtr.rule=Host(`funkwhale-all-in-one.${DOMAIN}`)"
+      - "traefik.http.routers.funkwhale-all-in-one-rtr.tls=true"
+      - "traefik.http.routers.funkwhale-all-in-one-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.funkwhale-all-in-one-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.funkwhale-all-in-one-rtr.service=funkwhale-all-in-one-svc"
+      - "traefik.http.services.funkwhale-all-in-one-svc.loadbalancer.server.port=80"
 networks:
   proxy:
     driver: bridge

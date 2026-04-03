@@ -19,6 +19,16 @@ services:
       - /opt/appdata/dynamix/used_collections.json:/app/used_collections.json:rw
       - /opt/appdata/dynamix/run_state.json:/app/run_state.json:rw
       - /opt/appdata/dynamix/logs:/app/logs:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.dynamix-rtr.entrypoints=https"
+      - "traefik.http.routers.dynamix-rtr.rule=Host(`dynamix.${DOMAIN}`)"
+      - "traefik.http.routers.dynamix-rtr.tls=true"
+      - "traefik.http.routers.dynamix-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.dynamix-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.dynamix-rtr.service=dynamix-svc"
+      - "traefik.http.services.dynamix-svc.loadbalancer.server.port=1166"
 networks:
   proxy:
     driver: bridge

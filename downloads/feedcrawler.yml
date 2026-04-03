@@ -15,6 +15,16 @@ services:
       - proxy
     volumes:
       - /opt/appdata/feedcrawler:/config:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.feedcrawler-rtr.entrypoints=https"
+      - "traefik.http.routers.feedcrawler-rtr.rule=Host(`feedcrawler.${DOMAIN}`)"
+      - "traefik.http.routers.feedcrawler-rtr.tls=true"
+      - "traefik.http.routers.feedcrawler-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.feedcrawler-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.feedcrawler-rtr.service=feedcrawler-svc"
+      - "traefik.http.services.feedcrawler-svc.loadbalancer.server.port=9090"
 networks:
   proxy:
     driver: bridge

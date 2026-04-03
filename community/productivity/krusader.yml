@@ -17,6 +17,16 @@ services:
     volumes:
       - /opt/appdata/krusader/krusader:/krusader:rw
       - /opt/appdata/krusader/mnt/user:/mnt/user:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.krusader-rtr.entrypoints=https"
+      - "traefik.http.routers.krusader-rtr.rule=Host(`krusader.${DOMAIN}`)"
+      - "traefik.http.routers.krusader-rtr.tls=true"
+      - "traefik.http.routers.krusader-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.krusader-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.krusader-rtr.service=krusader-svc"
+      - "traefik.http.services.krusader-svc.loadbalancer.server.port=8080"
 networks:
   proxy:
     driver: bridge

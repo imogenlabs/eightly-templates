@@ -22,6 +22,16 @@ services:
       - /opt/appdata/kasm/opt:/opt:rw
       - /opt/appdata/kasm/profiles:/profiles:rw
     privileged: true
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.kasm-rtr.entrypoints=https"
+      - "traefik.http.routers.kasm-rtr.rule=Host(`kasm.${DOMAIN}`)"
+      - "traefik.http.routers.kasm-rtr.tls=true"
+      - "traefik.http.routers.kasm-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.kasm-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.kasm-rtr.service=kasm-svc"
+      - "traefik.http.services.kasm-svc.loadbalancer.server.port=3000"
 networks:
   proxy:
     driver: bridge

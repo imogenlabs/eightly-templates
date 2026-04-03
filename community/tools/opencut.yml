@@ -14,3 +14,19 @@ services:
       - TZ=${TZ}
     volumes:
       - ${APPFOLDER}/opencut:/config
+    networks:
+      - proxy
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.opencut-rtr.entrypoints=https"
+      - "traefik.http.routers.opencut-rtr.rule=Host(`opencut.${DOMAIN}`)"
+      - "traefik.http.routers.opencut-rtr.tls=true"
+      - "traefik.http.routers.opencut-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.opencut-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.opencut-rtr.service=opencut-svc"
+      - "traefik.http.services.opencut-svc.loadbalancer.server.port=5432"
+networks:
+  proxy:
+    driver: bridge
+    external: true

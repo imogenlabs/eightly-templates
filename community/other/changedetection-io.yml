@@ -15,6 +15,16 @@ services:
       - proxy
     volumes:
       - /opt/appdata/changedetection/:/datastore:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.changedetection-io-rtr.entrypoints=https"
+      - "traefik.http.routers.changedetection-io-rtr.rule=Host(`changedetection-io.${DOMAIN}`)"
+      - "traefik.http.routers.changedetection-io-rtr.tls=true"
+      - "traefik.http.routers.changedetection-io-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.changedetection-io-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.changedetection-io-rtr.service=changedetection-io-svc"
+      - "traefik.http.services.changedetection-io-svc.loadbalancer.server.port=5000"
 networks:
   proxy:
     driver: bridge

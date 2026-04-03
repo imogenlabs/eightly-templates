@@ -15,6 +15,16 @@ services:
       - proxy
     volumes:
       - /opt/appdata/thunderbird/thunderbird:/thunderbird:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.thunderbird-rtr.entrypoints=https"
+      - "traefik.http.routers.thunderbird-rtr.rule=Host(`thunderbird.${DOMAIN}`)"
+      - "traefik.http.routers.thunderbird-rtr.tls=true"
+      - "traefik.http.routers.thunderbird-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.thunderbird-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.thunderbird-rtr.service=thunderbird-svc"
+      - "traefik.http.services.thunderbird-svc.loadbalancer.server.port=8080"
 networks:
   proxy:
     driver: bridge

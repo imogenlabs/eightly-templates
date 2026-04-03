@@ -15,6 +15,16 @@ services:
       - 50505:50505/tcp
     networks:
       - proxy
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.codechef-rtr.entrypoints=https"
+      - "traefik.http.routers.codechef-rtr.rule=Host(`codechef.${DOMAIN}`)"
+      - "traefik.http.routers.codechef-rtr.tls=true"
+      - "traefik.http.routers.codechef-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.codechef-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.codechef-rtr.service=codechef-svc"
+      - "traefik.http.services.codechef-svc.loadbalancer.server.port=4200"
 networks:
   proxy:
     driver: bridge

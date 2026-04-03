@@ -15,6 +15,16 @@ services:
       - 9785:9785/tcp
     networks:
       - proxy
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.ruckus-unleashed-exporter-rtr.entrypoints=https"
+      - "traefik.http.routers.ruckus-unleashed-exporter-rtr.rule=Host(`ruckus-unleashed-exporter.${DOMAIN}`)"
+      - "traefik.http.routers.ruckus-unleashed-exporter-rtr.tls=true"
+      - "traefik.http.routers.ruckus-unleashed-exporter-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.ruckus-unleashed-exporter-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.ruckus-unleashed-exporter-rtr.service=ruckus-unleashed-exporter-svc"
+      - "traefik.http.services.ruckus-unleashed-exporter-svc.loadbalancer.server.port=9785"
 networks:
   proxy:
     driver: bridge

@@ -20,6 +20,16 @@ services:
       - proxy
     volumes:
       - /opt/appdata/karakeep:/data:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.karakeep-rtr.entrypoints=https"
+      - "traefik.http.routers.karakeep-rtr.rule=Host(`karakeep.${DOMAIN}`)"
+      - "traefik.http.routers.karakeep-rtr.tls=true"
+      - "traefik.http.routers.karakeep-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.karakeep-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.karakeep-rtr.service=karakeep-svc"
+      - "traefik.http.services.karakeep-svc.loadbalancer.server.port=3000"
 networks:
   proxy:
     driver: bridge

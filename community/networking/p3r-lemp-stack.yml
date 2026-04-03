@@ -16,6 +16,16 @@ services:
       - proxy
     volumes:
       - /opt/appdata/P3R-LEMP-Stack/:/config:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.p3r-lemp-stack-rtr.entrypoints=https"
+      - "traefik.http.routers.p3r-lemp-stack-rtr.rule=Host(`p3r-lemp-stack.${DOMAIN}`)"
+      - "traefik.http.routers.p3r-lemp-stack-rtr.tls=true"
+      - "traefik.http.routers.p3r-lemp-stack-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.p3r-lemp-stack-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.p3r-lemp-stack-rtr.service=p3r-lemp-stack-svc"
+      - "traefik.http.services.p3r-lemp-stack-svc.loadbalancer.server.port=80"
 networks:
   proxy:
     driver: bridge

@@ -59,6 +59,16 @@ services:
       - /mnt/makerworks/storage:/app/storage:rw
       - /mnt/makerworks/backups:/app/backups:rw
       - /mnt/makerworks/imports:/app/imports:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.makerworks-v2-rtr.entrypoints=https"
+      - "traefik.http.routers.makerworks-v2-rtr.rule=Host(`makerworks-v2.${DOMAIN}`)"
+      - "traefik.http.routers.makerworks-v2-rtr.tls=true"
+      - "traefik.http.routers.makerworks-v2-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.makerworks-v2-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.makerworks-v2-rtr.service=makerworks-v2-svc"
+      - "traefik.http.services.makerworks-v2-svc.loadbalancer.server.port=3000"
 networks:
   proxy:
     driver: bridge

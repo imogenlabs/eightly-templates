@@ -16,6 +16,16 @@ services:
     volumes:
       - /opt/appdata/webdav:/data:rw
       - /opt/appdata/webdav/config.yml:/config.yml:ro
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.webdav-rtr.entrypoints=https"
+      - "traefik.http.routers.webdav-rtr.rule=Host(`webdav.${DOMAIN}`)"
+      - "traefik.http.routers.webdav-rtr.tls=true"
+      - "traefik.http.routers.webdav-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.webdav-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.webdav-rtr.service=webdav-svc"
+      - "traefik.http.services.webdav-svc.loadbalancer.server.port=6060"
 networks:
   proxy:
     driver: bridge

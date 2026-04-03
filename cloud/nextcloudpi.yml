@@ -18,6 +18,16 @@ services:
     volumes:
       - /opt/appdata/nextcloudpi:/data:rw
     privileged: true
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.nextcloudpi-rtr.entrypoints=https"
+      - "traefik.http.routers.nextcloudpi-rtr.rule=Host(`nextcloudpi.${DOMAIN}`)"
+      - "traefik.http.routers.nextcloudpi-rtr.tls=true"
+      - "traefik.http.routers.nextcloudpi-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.nextcloudpi-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.nextcloudpi-rtr.service=nextcloudpi-svc"
+      - "traefik.http.services.nextcloudpi-svc.loadbalancer.server.port=80"
 networks:
   proxy:
     driver: bridge

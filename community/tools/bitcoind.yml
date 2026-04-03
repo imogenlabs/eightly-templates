@@ -16,6 +16,16 @@ services:
       - proxy
     volumes:
       - /opt/appdata/bitcoind/home/bitcoin/.bitcoin:/home/bitcoin/.bitcoin:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.bitcoind-rtr.entrypoints=https"
+      - "traefik.http.routers.bitcoind-rtr.rule=Host(`bitcoind.${DOMAIN}`)"
+      - "traefik.http.routers.bitcoind-rtr.tls=true"
+      - "traefik.http.routers.bitcoind-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.bitcoind-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.bitcoind-rtr.service=bitcoind-svc"
+      - "traefik.http.services.bitcoind-svc.loadbalancer.server.port=8332"
 networks:
   proxy:
     driver: bridge

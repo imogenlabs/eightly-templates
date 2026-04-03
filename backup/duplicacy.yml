@@ -28,6 +28,16 @@ services:
       - /opt/appdata/duplicacy/cache:/cache:rw
       - /opt/appdata/duplicacy/logs:/logs:rw
       - /opt/appdata/duplicacy/data:/data:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.duplicacy-rtr.entrypoints=https"
+      - "traefik.http.routers.duplicacy-rtr.rule=Host(`duplicacy.${DOMAIN}`)"
+      - "traefik.http.routers.duplicacy-rtr.tls=true"
+      - "traefik.http.routers.duplicacy-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.duplicacy-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.duplicacy-rtr.service=duplicacy-svc"
+      - "traefik.http.services.duplicacy-svc.loadbalancer.server.port=3875"
 networks:
   proxy:
     driver: bridge

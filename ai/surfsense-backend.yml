@@ -42,6 +42,16 @@ services:
     volumes:
       - /opt/appdata/surfsense/backend/data:/app:rw
       - /opt/appdata/surfsense/shared/tmp:/tmp:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.surfsense-backend-rtr.entrypoints=https"
+      - "traefik.http.routers.surfsense-backend-rtr.rule=Host(`surfsense-backend.${DOMAIN}`)"
+      - "traefik.http.routers.surfsense-backend-rtr.tls=true"
+      - "traefik.http.routers.surfsense-backend-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.surfsense-backend-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.surfsense-backend-rtr.service=surfsense-backend-svc"
+      - "traefik.http.services.surfsense-backend-svc.loadbalancer.server.port=8000"
 networks:
   proxy:
     driver: bridge

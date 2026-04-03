@@ -14,3 +14,19 @@ services:
       - TZ=${TZ}
     volumes:
       - ${APPFOLDER}/opensign:/config
+    networks:
+      - proxy
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.opensign-rtr.entrypoints=https"
+      - "traefik.http.routers.opensign-rtr.rule=Host(`opensign.${DOMAIN}`)"
+      - "traefik.http.routers.opensign-rtr.tls=true"
+      - "traefik.http.routers.opensign-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.opensign-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.opensign-rtr.service=opensign-svc"
+      - "traefik.http.services.opensign-svc.loadbalancer.server.port=8080"
+networks:
+  proxy:
+    driver: bridge
+    external: true

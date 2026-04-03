@@ -13,6 +13,16 @@ services:
       - 8081:8081/tcp
     networks:
       - proxy
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.grafana-image-renderer-rtr.entrypoints=https"
+      - "traefik.http.routers.grafana-image-renderer-rtr.rule=Host(`grafana-image-renderer.${DOMAIN}`)"
+      - "traefik.http.routers.grafana-image-renderer-rtr.tls=true"
+      - "traefik.http.routers.grafana-image-renderer-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.grafana-image-renderer-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.grafana-image-renderer-rtr.service=grafana-image-renderer-svc"
+      - "traefik.http.services.grafana-image-renderer-svc.loadbalancer.server.port=8081"
 networks:
   proxy:
     driver: bridge

@@ -20,6 +20,16 @@ services:
       - proxy
     volumes:
       - /opt/appdata/tor:/var/lib/tor:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.obfs4-bridge-rtr.entrypoints=https"
+      - "traefik.http.routers.obfs4-bridge-rtr.rule=Host(`obfs4-bridge.${DOMAIN}`)"
+      - "traefik.http.routers.obfs4-bridge-rtr.tls=true"
+      - "traefik.http.routers.obfs4-bridge-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.obfs4-bridge-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.obfs4-bridge-rtr.service=obfs4-bridge-svc"
+      - "traefik.http.services.obfs4-bridge-svc.loadbalancer.server.port=9393"
 networks:
   proxy:
     driver: bridge

@@ -16,6 +16,16 @@ services:
       - proxy
     volumes:
       - /opt/appdata/meshcore-web/versions:/app/versions:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.meshcore-web-rtr.entrypoints=https"
+      - "traefik.http.routers.meshcore-web-rtr.rule=Host(`meshcore-web.${DOMAIN}`)"
+      - "traefik.http.routers.meshcore-web-rtr.tls=true"
+      - "traefik.http.routers.meshcore-web-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.meshcore-web-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.meshcore-web-rtr.service=meshcore-web-svc"
+      - "traefik.http.services.meshcore-web-svc.loadbalancer.server.port=80"
 networks:
   proxy:
     driver: bridge

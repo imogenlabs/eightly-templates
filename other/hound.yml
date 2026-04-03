@@ -15,6 +15,16 @@ services:
       - proxy
     volumes:
       - /opt/appdata/hound/data:/data:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.hound-rtr.entrypoints=https"
+      - "traefik.http.routers.hound-rtr.rule=Host(`hound.${DOMAIN}`)"
+      - "traefik.http.routers.hound-rtr.tls=true"
+      - "traefik.http.routers.hound-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.hound-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.hound-rtr.service=hound-svc"
+      - "traefik.http.services.hound-svc.loadbalancer.server.port=6080"
 networks:
   proxy:
     driver: bridge

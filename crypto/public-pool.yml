@@ -28,6 +28,16 @@ services:
     volumes:
       - /opt/appdata/public-pool:/app/data:rw
       - /opt/appdata/public-pool/mainnet-DB:/app/mainnet-DB:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.public-pool-rtr.entrypoints=https"
+      - "traefik.http.routers.public-pool-rtr.rule=Host(`public-pool.${DOMAIN}`)"
+      - "traefik.http.routers.public-pool-rtr.tls=true"
+      - "traefik.http.routers.public-pool-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.public-pool-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.public-pool-rtr.service=public-pool-svc"
+      - "traefik.http.services.public-pool-svc.loadbalancer.server.port=3333"
 networks:
   proxy:
     driver: bridge

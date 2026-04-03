@@ -23,6 +23,16 @@ services:
     volumes:
       - /opt/appdata/webstorm:/config:rw
       - /opt/appdata/binhex-webstorm/data:/data:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.binhex-webstorm-rtr.entrypoints=https"
+      - "traefik.http.routers.binhex-webstorm-rtr.rule=Host(`binhex-webstorm.${DOMAIN}`)"
+      - "traefik.http.routers.binhex-webstorm-rtr.tls=true"
+      - "traefik.http.routers.binhex-webstorm-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.binhex-webstorm-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.binhex-webstorm-rtr.service=binhex-webstorm-svc"
+      - "traefik.http.services.binhex-webstorm-svc.loadbalancer.server.port=5900"
 networks:
   proxy:
     driver: bridge

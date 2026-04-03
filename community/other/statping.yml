@@ -15,6 +15,16 @@ services:
       - proxy
     volumes:
       - /opt/appdata/statping:/app:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.statping-rtr.entrypoints=https"
+      - "traefik.http.routers.statping-rtr.rule=Host(`statping.${DOMAIN}`)"
+      - "traefik.http.routers.statping-rtr.tls=true"
+      - "traefik.http.routers.statping-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.statping-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.statping-rtr.service=statping-svc"
+      - "traefik.http.services.statping-svc.loadbalancer.server.port=8080"
 networks:
   proxy:
     driver: bridge

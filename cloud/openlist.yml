@@ -15,6 +15,16 @@ services:
       - proxy
     volumes:
       - /opt/appdata/openlist/opt/openlist/data:/opt/openlist/data:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.openlist-rtr.entrypoints=https"
+      - "traefik.http.routers.openlist-rtr.rule=Host(`openlist.${DOMAIN}`)"
+      - "traefik.http.routers.openlist-rtr.tls=true"
+      - "traefik.http.routers.openlist-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.openlist-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.openlist-rtr.service=openlist-svc"
+      - "traefik.http.services.openlist-svc.loadbalancer.server.port=5244"
 networks:
   proxy:
     driver: bridge

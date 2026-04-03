@@ -18,6 +18,16 @@ services:
       - /opt/appdata/jitstreamer-eb/app/jitstreamer.db:/app/jitstreamer.db:rw
       - /opt/appdata/jitstreamer-eb/etc/wireguard:/etc/wireguard:rw
       - /opt/appdata/jitstreamer-eb/var/lib/lockdown:/var/lib/lockdown:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.jitstreamer-eb-rtr.entrypoints=https"
+      - "traefik.http.routers.jitstreamer-eb-rtr.rule=Host(`jitstreamer-eb.${DOMAIN}`)"
+      - "traefik.http.routers.jitstreamer-eb-rtr.tls=true"
+      - "traefik.http.routers.jitstreamer-eb-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.jitstreamer-eb-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.jitstreamer-eb-rtr.service=jitstreamer-eb-svc"
+      - "traefik.http.services.jitstreamer-eb-svc.loadbalancer.server.port=9172"
 networks:
   proxy:
     driver: bridge

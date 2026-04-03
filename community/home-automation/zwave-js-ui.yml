@@ -16,6 +16,16 @@ services:
       - proxy
     volumes:
       - /opt/appdata/zwave-js-ui/usr/src/app/store:/usr/src/app/store:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.zwave-js-ui-rtr.entrypoints=https"
+      - "traefik.http.routers.zwave-js-ui-rtr.rule=Host(`zwave-js-ui.${DOMAIN}`)"
+      - "traefik.http.routers.zwave-js-ui-rtr.tls=true"
+      - "traefik.http.routers.zwave-js-ui-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.zwave-js-ui-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.zwave-js-ui-rtr.service=zwave-js-ui-svc"
+      - "traefik.http.services.zwave-js-ui-svc.loadbalancer.server.port=8091"
 networks:
   proxy:
     driver: bridge

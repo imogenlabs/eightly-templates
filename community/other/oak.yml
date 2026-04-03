@@ -15,6 +15,16 @@ services:
       - proxy
     volumes:
       - /mnt/cache/appdata/oak/:/rails/storage:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.oak-rtr.entrypoints=https"
+      - "traefik.http.routers.oak-rtr.rule=Host(`oak.${DOMAIN}`)"
+      - "traefik.http.routers.oak-rtr.tls=true"
+      - "traefik.http.routers.oak-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.oak-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.oak-rtr.service=oak-svc"
+      - "traefik.http.services.oak-svc.loadbalancer.server.port=80"
 networks:
   proxy:
     driver: bridge

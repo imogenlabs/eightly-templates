@@ -23,6 +23,16 @@ services:
       - /opt/appdata/serviio/library:/opt/serviio/library:rw
       - /opt/appdata/serviio/plugins:/opt/serviio/plugins:rw
       - /opt/appdata/serviio/log:/opt/serviio/log:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.serviio-rtr.entrypoints=https"
+      - "traefik.http.routers.serviio-rtr.rule=Host(`serviio.${DOMAIN}`)"
+      - "traefik.http.routers.serviio-rtr.tls=true"
+      - "traefik.http.routers.serviio-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.serviio-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.serviio-rtr.service=serviio-svc"
+      - "traefik.http.services.serviio-svc.loadbalancer.server.port=23423"
 networks:
   proxy:
     driver: bridge

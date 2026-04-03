@@ -1,0 +1,32 @@
+version: "3"
+services:
+  ignidash:
+    image: ghcr.io/get-convex/convex-backend:latest
+    container_name: ignidash
+    restart: unless-stopped
+    ports:
+      - 3210:3210
+      - 3211:3211
+      - 1:3210
+    environment:
+      - PUID=${PUID}
+      - PGID=${PGID}
+      - TZ=${TZ}
+    volumes:
+      - ${APPFOLDER}/ignidash:/config
+    networks:
+      - proxy
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.ignidash-rtr.entrypoints=https"
+      - "traefik.http.routers.ignidash-rtr.rule=Host(`ignidash.${DOMAIN}`)"
+      - "traefik.http.routers.ignidash-rtr.tls=true"
+      - "traefik.http.routers.ignidash-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.ignidash-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.ignidash-rtr.service=ignidash-svc"
+      - "traefik.http.services.ignidash-svc.loadbalancer.server.port=3210"
+networks:
+  proxy:
+    driver: bridge
+    external: true

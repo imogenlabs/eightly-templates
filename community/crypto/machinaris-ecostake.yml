@@ -24,6 +24,16 @@ services:
       - /opt/appdata/machinaris/mnemonic.txt:/root/.chia/mnemonic.txt:ro
       - /opt/appdata/machinaris-ecostake/plots1:/plots1:rw
       - /opt/appdata/machinaris-ecostake/plotting:/plotting:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.machinaris-ecostake-rtr.entrypoints=https"
+      - "traefik.http.routers.machinaris-ecostake-rtr.rule=Host(`machinaris-ecostake.${DOMAIN}`)"
+      - "traefik.http.routers.machinaris-ecostake-rtr.tls=true"
+      - "traefik.http.routers.machinaris-ecostake-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.machinaris-ecostake-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.machinaris-ecostake-rtr.service=machinaris-ecostake-svc"
+      - "traefik.http.services.machinaris-ecostake-svc.loadbalancer.server.port=8942"
 networks:
   proxy:
     driver: bridge

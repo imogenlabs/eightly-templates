@@ -18,6 +18,16 @@ services:
     volumes:
       - /opt/appdata/nextcloud:/ncdata:ro
       - /opt/appdata/nextcloud/data/:/var/www/html/data/:ro
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.go-vod-rtr.entrypoints=https"
+      - "traefik.http.routers.go-vod-rtr.rule=Host(`go-vod.${DOMAIN}`)"
+      - "traefik.http.routers.go-vod-rtr.tls=true"
+      - "traefik.http.routers.go-vod-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.go-vod-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.go-vod-rtr.service=go-vod-svc"
+      - "traefik.http.services.go-vod-svc.loadbalancer.server.port=47788"
 networks:
   proxy:
     driver: bridge

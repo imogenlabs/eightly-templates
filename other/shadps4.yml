@@ -17,6 +17,16 @@ services:
       - proxy
     volumes:
       - /opt/appdata/shadps4/config:/config:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.shadps4-rtr.entrypoints=https"
+      - "traefik.http.routers.shadps4-rtr.rule=Host(`shadps4.${DOMAIN}`)"
+      - "traefik.http.routers.shadps4-rtr.tls=true"
+      - "traefik.http.routers.shadps4-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.shadps4-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.shadps4-rtr.service=shadps4-svc"
+      - "traefik.http.services.shadps4-svc.loadbalancer.server.port=3000"
 networks:
   proxy:
     driver: bridge

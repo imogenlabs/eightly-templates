@@ -20,6 +20,16 @@ services:
     volumes:
       - /opt/appdata/skillgoblin/:/app/data/database:rw
       - /mnt/tutorials/:/app/data/content:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.skillgoblin-rtr.entrypoints=https"
+      - "traefik.http.routers.skillgoblin-rtr.rule=Host(`skillgoblin.${DOMAIN}`)"
+      - "traefik.http.routers.skillgoblin-rtr.tls=true"
+      - "traefik.http.routers.skillgoblin-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.skillgoblin-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.skillgoblin-rtr.service=skillgoblin-svc"
+      - "traefik.http.services.skillgoblin-svc.loadbalancer.server.port=3000"
 networks:
   proxy:
     driver: bridge

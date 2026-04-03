@@ -17,6 +17,16 @@ services:
       - proxy
     volumes:
       - /opt/appdata/vaulthunters3/:/data:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.vaulthunters3rdedition-rtr.entrypoints=https"
+      - "traefik.http.routers.vaulthunters3rdedition-rtr.rule=Host(`vaulthunters3rdedition.${DOMAIN}`)"
+      - "traefik.http.routers.vaulthunters3rdedition-rtr.tls=true"
+      - "traefik.http.routers.vaulthunters3rdedition-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.vaulthunters3rdedition-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.vaulthunters3rdedition-rtr.service=vaulthunters3rdedition-svc"
+      - "traefik.http.services.vaulthunters3rdedition-svc.loadbalancer.server.port=25565"
 networks:
   proxy:
     driver: bridge

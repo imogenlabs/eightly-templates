@@ -21,6 +21,16 @@ services:
     volumes:
       - /opt/appdata/librex/nginx:/var/log/nginx:rw
       - /opt/appdata/librex/php:/var/log/php7:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.librex-rtr.entrypoints=https"
+      - "traefik.http.routers.librex-rtr.rule=Host(`librex.${DOMAIN}`)"
+      - "traefik.http.routers.librex-rtr.tls=true"
+      - "traefik.http.routers.librex-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.librex-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.librex-rtr.service=librex-svc"
+      - "traefik.http.services.librex-svc.loadbalancer.server.port=8080"
 networks:
   proxy:
     driver: bridge

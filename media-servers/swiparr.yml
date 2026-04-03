@@ -23,6 +23,16 @@ services:
       - proxy
     volumes:
       - /opt/appdata/swiparr/data:/app/data:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.swiparr-rtr.entrypoints=https"
+      - "traefik.http.routers.swiparr-rtr.rule=Host(`swiparr.${DOMAIN}`)"
+      - "traefik.http.routers.swiparr-rtr.tls=true"
+      - "traefik.http.routers.swiparr-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.swiparr-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.swiparr-rtr.service=swiparr-svc"
+      - "traefik.http.services.swiparr-svc.loadbalancer.server.port=4321"
 networks:
   proxy:
     driver: bridge

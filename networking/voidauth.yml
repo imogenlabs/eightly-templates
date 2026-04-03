@@ -28,6 +28,16 @@ services:
       - proxy
     volumes:
       - /opt/appdata/voidauth/config:/app/config:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.voidauth-rtr.entrypoints=https"
+      - "traefik.http.routers.voidauth-rtr.rule=Host(`voidauth.${DOMAIN}`)"
+      - "traefik.http.routers.voidauth-rtr.tls=true"
+      - "traefik.http.routers.voidauth-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.voidauth-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.voidauth-rtr.service=voidauth-svc"
+      - "traefik.http.services.voidauth-svc.loadbalancer.server.port=3000"
 networks:
   proxy:
     driver: bridge

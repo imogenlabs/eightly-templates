@@ -17,6 +17,16 @@ services:
       - /etc/localtime:/etc/localtime:ro
       - /opt/appdata/tronbyt/data:/app/data:rw
       - /opt/appdata/tronbyt/users:/app/users:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.tronbyt-server-rtr.entrypoints=https"
+      - "traefik.http.routers.tronbyt-server-rtr.rule=Host(`tronbyt-server.${DOMAIN}`)"
+      - "traefik.http.routers.tronbyt-server-rtr.tls=true"
+      - "traefik.http.routers.tronbyt-server-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.tronbyt-server-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.tronbyt-server-rtr.service=tronbyt-server-svc"
+      - "traefik.http.services.tronbyt-server-svc.loadbalancer.server.port=8000"
 networks:
   proxy:
     driver: bridge

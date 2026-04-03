@@ -19,6 +19,16 @@ services:
       - /opt/appdata/vs-code-server/root/.vscode/server-data:/root/.vscode/server-data:rw
       - /opt/appdata/vs-code-server/root/.vscode/user-data:/root/.vscode/user-data:rw
       - /opt/appdata/vs-code-server/root/.vscode/extensions:/root/.vscode/extensions:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.vs-code-server-rtr.entrypoints=https"
+      - "traefik.http.routers.vs-code-server-rtr.rule=Host(`vs-code-server.${DOMAIN}`)"
+      - "traefik.http.routers.vs-code-server-rtr.tls=true"
+      - "traefik.http.routers.vs-code-server-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.vs-code-server-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.vs-code-server-rtr.service=vs-code-server-svc"
+      - "traefik.http.services.vs-code-server-svc.loadbalancer.server.port=8000"
 networks:
   proxy:
     driver: bridge

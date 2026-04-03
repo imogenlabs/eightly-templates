@@ -15,6 +15,16 @@ services:
       - proxy
     volumes:
       - /opt/appdata/linkding/:/etc/linkding/data:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.linkding-rtr.entrypoints=https"
+      - "traefik.http.routers.linkding-rtr.rule=Host(`linkding.${DOMAIN}`)"
+      - "traefik.http.routers.linkding-rtr.tls=true"
+      - "traefik.http.routers.linkding-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.linkding-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.linkding-rtr.service=linkding-svc"
+      - "traefik.http.services.linkding-svc.loadbalancer.server.port=9090"
 networks:
   proxy:
     driver: bridge

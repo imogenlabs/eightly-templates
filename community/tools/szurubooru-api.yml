@@ -15,6 +15,16 @@ services:
       - proxy
     volumes:
       - /opt/appdata/szurubooru/data:/data:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.szurubooru-api-rtr.entrypoints=https"
+      - "traefik.http.routers.szurubooru-api-rtr.rule=Host(`szurubooru-api.${DOMAIN}`)"
+      - "traefik.http.routers.szurubooru-api-rtr.tls=true"
+      - "traefik.http.routers.szurubooru-api-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.szurubooru-api-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.szurubooru-api-rtr.service=szurubooru-api-svc"
+      - "traefik.http.services.szurubooru-api-svc.loadbalancer.server.port=6666"
 networks:
   proxy:
     driver: bridge

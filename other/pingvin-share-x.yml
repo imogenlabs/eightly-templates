@@ -17,6 +17,16 @@ services:
     volumes:
       - /opt/appdata/pingvin_share_x/data:/opt/app/backend/data:rw
       - /opt/appdata/pingvin_share_x/images:/opt/app/frontend/public/img:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.pingvin-share-x-rtr.entrypoints=https"
+      - "traefik.http.routers.pingvin-share-x-rtr.rule=Host(`pingvin-share-x.${DOMAIN}`)"
+      - "traefik.http.routers.pingvin-share-x-rtr.tls=true"
+      - "traefik.http.routers.pingvin-share-x-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.pingvin-share-x-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.pingvin-share-x-rtr.service=pingvin-share-x-svc"
+      - "traefik.http.services.pingvin-share-x-svc.loadbalancer.server.port=3000"
 networks:
   proxy:
     driver: bridge

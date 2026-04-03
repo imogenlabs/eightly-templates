@@ -16,6 +16,16 @@ services:
     volumes:
       - /opt/appdata/twonky-server/config:/config:rw
       - /opt/appdata/twonky-server/data:/data:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.twonky-server-rtr.entrypoints=https"
+      - "traefik.http.routers.twonky-server-rtr.rule=Host(`twonky-server.${DOMAIN}`)"
+      - "traefik.http.routers.twonky-server-rtr.tls=true"
+      - "traefik.http.routers.twonky-server-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.twonky-server-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.twonky-server-rtr.service=twonky-server-svc"
+      - "traefik.http.services.twonky-server-svc.loadbalancer.server.port=9000"
 networks:
   proxy:
     driver: bridge

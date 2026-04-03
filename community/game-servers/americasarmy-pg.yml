@@ -18,6 +18,16 @@ services:
     volumes:
       - /opt/appdata/americasarmy-pg/serverdata/steamcmd:/serverdata/steamcmd:rw
       - /opt/appdata/americasarmy-pg/serverdata/serverfiles:/serverdata/serverfiles:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.americasarmy-pg-rtr.entrypoints=https"
+      - "traefik.http.routers.americasarmy-pg-rtr.rule=Host(`americasarmy-pg.${DOMAIN}`)"
+      - "traefik.http.routers.americasarmy-pg-rtr.tls=true"
+      - "traefik.http.routers.americasarmy-pg-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.americasarmy-pg-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.americasarmy-pg-rtr.service=americasarmy-pg-svc"
+      - "traefik.http.services.americasarmy-pg-svc.loadbalancer.server.port=7778"
 networks:
   proxy:
     driver: bridge

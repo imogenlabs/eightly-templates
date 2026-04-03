@@ -15,6 +15,16 @@ services:
       - proxy
     volumes:
       - /opt/appdata/tubearchivist-redis/data:/data:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.tubearchivist-redis-rtr.entrypoints=https"
+      - "traefik.http.routers.tubearchivist-redis-rtr.rule=Host(`tubearchivist-redis.${DOMAIN}`)"
+      - "traefik.http.routers.tubearchivist-redis-rtr.tls=true"
+      - "traefik.http.routers.tubearchivist-redis-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.tubearchivist-redis-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.tubearchivist-redis-rtr.service=tubearchivist-redis-svc"
+      - "traefik.http.services.tubearchivist-redis-svc.loadbalancer.server.port=6379"
 networks:
   proxy:
     driver: bridge

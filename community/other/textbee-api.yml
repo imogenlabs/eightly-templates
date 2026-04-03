@@ -18,6 +18,16 @@ services:
       - 3005:3005/tcp
     networks:
       - proxy
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.textbee-api-rtr.entrypoints=https"
+      - "traefik.http.routers.textbee-api-rtr.rule=Host(`textbee-api.${DOMAIN}`)"
+      - "traefik.http.routers.textbee-api-rtr.tls=true"
+      - "traefik.http.routers.textbee-api-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.textbee-api-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.textbee-api-rtr.service=textbee-api-svc"
+      - "traefik.http.services.textbee-api-svc.loadbalancer.server.port=3005"
 networks:
   proxy:
     driver: bridge

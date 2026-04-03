@@ -15,6 +15,16 @@ services:
       - proxy
     volumes:
       - /opt/appdata/refact:/perm_storage:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.refact-rtr.entrypoints=https"
+      - "traefik.http.routers.refact-rtr.rule=Host(`refact.${DOMAIN}`)"
+      - "traefik.http.routers.refact-rtr.tls=true"
+      - "traefik.http.routers.refact-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.refact-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.refact-rtr.service=refact-svc"
+      - "traefik.http.services.refact-svc.loadbalancer.server.port=8008"
 networks:
   proxy:
     driver: bridge

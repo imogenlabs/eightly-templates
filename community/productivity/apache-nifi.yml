@@ -15,6 +15,16 @@ services:
       - proxy
     volumes:
       - /opt/appdata/nifi:/nifi:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.apache-nifi-rtr.entrypoints=https"
+      - "traefik.http.routers.apache-nifi-rtr.rule=Host(`apache-nifi.${DOMAIN}`)"
+      - "traefik.http.routers.apache-nifi-rtr.tls=true"
+      - "traefik.http.routers.apache-nifi-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.apache-nifi-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.apache-nifi-rtr.service=apache-nifi-svc"
+      - "traefik.http.services.apache-nifi-svc.loadbalancer.server.port=8080"
 networks:
   proxy:
     driver: bridge

@@ -26,6 +26,16 @@ services:
       - /opt/appdata/paperless-ngx/usr/src/paperless/media:/usr/src/paperless/media:rw
       - /opt/appdata/paperless-ngx/usr/src/paperless/consume:/usr/src/paperless/consume:rw
       - /opt/appdata/paperless-ngx/usr/src/paperless/export:/usr/src/paperless/export:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.paperless-ngx-rtr.entrypoints=https"
+      - "traefik.http.routers.paperless-ngx-rtr.rule=Host(`paperless-ngx.${DOMAIN}`)"
+      - "traefik.http.routers.paperless-ngx-rtr.tls=true"
+      - "traefik.http.routers.paperless-ngx-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.paperless-ngx-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.paperless-ngx-rtr.service=paperless-ngx-svc"
+      - "traefik.http.services.paperless-ngx-svc.loadbalancer.server.port=8000"
 networks:
   proxy:
     driver: bridge

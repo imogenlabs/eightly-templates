@@ -15,6 +15,16 @@ services:
       - proxy
     volumes:
       - /opt/appdata/boxarr:/config:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.boxarr-rtr.entrypoints=https"
+      - "traefik.http.routers.boxarr-rtr.rule=Host(`boxarr.${DOMAIN}`)"
+      - "traefik.http.routers.boxarr-rtr.tls=true"
+      - "traefik.http.routers.boxarr-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.boxarr-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.boxarr-rtr.service=boxarr-svc"
+      - "traefik.http.services.boxarr-svc.loadbalancer.server.port=8888"
 networks:
   proxy:
     driver: bridge

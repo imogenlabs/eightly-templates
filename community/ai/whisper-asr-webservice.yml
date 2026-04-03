@@ -16,6 +16,16 @@ services:
       - proxy
     volumes:
       - /opt/appdata/whisper-asr-webservice/root/.cache/whisper:/root/.cache/whisper:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.whisper-asr-webservice-rtr.entrypoints=https"
+      - "traefik.http.routers.whisper-asr-webservice-rtr.rule=Host(`whisper-asr-webservice.${DOMAIN}`)"
+      - "traefik.http.routers.whisper-asr-webservice-rtr.tls=true"
+      - "traefik.http.routers.whisper-asr-webservice-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.whisper-asr-webservice-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.whisper-asr-webservice-rtr.service=whisper-asr-webservice-svc"
+      - "traefik.http.services.whisper-asr-webservice-svc.loadbalancer.server.port=9000"
 networks:
   proxy:
     driver: bridge

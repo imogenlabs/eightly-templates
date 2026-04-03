@@ -13,6 +13,16 @@ services:
       - 3310:3310/tcp
     networks:
       - proxy
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.clamav-rtr.entrypoints=https"
+      - "traefik.http.routers.clamav-rtr.rule=Host(`clamav.${DOMAIN}`)"
+      - "traefik.http.routers.clamav-rtr.tls=true"
+      - "traefik.http.routers.clamav-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.clamav-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.clamav-rtr.service=clamav-svc"
+      - "traefik.http.services.clamav-svc.loadbalancer.server.port=3310"
 networks:
   proxy:
     driver: bridge

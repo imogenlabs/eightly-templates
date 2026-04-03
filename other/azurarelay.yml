@@ -71,6 +71,16 @@ services:
       - /opt/appdata/azuracast_relay/acme:/var/app/acme:rw
       - /opt/appdata/azuracast_relay/tmp:/var/app/www_tmp:rw
       - /opt/appdata/azuracast_relay/stations:/var/app/stations:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.azurarelay-rtr.entrypoints=https"
+      - "traefik.http.routers.azurarelay-rtr.rule=Host(`azurarelay.${DOMAIN}`)"
+      - "traefik.http.routers.azurarelay-rtr.tls=true"
+      - "traefik.http.routers.azurarelay-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.azurarelay-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.azurarelay-rtr.service=azurarelay-svc"
+      - "traefik.http.services.azurarelay-svc.loadbalancer.server.port=80"
 networks:
   proxy:
     driver: bridge

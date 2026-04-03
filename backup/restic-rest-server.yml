@@ -15,6 +15,16 @@ services:
       - proxy
     volumes:
       - /opt/appdata/restic-rest-server/data:/data:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.restic-rest-server-rtr.entrypoints=https"
+      - "traefik.http.routers.restic-rest-server-rtr.rule=Host(`restic-rest-server.${DOMAIN}`)"
+      - "traefik.http.routers.restic-rest-server-rtr.tls=true"
+      - "traefik.http.routers.restic-rest-server-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.restic-rest-server-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.restic-rest-server-rtr.service=restic-rest-server-svc"
+      - "traefik.http.services.restic-rest-server-svc.loadbalancer.server.port=8000"
 networks:
   proxy:
     driver: bridge

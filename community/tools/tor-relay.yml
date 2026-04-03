@@ -17,6 +17,16 @@ services:
     volumes:
       - /opt/appdata/tor-relay/etc/localtime:/etc/localtime:rw
       - /opt/appdata/tor-relay/etc/tor/:/etc/tor/:ro
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.tor-relay-rtr.entrypoints=https"
+      - "traefik.http.routers.tor-relay-rtr.rule=Host(`tor-relay.${DOMAIN}`)"
+      - "traefik.http.routers.tor-relay-rtr.tls=true"
+      - "traefik.http.routers.tor-relay-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.tor-relay-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.tor-relay-rtr.service=tor-relay-svc"
+      - "traefik.http.services.tor-relay-svc.loadbalancer.server.port=9030"
 networks:
   proxy:
     driver: bridge

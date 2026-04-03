@@ -19,6 +19,16 @@ services:
     volumes:
       - /opt/appdata/phantombot-1/opt/PhantomBot/config:/opt/PhantomBot/config:rw
     privileged: true
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.phantombot-1-rtr.entrypoints=https"
+      - "traefik.http.routers.phantombot-1-rtr.rule=Host(`phantombot-1.${DOMAIN}`)"
+      - "traefik.http.routers.phantombot-1-rtr.tls=true"
+      - "traefik.http.routers.phantombot-1-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.phantombot-1-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.phantombot-1-rtr.service=phantombot-1-svc"
+      - "traefik.http.services.phantombot-1-svc.loadbalancer.server.port=25000"
 networks:
   proxy:
     driver: bridge

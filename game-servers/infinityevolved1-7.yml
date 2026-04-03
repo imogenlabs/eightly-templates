@@ -18,6 +18,16 @@ services:
       - proxy
     volumes:
       - /opt/appdata/infinityevolved/:/data:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.infinityevolved1-7-rtr.entrypoints=https"
+      - "traefik.http.routers.infinityevolved1-7-rtr.rule=Host(`infinityevolved1-7.${DOMAIN}`)"
+      - "traefik.http.routers.infinityevolved1-7-rtr.tls=true"
+      - "traefik.http.routers.infinityevolved1-7-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.infinityevolved1-7-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.infinityevolved1-7-rtr.service=infinityevolved1-7-svc"
+      - "traefik.http.services.infinityevolved1-7-svc.loadbalancer.server.port=25565"
 networks:
   proxy:
     driver: bridge

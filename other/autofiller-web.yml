@@ -15,6 +15,16 @@ services:
       - proxy
     volumes:
       - /opt/appdata/autofiller-web/tmp/autofill:/tmp/autofill:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.autofiller-web-rtr.entrypoints=https"
+      - "traefik.http.routers.autofiller-web-rtr.rule=Host(`autofiller-web.${DOMAIN}`)"
+      - "traefik.http.routers.autofiller-web-rtr.tls=true"
+      - "traefik.http.routers.autofiller-web-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.autofiller-web-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.autofiller-web-rtr.service=autofiller-web-svc"
+      - "traefik.http.services.autofiller-web-svc.loadbalancer.server.port=80"
 networks:
   proxy:
     driver: bridge

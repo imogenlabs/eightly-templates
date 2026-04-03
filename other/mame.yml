@@ -18,6 +18,16 @@ services:
     volumes:
       - /opt/appdata/mame/config:/config:rw
       - /opt/appdata/mame/mame:/mame:ro
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.mame-rtr.entrypoints=https"
+      - "traefik.http.routers.mame-rtr.rule=Host(`mame.${DOMAIN}`)"
+      - "traefik.http.routers.mame-rtr.tls=true"
+      - "traefik.http.routers.mame-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.mame-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.mame-rtr.service=mame-svc"
+      - "traefik.http.services.mame-svc.loadbalancer.server.port=3000"
 networks:
   proxy:
     driver: bridge

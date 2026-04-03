@@ -18,6 +18,16 @@ services:
       - proxy
     volumes:
       - /opt/appdata/librewolf/config:/config:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.librewolf-rtr.entrypoints=https"
+      - "traefik.http.routers.librewolf-rtr.rule=Host(`librewolf.${DOMAIN}`)"
+      - "traefik.http.routers.librewolf-rtr.tls=true"
+      - "traefik.http.routers.librewolf-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.librewolf-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.librewolf-rtr.service=librewolf-svc"
+      - "traefik.http.services.librewolf-svc.loadbalancer.server.port=3000"
 networks:
   proxy:
     driver: bridge

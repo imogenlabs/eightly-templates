@@ -18,6 +18,16 @@ services:
       - proxy
     volumes:
       - /opt/appdata/arr-dashboard:/config:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.arr-dashboard-rtr.entrypoints=https"
+      - "traefik.http.routers.arr-dashboard-rtr.rule=Host(`arr-dashboard.${DOMAIN}`)"
+      - "traefik.http.routers.arr-dashboard-rtr.tls=true"
+      - "traefik.http.routers.arr-dashboard-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.arr-dashboard-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.arr-dashboard-rtr.service=arr-dashboard-svc"
+      - "traefik.http.services.arr-dashboard-svc.loadbalancer.server.port=3000"
 networks:
   proxy:
     driver: bridge

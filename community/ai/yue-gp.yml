@@ -20,6 +20,16 @@ services:
       - proxy
     volumes:
       - /opt/appdata/ai-yue-gp:/workspace:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.yue-gp-rtr.entrypoints=https"
+      - "traefik.http.routers.yue-gp-rtr.rule=Host(`yue-gp.${DOMAIN}`)"
+      - "traefik.http.routers.yue-gp-rtr.tls=true"
+      - "traefik.http.routers.yue-gp-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.yue-gp-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.yue-gp-rtr.service=yue-gp-svc"
+      - "traefik.http.services.yue-gp-svc.loadbalancer.server.port=7860"
 networks:
   proxy:
     driver: bridge

@@ -18,6 +18,16 @@ services:
       - /opt/appdata/rotki/data:/data:rw
       - /opt/appdata/rotki/logs:/logs:rw
       - /opt/appdata/rotki/config:/config:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.rotki-rtr.entrypoints=https"
+      - "traefik.http.routers.rotki-rtr.rule=Host(`rotki.${DOMAIN}`)"
+      - "traefik.http.routers.rotki-rtr.tls=true"
+      - "traefik.http.routers.rotki-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.rotki-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.rotki-rtr.service=rotki-svc"
+      - "traefik.http.services.rotki-svc.loadbalancer.server.port=80"
 networks:
   proxy:
     driver: bridge

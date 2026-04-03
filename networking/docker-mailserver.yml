@@ -33,6 +33,16 @@ services:
       - /opt/appdata/dms/config/:/tmp/docker-mailserver/:rw
       - /opt/appdata/docker-mailserver/etc/letsencrypt/:/etc/letsencrypt/:rw
       - /etc/localtime:/etc/localtime:ro
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.docker-mailserver-rtr.entrypoints=https"
+      - "traefik.http.routers.docker-mailserver-rtr.rule=Host(`docker-mailserver.${DOMAIN}`)"
+      - "traefik.http.routers.docker-mailserver-rtr.tls=true"
+      - "traefik.http.routers.docker-mailserver-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.docker-mailserver-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.docker-mailserver-rtr.service=docker-mailserver-svc"
+      - "traefik.http.services.docker-mailserver-svc.loadbalancer.server.port=25"
 networks:
   proxy:
     driver: bridge

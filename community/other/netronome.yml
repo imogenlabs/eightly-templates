@@ -25,6 +25,16 @@ services:
       - proxy
     volumes:
       - /opt/appdata/netronome:/data:rw,shared
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.netronome-rtr.entrypoints=https"
+      - "traefik.http.routers.netronome-rtr.rule=Host(`netronome.${DOMAIN}`)"
+      - "traefik.http.routers.netronome-rtr.tls=true"
+      - "traefik.http.routers.netronome-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.netronome-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.netronome-rtr.service=netronome-svc"
+      - "traefik.http.services.netronome-svc.loadbalancer.server.port=7575"
 networks:
   proxy:
     driver: bridge

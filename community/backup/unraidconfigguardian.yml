@@ -20,6 +20,16 @@ services:
       - /opt/appdata/unraid-config-guardian:/config:rw
       - /mnt/backups/unraid-docs:/output:rw
       - /boot:/boot:ro
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.unraidconfigguardian-rtr.entrypoints=https"
+      - "traefik.http.routers.unraidconfigguardian-rtr.rule=Host(`unraidconfigguardian.${DOMAIN}`)"
+      - "traefik.http.routers.unraidconfigguardian-rtr.tls=true"
+      - "traefik.http.routers.unraidconfigguardian-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.unraidconfigguardian-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.unraidconfigguardian-rtr.service=unraidconfigguardian-svc"
+      - "traefik.http.services.unraidconfigguardian-svc.loadbalancer.server.port=7842"
 networks:
   proxy:
     driver: bridge

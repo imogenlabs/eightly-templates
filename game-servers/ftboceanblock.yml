@@ -18,6 +18,16 @@ services:
       - proxy
     volumes:
       - /opt/appdata/ftboceanblock/:/data:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.ftboceanblock-rtr.entrypoints=https"
+      - "traefik.http.routers.ftboceanblock-rtr.rule=Host(`ftboceanblock.${DOMAIN}`)"
+      - "traefik.http.routers.ftboceanblock-rtr.tls=true"
+      - "traefik.http.routers.ftboceanblock-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.ftboceanblock-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.ftboceanblock-rtr.service=ftboceanblock-svc"
+      - "traefik.http.services.ftboceanblock-svc.loadbalancer.server.port=25565"
 networks:
   proxy:
     driver: bridge

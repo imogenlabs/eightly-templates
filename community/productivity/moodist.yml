@@ -13,6 +13,16 @@ services:
       - 8080:8080/tcp
     networks:
       - proxy
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.moodist-rtr.entrypoints=https"
+      - "traefik.http.routers.moodist-rtr.rule=Host(`moodist.${DOMAIN}`)"
+      - "traefik.http.routers.moodist-rtr.tls=true"
+      - "traefik.http.routers.moodist-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.moodist-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.moodist-rtr.service=moodist-svc"
+      - "traefik.http.services.moodist-svc.loadbalancer.server.port=8080"
 networks:
   proxy:
     driver: bridge

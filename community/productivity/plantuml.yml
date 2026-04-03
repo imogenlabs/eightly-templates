@@ -13,6 +13,16 @@ services:
       - 8080:8080/tcp
     networks:
       - proxy
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.plantuml-rtr.entrypoints=https"
+      - "traefik.http.routers.plantuml-rtr.rule=Host(`plantuml.${DOMAIN}`)"
+      - "traefik.http.routers.plantuml-rtr.tls=true"
+      - "traefik.http.routers.plantuml-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.plantuml-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.plantuml-rtr.service=plantuml-svc"
+      - "traefik.http.services.plantuml-svc.loadbalancer.server.port=8080"
 networks:
   proxy:
     driver: bridge

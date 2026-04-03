@@ -28,6 +28,16 @@ services:
     volumes:
       - /opt/appdata/onlyoffice/CommunityServer/data:/var/www/onlyoffice/Data:rw
       - /opt/appdata/onlyoffice/CommunityServer/logs:/var/log/onlyoffice:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.onlyoffice-community-server-rtr.entrypoints=https"
+      - "traefik.http.routers.onlyoffice-community-server-rtr.rule=Host(`onlyoffice-community-server.${DOMAIN}`)"
+      - "traefik.http.routers.onlyoffice-community-server-rtr.tls=true"
+      - "traefik.http.routers.onlyoffice-community-server-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.onlyoffice-community-server-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.onlyoffice-community-server-rtr.service=onlyoffice-community-server-svc"
+      - "traefik.http.services.onlyoffice-community-server-svc.loadbalancer.server.port=80"
 networks:
   proxy:
     driver: bridge

@@ -28,6 +28,16 @@ services:
       - proxy
     volumes:
       - /opt/appdata/postiz/config:/config:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.postiz-rtr.entrypoints=https"
+      - "traefik.http.routers.postiz-rtr.rule=Host(`postiz.${DOMAIN}`)"
+      - "traefik.http.routers.postiz-rtr.tls=true"
+      - "traefik.http.routers.postiz-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.postiz-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.postiz-rtr.service=postiz-svc"
+      - "traefik.http.services.postiz-svc.loadbalancer.server.port=5000"
 networks:
   proxy:
     driver: bridge

@@ -18,6 +18,16 @@ services:
       - proxy
     volumes:
       - /opt/appdata/dawarich/db_data:/var/lib/postgresql/data:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.dawarich-db-rtr.entrypoints=https"
+      - "traefik.http.routers.dawarich-db-rtr.rule=Host(`dawarich-db.${DOMAIN}`)"
+      - "traefik.http.routers.dawarich-db-rtr.tls=true"
+      - "traefik.http.routers.dawarich-db-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.dawarich-db-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.dawarich-db-rtr.service=dawarich-db-svc"
+      - "traefik.http.services.dawarich-db-svc.loadbalancer.server.port=5432"
 networks:
   proxy:
     driver: bridge

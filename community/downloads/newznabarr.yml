@@ -18,6 +18,16 @@ services:
     volumes:
       - /opt/appdata/newznabarr/config:/config:rw
       - /opt/appdata/newznabarr/downloads:/data/downloads/downloadarr:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.newznabarr-rtr.entrypoints=https"
+      - "traefik.http.routers.newznabarr-rtr.rule=Host(`newznabarr.${DOMAIN}`)"
+      - "traefik.http.routers.newznabarr-rtr.tls=true"
+      - "traefik.http.routers.newznabarr-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.newznabarr-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.newznabarr-rtr.service=newznabarr-svc"
+      - "traefik.http.services.newznabarr-svc.loadbalancer.server.port=10000"
 networks:
   proxy:
     driver: bridge

@@ -13,6 +13,16 @@ services:
       - 3000:80/tcp
     networks:
       - proxy
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.haptic-rtr.entrypoints=https"
+      - "traefik.http.routers.haptic-rtr.rule=Host(`haptic.${DOMAIN}`)"
+      - "traefik.http.routers.haptic-rtr.tls=true"
+      - "traefik.http.routers.haptic-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.haptic-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.haptic-rtr.service=haptic-svc"
+      - "traefik.http.services.haptic-svc.loadbalancer.server.port=80"
 networks:
   proxy:
     driver: bridge

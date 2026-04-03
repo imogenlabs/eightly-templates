@@ -19,6 +19,16 @@ services:
     volumes:
       - /opt/appdata/tvheadend:/config:rw
       - /opt/appdata/binhex-tvheadend/data:/data:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.binhex-tvheadend-rtr.entrypoints=https"
+      - "traefik.http.routers.binhex-tvheadend-rtr.rule=Host(`binhex-tvheadend.${DOMAIN}`)"
+      - "traefik.http.routers.binhex-tvheadend-rtr.tls=true"
+      - "traefik.http.routers.binhex-tvheadend-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.binhex-tvheadend-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.binhex-tvheadend-rtr.service=binhex-tvheadend-svc"
+      - "traefik.http.services.binhex-tvheadend-svc.loadbalancer.server.port=9981"
 networks:
   proxy:
     driver: bridge

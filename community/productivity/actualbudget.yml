@@ -15,6 +15,16 @@ services:
       - proxy
     volumes:
       - /opt/appdata/actualbudget/data:/data:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.actualbudget-rtr.entrypoints=https"
+      - "traefik.http.routers.actualbudget-rtr.rule=Host(`actualbudget.${DOMAIN}`)"
+      - "traefik.http.routers.actualbudget-rtr.tls=true"
+      - "traefik.http.routers.actualbudget-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.actualbudget-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.actualbudget-rtr.service=actualbudget-svc"
+      - "traefik.http.services.actualbudget-svc.loadbalancer.server.port=5006"
 networks:
   proxy:
     driver: bridge

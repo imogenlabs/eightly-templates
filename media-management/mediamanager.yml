@@ -18,6 +18,16 @@ services:
       - /opt/appdata/media_manager/data:/data:rw
       - /opt/appdata/media_manager/data/images:/data/images:rw
       - /opt/appdata/media_manager/config:/app/config:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.mediamanager-rtr.entrypoints=https"
+      - "traefik.http.routers.mediamanager-rtr.rule=Host(`mediamanager.${DOMAIN}`)"
+      - "traefik.http.routers.mediamanager-rtr.tls=true"
+      - "traefik.http.routers.mediamanager-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.mediamanager-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.mediamanager-rtr.service=mediamanager-svc"
+      - "traefik.http.services.mediamanager-svc.loadbalancer.server.port=8000"
 networks:
   proxy:
     driver: bridge

@@ -35,6 +35,16 @@ services:
       - /opt/appdata/dawarich/storage:/var/app/storage:rw
       - /opt/appdata/dawarich/db_data:/dawarich_db_data:rw
       - /opt/appdata/dawarich/wwwroot:/var/app/public:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.dawarich-rtr.entrypoints=https"
+      - "traefik.http.routers.dawarich-rtr.rule=Host(`dawarich.${DOMAIN}`)"
+      - "traefik.http.routers.dawarich-rtr.tls=true"
+      - "traefik.http.routers.dawarich-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.dawarich-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.dawarich-rtr.service=dawarich-svc"
+      - "traefik.http.services.dawarich-svc.loadbalancer.server.port=3000"
 networks:
   proxy:
     driver: bridge

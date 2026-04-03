@@ -15,6 +15,16 @@ services:
       - proxy
     volumes:
       - /opt/appdata/go-podcast-sponsor-block:/config:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.cleancast-rtr.entrypoints=https"
+      - "traefik.http.routers.cleancast-rtr.rule=Host(`cleancast.${DOMAIN}`)"
+      - "traefik.http.routers.cleancast-rtr.tls=true"
+      - "traefik.http.routers.cleancast-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.cleancast-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.cleancast-rtr.service=cleancast-svc"
+      - "traefik.http.services.cleancast-svc.loadbalancer.server.port=8080"
 networks:
   proxy:
     driver: bridge

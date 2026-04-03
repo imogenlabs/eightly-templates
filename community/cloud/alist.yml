@@ -16,6 +16,16 @@ services:
     volumes:
       - /opt/appdata/alist/mnt/data:/mnt/data:rw
       - /opt/appdata/alist/opt/alist/data:/opt/alist/data:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.alist-rtr.entrypoints=https"
+      - "traefik.http.routers.alist-rtr.rule=Host(`alist.${DOMAIN}`)"
+      - "traefik.http.routers.alist-rtr.tls=true"
+      - "traefik.http.routers.alist-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.alist-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.alist-rtr.service=alist-svc"
+      - "traefik.http.services.alist-svc.loadbalancer.server.port=5244"
 networks:
   proxy:
     driver: bridge

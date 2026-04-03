@@ -16,6 +16,16 @@ services:
       - 50051:50051/udp
     networks:
       - proxy
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.defguard-gateway-rtr.entrypoints=https"
+      - "traefik.http.routers.defguard-gateway-rtr.rule=Host(`defguard-gateway.${DOMAIN}`)"
+      - "traefik.http.routers.defguard-gateway-rtr.tls=true"
+      - "traefik.http.routers.defguard-gateway-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.defguard-gateway-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.defguard-gateway-rtr.service=defguard-gateway-svc"
+      - "traefik.http.services.defguard-gateway-svc.loadbalancer.server.port=50051"
 networks:
   proxy:
     driver: bridge

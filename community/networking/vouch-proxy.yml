@@ -15,6 +15,16 @@ services:
       - proxy
     volumes:
       - /opt/appdata/vouch-proxy/config/config.yml:/config/config.yml:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.vouch-proxy-rtr.entrypoints=https"
+      - "traefik.http.routers.vouch-proxy-rtr.rule=Host(`vouch-proxy.${DOMAIN}`)"
+      - "traefik.http.routers.vouch-proxy-rtr.tls=true"
+      - "traefik.http.routers.vouch-proxy-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.vouch-proxy-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.vouch-proxy-rtr.service=vouch-proxy-svc"
+      - "traefik.http.services.vouch-proxy-svc.loadbalancer.server.port=9090"
 networks:
   proxy:
     driver: bridge

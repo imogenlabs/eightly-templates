@@ -29,6 +29,16 @@ services:
     volumes:
       - /opt/appdata/invoice-ninja/var/invoiceninja/public:/var/invoiceninja/public:rw
       - /opt/appdata/invoice-ninja/var/invoiceninja/storage:/var/invoiceninja/storage:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.invoice-ninja-rtr.entrypoints=https"
+      - "traefik.http.routers.invoice-ninja-rtr.rule=Host(`invoice-ninja.${DOMAIN}`)"
+      - "traefik.http.routers.invoice-ninja-rtr.tls=true"
+      - "traefik.http.routers.invoice-ninja-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.invoice-ninja-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.invoice-ninja-rtr.service=invoice-ninja-svc"
+      - "traefik.http.services.invoice-ninja-svc.loadbalancer.server.port=9000"
 networks:
   proxy:
     driver: bridge

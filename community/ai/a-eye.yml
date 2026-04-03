@@ -17,6 +17,16 @@ services:
     volumes:
       - /mnt/photos:/photos:rw
       - /opt/appdata/a-eye:/app/data:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.a-eye-rtr.entrypoints=https"
+      - "traefik.http.routers.a-eye-rtr.rule=Host(`a-eye.${DOMAIN}`)"
+      - "traefik.http.routers.a-eye-rtr.tls=true"
+      - "traefik.http.routers.a-eye-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.a-eye-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.a-eye-rtr.service=a-eye-svc"
+      - "traefik.http.services.a-eye-svc.loadbalancer.server.port=8000"
 networks:
   proxy:
     driver: bridge

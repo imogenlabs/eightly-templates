@@ -18,6 +18,16 @@ services:
     volumes:
       - /opt/appdata/cardano-node/opt/cardano/cnode/priv:/opt/cardano/cnode/priv:rw
       - /opt/appdata/cardano-node/opt/cardano/cnode/db:/opt/cardano/cnode/db:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.cardano-node-rtr.entrypoints=https"
+      - "traefik.http.routers.cardano-node-rtr.rule=Host(`cardano-node.${DOMAIN}`)"
+      - "traefik.http.routers.cardano-node-rtr.tls=true"
+      - "traefik.http.routers.cardano-node-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.cardano-node-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.cardano-node-rtr.service=cardano-node-svc"
+      - "traefik.http.services.cardano-node-svc.loadbalancer.server.port=6000"
 networks:
   proxy:
     driver: bridge

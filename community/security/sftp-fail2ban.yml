@@ -23,6 +23,16 @@ services:
     volumes:
       - /mnt/:/home/admin/sftp:rw
       - /opt/appdata/sftp-fail2ban:/config:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.sftp-fail2ban-rtr.entrypoints=https"
+      - "traefik.http.routers.sftp-fail2ban-rtr.rule=Host(`sftp-fail2ban.${DOMAIN}`)"
+      - "traefik.http.routers.sftp-fail2ban-rtr.tls=true"
+      - "traefik.http.routers.sftp-fail2ban-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.sftp-fail2ban-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.sftp-fail2ban-rtr.service=sftp-fail2ban-svc"
+      - "traefik.http.services.sftp-fail2ban-svc.loadbalancer.server.port=22"
 networks:
   proxy:
     driver: bridge

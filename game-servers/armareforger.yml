@@ -18,6 +18,16 @@ services:
     volumes:
       - /opt/appdata/armareforger/serverdata/steamcmd:/serverdata/steamcmd:rw
       - /opt/appdata/armareforger/serverdata/serverfiles:/serverdata/serverfiles:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.armareforger-rtr.entrypoints=https"
+      - "traefik.http.routers.armareforger-rtr.rule=Host(`armareforger.${DOMAIN}`)"
+      - "traefik.http.routers.armareforger-rtr.tls=true"
+      - "traefik.http.routers.armareforger-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.armareforger-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.armareforger-rtr.service=armareforger-svc"
+      - "traefik.http.services.armareforger-svc.loadbalancer.server.port=2001"
 networks:
   proxy:
     driver: bridge

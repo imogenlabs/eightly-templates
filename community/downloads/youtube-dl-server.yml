@@ -15,6 +15,16 @@ services:
       - proxy
     volumes:
       - /opt/appdata/youtube-dl-server/youtube-dl:/youtube-dl:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.youtube-dl-server-rtr.entrypoints=https"
+      - "traefik.http.routers.youtube-dl-server-rtr.rule=Host(`youtube-dl-server.${DOMAIN}`)"
+      - "traefik.http.routers.youtube-dl-server-rtr.tls=true"
+      - "traefik.http.routers.youtube-dl-server-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.youtube-dl-server-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.youtube-dl-server-rtr.service=youtube-dl-server-svc"
+      - "traefik.http.services.youtube-dl-server-svc.loadbalancer.server.port=8080"
 networks:
   proxy:
     driver: bridge

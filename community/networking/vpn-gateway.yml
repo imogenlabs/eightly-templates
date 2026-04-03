@@ -23,6 +23,16 @@ services:
     volumes:
       - /opt/appdata/vpn-gateway:/config:rw
     privileged: true
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.vpn-gateway-rtr.entrypoints=https"
+      - "traefik.http.routers.vpn-gateway-rtr.rule=Host(`vpn-gateway.${DOMAIN}`)"
+      - "traefik.http.routers.vpn-gateway-rtr.tls=true"
+      - "traefik.http.routers.vpn-gateway-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.vpn-gateway-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.vpn-gateway-rtr.service=vpn-gateway-svc"
+      - "traefik.http.services.vpn-gateway-svc.loadbalancer.server.port=6050"
 networks:
   proxy:
     driver: bridge

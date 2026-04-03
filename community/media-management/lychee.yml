@@ -18,6 +18,16 @@ services:
     volumes:
       - /opt/appdata/lychee/config:/config:rw
       - /opt/appdata/lychee/pictures:/pictures:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.lychee-rtr.entrypoints=https"
+      - "traefik.http.routers.lychee-rtr.rule=Host(`lychee.${DOMAIN}`)"
+      - "traefik.http.routers.lychee-rtr.tls=true"
+      - "traefik.http.routers.lychee-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.lychee-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.lychee-rtr.service=lychee-svc"
+      - "traefik.http.services.lychee-svc.loadbalancer.server.port=80"
 networks:
   proxy:
     driver: bridge

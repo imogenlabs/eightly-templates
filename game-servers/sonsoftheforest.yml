@@ -18,6 +18,16 @@ services:
     volumes:
       - /opt/appdata/sonsoftheforest/serverdata/steamcmd:/serverdata/steamcmd:rw
       - /opt/appdata/sonsoftheforest/serverdata/serverfiles:/serverdata/serverfiles:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.sonsoftheforest-rtr.entrypoints=https"
+      - "traefik.http.routers.sonsoftheforest-rtr.rule=Host(`sonsoftheforest.${DOMAIN}`)"
+      - "traefik.http.routers.sonsoftheforest-rtr.tls=true"
+      - "traefik.http.routers.sonsoftheforest-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.sonsoftheforest-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.sonsoftheforest-rtr.service=sonsoftheforest-svc"
+      - "traefik.http.services.sonsoftheforest-svc.loadbalancer.server.port=8766"
 networks:
   proxy:
     driver: bridge

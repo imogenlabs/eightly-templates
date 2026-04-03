@@ -16,6 +16,16 @@ services:
     volumes:
       - /opt/appdata/rauthy/config.toml:/app/config.toml:rw
       - /opt/appdata/rauthy/data:/app/data:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.rauthy-rtr.entrypoints=https"
+      - "traefik.http.routers.rauthy-rtr.rule=Host(`rauthy.${DOMAIN}`)"
+      - "traefik.http.routers.rauthy-rtr.tls=true"
+      - "traefik.http.routers.rauthy-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.rauthy-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.rauthy-rtr.service=rauthy-svc"
+      - "traefik.http.services.rauthy-svc.loadbalancer.server.port=8443"
 networks:
   proxy:
     driver: bridge

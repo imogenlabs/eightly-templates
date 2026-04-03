@@ -12,3 +12,19 @@ services:
       - TZ=${TZ}
     volumes:
       - ${APPFOLDER}/opnform:/config
+    networks:
+      - proxy
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.opnform-rtr.entrypoints=https"
+      - "traefik.http.routers.opnform-rtr.rule=Host(`opnform.${DOMAIN}`)"
+      - "traefik.http.routers.opnform-rtr.tls=true"
+      - "traefik.http.routers.opnform-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.opnform-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.opnform-rtr.service=opnform-svc"
+      - "traefik.http.services.opnform-svc.loadbalancer.server.port=80"
+networks:
+  proxy:
+    driver: bridge
+    external: true

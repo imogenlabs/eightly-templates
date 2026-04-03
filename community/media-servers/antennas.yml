@@ -15,6 +15,16 @@ services:
       - proxy
     volumes:
       - /opt/appdata/antennas/antennas/config:/antennas/config:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.antennas-rtr.entrypoints=https"
+      - "traefik.http.routers.antennas-rtr.rule=Host(`antennas.${DOMAIN}`)"
+      - "traefik.http.routers.antennas-rtr.tls=true"
+      - "traefik.http.routers.antennas-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.antennas-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.antennas-rtr.service=antennas-svc"
+      - "traefik.http.services.antennas-svc.loadbalancer.server.port=5004"
 networks:
   proxy:
     driver: bridge

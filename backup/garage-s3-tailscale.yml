@@ -24,6 +24,16 @@ services:
       - /opt/appdata/garage-s3-tailscale/data:/data:rw
       - /opt/appdata/garage-s3-tailscale/config:/config:rw
       - /opt/appdata/garage-s3-tailscale/var/lib/tailscale:/var/lib/tailscale:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.garage-s3-tailscale-rtr.entrypoints=https"
+      - "traefik.http.routers.garage-s3-tailscale-rtr.rule=Host(`garage-s3-tailscale.${DOMAIN}`)"
+      - "traefik.http.routers.garage-s3-tailscale-rtr.tls=true"
+      - "traefik.http.routers.garage-s3-tailscale-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.garage-s3-tailscale-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.garage-s3-tailscale-rtr.service=garage-s3-tailscale-svc"
+      - "traefik.http.services.garage-s3-tailscale-svc.loadbalancer.server.port=9000"
 networks:
   proxy:
     driver: bridge

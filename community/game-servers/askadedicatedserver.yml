@@ -28,6 +28,16 @@ services:
     volumes:
       - /opt/appdata/aska/server:/home/steam/aska_server:rw
       - /opt/appdata/aska/saves:/aska-saves:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.askadedicatedserver-rtr.entrypoints=https"
+      - "traefik.http.routers.askadedicatedserver-rtr.rule=Host(`askadedicatedserver.${DOMAIN}`)"
+      - "traefik.http.routers.askadedicatedserver-rtr.tls=true"
+      - "traefik.http.routers.askadedicatedserver-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.askadedicatedserver-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.askadedicatedserver-rtr.service=askadedicatedserver-svc"
+      - "traefik.http.services.askadedicatedserver-svc.loadbalancer.server.port=27015"
 networks:
   proxy:
     driver: bridge

@@ -13,3 +13,19 @@ services:
       - TZ=${TZ}
     volumes:
       - ${APPFOLDER}/linguacafe:/config
+    networks:
+      - proxy
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.linguacafe-rtr.entrypoints=https"
+      - "traefik.http.routers.linguacafe-rtr.rule=Host(`linguacafe.${DOMAIN}`)"
+      - "traefik.http.routers.linguacafe-rtr.tls=true"
+      - "traefik.http.routers.linguacafe-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.linguacafe-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.linguacafe-rtr.service=linguacafe-svc"
+      - "traefik.http.services.linguacafe-svc.loadbalancer.server.port=6001"
+networks:
+  proxy:
+    driver: bridge
+    external: true

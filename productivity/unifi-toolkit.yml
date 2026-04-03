@@ -19,6 +19,16 @@ services:
       - proxy
     volumes:
       - /opt/appdata/unifi-toolkit:/app/data:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.unifi-toolkit-rtr.entrypoints=https"
+      - "traefik.http.routers.unifi-toolkit-rtr.rule=Host(`unifi-toolkit.${DOMAIN}`)"
+      - "traefik.http.routers.unifi-toolkit-rtr.tls=true"
+      - "traefik.http.routers.unifi-toolkit-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.unifi-toolkit-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.unifi-toolkit-rtr.service=unifi-toolkit-svc"
+      - "traefik.http.services.unifi-toolkit-svc.loadbalancer.server.port=8000"
 networks:
   proxy:
     driver: bridge

@@ -17,6 +17,16 @@ services:
       - proxy
     volumes:
       - /opt/appdata/xbackbone/config:/config:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.xbackbone-rtr.entrypoints=https"
+      - "traefik.http.routers.xbackbone-rtr.rule=Host(`xbackbone.${DOMAIN}`)"
+      - "traefik.http.routers.xbackbone-rtr.tls=true"
+      - "traefik.http.routers.xbackbone-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.xbackbone-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.xbackbone-rtr.service=xbackbone-svc"
+      - "traefik.http.services.xbackbone-svc.loadbalancer.server.port=80"
 networks:
   proxy:
     driver: bridge

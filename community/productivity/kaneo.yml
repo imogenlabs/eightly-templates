@@ -14,3 +14,19 @@ services:
       - TZ=${TZ}
     volumes:
       - ${APPFOLDER}/kaneo:/config
+    networks:
+      - proxy
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.kaneo-rtr.entrypoints=https"
+      - "traefik.http.routers.kaneo-rtr.rule=Host(`kaneo.${DOMAIN}`)"
+      - "traefik.http.routers.kaneo-rtr.tls=true"
+      - "traefik.http.routers.kaneo-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.kaneo-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.kaneo-rtr.service=kaneo-svc"
+      - "traefik.http.services.kaneo-svc.loadbalancer.server.port=5432"
+networks:
+  proxy:
+    driver: bridge
+    external: true

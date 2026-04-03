@@ -19,6 +19,16 @@ services:
       - proxy
     volumes:
       - /opt/appdata/conjurr/tautulli:/tautulli:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.conjurr-rtr.entrypoints=https"
+      - "traefik.http.routers.conjurr-rtr.rule=Host(`conjurr.${DOMAIN}`)"
+      - "traefik.http.routers.conjurr-rtr.tls=true"
+      - "traefik.http.routers.conjurr-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.conjurr-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.conjurr-rtr.service=conjurr-svc"
+      - "traefik.http.services.conjurr-svc.loadbalancer.server.port=2665"
 networks:
   proxy:
     driver: bridge

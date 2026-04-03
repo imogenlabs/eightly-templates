@@ -17,6 +17,16 @@ services:
     volumes:
       - /opt/appdata/zwavejs2mqtt/usr/src/app/store:/usr/src/app/store:rw
       - /opt/appdata/zwavejs2mqtt/usr/src/app/bin:/usr/src/app/bin:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.zwavejs2mqtt-rtr.entrypoints=https"
+      - "traefik.http.routers.zwavejs2mqtt-rtr.rule=Host(`zwavejs2mqtt.${DOMAIN}`)"
+      - "traefik.http.routers.zwavejs2mqtt-rtr.tls=true"
+      - "traefik.http.routers.zwavejs2mqtt-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.zwavejs2mqtt-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.zwavejs2mqtt-rtr.service=zwavejs2mqtt-svc"
+      - "traefik.http.services.zwavejs2mqtt-svc.loadbalancer.server.port=8091"
 networks:
   proxy:
     driver: bridge

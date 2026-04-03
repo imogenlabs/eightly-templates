@@ -18,6 +18,16 @@ services:
       - /opt/appdata/door_opener/config.ini:/app/config.ini:ro
       - /opt/appdata/door_opener/users.json:/app/users.json:rw
       - /opt/appdata/door_opener/logs:/app/logs:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.dooropener-rtr.entrypoints=https"
+      - "traefik.http.routers.dooropener-rtr.rule=Host(`dooropener.${DOMAIN}`)"
+      - "traefik.http.routers.dooropener-rtr.tls=true"
+      - "traefik.http.routers.dooropener-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.dooropener-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.dooropener-rtr.service=dooropener-svc"
+      - "traefik.http.services.dooropener-svc.loadbalancer.server.port=6532"
 networks:
   proxy:
     driver: bridge

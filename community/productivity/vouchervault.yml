@@ -18,6 +18,16 @@ services:
       - proxy
     volumes:
       - /opt/appdata/vouchervault/opt/app/database:/opt/app/database:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.vouchervault-rtr.entrypoints=https"
+      - "traefik.http.routers.vouchervault-rtr.rule=Host(`vouchervault.${DOMAIN}`)"
+      - "traefik.http.routers.vouchervault-rtr.tls=true"
+      - "traefik.http.routers.vouchervault-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.vouchervault-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.vouchervault-rtr.service=vouchervault-svc"
+      - "traefik.http.services.vouchervault-svc.loadbalancer.server.port=8000"
 networks:
   proxy:
     driver: bridge

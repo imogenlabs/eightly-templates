@@ -18,6 +18,16 @@ services:
     volumes:
       - /opt/appdata/crontab-ui/etc/crontabs:/etc/crontabs:rw
       - /opt/appdata/crontab-ui:/crontab-ui/crontabs:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.crontab-ui-rtr.entrypoints=https"
+      - "traefik.http.routers.crontab-ui-rtr.rule=Host(`crontab-ui.${DOMAIN}`)"
+      - "traefik.http.routers.crontab-ui-rtr.tls=true"
+      - "traefik.http.routers.crontab-ui-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.crontab-ui-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.crontab-ui-rtr.service=crontab-ui-svc"
+      - "traefik.http.services.crontab-ui-svc.loadbalancer.server.port=8000"
 networks:
   proxy:
     driver: bridge

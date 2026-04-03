@@ -15,6 +15,16 @@ services:
       - proxy
     volumes:
       - /opt/appdata/rackpeek:/app/config:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.rackpeek-rtr.entrypoints=https"
+      - "traefik.http.routers.rackpeek-rtr.rule=Host(`rackpeek.${DOMAIN}`)"
+      - "traefik.http.routers.rackpeek-rtr.tls=true"
+      - "traefik.http.routers.rackpeek-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.rackpeek-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.rackpeek-rtr.service=rackpeek-svc"
+      - "traefik.http.services.rackpeek-svc.loadbalancer.server.port=8080"
 networks:
   proxy:
     driver: bridge

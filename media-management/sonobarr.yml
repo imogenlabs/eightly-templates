@@ -16,6 +16,16 @@ services:
     volumes:
       - /opt/appdata/sonobarr:/sonobarr/config:rw
       - /opt/appdata/sonobarr/etc/localtime:/etc/localtime:ro
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.sonobarr-rtr.entrypoints=https"
+      - "traefik.http.routers.sonobarr-rtr.rule=Host(`sonobarr.${DOMAIN}`)"
+      - "traefik.http.routers.sonobarr-rtr.tls=true"
+      - "traefik.http.routers.sonobarr-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.sonobarr-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.sonobarr-rtr.service=sonobarr-svc"
+      - "traefik.http.services.sonobarr-svc.loadbalancer.server.port=5000"
 networks:
   proxy:
     driver: bridge

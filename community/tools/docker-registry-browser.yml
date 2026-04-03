@@ -14,3 +14,19 @@ services:
       - TZ=${TZ}
     volumes:
       - ${APPFOLDER}/docker-registry-browser:/config
+    networks:
+      - proxy
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.docker-registry-browser-rtr.entrypoints=https"
+      - "traefik.http.routers.docker-registry-browser-rtr.rule=Host(`docker-registry-browser.${DOMAIN}`)"
+      - "traefik.http.routers.docker-registry-browser-rtr.tls=true"
+      - "traefik.http.routers.docker-registry-browser-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.docker-registry-browser-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.docker-registry-browser-rtr.service=docker-registry-browser-svc"
+      - "traefik.http.services.docker-registry-browser-svc.loadbalancer.server.port=8080"
+networks:
+  proxy:
+    driver: bridge
+    external: true

@@ -16,6 +16,16 @@ services:
     volumes:
       - /opt/appdata/shaarli/cache:/var/www/shaarli/cache:rw
       - /opt/appdata/shaarli/data:/var/www/shaarli/data:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.shaarli-rtr.entrypoints=https"
+      - "traefik.http.routers.shaarli-rtr.rule=Host(`shaarli.${DOMAIN}`)"
+      - "traefik.http.routers.shaarli-rtr.tls=true"
+      - "traefik.http.routers.shaarli-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.shaarli-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.shaarli-rtr.service=shaarli-svc"
+      - "traefik.http.services.shaarli-svc.loadbalancer.server.port=80"
 networks:
   proxy:
     driver: bridge

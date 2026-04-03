@@ -41,6 +41,16 @@ services:
       - /opt/appdata/file-centipede:/config:rw
       - /mnt/user:/storage:ro
       - /opt/appdata/filecentipede/output:/output:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.filecentipede-rtr.entrypoints=https"
+      - "traefik.http.routers.filecentipede-rtr.rule=Host(`filecentipede.${DOMAIN}`)"
+      - "traefik.http.routers.filecentipede-rtr.tls=true"
+      - "traefik.http.routers.filecentipede-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.filecentipede-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.filecentipede-rtr.service=filecentipede-svc"
+      - "traefik.http.services.filecentipede-svc.loadbalancer.server.port=5800"
 networks:
   proxy:
     driver: bridge

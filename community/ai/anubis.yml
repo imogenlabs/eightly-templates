@@ -32,6 +32,16 @@ services:
       - proxy
     volumes:
       - /opt/appdata/anubis/botPolicy.yaml:/data/cfg/botPolicy.yaml:ro
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.anubis-rtr.entrypoints=https"
+      - "traefik.http.routers.anubis-rtr.rule=Host(`anubis.${DOMAIN}`)"
+      - "traefik.http.routers.anubis-rtr.tls=true"
+      - "traefik.http.routers.anubis-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.anubis-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.anubis-rtr.service=anubis-svc"
+      - "traefik.http.services.anubis-svc.loadbalancer.server.port=8923"
 networks:
   proxy:
     driver: bridge

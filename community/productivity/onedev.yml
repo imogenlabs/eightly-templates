@@ -17,6 +17,16 @@ services:
     volumes:
       - /opt/appdata/onedev/opt/onedev:/opt/onedev:rw
       - /var/run/docker.sock:/var/run/docker.sock:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.onedev-rtr.entrypoints=https"
+      - "traefik.http.routers.onedev-rtr.rule=Host(`onedev.${DOMAIN}`)"
+      - "traefik.http.routers.onedev-rtr.tls=true"
+      - "traefik.http.routers.onedev-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.onedev-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.onedev-rtr.service=onedev-svc"
+      - "traefik.http.services.onedev-svc.loadbalancer.server.port=6610"
 networks:
   proxy:
     driver: bridge

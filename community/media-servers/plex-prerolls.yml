@@ -19,6 +19,16 @@ services:
       - /opt/appdata/plex_prerolls/config:/config:ro
       - /opt/appdata/plex_prerolls/logs:/logs:rw
       - /opt/appdata/plex_prerolls/renders:/renders:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.plex-prerolls-rtr.entrypoints=https"
+      - "traefik.http.routers.plex-prerolls-rtr.rule=Host(`plex-prerolls.${DOMAIN}`)"
+      - "traefik.http.routers.plex-prerolls-rtr.tls=true"
+      - "traefik.http.routers.plex-prerolls-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.plex-prerolls-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.plex-prerolls-rtr.service=plex-prerolls-svc"
+      - "traefik.http.services.plex-prerolls-svc.loadbalancer.server.port=8283"
 networks:
   proxy:
     driver: bridge

@@ -19,6 +19,16 @@ services:
       - /opt/appdata/docpht/data/:/var/www/app/data:rw
       - /opt/appdata/docpht/pages/:/var/www/app/pages:rw
       - /opt/appdata/docpht/ssl/:/etc/nginx/ssl:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.docpht-rtr.entrypoints=https"
+      - "traefik.http.routers.docpht-rtr.rule=Host(`docpht.${DOMAIN}`)"
+      - "traefik.http.routers.docpht-rtr.tls=true"
+      - "traefik.http.routers.docpht-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.docpht-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.docpht-rtr.service=docpht-svc"
+      - "traefik.http.services.docpht-svc.loadbalancer.server.port=80"
 networks:
   proxy:
     driver: bridge

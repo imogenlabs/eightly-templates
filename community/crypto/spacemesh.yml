@@ -18,6 +18,16 @@ services:
     volumes:
       - /opt/appdata/spacemesh/node:/root/spacemesh:rw
       - /opt/appdata/spacemesh/post:/root/post:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.spacemesh-rtr.entrypoints=https"
+      - "traefik.http.routers.spacemesh-rtr.rule=Host(`spacemesh.${DOMAIN}`)"
+      - "traefik.http.routers.spacemesh-rtr.tls=true"
+      - "traefik.http.routers.spacemesh-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.spacemesh-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.spacemesh-rtr.service=spacemesh-svc"
+      - "traefik.http.services.spacemesh-svc.loadbalancer.server.port=7513"
 networks:
   proxy:
     driver: bridge

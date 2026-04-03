@@ -15,6 +15,16 @@ services:
       - proxy
     volumes:
       - /opt/appdata/dumbassets/app/data:/app/data:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.dumbassets-rtr.entrypoints=https"
+      - "traefik.http.routers.dumbassets-rtr.rule=Host(`dumbassets.${DOMAIN}`)"
+      - "traefik.http.routers.dumbassets-rtr.tls=true"
+      - "traefik.http.routers.dumbassets-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.dumbassets-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.dumbassets-rtr.service=dumbassets-svc"
+      - "traefik.http.services.dumbassets-svc.loadbalancer.server.port=3000"
 networks:
   proxy:
     driver: bridge

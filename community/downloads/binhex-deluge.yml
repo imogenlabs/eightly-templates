@@ -30,6 +30,16 @@ services:
     volumes:
       - /opt/appdata/deluge:/config:rw
       - /opt/appdata/binhex-deluge/data:/data:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.binhex-deluge-rtr.entrypoints=https"
+      - "traefik.http.routers.binhex-deluge-rtr.rule=Host(`binhex-deluge.${DOMAIN}`)"
+      - "traefik.http.routers.binhex-deluge-rtr.tls=true"
+      - "traefik.http.routers.binhex-deluge-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.binhex-deluge-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.binhex-deluge-rtr.service=binhex-deluge-svc"
+      - "traefik.http.services.binhex-deluge-svc.loadbalancer.server.port=8112"
 networks:
   proxy:
     driver: bridge

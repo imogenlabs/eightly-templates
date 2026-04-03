@@ -15,6 +15,16 @@ services:
       - proxy
     volumes:
       - /opt/appdata/mediaroulette:/app/data:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.mediaroulette-rtr.entrypoints=https"
+      - "traefik.http.routers.mediaroulette-rtr.rule=Host(`mediaroulette.${DOMAIN}`)"
+      - "traefik.http.routers.mediaroulette-rtr.tls=true"
+      - "traefik.http.routers.mediaroulette-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.mediaroulette-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.mediaroulette-rtr.service=mediaroulette-svc"
+      - "traefik.http.services.mediaroulette-svc.loadbalancer.server.port=5000"
 networks:
   proxy:
     driver: bridge

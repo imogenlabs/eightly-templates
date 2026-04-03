@@ -23,6 +23,16 @@ services:
       - proxy
     volumes:
       - /opt/appdata/maybe/app-storage:/rails/storage:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.maybe-web-rtr.entrypoints=https"
+      - "traefik.http.routers.maybe-web-rtr.rule=Host(`maybe-web.${DOMAIN}`)"
+      - "traefik.http.routers.maybe-web-rtr.tls=true"
+      - "traefik.http.routers.maybe-web-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.maybe-web-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.maybe-web-rtr.service=maybe-web-svc"
+      - "traefik.http.services.maybe-web-svc.loadbalancer.server.port=3000"
 networks:
   proxy:
     driver: bridge

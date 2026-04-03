@@ -29,6 +29,16 @@ services:
     volumes:
       - /opt/appdata/rclone:/config:rw
       - /mnt/user:/media:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.binhex-rclone-rtr.entrypoints=https"
+      - "traefik.http.routers.binhex-rclone-rtr.rule=Host(`binhex-rclone.${DOMAIN}`)"
+      - "traefik.http.routers.binhex-rclone-rtr.tls=true"
+      - "traefik.http.routers.binhex-rclone-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.binhex-rclone-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.binhex-rclone-rtr.service=binhex-rclone-svc"
+      - "traefik.http.services.binhex-rclone-svc.loadbalancer.server.port=5572"
 networks:
   proxy:
     driver: bridge

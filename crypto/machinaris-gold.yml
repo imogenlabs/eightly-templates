@@ -24,6 +24,16 @@ services:
       - /opt/appdata/machinaris/mnemonic.txt:/root/.chia/mnemonic.txt:ro
       - /opt/appdata/machinaris-gold/plots1:/plots1:rw
       - /opt/appdata/machinaris-gold/plotting:/plotting:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.machinaris-gold-rtr.entrypoints=https"
+      - "traefik.http.routers.machinaris-gold-rtr.rule=Host(`machinaris-gold.${DOMAIN}`)"
+      - "traefik.http.routers.machinaris-gold-rtr.tls=true"
+      - "traefik.http.routers.machinaris-gold-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.machinaris-gold-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.machinaris-gold-rtr.service=machinaris-gold-svc"
+      - "traefik.http.services.machinaris-gold-svc.loadbalancer.server.port=8949"
 networks:
   proxy:
     driver: bridge

@@ -15,6 +15,16 @@ services:
       - proxy
     volumes:
       - /opt/appdata/timescaledb:/var/lib/postgresql/data:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.timescaledb-rtr.entrypoints=https"
+      - "traefik.http.routers.timescaledb-rtr.rule=Host(`timescaledb.${DOMAIN}`)"
+      - "traefik.http.routers.timescaledb-rtr.tls=true"
+      - "traefik.http.routers.timescaledb-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.timescaledb-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.timescaledb-rtr.service=timescaledb-svc"
+      - "traefik.http.services.timescaledb-svc.loadbalancer.server.port=5432"
 networks:
   proxy:
     driver: bridge

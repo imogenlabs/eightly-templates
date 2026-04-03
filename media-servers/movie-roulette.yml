@@ -15,6 +15,16 @@ services:
       - proxy
     volumes:
       - /opt/appdata/movie-roulette:/app/data:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.movie-roulette-rtr.entrypoints=https"
+      - "traefik.http.routers.movie-roulette-rtr.rule=Host(`movie-roulette.${DOMAIN}`)"
+      - "traefik.http.routers.movie-roulette-rtr.tls=true"
+      - "traefik.http.routers.movie-roulette-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.movie-roulette-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.movie-roulette-rtr.service=movie-roulette-svc"
+      - "traefik.http.services.movie-roulette-svc.loadbalancer.server.port=4000"
 networks:
   proxy:
     driver: bridge

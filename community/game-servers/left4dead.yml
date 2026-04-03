@@ -17,6 +17,16 @@ services:
     volumes:
       - /opt/appdata/left4dead/serverdata/steamcmd:/serverdata/steamcmd:rw
       - /opt/appdata/left4dead/serverdata/serverfiles:/serverdata/serverfiles:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.left4dead-rtr.entrypoints=https"
+      - "traefik.http.routers.left4dead-rtr.rule=Host(`left4dead.${DOMAIN}`)"
+      - "traefik.http.routers.left4dead-rtr.tls=true"
+      - "traefik.http.routers.left4dead-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.left4dead-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.left4dead-rtr.service=left4dead-svc"
+      - "traefik.http.services.left4dead-svc.loadbalancer.server.port=27015"
 networks:
   proxy:
     driver: bridge

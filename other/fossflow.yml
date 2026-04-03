@@ -16,6 +16,16 @@ services:
       - proxy
     volumes:
       - /opt/appdata/fossflow:/data/diagrams:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.fossflow-rtr.entrypoints=https"
+      - "traefik.http.routers.fossflow-rtr.rule=Host(`fossflow.${DOMAIN}`)"
+      - "traefik.http.routers.fossflow-rtr.tls=true"
+      - "traefik.http.routers.fossflow-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.fossflow-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.fossflow-rtr.service=fossflow-svc"
+      - "traefik.http.services.fossflow-svc.loadbalancer.server.port=80"
 networks:
   proxy:
     driver: bridge

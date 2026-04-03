@@ -15,6 +15,16 @@ services:
       - proxy
     volumes:
       - /opt/appdata/plixmetrics/data:/data:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.plixmetrics-rtr.entrypoints=https"
+      - "traefik.http.routers.plixmetrics-rtr.rule=Host(`plixmetrics.${DOMAIN}`)"
+      - "traefik.http.routers.plixmetrics-rtr.tls=true"
+      - "traefik.http.routers.plixmetrics-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.plixmetrics-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.plixmetrics-rtr.service=plixmetrics-svc"
+      - "traefik.http.services.plixmetrics-svc.loadbalancer.server.port=8282"
 networks:
   proxy:
     driver: bridge

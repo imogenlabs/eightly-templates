@@ -30,6 +30,16 @@ services:
       - 9999:9999/tcp
     networks:
       - proxy
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.mediamtx-rtr.entrypoints=https"
+      - "traefik.http.routers.mediamtx-rtr.rule=Host(`mediamtx.${DOMAIN}`)"
+      - "traefik.http.routers.mediamtx-rtr.tls=true"
+      - "traefik.http.routers.mediamtx-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.mediamtx-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.mediamtx-rtr.service=mediamtx-svc"
+      - "traefik.http.services.mediamtx-svc.loadbalancer.server.port=8000"
 networks:
   proxy:
     driver: bridge

@@ -26,6 +26,16 @@ services:
       - proxy
     volumes:
       - /opt/appdata/homebox/data:/data:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.homebox-rtr.entrypoints=https"
+      - "traefik.http.routers.homebox-rtr.rule=Host(`homebox.${DOMAIN}`)"
+      - "traefik.http.routers.homebox-rtr.tls=true"
+      - "traefik.http.routers.homebox-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.homebox-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.homebox-rtr.service=homebox-svc"
+      - "traefik.http.services.homebox-svc.loadbalancer.server.port=7745"
 networks:
   proxy:
     driver: bridge

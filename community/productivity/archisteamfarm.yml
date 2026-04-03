@@ -17,6 +17,16 @@ services:
       - /opt/appdata/archisteamfarm/app/config:/app/config:rw
       - /opt/appdata/ASF/plugins:/app/plugins/customPlugins:rw
       - /opt/appdata/ASF/logs:/app/logs:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.archisteamfarm-rtr.entrypoints=https"
+      - "traefik.http.routers.archisteamfarm-rtr.rule=Host(`archisteamfarm.${DOMAIN}`)"
+      - "traefik.http.routers.archisteamfarm-rtr.tls=true"
+      - "traefik.http.routers.archisteamfarm-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.archisteamfarm-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.archisteamfarm-rtr.service=archisteamfarm-svc"
+      - "traefik.http.services.archisteamfarm-svc.loadbalancer.server.port=1242"
 networks:
   proxy:
     driver: bridge

@@ -24,6 +24,16 @@ services:
       - proxy
     volumes:
       - /opt/appdata/ethereum:/nethermind/data:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.nethermind-ethereum-rtr.entrypoints=https"
+      - "traefik.http.routers.nethermind-ethereum-rtr.rule=Host(`nethermind-ethereum.${DOMAIN}`)"
+      - "traefik.http.routers.nethermind-ethereum-rtr.tls=true"
+      - "traefik.http.routers.nethermind-ethereum-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.nethermind-ethereum-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.nethermind-ethereum-rtr.service=nethermind-ethereum-svc"
+      - "traefik.http.services.nethermind-ethereum-svc.loadbalancer.server.port=8545"
 networks:
   proxy:
     driver: bridge

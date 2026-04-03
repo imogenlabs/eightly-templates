@@ -16,6 +16,16 @@ services:
     volumes:
       - /opt/appdata/uptimekuma:/app/data:rw
       - /var/run/docker.sock:/var/run/docker.sock:ro
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.uptimekuma-rtr.entrypoints=https"
+      - "traefik.http.routers.uptimekuma-rtr.rule=Host(`uptimekuma.${DOMAIN}`)"
+      - "traefik.http.routers.uptimekuma-rtr.tls=true"
+      - "traefik.http.routers.uptimekuma-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.uptimekuma-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.uptimekuma-rtr.service=uptimekuma-svc"
+      - "traefik.http.services.uptimekuma-svc.loadbalancer.server.port=3001"
 networks:
   proxy:
     driver: bridge

@@ -15,6 +15,16 @@ services:
       - proxy
     volumes:
       - /opt/appdata/speaches/cache:/home/ubuntu/.cache/huggingface/hub:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.speaches-rtr.entrypoints=https"
+      - "traefik.http.routers.speaches-rtr.rule=Host(`speaches.${DOMAIN}`)"
+      - "traefik.http.routers.speaches-rtr.tls=true"
+      - "traefik.http.routers.speaches-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.speaches-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.speaches-rtr.service=speaches-svc"
+      - "traefik.http.services.speaches-svc.loadbalancer.server.port=8000"
 networks:
   proxy:
     driver: bridge

@@ -17,6 +17,16 @@ services:
       - proxy
     volumes:
       - /opt/appdata/rawtherapee/config:/config:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.rawtherapee-rtr.entrypoints=https"
+      - "traefik.http.routers.rawtherapee-rtr.rule=Host(`rawtherapee.${DOMAIN}`)"
+      - "traefik.http.routers.rawtherapee-rtr.tls=true"
+      - "traefik.http.routers.rawtherapee-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.rawtherapee-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.rawtherapee-rtr.service=rawtherapee-svc"
+      - "traefik.http.services.rawtherapee-svc.loadbalancer.server.port=3000"
 networks:
   proxy:
     driver: bridge

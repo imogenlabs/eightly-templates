@@ -15,6 +15,16 @@ services:
       - proxy
     volumes:
       - /opt/appdata/Immich/database/valkey:/data:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.immich-valkey-rtr.entrypoints=https"
+      - "traefik.http.routers.immich-valkey-rtr.rule=Host(`immich-valkey.${DOMAIN}`)"
+      - "traefik.http.routers.immich-valkey-rtr.tls=true"
+      - "traefik.http.routers.immich-valkey-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.immich-valkey-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.immich-valkey-rtr.service=immich-valkey-svc"
+      - "traefik.http.services.immich-valkey-svc.loadbalancer.server.port=6379"
 networks:
   proxy:
     driver: bridge

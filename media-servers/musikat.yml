@@ -30,6 +30,16 @@ services:
       - /opt/appdata/musikat/music:/music:rw
       - /opt/appdata/music_downloader/downloads:/app/downloads:rw
       - /opt/appdata/music_downloader/youtube_cookies.txt:/app/youtube_cookies.txt:ro
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.musikat-rtr.entrypoints=https"
+      - "traefik.http.routers.musikat-rtr.rule=Host(`musikat.${DOMAIN}`)"
+      - "traefik.http.routers.musikat-rtr.tls=true"
+      - "traefik.http.routers.musikat-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.musikat-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.musikat-rtr.service=musikat-svc"
+      - "traefik.http.services.musikat-svc.loadbalancer.server.port=8000"
 networks:
   proxy:
     driver: bridge

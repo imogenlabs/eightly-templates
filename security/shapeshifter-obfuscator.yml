@@ -16,6 +16,16 @@ services:
       - proxy
     volumes:
       - /opt/appdata/shapeshifter-obfuscator:/state:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.shapeshifter-obfuscator-rtr.entrypoints=https"
+      - "traefik.http.routers.shapeshifter-obfuscator-rtr.rule=Host(`shapeshifter-obfuscator.${DOMAIN}`)"
+      - "traefik.http.routers.shapeshifter-obfuscator-rtr.tls=true"
+      - "traefik.http.routers.shapeshifter-obfuscator-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.shapeshifter-obfuscator-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.shapeshifter-obfuscator-rtr.service=shapeshifter-obfuscator-svc"
+      - "traefik.http.services.shapeshifter-obfuscator-svc.loadbalancer.server.port=2222"
 networks:
   proxy:
     driver: bridge

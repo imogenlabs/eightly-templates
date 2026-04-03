@@ -12,3 +12,19 @@ services:
       - TZ=${TZ}
     volumes:
       - ${APPFOLDER}/ackee:/config
+    networks:
+      - proxy
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.ackee-rtr.entrypoints=https"
+      - "traefik.http.routers.ackee-rtr.rule=Host(`ackee.${DOMAIN}`)"
+      - "traefik.http.routers.ackee-rtr.tls=true"
+      - "traefik.http.routers.ackee-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.ackee-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.ackee-rtr.service=ackee-svc"
+      - "traefik.http.services.ackee-svc.loadbalancer.server.port=3000"
+networks:
+  proxy:
+    driver: bridge
+    external: true

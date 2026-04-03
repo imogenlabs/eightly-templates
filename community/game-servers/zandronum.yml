@@ -15,6 +15,16 @@ services:
       - proxy
     volumes:
       - /opt/appdata/zandronum/zandronum:/zandronum:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.zandronum-rtr.entrypoints=https"
+      - "traefik.http.routers.zandronum-rtr.rule=Host(`zandronum.${DOMAIN}`)"
+      - "traefik.http.routers.zandronum-rtr.tls=true"
+      - "traefik.http.routers.zandronum-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.zandronum-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.zandronum-rtr.service=zandronum-svc"
+      - "traefik.http.services.zandronum-svc.loadbalancer.server.port=10666"
 networks:
   proxy:
     driver: bridge

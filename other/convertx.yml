@@ -19,6 +19,16 @@ services:
       - proxy
     volumes:
       - /opt/appdata/convertx/data:/app/data:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.convertx-rtr.entrypoints=https"
+      - "traefik.http.routers.convertx-rtr.rule=Host(`convertx.${DOMAIN}`)"
+      - "traefik.http.routers.convertx-rtr.tls=true"
+      - "traefik.http.routers.convertx-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.convertx-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.convertx-rtr.service=convertx-svc"
+      - "traefik.http.services.convertx-svc.loadbalancer.server.port=3000"
 networks:
   proxy:
     driver: bridge

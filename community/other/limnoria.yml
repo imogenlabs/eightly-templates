@@ -16,6 +16,16 @@ services:
       - proxy
     volumes:
       - /opt/appdata/limnoria/config:/config:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.limnoria-rtr.entrypoints=https"
+      - "traefik.http.routers.limnoria-rtr.rule=Host(`limnoria.${DOMAIN}`)"
+      - "traefik.http.routers.limnoria-rtr.tls=true"
+      - "traefik.http.routers.limnoria-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.limnoria-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.limnoria-rtr.service=limnoria-svc"
+      - "traefik.http.services.limnoria-svc.loadbalancer.server.port=8080"
 networks:
   proxy:
     driver: bridge

@@ -16,6 +16,16 @@ services:
     volumes:
       - /opt/appdata/tasks-md/config:/config:rw
       - /opt/appdata/tasks-md/tasks:/tasks:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.tasks-md-rtr.entrypoints=https"
+      - "traefik.http.routers.tasks-md-rtr.rule=Host(`tasks-md.${DOMAIN}`)"
+      - "traefik.http.routers.tasks-md-rtr.tls=true"
+      - "traefik.http.routers.tasks-md-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.tasks-md-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.tasks-md-rtr.service=tasks-md-svc"
+      - "traefik.http.services.tasks-md-svc.loadbalancer.server.port=8080"
 networks:
   proxy:
     driver: bridge

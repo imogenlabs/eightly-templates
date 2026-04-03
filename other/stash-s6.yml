@@ -25,6 +25,16 @@ services:
       - /opt/appdata/stash-s6/root/.stash:/root/.stash:rw
       - /opt/appdata/stash-s6/config/.stash:/config/.stash:rw
       - /opt/appdata/stash-s6/config/certs:/config/certs:ro
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.stash-s6-rtr.entrypoints=https"
+      - "traefik.http.routers.stash-s6-rtr.rule=Host(`stash-s6.${DOMAIN}`)"
+      - "traefik.http.routers.stash-s6-rtr.tls=true"
+      - "traefik.http.routers.stash-s6-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.stash-s6-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.stash-s6-rtr.service=stash-s6-svc"
+      - "traefik.http.services.stash-s6-svc.loadbalancer.server.port=9999"
 networks:
   proxy:
     driver: bridge

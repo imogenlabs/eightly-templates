@@ -20,6 +20,16 @@ services:
     volumes:
       - /opt/appdata/frozenflame/serverdata/steamcmd:/serverdata/steamcmd:rw
       - /opt/appdata/frozenflame/serverdata/serverfiles:/serverdata/serverfiles:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.frozenflame-rtr.entrypoints=https"
+      - "traefik.http.routers.frozenflame-rtr.rule=Host(`frozenflame.${DOMAIN}`)"
+      - "traefik.http.routers.frozenflame-rtr.tls=true"
+      - "traefik.http.routers.frozenflame-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.frozenflame-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.frozenflame-rtr.service=frozenflame-svc"
+      - "traefik.http.services.frozenflame-svc.loadbalancer.server.port=7777"
 networks:
   proxy:
     driver: bridge

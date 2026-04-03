@@ -18,6 +18,16 @@ services:
       - proxy
     volumes:
       - /opt/appdata/plex_rewind/config:/app/config:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.plex-rewind-rtr.entrypoints=https"
+      - "traefik.http.routers.plex-rewind-rtr.rule=Host(`plex-rewind.${DOMAIN}`)"
+      - "traefik.http.routers.plex-rewind-rtr.tls=true"
+      - "traefik.http.routers.plex-rewind-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.plex-rewind-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.plex-rewind-rtr.service=plex-rewind-svc"
+      - "traefik.http.services.plex-rewind-svc.loadbalancer.server.port=8383"
 networks:
   proxy:
     driver: bridge

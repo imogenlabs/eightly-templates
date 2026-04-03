@@ -25,6 +25,16 @@ services:
       - /opt/appdata/flowise/root/.flowise/storage:/root/.flowise/storage:rw
       - /opt/appdata/flowise/root/.flowise/secrets:/root/.flowise/secrets:rw
       - /opt/appdata/flowise/root/.flowise/keys:/root/.flowise/keys:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.flowise-rtr.entrypoints=https"
+      - "traefik.http.routers.flowise-rtr.rule=Host(`flowise.${DOMAIN}`)"
+      - "traefik.http.routers.flowise-rtr.tls=true"
+      - "traefik.http.routers.flowise-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.flowise-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.flowise-rtr.service=flowise-svc"
+      - "traefik.http.services.flowise-svc.loadbalancer.server.port=3000"
 networks:
   proxy:
     driver: bridge

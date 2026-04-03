@@ -24,6 +24,16 @@ services:
       - proxy
     volumes:
       - /opt/appdata/nginx-proxy-manager:/config:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.nginxproxymanager-rtr.entrypoints=https"
+      - "traefik.http.routers.nginxproxymanager-rtr.rule=Host(`nginxproxymanager.${DOMAIN}`)"
+      - "traefik.http.routers.nginxproxymanager-rtr.tls=true"
+      - "traefik.http.routers.nginxproxymanager-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.nginxproxymanager-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.nginxproxymanager-rtr.service=nginxproxymanager-svc"
+      - "traefik.http.services.nginxproxymanager-svc.loadbalancer.server.port=8181"
 networks:
   proxy:
     driver: bridge

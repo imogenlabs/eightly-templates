@@ -16,6 +16,16 @@ services:
       - proxy
     volumes:
       - /opt/appdata/zerobyte/lib:/var/lib/zerobyte:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.zerobyte-rtr.entrypoints=https"
+      - "traefik.http.routers.zerobyte-rtr.rule=Host(`zerobyte.${DOMAIN}`)"
+      - "traefik.http.routers.zerobyte-rtr.tls=true"
+      - "traefik.http.routers.zerobyte-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.zerobyte-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.zerobyte-rtr.service=zerobyte-svc"
+      - "traefik.http.services.zerobyte-svc.loadbalancer.server.port=4096"
 networks:
   proxy:
     driver: bridge

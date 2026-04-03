@@ -20,6 +20,16 @@ services:
     volumes:
       - /opt/appdata/machinaris-greenbtc:/root/.chia:rw
       - /opt/appdata/machinaris-greenbtc-harvester/plots1:/plots1:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.machinaris-greenbtc-harvester-rtr.entrypoints=https"
+      - "traefik.http.routers.machinaris-greenbtc-harvester-rtr.rule=Host(`machinaris-greenbtc-harvester.${DOMAIN}`)"
+      - "traefik.http.routers.machinaris-greenbtc-harvester-rtr.tls=true"
+      - "traefik.http.routers.machinaris-greenbtc-harvester-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.machinaris-greenbtc-harvester-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.machinaris-greenbtc-harvester-rtr.service=machinaris-greenbtc-harvester-svc"
+      - "traefik.http.services.machinaris-greenbtc-harvester-svc.loadbalancer.server.port=8955"
 networks:
   proxy:
     driver: bridge

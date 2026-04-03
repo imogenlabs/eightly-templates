@@ -37,6 +37,16 @@ services:
     volumes:
       - /opt/appdata/xnview-mp:/config:rw
       - /mnt/user:/storage:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.xnviewmp-rtr.entrypoints=https"
+      - "traefik.http.routers.xnviewmp-rtr.rule=Host(`xnviewmp.${DOMAIN}`)"
+      - "traefik.http.routers.xnviewmp-rtr.tls=true"
+      - "traefik.http.routers.xnviewmp-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.xnviewmp-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.xnviewmp-rtr.service=xnviewmp-svc"
+      - "traefik.http.services.xnviewmp-svc.loadbalancer.server.port=5800"
 networks:
   proxy:
     driver: bridge

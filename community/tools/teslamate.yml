@@ -14,6 +14,16 @@ services:
       - 4000:4000/tcp
     networks:
       - proxy
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.teslamate-rtr.entrypoints=https"
+      - "traefik.http.routers.teslamate-rtr.rule=Host(`teslamate.${DOMAIN}`)"
+      - "traefik.http.routers.teslamate-rtr.tls=true"
+      - "traefik.http.routers.teslamate-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.teslamate-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.teslamate-rtr.service=teslamate-svc"
+      - "traefik.http.services.teslamate-svc.loadbalancer.server.port=4000"
 networks:
   proxy:
     driver: bridge

@@ -22,6 +22,16 @@ services:
       - /opt/appdata/mattermost/plugins/:/mattermost/plugins:rw
       - /opt/appdata/mattermost/client/plugins/:/mattermost/client/plugins:rw
       - /opt/appdata/mattermost/mattermost/bleve-indexes:/mattermost/bleve-indexes:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.mattermost-rtr.entrypoints=https"
+      - "traefik.http.routers.mattermost-rtr.rule=Host(`mattermost.${DOMAIN}`)"
+      - "traefik.http.routers.mattermost-rtr.tls=true"
+      - "traefik.http.routers.mattermost-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.mattermost-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.mattermost-rtr.service=mattermost-svc"
+      - "traefik.http.services.mattermost-svc.loadbalancer.server.port=8065"
 networks:
   proxy:
     driver: bridge

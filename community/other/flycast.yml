@@ -17,6 +17,16 @@ services:
       - proxy
     volumes:
       - /opt/appdata/flycast/config:/config:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.flycast-rtr.entrypoints=https"
+      - "traefik.http.routers.flycast-rtr.rule=Host(`flycast.${DOMAIN}`)"
+      - "traefik.http.routers.flycast-rtr.tls=true"
+      - "traefik.http.routers.flycast-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.flycast-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.flycast-rtr.service=flycast-svc"
+      - "traefik.http.services.flycast-svc.loadbalancer.server.port=3000"
 networks:
   proxy:
     driver: bridge

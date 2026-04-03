@@ -12,3 +12,19 @@ services:
       - TZ=${TZ}
     volumes:
       - ${APPFOLDER}/liquor-locker:/config
+    networks:
+      - proxy
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.liquor-locker-rtr.entrypoints=https"
+      - "traefik.http.routers.liquor-locker-rtr.rule=Host(`liquor-locker.${DOMAIN}`)"
+      - "traefik.http.routers.liquor-locker-rtr.tls=true"
+      - "traefik.http.routers.liquor-locker-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.liquor-locker-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.liquor-locker-rtr.service=liquor-locker-svc"
+      - "traefik.http.services.liquor-locker-svc.loadbalancer.server.port=8080"
+networks:
+  proxy:
+    driver: bridge
+    external: true

@@ -23,6 +23,16 @@ services:
       - proxy
     volumes:
       - /opt/appdata/APPNAME:/config:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.binhex-crafty-4-rtr.entrypoints=https"
+      - "traefik.http.routers.binhex-crafty-4-rtr.rule=Host(`binhex-crafty-4.${DOMAIN}`)"
+      - "traefik.http.routers.binhex-crafty-4-rtr.tls=true"
+      - "traefik.http.routers.binhex-crafty-4-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.binhex-crafty-4-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.binhex-crafty-4-rtr.service=binhex-crafty-4-svc"
+      - "traefik.http.services.binhex-crafty-4-svc.loadbalancer.server.port=8000"
 networks:
   proxy:
     driver: bridge

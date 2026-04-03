@@ -13,6 +13,16 @@ services:
       - 8000:8000/tcp
     networks:
       - proxy
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.welle-io-cli-rtr.entrypoints=https"
+      - "traefik.http.routers.welle-io-cli-rtr.rule=Host(`welle-io-cli.${DOMAIN}`)"
+      - "traefik.http.routers.welle-io-cli-rtr.tls=true"
+      - "traefik.http.routers.welle-io-cli-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.welle-io-cli-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.welle-io-cli-rtr.service=welle-io-cli-svc"
+      - "traefik.http.services.welle-io-cli-svc.loadbalancer.server.port=8000"
 networks:
   proxy:
     driver: bridge

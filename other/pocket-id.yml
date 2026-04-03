@@ -26,6 +26,16 @@ services:
       - proxy
     volumes:
       - /opt/appdata/pocket-id/data:/app/data:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.pocket-id-rtr.entrypoints=https"
+      - "traefik.http.routers.pocket-id-rtr.rule=Host(`pocket-id.${DOMAIN}`)"
+      - "traefik.http.routers.pocket-id-rtr.tls=true"
+      - "traefik.http.routers.pocket-id-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.pocket-id-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.pocket-id-rtr.service=pocket-id-svc"
+      - "traefik.http.services.pocket-id-svc.loadbalancer.server.port=1411"
 networks:
   proxy:
     driver: bridge

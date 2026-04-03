@@ -13,6 +13,16 @@ services:
       - 8080:8080/tcp
     networks:
       - proxy
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.imgproxy-rtr.entrypoints=https"
+      - "traefik.http.routers.imgproxy-rtr.rule=Host(`imgproxy.${DOMAIN}`)"
+      - "traefik.http.routers.imgproxy-rtr.tls=true"
+      - "traefik.http.routers.imgproxy-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.imgproxy-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.imgproxy-rtr.service=imgproxy-svc"
+      - "traefik.http.services.imgproxy-svc.loadbalancer.server.port=8080"
 networks:
   proxy:
     driver: bridge

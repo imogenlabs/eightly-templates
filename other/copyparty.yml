@@ -18,6 +18,16 @@ services:
     volumes:
       - /opt/appdata/copyparty/files:/w:rw
       - /opt/appdata/copyparty/config:/cfg:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.copyparty-rtr.entrypoints=https"
+      - "traefik.http.routers.copyparty-rtr.rule=Host(`copyparty.${DOMAIN}`)"
+      - "traefik.http.routers.copyparty-rtr.tls=true"
+      - "traefik.http.routers.copyparty-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.copyparty-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.copyparty-rtr.service=copyparty-svc"
+      - "traefik.http.services.copyparty-svc.loadbalancer.server.port=3923"
 networks:
   proxy:
     driver: bridge

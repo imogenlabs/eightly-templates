@@ -16,6 +16,16 @@ services:
       - proxy
     volumes:
       - /opt/appdata/cv-manager/data:/app/data:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.cv-manager-rtr.entrypoints=https"
+      - "traefik.http.routers.cv-manager-rtr.rule=Host(`cv-manager.${DOMAIN}`)"
+      - "traefik.http.routers.cv-manager-rtr.tls=true"
+      - "traefik.http.routers.cv-manager-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.cv-manager-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.cv-manager-rtr.service=cv-manager-svc"
+      - "traefik.http.services.cv-manager-svc.loadbalancer.server.port=3000"
 networks:
   proxy:
     driver: bridge

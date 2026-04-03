@@ -17,6 +17,16 @@ services:
       - /opt/appdata/sosse/var/lib/sosse:/var/lib/sosse:rw
       - /opt/appdata/sosse/config:/etc/sosse:rw
       - /opt/appdata/sosse/logs:/var/log/sosse:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.sosse-rtr.entrypoints=https"
+      - "traefik.http.routers.sosse-rtr.rule=Host(`sosse.${DOMAIN}`)"
+      - "traefik.http.routers.sosse-rtr.tls=true"
+      - "traefik.http.routers.sosse-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.sosse-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.sosse-rtr.service=sosse-svc"
+      - "traefik.http.services.sosse-svc.loadbalancer.server.port=80"
 networks:
   proxy:
     driver: bridge

@@ -18,6 +18,16 @@ services:
       - proxy
     volumes:
       - /opt/appdata/obs-ndi/home/headless/.config/obs-studio:/home/headless/.config/obs-studio:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.obs-ndi-rtr.entrypoints=https"
+      - "traefik.http.routers.obs-ndi-rtr.rule=Host(`obs-ndi.${DOMAIN}`)"
+      - "traefik.http.routers.obs-ndi-rtr.tls=true"
+      - "traefik.http.routers.obs-ndi-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.obs-ndi-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.obs-ndi-rtr.service=obs-ndi-svc"
+      - "traefik.http.services.obs-ndi-svc.loadbalancer.server.port=5901"
 networks:
   proxy:
     driver: bridge

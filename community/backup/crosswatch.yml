@@ -12,3 +12,19 @@ services:
       - TZ=${TZ}
     volumes:
       - ${APPFOLDER}/crosswatch:/config
+    networks:
+      - proxy
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.crosswatch-rtr.entrypoints=https"
+      - "traefik.http.routers.crosswatch-rtr.rule=Host(`crosswatch.${DOMAIN}`)"
+      - "traefik.http.routers.crosswatch-rtr.tls=true"
+      - "traefik.http.routers.crosswatch-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.crosswatch-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.crosswatch-rtr.service=crosswatch-svc"
+      - "traefik.http.services.crosswatch-svc.loadbalancer.server.port=8787"
+networks:
+  proxy:
+    driver: bridge
+    external: true

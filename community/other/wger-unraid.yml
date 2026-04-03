@@ -28,6 +28,16 @@ services:
     volumes:
       - /opt/appdata/wger-unraid/home/wger/media:/home/wger/media:rw
       - /opt/appdata/wger-unraid/home/wger/static:/home/wger/static:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.wger-unraid-rtr.entrypoints=https"
+      - "traefik.http.routers.wger-unraid-rtr.rule=Host(`wger-unraid.${DOMAIN}`)"
+      - "traefik.http.routers.wger-unraid-rtr.tls=true"
+      - "traefik.http.routers.wger-unraid-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.wger-unraid-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.wger-unraid-rtr.service=wger-unraid-svc"
+      - "traefik.http.services.wger-unraid-svc.loadbalancer.server.port=8000"
 networks:
   proxy:
     driver: bridge

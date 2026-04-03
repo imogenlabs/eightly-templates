@@ -19,6 +19,16 @@ services:
       - /mnt/cache/appdata/gitlab-ce/config:/etc/gitlab:rw
       - /mnt/cache/appdata/gitlab-ce/data:/var/opt/gitlab:rw
       - /mnt/cache/appdata/gitlab-ce/log:/var/log/gitlab:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.gitlab-ce-rtr.entrypoints=https"
+      - "traefik.http.routers.gitlab-ce-rtr.rule=Host(`gitlab-ce.${DOMAIN}`)"
+      - "traefik.http.routers.gitlab-ce-rtr.tls=true"
+      - "traefik.http.routers.gitlab-ce-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.gitlab-ce-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.gitlab-ce-rtr.service=gitlab-ce-svc"
+      - "traefik.http.services.gitlab-ce-svc.loadbalancer.server.port=9080"
 networks:
   proxy:
     driver: bridge

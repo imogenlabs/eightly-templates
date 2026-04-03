@@ -16,6 +16,16 @@ services:
     volumes:
       - /opt/appdata/lanraragi/home/koyomi/lanraragi/database:/home/koyomi/lanraragi/database:rw
       - /opt/appdata/lanraragi/home/koyomi/lanraragi/content:/home/koyomi/lanraragi/content:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.lanraragi-rtr.entrypoints=https"
+      - "traefik.http.routers.lanraragi-rtr.rule=Host(`lanraragi.${DOMAIN}`)"
+      - "traefik.http.routers.lanraragi-rtr.tls=true"
+      - "traefik.http.routers.lanraragi-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.lanraragi-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.lanraragi-rtr.service=lanraragi-svc"
+      - "traefik.http.services.lanraragi-svc.loadbalancer.server.port=3000"
 networks:
   proxy:
     driver: bridge

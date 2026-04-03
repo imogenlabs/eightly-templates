@@ -16,6 +16,16 @@ services:
       - proxy
     volumes:
       - /opt/appdata/theme-park/config:/config:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.theme-park-rtr.entrypoints=https"
+      - "traefik.http.routers.theme-park-rtr.rule=Host(`theme-park.${DOMAIN}`)"
+      - "traefik.http.routers.theme-park-rtr.tls=true"
+      - "traefik.http.routers.theme-park-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.theme-park-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.theme-park-rtr.service=theme-park-svc"
+      - "traefik.http.services.theme-park-svc.loadbalancer.server.port=80"
 networks:
   proxy:
     driver: bridge

@@ -13,6 +13,16 @@ services:
       - 17871:17871/tcp
     networks:
       - proxy
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.qbittorrent-exporter-rtr.entrypoints=https"
+      - "traefik.http.routers.qbittorrent-exporter-rtr.rule=Host(`qbittorrent-exporter.${DOMAIN}`)"
+      - "traefik.http.routers.qbittorrent-exporter-rtr.tls=true"
+      - "traefik.http.routers.qbittorrent-exporter-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.qbittorrent-exporter-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.qbittorrent-exporter-rtr.service=qbittorrent-exporter-svc"
+      - "traefik.http.services.qbittorrent-exporter-svc.loadbalancer.server.port=17871"
 networks:
   proxy:
     driver: bridge

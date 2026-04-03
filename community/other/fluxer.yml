@@ -14,3 +14,19 @@ services:
       - TZ=${TZ}
     volumes:
       - ${APPFOLDER}/fluxer:/config
+    networks:
+      - proxy
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.fluxer-rtr.entrypoints=https"
+      - "traefik.http.routers.fluxer-rtr.rule=Host(`fluxer.${DOMAIN}`)"
+      - "traefik.http.routers.fluxer-rtr.tls=true"
+      - "traefik.http.routers.fluxer-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.fluxer-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.fluxer-rtr.service=fluxer-svc"
+      - "traefik.http.services.fluxer-svc.loadbalancer.server.port=8080"
+networks:
+  proxy:
+    driver: bridge
+    external: true

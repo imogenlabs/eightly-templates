@@ -18,6 +18,16 @@ services:
       - proxy
     volumes:
       - /opt/appdata/plexiglassmountain/:/data:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.plexiglassmountain-rtr.entrypoints=https"
+      - "traefik.http.routers.plexiglassmountain-rtr.rule=Host(`plexiglassmountain.${DOMAIN}`)"
+      - "traefik.http.routers.plexiglassmountain-rtr.tls=true"
+      - "traefik.http.routers.plexiglassmountain-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.plexiglassmountain-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.plexiglassmountain-rtr.service=plexiglassmountain-svc"
+      - "traefik.http.services.plexiglassmountain-svc.loadbalancer.server.port=25565"
 networks:
   proxy:
     driver: bridge

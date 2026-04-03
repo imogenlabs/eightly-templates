@@ -16,6 +16,16 @@ services:
       - proxy
     volumes:
       - /opt/appdata/tasktrove:/app/data:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.tasktrove-rtr.entrypoints=https"
+      - "traefik.http.routers.tasktrove-rtr.rule=Host(`tasktrove.${DOMAIN}`)"
+      - "traefik.http.routers.tasktrove-rtr.tls=true"
+      - "traefik.http.routers.tasktrove-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.tasktrove-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.tasktrove-rtr.service=tasktrove-svc"
+      - "traefik.http.services.tasktrove-svc.loadbalancer.server.port=3000"
 networks:
   proxy:
     driver: bridge

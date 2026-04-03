@@ -17,6 +17,16 @@ services:
       - /opt/appdata/artillery/config:/config:rw
       - /opt/appdata/artillery/downloads:/downloads:rw
       - /opt/appdata/artillery/tasks:/tasks:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.artillery-rtr.entrypoints=https"
+      - "traefik.http.routers.artillery-rtr.rule=Host(`artillery.${DOMAIN}`)"
+      - "traefik.http.routers.artillery-rtr.tls=true"
+      - "traefik.http.routers.artillery-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.artillery-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.artillery-rtr.service=artillery-svc"
+      - "traefik.http.services.artillery-svc.loadbalancer.server.port=80"
 networks:
   proxy:
     driver: bridge

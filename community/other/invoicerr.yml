@@ -12,3 +12,19 @@ services:
       - TZ=${TZ}
     volumes:
       - ${APPFOLDER}/invoicerr:/config
+    networks:
+      - proxy
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.invoicerr-rtr.entrypoints=https"
+      - "traefik.http.routers.invoicerr-rtr.rule=Host(`invoicerr.${DOMAIN}`)"
+      - "traefik.http.routers.invoicerr-rtr.tls=true"
+      - "traefik.http.routers.invoicerr-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.invoicerr-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.invoicerr-rtr.service=invoicerr-svc"
+      - "traefik.http.services.invoicerr-svc.loadbalancer.server.port=80"
+networks:
+  proxy:
+    driver: bridge
+    external: true

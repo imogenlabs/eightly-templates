@@ -61,6 +61,16 @@ services:
       - proxy
     volumes:
       - /opt/appdata/wedding_share/uploads:/app/wwwroot/uploads:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.hoppscotch-rtr.entrypoints=https"
+      - "traefik.http.routers.hoppscotch-rtr.rule=Host(`hoppscotch.${DOMAIN}`)"
+      - "traefik.http.routers.hoppscotch-rtr.tls=true"
+      - "traefik.http.routers.hoppscotch-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.hoppscotch-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.hoppscotch-rtr.service=hoppscotch-svc"
+      - "traefik.http.services.hoppscotch-svc.loadbalancer.server.port=3100"
 networks:
   proxy:
     driver: bridge

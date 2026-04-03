@@ -17,6 +17,16 @@ services:
     volumes:
       - /opt/appdata/gpt4all/data:/data:rw
     privileged: true
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.gpt4all-rtr.entrypoints=https"
+      - "traefik.http.routers.gpt4all-rtr.rule=Host(`gpt4all.${DOMAIN}`)"
+      - "traefik.http.routers.gpt4all-rtr.tls=true"
+      - "traefik.http.routers.gpt4all-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.gpt4all-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.gpt4all-rtr.service=gpt4all-svc"
+      - "traefik.http.services.gpt4all-svc.loadbalancer.server.port=80"
 networks:
   proxy:
     driver: bridge

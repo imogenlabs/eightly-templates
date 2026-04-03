@@ -22,6 +22,16 @@ services:
       - /opt/appdata/backrest/data:/data:rw
       - /opt/appdata/backrest/repos:/repos:rw
       - /mnt/backup:/backup:ro
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.backrest-rtr.entrypoints=https"
+      - "traefik.http.routers.backrest-rtr.rule=Host(`backrest.${DOMAIN}`)"
+      - "traefik.http.routers.backrest-rtr.tls=true"
+      - "traefik.http.routers.backrest-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.backrest-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.backrest-rtr.service=backrest-svc"
+      - "traefik.http.services.backrest-svc.loadbalancer.server.port=9898"
 networks:
   proxy:
     driver: bridge

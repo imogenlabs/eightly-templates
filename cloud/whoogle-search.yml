@@ -15,6 +15,16 @@ services:
       - proxy
     volumes:
       - /opt/appdata/whoogle-search/config:/config:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.whoogle-search-rtr.entrypoints=https"
+      - "traefik.http.routers.whoogle-search-rtr.rule=Host(`whoogle-search.${DOMAIN}`)"
+      - "traefik.http.routers.whoogle-search-rtr.tls=true"
+      - "traefik.http.routers.whoogle-search-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.whoogle-search-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.whoogle-search-rtr.service=whoogle-search-svc"
+      - "traefik.http.services.whoogle-search-svc.loadbalancer.server.port=5000"
 networks:
   proxy:
     driver: bridge

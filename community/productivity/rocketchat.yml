@@ -15,6 +15,16 @@ services:
       - /opt/appdata/rocketchat/data:/data:rw
     networks:
       - proxy
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.rocketchat-rtr.entrypoints=https"
+      - "traefik.http.routers.rocketchat-rtr.rule=Host(`rocketchat.${DOMAIN}`)"
+      - "traefik.http.routers.rocketchat-rtr.tls=true"
+      - "traefik.http.routers.rocketchat-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.rocketchat-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.rocketchat-rtr.service=rocketchat-svc"
+      - "traefik.http.services.rocketchat-svc.loadbalancer.server.port=3000"
 networks:
   proxy:
     driver: bridge

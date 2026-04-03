@@ -12,3 +12,19 @@ services:
       - TZ=${TZ}
     volumes:
       - ${APPFOLDER}/poznote:/config
+    networks:
+      - proxy
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.poznote-rtr.entrypoints=https"
+      - "traefik.http.routers.poznote-rtr.rule=Host(`poznote.${DOMAIN}`)"
+      - "traefik.http.routers.poznote-rtr.tls=true"
+      - "traefik.http.routers.poznote-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.poznote-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.poznote-rtr.service=poznote-svc"
+      - "traefik.http.services.poznote-svc.loadbalancer.server.port=8045"
+networks:
+  proxy:
+    driver: bridge
+    external: true

@@ -17,6 +17,16 @@ services:
       - proxy
     volumes:
       - /opt/appdata/shotcut/config:/config:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.shotcut-rtr.entrypoints=https"
+      - "traefik.http.routers.shotcut-rtr.rule=Host(`shotcut.${DOMAIN}`)"
+      - "traefik.http.routers.shotcut-rtr.tls=true"
+      - "traefik.http.routers.shotcut-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.shotcut-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.shotcut-rtr.service=shotcut-svc"
+      - "traefik.http.services.shotcut-svc.loadbalancer.server.port=3000"
 networks:
   proxy:
     driver: bridge

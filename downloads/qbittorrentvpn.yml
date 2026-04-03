@@ -25,6 +25,16 @@ services:
       - /opt/appdata/qbittorrentvpn/downloads:/downloads:rw
       - /mnt/cache/appdata/qbittorrentvpn:/config:rw
     privileged: true
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.qbittorrentvpn-rtr.entrypoints=https"
+      - "traefik.http.routers.qbittorrentvpn-rtr.rule=Host(`qbittorrentvpn.${DOMAIN}`)"
+      - "traefik.http.routers.qbittorrentvpn-rtr.tls=true"
+      - "traefik.http.routers.qbittorrentvpn-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.qbittorrentvpn-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.qbittorrentvpn-rtr.service=qbittorrentvpn-svc"
+      - "traefik.http.services.qbittorrentvpn-svc.loadbalancer.server.port=8080"
 networks:
   proxy:
     driver: bridge

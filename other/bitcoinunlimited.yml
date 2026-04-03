@@ -18,6 +18,16 @@ services:
       - proxy
     volumes:
       - /opt/appdata/blockchain:/data:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.bitcoinunlimited-rtr.entrypoints=https"
+      - "traefik.http.routers.bitcoinunlimited-rtr.rule=Host(`bitcoinunlimited.${DOMAIN}`)"
+      - "traefik.http.routers.bitcoinunlimited-rtr.tls=true"
+      - "traefik.http.routers.bitcoinunlimited-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.bitcoinunlimited-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.bitcoinunlimited-rtr.service=bitcoinunlimited-svc"
+      - "traefik.http.services.bitcoinunlimited-svc.loadbalancer.server.port=8332"
 networks:
   proxy:
     driver: bridge

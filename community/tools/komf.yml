@@ -19,6 +19,16 @@ services:
       - /mnt/Media/books:/books:rw
       - /mnt/Media/books:/library:rw
       - /opt/appdata/komf:/config:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.komf-rtr.entrypoints=https"
+      - "traefik.http.routers.komf-rtr.rule=Host(`komf.${DOMAIN}`)"
+      - "traefik.http.routers.komf-rtr.tls=true"
+      - "traefik.http.routers.komf-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.komf-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.komf-rtr.service=komf-svc"
+      - "traefik.http.services.komf-svc.loadbalancer.server.port=8085"
 networks:
   proxy:
     driver: bridge

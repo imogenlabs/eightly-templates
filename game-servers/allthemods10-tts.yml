@@ -19,6 +19,16 @@ services:
       - proxy
     volumes:
       - /opt/appdata/allthemods10/:/data:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.allthemods10-tts-rtr.entrypoints=https"
+      - "traefik.http.routers.allthemods10-tts-rtr.rule=Host(`allthemods10-tts.${DOMAIN}`)"
+      - "traefik.http.routers.allthemods10-tts-rtr.tls=true"
+      - "traefik.http.routers.allthemods10-tts-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.allthemods10-tts-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.allthemods10-tts-rtr.service=allthemods10-tts-svc"
+      - "traefik.http.services.allthemods10-tts-svc.loadbalancer.server.port=25565"
 networks:
   proxy:
     driver: bridge

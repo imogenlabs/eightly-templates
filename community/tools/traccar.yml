@@ -19,6 +19,16 @@ services:
       - /opt/appdata/traccar/data:/opt/traccar/data:rw
       - /opt/appdata/traccar/logs:/opt/traccar/logs:rw
       - /opt/appdata/traccar/traccar.xml:/opt/traccar/conf/traccar.xml:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.traccar-rtr.entrypoints=https"
+      - "traefik.http.routers.traccar-rtr.rule=Host(`traccar.${DOMAIN}`)"
+      - "traefik.http.routers.traccar-rtr.tls=true"
+      - "traefik.http.routers.traccar-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.traccar-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.traccar-rtr.service=traccar-svc"
+      - "traefik.http.services.traccar-svc.loadbalancer.server.port=8082"
 networks:
   proxy:
     driver: bridge

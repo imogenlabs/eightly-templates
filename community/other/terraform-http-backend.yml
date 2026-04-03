@@ -13,6 +13,16 @@ services:
       - 8080:8080/tcp
     networks:
       - proxy
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.terraform-http-backend-rtr.entrypoints=https"
+      - "traefik.http.routers.terraform-http-backend-rtr.rule=Host(`terraform-http-backend.${DOMAIN}`)"
+      - "traefik.http.routers.terraform-http-backend-rtr.tls=true"
+      - "traefik.http.routers.terraform-http-backend-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.terraform-http-backend-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.terraform-http-backend-rtr.service=terraform-http-backend-svc"
+      - "traefik.http.services.terraform-http-backend-svc.loadbalancer.server.port=8080"
 networks:
   proxy:
     driver: bridge

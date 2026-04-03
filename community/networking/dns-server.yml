@@ -16,6 +16,16 @@ services:
       - proxy
     volumes:
       - /opt/appdata/technitium-dnsserver:/etc/dns/:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.dns-server-rtr.entrypoints=https"
+      - "traefik.http.routers.dns-server-rtr.rule=Host(`dns-server.${DOMAIN}`)"
+      - "traefik.http.routers.dns-server-rtr.tls=true"
+      - "traefik.http.routers.dns-server-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.dns-server-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.dns-server-rtr.service=dns-server-svc"
+      - "traefik.http.services.dns-server-svc.loadbalancer.server.port=5380"
 networks:
   proxy:
     driver: bridge

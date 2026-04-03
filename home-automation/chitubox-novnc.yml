@@ -17,6 +17,16 @@ services:
     volumes:
       - /opt/appdata/chitubox:/home/chitubox/:rw
       - /mnt/3D Printing/:/prints/:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.chitubox-novnc-rtr.entrypoints=https"
+      - "traefik.http.routers.chitubox-novnc-rtr.rule=Host(`chitubox-novnc.${DOMAIN}`)"
+      - "traefik.http.routers.chitubox-novnc-rtr.tls=true"
+      - "traefik.http.routers.chitubox-novnc-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.chitubox-novnc-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.chitubox-novnc-rtr.service=chitubox-novnc-svc"
+      - "traefik.http.services.chitubox-novnc-svc.loadbalancer.server.port=8080"
 networks:
   proxy:
     driver: bridge

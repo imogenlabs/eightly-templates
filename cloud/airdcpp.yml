@@ -22,6 +22,16 @@ services:
       - /opt/appdata/airdcpp/.airdcpp:/.airdcpp:rw
       - /opt/appdata/airdcpp/Downloads:/Downloads:rw
       - /opt/appdata/airdcpp/Share:/Share:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.airdcpp-rtr.entrypoints=https"
+      - "traefik.http.routers.airdcpp-rtr.rule=Host(`airdcpp.${DOMAIN}`)"
+      - "traefik.http.routers.airdcpp-rtr.tls=true"
+      - "traefik.http.routers.airdcpp-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.airdcpp-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.airdcpp-rtr.service=airdcpp-svc"
+      - "traefik.http.services.airdcpp-svc.loadbalancer.server.port=5600"
 networks:
   proxy:
     driver: bridge

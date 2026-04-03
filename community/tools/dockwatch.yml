@@ -17,6 +17,16 @@ services:
       - /opt/appdata/dockwatch/config:/config:rw
       - /var/run/docker.sock:/var/run/docker.sock:ro
     privileged: true
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.dockwatch-rtr.entrypoints=https"
+      - "traefik.http.routers.dockwatch-rtr.rule=Host(`dockwatch.${DOMAIN}`)"
+      - "traefik.http.routers.dockwatch-rtr.tls=true"
+      - "traefik.http.routers.dockwatch-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.dockwatch-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.dockwatch-rtr.service=dockwatch-svc"
+      - "traefik.http.services.dockwatch-svc.loadbalancer.server.port=80"
 networks:
   proxy:
     driver: bridge

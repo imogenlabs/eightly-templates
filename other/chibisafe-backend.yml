@@ -17,6 +17,16 @@ services:
       - /opt/appdata/chibisafe-server/database:/app/database:rw
       - /opt/appdata/chibisafe-server/uploads:/app/uploads:rw
       - /opt/appdata/chibisafe-server/logs:/app/logs:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.chibisafe-backend-rtr.entrypoints=https"
+      - "traefik.http.routers.chibisafe-backend-rtr.rule=Host(`chibisafe-backend.${DOMAIN}`)"
+      - "traefik.http.routers.chibisafe-backend-rtr.tls=true"
+      - "traefik.http.routers.chibisafe-backend-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.chibisafe-backend-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.chibisafe-backend-rtr.service=chibisafe-backend-svc"
+      - "traefik.http.services.chibisafe-backend-svc.loadbalancer.server.port=8000"
 networks:
   proxy:
     driver: bridge

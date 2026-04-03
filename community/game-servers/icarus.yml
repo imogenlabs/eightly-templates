@@ -17,6 +17,16 @@ services:
     volumes:
       - /opt/appdata/icarus/serverdata/steamcmd:/serverdata/steamcmd:rw
       - /opt/appdata/icarus/serverdata/serverfiles:/serverdata/serverfiles:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.icarus-rtr.entrypoints=https"
+      - "traefik.http.routers.icarus-rtr.rule=Host(`icarus.${DOMAIN}`)"
+      - "traefik.http.routers.icarus-rtr.tls=true"
+      - "traefik.http.routers.icarus-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.icarus-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.icarus-rtr.service=icarus-svc"
+      - "traefik.http.services.icarus-svc.loadbalancer.server.port=17777"
 networks:
   proxy:
     driver: bridge

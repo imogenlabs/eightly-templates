@@ -16,6 +16,16 @@ services:
     volumes:
       - /opt/appdata/threadfin/config:/home/threadfin/conf:rw
       - /opt/appdata/threadfin/temp:/tmp/threadfin:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.threadfin-rtr.entrypoints=https"
+      - "traefik.http.routers.threadfin-rtr.rule=Host(`threadfin.${DOMAIN}`)"
+      - "traefik.http.routers.threadfin-rtr.tls=true"
+      - "traefik.http.routers.threadfin-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.threadfin-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.threadfin-rtr.service=threadfin-svc"
+      - "traefik.http.services.threadfin-svc.loadbalancer.server.port=34400"
 networks:
   proxy:
     driver: bridge

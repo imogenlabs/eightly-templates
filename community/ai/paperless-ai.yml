@@ -15,6 +15,16 @@ services:
       - proxy
     volumes:
       - /opt/appdata/paperless-ai:/app/data:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.paperless-ai-rtr.entrypoints=https"
+      - "traefik.http.routers.paperless-ai-rtr.rule=Host(`paperless-ai.${DOMAIN}`)"
+      - "traefik.http.routers.paperless-ai-rtr.tls=true"
+      - "traefik.http.routers.paperless-ai-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.paperless-ai-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.paperless-ai-rtr.service=paperless-ai-svc"
+      - "traefik.http.services.paperless-ai-svc.loadbalancer.server.port=3000"
 networks:
   proxy:
     driver: bridge

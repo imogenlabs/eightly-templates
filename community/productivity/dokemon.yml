@@ -16,6 +16,16 @@ services:
     volumes:
       - /opt/appdata/dokemon/data:/data:rw
       - /opt/appdata/dokemon/var/run/docker.sock:/var/run/docker.sock:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.dokemon-rtr.entrypoints=https"
+      - "traefik.http.routers.dokemon-rtr.rule=Host(`dokemon.${DOMAIN}`)"
+      - "traefik.http.routers.dokemon-rtr.tls=true"
+      - "traefik.http.routers.dokemon-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.dokemon-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.dokemon-rtr.service=dokemon-svc"
+      - "traefik.http.services.dokemon-svc.loadbalancer.server.port=9090"
 networks:
   proxy:
     driver: bridge

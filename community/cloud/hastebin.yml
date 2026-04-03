@@ -15,6 +15,16 @@ services:
       - proxy
     volumes:
       - /opt/appdata/hastebin/app/data:/app/data:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.hastebin-rtr.entrypoints=https"
+      - "traefik.http.routers.hastebin-rtr.rule=Host(`hastebin.${DOMAIN}`)"
+      - "traefik.http.routers.hastebin-rtr.tls=true"
+      - "traefik.http.routers.hastebin-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.hastebin-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.hastebin-rtr.service=hastebin-svc"
+      - "traefik.http.services.hastebin-svc.loadbalancer.server.port=7777"
 networks:
   proxy:
     driver: bridge

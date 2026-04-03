@@ -15,6 +15,16 @@ services:
       - proxy
     volumes:
       - /opt/appdata/termix/data:/app/data:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.termix-rtr.entrypoints=https"
+      - "traefik.http.routers.termix-rtr.rule=Host(`termix.${DOMAIN}`)"
+      - "traefik.http.routers.termix-rtr.tls=true"
+      - "traefik.http.routers.termix-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.termix-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.termix-rtr.service=termix-svc"
+      - "traefik.http.services.termix-svc.loadbalancer.server.port=8080"
 networks:
   proxy:
     driver: bridge

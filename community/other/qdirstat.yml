@@ -18,6 +18,16 @@ services:
     volumes:
       - /opt/appdata/qdirstat/config:/config:rw
       - /opt/appdata/qdirstat/data:/data:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.qdirstat-rtr.entrypoints=https"
+      - "traefik.http.routers.qdirstat-rtr.rule=Host(`qdirstat.${DOMAIN}`)"
+      - "traefik.http.routers.qdirstat-rtr.tls=true"
+      - "traefik.http.routers.qdirstat-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.qdirstat-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.qdirstat-rtr.service=qdirstat-svc"
+      - "traefik.http.services.qdirstat-svc.loadbalancer.server.port=3000"
 networks:
   proxy:
     driver: bridge

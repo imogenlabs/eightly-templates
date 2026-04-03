@@ -18,6 +18,16 @@ services:
       - proxy
     volumes:
       - /opt/appdata/ftbone/:/data:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.ftb-one-rtr.entrypoints=https"
+      - "traefik.http.routers.ftb-one-rtr.rule=Host(`ftb-one.${DOMAIN}`)"
+      - "traefik.http.routers.ftb-one-rtr.tls=true"
+      - "traefik.http.routers.ftb-one-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.ftb-one-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.ftb-one-rtr.service=ftb-one-svc"
+      - "traefik.http.services.ftb-one-svc.loadbalancer.server.port=25565"
 networks:
   proxy:
     driver: bridge

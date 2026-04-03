@@ -17,6 +17,16 @@ services:
     volumes:
       - /opt/appdata/plauna/data:/data:rw
       - /opt/appdata/plauna/config:/config:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.plauna-rtr.entrypoints=https"
+      - "traefik.http.routers.plauna-rtr.rule=Host(`plauna.${DOMAIN}`)"
+      - "traefik.http.routers.plauna-rtr.tls=true"
+      - "traefik.http.routers.plauna-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.plauna-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.plauna-rtr.service=plauna-svc"
+      - "traefik.http.services.plauna-svc.loadbalancer.server.port=8080"
 networks:
   proxy:
     driver: bridge

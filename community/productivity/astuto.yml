@@ -12,3 +12,19 @@ services:
       - TZ=${TZ}
     volumes:
       - ${APPFOLDER}/astuto:/config
+    networks:
+      - proxy
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.astuto-rtr.entrypoints=https"
+      - "traefik.http.routers.astuto-rtr.rule=Host(`astuto.${DOMAIN}`)"
+      - "traefik.http.routers.astuto-rtr.tls=true"
+      - "traefik.http.routers.astuto-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.astuto-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.astuto-rtr.service=astuto-svc"
+      - "traefik.http.services.astuto-svc.loadbalancer.server.port=3000"
+networks:
+  proxy:
+    driver: bridge
+    external: true

@@ -15,6 +15,16 @@ services:
       - /opt/appdata/mirotalk/data:/data:rw
     networks:
       - proxy
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.mirotalk-rtr.entrypoints=https"
+      - "traefik.http.routers.mirotalk-rtr.rule=Host(`mirotalk.${DOMAIN}`)"
+      - "traefik.http.routers.mirotalk-rtr.tls=true"
+      - "traefik.http.routers.mirotalk-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.mirotalk-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.mirotalk-rtr.service=mirotalk-svc"
+      - "traefik.http.services.mirotalk-svc.loadbalancer.server.port=3000"
 networks:
   proxy:
     driver: bridge

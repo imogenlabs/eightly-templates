@@ -18,6 +18,16 @@ services:
     volumes:
       - /opt/appdata/adguard_home/workingdir:/opt/adguardhome/work:rw
       - /opt/appdata/adguard_home/config:/opt/adguardhome/conf:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.adguard-home-rtr.entrypoints=https"
+      - "traefik.http.routers.adguard-home-rtr.rule=Host(`adguard-home.${DOMAIN}`)"
+      - "traefik.http.routers.adguard-home-rtr.tls=true"
+      - "traefik.http.routers.adguard-home-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.adguard-home-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.adguard-home-rtr.service=adguard-home-svc"
+      - "traefik.http.services.adguard-home-svc.loadbalancer.server.port=3000"
 networks:
   proxy:
     driver: bridge

@@ -36,6 +36,16 @@ services:
       - proxy
     volumes:
       - /opt/appdata/keepassxc:/config:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.keepassxc-rtr.entrypoints=https"
+      - "traefik.http.routers.keepassxc-rtr.rule=Host(`keepassxc.${DOMAIN}`)"
+      - "traefik.http.routers.keepassxc-rtr.tls=true"
+      - "traefik.http.routers.keepassxc-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.keepassxc-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.keepassxc-rtr.service=keepassxc-svc"
+      - "traefik.http.services.keepassxc-svc.loadbalancer.server.port=5800"
 networks:
   proxy:
     driver: bridge

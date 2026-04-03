@@ -17,6 +17,16 @@ services:
       - proxy
     volumes:
       - /opt/appdata/pycharm/config:/config:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.pycharm-rtr.entrypoints=https"
+      - "traefik.http.routers.pycharm-rtr.rule=Host(`pycharm.${DOMAIN}`)"
+      - "traefik.http.routers.pycharm-rtr.tls=true"
+      - "traefik.http.routers.pycharm-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.pycharm-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.pycharm-rtr.service=pycharm-svc"
+      - "traefik.http.services.pycharm-svc.loadbalancer.server.port=3000"
 networks:
   proxy:
     driver: bridge

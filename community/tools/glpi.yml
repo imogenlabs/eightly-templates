@@ -14,3 +14,19 @@ services:
       - TZ=${TZ}
     volumes:
       - ${APPFOLDER}/glpi:/config
+    networks:
+      - proxy
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.glpi-rtr.entrypoints=https"
+      - "traefik.http.routers.glpi-rtr.rule=Host(`glpi.${DOMAIN}`)"
+      - "traefik.http.routers.glpi-rtr.tls=true"
+      - "traefik.http.routers.glpi-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.glpi-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.glpi-rtr.service=glpi-svc"
+      - "traefik.http.services.glpi-svc.loadbalancer.server.port=80"
+networks:
+  proxy:
+    driver: bridge
+    external: true

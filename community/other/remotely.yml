@@ -18,6 +18,16 @@ services:
       - proxy
     volumes:
       - /opt/appdata/remotely:/app/AppData:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.remotely-rtr.entrypoints=https"
+      - "traefik.http.routers.remotely-rtr.rule=Host(`remotely.${DOMAIN}`)"
+      - "traefik.http.routers.remotely-rtr.tls=true"
+      - "traefik.http.routers.remotely-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.remotely-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.remotely-rtr.service=remotely-svc"
+      - "traefik.http.services.remotely-svc.loadbalancer.server.port=5000"
 networks:
   proxy:
     driver: bridge
