@@ -3,7 +3,7 @@
   <img width="200" alt="homelabarr-octopus-v2b-transparent" src="https://github.com/user-attachments/assets/e9536780-6a43-46ad-8d31-0f3a231ad543" />
 </p>
 
-The largest open collection of deployable Docker Compose templates for self-hosted applications.
+The world's largest open collection of deployable Docker Compose templates for self-hosted applications.
 
 **3,400+ unique self-hosted apps** across 18 categories, backed by **6,100+ deployable Docker Compose YAMLs** (curated templates with Traefik/SSL support + community templates). Every template is a standard Docker Compose file that works anywhere Docker runs.
 
