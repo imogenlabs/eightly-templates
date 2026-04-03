@@ -3,9 +3,18 @@
   <img width="200" alt="homelabarr-octopus-v2b-transparent" src="https://github.com/user-attachments/assets/e9536780-6a43-46ad-8d31-0f3a231ad543" />
 </p>
 
+<p align="center">
+  <img src="https://img.shields.io/badge/templates-6%2C133-blue?style=flat-square" alt="Templates" />
+  <img src="https://img.shields.io/badge/unique_apps-3%2C476-green?style=flat-square" alt="Unique Apps" />
+  <img src="https://img.shields.io/badge/gold_tier-4%2C325-gold?style=flat-square" alt="Gold Tier" />
+  <img src="https://img.shields.io/badge/health_checks-4%2C449-brightgreen?style=flat-square" alt="Health Checks" />
+  <img src="https://img.shields.io/badge/traefik_ready-4%2C585-purple?style=flat-square" alt="Traefik Ready" />
+  <img src="https://img.shields.io/badge/categories-20-orange?style=flat-square" alt="Categories" />
+</p>
+
 The world's largest open collection of deployable Docker Compose templates for self-hosted applications.
 
-**3,400+ unique self-hosted apps** across 18 categories, backed by **6,100+ deployable Docker Compose YAMLs** (curated templates with Traefik/SSL support + community templates). Every template is a standard Docker Compose file that works anywhere Docker runs.
+**3,400+ unique self-hosted apps** across 20 categories, backed by **6,100+ deployable Docker Compose YAMLs** (curated templates with Traefik/SSL support + community templates). Every template is a standard Docker Compose file that works anywhere Docker runs.
 
 > For comparison: Umbrel has 301 apps. Runtipi has 273. All CasaOS stores combined have ~617. We have 3,400+.
 
@@ -18,6 +27,18 @@ docker compose -f ai/ollama.yml up -d
 ```
 
 Or use the [HomelabARR CE](https://github.com/smashingtags/homelabarr-ce) web dashboard to browse, search, and deploy with a single click.
+
+## Quality Tiers
+
+Every template is assigned a quality tier based on its deployment readiness:
+
+| Tier | Criteria | Deploy Modes |
+|------|----------|--------------|
+| **Gold** | Traefik labels + health check | Standard, Traefik, Authelia |
+| **Silver** | Traefik labels only | Standard, Traefik, Authelia (no health monitoring) |
+| **Bronze** | Basic template | Standard only |
+
+See [STATS.md](STATS.md) for detailed catalog statistics. See [examples/](examples/) for fully-commented gold reference templates.
 
 ## Categories
 
@@ -140,6 +161,15 @@ We accept new templates via PR. See [CONTRIBUTING.md](CONTRIBUTING.md) for detai
 - **Community apps**: Originally seeded from [Unraid Community Applications](https://github.com/Squidly271/AppFeed) and [selfh.st/apps](https://selfh.st/apps/), now maintained independently
 
 Docker images are provided by their respective authors. HomelabARR is not affiliated with or endorsed by Lime Technology (Unraid), selfh.st, or any image maintainer.
+
+## Links
+
+- [HomelabARR](https://homelabarr.com) — Deploy and manage self-hosted apps
+- [HomelabARR CE](https://github.com/smashingtags/homelabarr-ce) — The web dashboard that powers this catalog
+- [Imogen Labs](https://imogenlabs.com) — The team behind HomelabARR
+- [MJ Ashley](https://mjashley.com) — Blog, guides, and homelab content
+- [Discord](https://discord.gg/homelabarr) — Community support and discussion
+- [Docker Hub](https://hub.docker.com/u/smashingtags) — Official container images
 
 ## License
 
