@@ -6,9 +6,9 @@ services:
     image: opensearchproject/opensearch:2
     restart: unless-stopped
     environment:
-      - PGID=1000
-      - PUID=1000
-      - TZ=UTC
+      - PGID=${PGID:-1000}
+      - PUID=${PUID:-1000}
+      - TZ=${TZ:-UTC}
       - OPENSEARCH_JAVA_OPTS=-Xms1g -Xmx1g
       - bootstrap.memory_lock=true
       - discovery.type=single-node

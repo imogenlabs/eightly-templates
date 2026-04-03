@@ -8,7 +8,7 @@ services:
     environment:
       - PGID=100
       - PUID=99
-      - TZ=UTC
+      - TZ=${TZ:-UTC}
       - OPENVPN_PROVIDER=**None**|PIA|SURFSHARK|VYPRVPN|CUSTOM
       - OPENVPN_USERNAME=**None**
       - OPENVPN_PASSWORD=**None**
@@ -16,9 +16,9 @@ services:
       - OPENVPN_PROTOCOL=udp|tcp
       - PRIVOXY_ENABLED=false
       - NAME_SERVERS=1.1.1.1,1.0.0.1
-      - DEBUG=true|false
+      - DEBUG=true
       - OPENVPN_OPTIONS=--ping 10 --ping-restart 120
-      - XTEVE_DEBUG=0|1|2|3
+      - XTEVE_DEBUG=0|3
       - XTEVE_BRANCH=master|beta
       - XTEVE_PORT=34400
       - XTEVE_API=0|1

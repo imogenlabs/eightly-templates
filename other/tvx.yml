@@ -6,9 +6,9 @@ services:
     image: ghcr.io/dopeytree/tvx:latest
     restart: unless-stopped
     environment:
-      - PGID=1000
-      - PUID=1000
-      - TZ=UTC
+      - PGID=${PGID:-1000}
+      - PUID=${PUID:-1000}
+      - TZ=${TZ:-UTC}
       - VITE_M3U_URL=http://your-tunarr-ip-address:8000/api/channels.m3u
       - VITE_XMLTV_URL=http://your-tunarr-ip-address:8000/api/xmltv.xml
     ports:

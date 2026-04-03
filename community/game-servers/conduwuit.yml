@@ -6,14 +6,14 @@ services:
     image: girlbossceo/conduwuit:latest
     restart: unless-stopped
     environment:
-      - PGID=1000
-      - PUID=1000
-      - TZ=UTC
+      - PGID=${PGID:-1000}
+      - PUID=${PUID:-1000}
+      - TZ=${TZ:-UTC}
       - CONDUWUIT_SERVER_NAME=your.server.name
-      - CONDUWUIT_ALLOW_REGISTRATION=false|true
-      - CONDUWUIT_YES_I_AM_VERY_VERY_SURE_I_WANT_AN_OPEN_REGISTRATION_SERVER_PRONE_TO_ABUSE=false|true
-      - CONDUWUIT_ALLOW_FEDERATION=false|true
-      - CONDUWUIT_ALLOW_CHECK_FOR_UPDATES=false|true
+      - CONDUWUIT_ALLOW_REGISTRATION=false
+      - CONDUWUIT_YES_I_AM_VERY_VERY_SURE_I_WANT_AN_OPEN_REGISTRATION_SERVER_PRONE_TO_ABUSE=false
+      - CONDUWUIT_ALLOW_FEDERATION=false
+      - CONDUWUIT_ALLOW_CHECK_FOR_UPDATES=false
       - CONDUWUIT_TRUSTED_SERVERS=['matrix.org']
       - CONDUWUIT_DATABASE_PATH=/var/lib/conduwuit
       - CONDUWUIT_PORT=6167

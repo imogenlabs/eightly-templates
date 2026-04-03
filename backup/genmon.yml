@@ -6,8 +6,8 @@ services:
     image: m0ngr31/genmon
     restart: unless-stopped
     environment:
-      - PGID=1000
-      - PUID=1000
+      - PGID=${PGID:-1000}
+      - PUID=${PUID:-1000}
       - TZ=America/New_York
     ports:
       - 8000:8000/tcp

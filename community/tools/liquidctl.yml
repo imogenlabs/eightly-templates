@@ -6,9 +6,9 @@ services:
     image: avpnusr/liquidctl
     restart: unless-stopped
     environment:
-      - PGID=1000
-      - PUID=1000
-      - TZ=UTC
+      - PGID=${PGID:-1000}
+      - PUID=${PUID:-1000}
+      - TZ=${TZ:-UTC}
       - PUMPSPEED=20 50 30 75 35 85 40 100
       - FANSPEED=20 40 30 50 35 75 40 100
     networks:

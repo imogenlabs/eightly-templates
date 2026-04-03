@@ -6,14 +6,14 @@ services:
     image: galexjunk/emoncms:latest
     restart: unless-stopped
     environment:
-      - PGID=1000
-      - PUID=1000
-      - TZ=UTC
+      - PGID=${PGID:-1000}
+      - PUID=${PUID:-1000}
+      - TZ=${TZ:-UTC}
       - MYSQL_USER=emoncms
       - MQTT_HOST=localhost
       - MQTT_LOG_LEVEL=info|error|warn
       - REDIS_BUFFER=1|0
-      - EMONCMS_LOG_LEVEL=1|2|3
+      - EMONCMS_LOG_LEVEL=1
       - CRT_FILE=/etc/ssl/apache2/server.pem
       - KEY_FILE=/etc/ssl/apache2/server.key
       - CNAME=localhost

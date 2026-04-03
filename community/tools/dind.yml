@@ -6,8 +6,8 @@ services:
     image: ghcr.io/josh5/ubuntu-dind:latest
     restart: unless-stopped
     environment:
-      - PGID=1000
-      - PUID=1000
+      - PGID=${PGID:-1000}
+      - PUID=${PUID:-1000}
       - TZ=Etc/UTC
       - DOCKER_FORCE_INSECURE_TCP=false
       - NVIDIA_VISIBLE_DEVICES=all

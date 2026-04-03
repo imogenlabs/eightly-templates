@@ -6,9 +6,9 @@ services:
     image: ghcr.io/ad-on-is/odin:latest
     restart: unless-stopped
     environment:
-      - PGID=1000
-      - PUID=1000
-      - TZ=UTC
+      - PGID=${PGID:-1000}
+      - PUID=${PUID:-1000}
+      - TZ=${TZ:-UTC}
       - JACKETT_URL=http://jackett:9117
       - LOG_LEVEL=info|debug|warn|error
     ports:

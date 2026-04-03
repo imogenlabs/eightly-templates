@@ -6,13 +6,13 @@ services:
     image: reaper0x1/bitwarden-portal:latest
     restart: unless-stopped
     environment:
-      - PGID=1000
-      - PUID=1000
-      - TZ=UTC
+      - PGID=${PGID:-1000}
+      - PUID=${PUID:-1000}
+      - TZ=${TZ:-UTC}
       - CRON_SCHEDULE=0 0 * * *
       - SOURCE_SERVER=https://vault.bitwarden.com
       - DEST_SERVER=https://vault.bitwarden.com
-      - ENABLE_PRUNING=true|false
+      - ENABLE_PRUNING=true
       - RETENTION_DAYS=30
       - MIN_FILES=10
     networks:

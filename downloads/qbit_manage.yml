@@ -6,9 +6,9 @@ services:
     image: ghcr.io/stuffanthings/qbit_manage:latest
     restart: unless-stopped
     environment:
-      - PGID=1000
-      - PUID=1000
-      - TZ=UTC
+      - PGID=${PGID:-1000}
+      - PUID=${PUID:-1000}
+      - TZ=${TZ:-UTC}
       - QBT_CONFIG_DIR=/config
       - QBT_LOGFILE=qbit_manage.log
       - QBT_RUN=False|True

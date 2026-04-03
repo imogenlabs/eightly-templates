@@ -6,9 +6,9 @@ services:
     image: docccccc/soulbeet:master
     restart: unless-stopped
     environment:
-      - PGID=1000
-      - PUID=1000
-      - TZ=UTC
+      - PGID=${PGID:-1000}
+      - PUID=${PUID:-1000}
+      - TZ=${TZ:-UTC}
       - SLSKD_URL=http://IP_ADDRESS:5030
       - DOWNLOAD_PATH=/downloads
       - BEETS_CONFIG=/config/config.yaml

@@ -6,16 +6,16 @@ services:
     image: ghcr.io/pterodactyl/panel
     restart: unless-stopped
     environment:
-      - PGID=1000
-      - PUID=1000
-      - TZ=UTC
+      - PGID=${PGID:-1000}
+      - PUID=${PUID:-1000}
+      - TZ=${TZ:-UTC}
       - DB_PORT=3306
       - DB_DATABASE=pterodb
       - DB_USERNAME=PteroUser
       - DB_PASSWORD=changeme
       - APP_TIMEZONE=Europe/Paris
       - APP_URL=https://example.com
-      - PTERODACTYL_TELEMETRY_ENABLED=true|false
+      - PTERODACTYL_TELEMETRY_ENABLED=true
     ports:
       - 80:80/tcp
       - 443:443/tcp

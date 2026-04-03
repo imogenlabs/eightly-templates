@@ -6,9 +6,9 @@ services:
     image: markusmcnugen/crushftp:latest
     restart: unless-stopped
     environment:
-      - PGID=1000
-      - PUID=1000
-      - TZ=UTC
+      - PGID=${PGID:-1000}
+      - PUID=${PUID:-1000}
+      - TZ=${TZ:-UTC}
       - CRUSH_ADMIN_USER=crushadmin
       - CRUSH_ADMIN_PASSWORD=crushadmin
       - CRUSH_ADMIN_PROTOCOL=http

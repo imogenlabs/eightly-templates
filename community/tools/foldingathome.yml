@@ -6,9 +6,9 @@ services:
     image: mobiusnine/foldingathome
     restart: unless-stopped
     environment:
-      - PGID=1000
-      - PUID=1000
-      - TZ=UTC
+      - PGID=${PGID:-1000}
+      - PUID=${PUID:-1000}
+      - TZ=${TZ:-UTC}
     ports:
       - 36330:36330/tcp
       - 7396:7396/tcp

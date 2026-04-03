@@ -6,9 +6,9 @@ services:
     image: ghcr.io/hearchco/agent:latest
     restart: unless-stopped
     environment:
-      - PGID=1000
-      - PUID=1000
-      - TZ=UTC
+      - PGID=${PGID:-1000}
+      - PUID=${PUID:-1000}
+      - TZ=${TZ:-UTC}
       - HEARCHCO_SERVER_FRONTENDURLS=http://localhost:3000
       - HEARCHCO_SERVER_CACHE_REDIS_PORT=6379
       - HEARCHCO_SERVER_CACHE_TYPE=redis|dynamodb|none

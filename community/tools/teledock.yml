@@ -6,9 +6,9 @@ services:
     image: mrmarble/teledock
     restart: unless-stopped
     environment:
-      - PGID=1000
-      - PUID=1000
-      - TZ=UTC
+      - PGID=${PGID:-1000}
+      - PUID=${PUID:-1000}
+      - TZ=${TZ:-UTC}
       - TELEDOCK_TOKEN=123456:ABC-DEF1234ghIkl-zyx57W2v1u123ew11
       - TELEDOCK_SUPERADMINS=tg_userid
     networks:

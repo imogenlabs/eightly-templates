@@ -6,9 +6,9 @@ services:
     image: frooodle/s-pdf:latest
     restart: unless-stopped
     environment:
-      - PUID=1000
-      - PGID=1000
-      - TZ=UTC
+      - PUID=${PUID:-1000}
+      - PGID=${PGID:-1000}
+      - TZ=${TZ:-UTC}
     ports:
       - "8088:8080/tcp"
     volumes:

@@ -6,9 +6,9 @@ services:
     image: itschasa/speedrr:latest
     restart: unless-stopped
     environment:
-      - PGID=1000
-      - PUID=1000
-      - TZ=UTC
+      - PGID=${PGID:-1000}
+      - PUID=${PUID:-1000}
+      - TZ=${TZ:-UTC}
       - SPEEDRR_CONFIG=/data/config.yaml
       - SPEEDRR_LOG_LEVEL=20
       - SPEEDRR_LOG_FILE_LEVEL=30

@@ -6,9 +6,9 @@ services:
     image: cardanocommunity/cardano-node
     restart: unless-stopped
     environment:
-      - PGID=1000
-      - PUID=1000
-      - TZ=UTC
+      - PGID=${PGID:-1000}
+      - PUID=${PUID:-1000}
+      - TZ=${TZ:-UTC}
       - NETWORK=mainnet
       - MITHRIL_DOWNLOAD=Y
     ports:

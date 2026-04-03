@@ -6,10 +6,10 @@ services:
     image: lepresidente/nginx-proxy-manager:dev
     restart: unless-stopped
     environment:
-      - PGID=1000
-      - PUID=1000
-      - TZ=UTC
-      - DISABLE_IPV=false|true
+      - PGID=${PGID:-1000}
+      - PUID=${PUID:-1000}
+      - TZ=${TZ:-UTC}
+      - DISABLE_IPV=false
       - KEEP_APP_RUNNING=0|1
       - USER_ID=0
       - GROUP_ID=0

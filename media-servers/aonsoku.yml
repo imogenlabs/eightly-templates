@@ -6,13 +6,13 @@ services:
     image: ghcr.io/victoralvesf/aonsoku:latest
     restart: unless-stopped
     environment:
-      - PGID=1000
-      - PUID=1000
-      - TZ=UTC
-      - HIDE_SERVER=false|true
+      - PGID=${PGID:-1000}
+      - PUID=${PUID:-1000}
+      - TZ=${TZ:-UTC}
+      - HIDE_SERVER=false
       - APP_AUTH_TYPE=token|password
       - SERVER_TYPE=subsonic|navidrome|lms
-      - HIDE_RADIOS_SECTION=false|true
+      - HIDE_RADIOS_SECTION=false
       - PORT=8080
     ports:
       - 8080:8080/tcp

@@ -6,9 +6,9 @@ services:
     image: sonarqube
     restart: unless-stopped
     environment:
-      - PGID=1000
-      - PUID=1000
-      - TZ=UTC
+      - PGID=${PGID:-1000}
+      - PUID=${PUID:-1000}
+      - TZ=${TZ:-UTC}
       - SONAR_ES_BOOTSTRAP_CHECKS_DISABLE=true
     ports:
       - 9000:9000/tcp

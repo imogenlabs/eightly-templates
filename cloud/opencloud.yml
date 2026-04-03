@@ -6,11 +6,11 @@ services:
     image: opencloudeu/opencloud-rolling
     restart: unless-stopped
     environment:
-      - PGID=1000
-      - PUID=1000
-      - TZ=UTC
-      - OC_INSECURE=true|false
-      - PROXY_ENABLE_BASIC_AUTH=true|false
+      - PGID=${PGID:-1000}
+      - PUID=${PUID:-1000}
+      - TZ=${TZ:-UTC}
+      - OC_INSECURE=true
+      - PROXY_ENABLE_BASIC_AUTH=true
     ports:
       - 9200:9200/tcp
     networks:

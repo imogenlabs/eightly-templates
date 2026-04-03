@@ -6,9 +6,9 @@ services:
     image: spaceinvaderone/win98_inabox:latest
     restart: unless-stopped
     environment:
-      - PGID=1000
-      - PUID=1000
-      - TZ=UTC
+      - PGID=${PGID:-1000}
+      - PUID=${PUID:-1000}
+      - TZ=${TZ:-UTC}
       - vm_name=RetroNAS
       - TYPE=WIN98-KernelEX|WIN98-Normal
       - RUNTYPE=Fix-xml|Backup-then-Install

@@ -6,9 +6,9 @@ services:
     image: copyparty/ac:latest
     restart: unless-stopped
     environment:
-      - PGID=1000
-      - PUID=1000
-      - TZ=UTC
+      - PGID=${PGID:-1000}
+      - PUID=${PUID:-1000}
+      - TZ=${TZ:-UTC}
       - LD_PRELOAD=/usr/lib/libmimalloc-secure.so.NOPE|/usr/lib/libmimalloc-secure.so.2
       - PYTHONUNBUFFERED=1
     ports:

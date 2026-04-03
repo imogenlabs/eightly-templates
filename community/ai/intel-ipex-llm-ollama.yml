@@ -6,9 +6,9 @@ services:
     image: ghcr.io/justjoseorg/ollama-intel-gpu:main
     restart: unless-stopped
     environment:
-      - PGID=1000
-      - PUID=1000
-      - TZ=UTC
+      - PGID=${PGID:-1000}
+      - PUID=${PUID:-1000}
+      - TZ=${TZ:-UTC}
       - OLLAMA_HOST:=0.0.0.0
     ports:
       - 11434:11434/tcp

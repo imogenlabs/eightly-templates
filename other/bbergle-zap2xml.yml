@@ -6,9 +6,9 @@ services:
     image: spencerlandis/zap2xml
     restart: unless-stopped
     environment:
-      - PGID=1000
-      - PUID=1000
-      - TZ=UTC
+      - PGID=${PGID:-1000}
+      - PUID=${PUID:-1000}
+      - TZ=${TZ:-UTC}
       - XMLTV_FILENAME=xmltv.xml
       - SLEEPTIME=43200
     networks:

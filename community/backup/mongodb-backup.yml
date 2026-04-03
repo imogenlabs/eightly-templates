@@ -6,9 +6,9 @@ services:
     image: tiredofit/mongodb-backup:latest
     restart: unless-stopped
     environment:
-      - PUID=1000
-      - PGID=1000
-      - TZ=UTC
+      - PUID=${PUID:-1000}
+      - PGID=${PGID:-1000}
+      - TZ=${TZ:-UTC}
     volumes:
       - /opt/appdata/mongodb-backup/backup:/backup:rw
       - /opt/appdata/mongodb-backup/config:/config:rw

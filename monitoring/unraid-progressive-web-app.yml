@@ -6,9 +6,9 @@ services:
     image: ghcr.io/laurensguijt/unraid-pwa:latest
     restart: unless-stopped
     environment:
-      - PGID=1000
-      - PUID=1000
-      - TZ=UTC
+      - PGID=${PGID:-1000}
+      - PUID=${PUID:-1000}
+      - TZ=${TZ:-UTC}
       - UNRAID_BFF_ALLOW_SELF_SIGNED=true
       - UNRAID_BFF_TRUST_PROXY=false
       - UNRAID_BFF_ORIGIN=http://localhost:2442

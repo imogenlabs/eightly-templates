@@ -6,9 +6,9 @@ services:
     image: mikenye/readsb-protobuf
     restart: unless-stopped
     environment:
-      - PGID=1000
-      - PUID=1000
-      - TZ=UTC
+      - PGID=${PGID:-1000}
+      - PUID=${PUID:-1000}
+      - TZ=${TZ:-UTC}
       - READSB_DCFILTER=true
       - READSB_DEVICE_TYPE=rtlsdr
       - READSB_FIX=true

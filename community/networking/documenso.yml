@@ -6,9 +6,9 @@ services:
     image: ghcr.io/documenso/documenso:latest
     restart: unless-stopped
     environment:
-      - PGID=1000
-      - PUID=1000
-      - TZ=UTC
+      - PGID=${PGID:-1000}
+      - PUID=${PUID:-1000}
+      - TZ=${TZ:-UTC}
       - NEXT_PUBLIC_WEBAPP_URL=https://documenso.example.com
       - AUTH_TRUST_HOST=true
       - NEXT_PUBLIC_DISABLE_SIGNUP=true

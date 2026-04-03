@@ -6,9 +6,9 @@ services:
     image: greycubesgav/cryptomator-webdav
     restart: unless-stopped
     environment:
-      - PGID=1000
-      - PUID=1000
-      - TZ=UTC
+      - PGID=${PGID:-1000}
+      - PUID=${PUID:-1000}
+      - TZ=${TZ:-UTC}
       - CRYPTOMATOR_VAULT_PASS=strongpass
       - CRYPTOMATOR_UID=99
       - CRYPTOMATOR_GID=100

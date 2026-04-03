@@ -6,9 +6,9 @@ services:
     image: ghcr.io/starosdev/scrutiny:latest-omnibus
     restart: unless-stopped
     environment:
-      - PGID=1000
-      - PUID=1000
-      - TZ=UTC
+      - PGID=${PGID:-1000}
+      - PUID=${PUID:-1000}
+      - TZ=${TZ:-UTC}
       - COLLECTOR_CRON_SCHEDULE=0 0 * * *
       - COLLECTOR_RUN_STARTUP=false
       - SCRUTINY_WEB_MQTT_ENABLED=false

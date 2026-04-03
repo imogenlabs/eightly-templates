@@ -6,9 +6,9 @@ services:
     image: ghcr.io/paperless-ngx/paperless-ngx
     restart: unless-stopped
     environment:
-      - PGID=1000
-      - PUID=1000
-      - TZ=UTC
+      - PGID=${PGID:-1000}
+      - PUID=${PUID:-1000}
+      - TZ=${TZ:-UTC}
       - PAPERLESS_REDIS=redis://[REPLACE-WITH-IP]:6379
       - PAPERLESS_OCR_LANGUAGE=eng
       - PAPERLESS_FILENAME_FORMAT={{ created }}-{{ correspondent }}-{{ title }}

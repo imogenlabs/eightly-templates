@@ -6,19 +6,19 @@ services:
     image: ghcr.io/rishikanthc/scriberr:latest
     restart: unless-stopped
     environment:
-      - PGID=1000
-      - PUID=1000
-      - TZ=UTC
+      - PGID=${PGID:-1000}
+      - PUID=${PUID:-1000}
+      - TZ=${TZ:-UTC}
       - OPENAI_ENDPOINT=http://ollama:11434/v1
       - OPENAI_MODEL=llama3.2
       - OPENAI_ROLE=user
       - POCKETBASE_URL=http://localhost:3000
       - REDIS_HOST=127.0.0.1
       - REDIS_PORT=6379
-      - NVIDIA=false|true
+      - NVIDIA=false
       - CONCURRENCY=1
       - SCRIBO_FILES=/scriberr
-      - DEV_MODE=false|true
+      - DEV_MODE=false
     ports:
       - 3000:3000/tcp
       - 8080:8080/tcp

@@ -6,9 +6,9 @@ services:
     image: ghcr.io/fscorrupt/posterizarr:latest
     restart: unless-stopped
     environment:
-      - PGID=1000
-      - PUID=1000
-      - TZ=UTC
+      - PGID=${PGID:-1000}
+      - PUID=${PUID:-1000}
+      - TZ=${TZ:-UTC}
       - RUN_TIME=disabled
       - UMASK=002
       - TERM=xterm

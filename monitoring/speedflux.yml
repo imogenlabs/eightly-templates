@@ -6,9 +6,9 @@ services:
     image: ghcr.io/breadlysm/speedflux:latest
     restart: unless-stopped
     environment:
-      - PGID=1000
-      - PUID=1000
-      - TZ=UTC
+      - PGID=${PGID:-1000}
+      - PUID=${PUID:-1000}
+      - TZ=${TZ:-UTC}
       - INFLUX_DB_PORT=8086
       - SPEEDTEST_INTERVAL=150
       - INFLUX_DB_TAGS=isp, external_ip, server_id, server_name, server_location, speedtest_url

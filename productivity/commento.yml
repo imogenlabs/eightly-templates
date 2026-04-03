@@ -6,9 +6,9 @@ services:
     image: registry.gitlab.com/commento/commento
     restart: unless-stopped
     environment:
-      - PGID=1000
-      - PUID=1000
-      - TZ=UTC
+      - PGID=${PGID:-1000}
+      - PUID=${PUID:-1000}
+      - TZ=${TZ:-UTC}
       - COMMENTO_ORIGIN=https://commento.example.com
       - COMMENTO_POSTGRES=postgres://postgres:mysupersecurepassword@db:5432/commento?sslmode=disable
       - COMMENTO_SMTP_HOST=example.com

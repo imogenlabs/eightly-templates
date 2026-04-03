@@ -6,9 +6,9 @@ services:
     image: entree3000/qbithelparr:latest
     restart: unless-stopped
     environment:
-      - PGID=1000
-      - PUID=1000
-      - TZ=UTC
+      - PGID=${PGID:-1000}
+      - PUID=${PUID:-1000}
+      - TZ=${TZ:-UTC}
       - token=your_discord_bot_token
       - botChannel=your_discord_channel_id
       - QBIT_HOST=localhost

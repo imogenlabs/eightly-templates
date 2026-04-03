@@ -6,9 +6,9 @@ services:
     image: abadrdh/print-blockage-stopper
     restart: unless-stopped
     environment:
-      - PGID=1000
-      - PUID=1000
-      - TZ=UTC
+      - PGID=${PGID:-1000}
+      - PUID=${PUID:-1000}
+      - TZ=${TZ:-UTC}
       - SCHEDULE=0 10 */3 * *
       - PAPER_SIZE=A4
       - SKIP_HOURS=72

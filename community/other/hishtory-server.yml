@@ -8,7 +8,7 @@ services:
     environment:
       - PGID=100
       - PUID=99
-      - TZ=UTC
+      - TZ=${TZ:-UTC}
       - HISHTORY_POSTGRES_DB=postgresql://${HISHTORY_DB_USER}:${HISHTORY_DB_PASS}@hishtory-db:5432/hishtory?sslmode=disable
       - HISHTORY_SQLITE_DB=/config/hishtory.db
       - UMASK=022

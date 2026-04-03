@@ -6,9 +6,9 @@ services:
     image: qmcgaw/ddns-updater
     restart: unless-stopped
     environment:
-      - PGID=1000
-      - PUID=1000
-      - TZ=UTC
+      - PGID=${PGID:-1000}
+      - PUID=${PUID:-1000}
+      - TZ=${TZ:-UTC}
       - PUBLICIP_FETCHERS=all|http|dns
       - PUBLICIP_HTTP_PROVIDERS=all
       - PUBLICIPV4_HTTP_PROVIDERS=all

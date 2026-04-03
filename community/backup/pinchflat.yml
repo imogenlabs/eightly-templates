@@ -6,8 +6,8 @@ services:
     image: ghcr.io/kieraneglin/pinchflat:latest
     restart: unless-stopped
     environment:
-      - PGID=1000
-      - PUID=1000
+      - PGID=${PGID:-1000}
+      - PUID=${PUID:-1000}
       - TZ=America/New_York
       - UMASK=000
       - LOG_LEVEL=info

@@ -6,9 +6,9 @@ services:
     image: registry.gitlab.com/hydroqc/hydroqc2mqtt:latest
     restart: unless-stopped
     environment:
-      - PGID=1000
-      - PUID=1000
-      - TZ=UTC
+      - PGID=${PGID:-1000}
+      - PUID=${PUID:-1000}
+      - TZ=${TZ:-UTC}
       - MQTT_PORT=1883
       - HQ2M_CONTRACTS_0_SYNC_HOURLY_CONSUMPTION_ENABLED=true
       - HQ2M_CONTRACTS_0_RATE=D

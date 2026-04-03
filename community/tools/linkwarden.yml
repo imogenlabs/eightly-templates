@@ -6,9 +6,9 @@ services:
     image: ghcr.io/linkwarden/linkwarden
     restart: unless-stopped
     environment:
-      - PGID=1000
-      - PUID=1000
-      - TZ=UTC
+      - PGID=${PGID:-1000}
+      - PUID=${PUID:-1000}
+      - TZ=${TZ:-UTC}
       - NEXTAUTH_SECRET=very_sensitive_secret
       - NEXTAUTH_URL=http://localhost:3000/api/v1/auth
       - DATABASE_URL=postgresql://[USERNAME]:[PASSWORD]@localhost:[PORT]/[DATABASE]
@@ -16,10 +16,10 @@ services:
       - STORAGE_FOLDER=/data
       - AUTOSCROLL_TIMEOUT=30
       - RE_ARCHIVE_LIMIT=5
-      - NEXT_PUBLIC_DISABLE_REGISTRATION=false|true
-      - NEXT_PUBLIC_CREDENTIALS_ENABLED=true|false
-      - DISABLE_NEW_SSO_USERS=false|true
-      - NEXT_PUBLIC_EMAIL_PROVIDER=false|true
+      - NEXT_PUBLIC_DISABLE_REGISTRATION=false
+      - NEXT_PUBLIC_CREDENTIALS_ENABLED=true
+      - DISABLE_NEW_SSO_USERS=false
+      - NEXT_PUBLIC_EMAIL_PROVIDER=false
     ports:
       - 3000:3000/tcp
     networks:

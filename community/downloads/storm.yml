@@ -6,9 +6,9 @@ services:
     image: ghcr.io/relvacode/storm
     restart: unless-stopped
     environment:
-      - PGID=1000
-      - PUID=1000
-      - TZ=UTC
+      - PGID=${PGID:-1000}
+      - PUID=${PUID:-1000}
+      - TZ=${TZ:-UTC}
       - DELUGE_RPC_VERSION=v2|v1
     ports:
       - 8221:8221/tcp

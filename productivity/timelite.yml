@@ -6,9 +6,9 @@ services:
     image: pyguy/timelite
     restart: unless-stopped
     environment:
-      - PGID=1000
-      - PUID=1000
-      - TZ=UTC
+      - PGID=${PGID:-1000}
+      - PUID=${PUID:-1000}
+      - TZ=${TZ:-UTC}
       - NODE_VERSION=14.4.0
       - YARN_VERSION=1.22.4
     ports:

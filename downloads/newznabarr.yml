@@ -6,9 +6,9 @@ services:
     image: riffsphereha/newznabarr:latest
     restart: unless-stopped
     environment:
-      - PGID=1000
-      - PUID=1000
-      - TZ=UTC
+      - PGID=${PGID:-1000}
+      - PUID=${PUID:-1000}
+      - TZ=${TZ:-UTC}
       - FLASK_RUN_PORT=10000
       - CONFIG=/config
     ports:

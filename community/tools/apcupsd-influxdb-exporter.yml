@@ -6,9 +6,9 @@ services:
     image: atribe/apcupsd-influxdb-exporter
     restart: unless-stopped
     environment:
-      - PGID=1000
-      - PUID=1000
-      - TZ=UTC
+      - PGID=${PGID:-1000}
+      - PUID=${PUID:-1000}
+      - TZ=${TZ:-UTC}
       - HOSTNAME=unraid
       - INFLUXDB_HOST=localhost
       - APCUPSD_HOST=localhost

@@ -6,9 +6,9 @@ services:
     image: mozilla/syncserver:latest
     restart: unless-stopped
     environment:
-      - PGID=1000
-      - PUID=1000
-      - TZ=UTC
+      - PGID=${PGID:-1000}
+      - PUID=${PUID:-1000}
+      - TZ=${TZ:-UTC}
       - SYNCSERVER_PUBLIC_URL=http://URL:5000
       - SYNCSERVER_SECRET=KEY
       - SYNCSERVER_SQLURI=sqlite:////data/syncserver.db

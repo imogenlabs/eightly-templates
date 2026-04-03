@@ -8,10 +8,10 @@ services:
     environment:
       - PGID=100
       - PUID=099
-      - TZ=UTC
+      - TZ=${TZ:-UTC}
       - SERVER_TYPE=jellyfin|navidrome
-      - SERVER_LOCK=true|false
-      - ANALYTICS_DISABLED=true|false
+      - SERVER_LOCK=true
+      - ANALYTICS_DISABLED=true
     ports:
       - 9180:9180/tcp
     networks:

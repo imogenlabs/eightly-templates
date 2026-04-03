@@ -6,9 +6,9 @@ services:
     image: rcdailey/nextcloud-cronjob
     restart: unless-stopped
     environment:
-      - PGID=1000
-      - PUID=1000
-      - TZ=UTC
+      - PGID=${PGID:-1000}
+      - PUID=${PUID:-1000}
+      - TZ=${TZ:-UTC}
       - NEXTCLOUD_CONTAINER_NAME=Nextcloud-ffmpeg
       - NEXTCLOUD_CRON_MINUTE_INTERVAL=15
       - NEXTCLOUD_EXEC_USER=www-data

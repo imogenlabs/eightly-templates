@@ -6,9 +6,9 @@ services:
     image: ghcr.io/benjaminroberts01375/checkbag:latest
     restart: unless-stopped
     environment:
-      - PGID=1000
-      - PUID=1000
-      - TZ=UTC
+      - PGID=${PGID:-1000}
+      - PUID=${PUID:-1000}
+      - TZ=${TZ:-UTC}
       - CACHE_ID_LENGTH=15
       - SERVICE_ID_LENGTH=15
       - COLOR=blue

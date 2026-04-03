@@ -6,9 +6,9 @@ services:
     image: ghcr.io/valhalla/valhalla:latest
     restart: unless-stopped
     environment:
-      - PGID=1000
-      - PUID=1000
-      - TZ=UTC
+      - PGID=${PGID:-1000}
+      - PUID=${PUID:-1000}
+      - TZ=${TZ:-UTC}
       - tile_urls=https://download.geofabrik.de/europe/andorra-latest.osm.pbf
       - use_tiles_ignore_pbf=False|True
       - build_tar=True|Force|False

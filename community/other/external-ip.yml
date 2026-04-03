@@ -6,8 +6,8 @@ services:
     image: xavierh/external-ip
     restart: unless-stopped
     environment:
-      - PGID=1000
-      - PUID=1000
+      - PGID=${PGID:-1000}
+      - PUID=${PUID:-1000}
       - TZ=America/Chicago
       - DELAY=5m
     networks:

@@ -6,9 +6,9 @@ services:
     image: davefurrer/discordsoundboard
     restart: unless-stopped
     environment:
-      - PGID=1000
-      - PUID=1000
-      - TZ=UTC
+      - PGID=${PGID:-1000}
+      - PUID=${PUID:-1000}
+      - TZ=${TZ:-UTC}
       - discordclientid=replace_with_your_discord_client_id
       - discordclientsecret=replace_with_your_discord_secret
       - jwtsecret=your-secret-key-here-change-this-in-production

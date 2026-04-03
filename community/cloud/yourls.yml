@@ -6,9 +6,9 @@ services:
     image: yourls
     restart: unless-stopped
     environment:
-      - PGID=1000
-      - PUID=1000
-      - TZ=UTC
+      - PGID=${PGID:-1000}
+      - PUID=${PUID:-1000}
+      - TZ=${TZ:-UTC}
       - YOURLS_DB_HOST=yourdbhost:3306
       - YOURLS_SITE=https://yourdomainname.something
       - YOURLS_DB_NAME=yourls

@@ -6,8 +6,8 @@ services:
     image: devzwf/pihole-dot-doh:latest
     restart: unless-stopped
     environment:
-      - PGID=1000
-      - PUID=1000
+      - PGID=${PGID:-1000}
+      - PUID=${PUID:-1000}
       - TZ=Europe/London
       - FTLCONF_dns_upstreams=127.1.1.1#5153;127.2.2.2#5253
       - FTLCONF_webserver_api_password=password

@@ -6,9 +6,9 @@ services:
     image: docpht/docpht:latest
     restart: unless-stopped
     environment:
-      - PGID=1000
-      - PUID=1000
-      - TZ=UTC
+      - PGID=${PGID:-1000}
+      - PUID=${PUID:-1000}
+      - TZ=${TZ:-UTC}
       - 443=8443
     ports:
       - 8000:80/tcp

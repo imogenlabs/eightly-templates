@@ -6,9 +6,9 @@ services:
     image: misterbabou/gptwol
     restart: unless-stopped
     environment:
-      - PGID=1000
-      - PUID=1000
-      - TZ=UTC
+      - PGID=${PGID:-1000}
+      - PUID=${PUID:-1000}
+      - TZ=${TZ:-UTC}
       - PORT=5000
       - DISABLE_ADD_DEL=0|1
       - REFRESH_PING=30

@@ -6,9 +6,9 @@ services:
     image: wardpearce/materialious:latest
     restart: unless-stopped
     environment:
-      - PGID=1000
-      - PUID=1000
-      - TZ=UTC
+      - PGID=${PGID:-1000}
+      - PUID=${PUID:-1000}
+      - TZ=${TZ:-UTC}
       - VITE_DEFAULT_INVIDIOUS_INSTANCE=https://invidious.materialio.us
       - VITE_DEFAULT_DEARROW_INSTANCE=https://sponsor.ajay.app
       - VITE_DEFAULT_DEARROW_THUMBNAIL_INSTANCE=https://dearrow-thumb.ajay.app

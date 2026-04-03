@@ -6,9 +6,9 @@ services:
     image: ghcr.io/defguard/gateway:latest
     restart: unless-stopped
     environment:
-      - PGID=1000
-      - PUID=1000
-      - TZ=UTC
+      - PGID=${PGID:-1000}
+      - PUID=${PUID:-1000}
+      - TZ=${TZ:-UTC}
       - DEFGUARD_GRPC_URL=http://IP_ADDRESS:50055
       - DEFGUARD_STATS_PERIOD=60
       - RUST_LOG=info|debug

@@ -6,9 +6,9 @@ services:
     image: ghcr.io/starosdev/scrutiny:latest-collector-performance
     restart: unless-stopped
     environment:
-      - PGID=1000
-      - PUID=1000
-      - TZ=UTC
+      - PGID=${PGID:-1000}
+      - PUID=${PUID:-1000}
+      - TZ=${TZ:-UTC}
       - COLLECTOR_PERF_CRON_SCHEDULE=0 2 * * 0
       - COLLECTOR_PERF_RUN_STARTUP=false
       - COLLECTOR_PERF_PROFILE=quick

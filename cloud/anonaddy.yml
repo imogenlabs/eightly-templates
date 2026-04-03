@@ -6,9 +6,9 @@ services:
     image: anonaddy/anonaddy:latest
     restart: unless-stopped
     environment:
-      - PGID=1000
-      - PUID=1000
-      - TZ=UTC
+      - PGID=${PGID:-1000}
+      - PUID=${PUID:-1000}
+      - TZ=${TZ:-UTC}
       - APP_URL=http://localhost:8000/
       - DB_HOST=localhost
       - DB_PORT=3306
@@ -20,8 +20,8 @@ services:
       - MAIL_FROM_NAME=AnonAddy
       - MAIL_PORT=25
       - MAIL_ENCRYPTION=tls
-      - MAIL_VERIFY_PEER=true|false
-      - ANONADDY_ENABLE_REGISTRATION=true|false
+      - MAIL_VERIFY_PEER=true
+      - ANONADDY_ENABLE_REGISTRATION=true
       - ANONADDY_DNS_RESOLVER=127.0.0.1
       - ANONADDY_LIMIT=200
       - ANONADDY_BANDWIDTH_LIMIT=104857600
@@ -29,7 +29,7 @@ services:
       - ANONADDY_ADDITIONAL_USERNAME_LIMIT=10
       - APP_NAME=AnonAddy
       - APP_ENV=production
-      - APP_DEBUG=false|true
+      - APP_DEBUG=false
       - APP_LOG_LEVEL=debug
       - LOG_CHANNEL=stack
       - DB_CONNECTION=mysql

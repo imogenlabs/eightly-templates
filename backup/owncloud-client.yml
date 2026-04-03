@@ -6,9 +6,9 @@ services:
     image: dyonr/owncloud-client
     restart: unless-stopped
     environment:
-      - PGID=1000
-      - PUID=1000
-      - TZ=UTC
+      - PGID=${PGID:-1000}
+      - PUID=${PUID:-1000}
+      - TZ=${TZ:-UTC}
       - OC_URLPATH=/owncloud/
       - OC_FILEPATH=/
       - RUN_UID=99

@@ -6,15 +6,15 @@ services:
     image: kosdk/rtl-tcp:latest
     restart: unless-stopped
     environment:
-      - PGID=1000
-      - PUID=1000
-      - TZ=UTC
+      - PGID=${PGID:-1000}
+      - PUID=${PUID:-1000}
+      - TZ=${TZ:-UTC}
       - DEVICE=0
       - GAIN=0
       - LIST_BUFFERS=500
       - PPM_ERROR=0
       - SAMPLE_RATE=2048000
-      - BIAS_T=false|true
+      - BIAS_T=false
       - LISTEN_IP=1234
     ports:
       - 1234:1234/tcp

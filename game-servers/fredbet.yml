@@ -6,9 +6,9 @@ services:
     image: fred4jupiter/fredbet:latest
     restart: unless-stopped
     environment:
-      - PGID=1000
-      - PUID=1000
-      - TZ=UTC
+      - PGID=${PGID:-1000}
+      - PUID=${PUID:-1000}
+      - TZ=${TZ:-UTC}
       - SPRING_PROFILES_ACTIVE=postgres
       - SPRING_DATASOURCE_URL=jdbc:postgresql://postgres:5432/fredbetdb
       - SPRING_DATASOURCE_DRIVER_CLASS_NAME=org.postgresql.Driver

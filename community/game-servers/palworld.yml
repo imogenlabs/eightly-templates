@@ -6,11 +6,11 @@ services:
     image: ghcr.io/ich777/steamcmd:palworld
     restart: unless-stopped
     environment:
-      - PGID=1000
-      - PUID=1000
-      - TZ=UTC
-      - UPDATE_PUBLIC_IP=false|true
-      - BACKUP=false|true
+      - PGID=${PGID:-1000}
+      - PUID=${PUID:-1000}
+      - TZ=${TZ:-UTC}
+      - UPDATE_PUBLIC_IP=false
+      - BACKUP=false
     ports:
       - 8211:8211/udp
       - 25575:25575/tcp

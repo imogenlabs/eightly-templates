@@ -6,9 +6,9 @@ services:
     image: jcoker85/armareforger
     restart: unless-stopped
     environment:
-      - PGID=1000
-      - PUID=1000
-      - TZ=UTC
+      - PGID=${PGID:-1000}
+      - PUID=${PUID:-1000}
+      - TZ=${TZ:-UTC}
     ports:
       - 2001:2001/udp
       - 19999:19999/udp

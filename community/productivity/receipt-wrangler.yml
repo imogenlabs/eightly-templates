@@ -6,9 +6,9 @@ services:
     image: noah231515/receipt-wrangler:latest
     restart: unless-stopped
     environment:
-      - PGID=1000
-      - PUID=1000
-      - TZ=UTC
+      - PGID=${PGID:-1000}
+      - PUID=${PUID:-1000}
+      - TZ=${TZ:-UTC}
       - DB_PORT=0
     ports:
       - 80:80/tcp

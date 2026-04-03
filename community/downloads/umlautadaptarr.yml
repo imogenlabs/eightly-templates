@@ -6,13 +6,13 @@ services:
     image: pcjones/umlautadaptarr
     restart: unless-stopped
     environment:
-      - PGID=1000
-      - PUID=1000
-      - TZ=UTC
-      - SONARR__ENABLED=false|true
-      - RADARR__ENABLED=false|true
-      - READARR__ENABLED=false|true
-      - LIDARR__ENABLED=false|true
+      - PGID=${PGID:-1000}
+      - PUID=${PUID:-1000}
+      - TZ=${TZ:-UTC}
+      - SONARR__ENABLED=false
+      - RADARR__ENABLED=false
+      - READARR__ENABLED=false
+      - LIDARR__ENABLED=false
     ports:
       - 5005:5005/tcp
       - 5006:5006/tcp

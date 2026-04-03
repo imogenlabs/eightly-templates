@@ -6,10 +6,10 @@ services:
     image: ghcr.io/ich777/debian-mirror
     restart: unless-stopped
     environment:
-      - PGID=1000
-      - PUID=1000
-      - TZ=UTC
-      - FORCE_UPDATE=false|true
+      - PGID=${PGID:-1000}
+      - PUID=${PUID:-1000}
+      - TZ=${TZ:-UTC}
+      - FORCE_UPDATE=false
     ports:
       - 980:980/tcp
     networks:

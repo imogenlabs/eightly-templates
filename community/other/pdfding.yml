@@ -6,9 +6,9 @@ services:
     image: mrmn/pdfding:latest
     restart: unless-stopped
     environment:
-      - PGID=1000
-      - PUID=1000
-      - TZ=UTC
+      - PGID=${PGID:-1000}
+      - PUID=${PUID:-1000}
+      - TZ=${TZ:-UTC}
       - DEFAULT_THEME=dark|light
       - DEFAULT_THEME_COLOR=green|blue|red|pink|orange|gray
       - HOST_NAME=127.0.0.1

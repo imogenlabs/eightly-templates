@@ -6,9 +6,9 @@ services:
     image: netbirdio/netbird
     restart: unless-stopped
     environment:
-      - PGID=1000
-      - PUID=1000
-      - TZ=UTC
+      - PGID=${PGID:-1000}
+      - PUID=${PUID:-1000}
+      - TZ=${TZ:-UTC}
       - NB_MANAGEMENT_URL=https://api.netbird.io
       - NB_ADMIN_URL=https://app.netbird.io
     network_mode: host

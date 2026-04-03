@@ -6,9 +6,9 @@ services:
     image: ghcr.io/wez/govee2mqtt:latest
     restart: unless-stopped
     environment:
-      - PGID=1000
-      - PUID=1000
-      - TZ=UTC
+      - PGID=${PGID:-1000}
+      - PUID=${PUID:-1000}
+      - TZ=${TZ:-UTC}
       - GOVEE_MQTT_PORT=1883
       - GOVEE_TEMPERATURE_SCALE=C|F
       - RUST_LOG_STYLE=always

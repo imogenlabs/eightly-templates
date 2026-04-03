@@ -6,11 +6,11 @@ services:
     image: goniszewski/grimoire:latest
     restart: unless-stopped
     environment:
-      - PGID=1000
-      - PUID=1000
-      - TZ=UTC
-      - PUBLIC_HTTPS_ONLY=false|true
-      - PUBLIC_SIGNUP_DISABLED=false|true
+      - PGID=${PGID:-1000}
+      - PUID=${PUID:-1000}
+      - TZ=${TZ:-UTC}
+      - PUBLIC_HTTPS_ONLY=false
+      - PUBLIC_SIGNUP_DISABLED=false
     ports:
       - 5173:5173/tcp
     networks:

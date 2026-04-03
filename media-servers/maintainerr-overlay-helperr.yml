@@ -8,7 +8,7 @@ services:
     environment:
       - PGID=100
       - PUID=99
-      - TZ=UTC
+      - TZ=${TZ:-UTC}
       - PLEX_URL=http://plex:32400
       - MAINTAINERR_URL=http://maintainerr:6246
       - FONT_COLOR=#FFFFFF
@@ -20,12 +20,12 @@ services:
       - VERTICAL_OFFSET=3
       - HORIZONTAL_ALIGN=center|left|right
       - VERTICAL_ALIGN=top|middle|bottom
-      - RESET_OVERLAY=false|true
-      - REAPPLY_OVERLAY=true|false
+      - RESET_OVERLAY=false
+      - REAPPLY_OVERLAY=true
       - DATE_FORMAT=MMM d|d MMM
-      - ENABLE_DAY_SUFFIX=false|true
-      - USE_DAYS=true|false
-      - ENABLE_UPPERCASE=false|true
+      - ENABLE_DAY_SUFFIX=false
+      - USE_DAYS=true
+      - ENABLE_UPPERCASE=false
       - OVERLAY_TEXT=Leaving
       - TEXT_TODAY=Last chance to watch
       - TEXT_DAY=Gone tomorrow
@@ -34,7 +34,7 @@ services:
       - PROCESS_COLLECTIONS=Leaving Soon
       - LANGUAGE=en-US
       - CRON_SCHEDULE=0 */8 * * *
-      - RUN_ON_CREATION=true|false
+      - RUN_ON_CREATION=true
       - IMAGE_SAVE_PATH=/images
       - ORIGINAL_IMAGE_PATH=/images/originals
       - TEMP_IMAGE_PATH=/images/temp

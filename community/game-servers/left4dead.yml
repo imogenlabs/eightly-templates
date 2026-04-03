@@ -6,9 +6,9 @@ services:
     image: ghcr.io/ich777/steamcmd:l4d
     restart: unless-stopped
     environment:
-      - PGID=1000
-      - PUID=1000
-      - TZ=UTC
+      - PGID=${PGID:-1000}
+      - PUID=${PUID:-1000}
+      - TZ=${TZ:-UTC}
     ports:
       - 27015:27015/udp
       - 27015:27015/tcp

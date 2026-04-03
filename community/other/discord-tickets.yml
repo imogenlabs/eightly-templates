@@ -6,9 +6,9 @@ services:
     image: eartharoid/discord-tickets
     restart: unless-stopped
     environment:
-      - PGID=1000
-      - PUID=1000
-      - TZ=UTC
+      - PGID=${PGID:-1000}
+      - PUID=${PUID:-1000}
+      - TZ=${TZ:-UTC}
       - HTTP_TRUST_PROXY=false
       - SUPER=319467558166069248
       - DB_PROVIDER=mysql

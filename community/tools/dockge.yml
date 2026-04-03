@@ -6,9 +6,9 @@ services:
     image: louislam/dockge:1
     restart: unless-stopped
     environment:
-      - PGID=1000
-      - PUID=1000
-      - TZ=UTC
+      - PGID=${PGID:-1000}
+      - PUID=${PUID:-1000}
+      - TZ=${TZ:-UTC}
       - DOCKGE_STACKS_DIR=/mnt/user/appdata/dockge/stacks
     ports:
       - 5001:5001/tcp

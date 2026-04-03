@@ -6,9 +6,9 @@ services:
     image: elasticsearch:6.6.2
     restart: unless-stopped
     environment:
-      - PGID=1000
-      - PUID=1000
-      - TZ=UTC
+      - PGID=${PGID:-1000}
+      - PUID=${PUID:-1000}
+      - TZ=${TZ:-UTC}
       - discovery.type=single-node
     ports:
       - 9200:9200/tcp

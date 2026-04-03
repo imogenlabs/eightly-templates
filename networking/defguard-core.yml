@@ -6,9 +6,9 @@ services:
     image: ghcr.io/defguard/defguard:latest
     restart: unless-stopped
     environment:
-      - PGID=1000
-      - PUID=1000
-      - TZ=UTC
+      - PGID=${PGID:-1000}
+      - PUID=${PUID:-1000}
+      - TZ=${TZ:-UTC}
       - DEFGUARD_DB_PORT=5432
       - DEFGUARD_DB_NAME=defguard
       - DEFGUARD_URL=http://localhost:8000
@@ -20,7 +20,7 @@ services:
       - DEFGUARD_LDAP_BIND_PASSWORD=user
       - DEFGUARD_LDAP_USER_SEARCH_BASE=ou=users,dc=example,dc=org
       - DEFGUARD_LDAP_GROUP_SEARCH_BASE=ou=groups,dc=example,dc=org
-      - DEFGUARD_COOKIE_INSECURE=false|true
+      - DEFGUARD_COOKIE_INSECURE=false
       - RUST_BACKTRACE=1
       - DEFGUARD_LOG_LEVEL=info|debug
     ports:

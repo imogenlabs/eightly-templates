@@ -6,9 +6,9 @@ services:
     image: 11notes/adguard:0.107.65-unraid
     restart: unless-stopped
     environment:
-      - PGID=1000
-      - PUID=1000
-      - TZ=UTC
+      - PGID=${PGID:-1000}
+      - PUID=${PUID:-1000}
+      - TZ=${TZ:-UTC}
     ports:
       - 53:53/tcp
       - 53:53/udp

@@ -6,9 +6,9 @@ services:
     image: jwillmer/nut-influxdbv2
     restart: unless-stopped
     environment:
-      - PGID=1000
-      - PUID=1000
-      - TZ=UTC
+      - PGID=${PGID:-1000}
+      - PUID=${PUID:-1000}
+      - TZ=${TZ:-UTC}
       - INFLUXDB2_HOST=localhost
       - INFLUXDB2_PORT=8086
       - INFLUXDB2_ORG=Home

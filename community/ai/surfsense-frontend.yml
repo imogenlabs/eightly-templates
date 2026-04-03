@@ -6,9 +6,9 @@ services:
     image: ghcr.io/modsetter/surfsense_ui:latest
     restart: unless-stopped
     environment:
-      - PGID=1000
-      - PUID=1000
-      - TZ=UTC
+      - PGID=${PGID:-1000}
+      - PUID=${PUID:-1000}
+      - TZ=${TZ:-UTC}
       - NEXT_PUBLIC_API_URL=http://MY_IP_ADDRESS:3001
       - NEXT_PUBLIC_FASTAPI_BACKEND_URL=http://MY_IP_ADDRESS:3001
       - NEXT_PUBLIC_FASTAPI_BACKEND_AUTH_TYPE=LOCAL|GOOGLE

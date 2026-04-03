@@ -6,9 +6,9 @@ services:
     image: ghcr.io/ich777/steamcmd:insurgencysandstorm
     restart: unless-stopped
     environment:
-      - PGID=1000
-      - PUID=1000
-      - TZ=UTC
+      - PGID=${PGID:-1000}
+      - PUID=${PUID:-1000}
+      - TZ=${TZ:-UTC}
     ports:
       - 27102:27102/udp
       - 27131:27131/udp

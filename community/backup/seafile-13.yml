@@ -6,9 +6,9 @@ services:
     image: seafileltd/seafile-mc:13.0-latest
     restart: unless-stopped
     environment:
-      - PGID=1000
-      - PUID=1000
-      - TZ=UTC
+      - PGID=${PGID:-1000}
+      - PUID=${PUID:-1000}
+      - TZ=${TZ:-UTC}
       - SEAFILE_MYSQL_DB_SEAFILE_DB_NAME=The database name of seafile
     ports:
       - 80:80/tcp

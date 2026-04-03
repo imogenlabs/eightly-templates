@@ -6,9 +6,9 @@ services:
     image: riftbit/serviio
     restart: unless-stopped
     environment:
-      - PGID=1000
-      - PUID=1000
-      - TZ=UTC
+      - PGID=${PGID:-1000}
+      - PUID=${PUID:-1000}
+      - TZ=${TZ:-UTC}
     ports:
       - 23423:23423/tcp
       - 1900:1900/tcp

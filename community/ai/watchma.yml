@@ -6,12 +6,12 @@ services:
     image: jsonbateman/watchma:latest
     restart: unless-stopped
     environment:
-      - PGID=1000
-      - PUID=1000
-      - TZ=UTC
+      - PGID=${PGID:-1000}
+      - PUID=${PUID:-1000}
+      - TZ=${TZ:-UTC}
       - JELLYFIN_BASE_URL=http://IP_ADDRESS:8096
       - LOG_LEVEL=WARN|INFO|DEBUG|ERROR
-      - IS_DEV=false|true
+      - IS_DEV=false
       - PORT=58008
     ports:
       - 58008:58008/tcp

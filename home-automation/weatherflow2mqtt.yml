@@ -6,9 +6,9 @@ services:
     image: briis/weatherflow2mqtt
     restart: unless-stopped
     environment:
-      - PGID=1000
-      - PUID=1000
-      - TZ=UTC
+      - PGID=${PGID:-1000}
+      - PUID=${PUID:-1000}
+      - TZ=${TZ:-UTC}
       - TEMPEST_DEVICE=True
       - MQTT_HOST=[IP]
       - MQTT_PORT=1883

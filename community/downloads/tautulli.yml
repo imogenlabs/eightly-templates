@@ -8,16 +8,16 @@ services:
     environment:
       - PGID=100
       - PUID=99
-      - TZ=UTC
-      - PRIVOXY_ENABLED=false|true
-      - UNBOUND_ENABLED=false|true
-      - VPN_ENABLED=false|true
+      - TZ=${TZ:-UTC}
+      - PRIVOXY_ENABLED=false
+      - UNBOUND_ENABLED=false
+      - VPN_ENABLED=false
       - VPN_CONF=wg0
       - VPN_PROVIDER=generic|proton|pia
-      - VPN_LAN_LEAK_ENABLED=false|true
+      - VPN_LAN_LEAK_ENABLED=false
       - VPN_AUTO_PORT_FORWARD=false
-      - VPN_HEALTHCHECK_ENABLED=false|true
-      - VPN_PIA_PORT_FORWARD_PERSIST=false|true
+      - VPN_HEALTHCHECK_ENABLED=false
+      - VPN_PIA_PORT_FORWARD_PERSIST=false
       - UMASK=002
     ports:
       - 8181:8181/tcp

@@ -6,9 +6,9 @@ services:
     image: kong/kong-gateway:latest
     restart: unless-stopped
     environment:
-      - PGID=1000
-      - PUID=1000
-      - TZ=UTC
+      - PGID=${PGID:-1000}
+      - PUID=${PUID:-1000}
+      - TZ=${TZ:-UTC}
       - KONG_ADMIN_GUI_URL=http://IP_ADDRESS:28002
       - KONG_DECLARATIVE_CONFIG=/kong/declarative/config.yml
       - KONG_DATABASE=off

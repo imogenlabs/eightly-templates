@@ -7,8 +7,8 @@ services:
     restart: unless-stopped
     environment:
       - PGID=281
-      - PUID=1000
-      - TZ=UTC
+      - PUID=${PUID:-1000}
+      - TZ=${TZ:-UTC}
       - DO_NOT_TRACK=0
     network_mode: host
     volumes:

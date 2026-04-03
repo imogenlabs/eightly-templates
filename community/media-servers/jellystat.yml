@@ -6,15 +6,15 @@ services:
     image: cyfershepard/jellystat:latest
     restart: unless-stopped
     environment:
-      - PGID=1000
-      - PUID=1000
-      - TZ=UTC
+      - PGID=${PGID:-1000}
+      - PUID=${PUID:-1000}
+      - TZ=${TZ:-UTC}
       - POSTGRES_PORT=5432
       - MINIMUM_SECONDS_TO_INCLUDE_PLAYBACK=1
-      - IS_EMBY_API=false|true
+      - IS_EMBY_API=false
       - JS_LISTEN_IP=0.0.0.0
       - JS_BASE_URL=/
-      - REJECT_SELF_SIGNED_CERTIFICATES=true|false
+      - REJECT_SELF_SIGNED_CERTIFICATES=true
     ports:
       - 3000:3000/tcp
     networks:

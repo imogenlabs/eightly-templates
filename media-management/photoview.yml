@@ -6,9 +6,9 @@ services:
     image: viktorstrate/photoview
     restart: unless-stopped
     environment:
-      - PGID=1000
-      - PUID=1000
-      - TZ=UTC
+      - PGID=${PGID:-1000}
+      - PUID=${PUID:-1000}
+      - TZ=${TZ:-UTC}
       - PHOTOVIEW_MYSQL_URL=uiser:pass@tcp(IP:PORT)/database
       - PHOTOVIEW_PUBLIC_ENDPOINT=https://photos.domain.com/
       - PHOTOVIEW_MEDIA_CACHE=/app/cache

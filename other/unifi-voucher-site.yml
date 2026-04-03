@@ -6,32 +6,32 @@ services:
     image: glenndehaan/unifi-voucher-site:latest
     restart: unless-stopped
     environment:
-      - PGID=1000
-      - PUID=1000
-      - TZ=UTC
+      - PGID=${PGID:-1000}
+      - PUID=${PUID:-1000}
+      - TZ=${TZ:-UTC}
       - UNIFI_PORT=443
       - UNIFI_SITE_ID=default
-      - AUTH_INTERNAL_ENABLED=true|false
-      - AUTH_OIDC_ENABLED=false|true
-      - PIN_OIDC_USER_TO_OWN_DOMAIN=false|true
+      - AUTH_INTERNAL_ENABLED=true
+      - AUTH_OIDC_ENABLED=false
+      - PIN_OIDC_USER_TO_OWN_DOMAIN=false
       - VOUCHER_TYPES=480,1,,,;
-      - VOUCHER_CUSTOM=false|true
+      - VOUCHER_CUSTOM=false
       - SMTP_PORT=587
-      - SMTP_SECURE=false|true
-      - KIOSK_ENABLED=false|true
+      - SMTP_SECURE=false
+      - KIOSK_ENABLED=false
       - KIOSK_VOUCHER_TYPES=480,1,,,;
-      - KIOSK_NAME_REQUIRED=false|true
+      - KIOSK_NAME_REQUIRED=false
       - KIOSK_TIMEOUT=60
-      - KIOSK_HOMEPAGE=false|true
-      - KIOSK_EMAIL=false|true
-      - TASK_CLEANUP_EXPIRED=false|true
-      - TASK_CLEANUP_UNUSED=false|true
+      - KIOSK_HOMEPAGE=false
+      - KIOSK_EMAIL=false
+      - TASK_CLEANUP_EXPIRED=false
+      - TASK_CLEANUP_UNUSED=false
       - LOG_LEVEL=info|error|debug
-      - AUTH_DISABLE=false|true
-      - SERVICE_WEB=true|false
-      - SERVICE_API=true|false
+      - AUTH_DISABLE=false
+      - SERVICE_WEB=true
+      - SERVICE_API=true
       - TRANSLATION_DEFAULT=en
-      - TRANSLATION_DEBUG=false|true
+      - TRANSLATION_DEBUG=false
     ports:
       - 3000:3000/tcp
     networks:

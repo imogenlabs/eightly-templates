@@ -6,10 +6,10 @@ services:
     image: ghcr.io/aottr/ottrbox:latest
     restart: unless-stopped
     environment:
-      - PGID=1000
-      - PUID=1000
-      - TZ=UTC
-      - TRUST_PROXY=false|true
+      - PGID=${PGID:-1000}
+      - PUID=${PUID:-1000}
+      - TZ=${TZ:-UTC}
+      - TRUST_PROXY=false
     ports:
       - 3000:3000/tcp
     networks:

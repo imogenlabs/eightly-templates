@@ -6,9 +6,9 @@ services:
     image: layr/borg-mysql-backup:borg1
     restart: unless-stopped
     environment:
-      - PGID=1000
-      - PUID=1000
-      - TZ=UTC
+      - PGID=${PGID:-1000}
+      - PUID=${PUID:-1000}
+      - TZ=${TZ:-UTC}
       - HOST_ID=unraid
       - PRUNE_OPTS=--keep-daily=7 --keep-weekly=4 --keep-monthly=3 --keep-within=3d
       - CREATE_OPTS=--compression zlib,5

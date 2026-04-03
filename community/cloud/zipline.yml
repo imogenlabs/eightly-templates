@@ -6,9 +6,9 @@ services:
     image: ghcr.io/diced/zipline:latest
     restart: unless-stopped
     environment:
-      - PGID=1000
-      - PUID=1000
-      - TZ=UTC
+      - PGID=${PGID:-1000}
+      - PUID=${PUID:-1000}
+      - TZ=${TZ:-UTC}
       - CORE_SECRET=RANDOM_LONG_STRING_HERE
       - DATABASE_URL=postgresql://USERNAME:PASSWORD@HOSTNAME:PORT/DATABASE
     ports:

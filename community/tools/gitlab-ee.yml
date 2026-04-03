@@ -6,9 +6,9 @@ services:
     image: tiredofit/gitlab-ee:latest
     restart: unless-stopped
     environment:
-      - PUID=1000
-      - PGID=1000
-      - TZ=UTC
+      - PUID=${PUID:-1000}
+      - PGID=${PGID:-1000}
+      - TZ=${TZ:-UTC}
     ports:
       - "8443:443/tcp"
       - "8022:22/tcp"

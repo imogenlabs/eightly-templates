@@ -6,9 +6,9 @@ services:
     image: akaunting/akaunting
     restart: unless-stopped
     environment:
-      - PGID=1000
-      - PUID=1000
-      - TZ=UTC
+      - PGID=${PGID:-1000}
+      - PUID=${PUID:-1000}
+      - TZ=${TZ:-UTC}
       - AKAUNTING_SETUP=true
       - COMPANY_NAME=personal
       - LOCALE=US_EN

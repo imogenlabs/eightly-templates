@@ -6,9 +6,9 @@ services:
     image: ghcr.io/jordan-dalby/cicdodo:latest
     restart: unless-stopped
     environment:
-      - PGID=1000
-      - PUID=1000
-      - TZ=UTC
+      - PGID=${PGID:-1000}
+      - PUID=${PUID:-1000}
+      - TZ=${TZ:-UTC}
       - MOD_IDS=123456,789012
       - BOT_TOKEN=your_discord_bot_token_here
       - MESSAGE_TAG=@everyone

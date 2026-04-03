@@ -8,27 +8,27 @@ services:
     environment:
       - PGID=100
       - PUID=99
-      - TZ=UTC
-      - CUSTOM_DIRS=true|false
+      - TZ=${TZ:-UTC}
+      - CUSTOM_DIRS=true
       - DOWNLOAD_MODE=sequential|concurrent|limited
       - MAX_CONCURRENT_DOWNLOADS=3
       - DOWNLOAD_DIR=/downloads
       - DEFAULT_THEME=auto|light|dark
-      - DOWNLOAD_DIRS_INDEXABLE=true|false
-      - CREATE_CUSTOM_DIRS=true|false
+      - DOWNLOAD_DIRS_INDEXABLE=true
+      - CREATE_CUSTOM_DIRS=true
       - STATE_DIR=/config/.metube
       - TEMP_DIR=/downloads
-      - DELETE_FILE_ON_TRASHCAN=true|false
+      - DELETE_FILE_ON_TRASHCAN=true
       - URL_PREFIX=/
-      - HTTPS=false|true
+      - HTTPS=false
       - OUTPUT_TEMPLATE=%(title)s.%(ext)s
       - OUTPUT_TEMPLATE_CHAPTER=%(title)s - %(section_number)s %(section_title)s.%(ext)s
       - OUTPUT_TEMPLATE_PLAYLIST=%(playlist_title)s/%(title)s.%(ext)s
-      - DEFAULT_OPTION_PLAYLIST_STRICT_MODE=true|false
+      - DEFAULT_OPTION_PLAYLIST_STRICT_MODE=true
       - DEFAULT_OPTION_PLAYLIST_ITEM_LIMIT=0
       - YTDL_OPTIONS={}
       - LOGLEVEL=DEBUG|INFO|WARNING|ERROR|CRITICAL|NONE
-      - ENABLE_ACCESSLOG=true|false
+      - ENABLE_ACCESSLOG=true
       - UMASK=022
     ports:
       - 8333:8081/tcp

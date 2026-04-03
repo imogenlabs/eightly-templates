@@ -6,10 +6,10 @@ services:
     image: henrywhitaker3/speedtest-tracker
     restart: unless-stopped
     environment:
-      - PGID=1000
-      - PUID=1000
-      - TZ=UTC
-      - OOKLA_EULA_GDPR=false|true
+      - PGID=${PGID:-1000}
+      - PUID=${PUID:-1000}
+      - TZ=${TZ:-UTC}
+      - OOKLA_EULA_GDPR=false
     ports:
       - 80:80/tcp
     networks:

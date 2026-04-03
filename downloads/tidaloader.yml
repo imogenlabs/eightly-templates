@@ -6,11 +6,11 @@ services:
     image: ghcr.io/rayz3r0/tidaloader:latest
     restart: unless-stopped
     environment:
-      - PGID=1000
-      - PUID=1000
-      - TZ=UTC
+      - PGID=${PGID:-1000}
+      - PUID=${PUID:-1000}
+      - TZ=${TZ:-UTC}
       - MAX_CONCURRENT_DOWNLOADS=3
-      - QUEUE_AUTO_PROCESS=true|false
+      - QUEUE_AUTO_PROCESS=true
       - MUSIC_DIR=/music
       - USER_UID=099
       - USER_GID=100

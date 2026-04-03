@@ -6,9 +6,9 @@ services:
     image: avhost/docker-matrix:latest
     restart: unless-stopped
     environment:
-      - PGID=1000
-      - PUID=1000
-      - TZ=UTC
+      - PGID=${PGID:-1000}
+      - PUID=${PUID:-1000}
+      - TZ=${TZ:-UTC}
       - SYNAPSE_CACHE_FACTOR=0.5
     ports:
       - 8008:8008/tcp

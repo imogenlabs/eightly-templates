@@ -8,10 +8,10 @@ services:
     environment:
       - PGID=100
       - PUID=099
-      - TZ=UTC
+      - TZ=${TZ:-UTC}
       - CSRF_TRUSTED_ORIGINS=http://IP_ADDRESS:8000
       - LOG_LEVEL=INFO
-      - DEBUG=false|true
+      - DEBUG=false
     ports:
       - 8000:8000/tcp
     networks:

@@ -6,9 +6,9 @@ services:
     image: ghcr.io/henrywhitaker3/adguard-exporter:latest
     restart: unless-stopped
     environment:
-      - PGID=1000
-      - PUID=1000
-      - TZ=UTC
+      - PGID=${PGID:-1000}
+      - PUID=${PUID:-1000}
+      - TZ=${TZ:-UTC}
       - adguard_protocol=http
       - adguard_hostname=AdGuard IP
       - adguard_username=AdGuard UserName

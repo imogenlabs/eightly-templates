@@ -6,9 +6,9 @@ services:
     image: ghcr.io/edgar971/open-chat-cpu:v1.0.6
     restart: unless-stopped
     environment:
-      - PGID=1000
-      - PUID=1000
-      - TZ=UTC
+      - PGID=${PGID:-1000}
+      - PUID=${PUID:-1000}
+      - TZ=${TZ:-UTC}
       - MODEL=/models/llama-2-7b-chat.bin
       - MODEL_DOWNLOAD_URL=https://huggingface.co/TheBloke/Llama-2-7B-Chat-GGML/resolve/main/llama-2-7b-chat.ggmlv3.q4_0.bin
     ports:

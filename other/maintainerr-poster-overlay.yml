@@ -6,12 +6,12 @@ services:
     image: jakec207/maintainerr-overlay:latest
     restart: unless-stopped
     environment:
-      - PGID=1000
-      - PUID=1000
-      - TZ=UTC
+      - PGID=${PGID:-1000}
+      - PUID=${PUID:-1000}
+      - TZ=${TZ:-UTC}
       - CRON=0 */8 * * *
       - ACTION=add|reset|test
-      - RUN_ON_CREATION=false|true
+      - RUN_ON_CREATION=false
     networks:
       - proxy
     volumes:

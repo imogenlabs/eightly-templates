@@ -6,10 +6,10 @@ services:
     image: mscrnt/patreon-credits:latest
     restart: unless-stopped
     environment:
-      - PGID=1000
-      - PUID=1000
-      - TZ=UTC
-      - USE_DUMMY_DATA=false|true
+      - PGID=${PGID:-1000}
+      - PUID=${PUID:-1000}
+      - TZ=${TZ:-UTC}
+      - USE_DUMMY_DATA=false
     ports:
       - 8787:8787/tcp
     networks:

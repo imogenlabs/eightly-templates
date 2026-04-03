@@ -6,8 +6,8 @@ services:
     image: josh5/steam-headless:latest
     restart: unless-stopped
     environment:
-      - PGID=1000
-      - PUID=1000
+      - PGID=${PGID:-1000}
+      - PUID=${PUID:-1000}
       - TZ=Pacific/Auckland
       - USER_PASSWORD=password
       - USER_LOCALES=en_US.UTF-8 UTF-8

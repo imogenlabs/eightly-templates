@@ -6,9 +6,9 @@ services:
     image: 11notes/unifi:10.1.89-unraid
     restart: unless-stopped
     environment:
-      - PGID=1000
-      - PUID=1000
-      - TZ=UTC
+      - PGID=${PGID:-1000}
+      - PUID=${PUID:-1000}
+      - TZ=${TZ:-UTC}
       - MEM_LIMIT=1024
       - MEM_STARTUP=1024
       - UMASK=002

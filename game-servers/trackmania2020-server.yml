@@ -6,9 +6,9 @@ services:
     image: evoesports/trackmania:latest
     restart: unless-stopped
     environment:
-      - PGID=1000
-      - PUID=1000
-      - TZ=UTC
+      - PGID=${PGID:-1000}
+      - PUID=${PUID:-1000}
+      - TZ=${TZ:-UTC}
       - XMLRPC_ALLOWREMOTE=false
     ports:
       - 2350:2350/tcp

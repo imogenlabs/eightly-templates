@@ -6,13 +6,13 @@ services:
     image: nodiaque/steamcmd:enshrouded_proton
     restart: unless-stopped
     environment:
-      - PGID=1000
-      - PUID=1000
-      - TZ=UTC
+      - PGID=${PGID:-1000}
+      - PUID=${PUID:-1000}
+      - TZ=${TZ:-UTC}
       - SERVER_NAME=Enshrouded Docker
       - SERVER_SLOTS=16
       - QUERY_PORT=15637
-      - BACKUP=false|true
+      - BACKUP=false
       - BACKUP_INTERVAL=120
       - BACKUPS_TO_KEEP=12
     ports:

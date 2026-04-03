@@ -6,19 +6,19 @@ services:
     image: eitchtee/wygiwyh:latest
     restart: unless-stopped
     environment:
-      - PGID=1000
-      - PUID=1000
-      - TZ=UTC
+      - PGID=${PGID:-1000}
+      - PUID=${PUID:-1000}
+      - TZ=${TZ:-UTC}
       - URL=https://IP_ADDRESS:8000
       - SQL_HOST=localhost
       - SQL_PORT=5432
       - SQL_DATABASE=wygiwyh
       - SQL_USER=wygiwyh
       - SQL_PASSWORD=wygiwyh
-      - ENABLE_SOFT_DELETE=false|true
+      - ENABLE_SOFT_DELETE=false
       - KEEP_DELETED_TRANSACTIONS_FOR=365
-      - DEBUG=false|true
-      - HTTPS_ENABLED=true|false
+      - DEBUG=false
+      - HTTPS_ENABLED=true
       - DJANGO_ALLOWED_HOSTS=localhost 127.0.0.1 [::1]
       - SESSION_EXPIRY_TIME=2678400
       - WEB_CONCURRENCY=4

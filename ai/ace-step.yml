@@ -6,15 +6,15 @@ services:
     image: spaceinvaderone/ace-step:latest
     restart: unless-stopped
     environment:
-      - PGID=1000
-      - PUID=1000
-      - TZ=UTC
+      - PGID=${PGID:-1000}
+      - PUID=${PUID:-1000}
+      - TZ=${TZ:-UTC}
       - ACESTEP_CONFIG_PATH=acestep-v15-turbo|acestep-v15-turbo-rl|acestep-v15-sft|acestep-v15-base
       - ACESTEP_LM_MODEL_PATH=acestep-5Hz-lm-1.7B|acestep-5Hz-lm-0.6B|acestep-5Hz-lm-4B
       - ACESTEP_INIT_LLM=auto|true|false
       - ACESTEP_LM_BACKEND=pt|vllm
       - LANGUAGE=en|zh|ja
-      - ACESTEP_OFFLOAD_CPU=auto|false|true
+      - ACESTEP_OFFLOAD_CPU=auto
       - PORT=7860
       - CUDA_VISIBLE_DEVICES=0
       - ACESTEP_DOWNLOAD_SOURCE=auto|huggingface|modelscope

@@ -6,9 +6,9 @@ services:
     image: cloudreve/cloudreve:latest
     restart: unless-stopped
     environment:
-      - PGID=1000
-      - PUID=1000
-      - TZ=UTC
+      - PGID=${PGID:-1000}
+      - PUID=${PUID:-1000}
+      - TZ=${TZ:-UTC}
       - CR_CONF_Database.Port=5432
       - CR_CONF_Database.Name=cloudreve
       - CR_CONF_Redis.Server=localhost:6379

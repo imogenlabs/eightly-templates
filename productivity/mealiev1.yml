@@ -6,9 +6,9 @@ services:
     image: ghcr.io/mealie-recipes/mealie:nightly
     restart: unless-stopped
     environment:
-      - PGID=1000
-      - PUID=1000
-      - TZ=UTC
+      - PGID=${PGID:-1000}
+      - PUID=${PUID:-1000}
+      - TZ=${TZ:-UTC}
       - DEFAULT_GROUP=home
     ports:
       - 9000:9000/tcp

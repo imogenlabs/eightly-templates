@@ -6,9 +6,9 @@ services:
     image: teamspeaksystems/teamspeak6-server:latest
     restart: unless-stopped
     environment:
-      - PGID=1000
-      - PUID=1000
-      - TZ=UTC
+      - PGID=${PGID:-1000}
+      - PUID=${PUID:-1000}
+      - TZ=${TZ:-UTC}
       - TSSERVER_LICENSE_ACCEPTED=accept|deny
       - TSSERVER_DEFAULT_PORT=9987
       - TSSERVER_FILE_TRANSFER_PORT=30033

@@ -6,9 +6,9 @@ services:
     image: jwater7/godaddy-publicip-updater
     restart: unless-stopped
     environment:
-      - PGID=1000
-      - PUID=1000
-      - TZ=UTC
+      - PGID=${PGID:-1000}
+      - PUID=${PUID:-1000}
+      - TZ=${TZ:-UTC}
       - GODADDY_API_KEY=Use the 'key' from your godaddy account
       - GODADDY_API_SECRET=Use the 'secret' from your godaddy account
       - GODADDY_DOMAINS=Domain Name

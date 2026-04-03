@@ -6,12 +6,12 @@ services:
     image: ghcr.io/gabe565/castsponsorskip:latest
     restart: unless-stopped
     environment:
-      - PGID=1000
-      - PUID=1000
-      - TZ=UTC
+      - PGID=${PGID:-1000}
+      - PUID=${PUID:-1000}
+      - TZ=${TZ:-UTC}
       - CSS_CATEGORIES=sponsor
-      - CSS_MUTE_ADS=true|false
-      - CSS_SKIP_SPONSORS=true|false
+      - CSS_MUTE_ADS=true
+      - CSS_SKIP_SPONSORS=true
       - CSS_DISCOVER_INTERVAL=5m
       - CSS_PAUSED_INTERVAL=1m
       - CSS_PLAYING_INTERVAL=500ms

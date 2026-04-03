@@ -6,13 +6,13 @@ services:
     image: domistyle/idrac6
     restart: unless-stopped
     environment:
-      - PGID=1000
-      - PUID=1000
-      - TZ=UTC
+      - PGID=${PGID:-1000}
+      - PUID=${PUID:-1000}
+      - TZ=${TZ:-UTC}
       - IDRAC_USER=root
       - IDRAC_PASSWORD=calvin
       - IDRAC_PORT;=443
-      - IDRAC_KEYCODE_HACK=false|true
+      - IDRAC_KEYCODE_HACK=false
     ports:
       - 5800:5800/tcp
     networks:

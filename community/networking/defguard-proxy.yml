@@ -6,9 +6,9 @@ services:
     image: ghcr.io/defguard/defguard-proxy:latest
     restart: unless-stopped
     environment:
-      - PGID=1000
-      - PUID=1000
-      - TZ=UTC
+      - PGID=${PGID:-1000}
+      - PUID=${PUID:-1000}
+      - TZ=${TZ:-UTC}
       - DEFGUARD_PROXY_GRPC_PORT=50051
       - RUST_BACKTRACE=1
     ports:

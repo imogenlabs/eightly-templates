@@ -6,9 +6,9 @@ services:
     image: mattermost/mattermost-team-edition:latest
     restart: unless-stopped
     environment:
-      - PGID=1000
-      - PUID=1000
-      - TZ=UTC
+      - PGID=${PGID:-1000}
+      - PUID=${PUID:-1000}
+      - TZ=${TZ:-UTC}
       - MM_SQLSETTINGS_DATASOURCE=MM_USERNAME:MM_PASSWORD@tcp(DB_HOST:DB_PORT_NUMBER)/MM_DBNAME?charset=utf8mb4,utf8&amp;readTimeout=30s&amp;writeTimeout=30s
       - MM_SERVICESETTINGS_SITEURL=http://192.168.100.100:8065
     ports:

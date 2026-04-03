@@ -6,9 +6,9 @@ services:
     image: disbedan015/nadekobotv4
     restart: unless-stopped
     environment:
-      - PGID=1000
-      - PUID=1000
-      - TZ=UTC
+      - PGID=${PGID:-1000}
+      - PUID=${PUID:-1000}
+      - TZ=${TZ:-UTC}
       - LOCALREDIS=true
       - DBTYPE=sqlite
       - REDISOPT=localhost:6379,syncTimeout=30000,responseTimeout=30000,allowAdmin=true,password=

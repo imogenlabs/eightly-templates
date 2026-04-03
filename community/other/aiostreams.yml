@@ -6,9 +6,9 @@ services:
     image: ghcr.io/viren070/aiostreams:latest
     restart: unless-stopped
     environment:
-      - PGID=1000
-      - PUID=1000
-      - TZ=UTC
+      - PGID=${PGID:-1000}
+      - PUID=${PUID:-1000}
+      - TZ=${TZ:-UTC}
       - DATABASE_URI=sqlite://./data/db.sqlite
       - ADDON_NAME=AIOStreams
       - ADDON_ID=aiostreams.viren070.com

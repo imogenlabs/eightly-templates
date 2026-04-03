@@ -6,9 +6,9 @@ services:
     image: ghcr.io/remsky/kokoro-fastapi-cpu:latest
     restart: unless-stopped
     environment:
-      - PGID=1000
-      - PUID=1000
-      - TZ=UTC
+      - PGID=${PGID:-1000}
+      - PUID=${PUID:-1000}
+      - TZ=${TZ:-UTC}
       - PYTHONPATH=/app:/app/api
       - ONNX_NUM_THREADS=8
       - ONNX_INTER_OP_THREADS=4

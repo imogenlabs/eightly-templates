@@ -6,9 +6,9 @@ services:
     image: ghcr.io/devmatei/listenbrainz-wrapped:latest
     restart: unless-stopped
     environment:
-      - PGID=1000
-      - PUID=1000
-      - TZ=UTC
+      - PGID=${PGID:-1000}
+      - PUID=${PUID:-1000}
+      - TZ=${TZ:-UTC}
       - WRAPPED_COUNT_SINCE=2024-12-01
       - APP_TRUST_PROXY_HEADERS=0|1
       - WRAPPED_COUNT_FILE=data/wrapped-count.txt

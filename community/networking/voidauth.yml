@@ -6,20 +6,20 @@ services:
     image: voidauth/voidauth:latest
     restart: unless-stopped
     environment:
-      - PGID=1000
-      - PUID=1000
-      - TZ=UTC
-      - SIGNUP=false|true
-      - SIGNUP_REQUIRES_APPROVAL=true|false
-      - EMAIL_VERIFICATION=false|true
+      - PGID=${PGID:-1000}
+      - PUID=${PUID:-1000}
+      - TZ=${TZ:-UTC}
+      - SIGNUP=false
+      - SIGNUP_REQUIRES_APPROVAL=true
+      - EMAIL_VERIFICATION=false
       - APP_TITLE=VoidAuth
       - APP_COLOR=#906bc7
       - DB_PORT=5432
       - DB_NAME=postgres
       - DB_USER=postgres
       - SMTP_PORT=587
-      - SMTP_SECURE=false|true
-      - PASSWORD_STRENGTH=3|0|1|2|4
+      - SMTP_SECURE=false
+      - PASSWORD_STRENGTH=3
       - ADMIN_EMAILS=hourly
       - APP_PORT=3000
     ports:

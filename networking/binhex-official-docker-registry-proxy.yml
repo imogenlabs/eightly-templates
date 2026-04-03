@@ -6,10 +6,10 @@ services:
     image: rpardini/docker-registry-proxy
     restart: unless-stopped
     environment:
-      - PGID=1000
-      - PUID=1000
-      - TZ=UTC
-      - ENABLE_MANIFEST_CACHE=true|false
+      - PGID=${PGID:-1000}
+      - PUID=${PUID:-1000}
+      - TZ=${TZ:-UTC}
+      - ENABLE_MANIFEST_CACHE=true
     ports:
       - 3128:3128/tcp
     networks:

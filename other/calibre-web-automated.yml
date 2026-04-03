@@ -6,9 +6,9 @@ services:
     image: crocodilestick/calibre-web-automated:latest
     restart: unless-stopped
     environment:
-      - PGID=1000
+      - PGID=${PGID:-1000}
       - PUID=99
-      - TZ=UTC
+      - TZ=${TZ:-UTC}
     ports:
       - 8083:8083/tcp
     networks:

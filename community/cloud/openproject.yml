@@ -6,15 +6,15 @@ services:
     image: openproject/openproject:17.0.2
     restart: unless-stopped
     environment:
-      - PGID=1000
-      - PUID=1000
-      - TZ=UTC
+      - PGID=${PGID:-1000}
+      - PUID=${PUID:-1000}
+      - TZ=${TZ:-UTC}
       - OPENPROJECT_HOST__NAME=YOUR_SERVER_IP:5683
       - SECRET_KEY_BASE=RANDOM_STRING_HERE
       - OPENPROJECT_APP__TITLE=OpenProject
       - OPENPROJECT_ATTACHMENT__MAX__SIZE=5120
-      - OPENPROJECT_HSTS=true|false
-      - OPENPROJECT_HTTPS=true|false
+      - OPENPROJECT_HSTS=true
+      - OPENPROJECT_HTTPS=true
     ports:
       - 5683:8080/tcp
     networks:

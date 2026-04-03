@@ -6,9 +6,9 @@ services:
     image: ghcr.io/modsetter/surfsense_backend:latest
     restart: unless-stopped
     environment:
-      - PGID=1000
-      - PUID=1000
-      - TZ=UTC
+      - PGID=${PGID:-1000}
+      - PUID=${PUID:-1000}
+      - TZ=${TZ:-UTC}
       - DATABASE_URL=postgresql+asyncpg://USERNAME:PASSWORD@IP_ADDRESS:5432/surfsense
       - NEXT_FRONTEND_URL=http://MY_IP_ADDRESS:3000
       - AUTH_TYPE=LOCAL|GOOGLE

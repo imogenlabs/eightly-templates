@@ -6,10 +6,10 @@ services:
     image: kosdk/soxplayer:latest
     restart: unless-stopped
     environment:
-      - PGID=1000
-      - PUID=1000
-      - TZ=UTC
-      - DENY_LIST=false|true
+      - PGID=${PGID:-1000}
+      - PUID=${PUID:-1000}
+      - TZ=${TZ:-UTC}
+      - DENY_LIST=false
       - PORT=3859
       - LOCATION=/data
     ports:

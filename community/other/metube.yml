@@ -6,24 +6,24 @@ services:
     image: ghcr.io/alexta69/metube:latest
     restart: unless-stopped
     environment:
-      - PGID=1000
-      - PUID=1000
-      - TZ=UTC
+      - PGID=${PGID:-1000}
+      - PUID=${PUID:-1000}
+      - TZ=${TZ:-UTC}
       - DEFAULT_THEME=auto|light|dark
       - OUTPUT_TEMPLATE=%(title)s.%(ext)s
       - OUTPUT_TEMPLATE_CHAPTERS=%(title)s - %(section_number)s %(section_title)s.%(ext)s
       - OUTPUT_TEMPLATE_PLAYLIST=%(playlist_title)s/%(title)s.%(ext)s
       - DOWNLOAD_DIR=/downloads
       - AUDIO_DOWNLOAD_DIR=/downloads
-      - DOWNLOAD_DIRS_INDEXABLE=false|true
-      - CUSTOM_DIRS=true|false
-      - CREATE_CUSTOM_DIRS=true|false
+      - DOWNLOAD_DIRS_INDEXABLE=false
+      - CUSTOM_DIRS=true
+      - CREATE_CUSTOM_DIRS=true
       - STATE_DIR=/downloads/.metube
       - TEMP_DIR=/downloads
-      - DELETE_FILE_ON_TRASHCAN=false|true
+      - DELETE_FILE_ON_TRASHCAN=false
       - URL_PREFIX=/
-      - HTTPS=false|true
-      - DEFAULT_OPTION_PLAYLIST_STRICT_MODE=false|true
+      - HTTPS=false
+      - DEFAULT_OPTION_PLAYLIST_STRICT_MODE=false
       - DEFAULT_OPTION_PLAYLIST_ITEM_LIMIT=0
       - YTDL_OPTIONS={}
     ports:

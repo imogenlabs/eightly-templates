@@ -6,9 +6,9 @@ services:
     image: listmonk/listmonk:latest
     restart: unless-stopped
     environment:
-      - PGID=1000
-      - PUID=1000
-      - TZ=UTC
+      - PGID=${PGID:-1000}
+      - PUID=${PUID:-1000}
+      - TZ=${TZ:-UTC}
       - LISTMONK_db__port=5432
       - LISTMONK_db__ssl_mode=disable
     ports:

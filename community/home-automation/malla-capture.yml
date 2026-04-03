@@ -6,9 +6,9 @@ services:
     image: ghcr.io/zenitram/malla:latest
     restart: unless-stopped
     environment:
-      - PGID=1000
-      - PUID=1000
-      - TZ=UTC
+      - PGID=${PGID:-1000}
+      - PUID=${PUID:-1000}
+      - TZ=${TZ:-UTC}
       - MALLA_MQTT_PORT=1883
       - MALLA_MQTT_TOPIC_PREFIX=msh
       - MALLA_MQTT_TOPIC_SUFFIX=/+/+/+/#

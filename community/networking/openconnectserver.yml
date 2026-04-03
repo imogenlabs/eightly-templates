@@ -6,9 +6,9 @@ services:
     image: markusmcnugen/openconnect
     restart: unless-stopped
     environment:
-      - PGID=1000
-      - PUID=1000
-      - TZ=UTC
+      - PGID=${PGID:-1000}
+      - PUID=${PUID:-1000}
+      - TZ=${TZ:-UTC}
       - LISTEN_PORT=4443
       - DNS_SERVERS=8.8.8.8,37.235.1.174,8.8.4.4,37.235.1.177
       - CA_CN=VPN CA

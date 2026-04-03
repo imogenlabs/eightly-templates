@@ -6,9 +6,9 @@ services:
     image: bitnami/phpbb:latest
     restart: unless-stopped
     environment:
-      - PGID=1000
-      - PUID=1000
-      - TZ=UTC
+      - PGID=${PGID:-1000}
+      - PUID=${PUID:-1000}
+      - TZ=${TZ:-UTC}
       - ALLOW_EMPTY_PASSWORD=no|yes
       - PHPBB_DATABASE_HOST=mariadb
       - PHPBB_DATABASE_PORT_NUMBER=3306

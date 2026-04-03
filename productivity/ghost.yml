@@ -6,9 +6,9 @@ services:
     image: ghost:latest
     restart: unless-stopped
     environment:
-      - PGID=1000
-      - PUID=1000
-      - TZ=UTC
+      - PGID=${PGID:-1000}
+      - PUID=${PUID:-1000}
+      - TZ=${TZ:-UTC}
       - url=http://localhost:2368
       - database__connection__port=3306
       - NODE_ENV=production|development

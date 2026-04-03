@@ -6,9 +6,9 @@ services:
     image: ghcr.io/stackblitz-labs/bolt.diy:latest
     restart: unless-stopped
     environment:
-      - PGID=1000
-      - PUID=1000
-      - TZ=UTC
+      - PGID=${PGID:-1000}
+      - PUID=${PUID:-1000}
+      - TZ=${TZ:-UTC}
       - DEFAULT_NUM_CTX=6144
       - NODE_ENV=production
       - COMPOSE_PROFILES=production

@@ -6,9 +6,9 @@ services:
     image: vabene1111/recipes
     restart: unless-stopped
     environment:
-      - PGID=1000
-      - PUID=1000
-      - TZ=UTC
+      - PGID=${PGID:-1000}
+      - PUID=${PUID:-1000}
+      - TZ=${TZ:-UTC}
       - TIMEZONE=America/New_York
       - DB_ENGINE=django.db.backends.sqlite3
       - ALLOWED_HOSTS=*

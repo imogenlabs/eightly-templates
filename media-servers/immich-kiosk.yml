@@ -6,24 +6,24 @@ services:
     image: damongolding/immich-kiosk:latest
     restart: unless-stopped
     environment:
-      - PGID=1000
-      - PUID=1000
-      - TZ=UTC
-      - KIOSK_DISABLE_UI=false|true
-      - KIOSK_SHOW_TIME=true|false
+      - PGID=${PGID:-1000}
+      - PUID=${PUID:-1000}
+      - TZ=${TZ:-UTC}
+      - KIOSK_DISABLE_UI=false
+      - KIOSK_SHOW_TIME=true
       - KIOSK_TIME_FORMAT=12|24
-      - KIOSK_SHOW_DATE=true|false
+      - KIOSK_SHOW_DATE=true
       - KIOSK_DATE_FORMAT=DD/MM/YYYY
       - KIOSK_REFRESH=60
       - KIOSK_IMAGE_FIT=contain|cover|none
-      - KIOSK_BACKGROUND_BLUR=true|false
+      - KIOSK_BACKGROUND_BLUR=true
       - KIOSK_TRANSITION=none|fade|cross-fade
-      - KIOSK_SHOW_PROGRESS=true|false
-      - KIOSK_SHOW_IMAGE_TIME=true|false
+      - KIOSK_SHOW_PROGRESS=true
+      - KIOSK_SHOW_IMAGE_TIME=true
       - KIOSK_IMAGE_TIME_FORMAT=12|24
-      - KIOSK_SHOW_IMAGE_DATE=true|false
+      - KIOSK_SHOW_IMAGE_DATE=true
       - KIOSK_IMAGE_DATE_FORMAT=DD/MM/YYYY
-      - KIOSK_CACHE=true|false
+      - KIOSK_CACHE=true
     ports:
       - 3000:3000/tcp
     networks:

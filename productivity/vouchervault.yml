@@ -6,8 +6,8 @@ services:
     image: l4rm4nd/vouchervault:1.26.x
     restart: unless-stopped
     environment:
-      - PGID=1000
-      - PUID=1000
+      - PGID=${PGID:-1000}
+      - PUID=${PUID:-1000}
       - TZ=Europe/Berlin
       - SECURE_COOKIES=False
       - EXPIRY_THRESHOLD_DAYS=30

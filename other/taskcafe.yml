@@ -6,9 +6,9 @@ services:
     image: taskcafe/taskcafe
     restart: unless-stopped
     environment:
-      - PGID=1000
-      - PUID=1000
-      - TZ=UTC
+      - PGID=${PGID:-1000}
+      - PUID=${PUID:-1000}
+      - TZ=${TZ:-UTC}
       - TASKCAFE_MIGRATE=true
     ports:
       - 3298:3333/tcp

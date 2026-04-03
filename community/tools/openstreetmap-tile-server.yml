@@ -6,9 +6,9 @@ services:
     image: overv/openstreetmap-tile-server
     restart: unless-stopped
     environment:
-      - PGID=1000
-      - PUID=1000
-      - TZ=UTC
+      - PGID=${PGID:-1000}
+      - PUID=${PUID:-1000}
+      - TZ=${TZ:-UTC}
       - THREADS=4
       - UPDATES=disabled
       - ALLOW_CORS=1

@@ -6,9 +6,9 @@ services:
     image: ghcr.io/pansalut/koffan:latest
     restart: unless-stopped
     environment:
-      - PGID=1000
-      - PUID=1000
-      - TZ=UTC
+      - PGID=${PGID:-1000}
+      - PUID=${PUID:-1000}
+      - TZ=${TZ:-UTC}
       - APP_PASSWORD=change-me
       - APP_ENV=development
       - DISABLE_AUTH=false

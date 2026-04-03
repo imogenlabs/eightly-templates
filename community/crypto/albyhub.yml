@@ -6,11 +6,11 @@ services:
     image: ghcr.io/getalby/hub
     restart: unless-stopped
     environment:
-      - PGID=1000
-      - PUID=1000
-      - TZ=UTC
+      - PGID=${PGID:-1000}
+      - PUID=${PUID:-1000}
+      - TZ=${TZ:-UTC}
       - WORK_DIR=/data
-      - LOG_LEVEL=1|2|3|4|5|6
+      - LOG_LEVEL=1|4|5|6
     ports:
       - 8080:8080/tcp
     networks:

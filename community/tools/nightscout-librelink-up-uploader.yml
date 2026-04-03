@@ -6,8 +6,8 @@ services:
     image: timoschlueter/nightscout-librelink-up
     restart: unless-stopped
     environment:
-      - PGID=1000
-      - PUID=1000
+      - PGID=${PGID:-1000}
+      - PUID=${PUID:-1000}
       - TZ=Europe/Madrid
       - LINK_UP_VERSION=4.16.0
       - LOG_LEVEL=info

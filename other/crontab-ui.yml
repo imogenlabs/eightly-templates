@@ -6,11 +6,11 @@ services:
     image: alseambusher/crontab-ui:latest
     restart: unless-stopped
     environment:
-      - PGID=1000
-      - PUID=1000
-      - TZ=UTC
+      - PGID=${PGID:-1000}
+      - PUID=${PUID:-1000}
+      - TZ=${TZ:-UTC}
       - BASIC_AUTH_USER=admin
-      - ENABLE_AUTOSAVE=false|true
+      - ENABLE_AUTOSAVE=false
     ports:
       - 8000:8000/tcp
     networks:

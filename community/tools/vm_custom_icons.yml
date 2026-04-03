@@ -6,9 +6,9 @@ services:
     image: spaceinvaderone/vm_custom_icons
     restart: unless-stopped
     environment:
-      - PGID=1000
-      - PUID=1000
-      - TZ=UTC
+      - PGID=${PGID:-1000}
+      - PUID=${PUID:-1000}
+      - TZ=${TZ:-UTC}
       - version=2.0
     ports:
       - 3133:3133/tcp

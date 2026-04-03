@@ -6,8 +6,8 @@ services:
     image: ghcr.io/dj3vil/crypt-dashboard:latest
     restart: unless-stopped
     environment:
-      - PGID=1000
-      - PUID=1000
+      - PGID=${PGID:-1000}
+      - PUID=${PUID:-1000}
       - TZ=Europe/Berlin
       - HOST_PROC=/host/proc
       - HOST_SYS=/host/sys

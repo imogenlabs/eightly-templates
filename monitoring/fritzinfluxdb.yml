@@ -6,8 +6,8 @@ services:
     image: bbricardo/fritzinfluxdb:latest
     restart: unless-stopped
     environment:
-      - PGID=1000
-      - PUID=1000
+      - PGID=${PGID:-1000}
+      - PUID=${PUID:-1000}
       - TZ=Europe/Berlin
       - INFLUXDB_VERSION=2
       - INFLUXDB_TLS_ENABLED=true

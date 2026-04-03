@@ -6,13 +6,13 @@ services:
     image: rmcrackan/libation:latest
     restart: unless-stopped
     environment:
-      - PGID=1000
-      - PUID=1000
-      - TZ=UTC
+      - PGID=${PGID:-1000}
+      - PUID=${PUID:-1000}
+      - TZ=${TZ:-UTC}
       - SLEEP_TIME=30m
       - LIBATION_CONFIG_DIR=/config
       - LIBATION_BOOKS_DIR=/data
-      - LIBATION_CREATE_DB=true|false
+      - LIBATION_CREATE_DB=true
     networks:
       - proxy
     volumes:

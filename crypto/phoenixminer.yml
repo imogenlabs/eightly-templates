@@ -6,9 +6,9 @@ services:
     image: lnxd/phoenixminer
     restart: unless-stopped
     environment:
-      - PGID=1000
-      - PUID=1000
-      - TZ=UTC
+      - PGID=${PGID:-1000}
+      - PUID=${PUID:-1000}
+      - TZ=${TZ:-UTC}
       - WALLET=0xe037C6245910EbBbA720514835d31B385D76927f
       - POOL=asia1.ethermine.org:4444
       - PASSWORD=x

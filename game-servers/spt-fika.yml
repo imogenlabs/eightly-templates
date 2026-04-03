@@ -6,9 +6,9 @@ services:
     image: ghcr.io/zhliau/fika-spt-server-docker:3.11.3
     restart: unless-stopped
     environment:
-      - PGID=1000
-      - PUID=1000
-      - TZ=UTC
+      - PGID=${PGID:-1000}
+      - PUID=${PUID:-1000}
+      - TZ=${TZ:-UTC}
       - INSTALL_FIKA=true
       - LISTEN_ALL_NETWORKS=false
       - ENABLE_PROFILE_BACKUP=true

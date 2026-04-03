@@ -6,9 +6,9 @@ services:
     image: waazaafr/release-feeds-to-discord:latest
     restart: unless-stopped
     environment:
-      - PGID=1000
-      - PUID=1000
-      - TZ=UTC
+      - PGID=${PGID:-1000}
+      - PUID=${PUID:-1000}
+      - TZ=${TZ:-UTC}
       - APP_SECRET_KEY=thisisabsolutelyfantastichetohaveamogwaiathome
     ports:
       - 6543:6543/tcp

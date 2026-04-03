@@ -6,9 +6,9 @@ services:
     image: dockurr/macos:latest
     restart: unless-stopped
     environment:
-      - PGID=1000
-      - PUID=1000
-      - TZ=UTC
+      - PGID=${PGID:-1000}
+      - PUID=${PUID:-1000}
+      - TZ=${TZ:-UTC}
       - VERSION=15|14|13|12|11
       - DISK_SIZE=64G
       - RAM_SIZE=4G

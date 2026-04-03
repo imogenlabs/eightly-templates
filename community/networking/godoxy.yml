@@ -6,17 +6,17 @@ services:
     image: ghcr.io/yusing/godoxy:latest
     restart: unless-stopped
     environment:
-      - PGID=1000
-      - PUID=1000
-      - TZ=UTC
+      - PGID=${PGID:-1000}
+      - PUID=${PUID:-1000}
+      - TZ=${TZ:-UTC}
       - GODOXY_API_JWT_TOKEN_TTL=1h
       - GODOXY_API_USER=admin
       - GODOXY_API_ADDR=127.0.0.1:8888
       - GODOXY_HTTP_ADDR=:80
       - GODOXY_HTTPS_ADDR=:443
-      - GODOXY_API_JWT_SECURE=true|false
+      - GODOXY_API_JWT_SECURE=true
       - SOCKET_PROXY_LISTEN_ADDR=127.0.0.1:2375
-      - GODOXY_DEBUG=false|true
+      - GODOXY_DEBUG=false
       - GODOXY_UID=99
       - GODOXY_GID=100
     network_mode: host

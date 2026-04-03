@@ -6,9 +6,9 @@ services:
     image: hoppscotch/hoppscotch:latest
     restart: unless-stopped
     environment:
-      - PGID=1000
-      - PUID=1000
-      - TZ=UTC
+      - PGID=${PGID:-1000}
+      - PUID=${PUID:-1000}
+      - TZ=${TZ:-UTC}
       - DATABASE_URL=postgresql://username:password@url:5432/dbname
       - REDIRECT_URL=http://localhost:3000
       - WHITELISTED_ORIGINS=http://localhost:3000,http://localhost:3100,http://localhost:3170
@@ -19,15 +19,15 @@ services:
       - MICROSOFT_CALLBACK_URL=http://localhost:3170/v1/auth/microsoft/callback
       - MICROSOFT_SCOPE=user.read
       - MICROSOFT_TENANT=common
-      - MAILER_SMTP_ENABLE=false|true
-      - MAILER_USE_CUSTOM_CONFIGS=false|true
+      - MAILER_SMTP_ENABLE=false
+      - MAILER_USE_CUSTOM_CONFIGS=false
       - MAILER_ADDRESS_FROM=from@example.com
       - MAILER_SMTP_URL=smtps://user@domain.com:pass@smtp.domain.com
       - MAILER_SMTP_HOST=smtp.domain.com
       - MAILER_SMTP_PORT=587
-      - MAILER_SMTP_SECURE=true|false
+      - MAILER_SMTP_SECURE=true
       - MAILER_SMTP_USER=user@domain.com
-      - MAILER_TLS_REJECT_UNAUTHORIZED=true|false
+      - MAILER_TLS_REJECT_UNAUTHORIZED=true
       - VITE_BASE_URL=http://IP_ADDRESS:3000
       - VITE_SHORTCODE_BASE_URL=http://IP_ADDRESS:3000
       - VITE_ADMIN_URL=http://IP_ADDRESS:3100
@@ -40,7 +40,7 @@ services:
       - MAGIC_LINK_TOKEN_VALIDITY=3
       - REFRESH_TOKEN_VALIDITY=604800000
       - ACCESS_TOKEN_VALIDITY=86400000
-      - ALLOW_SECURE_COOKIES=false|true
+      - ALLOW_SECURE_COOKIES=false
       - HOPP_AIO_ALTERNATE_PORT=80
       - VITE_APP_TOS_LINK=https://docs.hoppscotch.io/support/terms
       - VITE_APP_PRIVACY_POLICY_LINK=https://docs.hoppscotch.io/support/privacy
@@ -49,10 +49,10 @@ services:
       - GALLERY_COLUMNS=4
       - ALLOWED_FILE_TYPES=.jpg,.jpeg,.png
       - MAX_FILE_SIZE_MB=10
-      - DISABLE_UPLOAD=false|true
-      - DISABLE_QR_CODE=false|true
-      - HIDE_KEY_FROM_QR_CODE=false|true
-      - DISABLE_HOME_LINK=false|true
+      - DISABLE_UPLOAD=false
+      - DISABLE_QR_CODE=false
+      - HIDE_KEY_FROM_QR_CODE=false
+      - DISABLE_HOME_LINK=false
     ports:
       - 3100:3100/tcp
       - 3000:3000/tcp

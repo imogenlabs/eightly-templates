@@ -6,9 +6,9 @@ services:
     image: harung43/dollardollar:latest
     restart: unless-stopped
     environment:
-      - PGID=1000
-      - PUID=1000
-      - TZ=UTC
+      - PGID=${PGID:-1000}
+      - PUID=${PUID:-1000}
+      - TZ=${TZ:-UTC}
       - SQLALCHEMY_DATABASE_URI=postgresql://your_db_user:your_db_pass@your_db_host:5432/your_db_name
       - SECRET_KEY=your_very_long_random_secret_key
       - DISABLE_SIGNUPS=False

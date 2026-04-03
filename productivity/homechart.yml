@@ -6,9 +6,9 @@ services:
     image: ghcr.io/candiddev/homechart:latest
     restart: unless-stopped
     environment:
-      - PGID=1000
-      - PUID=1000
-      - TZ=UTC
+      - PGID=${PGID:-1000}
+      - PUID=${PUID:-1000}
+      - TZ=${TZ:-UTC}
       - homechart_app_signupDisabled=false
       - homechart_database_uri=postgresql://homechart:homechart@postgresql/homechart
     ports:

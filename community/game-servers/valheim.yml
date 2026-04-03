@@ -6,9 +6,9 @@ services:
     image: ghcr.io/ich777/steamcmd:valheim
     restart: unless-stopped
     environment:
-      - PGID=1000
-      - PUID=1000
-      - TZ=UTC
+      - PGID=${PGID:-1000}
+      - PUID=${PUID:-1000}
+      - TZ=${TZ:-UTC}
     ports:
       - 2456-2458:2456-2458/udp
     networks:

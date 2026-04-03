@@ -6,9 +6,9 @@ services:
     image: ghcr.io/azuracast/relay:latest
     restart: unless-stopped
     environment:
-      - PGID=1000
-      - PUID=1000
-      - TZ=UTC
+      - PGID=${PGID:-1000}
+      - PUID=${PUID:-1000}
+      - TZ=${TZ:-UTC}
       - COMPOSE_PROJECT_NAME=azurarelay
       - AZURARELAY_HTTP_PORT=80
       - AZURARELAY_HTTPS_PORT=443

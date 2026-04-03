@@ -6,9 +6,9 @@ services:
     image: phpipam/phpipam-www
     restart: unless-stopped
     environment:
-      - PGID=1000
-      - PUID=1000
-      - TZ=UTC
+      - PGID=${PGID:-1000}
+      - PUID=${PUID:-1000}
+      - TZ=${TZ:-UTC}
       - IPAM_DATABASE_HOST=127.0.0.1
       - IPAM_DATABASE_PORT=3306
       - IPAM_DATABASE_NAME=phpipam
