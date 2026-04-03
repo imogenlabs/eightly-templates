@@ -19,6 +19,12 @@ services:
       - /opt/appdata/authelia-admin-control-panel/opt/authelia-admin/config.yml:/opt/authelia-admin/config.yml:ro
       - /opt/appdata/authelia_admin/config:/config:rw
       - /opt/appdata/authelia_admin/data:/data:rw
+    healthcheck:
+      test: ["CMD-SHELL", "wget -q --spider http://localhost:9091/api/health || exit 1"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 30s
     labels:
       - "traefik.enable=true"
       - "traefik.docker.network=proxy"

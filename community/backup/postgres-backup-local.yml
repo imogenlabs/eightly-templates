@@ -15,6 +15,12 @@ services:
       - /opt/appdata/postgres-backup-local/var/opt/pgbackups:/var/opt/pgbackups:rw
       - /opt/appdata/postgres-backup-local/var/lib/postgresql/data:/var/lib/postgresql/data:rw
       - /opt/appdata/postgres-backup-local/backups:/backups:rw
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-postgres}"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 30s
 networks:
   proxy:
     driver: bridge

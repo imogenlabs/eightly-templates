@@ -17,6 +17,12 @@ services:
       - /opt/appdata/copyparty/cfg:/cfg:rw
       - /opt/appdata/copyparty/tmp/copyparty:/tmp/copyparty:rw
       - /opt/appdata/copyparty/w:/w:rw
+    healthcheck:
+      test: ["CMD-SHELL", "wget --no-verbose --tries=1 --spider http://localhost:3923/ || exit 1"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 30s
     labels:
       - "traefik.enable=true"
       - "traefik.docker.network=proxy"

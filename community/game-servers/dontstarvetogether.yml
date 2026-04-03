@@ -19,6 +19,12 @@ services:
       - /opt/appdata/dontstarvetogether/serverdata/steamcmd:/serverdata/steamcmd:rw
       - /opt/appdata/dontstarvetogether/serverdata/serverfiles:/serverdata/serverfiles:rw
       - /opt/appdata/dontstarvetogether/serverdata/.klei/DoNotStarveTogether:/serverdata/.klei/DoNotStarveTogether:rw
+    healthcheck:
+      test: ["CMD-SHELL", "wget --no-verbose --tries=1 --spider http://localhost:10890/ || exit 1"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 30s
     labels:
       - "traefik.enable=true"
       - "traefik.docker.network=proxy"

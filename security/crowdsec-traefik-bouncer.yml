@@ -13,6 +13,12 @@ services:
       - CROWDSEC_AGENT_HOST=192.168.0.10:8081
     networks:
       - proxy
+    healthcheck:
+      test: ["CMD", "traefik", "healthcheck", "--ping"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 30s
 networks:
   proxy:
     driver: bridge

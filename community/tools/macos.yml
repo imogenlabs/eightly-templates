@@ -24,6 +24,12 @@ services:
       - /dev/kvm:/dev/kvm:rw
       - /dev/net/tun:/dev/net/tun:rw
     privileged: true
+    healthcheck:
+      test: ["CMD-SHELL", "wget --no-verbose --tries=1 --spider http://localhost:8006/ || exit 1"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 30s
     labels:
       - "traefik.enable=true"
       - "traefik.docker.network=proxy"

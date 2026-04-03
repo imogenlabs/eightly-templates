@@ -18,6 +18,12 @@ services:
       - /opt/appdata/arksurvivalascended/usr/games/.wine/drive_c/POK/Steam/steamapps/common/ARK Survival Ascended Dedicated Server/ShooterGame:/usr/games/.wine/drive_c/POK/Steam/steamapps/common/ARK Survival Ascended Dedicated Server/ShooterGame:rw
       - /opt/appdata/arksurvivalascended/usr/games/.wine/drive_c/POK/Steam/steamapps/common/ARK Survival Ascended Dedicated Server:/usr/games/.wine/drive_c/POK/Steam/steamapps/common/ARK Survival Ascended Dedicated Server:rw
       - /opt/appdata/arksurvivalascended/usr/games/.wine/drive_c/POK/Steam/steamapps/downloading:/usr/games/.wine/drive_c/POK/Steam/steamapps/downloading:rw
+    healthcheck:
+      test: ["CMD-SHELL", "wget --no-verbose --tries=1 --spider http://localhost:7777/ || exit 1"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 30s
     labels:
       - "traefik.enable=true"
       - "traefik.docker.network=proxy"

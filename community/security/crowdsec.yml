@@ -20,6 +20,12 @@ services:
       - /opt/appdata/crowdsec/var/log/auth.log:/var/log/auth.log:rw
       - /opt/appdata/crowdsec/var/log/crowdsec:/var/log/crowdsec:rw
       - /opt/appdata/crowdsec/syslog:/syslog:ro
+    healthcheck:
+      test: ["CMD", "cscli", "lapi", "status"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 30s
     labels:
       - "traefik.enable=true"
       - "traefik.docker.network=proxy"

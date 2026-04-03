@@ -17,6 +17,12 @@ services:
       - /opt/appdata/skyrimtogetherrebornserver/home/server/config/:/home/server/config/:rw
       - /opt/appdata/skyrimtogetherrebornserver/home/server/Data/:/home/server/Data/:rw
       - /opt/appdata/skyrimtogetherrebornserver/home/server/logs/:/home/server/logs/:rw
+    healthcheck:
+      test: ["CMD-SHELL", "wget --no-verbose --tries=1 --spider http://localhost:10578/ || exit 1"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 30s
     labels:
       - "traefik.enable=true"
       - "traefik.docker.network=proxy"

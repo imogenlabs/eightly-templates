@@ -18,6 +18,12 @@ services:
     volumes:
       - /opt/appdata/dashy/app/user-data/:/app/user-data/:rw
       - /opt/appdata/dashy/app/user-data/item-icons/:/app/user-data/item-icons/:rw
+    healthcheck:
+      test: ["CMD", "node", "/app/services/healthcheck"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 30s
     labels:
       - "traefik.enable=true"
       - "traefik.docker.network=proxy"

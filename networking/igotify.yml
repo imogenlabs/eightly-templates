@@ -15,6 +15,12 @@ services:
       - proxy
     volumes:
       - /opt/appdata/igotify/api-data/:/app/data:rw
+    healthcheck:
+      test: ["CMD", "wget", "--spider", "-q", "http://localhost:80/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 10s
     labels:
       - "traefik.enable=true"
       - "traefik.docker.network=proxy"

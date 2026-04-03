@@ -26,6 +26,12 @@ services:
       - proxy
     volumes:
       - /opt/appdata/hedgedoc/config:/config:rw
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:3000/_health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 30s
     labels:
       - "traefik.enable=true"
       - "traefik.docker.network=proxy"

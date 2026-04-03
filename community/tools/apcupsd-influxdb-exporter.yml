@@ -17,6 +17,12 @@ services:
       - VERBOSE=false
     networks:
       - proxy
+    healthcheck:
+      test: ["CMD", "influx", "ping"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 30s
 networks:
   proxy:
     driver: bridge

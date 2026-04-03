@@ -23,6 +23,12 @@ services:
       - /opt/appdata/fireshare/data:/data:rw
       - /opt/appdata/fireshare/videos:/videos:rw
       - /opt/appdata/fireshare/processed:/processed:rw
+    healthcheck:
+      test: ["CMD-SHELL", "wget --no-verbose --tries=1 --spider http://localhost:80/ || exit 1"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 30s
     labels:
       - "traefik.enable=true"
       - "traefik.docker.network=proxy"

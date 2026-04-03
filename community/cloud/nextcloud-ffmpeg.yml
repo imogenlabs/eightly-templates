@@ -16,6 +16,12 @@ services:
     volumes:
       - /opt/appdata/nextcloud-ffmpeg:/var/www/html:rw
       - /opt/appdata/nextcloud-ffmpeg/var/www/html/data:/var/www/html/data:rw
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:80/status.php"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 120s
     labels:
       - "traefik.enable=true"
       - "traefik.docker.network=proxy"

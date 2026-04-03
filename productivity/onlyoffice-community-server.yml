@@ -28,6 +28,12 @@ services:
     volumes:
       - /opt/appdata/onlyoffice/CommunityServer/data:/var/www/onlyoffice/Data:rw
       - /opt/appdata/onlyoffice/CommunityServer/logs:/var/log/onlyoffice:rw
+    healthcheck:
+      test: ["CMD-SHELL", "wget --no-verbose --tries=1 --spider http://localhost:80/ || exit 1"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 30s
     labels:
       - "traefik.enable=true"
       - "traefik.docker.network=proxy"

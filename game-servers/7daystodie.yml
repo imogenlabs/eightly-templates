@@ -23,6 +23,12 @@ services:
     volumes:
       - /opt/appdata/7daystodie/serverdata/steamcmd:/serverdata/steamcmd:rw
       - /opt/appdata/7daystodie/serverdata/serverfiles:/serverdata/serverfiles:rw
+    healthcheck:
+      test: ["CMD-SHELL", "wget --no-verbose --tries=1 --spider http://localhost:26900/ || exit 1"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 30s
     labels:
       - "traefik.enable=true"
       - "traefik.docker.network=proxy"

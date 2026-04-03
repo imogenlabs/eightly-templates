@@ -21,6 +21,12 @@ services:
       - /opt/appdata/frigate:/config:rw
       - /opt/appdata/frigate/media/frigate:/media/frigate:rw
       - /opt/appdata/frigate/etc/localtime:/etc/localtime:rw
+    healthcheck:
+      test: ["CMD-SHELL", "curl -f http://localhost:5000/api/version || exit 1"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 60s
     labels:
       - "traefik.enable=true"
       - "traefik.docker.network=proxy"

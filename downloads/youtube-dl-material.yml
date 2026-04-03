@@ -22,6 +22,12 @@ services:
       - /opt/appdata/youtube-dl-material/app/video/:/app/video/:rw
       - /opt/appdata/youtube-dl-material/app/subscriptions/:/app/subscriptions/:rw
       - /opt/appdata/youtubedl-material:/app/appdata:rw
+    healthcheck:
+      test: ["CMD-SHELL", "wget --no-verbose --tries=1 --spider http://localhost:17442/ || exit 1"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 30s
     labels:
       - "traefik.enable=true"
       - "traefik.docker.network=proxy"

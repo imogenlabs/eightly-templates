@@ -19,6 +19,12 @@ services:
     volumes:
       - /opt/appdata/thingsboard-postgres/data:/data:rw
       - /opt/appdata/thingsboard-postgres/logs:/var/log/thingsboard:rw
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-postgres}"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 30s
     labels:
       - "traefik.enable=true"
       - "traefik.docker.network=proxy"

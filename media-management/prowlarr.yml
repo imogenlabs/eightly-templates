@@ -19,6 +19,12 @@ services:
     volumes:
       - "${APPFOLDER}/prowlarr:/config:rw"
       - "unionfs:/mnt"
+    healthcheck:
+      test: ["CMD-SHELL", "curl -f http://localhost:9696/ping || exit 1"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 60s
     labels:
       - "traefik.enable=true"
       - "traefik.docker.network=proxy"

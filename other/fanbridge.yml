@@ -18,6 +18,12 @@ services:
       - /var/local/emhttp:/unraid:ro
       - /dev/ttyACM0:/dev/ttyACM0:rw
       - /var/local/emhttp/disks.ini:/unraid/disks.ini:ro
+    healthcheck:
+      test: ["CMD-SHELL", "wget --no-verbose --tries=1 --spider http://localhost:8080/ || exit 1"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 30s
     labels:
       - "traefik.enable=true"
       - "traefik.docker.network=proxy"

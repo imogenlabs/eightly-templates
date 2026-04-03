@@ -15,6 +15,12 @@ services:
       - proxy
     volumes:
       - /opt/appdata/uptime-kuma-api/db:/db:rw
+    healthcheck:
+      test: ["CMD", "node", "/app/extra/healthcheck.js"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 30s
     labels:
       - "traefik.enable=true"
       - "traefik.docker.network=proxy"

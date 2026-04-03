@@ -17,6 +17,12 @@ services:
       - /opt/appdata/rolemaster-era-server/srv/ERA-Linux/:/srv/ERA-Linux/:rw
       - /opt/appdata/rolemaster-era-server/srv/Characters:/srv/Characters:rw
       - /opt/appdata/rolemaster-era-server/srv/Modules:/srv/Modules:rw
+    healthcheck:
+      test: ["CMD-SHELL", "wget --no-verbose --tries=1 --spider http://localhost:7777/ || exit 1"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 30s
     labels:
       - "traefik.enable=true"
       - "traefik.docker.network=proxy"

@@ -18,6 +18,12 @@ services:
       - /opt/appdata/jitstreamer-eb/app/jitstreamer.db:/app/jitstreamer.db:rw
       - /opt/appdata/jitstreamer-eb/etc/wireguard:/etc/wireguard:rw
       - /opt/appdata/jitstreamer-eb/var/lib/lockdown:/var/lib/lockdown:rw
+    healthcheck:
+      test: ["CMD-SHELL", "wget --no-verbose --tries=1 --spider http://localhost:9172/ || exit 1"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 30s
     labels:
       - "traefik.enable=true"
       - "traefik.docker.network=proxy"

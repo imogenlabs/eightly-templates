@@ -24,6 +24,12 @@ services:
       - /opt/appdata/garage-s3-tailscale/data:/data:rw
       - /opt/appdata/garage-s3-tailscale/config:/config:rw
       - /opt/appdata/garage-s3-tailscale/var/lib/tailscale:/var/lib/tailscale:rw
+    healthcheck:
+      test: ["CMD-SHELL", "wget --no-verbose --tries=1 --spider http://localhost:9000/ || exit 1"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 30s
     labels:
       - "traefik.enable=true"
       - "traefik.docker.network=proxy"

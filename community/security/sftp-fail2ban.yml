@@ -23,6 +23,12 @@ services:
     volumes:
       - /mnt/:/home/admin/sftp:rw
       - /opt/appdata/sftp-fail2ban:/config:rw
+    healthcheck:
+      test: ["CMD", "fail2ban-client", "ping"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 10s
     labels:
       - "traefik.enable=true"
       - "traefik.docker.network=proxy"

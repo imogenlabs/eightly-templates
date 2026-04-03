@@ -18,6 +18,12 @@ services:
       - /opt/appdata/ts3musicbot/app/ts3mb_tmp:/app/ts3mb_tmp:rw
       - /opt/appdata/ts3musicbot/app/ts3mb_core:/app/ts3mb_core:rw
       - /opt/appdata/ts3musicbot/ts3mb_media:/ts3mb_media:rw
+    healthcheck:
+      test: ["CMD-SHELL", "wget --no-verbose --tries=1 --spider http://localhost:8080/ || exit 1"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 30s
     labels:
       - "traefik.enable=true"
       - "traefik.docker.network=proxy"

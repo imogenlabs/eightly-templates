@@ -23,6 +23,12 @@ services:
       - /opt/appdata/reaparr/Music:/Music:rw
       - /opt/appdata/reaparr/Photos:/Photos:rw
       - /opt/appdata/reaparr/Other:/Other:rw
+    healthcheck:
+      test: ["CMD-SHELL", "wget --no-verbose --tries=1 --spider http://localhost:7000/ || exit 1"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 30s
     labels:
       - "traefik.enable=true"
       - "traefik.docker.network=proxy"

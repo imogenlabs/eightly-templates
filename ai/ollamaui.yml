@@ -17,6 +17,12 @@ services:
     volumes:
       - /opt/appdata/OllamaUI/ollama_models:/root/.ollama:rw
       - /opt/appdata/OllamaUI/ui_database:/app/data:rw
+    healthcheck:
+      test: ["CMD-SHELL", "curl -f http://localhost:11434/ || exit 1"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 60s
     labels:
       - "traefik.enable=true"
       - "traefik.docker.network=proxy"

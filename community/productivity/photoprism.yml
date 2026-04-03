@@ -17,6 +17,12 @@ services:
       - /opt/appdata/photoprism/photoprism/storage:/photoprism/storage:rw
       - /opt/appdata/photoprism/photoprism/originals:/photoprism/originals:rw
       - /opt/appdata/photoprism/photoprism/import:/photoprism/import:rw
+    healthcheck:
+      test: ["CMD-SHELL", "curl -f http://localhost:2342/api/v1/status || exit 1"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 60s
     labels:
       - "traefik.enable=true"
       - "traefik.docker.network=proxy"

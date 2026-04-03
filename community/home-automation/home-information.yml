@@ -27,6 +27,12 @@ services:
       - /opt/appdata/home-information/database:/data/database:rw
       - /opt/appdata/home-information/media:/data/media:rw
       - /opt/appdata/home-information/env:/env:ro
+    healthcheck:
+      test: ["CMD-SHELL", "wget --no-verbose --tries=1 --spider http://localhost:8000/ || exit 1"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 30s
     labels:
       - "traefik.enable=true"
       - "traefik.docker.network=proxy"

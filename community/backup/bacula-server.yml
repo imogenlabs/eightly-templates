@@ -26,6 +26,12 @@ services:
       - /opt/appdata/bacula-server/log/bacula:/opt/bacula/log:rw
       - /opt/appdata/bacula-server/log/apache2:/var/log/apache2:rw
       - /opt/appdata/bacula-server/bacularis:/etc/bacularis:rw
+    healthcheck:
+      test: ["CMD-SHELL", "wget --no-verbose --tries=1 --spider http://localhost:9103/ || exit 1"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 30s
     labels:
       - "traefik.enable=true"
       - "traefik.docker.network=proxy"

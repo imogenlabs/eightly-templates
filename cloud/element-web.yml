@@ -15,6 +15,12 @@ services:
       - proxy
     volumes:
       - /opt/appdata/element-web/app/config.json:/app/config.json:rw
+    healthcheck:
+      test: ["CMD", "wget", "-q", "--spider", "http://localhost:80/config.json"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 10s
     labels:
       - "traefik.enable=true"
       - "traefik.docker.network=proxy"

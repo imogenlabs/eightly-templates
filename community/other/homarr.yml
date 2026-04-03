@@ -21,6 +21,12 @@ services:
     volumes:
       - /opt/appdata/homarr/appdata:/appdata:rw
       - /opt/appdata/homarr/var/run/docker.sock:/var/run/docker.sock:ro
+    healthcheck:
+      test: ["CMD", "wget", "--spider", "-q", "http://localhost:7575/"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 30s
     labels:
       - "traefik.enable=true"
       - "traefik.docker.network=proxy"

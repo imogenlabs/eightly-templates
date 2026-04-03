@@ -22,6 +22,12 @@ services:
       - /mnt/cache/appdata/mysql/logs:/var/log/mysql:rw
       - /mnt/cache/appdata/mysql/conf.d:/etc/mysql/conf.d:rw
       - /mnt/cache/appdata/mysql/initdb:/docker-entrypoint-initdb.d:rw
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 30s
     labels:
       - "traefik.enable=true"
       - "traefik.docker.network=proxy"

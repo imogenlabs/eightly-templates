@@ -18,6 +18,12 @@ services:
     volumes:
       - /opt/appdata/wallabag/:/var/www/wallabag/data:rw
       - /opt/appdata/wallabag/images/:/var/www/wallabag/web/assets/images:rw
+    healthcheck:
+      test: ["CMD", "curl", "-f", "--user-agent", "healthcheck", "http://localhost/api/info"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 60s
     labels:
       - "traefik.enable=true"
       - "traefik.docker.network=proxy"

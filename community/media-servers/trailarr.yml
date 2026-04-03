@@ -17,6 +17,12 @@ services:
       - /opt/appdata/trailarr:/config:rw
       - /opt/appdata/trailarrRADARR_ROOT_FOLDER:RADARR_ROOT_FOLDER:rw
       - /opt/appdata/trailarrSONARR_ROOT_FOLDER:SONARR_ROOT_FOLDER:rw
+    healthcheck:
+      test: ["CMD-SHELL", "wget --no-verbose --tries=1 --spider http://localhost:7889/ || exit 1"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 30s
     labels:
       - "traefik.enable=true"
       - "traefik.docker.network=proxy"

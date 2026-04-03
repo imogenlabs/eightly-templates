@@ -18,6 +18,12 @@ services:
     volumes:
       - /opt/appdata/tubesync:/config:rw
       - /opt/appdata/tubesync/downloads:/downloads:rw
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:4848/healthcheck"]
+      interval: 60s
+      timeout: 10s
+      retries: 3
+      start_period: 180s
     labels:
       - "traefik.enable=true"
       - "traefik.docker.network=proxy"

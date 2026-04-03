@@ -19,6 +19,12 @@ services:
       - /var/run/docker.sock:/var/run/docker.sock:rw
       - /mnt/pterodactyl-node/data:/mnt/user/pterodactyl-node/data:rw
       - /tmp/pterodactyl:/tmp/pterodactyl:rw
+    healthcheck:
+      test: ["CMD-SHELL", "wget --no-verbose --tries=1 --spider http://localhost:2022/ || exit 1"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 30s
     labels:
       - "traefik.enable=true"
       - "traefik.docker.network=proxy"

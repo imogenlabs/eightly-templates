@@ -30,6 +30,12 @@ services:
       - proxy
     volumes:
       - /opt/appdata/forgotten_movies/data:/app/data:rw
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:2368/ghost/api/admin/site/"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 60s
     labels:
       - "traefik.enable=true"
       - "traefik.docker.network=proxy"

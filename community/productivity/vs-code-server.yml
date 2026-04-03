@@ -19,6 +19,12 @@ services:
       - /opt/appdata/vs-code-server/root/.vscode/server-data:/root/.vscode/server-data:rw
       - /opt/appdata/vs-code-server/root/.vscode/user-data:/root/.vscode/user-data:rw
       - /opt/appdata/vs-code-server/root/.vscode/extensions:/root/.vscode/extensions:rw
+    healthcheck:
+      test: ["CMD-SHELL", "curl -f http://localhost:8080/healthz || exit 1"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 30s
     labels:
       - "traefik.enable=true"
       - "traefik.docker.network=proxy"

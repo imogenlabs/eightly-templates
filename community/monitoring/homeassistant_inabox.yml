@@ -36,6 +36,12 @@ services:
       - /lib:/host/lib:rw
       - /var/run/docker.sock:/var/run/docker.sock:rw
     privileged: true
+    healthcheck:
+      test: ["CMD-SHELL", "curl -f http://localhost:8123/ || exit 1"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 120s
     labels:
       - "traefik.enable=true"
       - "traefik.docker.network=proxy"

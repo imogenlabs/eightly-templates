@@ -20,6 +20,12 @@ services:
       - /opt/appdata/planka/user-avatars:/app/public/user-avatars:rw
       - /opt/appdata/planka/project-background-images:/app/public/project-background-images:rw
       - /opt/appdata/planka/attachments:/app/private/attachments:rw
+    healthcheck:
+      test: ["CMD-SHELL", "wget --no-verbose --tries=1 --spider http://localhost:1337/ || exit 1"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 30s
     labels:
       - "traefik.enable=true"
       - "traefik.docker.network=proxy"

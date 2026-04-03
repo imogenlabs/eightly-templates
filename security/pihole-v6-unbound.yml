@@ -28,6 +28,12 @@ services:
       - /opt/appdata/pihole-unbound:/config:rw
       - /opt/appdata/pihole-unbound/etc_pihole-unbound:/etc/pihole:rw
       - /opt/appdata/pihole-unbound/etc_pihole_dnsmasq-unbound:/etc/dnsmasq.d:rw
+    healthcheck:
+      test: ["CMD-SHELL", "dig +norecurse +retry=0 @127.0.0.1 pi.hole || exit 1"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 30s
     labels:
       - "traefik.enable=true"
       - "traefik.docker.network=proxy"

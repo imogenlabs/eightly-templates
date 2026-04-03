@@ -13,6 +13,12 @@ services:
       - proxy
     volumes:
       - /mnt/cache/app_config/home-assistant:/config:rw
+    healthcheck:
+      test: ["CMD-SHELL", "curl -f http://localhost:8123/ || exit 1"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 120s
 networks:
   proxy:
     driver: bridge

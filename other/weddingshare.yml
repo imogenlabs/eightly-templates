@@ -25,6 +25,12 @@ services:
       - /opt/appdata/WeddingShare/uploads:/app/wwwroot/uploads:rw
       - /opt/appdata/WeddingShare/thumbnails:/app/wwwroot/thumbnails:rw
       - /opt/appdata/WeddingShare/custom_resources:/app/wwwroot/custom_resources:rw
+    healthcheck:
+      test: ["CMD-SHELL", "wget --no-verbose --tries=1 --spider http://localhost:5000/ || exit 1"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 30s
     labels:
       - "traefik.enable=true"
       - "traefik.docker.network=proxy"

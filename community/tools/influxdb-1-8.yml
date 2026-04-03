@@ -16,6 +16,12 @@ services:
       - proxy
     volumes:
       - /opt/appdata/influxdb-1-8/var/lib/influxdb:/var/lib/influxdb:rw
+    healthcheck:
+      test: ["CMD", "influx", "ping"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 30s
     labels:
       - "traefik.enable=true"
       - "traefik.docker.network=proxy"

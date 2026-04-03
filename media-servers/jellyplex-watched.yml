@@ -35,6 +35,12 @@ services:
       - EMBY_BASEURL=http://localhost:8097
     networks:
       - proxy
+    healthcheck:
+      test: ["CMD-SHELL", "curl -f http://localhost:32400/identity || exit 1"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 120s
 networks:
   proxy:
     driver: bridge

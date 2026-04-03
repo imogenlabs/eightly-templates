@@ -30,6 +30,12 @@ services:
       - proxy
     volumes:
       - /opt/appdata/immich_kiosk/config.yaml:/config.yaml:rw
+    healthcheck:
+      test: ["CMD", "mongosh", "--eval", "db.adminCommand('ping')"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 30s
     labels:
       - "traefik.enable=true"
       - "traefik.docker.network=proxy"

@@ -18,6 +18,12 @@ services:
       - /opt/appdata/cabernet/app/data:/app/data:rw
       - /opt/appdata/cabernet/app/plugins_ext:/app/plugins_ext:rw
       - /opt/appdata/cabernet/app/.cabernet:/app/.cabernet:rw
+    healthcheck:
+      test: ["CMD-SHELL", "wget --no-verbose --tries=1 --spider http://localhost:6077/ || exit 1"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 30s
     labels:
       - "traefik.enable=true"
       - "traefik.docker.network=proxy"

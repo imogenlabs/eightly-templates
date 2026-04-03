@@ -22,6 +22,12 @@ services:
     volumes:
       - /opt/appdata/print-blockage-stopper:/data:rw
       - /usr/local/emhttp/webGui/scripts/notify:/unraid/notify:rw
+    healthcheck:
+      test: ["CMD-SHELL", "wget --no-verbose --tries=1 --spider http://localhost:8631/ || exit 1"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 30s
     labels:
       - "traefik.enable=true"
       - "traefik.docker.network=proxy"

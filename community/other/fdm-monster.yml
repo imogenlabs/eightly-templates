@@ -16,6 +16,12 @@ services:
     volumes:
       - /mnt/fdm-monster/media:/app/media:rw
       - /mnt/fdm-monster/database:/app/database:rw
+    healthcheck:
+      test: ["CMD-SHELL", "wget --no-verbose --tries=1 --spider http://localhost:4000/ || exit 1"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 30s
     labels:
       - "traefik.enable=true"
       - "traefik.docker.network=proxy"

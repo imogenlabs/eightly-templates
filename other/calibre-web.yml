@@ -19,6 +19,12 @@ services:
     volumes:
       - /opt/appdata/calibre-web/config:/config:rw
       - /opt/appdata/calibre-web/books:/books:rw
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8083/login"]
+      interval: 60s
+      timeout: 10s
+      retries: 3
+      start_period: 30s
     labels:
       - "traefik.enable=true"
       - "traefik.docker.network=proxy"

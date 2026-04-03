@@ -25,6 +25,12 @@ services:
       - /opt/appdata/nicotine-plus/data/downloads/incomplete:/data/downloads/incomplete:rw
       - /opt/appdata/nicotine-plus/data/share:/data/share:rw
       - /opt/appdata/nicotine-plus/config:/config:rw
+    healthcheck:
+      test: ["CMD-SHELL", "wget --no-verbose --tries=1 --spider http://localhost:6080/ || exit 1"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 30s
     labels:
       - "traefik.enable=true"
       - "traefik.docker.network=proxy"
