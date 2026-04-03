@@ -1,0 +1,22 @@
+---
+services:
+  muse:
+    hostname: muse
+    container_name: muse
+    image: codetheweb/muse
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - BOT_STATUS=online|idle|dnd
+      - BOT_ACTIVITY_TYPE=|PLAYING|LISTENING|WATCHING|STREAMING
+      - CACHE_LIMIT=2GB
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/muse/data:/data:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

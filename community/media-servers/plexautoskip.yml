@@ -1,0 +1,21 @@
+---
+services:
+  plexautoskip:
+    hostname: plexautoskip
+    container_name: plexautoskip
+    image: ghcr.io/mdhiggins/plexautoskip-docker
+    restart: unless-stopped
+    environment:
+      - PGID=100
+      - PUID=99
+      - TZ=UTC
+      - PAS_UPDATE=true
+      - UMASK=002
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/plexautoskip/config:/config:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

@@ -1,0 +1,19 @@
+---
+services:
+  adsb-adsbexchange:
+    hostname: adsb-adsbexchange
+    container_name: adsb-adsbexchange
+    image: mikenye/adsbexchange
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=America/Chicago
+      - BEASTPORT=30005
+      - ALT=182m
+    networks:
+      - proxy
+networks:
+  proxy:
+    driver: bridge
+    external: true

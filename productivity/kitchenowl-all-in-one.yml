@@ -1,0 +1,22 @@
+---
+services:
+  kitchenowl-all-in-one:
+    hostname: kitchenowl-all-in-one
+    container_name: kitchenowl-all-in-one
+    image: tombursch/kitchenowl
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - JWT_SECRET_KEY=PLEASE_CHANGE_ME
+    ports:
+      - 8123:8080/tcp
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/kitchenowl:/data:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

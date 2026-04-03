@@ -1,0 +1,29 @@
+---
+services:
+  unraid-api-re:
+    hostname: unraid-api-re
+    container_name: unraid-api-re
+    image: bokker/unraidapi-re
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - MQTTBroker=hassio
+      - MQTTPort=1883
+      - MQTTUser=mqtt
+      - MQTTPass=pass
+      - MQTTBaseTopic=homeassistant
+      - KeyStorage=config
+      - WRITE_HTML_OUTPUT=false
+      - RetainMessages=false
+    ports:
+      - 3005:80/tcp
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/Unraid-API:/app/config:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

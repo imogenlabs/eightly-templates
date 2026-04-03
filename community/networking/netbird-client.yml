@@ -1,0 +1,16 @@
+---
+services:
+  netbird-client:
+    hostname: netbird-client
+    container_name: netbird-client
+    image: netbirdio/netbird
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - NB_MANAGEMENT_URL=https://api.netbird.io
+      - NB_ADMIN_URL=https://app.netbird.io
+    network_mode: host
+    volumes:
+      - /opt/appdata/netbird-client/var/lib/netbird:/var/lib/netbird:rw

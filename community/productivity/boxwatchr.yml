@@ -1,0 +1,23 @@
+---
+services:
+  boxwatchr:
+    hostname: boxwatchr
+    container_name: boxwatchr
+    image: ghcr.io/nulcraft/boxwatchr:latest
+    restart: unless-stopped
+    environment:
+      - PGID=100
+      - PUID=99
+      - TZ=UTC
+    ports:
+      - 80:8143/tcp
+      - 11334:11334/tcp
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/boxwatchr/config:/app/config:rw
+      - /opt/appdata/boxwatchr/data:/app/data:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

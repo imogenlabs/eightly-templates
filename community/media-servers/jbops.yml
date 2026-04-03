@@ -1,0 +1,21 @@
+---
+services:
+  jbops:
+    hostname: jbops
+    container_name: jbops
+    image: ghcr.io/home-operations/jbops:rolling
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - JBOPS__SCRIPT_PATH=fun/plexapi_haiku.py
+      - PLEXAPI_CONFIG_PATH=/config/config.ini
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/jbops/config/config.ini:/config/config.ini:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

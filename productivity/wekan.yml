@@ -1,0 +1,22 @@
+---
+services:
+  wekan:
+    hostname: wekan
+    container_name: wekan
+    image: wekanteam/wekan
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - MONGO_URL=mongodb://db
+    ports:
+      - 5555:8080/tcp
+    networks:
+      - proxy
+    volumes:
+      - /mnt/user:/unraid:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

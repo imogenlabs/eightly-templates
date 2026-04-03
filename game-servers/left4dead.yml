@@ -1,0 +1,23 @@
+---
+services:
+  left4dead:
+    hostname: left4dead
+    container_name: left4dead
+    image: ghcr.io/ich777/steamcmd:l4d
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+    ports:
+      - 27015:27015/udp
+      - 27015:27015/tcp
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/left4dead/serverdata/steamcmd:/serverdata/steamcmd:rw
+      - /opt/appdata/left4dead/serverdata/serverfiles:/serverdata/serverfiles:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

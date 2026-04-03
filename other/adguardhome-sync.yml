@@ -1,0 +1,23 @@
+---
+services:
+  adguardhome-sync:
+    hostname: adguardhome-sync
+    container_name: adguardhome-sync
+    image: lscr.io/linuxserver/adguardhome-sync
+    restart: unless-stopped
+    environment:
+      - PGID=100
+      - PUID=99
+      - TZ=UTC
+      - CONFIGFILE=/config/adguardhome-sync.yaml
+      - UMASK=022
+    ports:
+      - 8080:8080/tcp
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/adguardhome-sync/config:/config:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

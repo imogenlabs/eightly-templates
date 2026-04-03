@@ -1,0 +1,29 @@
+---
+services:
+  filemanagerapi:
+    hostname: filemanagerapi
+    container_name: filemanagerapi
+    image: jandrop/file-manager-api:latest
+    restart: unless-stopped
+    environment:
+      - PGID=100
+      - PUID=99
+      - TZ=UTC
+      - BASE_PATH=/mnt/user
+      - UMASK=022
+      - DEBUG=false
+      - CORS_ORIGINS=["http://localhost","http://localhost:8080","http://localhost:3000","http://localhost:8764"]
+      - MAX_UPLOAD_SIZE=53687091200
+      - SHOW_HIDDEN_FILES=false
+      - ENABLE_FILE_DELETION=true
+      - ENABLE_RECURSIVE_DELETE=true
+    ports:
+      - 8765:8000/tcp
+    networks:
+      - proxy
+    volumes:
+      - /mnt/user:/mnt/user:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

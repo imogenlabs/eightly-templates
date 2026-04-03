@@ -1,0 +1,29 @@
+---
+services:
+  microbin:
+    hostname: microbin
+    container_name: microbin
+    image: danielszabo99/microbin
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - MICROBIN_ENCRYPTION_CLIENT_SIDE=false
+      - MICROBIN_ENCRYPTION_SERVER_SIDE=false
+      - MICROBIN_PRIVATE=true
+      - MICROBIN_GC_DAYS=90
+      - MICROBIN_ENABLE_BURN_AFTER=0
+      - MICROBIN_QR=false
+      - MICROBIN_DEFAULT_EXPIRY=24hour
+      - MICROBIN_DISABLE_TELEMETRY=false
+    ports:
+      - 8080:8080/tcp
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/microbin/:/app:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

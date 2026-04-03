@@ -1,0 +1,20 @@
+---
+services:
+  reactionlight:
+    hostname: reactionlight
+    container_name: reactionlight
+    image: ghcr.io/eibex/reaction-light:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/reaction-light/files:/bot/files:rw
+      - /opt/appdata/reaction-light/config:/bot/config:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

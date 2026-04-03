@@ -1,0 +1,19 @@
+---
+services:
+  redis:
+    hostname: redis
+    container_name: redis
+    image: redis
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+    ports:
+      - 6379:6379/tcp
+    networks:
+      - proxy
+networks:
+  proxy:
+    driver: bridge
+    external: true

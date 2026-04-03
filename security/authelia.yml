@@ -1,0 +1,21 @@
+---
+services:
+  authelia:
+    hostname: authelia
+    container_name: authelia
+    image: authelia/authelia
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+    ports:
+      - 9091:9091/tcp
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/authelia:/config:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

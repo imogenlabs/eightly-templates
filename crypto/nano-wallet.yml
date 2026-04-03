@@ -1,0 +1,20 @@
+---
+services:
+  nano-wallet:
+    hostname: nano-wallet
+    container_name: nano-wallet
+    image: lscr.io/linuxserver/nano-wallet
+    restart: unless-stopped
+    environment:
+      - PGID=100
+      - PUID=99
+      - TZ=UTC
+      - UMASK=022
+    ports:
+      - 80:80/tcp
+    networks:
+      - proxy
+networks:
+  proxy:
+    driver: bridge
+    external: true

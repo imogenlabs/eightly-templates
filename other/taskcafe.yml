@@ -1,0 +1,20 @@
+---
+services:
+  taskcafe:
+    hostname: taskcafe
+    container_name: taskcafe
+    image: taskcafe/taskcafe
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - TASKCAFE_MIGRATE=true
+    ports:
+      - 3298:3333/tcp
+    networks:
+      - proxy
+networks:
+  proxy:
+    driver: bridge
+    external: true

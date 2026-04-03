@@ -1,0 +1,24 @@
+---
+services:
+  apprise-api:
+    hostname: apprise-api
+    container_name: apprise-api
+    image: lscr.io/linuxserver/apprise-api
+    restart: unless-stopped
+    environment:
+      - PGID=100
+      - PUID=99
+      - TZ=UTC
+      - APPRISE_ATTACH_SIZE=0
+      - UMASK=022
+    ports:
+      - 8000:8000/tcp
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/apprise-api/config:/config:rw
+      - /opt/appdata/apprise-api/attachments:/attachments:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

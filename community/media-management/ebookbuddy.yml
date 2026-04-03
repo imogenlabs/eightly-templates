@@ -1,0 +1,22 @@
+---
+services:
+  ebookbuddy:
+    hostname: ebookbuddy
+    container_name: ebookbuddy
+    image: thewicklowwolf/ebookbuddy:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+    ports:
+      - 5000:5000/tcp
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/ebookbuddy:/ebookbuddy/config:rw
+      - /opt/appdata/ebookbuddy/etc/localtime:/etc/localtime:ro
+networks:
+  proxy:
+    driver: bridge
+    external: true

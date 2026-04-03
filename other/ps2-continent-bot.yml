@@ -1,0 +1,19 @@
+---
+services:
+  ps2-continent-bot:
+    hostname: ps2-continent-bot
+    container_name: ps2-continent-bot
+    image: wupasscat/continentbot
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - CENSUS_API_KEY=s:example
+      - LOG_LEVEL=INFO
+    networks:
+      - proxy
+networks:
+  proxy:
+    driver: bridge
+    external: true

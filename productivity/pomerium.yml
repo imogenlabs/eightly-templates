@@ -1,0 +1,24 @@
+---
+services:
+  pomerium:
+    hostname: pomerium
+    container_name: pomerium
+    image: pomerium/pomerium
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+    ports:
+      - 443:443/tcp
+      - 80:80/tcp
+      - 5443:5443/tcp
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/pomerium:/data:rw
+      - /opt/appdata/pomerium/pomerium:/pomerium/:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

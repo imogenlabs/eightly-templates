@@ -1,0 +1,25 @@
+---
+services:
+  rust:
+    hostname: rust
+    container_name: rust
+    image: ghcr.io/ich777/steamcmd:rust
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+    ports:
+      - 28015:28015/udp
+      - 28016:28016/udp
+      - 28017:28017/tcp
+      - 28018:28018/tcp
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/rust/serverdata/steamcmd:/serverdata/steamcmd:rw
+      - /opt/appdata/rust/serverdata/serverfiles:/serverdata/serverfiles:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

@@ -1,0 +1,21 @@
+---
+services:
+  postgresql17:
+    hostname: postgresql17
+    container_name: postgresql17
+    image: postgres:17
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+    ports:
+      - 5432:5432/tcp
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/postgresql17:/var/lib/postgresql/data:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

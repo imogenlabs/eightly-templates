@@ -1,0 +1,28 @@
+---
+services:
+  youtube-dl-material:
+    hostname: youtube-dl-material
+    container_name: youtube-dl-material
+    image: voc0der/youtubedl-material:nightly
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - ytdl_title_top=YoutubeDL Material
+      - UID=99
+      - GID=100
+      - ytdl_allow_advanced_download=true|false
+    ports:
+      - 17442:17442/tcp
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/youtube-dl-material/app/audio/:/app/audio/:rw
+      - /opt/appdata/youtube-dl-material/app/video/:/app/video/:rw
+      - /opt/appdata/youtube-dl-material/app/subscriptions/:/app/subscriptions/:rw
+      - /opt/appdata/youtubedl-material:/app/appdata:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

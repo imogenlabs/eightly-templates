@@ -1,0 +1,29 @@
+---
+services:
+  imgburn:
+    hostname: imgburn
+    container_name: imgburn
+    image: ghcr.io/jwolvers/imgburn-wine-container:main-ubuntu22
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - SECURE_CONNECTION=0
+      - DISPLAY_WIDTH=900
+      - DISPLAY_HEIGHT=700
+      - USER_ID=99
+      - GROUP_ID=100
+      - CLEAN_TMP_DIR=1
+    ports:
+      - 5888:5800/tcp
+      - 5999:5900/tcp
+    networks:
+      - proxy
+    volumes:
+      - /mnt/:/drive_d/:rw
+      - /mnt/cache/appdata/ImgBurn/:/config:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

@@ -1,0 +1,22 @@
+---
+services:
+  guacamole:
+    hostname: guacamole
+    container_name: guacamole
+    image: cleao/guacamole:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+    ports:
+      - 8080:8080/tcp
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/guacamole/var/lib/guacamole/recordings:/var/lib/guacamole/recordings:rw
+      - /opt/appdata/Guacamole:/config:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

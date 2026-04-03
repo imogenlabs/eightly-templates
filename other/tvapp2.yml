@@ -1,0 +1,27 @@
+---
+services:
+  tvapp2:
+    hostname: tvapp2
+    container_name: tvapp2
+    image: ghcr.io/thebinaryninja/tvapp2:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - WEB_IP=0.0.0.0
+      - WEB_PORT=4124
+      - URL_REPO=https://git.binaryninja.net/BinaryNinja/
+      - DIR_BUILD=/usr/src/app
+      - DIR_RUN=/usr/bin/app
+    ports:
+      - 4124:4124/tcp
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/tvapp2/config:/config:rw
+      - /opt/appdata/tvapp2/build:/usr/bin/app:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

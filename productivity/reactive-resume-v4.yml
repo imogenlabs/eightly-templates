@@ -1,0 +1,40 @@
+---
+services:
+  reactive-resume-v4:
+    hostname: reactive-resume-v4
+    container_name: reactive-resume-v4
+    image: amruthpillai/reactive-resume:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - PUBLIC_URL=http://your.cv.app.address.or.IP
+      - STORAGE_URL=http://your.cv.storage.address.or.IP/default
+      - CHROME_TOKEN=chrome_token
+      - CHROME_URL=ws://chrome:3010
+      - DATABASE_URL=postgresql://postgres:postgres@postgres:5432/postgres
+      - ACCESS_TOKEN_SECRET=access_token_secret
+      - REFRESH_TOKEN_SECRET=refresh_token_secret
+      - MAIL_FROM=your@example.com
+      - SMTP_URL=smtp://username:password@smtp.example.com:587
+      - STORAGE_ENDPOINT=Address.or.IP.of.MinIO
+      - STORAGE_PORT=9768
+      - STORAGE_ACCESS_KEY=MinIO_User
+      - STORAGE_SECRET_KEY=MinIO_Pass
+      - REDIS_URL=redis://default:password@redis:6379
+      - DISABLE_SIGNUPS=false
+      - DISABLE_EMAIL_AUTH=false
+      - STORAGE_USE_SSL=false
+      - STORAGE_BUCKET=default
+      - STORAGE_REGION=us-east-1
+      - NODE_ENV=production
+      - PORT=3000
+    ports:
+      - 3000:3000/tcp
+    networks:
+      - proxy
+networks:
+  proxy:
+    driver: bridge
+    external: true

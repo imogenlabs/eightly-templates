@@ -1,0 +1,30 @@
+---
+services:
+  machinaris-pipscoin:
+    hostname: machinaris-pipscoin
+    container_name: machinaris-pipscoin
+    image: ghcr.io/guydavis/machinaris-pipscoin
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - plots_dir=/plots1
+      - mode=fullnode
+      - blockchains=pipscoin
+      - blockchain_db_download=false
+    ports:
+      - 8958:8958/tcp
+      - 7477:7477/tcp
+      - 16339:16339/tcp
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/machinaris-pipscoin:/root/.chia:rw
+      - /opt/appdata/machinaris/mnemonic.txt:/root/.chia/mnemonic.txt:ro
+      - /opt/appdata/machinaris-pipscoin/plots1:/plots1:rw
+      - /opt/appdata/machinaris-pipscoin/plotting:/plotting:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

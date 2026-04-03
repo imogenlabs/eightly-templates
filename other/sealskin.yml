@@ -1,0 +1,26 @@
+---
+services:
+  sealskin:
+    hostname: sealskin
+    container_name: sealskin
+    image: lscr.io/linuxserver/sealskin
+    restart: unless-stopped
+    environment:
+      - PGID=100
+      - PUID=99
+      - TZ=UTC
+      - HOST_URL=IP or subdomain.doman.com
+      - UMASK=022
+    ports:
+      - 8443:8443/tcp
+      - 8000:8000/tcp
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/sealskin/config:/config:rw
+      - /opt/appdata/sealskin/storage:/storage:rw
+      - /opt/appdata/sealskin/var/run/docker.sock:/var/run/docker.sock:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

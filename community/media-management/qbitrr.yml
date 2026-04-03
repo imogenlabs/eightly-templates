@@ -1,0 +1,23 @@
+---
+services:
+  qbitrr:
+    hostname: qbitrr
+    container_name: qbitrr
+    image: feramance/qbitrr
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - RESTART_TIMER=0
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/qbitrr/sonarr.db:/sonarr.db:ro
+      - /opt/appdata/qbitrr/radarr.db:/radarr.db:ro
+      - /opt/appdata/qbitrr/completed_downloads:/completed_downloads:rw
+      - /opt/appdata/qbitrr:/config:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

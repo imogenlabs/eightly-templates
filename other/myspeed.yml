@@ -1,0 +1,21 @@
+---
+services:
+  myspeed:
+    hostname: myspeed
+    container_name: myspeed
+    image: germannewsmaker/myspeed
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+    ports:
+      - 5216:5216/tcp
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/myspeed:/myspeed/data:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

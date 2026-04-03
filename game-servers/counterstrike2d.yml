@@ -1,0 +1,21 @@
+---
+services:
+  counterstrike2d:
+    hostname: counterstrike2d
+    container_name: counterstrike2d
+    image: ghcr.io/ich777/cs2dserver
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+    ports:
+      - 36963:36963/udp
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/counterstrike2d/serverdata/serverfiles:/serverdata/serverfiles:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

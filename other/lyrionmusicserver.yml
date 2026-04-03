@@ -1,0 +1,25 @@
+---
+services:
+  lyrionmusicserver:
+    hostname: lyrionmusicserver
+    container_name: lyrionmusicserver
+    image: ghcr.io/lms-community/lyrionmusicserver:rc
+    restart: unless-stopped
+    environment:
+      - PGID=100
+      - PUID=99
+      - TZ=UTC
+    ports:
+      - 9000:9000/tcp
+      - 3483:3483/tcp
+      - 3483:3483/udp
+      - 9090:9090/tcp
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/lyrionmusicserver/music:/music:rw
+      - /opt/appdata/LyrionMusicServer:/config:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

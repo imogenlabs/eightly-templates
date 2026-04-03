@@ -1,0 +1,23 @@
+---
+services:
+  dogwalk:
+    hostname: dogwalk
+    container_name: dogwalk
+    image: lscr.io/linuxserver/dogwalk
+    restart: unless-stopped
+    environment:
+      - PGID=100
+      - PUID=99
+      - TZ=UTC
+      - UMASK=022
+    ports:
+      - 3000:3000/tcp
+      - 3001:3001/tcp
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/dogwalk/config:/config:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

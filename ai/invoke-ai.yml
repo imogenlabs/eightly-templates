@@ -1,0 +1,22 @@
+---
+services:
+  invoke-ai:
+    hostname: invoke-ai
+    container_name: invoke-ai
+    image: ghcr.io/invoke-ai/invokeai:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - INVOKEAI_ROOT=/invokeai_root
+    ports:
+      - 9090:9090/tcp
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/invoke_ai:/invokeai_root:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

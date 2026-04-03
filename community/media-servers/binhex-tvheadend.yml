@@ -1,0 +1,25 @@
+---
+services:
+  binhex-tvheadend:
+    hostname: binhex-tvheadend
+    container_name: binhex-tvheadend
+    image: ghcr.io/binhex/arch-tvheadend
+    restart: unless-stopped
+    environment:
+      - PGID=100
+      - PUID=99
+      - TZ=UTC
+      - ENABLE_HEALTHCHECK=yes|no
+      - HEALTHCHECK_HOSTNAME=google.com
+      - UMASK=000
+    ports:
+      - 9981:9981/tcp
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/tvheadend:/config:rw
+      - /opt/appdata/binhex-tvheadend/data:/data:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

@@ -1,0 +1,21 @@
+---
+services:
+  kitana:
+    hostname: kitana
+    container_name: kitana
+    image: pannal/kitana
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+    ports:
+      - 31337:31337/tcp
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/kitana:/app/data:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

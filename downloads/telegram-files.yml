@@ -1,0 +1,22 @@
+---
+services:
+  telegram-files:
+    hostname: telegram-files
+    container_name: telegram-files
+    image: ghcr.io/jarvis2f/telegram-files:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - APP_ROOT=/app/data
+    ports:
+      - 6543:80/tcp
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/telegram-files/app/data:/app/data:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

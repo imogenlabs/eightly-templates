@@ -1,0 +1,26 @@
+---
+services:
+  binhex-radarr:
+    hostname: binhex-radarr
+    container_name: binhex-radarr
+    image: ghcr.io/binhex/arch-radarr
+    restart: unless-stopped
+    environment:
+      - PGID=100
+      - PUID=99
+      - TZ=UTC
+      - ENABLE_HEALTHCHECK=yes|no
+      - HEALTHCHECK_HOSTNAME=google.com
+      - UMASK=000
+    ports:
+      - 7878:7878/tcp
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/radarr:/config:rw
+      - /mnt/user:/media:rw
+      - /opt/appdata/binhex-radarr/data:/data:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

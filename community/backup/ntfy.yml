@@ -1,0 +1,32 @@
+---
+services:
+  ntfy:
+    hostname: ntfy
+    container_name: ntfy
+    image: binwiederhier/ntfy
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - NTFY_WEB_ROOT=app
+      - NTFY_UPSTREAM_BASE_URL=https://ntfy.sh
+      - NTFY_CACHE_FILE=/config/cache.db
+      - NTFY_CACHE_DURATION=12h
+      - NTFY_AUTH_FILE=/config/user.db
+      - NTFY_AUTH_DEFAULT_ACCESS=read-write
+      - NTFY_ATTACHMENT_CACHE_DIR=/config/attachments
+      - NTFY_ATTACHMENT_TOTAL_SIZE_LIMIT=5G
+      - NTFY_ATTACHMENT_FILE_SIZE_LIMIT=15M
+      - NTFY_ATTACHMENT_EXPIRY_DURATION=3h
+      - NTFY_LOG_LEVEL=info
+    ports:
+      - 80:80/tcp
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/ntfy:/config:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

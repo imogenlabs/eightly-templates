@@ -1,0 +1,22 @@
+---
+services:
+  webdav:
+    hostname: webdav
+    container_name: webdav
+    image: hacdias/webdav:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+    ports:
+      - 6060:6060/tcp
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/webdav:/data:rw
+      - /opt/appdata/webdav/config.yml:/config.yml:ro
+networks:
+  proxy:
+    driver: bridge
+    external: true

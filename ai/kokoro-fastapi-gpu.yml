@@ -1,0 +1,25 @@
+---
+services:
+  kokoro-fastapi-gpu:
+    hostname: kokoro-fastapi-gpu
+    container_name: kokoro-fastapi-gpu
+    image: ghcr.io/remsky/kokoro-fastapi-gpu:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - NVIDIA_VISIBLE_DEVICES=all
+      - NVIDIA_DRIVER_CAPABILITIES=all
+      - USE_GPU=true
+      - DEVICE=gpu
+    ports:
+      - 8880:8880/tcp
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/kokoro-tts/temp:/app/api/temp_files:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

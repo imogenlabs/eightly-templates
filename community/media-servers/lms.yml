@@ -1,0 +1,23 @@
+---
+services:
+  lms:
+    hostname: lms
+    container_name: lms
+    image: epoupon/lms:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+    ports:
+      - 5082:5082/tcp
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/lms/music:/music:ro
+      - /opt/appdata/lms/var/lms:/var/lms:rw
+      - /opt/appdata/lms/etc/:/etc/:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

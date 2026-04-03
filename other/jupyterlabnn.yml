@@ -1,0 +1,21 @@
+---
+services:
+  jupyterlabnn:
+    hostname: jupyterlabnn
+    container_name: jupyterlabnn
+    image: bstottle42/python_base
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+    ports:
+      - 8888:8888/tcp
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/JupyterLabNN:/app:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

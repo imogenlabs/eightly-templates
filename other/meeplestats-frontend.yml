@@ -1,0 +1,22 @@
+---
+services:
+  meeplestats-frontend:
+    hostname: meeplestats-frontend
+    container_name: meeplestats-frontend
+    image: ghcr.io/tommythehuman/meeplestats/frontend:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - VITE_API_URL=http://IP_ADDRESS:5000
+      - VITE_JWT_STORAGE=localstorage|cookie
+      - VITE_ENABLE_RAG=True|False
+    ports:
+      - 5173:5173/tcp
+    networks:
+      - proxy
+networks:
+  proxy:
+    driver: bridge
+    external: true

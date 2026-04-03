@@ -1,0 +1,21 @@
+---
+services:
+  dawarich-redis:
+    hostname: dawarich-redis
+    container_name: dawarich-redis
+    image: redis:7.4-alpine
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+    ports:
+      - 6379:6379/tcp
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/dawarich/shared:/data:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

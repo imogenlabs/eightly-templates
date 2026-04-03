@@ -1,0 +1,22 @@
+---
+services:
+  tv-show-status:
+    hostname: tv-show-status
+    container_name: tv-show-status
+    image: netplexflix/tssk:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - CRON=0 2 * * *
+      - DOCKER=true|false
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/tv-show-status/app/kometa:/app/kometa:rw
+      - /opt/appdata/umtk/config:/app/config:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

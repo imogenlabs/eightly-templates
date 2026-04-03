@@ -1,0 +1,22 @@
+---
+services:
+  wanderer-database:
+    hostname: wanderer-database
+    container_name: wanderer-database
+    image: flomp/wanderer-db:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - MEILI_URL=http://meilisearch:7700
+    ports:
+      - 8090:8090/tcp
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/wanderer/db:/pb_data:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

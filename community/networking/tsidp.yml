@@ -1,0 +1,19 @@
+---
+services:
+  tsidp:
+    hostname: tsidp
+    container_name: tsidp
+    image: ghcr.io/tailscale/tsidp:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/tsidp/data:/data:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

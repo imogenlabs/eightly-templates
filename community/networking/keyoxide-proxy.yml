@@ -1,0 +1,21 @@
+---
+services:
+  keyoxide-proxy:
+    hostname: keyoxide-proxy
+    container_name: keyoxide-proxy
+    image: codeberg.org/keyoxide/keyoxide-web:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - MATRIX_ROOM_ID=!dBfQZxCoGVmSTujfiv:matrix.org
+      - ENABLE_MAIN_MODULE=false
+    ports:
+      - 3001:3000/tcp
+    networks:
+      - proxy
+networks:
+  proxy:
+    driver: bridge
+    external: true

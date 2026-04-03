@@ -1,0 +1,29 @@
+---
+services:
+  autokuma:
+    hostname: autokuma
+    container_name: autokuma
+    image: ghcr.io/bigboot/autokuma
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - AUTOKUMA__KUMA__URL=http://localhost:3001
+      - AUTOKUMA__TAG_NAME=AutoKuma
+      - AUTOKUMA__TAG_COLOR=#42C0FB
+      - AUTOKUMA__DOCKER__LABEL_PREFIX=kuma
+      - AUTOKUMA__ON_DELETE=delete|keep
+      - AUTOKUMA__KUMA__CONNECT_TIMEOUT=5
+      - AUTOKUMA__KUMA__CALL_TIMEOUT=5
+      - AUTOKUMA__STATIC_MONITORS=/static_monitors
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/autokuma/static_monitors:/static_monitors:rw
+      - /var/run/docker.sock:/var/run/docker.sock:ro
+    privileged: true
+networks:
+  proxy:
+    driver: bridge
+    external: true

@@ -1,0 +1,25 @@
+---
+services:
+  matrix-synapse:
+    hostname: matrix-synapse
+    container_name: matrix-synapse
+    image: matrixdotorg/synapse
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - SYNAPSE_SERVER_NAME=matrix.domain.com
+      - SYNAPSE_REPORT_STATS=no
+      - UID=99
+      - GID=100
+    ports:
+      - 8008:8008/tcp
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/synapse:/data:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

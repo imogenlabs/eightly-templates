@@ -1,0 +1,16 @@
+---
+services:
+  channels-dvr:
+    hostname: channels-dvr
+    container_name: channels-dvr
+    image: fancybits/channels-dvr:latest
+    restart: unless-stopped
+    environment:
+      - PGID=100
+      - PUID=099
+      - TZ=UTC
+    network_mode: host
+    volumes:
+      - /opt/appdata/channels-dvr/shares/DVR:/shares/DVR:rw
+      - /opt/appdata/channels-dvr:/channels-dvr:rw
+    privileged: true

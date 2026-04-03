@@ -1,0 +1,26 @@
+---
+services:
+  nsfmineroc:
+    hostname: nsfmineroc
+    container_name: nsfmineroc
+    image: olehj/docker-nsfmineroc:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - NSFMINER_HWMON=2
+      - NSFMINER_TRANSPORT=stratum1+ssl
+      - NSFMINER_WORKERNAME=unraid-worker
+      - NSFMINER_ADDRESS1=eu1.ethermine.org
+      - NSFMINER_ADDRESS2=us1.ethermine.org
+      - NSFMINER_PORT1=5555
+      - NSFMINER_PORT2=5555
+      - NSFMINER_GPUFANCONTROLL=0
+    networks:
+      - proxy
+    privileged: true
+networks:
+  proxy:
+    driver: bridge
+    external: true

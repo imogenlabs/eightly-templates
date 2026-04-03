@@ -1,0 +1,23 @@
+---
+services:
+  sudhanplayz-discord-musicbot-v5:
+    hostname: sudhanplayz-discord-musicbot-v5
+    container_name: sudhanplayz-discord-musicbot-v5
+    image: chongzhijie/sudhanplayz-discord-musicbot-v5:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - ip=lavalink.oops.wtf
+      - port=2000
+    ports:
+      - 4200:4200/tcp
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/sudhanplayz-discord-musicbot-v5/usr/src/app/config.js:/usr/src/app/config.js:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

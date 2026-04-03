@@ -1,0 +1,26 @@
+---
+services:
+  machinaris-staicoin-harvester:
+    hostname: machinaris-staicoin-harvester
+    container_name: machinaris-staicoin-harvester
+    image: ghcr.io/guydavis/machinaris-staicoin
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - plots_dir=/plots1
+      - farmer_port=1692
+      - mode=harvester
+      - blockchains=staicoin
+    ports:
+      - 8934:8934/tcp
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/machinaris-staicoin:/root/.chia:rw
+      - /opt/appdata/machinaris-staicoin-harvester/plots1:/plots1:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

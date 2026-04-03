@@ -1,0 +1,27 @@
+---
+services:
+  monero-nodeboard:
+    hostname: monero-nodeboard
+    container_name: monero-nodeboard
+    image: jnbarlow/monero-nodeboard:main
+    restart: unless-stopped
+    environment:
+      - PGID=100
+      - PUID=99
+      - TZ=UTC
+      - PUBLIC_NODE=false
+      - TICKER=false
+      - UMASK=022
+    ports:
+      - 3000:3000/tcp
+      - 18081:18081/tcp
+      - 18089:18089/tcp
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/monero-nodeboard/app/blockchain:/app/blockchain:rw
+      - /opt/appdata/monero-nodeboard/config:/config:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

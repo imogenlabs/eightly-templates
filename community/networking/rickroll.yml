@@ -1,0 +1,19 @@
+---
+services:
+  rickroll:
+    hostname: rickroll
+    container_name: rickroll
+    image: modem7/docker-rickroll
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+    ports:
+      - 7344:8080/tcp
+    networks:
+      - proxy
+networks:
+  proxy:
+    driver: bridge
+    external: true

@@ -1,0 +1,24 @@
+---
+services:
+  open-archiver:
+    hostname: open-archiver
+    container_name: open-archiver
+    image: logiclabshq/open-archiver:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - REDIS_TLS_ENABLED=true|false
+      - STORAGE_TYPE=local|s3
+      - STORAGE_S3_FORCE_PATH_STYLE=true|false
+    ports:
+      - 3000:3000/tcp
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/open-archiver/var/data/open-archiver:/var/data/open-archiver:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

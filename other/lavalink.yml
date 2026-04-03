@@ -1,0 +1,26 @@
+---
+services:
+  lavalink:
+    hostname: lavalink
+    container_name: lavalink
+    image: fredboat/lavalink:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - JAVA_HOME=/opt/java/openjdk
+      - LANG=en_US.UTF-8
+      - LANGUAGE=en_US:en
+      - LC_ALL=en_US.UTF-8
+      - JAVA_VERSION=jdk-18.0.2.1+1
+    ports:
+      - 2333:2333/tcp
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/lavalink/opt/Lavalink/application.yml:/opt/Lavalink/application.yml:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

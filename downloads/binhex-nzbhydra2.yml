@@ -1,0 +1,25 @@
+---
+services:
+  binhex-nzbhydra2:
+    hostname: binhex-nzbhydra2
+    container_name: binhex-nzbhydra2
+    image: ghcr.io/binhex/arch-nzbhydra2
+    restart: unless-stopped
+    environment:
+      - PGID=100
+      - PUID=99
+      - TZ=UTC
+      - ENABLE_HEALTHCHECK=yes|no
+      - HEALTHCHECK_HOSTNAME=google.com
+      - UMASK=000
+    ports:
+      - 5076:5076/tcp
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/nzbhydra2:/config:rw
+      - /opt/appdata/binhex-nzbhydra2/data:/data:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

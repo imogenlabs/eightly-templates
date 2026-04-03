@@ -1,0 +1,19 @@
+---
+services:
+  quickchart:
+    hostname: quickchart
+    container_name: quickchart
+    image: ianw/quickchart
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+    ports:
+      - 8080:3400/tcp
+    networks:
+      - proxy
+networks:
+  proxy:
+    driver: bridge
+    external: true

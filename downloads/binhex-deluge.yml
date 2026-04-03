@@ -1,0 +1,36 @@
+---
+services:
+  binhex-deluge:
+    hostname: binhex-deluge
+    container_name: binhex-deluge
+    image: ghcr.io/binhex/arch-deluge
+    restart: unless-stopped
+    environment:
+      - PGID=100
+      - PUID=99
+      - TZ=UTC
+      - DELUGE_DAEMON_LOG_LEVEL=info
+      - DELUGE_WEB_LOG_LEVEL=info
+      - GLUETUN_INCOMING_PORT=no|yes
+      - GLUETUN_CONTROL_SERVER_PORT=8000
+      - GLUETUN_CONTROL_SERVER_USERNAME=controlserver
+      - GLUETUN_CONTROL_SERVER_PASSWORD=controlserver
+      - WEBUI_PORT=8112
+      - DEBUG=no|yes
+      - ENABLE_HEALTHCHECK=yes|no
+      - HEALTHCHECK_HOSTNAME=google.com
+      - UMASK=000
+    ports:
+      - 8112:8112/tcp
+      - 58846:58846/tcp
+      - 58946:58946/tcp
+      - 58946:58946/udp
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/deluge:/config:rw
+      - /opt/appdata/binhex-deluge/data:/data:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

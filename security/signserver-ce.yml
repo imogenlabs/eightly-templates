@@ -1,0 +1,45 @@
+---
+services:
+  signserver-ce:
+    hostname: signserver-ce
+    container_name: signserver-ce
+    image: keyfactor/signserver-ce
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - JAVA_HOME=/usr/lib/jvm/java-11-slim
+      - LOG_LEVEL_APP=INFO
+      - LOG_LEVEL_SERVER=INFO
+      - LOG_LEVEL_SERVER_SUBSYSTEMS=WARN
+      - LOG_STORAGE_MAX_SIZE_MB=256
+      - LOG_AUDIT_TO_DB=1
+      - APPSERVER_DEPLOYMENT_TIMEOUT=300
+      - SMTP_DESTINATION=localhost
+      - SMTP_DESTINATION_PORT=25
+      - SMTP_TLS_ENABLED=1
+      - SMTP_SSL_ENABLED=1
+      - SMTP_USERNAME=mail-client
+      - SMTP_PASSWORD=gotmail
+      - ADMINWEB_ACCESS=1
+      - OBSERVABLE_BIND=127.0.0.1
+      - TLS_SETUP_ENABLED=1
+      - DATABASE_JDBC_URL=jdbc:h2:/mnt/persistent/signserverdb
+      - DATABASE_USER=signserver
+      - DATABASE_PASSWORD=signserver
+      - APPSRV_HOME=/opt/keyfactor/appserver
+    ports:
+      - 8009:8009/tcp
+      - 8080:8080/tcp
+      - 8081:8081/tcp
+      - 8082:8082/tcp
+      - 8443:8443/tcp
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/signserver-ce/mnt/persistent:/mnt/persistent:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

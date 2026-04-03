@@ -1,0 +1,18 @@
+---
+services:
+  xteve-guide2go:
+    hostname: xteve-guide2go
+    container_name: xteve-guide2go
+    image: alturismo/xteve_guide2go
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+    network_mode: host
+    volumes:
+      - /opt/appdata/xteve-guide2go/config:/config:rw
+      - /opt/appdata/xteve-guide2go/root/.xteve/:/root/.xteve/:rw
+      - /opt/appdata/xteve-guide2go/guide2go:/guide2go:rw
+      - /opt/appdata/xteve-guide2go/tmp/xteve:/tmp/xteve:rw
+      - /opt/appdata/xteve-guide2go/TVH:/TVH:rw

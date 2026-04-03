@@ -1,43 +1,39 @@
-# Ollama - Run large language models locally
-# Supports Llama, Mistral, Gemma, Phi, and hundreds of open-source models
-# GPU acceleration with NVIDIA CUDA for fast inference
-
+---
 services:
   ollama:
     hostname: ollama
     container_name: ollama
+    image: ollama/ollama
+    restart: unless-stopped
     environment:
-      - "TZ=${TZ}"
-      - "OLLAMA_HOST=0.0.0.0"
-      - "OLLAMA_ORIGINS=*"
-      - "NVIDIA_VISIBLE_DEVICES=all"
-    image: "ollama/ollama:latest"
-    restart: "${RESTARTAPP}"
-    networks:
-      - ${DOCKERNETWORK}
-    security_opt:
-      - "${SECURITYOPS}:${SECURITYOPSSET}"
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - OLLAMA_HOST=0.0.0.0:11434
+      - OLLAMA_ORIGINS=*
+      - OLLAMA_KEEP_ALIVE=5m
+      - OLLAMA_LOAD_TIMEOUT=5m
+      - OLLAMA_NUM_PARALLEL=1
+      - OLLAMA_CONTEXT_LENGTH=4096
+      - OLLAMA_KV_CACHE_TYPE=f16
+      - OLLAMA_MODELS=/root/.ollama/models
+      - OLLAMA_MAX_LOADED_MODELS=0
+      - OLLAMA_MAX_QUEUE=512
+      - OLLAMA_DEBUG=0|1|2
+      - OLLAMA_GPU_OVERHEAD=0
+      - OLLAMA_FLASH_ATTENTION=false|true
+      - OLLAMA_SCHED_SPREAD=false|true
+      - OLLAMA_MULTIUSER_CACHE=false|true
+      - OLLAMA_NOPRUNE=false|true
+      - OLLAMA_NOHISTORY=false|true
+      - OLLAMA_NEW_ENGINE=false|true
+      - OLLAMA_VULKAN=false|true
     ports:
-      - "11434:11434"
+      - 11434:11434/tcp
+    networks:
+      - proxy
     volumes:
-      - "${APPFOLDER}/ollama:/root/.ollama:rw"
-    deploy:
-      resources:
-        reservations:
-          devices:
-            - driver: nvidia
-              count: all
-              capabilities: [gpu]
-    labels:
-      - "traefik.enable=true"
-      - "traefik.docker.network=proxy"
-      - "traefik.http.routers.ollama-rtr.entrypoints=https"
-      - "traefik.http.routers.ollama-rtr.rule=Host(`ollama.${DOMAIN}`)"
-      - "traefik.http.routers.ollama-rtr.tls=true"
-      - "traefik.http.routers.ollama-rtr.tls.certresolver=dns-cloudflare"
-      - "traefik.http.routers.ollama-rtr.middlewares=chain-authelia@file"
-      - "traefik.http.routers.ollama-rtr.service=ollama-svc"
-      - "traefik.http.services.ollama-svc.loadbalancer.server.port=11434"
+      - /opt/appdata/ollama:/root/.ollama:rw
 networks:
   proxy:
     driver: bridge

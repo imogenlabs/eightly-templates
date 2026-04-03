@@ -1,0 +1,24 @@
+---
+services:
+  umlautadaptarr:
+    hostname: umlautadaptarr
+    container_name: umlautadaptarr
+    image: pcjones/umlautadaptarr
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - SONARR__ENABLED=false|true
+      - RADARR__ENABLED=false|true
+      - READARR__ENABLED=false|true
+      - LIDARR__ENABLED=false|true
+    ports:
+      - 5005:5005/tcp
+      - 5006:5006/tcp
+    networks:
+      - proxy
+networks:
+  proxy:
+    driver: bridge
+    external: true

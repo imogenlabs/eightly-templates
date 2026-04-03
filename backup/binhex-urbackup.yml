@@ -1,0 +1,25 @@
+---
+services:
+  binhex-urbackup:
+    hostname: binhex-urbackup
+    container_name: binhex-urbackup
+    image: ghcr.io/binhex/arch-urbackup
+    restart: unless-stopped
+    environment:
+      - PGID=100
+      - PUID=99
+      - TZ=UTC
+      - ENABLE_HEALTHCHECK=yes|no
+      - HEALTHCHECK_HOSTNAME=google.com
+      - UMASK=000
+    ports:
+      - 55414:55414/tcp
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/urbackup:/config:rw
+      - /mnt/user:/media:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

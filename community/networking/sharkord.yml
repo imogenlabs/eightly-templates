@@ -1,0 +1,23 @@
+---
+services:
+  sharkord:
+    hostname: sharkord
+    container_name: sharkord
+    image: sharkord/sharkord:latest
+    restart: unless-stopped
+    environment:
+      - PGID=100
+      - PUID=99
+      - TZ=UTC
+    ports:
+      - 4991:4991/tcp
+      - 40000:40000/tcp
+      - 40000:40000/udp
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/sharkord:/home/bun/.config/sharkord:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

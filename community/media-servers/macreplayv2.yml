@@ -1,0 +1,23 @@
+---
+services:
+  macreplayv2:
+    hostname: macreplayv2
+    container_name: macreplayv2
+    image: ghcr.io/t4s3rf4c3/macreplay_v2:latest
+    restart: unless-stopped
+    environment:
+      - PGID=100
+      - PUID=99
+      - TZ=Europe/Berlin
+      - PYTHONUNBUFFERED=1
+    ports:
+      - 8001:8001/tcp
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/macreplayv2/data:/app/data:rw
+      - /opt/appdata/macreplayv2/logs:/app/logs:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

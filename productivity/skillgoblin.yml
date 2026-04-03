@@ -1,0 +1,26 @@
+---
+services:
+  skillgoblin:
+    hostname: skillgoblin
+    container_name: skillgoblin
+    image: vladoportos/skillgoblin:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - PORT=3000
+      - HOST=0.0.0.0
+      - NODE_ENV=production
+      - CHOKIDAR_POLLING_INTERVAL=60000
+    ports:
+      - 3000:3000/tcp
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/skillgoblin/:/app/data/database:rw
+      - /mnt/tutorials/:/app/data/content:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

@@ -1,0 +1,23 @@
+---
+services:
+  debian-apt-mirror:
+    hostname: debian-apt-mirror
+    container_name: debian-apt-mirror
+    image: ghcr.io/ich777/debian-mirror
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - FORCE_UPDATE=false|true
+    ports:
+      - 980:980/tcp
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/debian-apt-mirror/debian-mirror/data:/debian-mirror/data:rw
+      - /opt/appdata/debian-apt-mirror/debian-mirror/config:/debian-mirror/config:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

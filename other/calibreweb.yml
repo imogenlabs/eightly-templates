@@ -1,0 +1,23 @@
+---
+services:
+  calibreweb:
+    hostname: calibreweb
+    container_name: calibreweb
+    image: technosoft2000/calibre-web
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=99
+      - TZ=UTC
+      - SET_CONTAINER_TIMEZONE=true|false
+      - CONTAINER_TIMEZONE=UTC
+    ports:
+      - 8083:8083/tcp
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/calibreweb/books:/books:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

@@ -1,0 +1,19 @@
+---
+services:
+  langflow:
+    hostname: langflow
+    container_name: langflow
+    image: langflowai/langflow:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/langflow/app/langflow:/app/langflow:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

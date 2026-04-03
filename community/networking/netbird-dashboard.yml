@@ -1,0 +1,22 @@
+---
+services:
+  netbird-dashboard:
+    hostname: netbird-dashboard
+    container_name: netbird-dashboard
+    image: netbirdio/dashboard
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - USE_AUTH0=false
+      - AUTH_SUPPORTED_SCOPES=openid profile email offline_access api
+    ports:
+      - 80:80/tcp
+      - 443:443/tcp
+    networks:
+      - proxy
+networks:
+  proxy:
+    driver: bridge
+    external: true

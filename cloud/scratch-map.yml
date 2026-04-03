@@ -1,0 +1,23 @@
+---
+services:
+  scratch-map:
+    hostname: scratch-map
+    container_name: scratch-map
+    image: ad3m3r5/scratch-map:latest
+    restart: unless-stopped
+    environment:
+      - PGID=100
+      - PUID=99
+      - TZ=UTC
+      - PORT=8080
+      - DBLOCATION=/data
+    ports:
+      - 8080:8080/tcp
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/scratch_map/database:/data:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

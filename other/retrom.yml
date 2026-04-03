@@ -1,0 +1,23 @@
+---
+services:
+  retrom:
+    hostname: retrom
+    container_name: retrom
+    image: ghcr.io/jmberesford/retrom-service:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+    ports:
+      - 3000:3000/tcp
+      - 5101:5101/tcp
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/retrom/library:/library:rw
+      - /opt/appdata/retrom/config:/config:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

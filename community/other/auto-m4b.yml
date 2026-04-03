@@ -3,19 +3,20 @@ services:
   auto-m4b:
     hostname: auto-m4b
     container_name: auto-m4b
-    image: seanap/auto-m4b
+    image: seanap/auto-m4b:latest
     restart: unless-stopped
     environment:
-      - PGID=1000
-      - PUID=99
+      - PGID=100
+      - PUID=099
       - TZ=UTC
-      - MAKE_BACKUP=N
       - SLEEPTIME=1m
+      - MAKE_BACKUP=Y|N
+      - CPU_CORES=2
     networks:
       - proxy
     volumes:
-      - /opt/appdata/auto-m4b:/config:rw
       - /opt/appdata/auto-m4b/temp:/temp:rw
+      - /opt/appdata/auto-m4b/config:/config:rw
 networks:
   proxy:
     driver: bridge

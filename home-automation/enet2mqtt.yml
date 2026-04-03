@@ -1,0 +1,17 @@
+---
+services:
+  enet2mqtt:
+    hostname: enet2mqtt
+    container_name: enet2mqtt
+    image: th0masdb14/enet2mqtt
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+    networks:
+      - proxy
+networks:
+  proxy:
+    driver: bridge
+    external: true

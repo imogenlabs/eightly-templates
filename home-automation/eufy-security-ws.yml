@@ -1,0 +1,27 @@
+---
+services:
+  eufy-security-ws:
+    hostname: eufy-security-ws
+    container_name: eufy-security-ws
+    image: bropat/eufy-security-ws
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - COUNTRY=US
+      - LANGUAGE=en
+      - TRUSTED_DEVICE_NAME=eufyclient
+      - EVENT_DURATION_SECONDS=10
+      - POLLING_INTERVAL_MINUTES=10
+      - ACCEPT_INVITATIONS=false
+    ports:
+      - 3000:3000/tcp
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/eufy-security-ws/data:/data:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

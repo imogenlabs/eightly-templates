@@ -1,0 +1,21 @@
+---
+services:
+  mopidy3:
+    hostname: mopidy3
+    container_name: mopidy3
+    image: knex666/mopidy:3-experimental
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/mopidy3/config:/config:rw
+      - /opt/appdata/mopidy3/tmp/:/tmp/:rw
+      - /opt/appdata/mopidy3/media:/media:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

@@ -1,0 +1,23 @@
+---
+services:
+  ripper:
+    hostname: ripper
+    container_name: ripper
+    image: rix1337/docker-ripper:manual-latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+    ports:
+      - 9090:9090/tcp
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/ripper/out:/out:rw
+      - /opt/appdata/ripper:/config:rw
+    privileged: true
+networks:
+  proxy:
+    driver: bridge
+    external: true

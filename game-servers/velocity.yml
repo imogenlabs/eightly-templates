@@ -1,0 +1,27 @@
+---
+services:
+  velocity:
+    hostname: velocity
+    container_name: velocity
+    image: itzg/mc-proxy
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - TYPE=VELOCITY
+      - ENABLE_RCON=true
+      - MEMORY=512m
+    ports:
+      - 25565:25565/tcp
+      - 25575:25575/tcp
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/velocity/server:/server:rw
+      - /opt/appdata/velocity/config:/config:ro
+      - /opt/appdata/velocity/plugins:/plugins:ro
+networks:
+  proxy:
+    driver: bridge
+    external: true

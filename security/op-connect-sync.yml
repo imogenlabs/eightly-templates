@@ -1,0 +1,22 @@
+---
+services:
+  op-connect-sync:
+    hostname: op-connect-sync
+    container_name: op-connect-sync
+    image: 1password/connect-sync:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+    ports:
+      - 8081:8080/tcp
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/op-connect-sync/home/opuser/.op/data:/home/opuser/.op/data:rw
+      - /opt/appdata/op-connect-sync/home/opuser/.op/1password-credentials.json:/home/opuser/.op/1password-credentials.json:ro
+networks:
+  proxy:
+    driver: bridge
+    external: true

@@ -1,0 +1,29 @@
+---
+services:
+  binhex-libreoffice:
+    hostname: binhex-libreoffice
+    container_name: binhex-libreoffice
+    image: ghcr.io/binhex/arch-libreoffice
+    restart: unless-stopped
+    environment:
+      - PGID=100
+      - PUID=99
+      - TZ=UTC
+      - WEBPAGE_TITLE=LibreOffice
+      - ENABLE_STARTUP_SCRIPTS=no|yes
+      - WEBUI_PORT=6080
+      - ENABLE_HEALTHCHECK=yes|no
+      - HEALTHCHECK_HOSTNAME=google.com
+      - UMASK=000
+    ports:
+      - 5900:5900/tcp
+      - 6080:6080/tcp
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/libreoffice:/config:rw
+      - /opt/appdata/binhex-libreoffice/data:/data:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

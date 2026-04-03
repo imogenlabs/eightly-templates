@@ -1,0 +1,20 @@
+---
+services:
+  emailengine:
+    hostname: emailengine
+    container_name: emailengine
+    image: postalsys/emailengine:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - EENGINE_REDIS=redis://localhost:6379/7
+    ports:
+      - 3000:3000/tcp
+    networks:
+      - proxy
+networks:
+  proxy:
+    driver: bridge
+    external: true

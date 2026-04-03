@@ -1,0 +1,26 @@
+---
+services:
+  fmd2-wine:
+    hostname: fmd2-wine
+    container_name: fmd2-wine
+    image: banhcanh/docker-fmd2:latest
+    restart: unless-stopped
+    environment:
+      - PGID=100
+      - PUID=99
+      - TZ=UTC
+      - UMASK=002
+    ports:
+      - 6080:6080/tcp
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/fmd2-wine/downloads:/downloads:rw
+      - /opt/appdata/fmd2-wine/lua:/app/FMD2/lua:rw
+      - /opt/appdata/fmd2-wine/data:/app/FMD2/data:rw
+      - /opt/appdata/fmd2-wine/wine:/config/.wine:rw
+      - /opt/appdata/fmd2-wine/userdata:/app/FMD2/userdata:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

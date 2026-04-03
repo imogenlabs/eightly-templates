@@ -1,0 +1,19 @@
+---
+services:
+  txtify:
+    hostname: txtify
+    container_name: txtify
+    image: lkmeta/txtify:v1
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+    ports:
+      - 8011:8011/tcp
+    networks:
+      - proxy
+networks:
+  proxy:
+    driver: bridge
+    external: true

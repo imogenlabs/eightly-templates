@@ -1,0 +1,17 @@
+---
+services:
+  4get:
+    hostname: 4get
+    container_name: 4get
+    image: luuul/4get:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - FOURGET_PROTO=http|https
+    network_mode: host
+    volumes:
+      - /opt/appdata/4get/var/www/html/4get/data/captcha:/var/www/html/4get/data/captcha:rw
+      - /opt/appdata/4get/etc/4get/certs:/etc/4get/certs:rw
+      - /opt/appdata/4get/var/www/html/4get/banner:/var/www/html/4get/banner:rw

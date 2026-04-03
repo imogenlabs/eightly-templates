@@ -1,0 +1,21 @@
+---
+services:
+  oauth2-proxy:
+    hostname: oauth2-proxy
+    container_name: oauth2-proxy
+    image: quay.io/oauth2-proxy/oauth2-proxy
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+    ports:
+      - 4180:4180/tcp
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/oauth2-proxy/etc/oauth2/:/etc/oauth2/:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

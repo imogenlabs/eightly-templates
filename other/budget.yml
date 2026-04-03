@@ -1,0 +1,41 @@
+---
+services:
+  budget:
+    hostname: budget
+    container_name: budget
+    image: rangeofmotion/budget:0.19.0
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - APP_NAME=Budget
+      - APP_URL=http://localhost:8000
+      - DB_CONNECTION=mysql
+      - DB_HOST=localhost
+      - DB_PORT=3306
+      - DB_DATABASE=budget
+      - REDIS_HOST=127.0.0.1
+      - REDIS_PORT=6379
+      - REDIS_PASSWORD=null
+      - MAIL_DRIVER=smtp
+      - MAIL_HOST=smtp.mailtrap.io
+      - MAIL_PORT=2525
+      - MAIL_USERNAME=null
+      - MAIL_PASSWORD=null
+      - MAIL_ENCRYPTION=null
+      - APP_ENV=production
+      - APP_DEBUG=false|true
+      - APP_LOG_LEVEL=debug|error|info
+      - BROADCAST_DRIVER=log
+      - CACHE_DRIVER=file
+      - SESSION_DRIVER=file
+      - QUEUE_CONNECTION=database
+    ports:
+      - 8000:80/tcp
+    networks:
+      - proxy
+networks:
+  proxy:
+    driver: bridge
+    external: true

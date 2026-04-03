@@ -1,0 +1,34 @@
+---
+services:
+  bambulab-metrics-exporter:
+    hostname: bambulab-metrics-exporter
+    container_name: bambulab-metrics-exporter
+    image: ghcr.io/theblackbush/bambulab_metrics_exporter:latest
+    restart: unless-stopped
+    environment:
+      - PGID=100
+      - PUID=99
+      - TZ=UTC
+      - LISTEN_HOST=0.0.0.0
+      - LISTEN_PORT=9109
+      - BAMBULAB_TRANSPORT=cloud_mqtt|local_mqtt
+      - BAMBULAB_CLOUD_MQTT_HOST=us.mqtt.bambulab.com
+      - BAMBULAB_CLOUD_MQTT_PORT=8883
+      - BAMBULAB_PORT=8883
+      - BAMBULAB_USERNAME=bblp
+      - UMASK=002
+      - BAMBULAB_CONFIG_DIR=/config/bambulab-metrics-exporter
+      - BAMBULAB_CREDENTIALS_FILE=credentials.enc.json
+      - POLLING_INTERVAL_SECONDS=10
+      - REQUEST_TIMEOUT_SECONDS=8
+      - LOG_LEVEL=INFO
+    ports:
+      - 9109:9109/tcp
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/bambulab-metrics-exporter:/config/bambulab-metrics-exporter:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

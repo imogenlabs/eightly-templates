@@ -1,0 +1,24 @@
+---
+services:
+  sonarqube:
+    hostname: sonarqube
+    container_name: sonarqube
+    image: sonarqube
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - SONAR_ES_BOOTSTRAP_CHECKS_DISABLE=true
+    ports:
+      - 9000:9000/tcp
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/sonarqube/opt/sonarqube/data:/opt/sonarqube/data:rw
+      - /opt/appdata/sonarqube/opt/sonarqube/logs:/opt/sonarqube/logs:rw
+      - /opt/appdata/sonarqube/opt/sonarqube/extensions:/opt/sonarqube/extensions:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

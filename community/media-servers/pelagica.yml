@@ -1,0 +1,21 @@
+---
+services:
+  pelagica:
+    hostname: pelagica
+    container_name: pelagica
+    image: kartoffelchipss/pelagica:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+    ports:
+      - 8080:80/tcp
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/pelagica/config:/config:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

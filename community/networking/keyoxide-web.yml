@@ -1,0 +1,23 @@
+---
+services:
+  keyoxide-web:
+    hostname: keyoxide-web
+    container_name: keyoxide-web
+    image: codeberg.org/keyoxide/keyoxide-web:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - ENABLE_EXPERIMENTAL_CACHE=false|true
+      - ENABLE_EXPERIMENTAL_RATE_LIMITER=false|true
+      - PORT=3000
+      - ENABLE_PROXY_MODULE=false
+    ports:
+      - 3000:3000/tcp
+    networks:
+      - proxy
+networks:
+  proxy:
+    driver: bridge
+    external: true

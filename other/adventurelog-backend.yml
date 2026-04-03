@@ -1,0 +1,26 @@
+---
+services:
+  adventurelog-backend:
+    hostname: adventurelog-backend
+    container_name: adventurelog-backend
+    image: ghcr.io/seanmorley15/adventurelog-backend:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - DJANGO_ADMIN_USERNAME=admin
+      - PUBLIC_URL=http://IP_ADDRESS:8016
+      - FRONTEND_URL=http://IP_ADDRESS:8015
+      - CSRF_TRUSTED_ORIGINS=http://localhost:8016,http://localhost:8015
+      - DEBUG=False|True
+    ports:
+      - 8016:80/tcp
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/adventurelog/media:/code/media:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

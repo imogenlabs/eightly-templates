@@ -1,0 +1,21 @@
+---
+services:
+  jenkins:
+    hostname: jenkins
+    container_name: jenkins
+    image: jenkins/jenkins
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+    ports:
+      - 8080:8080/tcp
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/Jenkins:/var/jenkins_home:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

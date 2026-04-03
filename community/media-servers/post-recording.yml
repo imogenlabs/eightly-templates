@@ -1,0 +1,26 @@
+---
+services:
+  post-recording:
+    hostname: post-recording
+    container_name: post-recording
+    image: chacawaca/post-recording
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - DELETE_TS=1
+      - SUBTITLES=0
+      - CONVERSION_FORMAT=mkv
+      - SOURCE_EXT=ts
+      - POST_PROCESS=comchap
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/post-recording:/config:rw
+      - /opt/appdata/post-recording/watch:/watch:rw
+      - /opt/appdata/post-recording/backup:/backup:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

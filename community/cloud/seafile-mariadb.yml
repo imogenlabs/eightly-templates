@@ -1,0 +1,25 @@
+---
+services:
+  seafile-mariadb:
+    hostname: seafile-mariadb
+    container_name: seafile-mariadb
+    image: lscr.io/linuxserver/mariadb
+    restart: unless-stopped
+    environment:
+      - PGID=100
+      - PUID=99
+      - TZ=UTC
+      - MYSQL_ROOT_PASSWORD=ROOT_ACCESS_PASSWORD
+      - MYSQL_USER=MYSQL_USER
+      - MYSQL_PASSWORD=DATABASE_PASSWORD
+      - UMASK=022
+    ports:
+      - 3306:3306/tcp
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/mariadb:/config:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

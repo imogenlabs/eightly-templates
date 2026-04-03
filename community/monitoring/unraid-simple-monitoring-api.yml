@@ -1,0 +1,15 @@
+---
+services:
+  unraid-simple-monitoring-api:
+    hostname: unraid-simple-monitoring-api
+    container_name: unraid-simple-monitoring-api
+    image: ghcr.io/nebn/unraid-simple-monitoring-api:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+    network_mode: host
+    volumes:
+      - /opt/appdata/unraid-simple-monitoring-api:/app:ro
+      - /:/hostfs:ro

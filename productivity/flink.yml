@@ -1,0 +1,23 @@
+---
+services:
+  flink:
+    hostname: flink
+    container_name: flink
+    image: quay.io/rtraceio/flink
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - DBCONFIGURATION__DBTYPE=sqlite
+      - METRICSCONFIGURATION__ENABLEMETRICS=true|false
+      - METRICSCONFIGURATION__BASICAUTHUSERNAME=flink
+      - METRICSCONFIGURATION__BASICAUTHPASSWORD=flink
+    ports:
+      - 8080:8080/tcp
+    networks:
+      - proxy
+networks:
+  proxy:
+    driver: bridge
+    external: true

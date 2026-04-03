@@ -1,0 +1,23 @@
+---
+services:
+  manjaromirror:
+    hostname: manjaromirror
+    container_name: manjaromirror
+    image: cobbert/manjaro-package-mirror
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - SLEEP=6h
+      - SOURCE_MIRROR=rsync://mirrorservice.org/repo.manjaro.org/repos/
+    ports:
+      - 80:80/tcp
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/manjaromirror/srv/http/manjaro:/srv/http/manjaro:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

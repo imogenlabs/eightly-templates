@@ -1,0 +1,28 @@
+---
+services:
+  iventoy:
+    hostname: iventoy
+    container_name: iventoy
+    image: ziggyds/iventoy
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - AUTO_START_PXE=1
+    ports:
+      - 26000:26000/tcp
+      - 16000:16000/tcp
+      - 10809:10809/tcp
+      - 67:67/udp
+      - 68:68/udp
+      - 69:69/udp
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/iventoy/app/iso:/app/iso:rw
+    privileged: true
+networks:
+  proxy:
+    driver: bridge
+    external: true

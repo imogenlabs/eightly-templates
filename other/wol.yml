@@ -1,0 +1,14 @@
+---
+services:
+  wol:
+    hostname: wol
+    container_name: wol
+    image: ghcr.io/trugamr/wol:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+    network_mode: host
+    volumes:
+      - /opt/appdata/wol/config.yaml:/etc/wol/config.yaml:rw

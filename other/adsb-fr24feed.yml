@@ -1,0 +1,20 @@
+---
+services:
+  adsb-fr24feed:
+    hostname: adsb-fr24feed
+    container_name: adsb-fr24feed
+    image: mikenye/fr24feed
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - MLAT=yes
+      - BEASTPORT=30005
+      - VERBOSE_LOGGING=true
+    networks:
+      - proxy
+networks:
+  proxy:
+    driver: bridge
+    external: true

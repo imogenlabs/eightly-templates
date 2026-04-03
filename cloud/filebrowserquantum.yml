@@ -1,0 +1,23 @@
+---
+services:
+  filebrowserquantum:
+    hostname: filebrowserquantum
+    container_name: filebrowserquantum
+    image: gtstef/filebrowser:stable
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+    ports:
+      - 80:80/tcp
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/filebrowserquantum/srv:/srv:rw
+      - /opt/appdata/filebrowserquantum/home/filebrowser/data:/home/filebrowser/data:rw
+      - /opt/appdata/filebrowserquantum/home/filebrowser/data/tmp:/home/filebrowser/data/tmp:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

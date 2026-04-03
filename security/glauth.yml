@@ -1,0 +1,23 @@
+---
+services:
+  glauth:
+    hostname: glauth
+    container_name: glauth
+    image: glauth/glauth
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+    ports:
+      - 389:389/tcp
+      - 636:636/tcp
+      - 5555:5555/tcp
+    networks:
+      - proxy
+    volumes:
+      - /mnt/cache/appdata/glauth/config/:/app/config:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

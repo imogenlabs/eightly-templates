@@ -1,0 +1,40 @@
+---
+services:
+  freepbx:
+    hostname: freepbx
+    container_name: freepbx
+    image: tiredofit/freepbx:15-latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - DB_EMBEDDED=TRUE|FALSE
+      - ENABLE_FAIL2BAN=TRUE|FALSE
+      - ENABLE_FOP=TRUE|FALSE
+      - ENABLE_SSL=FALSE|TRUE
+      - ENABLE_XMPP=FALSE|TRUE
+      - RTP_START=18000
+      - RTP_FINISH=20000
+      - TLS_CERT=cert.pem
+      - TLS_KEY=key.pem
+    ports:
+      - 8150:80/tcp
+      - 4150:443/tcp
+      - 5060:5060/udp
+      - 5160:5160/udp
+      - 5161:5161/tcp
+      - 18000-20000:18000-20000/udp
+      - 4445:4445/tcp
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/freepbx/data/:/data:rw
+      - /opt/appdata/freepbx/var/log:/var/log:rw
+      - /opt/appdata/freepbx/var/www/html:/var/www/html:rw
+      - /opt/appdata/freepbx/certs/:/certs:rw
+      - /opt/appdata/freepbx/var/lib/mysql:/var/lib/mysql:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

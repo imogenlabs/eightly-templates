@@ -1,0 +1,24 @@
+---
+services:
+  jitstreamer-eb:
+    hostname: jitstreamer-eb
+    container_name: jitstreamer-eb
+    image: jkcoxson/jitstreamer-eb:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+    ports:
+      - 9172:9172/tcp
+      - 51869:51869/udp
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/jitstreamer-eb/app/jitstreamer.db:/app/jitstreamer.db:rw
+      - /opt/appdata/jitstreamer-eb/etc/wireguard:/etc/wireguard:rw
+      - /opt/appdata/jitstreamer-eb/var/lib/lockdown:/var/lib/lockdown:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

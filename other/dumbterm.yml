@@ -1,0 +1,23 @@
+---
+services:
+  dumbterm:
+    hostname: dumbterm
+    container_name: dumbterm
+    image: dumbwareio/dumbterm:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - ENABLE_STARSHIP=True
+    ports:
+      - 3000:3000/tcp
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/dumbterm/root/.config:/root/.config:rw
+      - /opt/appdata/dumbterm/root/data:/root/data:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

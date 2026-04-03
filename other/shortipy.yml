@@ -1,0 +1,19 @@
+---
+services:
+  shortipy:
+    hostname: shortipy
+    container_name: shortipy
+    image: knex666/shortipy
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/shortipy/source/data:/source/data:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

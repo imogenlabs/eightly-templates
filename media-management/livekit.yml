@@ -1,0 +1,23 @@
+---
+services:
+  livekit:
+    hostname: livekit
+    container_name: livekit
+    image: livekit/livekit-server
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+    ports:
+      - 7880:7880/tcp
+      - 50000-60000:50000-60000/udp
+      - 7881:7881/tcp
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/livekit:/config:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

@@ -1,0 +1,25 @@
+---
+services:
+  docker-in-docker-dind:
+    hostname: docker-in-docker-dind
+    container_name: docker-in-docker-dind
+    image: docker:dind
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - DOCKER_TLS_CERTDIR=/certs
+    ports:
+      - 2376:2376/tcp
+      - 2375:2375/tcp
+    networks:
+      - proxy
+    volumes:
+      - /mnt/cache/appdata/dind/certs:/certs:rw
+      - /mnt/cache/appdata/dind/docker:/var/lib/docker:rw
+    privileged: true
+networks:
+  proxy:
+    driver: bridge
+    external: true

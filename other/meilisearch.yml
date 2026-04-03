@@ -1,0 +1,24 @@
+---
+services:
+  meilisearch:
+    hostname: meilisearch
+    container_name: meilisearch
+    image: getmeili/meilisearch:v1.12
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - MEILI_MASTER_KEY=masterykeymasterkeymasterkeymasterkey
+      - MEILI_NO_ANALYTICS=false|true
+      - MEILI_ENV=production
+    ports:
+      - 7700:7700/tcp
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/meilisearch:/meili_data:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

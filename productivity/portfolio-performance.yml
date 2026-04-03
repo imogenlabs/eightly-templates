@@ -1,0 +1,21 @@
+---
+services:
+  portfolio-performance:
+    hostname: portfolio-performance
+    container_name: portfolio-performance
+    image: ghcr.io/ich777/portfolio-performance
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+    ports:
+      - 8080:8080/tcp
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/portfolio-performance/portfolio:/portfolio:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

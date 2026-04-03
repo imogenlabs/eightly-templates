@@ -1,0 +1,22 @@
+---
+services:
+  broadlink-mqtt-ir-bridge:
+    hostname: broadlink-mqtt-ir-bridge
+    container_name: broadlink-mqtt-ir-bridge
+    image: dmitriy/broadlink-mqtt
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - MQTT_PORT=1883
+      - MQTT_TOPIC_PREFIX=broadlink/
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/broadlink-mqtt-ir-bridge/app/commands/:/app/commands/:rw
+      - /opt/appdata/broadlink-mqtt-ir-bridge/app/custom.conf:/app/custom.conf:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

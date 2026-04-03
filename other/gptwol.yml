@@ -1,0 +1,19 @@
+---
+services:
+  gptwol:
+    hostname: gptwol
+    container_name: gptwol
+    image: misterbabou/gptwol
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - PORT=5000
+      - DISABLE_ADD_DEL=0|1
+      - REFRESH_PING=30
+      - PING_TIMEOUT=300
+    network_mode: host
+    volumes:
+      - /opt/appdata/gptwol/app/db:/app/db:rw
+      - /opt/appdata/gptwol/etc/cron.d:/etc/cron.d:rw

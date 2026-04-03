@@ -1,0 +1,27 @@
+---
+services:
+  splunk:
+    hostname: splunk
+    container_name: splunk
+    image: atunnecliffe/splunk
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - SPLUNK_CLI_ARGS=--accept-license --no-prompt
+      - ADMIN_PASSWORD=changeme2019
+    ports:
+      - 8000:8000/tcp
+      - 8089:8089/tcp
+      - 9997:9997/tcp
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/splunkenterprise/splunkdata:/splunkdata:rw
+      - /opt/appdata/splunkenterprise/etc/apps:/opt/splunk/etc/apps:rw
+      - /opt/appdata/splunkenterprise/etc/auth:/opt/splunk/etc/auth:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

@@ -5,19 +5,18 @@ services:
     container_name: papra
     image: ghcr.io/papra-hq/papra:latest
     restart: unless-stopped
-    user: "1000:1000"
     environment:
-      - PUID=1000
       - PGID=1000
+      - PUID=1000
       - TZ=UTC
-      - APP_BASE_URL=${APP_BASE_URL:-http://localhost:1221}
-      - AUTH_SECRET=${AUTH_SECRET:-papra-default-auth-secret-change-me}
+      - APP_BASE_URL=http://localhost:1221
+      - AUTH_SECRET=papra-default-auth-secret-change-me
     ports:
-      - "1221:1221/tcp"
-    volumes:
-      - /opt/appdata/papra:/app/app-data:rw
+      - 1221:1221/tcp
     networks:
       - proxy
+    volumes:
+      - /opt/appdata/papra:/app/app-data:rw
 networks:
   proxy:
     driver: bridge

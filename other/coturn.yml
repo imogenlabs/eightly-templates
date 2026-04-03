@@ -1,0 +1,15 @@
+---
+services:
+  coturn:
+    hostname: coturn
+    container_name: coturn
+    image: instrumentisto/coturn
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+    network_mode: host
+    volumes:
+      - /mnt/cache/appdata/coturn/turnserver.conf:/coturn/turnserver.conf:rw
+      - /mnt/cache/appdata/coturn/keys:/etc/ssl/:rw

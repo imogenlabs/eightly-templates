@@ -1,0 +1,21 @@
+---
+services:
+  an-otter-wiki:
+    hostname: an-otter-wiki
+    container_name: an-otter-wiki
+    image: redimp/otterwiki:latest
+    restart: unless-stopped
+    environment:
+      - PGID=100
+      - PUID=99
+      - TZ=UTC
+    ports:
+      - 80:80/tcp
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/otterwiki:/app-data:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

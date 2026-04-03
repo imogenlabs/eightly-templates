@@ -1,0 +1,26 @@
+---
+services:
+  karakeep:
+    hostname: karakeep
+    container_name: karakeep
+    image: ghcr.io/karakeep-app/karakeep:release
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - NEXTAUTH_URL=http://localhost:3000
+      - MEILI_ADDR=http://localhost:7700
+      - DISABLE_SIGNUPS=false|true
+      - DATA_DIR=/data
+      - BROWSER_CONNECT_ONDEMAND=true
+    ports:
+      - 3000:3000/tcp
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/karakeep:/data:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

@@ -1,0 +1,24 @@
+---
+services:
+  freefilesync-vnc-v2:
+    hostname: freefilesync-vnc-v2
+    container_name: freefilesync-vnc-v2
+    image: kilrah/freefilesync-vnc-v2
+    restart: unless-stopped
+    environment:
+      - PGID=100
+      - PUID=99
+      - TZ=UTC
+      - RUN_AS_ROOT=false
+    ports:
+      - 8080:8080/tcp
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/freefilesync-vnc-v2/path1:/path1:ro
+      - /opt/appdata/freefilesync-vnc-v2/path2:/path2:rw
+      - /opt/appdata/freefilesync:/home/freefilesync/:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

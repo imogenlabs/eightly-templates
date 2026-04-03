@@ -1,0 +1,24 @@
+---
+services:
+  daps-ui:
+    hostname: daps-ui
+    container_name: daps-ui
+    image: monster117/daps-ui:develop
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - APP_MODE=web
+    ports:
+      - 8000:8000/tcp
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/daps-ui/posters:/posters:rw
+      - /opt/appdata/daps-ui/assets:/assets:rw
+      - /opt/appdata/daps-ui/config:/config:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

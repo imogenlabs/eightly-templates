@@ -1,0 +1,21 @@
+---
+services:
+  codechef:
+    hostname: codechef
+    container_name: codechef
+    image: ghcr.io/ipdotsetaf/codechef:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - ALLOWED_ORIGIN=http://localhost:4200
+    ports:
+      - 4200:4200/tcp
+      - 50505:50505/tcp
+    networks:
+      - proxy
+networks:
+  proxy:
+    driver: bridge
+    external: true

@@ -1,0 +1,29 @@
+---
+services:
+  chevereto:
+    hostname: chevereto
+    container_name: chevereto
+    image: ghcr.io/chevereto/chevereto
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - CHEVERETO_DB_HOST=mariadb
+      - CHEVERETO_DB_PORT=3306
+      - CHEVERETO_DB_USER=chevereto
+      - CHEVERETO_DB_PASS=chevereto
+      - CHEVERETO_DB_NAME=chevereto
+      - CHEVERETO_ASSET_STORAGE_TYPE=local
+      - CHEVERETO_ASSET_STORAGE_URL=/images/_assets
+      - CHEVERETO_ASSET_STORAGE_BUCKET=/var/www/html/images/_assets
+    ports:
+      - 8999:80/tcp
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/chevereto/images:/var/www/html/images:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

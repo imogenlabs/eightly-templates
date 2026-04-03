@@ -1,0 +1,29 @@
+---
+services:
+  leantime:
+    hostname: leantime
+    container_name: leantime
+    image: leantime/leantime:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - LEAN_DB_HOST=Hostname or IP
+      - LEAN_DB_USER=root
+      - LEAN_DB_PASSWORD=password
+      - LEAN_DB_DATABASE=leantime
+      - LEAN_APP_URL=http://192.168.0.100:8000
+    ports:
+      - 8080:8080/tcp
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/leantime/var/www/html/userfiles:/var/www/html/userfiles:rw
+      - /opt/appdata/leantime/var/www/html/app/Plugins:/var/www/html/app/Plugins:rw
+      - /opt/appdata/leantime/var/www/html/storage/logs:/var/www/html/storage/logs:rw
+      - /opt/appdata/leantime/var/www/html/public/userfiles:/var/www/html/public/userfiles:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

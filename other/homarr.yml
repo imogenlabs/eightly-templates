@@ -1,0 +1,27 @@
+---
+services:
+  homarr:
+    hostname: homarr
+    container_name: homarr
+    image: ghcr.io/homarr-labs/homarr:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - AUTH_PROVIDERS=credentials
+      - AUTH_SESSION_EXPIRY_TIME=30d
+      - DB_DRIVER=better-sqlite3|mysql2
+      - DB_DIALECT=sqlite|mysql
+      - DB_MIGRATIONS_DISABLED=false|true
+    ports:
+      - 7575:7575/tcp
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/homarr/appdata:/appdata:rw
+      - /opt/appdata/homarr/var/run/docker.sock:/var/run/docker.sock:ro
+networks:
+  proxy:
+    driver: bridge
+    external: true

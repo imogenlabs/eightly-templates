@@ -1,0 +1,22 @@
+---
+services:
+  zwave-js-ui:
+    hostname: zwave-js-ui
+    container_name: zwave-js-ui
+    image: zwavejs/zwave-js-ui
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+    ports:
+      - 8091:8091/tcp
+      - 3000:3000/tcp
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/zwave-js-ui/usr/src/app/store:/usr/src/app/store:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

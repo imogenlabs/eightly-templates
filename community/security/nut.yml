@@ -1,0 +1,24 @@
+---
+services:
+  nut:
+    hostname: nut
+    container_name: nut
+    image: shawly/nut:edge
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+    ports:
+      - 9000:9000/tcp
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/nut/nut/titles:/nut/titles:rw
+      - /opt/appdata/nut/nut/conf:/nut/conf:rw
+      - /opt/appdata/nut/nut/_NSPOUT:/nut/_NSPOUT:rw
+      - /opt/appdata/nut/nut/titledb:/nut/titledb:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

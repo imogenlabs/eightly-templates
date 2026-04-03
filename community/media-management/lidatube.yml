@@ -1,0 +1,22 @@
+---
+services:
+  lidatube:
+    hostname: lidatube
+    container_name: lidatube
+    image: thewicklowwolf/lidatube:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+    ports:
+      - 5000:5000/tcp
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/lidatube/lidatube/downloads:/lidatube/downloads:rw,shared
+      - /opt/appdata/lidatube/etc/localtime:/etc/localtime:ro
+networks:
+  proxy:
+    driver: bridge
+    external: true

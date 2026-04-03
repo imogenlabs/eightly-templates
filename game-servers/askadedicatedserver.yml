@@ -1,0 +1,34 @@
+---
+services:
+  askadedicatedserver:
+    hostname: askadedicatedserver
+    container_name: askadedicatedserver
+    image: jimbit0/aska-dedicated-server:experimental
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - ASKA_DISPLAY_NAME=My ASKA Server
+      - ASKA_SERVER_NAME=my-aska-server
+      - ASKA_REGION=default
+      - ASKA_MODE=normal
+      - ASKA_MAX_PLAYERS=4
+      - ASKA_KEEP_WORLD_ALIVE=false
+      - ASKA_AUTOSAVE_STYLE=every morning
+      - ASKA_SKIP_STEAM_UPDATE=0
+      - ASKA_STEAM_VALIDATE=0
+      - ASKA_SAVE_BACKUP=0
+      - ASKA_KEEP_SAVES=3
+    ports:
+      - 27015:27015/udp
+      - 27016:27016/udp
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/aska/server:/home/steam/aska_server:rw
+      - /opt/appdata/aska/saves:/aska-saves:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

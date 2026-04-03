@@ -1,0 +1,22 @@
+---
+services:
+  offcloudbrid:
+    hostname: offcloudbrid
+    container_name: offcloudbrid
+    image: datpat/offcloudbrid
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - OFFCLOUD_API_KEY=get it from offcloud
+      - WATCH_RATE=5000
+    networks:
+      - proxy
+    volumes:
+      - /blackhole:/watch:rw
+      - /download:/download:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

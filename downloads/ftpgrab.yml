@@ -1,0 +1,20 @@
+---
+services:
+  ftpgrab:
+    hostname: ftpgrab
+    container_name: ftpgrab
+    image: crazymax/ftpgrab:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/ftpgrab/db:/db:rw
+      - /opt/appdata/ftpgrab/download:/download:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

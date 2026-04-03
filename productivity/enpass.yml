@@ -1,0 +1,21 @@
+---
+services:
+  enpass:
+    hostname: enpass
+    container_name: enpass
+    image: ghcr.io/ich777/enpass
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+    ports:
+      - 8080:8080/tcp
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/enpass/enpass:/enpass:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

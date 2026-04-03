@@ -1,0 +1,23 @@
+---
+services:
+  odin:
+    hostname: odin
+    container_name: odin
+    image: ghcr.io/ad-on-is/odin:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - JACKETT_URL=http://jackett:9117
+      - LOG_LEVEL=info|debug|warn|error
+    ports:
+      - 6060:6060/tcp
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/odin/data:/pb_data:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

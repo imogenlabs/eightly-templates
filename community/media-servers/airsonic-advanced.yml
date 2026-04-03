@@ -1,0 +1,28 @@
+---
+services:
+  airsonic-advanced:
+    hostname: airsonic-advanced
+    container_name: airsonic-advanced
+    image: airsonicadvanced/airsonic-advanced:latest
+    restart: unless-stopped
+    environment:
+      - PGID=100
+      - PUID=99
+      - TZ=UTC
+      - CONTEXT_PATH=/
+      - JAVA_OPTS=-Xms256m -Xmx512m
+    ports:
+      - 4040:4040/tcp
+      - 4041:4041/tcp
+      - 1900:1900/udp
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/airsonic-advanced/:/var/airsonic:rw
+      - /opt/appdata/airsonic-advanced/var/music:/var/music:rw
+      - /opt/appdata/airsonic-advanced/var/podcasts:/var/podcasts:rw
+      - /opt/appdata/airsonic-advanced/var/playlists:/var/playlists:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

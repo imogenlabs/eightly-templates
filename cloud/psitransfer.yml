@@ -1,0 +1,22 @@
+---
+services:
+  psitransfer:
+    hostname: psitransfer
+    container_name: psitransfer
+    image: psitrax/psitransfer:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - PSITRANSFER_ADMIN_PASS=secret
+    ports:
+      - 3000:3000/tcp
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/psitransfer/:/data:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

@@ -1,0 +1,23 @@
+---
+services:
+  affine:
+    hostname: affine
+    container_name: affine
+    image: ghcr.io/toeverything/affine-graphql:stable
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - AFFINE_SERVER_HTTPS=false
+      - TELEMETRY_ENABLE=false
+    ports:
+      - 3010:3010/tcp
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/affine/root/.affine:/root/.affine:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

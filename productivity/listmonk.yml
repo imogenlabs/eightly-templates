@@ -1,0 +1,23 @@
+---
+services:
+  listmonk:
+    hostname: listmonk
+    container_name: listmonk
+    image: listmonk/listmonk:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - LISTMONK_db__port=5432
+      - LISTMONK_db__ssl_mode=disable
+    ports:
+      - 9000:9000/tcp
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/listmonk/uploads:/listmonk/uploads:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

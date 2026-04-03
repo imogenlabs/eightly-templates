@@ -1,0 +1,35 @@
+---
+services:
+  vikunja:
+    hostname: vikunja
+    container_name: vikunja
+    image: vikunja/vikunja:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - VIKUNJA_SERVICE_ENABLEREGISTRATION=true|false
+      - VIKUNJA_DATABASE_TYPE=sqlite
+      - VIKUNJA_DATABASE_PATH=/etc/vikunja/vikunja.db
+      - VIKUNJA_DATABASE_DATABASE=vikunja
+      - VIKUNJA_MAILER_ENABLED=true|false
+      - VIKUNJA_MAILER_PORT=465
+      - VIKUNJA_MAILER_AUTHTYPE=plain
+      - VIKUNJA_MAILER_SKIPTLSVERIFY=true|false
+      - VIKUNJA_MAILER_FORCESSL=true|false
+      - VIKUNJA_SERVICE_ENABLEEMAILREMINDERS=true|false
+      - VIKUNJA_SERVICE_ENABLEUSERDELETION=true|false
+      - VIKUNJA_CORS_ENABLE=true|false
+      - VIKUNJA_CORS_MAXAGE=0
+    ports:
+      - 3456:3456/tcp
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/vikunja:/app/vikunja/files:rw
+      - /opt/appdata/vikunja/config:/etc/vikunja:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

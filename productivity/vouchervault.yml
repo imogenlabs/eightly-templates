@@ -1,0 +1,24 @@
+---
+services:
+  vouchervault:
+    hostname: vouchervault
+    container_name: vouchervault
+    image: l4rm4nd/vouchervault:1.26.x
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=Europe/Berlin
+      - SECURE_COOKIES=False
+      - EXPIRY_THRESHOLD_DAYS=30
+      - REDIS_URL=redis://redis:6379/0
+    ports:
+      - 8000:8000/tcp
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/vouchervault/opt/app/database:/opt/app/database:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

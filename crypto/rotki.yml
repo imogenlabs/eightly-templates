@@ -1,0 +1,24 @@
+---
+services:
+  rotki:
+    hostname: rotki
+    container_name: rotki
+    image: rotki/rotki
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - LOGLEVEL=trace|debug|info|warning|error|critical
+    ports:
+      - 80:80/tcp
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/rotki/data:/data:rw
+      - /opt/appdata/rotki/logs:/logs:rw
+      - /opt/appdata/rotki/config:/config:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

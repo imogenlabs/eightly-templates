@@ -1,0 +1,21 @@
+---
+services:
+  tasmoadmin:
+    hostname: tasmoadmin
+    container_name: tasmoadmin
+    image: ghcr.io/tasmoadmin/tasmoadmin:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+    ports:
+      - 9541:80/tcp
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/tasmoadmin/:/data:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

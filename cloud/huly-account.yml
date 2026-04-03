@@ -1,0 +1,25 @@
+---
+services:
+  huly-account:
+    hostname: huly-account
+    container_name: huly-account
+    image: hardcoreeng/account:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - MONGO_URL=mongodb://localhost:27017
+      - TRANSACTOR_URL=ws://localhost:3333
+      - FRONT_URL=http://localhost:8080
+      - ACCOUNTS_URL=http://localhost:3000
+      - NOTIFY_INBOX_ONLY=true|false
+      - MODEL_ENABLED=*
+    ports:
+      - 3000:3000/tcp
+    networks:
+      - proxy
+networks:
+  proxy:
+    driver: bridge
+    external: true

@@ -1,0 +1,22 @@
+---
+services:
+  webdav:
+    hostname: webdav
+    container_name: webdav
+    image: bytemark/webdav:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - AUTH_TYPE=Basic|Digest
+    ports:
+      - 5000:80/tcp
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/webdav/data:/var/lib/dav:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

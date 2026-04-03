@@ -1,0 +1,36 @@
+---
+services:
+  forgotten-movies:
+    hostname: forgotten-movies
+    container_name: forgotten-movies
+    image: pyroghostx/forgottenmovies:latest
+    restart: unless-stopped
+    environment:
+      - PGID=100
+      - PUID=099
+      - TZ=UTC
+      - TAUTULLI_URL=http://IP_ADDRESS:8181/api/v2
+      - OVERSEERR_URL=http://IP_ADDRESS:5055/api/v1
+      - OVERSEERR_NUM_OF_HISTORY_RECORDS=200
+      - SMTP_PORT=587
+      - SMTP_ENCRYPTION=STARTTLS|SSL|NONE
+      - FROM_NAME=Plex Forgotten Movies
+      - DAYS_SINCE_REQUEST=90
+      - DAYS_SINCE_REQUEST_EMAIL_TEXT=3 months
+      - HOURS_BETWEEN_EMAILS=168
+      - JOB_INTERVAL_SECONDS=3600
+      - INITIAL_DELAY_SECONDS=3600
+      - LOG_LEVEL=INFO|DEBUG|WARNING|ERROR|CRITICAL
+      - DEBUG_MODE=false|true
+      - DEBUG_MAX_EMAILS=2
+      - DISABLE_SCHEDULER=false|true
+    ports:
+      - 8741:8741/tcp
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/forgotten_movies/data:/app/data:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

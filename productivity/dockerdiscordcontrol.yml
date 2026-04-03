@@ -1,0 +1,23 @@
+---
+services:
+  dockerdiscordcontrol:
+    hostname: dockerdiscordcontrol
+    container_name: dockerdiscordcontrol
+    image: dockerdiscordcontrol/dockerdiscordcontrol:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+    ports:
+      - 9374:9374/tcp
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/dockerdiscordcontrol/config:/app/config:rw
+      - /opt/appdata/dockerdiscordcontrol/logs:/app/logs:rw
+      - /var/run/docker.sock:/var/run/docker.sock:ro
+networks:
+  proxy:
+    driver: bridge
+    external: true

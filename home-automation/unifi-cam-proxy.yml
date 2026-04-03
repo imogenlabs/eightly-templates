@@ -1,0 +1,19 @@
+---
+services:
+  unifi-cam-proxy:
+    hostname: unifi-cam-proxy
+    container_name: unifi-cam-proxy
+    image: keshavdv/unifi-cam-proxy:dev
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/unifi-cam-proxy/client.pem:/client.pem:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

@@ -1,0 +1,22 @@
+---
+services:
+  freshrss:
+    hostname: freshrss
+    container_name: freshrss
+    image: lscr.io/linuxserver/freshrss
+    restart: unless-stopped
+    environment:
+      - PGID=100
+      - PUID=99
+      - TZ=UTC
+      - UMASK=022
+    ports:
+      - 80:80/tcp
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/freshrss/config:/config:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

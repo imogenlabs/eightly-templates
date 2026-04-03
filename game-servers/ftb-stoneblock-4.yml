@@ -1,0 +1,24 @@
+---
+services:
+  ftb-stoneblock-4:
+    hostname: ftb-stoneblock-4
+    container_name: ftb-stoneblock-4
+    image: goobaroo/ftbstoneblock4:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - EULA=false
+      - JVM_OPTS=-Xms6144m -Xmx8192m
+      - LEVEL=world
+    ports:
+      - 25565:25565/tcp
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/ftbstoneblock4/:/data:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

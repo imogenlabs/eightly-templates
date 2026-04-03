@@ -1,0 +1,22 @@
+---
+services:
+  kometa-asset-manager:
+    hostname: kometa-asset-manager
+    container_name: kometa-asset-manager
+    image: ghcr.io/thedinz/kam:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=America/New_York
+    ports:
+      - 7171:8000/tcp
+    networks:
+      - proxy
+    volumes:
+      - /mnt/cache/kometa/assets:/assets:rw
+      - /opt/appdata/kam:/config:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

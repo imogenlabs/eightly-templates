@@ -1,0 +1,22 @@
+---
+services:
+  textbee-web:
+    hostname: textbee-web
+    container_name: textbee-web
+    image: ghcr.io/vernu/textbee/web:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - AUTH_SECRET=changeme
+      - DATABASE_URL=mongodb://localhost:27017/textbee
+      - NEXTAUTH_URL=http://localhost:3000
+    ports:
+      - 3000:3000/tcp
+    networks:
+      - proxy
+networks:
+  proxy:
+    driver: bridge
+    external: true

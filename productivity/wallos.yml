@@ -1,0 +1,22 @@
+---
+services:
+  wallos:
+    hostname: wallos
+    container_name: wallos
+    image: bellamy/wallos:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=America/Toronto
+    ports:
+      - 8282:80/tcp
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/wallos/db:/var/www/html/db:rw
+      - /opt/appdata/wallos/logos:/var/www/html/images/uploads/logos:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

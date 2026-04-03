@@ -1,0 +1,30 @@
+---
+services:
+  machinaris-one:
+    hostname: machinaris-one
+    container_name: machinaris-one
+    image: ghcr.io/guydavis/machinaris-one
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - plots_dir=/plots1
+      - mode=fullnode
+      - blockchains=one
+      - blockchain_db_download=false
+    ports:
+      - 8956:8956/tcp
+      - 11111:11111/tcp
+      - 11113:11113/tcp
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/machinaris-one:/root/.chia:rw
+      - /opt/appdata/machinaris/mnemonic.txt:/root/.chia/mnemonic.txt:ro
+      - /opt/appdata/machinaris-one/plots1:/plots1:rw
+      - /opt/appdata/machinaris-one/plotting:/plotting:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

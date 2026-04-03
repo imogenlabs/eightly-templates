@@ -1,0 +1,23 @@
+---
+services:
+  gotify:
+    hostname: gotify
+    container_name: gotify
+    image: gotify/server:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - GOTIFY_DEFAULTUSER_PASS=admin
+    ports:
+      - 8070:80/tcp
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/gotify/:/app/data:rw
+      - /opt/appdata/gotify/etc/gotify:/etc/gotify:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

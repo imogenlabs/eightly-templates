@@ -1,0 +1,23 @@
+---
+services:
+  esphome:
+    hostname: esphome
+    container_name: esphome
+    image: ghcr.io/imagegenius/esphome
+    restart: unless-stopped
+    environment:
+      - PGID=100
+      - PUID=99
+      - TZ=UTC
+      - ESPHOME_DASHBOARD_USE_PING=false
+      - UMASK=022
+    ports:
+      - 6052:6052/tcp
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/esphome/config:/config:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

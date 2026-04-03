@@ -1,0 +1,15 @@
+---
+services:
+  homey:
+    hostname: homey
+    container_name: homey
+    image: ghcr.io/athombv/homey-shs:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+    network_mode: host
+    volumes:
+      - /opt/appdata/homey-shs:/homey/user:rw
+    privileged: true

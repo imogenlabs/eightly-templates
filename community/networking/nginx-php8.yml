@@ -1,0 +1,23 @@
+---
+services:
+  nginx-php8:
+    hostname: nginx-php8
+    container_name: nginx-php8
+    image: tangramor/nginx-php8-fpm
+    restart: unless-stopped
+    environment:
+      - PGID=100
+      - PUID=99
+      - TZ=UTC
+      - UMASK=022
+    ports:
+      - 80:80/tcp
+      - 443:443/tcp
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/nginxphp8/www:/var/www/html/:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

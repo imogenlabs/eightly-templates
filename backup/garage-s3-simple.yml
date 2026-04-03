@@ -1,0 +1,27 @@
+---
+services:
+  garage-s3-simple:
+    hostname: garage-s3-simple
+    container_name: garage-s3-simple
+    image: waazaafr/garage-s3-simple:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - GATEWAY=0.0.0.0
+    ports:
+      - 9000:9000/tcp
+      - 3901:3901/tcp
+      - 3902:3902/tcp
+      - 3903:3903/tcp
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/garage-s3-simple/meta:/meta:rw
+      - /opt/appdata/garage-s3-simple/data:/data:rw
+      - /opt/appdata/garage-s3-simple/config:/config:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

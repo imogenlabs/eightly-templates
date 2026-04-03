@@ -1,0 +1,21 @@
+---
+services:
+  plexstatus2discord:
+    hostname: plexstatus2discord
+    container_name: plexstatus2discord
+    image: ghcr.io/fscorrupt/docker-plexstatus2discord
+    restart: unless-stopped
+    environment:
+      - PGID=100
+      - PUID=099
+      - TZ=UTC
+      - UMASK=002
+      - TERM=xterm
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/plexstatus2discord/config:/config:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

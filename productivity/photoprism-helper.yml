@@ -1,0 +1,40 @@
+---
+services:
+  photoprism-helper:
+    hostname: photoprism-helper
+    container_name: photoprism-helper
+    image: aerilym/photoprism-helper:master
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - PHOTOPRISM_SITE_URL=http://localhost:2342
+      - PHOTOPRISM_USERNAME=admin
+      - APIKEY=testkey
+      - TIMEZONE=Australia/Melbourne
+      - IMPORT_TIMEOUT=300000
+      - AUTO_IMPORT=false
+      - AUTO_IMPORT_CRON=0 0 4 * * * *
+      - INDEX_AFTER_AUTO_IMPORT=false
+      - AUTO_INDEX=false
+      - AUTO_INDEX_CRON=0 0 6 * * * *
+      - ISDOCKER=1
+      - LOGFILE_PATH=logs/local.log
+      - LOGLEVEL_CONSOLE=info
+      - LOGLEVEL_FILE=error
+      - SEND_ERRORS=true
+      - ERROR_LOG_IDENTITY_ANONYMISED=false
+      - ERROR_LOG_IDENTITY_SEND_OPTIONS=true
+      - EXTERNAL_LOG=false
+      - EXTERNAL_LOG_DEPTH=info
+      - EXTERNAL_LOG_IDENTITY_ANONYMISED=false
+      - EXTERNAL_LOG_IDENTITY_SEND_OPTIONS=true
+    ports:
+      - 2342:2343/tcp
+    networks:
+      - proxy
+networks:
+  proxy:
+    driver: bridge
+    external: true

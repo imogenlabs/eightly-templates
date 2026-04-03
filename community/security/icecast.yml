@@ -1,0 +1,20 @@
+---
+services:
+  icecast:
+    hostname: icecast
+    container_name: icecast
+    image: infiniteproject/icecast
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/icecast/etc/icecast.xml:/etc/icecast.xml:rw
+      - /opt/appdata/icecast/usr/share/icecast/web/void.mp3:/usr/share/icecast/web/void.mp3:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

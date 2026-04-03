@@ -1,0 +1,24 @@
+---
+services:
+  nextcloud:
+    hostname: nextcloud
+    container_name: nextcloud
+    image: nextcloud:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+    ports:
+      - 80:80/tcp
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/nextcloud/var/www/html:/var/www/html:rw
+      - /opt/appdata/nextcloud/var/www/html/custom_apps:/var/www/html/custom_apps:rw
+      - /opt/appdata/nextcloud/var/www/html/config:/var/www/html/config:rw
+      - /opt/appdata/nextcloud/var/www/html/data:/var/www/html/data:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

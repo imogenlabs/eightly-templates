@@ -1,0 +1,23 @@
+---
+services:
+  minecraftpe:
+    hostname: minecraftpe
+    container_name: minecraftpe
+    image: ixilon/nukkit
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - LANGUAGE=en_US.UTF-8
+      - LC_ALL=en_US.UTF-8
+    ports:
+      - 19132:19132/udp
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/minecraftpe:/srv/nukkit/:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

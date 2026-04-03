@@ -1,0 +1,31 @@
+---
+services:
+  free-games-claimer:
+    hostname: free-games-claimer
+    container_name: free-games-claimer
+    image: ghcr.io/vogler/free-games-claimer:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - PG_REDEEM=0|1
+      - PG_CLAIMDLC=0|1
+      - GOG_NEWSLETTER=0|1
+      - NOTIFY_TITLE=Free Games Claimer
+      - SHOW=1|0
+      - WIDTH=1280
+      - HEIGHT=1280
+      - BROWSER_DIR=data/browser
+      - TIMEOUT=60
+      - LOGIN_TIMEOUT=180
+    ports:
+      - 6080:6080/tcp
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/free_games_claimer/data:/fgc/data:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

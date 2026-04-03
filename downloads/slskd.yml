@@ -1,0 +1,26 @@
+---
+services:
+  slskd:
+    hostname: slskd
+    container_name: slskd
+    image: slskd/slskd:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - SLSKD_REMOTE_CONFIGURATION=false
+      - SLSKD_UPLOAD_SPEED_LIMIT=1000
+      - SLSKD_SLSK_DIAG_LEVEL=None|Warning|Info|Debug
+    ports:
+      - 5030:5030/tcp
+      - 5031:5031/tcp
+      - 50300:50300/tcp
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/slskd/app:/app:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

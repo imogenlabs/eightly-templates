@@ -1,0 +1,23 @@
+---
+services:
+  develancacheui-backend:
+    hostname: develancacheui-backend
+    container_name: develancacheui-backend
+    image: devedse/develancacheui_backend:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=Europe/Berlin
+      - ConnectionStrings__DefaultConnection=Data Source={DeveLanCacheUIDataDirectory}/database/develancacheui.db;
+    ports:
+      - 7301:80/tcp
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/develancacheui/backend/:/var/develancacheuidata/:rw
+      - /opt/appdata/lancache/logs:/var/develancacheui/lancachelogs/:ro
+networks:
+  proxy:
+    driver: bridge
+    external: true

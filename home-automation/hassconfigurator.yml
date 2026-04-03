@@ -1,0 +1,22 @@
+---
+services:
+  hassconfigurator:
+    hostname: hassconfigurator
+    container_name: hassconfigurator
+    image: causticlab/hass-configurator-docker:x86_64
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+    ports:
+      - 3218:3218/tcp
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/home-assistant-configurator/:/config:rw
+      - /opt/appdata/home-assistant/:/hass-config:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

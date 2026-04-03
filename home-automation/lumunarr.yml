@@ -1,0 +1,14 @@
+---
+services:
+  lumunarr:
+    hostname: lumunarr
+    container_name: lumunarr
+    image: chadwpalm/lumunarr:latest
+    restart: unless-stopped
+    environment:
+      - PGID=100
+      - PUID=099
+      - TZ=UTC
+    network_mode: host
+    volumes:
+      - /opt/appdata/lumunarr/config:/config:rw

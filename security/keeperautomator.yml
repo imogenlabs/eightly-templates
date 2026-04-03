@@ -1,0 +1,21 @@
+---
+services:
+  keeperautomator:
+    hostname: keeperautomator
+    container_name: keeperautomator
+    image: keeper/automator
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+    ports:
+      - 8089:443/tcp
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/keeperautomator:/usr/mybin/config:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

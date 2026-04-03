@@ -1,0 +1,18 @@
+---
+services:
+  pytivo:
+    hostname: pytivo
+    container_name: pytivo
+    image: pinion/docker-pytivo
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+    networks:
+      - proxy
+    privileged: true
+networks:
+  proxy:
+    driver: bridge
+    external: true

@@ -1,0 +1,25 @@
+---
+services:
+  uglyfeed:
+    hostname: uglyfeed
+    container_name: uglyfeed
+    image: fabriziosalmi/uglyfeed:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+    ports:
+      - 8501:8501/tcp
+      - 8001:8001/tcp
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/uglyfeed/config.yaml:/app/config.yaml:rw
+      - /opt/appdata/uglyfeed/input:/app/input:rw
+      - /opt/appdata/uglyfeed/output:/app/output:rw
+      - /opt/appdata/uglyfeed/rewritten:/app/rewritten:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

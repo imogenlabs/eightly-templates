@@ -1,0 +1,20 @@
+---
+services:
+  nmcontroller-web:
+    hostname: nmcontroller-web
+    container_name: nmcontroller-web
+    image: fgrfn/nmcontroller_web
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+    ports:
+      - 7877:7877/tcp
+      - 12345:12345/udp
+    networks:
+      - proxy
+networks:
+  proxy:
+    driver: bridge
+    external: true

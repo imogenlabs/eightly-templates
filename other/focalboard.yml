@@ -1,0 +1,21 @@
+---
+services:
+  focalboard:
+    hostname: focalboard
+    container_name: focalboard
+    image: mattermost/focalboard
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+    ports:
+      - 8000:8000/tcp
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/focalboard/opt/focalboard/data:/opt/focalboard/data:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

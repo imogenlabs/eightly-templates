@@ -1,0 +1,16 @@
+---
+services:
+  unifi:
+    hostname: unifi
+    container_name: unifi
+    image: brettm357/unifi
+    restart: unless-stopped
+    environment:
+      - PGID=100
+      - PUID=99
+      - TZ=UTC
+    network_mode: host
+    volumes:
+      - /mnt/cache/appdata/unifi:/usr/lib/unifi/data:rw
+      - /mnt/cache/appdata/unifi/logs:/usr/lib/unifi/logs:rw
+    privileged: true

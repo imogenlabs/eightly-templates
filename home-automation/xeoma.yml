@@ -1,0 +1,17 @@
+---
+services:
+  xeoma:
+    hostname: xeoma
+    container_name: xeoma
+    image: coppit/xeoma
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+    networks:
+      - proxy
+networks:
+  proxy:
+    driver: bridge
+    external: true

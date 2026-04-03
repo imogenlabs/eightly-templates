@@ -1,0 +1,17 @@
+---
+services:
+  zimit:
+    hostname: zimit
+    container_name: zimit
+    image: ghcr.io/openzim/zimit:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+    networks:
+      - proxy
+networks:
+  proxy:
+    driver: bridge
+    external: true

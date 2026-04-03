@@ -1,0 +1,26 @@
+---
+services:
+  homehub:
+    hostname: homehub
+    container_name: homehub
+    image: ghcr.io/surajverma/homehub:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - FLASK_ENV=production
+    ports:
+      - 5000:5000/tcp
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/homehub/config.yml:/app/config.yml:ro
+      - /opt/appdata/homehub/uploads:/app/uploads:rw
+      - /opt/appdata/homehub/media:/app/media:rw
+      - /opt/appdata/homehub/pdfs:/app/pdfs:rw
+      - /opt/appdata/homehub/data:/app/data:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

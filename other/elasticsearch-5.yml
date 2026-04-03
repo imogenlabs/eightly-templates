@@ -1,0 +1,17 @@
+---
+services:
+  elasticsearch-5:
+    hostname: elasticsearch-5
+    container_name: elasticsearch-5
+    image: elastic/elasticsearch:5.6.14
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+    networks:
+      - proxy
+networks:
+  proxy:
+    driver: bridge
+    external: true

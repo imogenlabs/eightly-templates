@@ -1,0 +1,21 @@
+---
+services:
+  fritzbox-exporter:
+    hostname: fritzbox-exporter
+    container_name: fritzbox-exporter
+    image: pdreker/fritz_exporter:2
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - FRITZ_HOSTNAME=192.168.178.1
+      - FRITZ_USERNAME=your_fritzbox_username
+    ports:
+      - 9787:9787/tcp
+    networks:
+      - proxy
+networks:
+  proxy:
+    driver: bridge
+    external: true

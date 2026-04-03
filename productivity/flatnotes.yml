@@ -1,0 +1,26 @@
+---
+services:
+  flatnotes:
+    hostname: flatnotes
+    container_name: flatnotes
+    image: dullage/flatnotes
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=99
+      - TZ=UTC
+      - GUID=100
+      - FLATNOTES_AUTH_TYPE=password
+      - FLATNOTES_USERNAME=user
+      - FLATNOTES_PASSWORD=changeMe!
+      - FLATNOTES_SECRET_KEY=aLongRandomSeriesOfCharacters
+    ports:
+      - 8080:8080/tcp
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/flatnotes:/data:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

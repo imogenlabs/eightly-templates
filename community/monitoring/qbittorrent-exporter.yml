@@ -1,0 +1,19 @@
+---
+services:
+  qbittorrent-exporter:
+    hostname: qbittorrent-exporter
+    container_name: qbittorrent-exporter
+    image: caseyscarborough/qbittorrent-exporter
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+    ports:
+      - 17871:17871/tcp
+    networks:
+      - proxy
+networks:
+  proxy:
+    driver: bridge
+    external: true

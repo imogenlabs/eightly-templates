@@ -1,0 +1,26 @@
+---
+services:
+  m3u-to-strm:
+    hostname: m3u-to-strm
+    container_name: m3u-to-strm
+    image: waazaafr/m3u-to-strm:latest
+    restart: unless-stopped
+    environment:
+      - PGID=100
+      - PUID=99
+      - TZ=UTC
+      - LOG_LEVEL=DEBUG
+      - INTERVAL=3600
+      - DRY_RUN=false
+    ports:
+      - 8080:8080/tcp
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/m3u-to-strm/movies:/movies:rw
+      - /opt/appdata/m3u-to-strm/tvshows:/tvshows:rw
+      - /opt/appdata/m3u-to-strm/:/config:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

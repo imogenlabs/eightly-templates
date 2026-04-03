@@ -1,0 +1,31 @@
+---
+services:
+  binhex-krusader:
+    hostname: binhex-krusader
+    container_name: binhex-krusader
+    image: ghcr.io/binhex/arch-krusader
+    restart: unless-stopped
+    environment:
+      - PGID=100
+      - PUID=99
+      - TZ=UTC
+      - TEMP_FOLDER=/config/home/.config/krusader/tmp
+      - WEBPAGE_TITLE=Krusader
+      - ENABLE_STARTUP_SCRIPTS=no|yes
+      - WEBUI_PORT=6080
+      - ENABLE_HEALTHCHECK=yes|no
+      - HEALTHCHECK_HOSTNAME=google.com
+      - UMASK=000
+    ports:
+      - 5900:5900/tcp
+      - 6080:6080/tcp
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/krusader:/config:rw
+      - /mnt/user:/media:rw
+    privileged: true
+networks:
+  proxy:
+    driver: bridge
+    external: true

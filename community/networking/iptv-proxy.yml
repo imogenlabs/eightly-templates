@@ -1,0 +1,25 @@
+---
+services:
+  iptv-proxy:
+    hostname: iptv-proxy
+    container_name: iptv-proxy
+    image: ghcr.io/pierre-emmanuelj/iptv-proxy/iptv-proxy
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - M3U_URL=/root/iptv/iptv.m3u
+      - PORT=8080
+      - HOSTNAME=0.0.0.0
+      - GIN_MODE=release
+    ports:
+      - 8080:8080/tcp
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/iptv-proxy/m3u:/root/iptv:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

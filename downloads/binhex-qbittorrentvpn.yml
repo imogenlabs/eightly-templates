@@ -1,0 +1,44 @@
+---
+services:
+  binhex-qbittorrentvpn:
+    hostname: binhex-qbittorrentvpn
+    container_name: binhex-qbittorrentvpn
+    image: ghcr.io/binhex/arch-qbittorrentvpn
+    restart: unless-stopped
+    environment:
+      - PGID=100
+      - PUID=99
+      - TZ=UTC
+      - VPN_ENABLED=yes|no
+      - VPN_PROV=pia|airvpn|protonvpn|custom
+      - VPN_CLIENT=openvpn|wireguard
+      - STRICT_PORT_FORWARD=yes|no
+      - ENABLE_PRIVOXY=no|yes
+      - ENABLE_STARTUP_SCRIPTS=no|yes
+      - USERSPACE_WIREGUARD=no|yes
+      - ENABLE_SOCKS=no|yes
+      - SOCKS_USER=admin
+      - SOCKS_PASS=socks
+      - LAN_NETWORK=192.168.1.0/24
+      - NAME_SERVERS=1.1.1.1,1.0.0.1
+      - WEBUI_PORT=8080
+      - DEBUG=false|true
+      - ENABLE_HEALTHCHECK=yes|no
+      - HEALTHCHECK_HOSTNAME=google.com
+      - UMASK=000
+    ports:
+      - 8080:8080/tcp
+      - 8118:8118/tcp
+      - 9118:9118/tcp
+      - 58946:58946/tcp
+      - 58946:58946/udp
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/qbittorrentvpn:/config:rw
+      - /opt/appdata/binhex-qbittorrentvpn/data:/data:rw
+    privileged: true
+networks:
+  proxy:
+    driver: bridge
+    external: true

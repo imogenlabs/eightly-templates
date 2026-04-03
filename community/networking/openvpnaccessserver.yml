@@ -1,0 +1,23 @@
+---
+services:
+  openvpnaccessserver:
+    hostname: openvpnaccessserver
+    container_name: openvpnaccessserver
+    image: openvpn/openvpn-as
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+    ports:
+      - 943:943/tcp
+      - 443:443/tcp
+      - 1194:1194/udp
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/openvpn-as:/openvpn:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

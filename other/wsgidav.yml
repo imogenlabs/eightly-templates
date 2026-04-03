@@ -1,0 +1,21 @@
+---
+services:
+  wsgidav:
+    hostname: wsgidav
+    container_name: wsgidav
+    image: mar10/wsgidav:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+    ports:
+      - 8080:8080/tcp
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/wsgidav/storage:/var/wsgidav-root:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

@@ -1,0 +1,27 @@
+---
+services:
+  operational:
+    hostname: operational
+    container_name: operational
+    image: ghcr.io/operational-co/operational.co:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - DATABASE_URL=mysql://USERNAME:PASSWORD@MYSQL_IP:3306/operational
+      - APP_URL=http://localhost:8080
+      - SMTP_PORT=587
+      - REMOVE_TEST_EVENTS_AFTER=7
+      - CORS=*
+      - PORT=2000
+      - VITE_API_URL=http://localhost:4337
+    ports:
+      - 8080:80/tcp
+      - 4337:4337/tcp
+    networks:
+      - proxy
+networks:
+  proxy:
+    driver: bridge
+    external: true

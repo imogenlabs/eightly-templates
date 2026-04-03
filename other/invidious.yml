@@ -1,0 +1,21 @@
+---
+services:
+  invidious:
+    hostname: invidious
+    container_name: invidious
+    image: quay.io/invidious/invidious
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+    ports:
+      - 3000:3000/tcp
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/invidious/config/:/invidious/config:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

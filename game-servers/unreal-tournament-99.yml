@@ -1,0 +1,22 @@
+---
+services:
+  unreal-tournament-99:
+    hostname: unreal-tournament-99
+    container_name: unreal-tournament-99
+    image: ghcr.io/ich777/unreal-tournament-99
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+    ports:
+      - 5080:5080/tcp
+      - 7777-7778:7777-7778/udp
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/unreal-tournament-99/ut99:/ut99:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

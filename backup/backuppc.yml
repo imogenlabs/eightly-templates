@@ -1,0 +1,24 @@
+---
+services:
+  backuppc:
+    hostname: backuppc
+    container_name: backuppc
+    image: tiredofit/backuppc:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+    ports:
+      - 8000:80/tcp
+    networks:
+      - proxy
+    volumes:
+      - /mnt/backuppc/:/var/lib/backuppc:rw
+      - /opt/appdata/backuppc/config/:/etc/backuppc:rw
+      - /opt/appdata/backuppc/ssh/:/home/backuppc:rw
+      - /opt/appdata/backuppc/logs/:/www/logs:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

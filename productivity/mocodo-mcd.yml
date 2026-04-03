@@ -1,0 +1,19 @@
+---
+services:
+  mocodo-mcd:
+    hostname: mocodo-mcd
+    container_name: mocodo-mcd
+    image: olprog/mocodo:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+    ports:
+      - 8888:80/tcp
+    networks:
+      - proxy
+networks:
+  proxy:
+    driver: bridge
+    external: true

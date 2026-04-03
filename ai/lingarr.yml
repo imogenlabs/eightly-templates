@@ -1,0 +1,35 @@
+---
+services:
+  lingarr:
+    hostname: lingarr
+    container_name: lingarr
+    image: lingarr/lingarr:latest
+    restart: unless-stopped
+    environment:
+      - PGID=100
+      - PUID=099
+      - TZ=UTC
+      - RADARR_URL=http://localhost:7878
+      - SONARR_URL=http://localhost:8989
+      - DB_CONNECTION=sqlite|mysql
+      - DB_PORT=3306
+      - DB_DATABASE=LingarrMysql
+      - SERVICE_TYPE=libretranslate|openai|anthropic|localai|deepl|google|bing|microsoft|yandex
+      - SOURCE_LANGUAGES=[{"name":"English","code":"en"},{"name":"Dutch","code":"nl"}]
+      - TARGET_LANGUAGES=[{"name":"Dutch","code":"nl"},{"name":"English","code":"en"}]
+      - "AI_PROMPT=Translate the following text from the source language to the target language:"
+      - LIBRETRANSLATE_URL=https://libretranslate.com
+      - OPENAI_MODEL=gpt-4o
+      - ANTHROPIC_MODEL=claude-2
+      - LOCAL_AI_ENDPOINT=http://localhost:8080
+      - MAX_CONCURRENT_JOBS=1
+    ports:
+      - 8080:8080/tcp
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/lingarr/config:/app/config:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

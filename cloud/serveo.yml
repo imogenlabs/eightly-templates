@@ -1,0 +1,25 @@
+---
+services:
+  serveo:
+    hostname: serveo
+    container_name: serveo
+    image: taichunmin/serveo-server:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+    ports:
+      - 1080:80/tcp
+      - 10443:443/tcp
+      - 2222:22/tcp
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/serveo/certs/letsencrypt.crt:/certs/letsencrypt.crt:rw
+      - /opt/appdata/serveo/certs/letsencrypt.key:/certs/letsencrypt.key:rw
+      - /opt/appdata/serveo/root/.ssh:/root/.ssh:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

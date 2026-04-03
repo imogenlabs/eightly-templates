@@ -1,0 +1,32 @@
+---
+services:
+  smartermail:
+    hostname: smartermail
+    container_name: smartermail
+    image: smartertools/smartermail:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+    ports:
+      - 1080:80/tcp
+      - 1443:443/tcp
+      - 1443:443/udp
+      - 1025:25/tcp
+      - 1465:465/tcp
+      - 1587:587/tcp
+      - 1143:143/tcp
+      - 1993:993/tcp
+      - 1110:110/tcp
+      - 1995:995/tcp
+      - 15222:5222/tcp
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/smartermail/data:/app/Data:rw
+      - /opt/appdata/smartermail/systemdata:/app/SystemData:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

@@ -3,7 +3,7 @@ services:
   elasticsearch:
     hostname: elasticsearch
     container_name: elasticsearch
-    image: d8sychain/elasticsearch
+    image: elasticsearch:6.6.2
     restart: unless-stopped
     environment:
       - PGID=1000
@@ -16,7 +16,7 @@ services:
     networks:
       - proxy
     volumes:
-      - /opt/appdata/elasticsearch:/config:rw
+      - /opt/appdata/elasticsearch/data:/usr/share/elasticsearch/data:rw
 networks:
   proxy:
     driver: bridge

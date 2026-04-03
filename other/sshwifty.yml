@@ -1,0 +1,22 @@
+---
+services:
+  sshwifty:
+    hostname: sshwifty
+    container_name: sshwifty
+    image: niruix/sshwifty
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+    ports:
+      - 8182:8182/tcp
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/sshwifty/certs/:/certs/:rw
+      - /opt/appdata/sshwifty/home/sshwifty/.config/:/home/sshwifty/.config/:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

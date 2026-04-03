@@ -1,0 +1,29 @@
+---
+services:
+  serviio:
+    hostname: serviio
+    container_name: serviio
+    image: riftbit/serviio
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+    ports:
+      - 23423:23423/tcp
+      - 1900:1900/tcp
+      - 23523:23523/tcp
+      - 23424:23424/tcp
+      - 23524:23524/tcp
+      - 8895:8895/tcp
+    networks:
+      - proxy
+    volumes:
+      - /mnt/:/media/serviio:rw
+      - /opt/appdata/serviio/library:/opt/serviio/library:rw
+      - /opt/appdata/serviio/plugins:/opt/serviio/plugins:rw
+      - /opt/appdata/serviio/log:/opt/serviio/log:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

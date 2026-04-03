@@ -1,0 +1,28 @@
+---
+services:
+  kopia:
+    hostname: kopia
+    container_name: kopia
+    image: ghcr.io/imagegenius/kopia
+    restart: unless-stopped
+    environment:
+      - PGID=100
+      - PUID=99
+      - TZ=UTC
+      - USERNAME=kopia
+      - PASSWORD=kopia
+      - KOPIA_PERSIST_CREDENTIALS_ON_CONNECT=true
+      - UMASK=022
+    ports:
+      - 51515:51515/tcp
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/kopia/config:/config:rw
+      - /opt/appdata/kopia/source:/source:rw
+      - /opt/appdata/kopia/cache:/cache:rw
+      - /opt/appdata/kopia/local:/local:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

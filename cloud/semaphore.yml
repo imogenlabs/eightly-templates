@@ -1,0 +1,31 @@
+---
+services:
+  semaphore:
+    hostname: semaphore
+    container_name: semaphore
+    image: semaphoreui/semaphore:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - SEMAPHORE_DB_DIALECT=bolt
+      - SEMAPHORE_ADMIN=admin
+      - SEMAPHORE_ADMIN_PASSWORD=password
+      - SEMAPHORE_ADMIN_NAME=John Doe
+      - SEMAPHORE_ADMIN_EMAIL=example@me.com
+      - SEMAPHORE_ACCESS_KEY_ENCRYPTION=admin
+      - SEMAPHORE_DB_HOST=192.168.1.x
+      - SEMAPHORE_DB_USER=semaphore
+      - SEMAPHORE_DB_PASS=semaphore
+      - SEMAPHORE_DB=semaphore
+    ports:
+      - 3000:3000/tcp
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/semaphore:/etc/semaphore:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

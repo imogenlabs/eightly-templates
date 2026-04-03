@@ -1,0 +1,27 @@
+---
+services:
+  binhex-resilio-sync:
+    hostname: binhex-resilio-sync
+    container_name: binhex-resilio-sync
+    image: ghcr.io/binhex/arch-resilio-sync
+    restart: unless-stopped
+    environment:
+      - PGID=100
+      - PUID=99
+      - TZ=UTC
+      - ENABLE_HEALTHCHECK=yes|no
+      - HEALTHCHECK_HOSTNAME=google.com
+      - UMASK=000
+    ports:
+      - 8888:8888/tcp
+      - 5555:5555/tcp
+      - 5555:5555/udp
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/resilio-sync:/config:rw
+      - /mnt/user:/media:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

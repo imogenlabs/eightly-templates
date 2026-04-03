@@ -1,0 +1,42 @@
+---
+services:
+  binhex-slskd:
+    hostname: binhex-slskd
+    container_name: binhex-slskd
+    image: ghcr.io/binhex/arch-slskd
+    restart: unless-stopped
+    environment:
+      - PGID=100
+      - PUID=99
+      - TZ=UTC
+      - SLSK_LISTEN_PORT=50300
+      - INCOMPLETE_PATH=/data/incomplete
+      - DOWNLOADS_PATH=/data/completed
+      - UPLOAD_SPEED_LIMIT=2147483647
+      - DOWNLOAD_SPEED_LIMIT=2147483647
+      - WEBUI_HTTP_PORT=8980
+      - WEBUI_HTTPS_PORT=8990
+      - WEBUI_USERNAME=slskd
+      - WEBUI_PASSWORD=slskd
+      - REMOTE_CONFIGURATION=true|false
+      - REMOTE_FILE_MANAGEMENT=true|false
+      - GLUETUN_INCOMING_PORT=no|yes
+      - GLUETUN_CONTROL_SERVER_PORT=8000
+      - GLUETUN_CONTROL_SERVER_USERNAME=controlserver
+      - GLUETUN_CONTROL_SERVER_PASSWORD=controlserver
+      - ENABLE_HEALTHCHECK=yes|no
+      - HEALTHCHECK_HOSTNAME=google.com
+      - UMASK=000
+    ports:
+      - 8980:8980/tcp
+      - 8990:8990/tcp
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/slskd:/config:rw
+      - /mnt/user:/media:rw
+      - /opt/appdata/binhex-slskd/data:/data:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

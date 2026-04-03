@@ -1,0 +1,24 @@
+---
+services:
+  trackmania2020-server:
+    hostname: trackmania2020-server
+    container_name: trackmania2020-server
+    image: evoesports/trackmania:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - XMLRPC_ALLOWREMOTE=false
+    ports:
+      - 2350:2350/tcp
+      - 2350:2350/udp
+      - 5000:5000/tcp
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/TrackmaniaServer/:/server/UserData:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

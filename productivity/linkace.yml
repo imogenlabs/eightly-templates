@@ -1,0 +1,22 @@
+---
+services:
+  linkace:
+    hostname: linkace
+    container_name: linkace
+    image: linkace/linkace:simple
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+    ports:
+      - 4256:80/tcp
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/linkace/logs/:/app/storage/logs:rw
+      - /opt/appdata/linkace/.env:/app/.env:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

@@ -1,0 +1,28 @@
+---
+services:
+  binhex-gonic:
+    hostname: binhex-gonic
+    container_name: binhex-gonic
+    image: ghcr.io/binhex/arch-gonic
+    restart: unless-stopped
+    environment:
+      - PGID=100
+      - PUID=99
+      - TZ=UTC
+      - GONIC_MUSIC_PATH=/media
+      - GONIC_PODCAST_PATH=/config/gonic/podcasts
+      - GONIC_PLAYLISTS_PATH=/config/gonic/playlists
+      - ENABLE_HEALTHCHECK=yes|no
+      - HEALTHCHECK_HOSTNAME=google.com
+      - UMASK=000
+    ports:
+      - 4747:4747/tcp
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/gonic:/config:rw
+      - /mnt/user:/media:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

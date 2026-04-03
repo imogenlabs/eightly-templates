@@ -1,0 +1,21 @@
+---
+services:
+  whisper-api-server:
+    hostname: whisper-api-server
+    container_name: whisper-api-server
+    image: didmar/whisper-api-server
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+    ports:
+      - 8000:8000/tcp
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/whisper_api_server/cache:/root/.cache:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

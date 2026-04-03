@@ -1,0 +1,14 @@
+---
+services:
+  ddns-myaddr-updater:
+    hostname: ddns-myaddr-updater
+    container_name: ddns-myaddr-updater
+    image: waazaafr/ddns-myaddr-updater:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+    network_mode: host
+    volumes:
+      - /opt/appdata/ddns-myaddr-updater/config:/config:rw

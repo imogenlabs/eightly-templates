@@ -1,0 +1,21 @@
+---
+services:
+  import-ics:
+    hostname: import-ics
+    container_name: import-ics
+    image: vilhjalmr26/import_ics
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - CRONTAB_SCHEDULE=0 0 * * *
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/import_ics:/config:rw
+      - /opt/appdata/import_ics/ical_export:/import_ics/ical_export:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

@@ -1,0 +1,24 @@
+---
+services:
+  heimdall:
+    hostname: heimdall
+    container_name: heimdall
+    image: lscr.io/linuxserver/heimdall
+    restart: unless-stopped
+    environment:
+      - PGID=100
+      - PUID=99
+      - TZ=UTC
+      - ALLOW_INTERNAL_REQUESTS=false
+      - UMASK=022
+    ports:
+      - 80:80/tcp
+      - 443:443/tcp
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/heimdall/config:/config:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

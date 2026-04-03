@@ -1,0 +1,85 @@
+---
+services:
+  bricktracker:
+    hostname: bricktracker
+    container_name: bricktracker
+    image: gitea.baerentsen.space/frederikbaerentsen/bricktracker:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - BK_DOMAIN_NAME=http://IP_ADDRESS:3333
+      - BK_BRICKLINK_LINKS=false|true
+      - BK_REBRICKABLE_LINKS=false|true
+      - BK_INSTRUCTIONS_ALLOWED_EXTENSIONS=.pdf,.docx,.png
+      - BK_HIDE_ADD_SET=false|true
+      - BK_HIDE_ADD_BULK_SET=false|true
+      - BK_HIDE_ADMIN=false|true
+      - BK_HIDE_ALL_INSTRUCTIONS=false|true
+      - BK_HIDE_SET_INSTRUCTIONS=false|true
+      - BK_HIDE_ALL_MINIFIGURES=false|true
+      - BK_HIDE_ALL_PARTS=false|true
+      - BK_HIDE_ALL_SETS=false|true
+      - BK_HIDE_MISSING_PARTS=false|true
+      - BK_HIDE_ALL_PROBLEMS_PARTS=false|true
+      - organizer=false|true
+      - BK_HIDE_WISHES=false|true
+      - BK_HIDE_TABLE_DAMAGED_PARTS=false|true
+      - BK_HIDE_TABLE_MISSING_PARTS=false|true
+      - BK_SKIP_SPARE_PARTS=false|true
+      - BK_RANDOM=false|true
+      - BK_SHOW_GRID_FILTERS=false|true
+      - BK_SHOW_GRID_SORT=false|true
+      - BK_TIMEZONE=UTC
+      - BK_DEBUG=false|true
+      - BK_BRICKLINK_LINK_PART_PATTERN=https://www.bricklink.com/v2/catalog/catalogitem.page?P={part}&C={color}
+      - BK_REBRICKABLE_LINK_PART_PATTERN=https://rebrickable.com/parts/{number}/_/{color}
+      - BK_REBRICKABLE_IMAGE_NIL=https://rebrickable.com/static/img/nil.png
+      - BK_REBRICKABLE_LINK_MINIFIGURE_PATTERN=https://rebrickable.com/minifigs/{number}
+      - BK_REBRICKABLE_IMAGE_NIL_MINIFIGURE=https://rebrickable.com/static/img/nil_mf.jpg
+      - BK_REBRICKABLE_LINK_SET_PATTERN=https://rebrickable.com/sets/{number}
+      - BK_THEMES_FILE_URL=https://cdn.rebrickable.com/media/downloads/themes.csv.gz
+      - BK_USE_REMOTE_IMAGES=false|true
+      - BK_DATABASE_TIMESTAMP_FORMAT=%Y-%m-%d-%H-%M-%S
+      - BK_FILE_DATETIME_FORMAT=%d/%m/%Y, %H:%M:%S
+      - BK_PURCHASE_DATE_FORMAT=%d/%m/%Y
+      - BK_PURCHASE_CURRENCY=€
+      - BK_DEFAULT_TABLE_PER_PAGE=25|10|50|100|500|1000
+      - BK_HOST=0.0.0.0
+      - BK_PORT=3333
+      - BK_NO_THREADED_SOCKET=false|true
+      - BK_SOCKET_NAMESPACE=bricksocket
+      - BK_SOCKET_PATH=/bricksocket/
+      - BK_INDEPENDENT_ACCORDIONS=false|true
+      - BK_REBRICKABLE_PAGE_SIZE=100
+      - "BK_REBRICKABLE_USER_AGENT='User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/91.0.4472.124 Safari/537.36'"
+      - BK_MINIFIGURES_DEFAULT_ORDER=rebrickable_minifigures name ASC
+      - BK_PARTS_DEFAULT_ORDER=rebrickable_parts.name ASC, rebrickable_parts.color_name ASC, bricktracker_parts.spare ASC
+      - BK_SETS_DEFAULT_ORDER=rebrickable_sets.year ASC
+      - BK_WISHES_DEFAULT_ORDER=bricktracker_wishes.set DESC
+      - BK_PURCHASE_LOCATION_DEFAULT_ORDER=bricktracker_metadata_purchase_locations.name ASC
+      - BK_STORAGE_DEFAULT_ORDER=bricktracker_metadata_storages.name ASC
+      - BK_RETIRED_SETS_FILE_URL=https://docs.google.com/spreadsheets/d/1rlYfEXtNKxUOZt2Mfv0H17DvK7bj6Pe0CuYwq6ay8WA/gviz/tq?tqx=out:csv&sheet=Sorted%20by%20Retirement%20Date
+      - BK_DATABASE_PATH=/data/app.db
+      - BK_MINIFIGURES_FOLDER=minifigures
+      - BK_INSTRUCTIONS_FOLDER=instructions
+      - BK_PARTS_FOLDER=parts
+      - BK_SETS_FOLDER=sets
+      - BK_RETIRED_SETS_PATH=/data/retired_sets.csv
+      - BK_THEMES_PATH=/data/themes.csv
+    ports:
+      - 3333:3333/tcp
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/brick_tracker/parts:/app/static/parts:rw
+      - /opt/appdata/brick_tracker/instructions:/app/static/instructions:rw
+      - /opt/appdata/brick_tracker/sets:/app/static/sets:rw
+      - /opt/appdata/brick_tracker/minifigs:/app/static/minifigures:rw
+      - /opt/appdata/brick_tracker/app.db:/data/app.db:rw
+      - /opt/appdata/brick_tracker/data:/data:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

@@ -1,0 +1,22 @@
+---
+services:
+  crypto-exchanges-gateway:
+    hostname: crypto-exchanges-gateway
+    container_name: crypto-exchanges-gateway
+    image: apendergast/crypto-exchanges-gateway
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+    ports:
+      - 8000:8000/tcp
+      - 8001:8001/tcp
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/crypto-exchanges-gateway/:/root/crypto-exchanges-gateway/custom_config:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

@@ -1,0 +1,28 @@
+---
+services:
+  photon:
+    hostname: photon
+    container_name: photon
+    image: rtuszik/photon-docker
+    restart: unless-stopped
+    environment:
+      - PGID=100
+      - PUID=99
+      - TZ=UTC
+      - UPDATE_STRATEGY=DISABLED
+      - UPDATE_INTERVAL=30d
+      - REGION=planet
+      - LOG_LEVEL=INFO
+      - FORCE_UPDATE=FALSE
+      - BASE_URL=https://download1.graphhopper.com/public/
+      - SKIP_MD5_CHECK=FALSE
+    ports:
+      - 2322:2322/tcp
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/photon:/photon/data:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

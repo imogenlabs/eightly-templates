@@ -1,0 +1,20 @@
+---
+services:
+  trakt-tools:
+    hostname: trakt-tools
+    container_name: trakt-tools
+    image: xbgmsharp/docker-trakt-tools:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/trakt_tools/config:/trakt/config:rw
+      - /opt/appdata/trakt_tools/export:/trakt/export:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

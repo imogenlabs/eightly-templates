@@ -1,0 +1,19 @@
+---
+services:
+  turing-smart-screen:
+    hostname: turing-smart-screen
+    container_name: turing-smart-screen
+    image: waazaafr/turing-smart-screen:testing
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - ETHERNET_INTERFACE=br0
+      - REVISION=A
+      - BRIGHTNESS=20
+      - DISPLAY_REVERSE=false
+      - VERSION=3.9.1
+    network_mode: host
+    volumes:
+      - /opt/appdata/turing-smart-screen/:/app:rw

@@ -1,0 +1,19 @@
+---
+services:
+  discordgsm:
+    hostname: discordgsm
+    container_name: discordgsm
+    image: discordgsm/discord-game-server-monitor:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/discordgsm/usr/src/app/data:/usr/src/app/data:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

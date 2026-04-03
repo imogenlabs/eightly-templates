@@ -1,0 +1,22 @@
+---
+services:
+  mealiev1:
+    hostname: mealiev1
+    container_name: mealiev1
+    image: ghcr.io/mealie-recipes/mealie:nightly
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - DEFAULT_GROUP=home
+    ports:
+      - 9000:9000/tcp
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/mealiev1:/app/data:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

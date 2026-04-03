@@ -1,0 +1,22 @@
+---
+services:
+  baserow:
+    hostname: baserow
+    container_name: baserow
+    image: baserow/baserow
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - BASEROW_PUBLIC_URL=http://url:port
+    ports:
+      - 8080:80/tcp
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/baserow:/baserow/data:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

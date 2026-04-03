@@ -1,0 +1,26 @@
+---
+services:
+  smokeping:
+    hostname: smokeping
+    container_name: smokeping
+    image: lscr.io/linuxserver/smokeping
+    restart: unless-stopped
+    environment:
+      - PGID=100
+      - PUID=99
+      - TZ=UTC
+      - MASTER_URL=http://master-host-ip:80/smokeping/
+      - SHARED_SECRET=password
+      - CACHE_DIR=/tmp
+      - UMASK=022
+    ports:
+      - 80:80/tcp
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/smokeping/config:/config:rw
+      - /opt/appdata/smokeping/data:/data:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

@@ -1,0 +1,28 @@
+---
+services:
+  jellyfin-with-request:
+    hostname: jellyfin-with-request
+    container_name: jellyfin-with-request
+    image: soultaco83/jellyfin_with_request
+    restart: unless-stopped
+    environment:
+      - PGID=100
+      - PUID=99
+      - TZ=UTC
+      - JELLYFIN_PublishedServerUrl=IP OF SERVER
+      - UMASK=022
+    ports:
+      - 8096:8096/tcp
+      - 8920:8920/tcp
+      - 7359:7359/udp
+      - 1900:1900/udp
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/jellyfin-with-request/data/tvshows:/data/tvshows:rw
+      - /opt/appdata/jellyfin-with-request/data/movies:/data/movies:rw
+      - /opt/appdata/jellyfin_with_request:/config:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

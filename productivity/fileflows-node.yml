@@ -1,0 +1,21 @@
+---
+services:
+  fileflows-node:
+    hostname: fileflows-node
+    container_name: fileflows-node
+    image: revenz/fileflows:stable
+    restart: unless-stopped
+    environment:
+      - PGID=100
+      - PUID=99
+      - TZ=Pacific/Auckland
+      - ServerUrl=http://tower:5000/
+      - NodeName=DockerNode
+    networks:
+      - proxy
+    volumes:
+      - /mnt/cache/temp/fileflows-node:/temp:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

@@ -1,0 +1,21 @@
+---
+services:
+  hugo:
+    hostname: hugo
+    container_name: hugo
+    image: klakegg/hugo:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+    ports:
+      - 1313:1313/tcp
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/hugo/site:/src:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

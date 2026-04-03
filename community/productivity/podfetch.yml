@@ -1,0 +1,25 @@
+---
+services:
+  podfetch:
+    hostname: podfetch
+    container_name: podfetch
+    image: samuel19982/podfetch:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - GPODDER_INTEGRATION_ENABLED=true|false
+      - REVERSE_PROXY=false|true
+      - OIDC_SCOPE=openid profile email
+    ports:
+      - 8000:8000/tcp
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/podfetch/db:/app/db:rw
+      - /opt/appdata/podfetch/app/podcasts:/app/podcasts:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

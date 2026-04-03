@@ -1,0 +1,23 @@
+---
+services:
+  neotokyo:
+    hostname: neotokyo
+    container_name: neotokyo
+    image: ghcr.io/ich777/steamcmd:neotokyo
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+    ports:
+      - 27015:27015/udp
+      - 27015:27015/tcp
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/neotokyo/serverdata/steamcmd:/serverdata/steamcmd:rw
+      - /opt/appdata/neotokyo/serverdata/serverfiles:/serverdata/serverfiles:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

@@ -1,0 +1,25 @@
+---
+services:
+  calibre-web:
+    hostname: calibre-web
+    container_name: calibre-web
+    image: lscr.io/linuxserver/calibre-web
+    restart: unless-stopped
+    environment:
+      - PGID=100
+      - PUID=99
+      - TZ=UTC
+      - DOCKER_MODS=linuxserver/mods:universal-calibre
+      - OAUTHLIB_RELAX_TOKEN_SCOPE=1
+      - UMASK=022
+    ports:
+      - 8083:8083/tcp
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/calibre-web/config:/config:rw
+      - /opt/appdata/calibre-web/books:/books:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

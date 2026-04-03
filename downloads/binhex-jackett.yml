@@ -1,0 +1,24 @@
+---
+services:
+  binhex-jackett:
+    hostname: binhex-jackett
+    container_name: binhex-jackett
+    image: ghcr.io/binhex/arch-jackett
+    restart: unless-stopped
+    environment:
+      - PGID=100
+      - PUID=99
+      - TZ=UTC
+      - ENABLE_HEALTHCHECK=yes|no
+      - HEALTHCHECK_HOSTNAME=google.com
+      - UMASK=000
+    ports:
+      - 9117:9117/tcp
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/jackett:/config:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

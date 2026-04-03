@@ -1,0 +1,25 @@
+---
+services:
+  adguard-exporter:
+    hostname: adguard-exporter
+    container_name: adguard-exporter
+    image: ghcr.io/henrywhitaker3/adguard-exporter:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - adguard_protocol=http
+      - adguard_hostname=AdGuard IP
+      - adguard_username=AdGuard UserName
+      - adguard_password=AdGuard Password
+      - interval=30s
+      - server_port=9618
+    ports:
+      - 9618:9618/tcp
+    networks:
+      - proxy
+networks:
+  proxy:
+    driver: bridge
+    external: true

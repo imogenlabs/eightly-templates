@@ -1,0 +1,21 @@
+---
+services:
+  wikidocs:
+    hostname: wikidocs
+    container_name: wikidocs
+    image: zavy86/wikidocs
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+    ports:
+      - 80:80/tcp
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/wikidocs/datasets:/datasets:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

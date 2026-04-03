@@ -1,0 +1,20 @@
+---
+services:
+  xteve-channel-alerts:
+    hostname: xteve-channel-alerts
+    container_name: xteve-channel-alerts
+    image: celsian/xteve-channel-alerts:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - CRON_SCHEDULE=0 4 * * *
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/xteve-channel-alerts/app/data:/app/data:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

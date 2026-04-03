@@ -1,0 +1,24 @@
+---
+services:
+  mylar3:
+    hostname: mylar3
+    container_name: mylar3
+    image: lscr.io/linuxserver/mylar3
+    restart: unless-stopped
+    environment:
+      - PGID=100
+      - PUID=99
+      - TZ=UTC
+      - UMASK=022
+    ports:
+      - 8090:8090/tcp
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/mylar3/config:/config:rw
+      - /opt/appdata/mylar3/comics:/comics:rw
+      - /opt/appdata/mylar3/downloads:/downloads:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

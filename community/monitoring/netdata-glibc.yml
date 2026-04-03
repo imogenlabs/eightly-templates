@@ -1,0 +1,31 @@
+---
+services:
+  netdata-glibc:
+    hostname: netdata-glibc
+    container_name: netdata-glibc
+    image: d34dc3n73r/netdata-glibc
+    restart: unless-stopped
+    environment:
+      - PGID=281
+      - PUID=1000
+      - TZ=UTC
+      - NETDATA_CLAIM_URL=https://app.netdata.cloud
+      - NVIDIA_VISIBLE_DEVICES=all
+    ports:
+      - 19999:19999/tcp
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/netdata/config:/etc/netdata:rw
+      - /opt/appdata/netdata/cloud:/var/lib/netdata/cloud.d:rw
+      - /opt/appdata/netdata/cache:/var/lib/cache/netdata:rw
+      - /proc:/host/proc:ro
+      - /sys:/host/sys:ro
+      - /var/run/docker.sock:/var/run/docker.sock:ro
+      - /etc/group:/host/etc/group:ro
+      - /etc/passwd:/host/etc/passwd:ro
+      - /etc/os-release:/host/etc/os-release:ro
+networks:
+  proxy:
+    driver: bridge
+    external: true

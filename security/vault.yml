@@ -1,0 +1,22 @@
+---
+services:
+  vault:
+    hostname: vault
+    container_name: vault
+    image: hashicorp/vault
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+    ports:
+      - 8200:8200/tcp
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/vault/data/:/vault/file/:rw
+      - /opt/appdata/vault/config.hcl:/vault/config/config.hcl:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

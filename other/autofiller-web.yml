@@ -1,0 +1,21 @@
+---
+services:
+  autofiller-web:
+    hostname: autofiller-web
+    container_name: autofiller-web
+    image: redvex2460/autofillerweb:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+    ports:
+      - 5000:80/tcp
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/autofiller-web/tmp/autofill:/tmp/autofill:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

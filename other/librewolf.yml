@@ -1,0 +1,24 @@
+---
+services:
+  librewolf:
+    hostname: librewolf
+    container_name: librewolf
+    image: lscr.io/linuxserver/librewolf
+    restart: unless-stopped
+    environment:
+      - PGID=100
+      - PUID=99
+      - TZ=UTC
+      - LIBREWOLF_CLI=https://www.linuxserver.io/
+      - UMASK=022
+    ports:
+      - 3000:3000/tcp
+      - 3001:3001/tcp
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/librewolf/config:/config:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

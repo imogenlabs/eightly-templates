@@ -1,0 +1,22 @@
+---
+services:
+  nodered:
+    hostname: nodered
+    container_name: nodered
+    image: nodered/node-red
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - NODE_RED_ENABLE_SAFE_MODE=false
+    ports:
+      - 1880:1880/tcp
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/nodered:/data:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

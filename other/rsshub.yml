@@ -1,0 +1,22 @@
+---
+services:
+  rsshub:
+    hostname: rsshub
+    container_name: rsshub
+    image: diygod/rsshub
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - CACHE_TYPE=memory
+      - CACHE_EXPIRE=5 * 60
+      - REDIS_URL=redis://localhost:6379/
+    ports:
+      - 1200:1200/tcp
+    networks:
+      - proxy
+networks:
+  proxy:
+    driver: bridge
+    external: true

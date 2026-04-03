@@ -1,0 +1,24 @@
+---
+services:
+  docuwiki:
+    hostname: docuwiki
+    container_name: docuwiki
+    image: dokuwiki/dokuwiki:stable
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - PHP_TIMEZONE=UTC
+      - PHP_MEMORYLIMIT=256M
+      - PHP_UPLOADLIMIT=128M
+    ports:
+      - 8080:8080/tcp
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/docuwiki/storage:/storage:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

@@ -1,0 +1,25 @@
+---
+services:
+  kometa:
+    hostname: kometa
+    container_name: kometa
+    image: lscr.io/linuxserver/kometa
+    restart: unless-stopped
+    environment:
+      - PGID=100
+      - PUID=99
+      - TZ=UTC
+      - KOMETA_CONFIG=/config/config.yml
+      - KOMETA_TIMES=03:00
+      - KOMETA_RUN=False
+      - KOMETA_TESTS=False
+      - KOMETA_NO_MISSING=False
+      - UMASK=022
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/kometa/config:/config:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

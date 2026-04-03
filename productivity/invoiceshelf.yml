@@ -1,0 +1,37 @@
+---
+services:
+  invoiceshelf:
+    hostname: invoiceshelf
+    container_name: invoiceshelf
+    image: invoiceshelf/invoiceshelf:nightly
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - PHP_TZ=Europe/Vienna
+      - Laravel=Laravel
+      - APP_ENV=local
+      - APP_DEBUG=true
+      - DB_CONNECTION=mysql
+      - DB_PORT=3306
+      - DB_DATABASE=invoiceshelf
+      - DB_USERNAME=invoiceshelf
+      - CACHE_STORE=FILE
+      - SESSION_DRIVER=file
+      - SESSION_LIFETIME=120
+      - SESSION_ENCRYPT=false
+      - SESSION_PATH=/
+      - SESSION_DOMAIN=localhost
+      - ANCTUM_STATEFUL_DOMAINS=localhost:90
+    ports:
+      - 90:80/tcp
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/invoiceshelf/config:/config:rw
+      - /opt/appdata/invoiceshelf/conf:/conf:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

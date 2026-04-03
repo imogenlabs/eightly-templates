@@ -3,21 +3,20 @@ services:
   bliss:
     hostname: bliss
     container_name: bliss
-    image: romancin/bliss
+    image: elstensoftware/bliss
     restart: unless-stopped
     environment:
       - PGID=100
-      - PUID=99
+      - PUID=099
       - TZ=UTC
-      - UMASK=022
     ports:
       - 3220:3220/tcp
       - 3221:3221/tcp
     networks:
       - proxy
     volumes:
-      - /opt/appdata/bliss:/config:rw
       - /opt/appdata/bliss/music:/music:rw
+      - /opt/appdata/bliss/config:/config:rw
 networks:
   proxy:
     driver: bridge

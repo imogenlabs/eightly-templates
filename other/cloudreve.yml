@@ -1,0 +1,28 @@
+---
+services:
+  cloudreve:
+    hostname: cloudreve
+    container_name: cloudreve
+    image: cloudreve/cloudreve:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - CR_CONF_Database.Port=5432
+      - CR_CONF_Database.Name=cloudreve
+      - CR_CONF_Redis.Server=localhost:6379
+      - CR_CONF_Redis.DB=0
+      - CR_CONF_Database.Type=postgres
+    ports:
+      - 5212:5212/tcp
+      - 6888:6888/tcp
+      - 6888:6888/udp
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/cloudreve/data:/cloudreve/data:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

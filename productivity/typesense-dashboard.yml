@@ -1,0 +1,22 @@
+---
+services:
+  typesense-dashboard:
+    hostname: typesense-dashboard
+    container_name: typesense-dashboard
+    image: ghcr.io/bfritscher/typesense-dashboard:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - PUBLIC_PATH=/
+    ports:
+      - 8080:80/tcp
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/typesense-dashboard/config.json:/srv/config.json:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

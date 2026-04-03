@@ -1,0 +1,25 @@
+---
+services:
+  hyperion-ng:
+    hostname: hyperion-ng
+    container_name: hyperion-ng
+    image: nq00/hyperion-ng
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+    ports:
+      - 19445:19445/tcp
+      - 19400:19400/tcp
+      - 19444:19444/tcp
+      - 8090:8090/tcp
+      - 8092:8092/tcp
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/hyperion.ng:/etc/hyperion:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

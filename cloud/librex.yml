@@ -1,0 +1,27 @@
+---
+services:
+  librex:
+    hostname: librex
+    container_name: librex
+    image: librex/librex:latest
+    restart: unless-stopped
+    environment:
+      - PGID=100
+      - PUID=099
+      - TZ=UTC
+      - CONFIG_GOOGLE_DOMAIN=com
+      - CONFIG_GOOGLE_LANGUAGE_SITE=en
+      - CONFIG_GOOGLE_LANGUAGE_RESULTS=en
+      - CONFIG_WIKIPEDIA_LANGUAGE=en
+      - VERSION=docker
+    ports:
+      - 8080:8080/tcp
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/librex/nginx:/var/log/nginx:rw
+      - /opt/appdata/librex/php:/var/log/php7:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

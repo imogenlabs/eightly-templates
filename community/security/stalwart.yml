@@ -1,0 +1,30 @@
+---
+services:
+  stalwart:
+    hostname: stalwart
+    container_name: stalwart
+    image: stalwartlabs/stalwart:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+    ports:
+      - 443:443/tcp
+      - 8080:8080/tcp
+      - 25:25/tcp
+      - 110:110/tcp
+      - 143:143/tcp
+      - 465:465/tcp
+      - 587:587/tcp
+      - 993:993/tcp
+      - 995:995/tcp
+      - 4190:4190/tcp
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/stalwart/opt/stalwart:/opt/stalwart:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

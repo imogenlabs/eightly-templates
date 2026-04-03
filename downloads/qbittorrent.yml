@@ -1,46 +1,32 @@
 ---
 services:
   qbittorrent:
-    hostname: "qbittorrent"
-    container_name: "qbittorrent"
+    hostname: qbittorrent
+    container_name: qbittorrent
+    image: ghcr.io/hotio/qbittorrent:latest
+    restart: unless-stopped
     environment:
-      - "PGID=${ID}"
-      - "PUID=${ID}"
-      - "TZ=${TZ}"
-      - "UMASK=${UMASK}"
-      - "WEBUI_PORT=8080"
-      - "DOCKER_MODS=ghcr.io/themepark-dev/theme.park:qbittorrent|ghcr.io/smashingtags/homelabarr-mod-qbittorrent:v1.0.0"
-      - "TP_THEME=${QBITORRENTTHEME}"
-    image: "${QBITORRENTIMAGE}"
-    restart: "${RESTARTAPP}"
-    networks:
-      - ${DOCKERNETWORK}
-    security_opt:
-      - "${SECURITYOPS}:${SECURITYOPSSET}"
+      - PGID=100
+      - PUID=99
+      - TZ=UTC
+      - PRIVOXY_ENABLED=false|true
+      - UNBOUND_ENABLED=false|true
+      - VPN_ENABLED=false|true
+      - VPN_CONF=wg0
+      - VPN_PROVIDER=generic|proton|pia
+      - VPN_LAN_LEAK_ENABLED=false|true
+      - VPN_AUTO_PORT_FORWARD=false
+      - VPN_HEALTHCHECK_ENABLED=false|true
+      - VPN_PIA_PORT_FORWARD_PERSIST=false|true
+      - UMASK=002
     ports:
-      - "7889:7889"
+      - 8080:8080/tcp
+    networks:
+      - proxy
     volumes:
-      - "${APPFOLDER}/qbittorrent:/config:rw"
-      - "unionfs:/mnt"
-    labels:
-      - "traefik.enable=true"
-      - "traefik.docker.network=proxy"
-      - "dockupdater.enable=true"
-      - "traefik.http.routers.qbittorrent-rtr.entrypoints=https"
-      - "traefik.http.routers.qbittorrent-rtr.rule=Host(`qbittorrent.${DOMAIN}`)"
-      - "traefik.http.routers.qbittorrent-rtr.tls=true"
-      - "traefik.http.routers.qbittorrent-rtr.tls.certresolver=dns-cloudflare"
-      - "traefik.http.routers.qbittorrent-rtr.middlewares=chain-authelia@file"
-      - "traefik.http.routers.qbittorrent-rtr.service=qbittorrent-svc"
-      - "traefik.http.services.qbittorrent-svc.loadbalancer.server.port=8080"
+      - /opt/appdata/qbittorrent/config:/config:rw
+      - /opt/appdata/qbittorrent/data:/data:rw
 networks:
   proxy:
     driver: bridge
     external: true
-volumes:
-  unionfs:
-    driver: local
-    driver_opts:
-      type: none
-      o: bind
-      device: /mnt

@@ -1,0 +1,19 @@
+---
+services:
+  superstreamer-artisan:
+    hostname: superstreamer-artisan
+    container_name: superstreamer-artisan
+    image: superstreamerapp/artisan:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - REDIS_URI=redis://localhost:6379
+      - S3_REGION=us-east-1
+    networks:
+      - proxy
+networks:
+  proxy:
+    driver: bridge
+    external: true

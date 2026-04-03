@@ -1,0 +1,27 @@
+---
+services:
+  joal:
+    hostname: joal
+    container_name: joal
+    image: digrouz/joal
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=Europe/Brussels
+      - JOAL_SECRET_OBFUSCATION_PATH=joaleeS8efie
+      - JOAL_SECRET_TOKEN=REMOVED
+      - JOAL_PORT=3965
+      - AUTOUPGRADE=0
+      - UID=99
+      - GID=100
+    ports:
+      - 3965:3965/tcp
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/joal/:/config:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

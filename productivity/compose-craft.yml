@@ -1,0 +1,21 @@
+---
+services:
+  compose-craft:
+    hostname: compose-craft
+    container_name: compose-craft
+    image: composecraft/composecraft
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - CORE_ONLY=true
+      - DISABLE_TELEMETRY=true
+    ports:
+      - 3000:3000/tcp
+    networks:
+      - proxy
+networks:
+  proxy:
+    driver: bridge
+    external: true

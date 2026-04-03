@@ -1,0 +1,23 @@
+---
+services:
+  pwndrop:
+    hostname: pwndrop
+    container_name: pwndrop
+    image: lscr.io/linuxserver/pwndrop
+    restart: unless-stopped
+    environment:
+      - PGID=100
+      - PUID=99
+      - TZ=UTC
+      - SECRET_PATH=/pwndrop
+      - UMASK=022
+    ports:
+      - 8080:8080/tcp
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/pwndrop/config:/config:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

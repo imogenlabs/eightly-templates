@@ -1,0 +1,16 @@
+---
+services:
+  all-the-mods-7-to-the-sky:
+    hostname: all-the-mods-7-to-the-sky
+    container_name: all-the-mods-7-to-the-sky
+    image: ratomas/all-the-mods-7-to-the-sky
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - EULA=false
+      - JVM_OPTS=-Xms2048m -Xmx4096m
+    network_mode: host
+    volumes:
+      - /opt/appdata/all_the_mods_7_to_the_sky:/data:rw

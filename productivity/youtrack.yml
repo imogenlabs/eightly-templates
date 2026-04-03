@@ -1,0 +1,24 @@
+---
+services:
+  youtrack:
+    hostname: youtrack
+    container_name: youtrack
+    image: jetbrains/youtrack:2023.1.17582
+    restart: unless-stopped
+    environment:
+      - PGID=100
+      - PUID=99
+      - TZ=UTC
+    ports:
+      - 8080:8080/tcp
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/youtrack/opt/youtrack/data/:/opt/youtrack/data/:rw
+      - /opt/appdata/youtrack/opt/youtrack/logs/:/opt/youtrack/logs/:rw
+      - /opt/appdata/youtrack/opt/youtrack/backups/:/opt/youtrack/backups/:rw
+      - /opt/appdata/youtrack/opt/youtrack/conf/:/opt/youtrack/conf/:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

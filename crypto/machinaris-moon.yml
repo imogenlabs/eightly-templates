@@ -1,0 +1,30 @@
+---
+services:
+  machinaris-moon:
+    hostname: machinaris-moon
+    container_name: machinaris-moon
+    image: ghcr.io/guydavis/machinaris-moon
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - plots_dir=/plots1
+      - mode=fullnode
+      - blockchains=moon
+      - blockchain_db_download=false
+    ports:
+      - 8953:8953/tcp
+      - 26888:26888/tcp
+      - 26882:26882/tcp
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/machinaris-moon:/root/.chia:rw
+      - /opt/appdata/machinaris/mnemonic.txt:/root/.chia/mnemonic.txt:ro
+      - /opt/appdata/machinaris-moon/plots1:/plots1:rw
+      - /opt/appdata/machinaris-moon/plotting:/plotting:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

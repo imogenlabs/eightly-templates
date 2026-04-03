@@ -1,0 +1,21 @@
+---
+services:
+  surrealdb:
+    hostname: surrealdb
+    container_name: surrealdb
+    image: surrealdb/surrealdb:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+    ports:
+      - 8000:8000/tcp
+    networks:
+      - proxy
+    volumes:
+      - /mnt/surrealdb/data:/mydata:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

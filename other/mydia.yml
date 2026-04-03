@@ -1,0 +1,29 @@
+---
+services:
+  mydia:
+    hostname: mydia
+    container_name: mydia
+    image: ghcr.io/getmydia/mydia:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - PHX_HOST=localhost
+      - PORT=4000
+      - MOVIES_PATH=/media/movies
+      - TV_PATH=/media/tv
+      - DATABASE_PATH=/config/mydia.db
+    ports:
+      - 4000:4000/tcp
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/mydia/media/movies:/media/movies:rw
+      - /opt/appdata/mydia/media/tv:/media/tv:rw
+      - /opt/appdata/mydia/media/downloads:/media/downloads:rw
+      - /opt/appdata/mydia/config:/config:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

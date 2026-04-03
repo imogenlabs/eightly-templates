@@ -1,0 +1,20 @@
+---
+services:
+  romm-comm:
+    hostname: romm-comm
+    container_name: romm-comm
+    image: idiosync000/romm-comm:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/romm_comm/.env:/app/.env:rw
+      - /opt/appdata/romm_comm/data:/app/data:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

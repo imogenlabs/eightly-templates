@@ -1,0 +1,21 @@
+---
+services:
+  compreface:
+    hostname: compreface
+    container_name: compreface
+    image: exadel/compreface:1.2.0
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+    ports:
+      - 8000:80/tcp
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/compreface/var/lib/postgresql/data:/var/lib/postgresql/data:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

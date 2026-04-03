@@ -1,0 +1,24 @@
+---
+services:
+  diun:
+    hostname: diun
+    container_name: diun
+    image: crazymax/diun:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - LOG_LEVEL=info|error|debug
+      - LOG_JSON=false|true
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/diun/diun.yml:/diun.yml:ro
+      - /opt/appdata/diun/data:/data:rw
+      - /var/run/docker.sock:/var/run/docker.sock:ro
+    privileged: true
+networks:
+  proxy:
+    driver: bridge
+    external: true

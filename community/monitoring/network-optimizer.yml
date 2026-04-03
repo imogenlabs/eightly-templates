@@ -1,0 +1,32 @@
+---
+services:
+  network-optimizer:
+    hostname: network-optimizer
+    container_name: network-optimizer
+    image: ghcr.io/ozark-connect/network-optimizer:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=America/Chicago
+      - BIND_LOCALHOST_ONLY=false
+      - OPENSPEEDTEST_PORT=3005
+      - OPENSPEEDTEST_HTTPS=false
+      - OPENSPEEDTEST_HTTPS_PORT=443
+      - Iperf3Server__Enabled=false
+      - LOG_LEVEL=Information
+      - APP_LOG_LEVEL=Information
+      - INFLUXDB_ORG=network-optimizer
+      - INFLUXDB_BUCKET=network_optimizer
+    ports:
+      - 8042:8042/tcp
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/network-optimizer/data:/app/data:rw
+      - /opt/appdata/network-optimizer/ssh-keys:/app/ssh-keys:ro
+      - /opt/appdata/network-optimizer/logs:/app/logs:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

@@ -1,0 +1,23 @@
+---
+services:
+  convert-commander:
+    hostname: convert-commander
+    container_name: convert-commander
+    image: benzauber/convert-commander:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - PYTHONUNBUFFERED=1
+    ports:
+      - 9595:5000/tcp
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/convert_commander/uploads:/app/uploads:rw
+      - /opt/appdata/convert_commander/converts:/app/convert:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

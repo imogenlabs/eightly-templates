@@ -1,0 +1,24 @@
+---
+services:
+  bugsink:
+    hostname: bugsink
+    container_name: bugsink
+    image: bugsink/bugsink:2
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - CREATE_SUPERUSER=admin:admin
+      - DATABASE_URL=postgresql://user:password@host:port/database
+      - BEHIND_HTTPS_PROXY=false|true
+      - BASE_URL=http://localhost:8000
+      - PORT=8000
+    ports:
+      - 8000:8000/tcp
+    networks:
+      - proxy
+networks:
+  proxy:
+    driver: bridge
+    external: true

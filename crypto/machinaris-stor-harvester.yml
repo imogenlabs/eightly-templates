@@ -1,0 +1,26 @@
+---
+services:
+  machinaris-stor-harvester:
+    hostname: machinaris-stor-harvester
+    container_name: machinaris-stor-harvester
+    image: ghcr.io/guydavis/machinaris-stor
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - plots_dir=/plots1
+      - farmer_port=8337
+      - mode=harvester
+      - blockchains=stor
+    ports:
+      - 8935:8935/tcp
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/machinaris-stor:/root/.chia:rw
+      - /opt/appdata/machinaris-stor-harvester/plots1:/plots1:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

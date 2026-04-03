@@ -1,0 +1,23 @@
+---
+services:
+  eplustv:
+    hostname: eplustv
+    container_name: eplustv
+    image: m0ngr31/eplustv
+    restart: unless-stopped
+    environment:
+      - PGID=100
+      - PUID=99
+      - TZ=UTC
+      - START_CHANNEL=1
+      - NUM_OF_CHANNELS=200
+    ports:
+      - 8000:8000/tcp
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/eplustv:/app/config:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

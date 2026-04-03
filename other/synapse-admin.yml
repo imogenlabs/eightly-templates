@@ -1,0 +1,19 @@
+---
+services:
+  synapse-admin:
+    hostname: synapse-admin
+    container_name: synapse-admin
+    image: awesometechnologies/synapse-admin:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+    ports:
+      - 8010:80/tcp
+    networks:
+      - proxy
+networks:
+  proxy:
+    driver: bridge
+    external: true

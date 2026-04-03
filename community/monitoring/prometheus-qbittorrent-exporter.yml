@@ -1,0 +1,19 @@
+---
+services:
+  prometheus-qbittorrent-exporter:
+    hostname: prometheus-qbittorrent-exporter
+    container_name: prometheus-qbittorrent-exporter
+    image: esanchezm/prometheus-qbittorrent-exporter
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+    ports:
+      - 8000:8000/tcp
+    networks:
+      - proxy
+networks:
+  proxy:
+    driver: bridge
+    external: true

@@ -1,0 +1,30 @@
+---
+services:
+  machinaris-silicoin:
+    hostname: machinaris-silicoin
+    container_name: machinaris-silicoin
+    image: ghcr.io/guydavis/machinaris-silicoin
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - plots_dir=/plots1
+      - mode=fullnode
+      - blockchains=silicoin
+      - blockchain_db_download=false
+    ports:
+      - 8941:8941/tcp
+      - 22222:22222/tcp
+      - 22447:22447/tcp
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/machinaris-silicoin:/root/.chia:rw
+      - /opt/appdata/machinaris/mnemonic.txt:/root/.chia/mnemonic.txt:ro
+      - /opt/appdata/machinaris-silicoin/plots1:/plots1:rw
+      - /opt/appdata/machinaris-silicoin/plotting:/plotting:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

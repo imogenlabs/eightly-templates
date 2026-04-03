@@ -1,0 +1,21 @@
+---
+services:
+  ambientweather2mqtt:
+    hostname: ambientweather2mqtt
+    container_name: ambientweather2mqtt
+    image: ghcr.io/neilenns/ambientweather2mqtt:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - PORT=8132
+      - MQTT_REJECT_UNAUTHORIZED=false
+    ports:
+      - 8132:8132/tcp
+    networks:
+      - proxy
+networks:
+  proxy:
+    driver: bridge
+    external: true

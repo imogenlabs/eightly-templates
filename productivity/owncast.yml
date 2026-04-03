@@ -1,0 +1,22 @@
+---
+services:
+  owncast:
+    hostname: owncast
+    container_name: owncast
+    image: ghcr.io/ich777/owncast
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+    ports:
+      - 8080:8080/tcp
+      - 1935:1935/tcp
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/owncast/owncast:/owncast:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

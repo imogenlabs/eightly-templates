@@ -1,0 +1,21 @@
+---
+services:
+  goatcounter:
+    hostname: goatcounter
+    container_name: goatcounter
+    image: joeygennari/goatcounter
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+    ports:
+      - 80:80/tcp
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/goatcounter/home/user/db:/home/user/db:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

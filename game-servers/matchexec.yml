@@ -1,0 +1,22 @@
+---
+services:
+  matchexec:
+    hostname: matchexec
+    container_name: matchexec
+    image: ghcr.io/slamanna212/matchexec:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+    ports:
+      - 3000:3000/tcp
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/MatchExec/config:/app/app_data:rw
+      - /opt/appdata/MatchExec/uploads:/app/public/uploads:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

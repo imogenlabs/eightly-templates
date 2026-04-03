@@ -1,0 +1,25 @@
+---
+services:
+  factorioservermanager:
+    hostname: factorioservermanager
+    container_name: factorioservermanager
+    image: ofsm/ofsm
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - FACTORIO_VERSION=stable
+    ports:
+      - 80:80/tcp
+      - 34197:34197/udp
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/factorioservermanager/opt/factorio/saves:/opt/factorio/saves:rw
+      - /opt/appdata/factorioservermanager/opt/factorio/mods:/opt/factorio/mods:rw
+      - /opt/appdata/factorioservermanager/opt/factorio/config:/opt/factorio/config:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

@@ -1,0 +1,22 @@
+---
+services:
+  unraid-monitor-bot:
+    hostname: unraid-monitor-bot
+    container_name: unraid-monitor-bot
+    image: dervish/unraidmonitorbot:latest
+    restart: unless-stopped
+    environment:
+      - PGID=100
+      - PUID=99
+      - TZ=Europe/London
+      - LOG_LEVEL=INFO
+    networks:
+      - proxy
+    volumes:
+      - /var/run/docker.sock:/var/run/docker.sock:ro
+      - /opt/appdata/unraidmonitorbot/config:/app/config:rw
+      - /opt/appdata/unraidmonitorbot/data:/app/data:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

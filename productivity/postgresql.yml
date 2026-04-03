@@ -1,0 +1,17 @@
+---
+services:
+  postgresql:
+    hostname: postgresql
+    container_name: postgresql
+    image: sameersbn/postgresql
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+    networks:
+      - proxy
+networks:
+  proxy:
+    driver: bridge
+    external: true

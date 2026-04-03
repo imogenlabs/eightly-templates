@@ -1,0 +1,21 @@
+---
+services:
+  anaconda3:
+    hostname: anaconda3
+    container_name: anaconda3
+    image: muxelmann/anaconda3
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+    ports:
+      - 8888:8888/tcp
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/anaconda3/notebooks:/opt/notebooks:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

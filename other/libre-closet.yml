@@ -1,0 +1,28 @@
+---
+services:
+  libre-closet:
+    hostname: libre-closet
+    container_name: libre-closet
+    image: ghcr.io/lazztech/libre-closet:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - APP_NAME=Libre Closet
+      - AUTH_ENABLED=false|true
+      - PWA_ENABLED=false|true
+      - EMAIL_TRANSPORT=gmail|mailgun
+      - DATA_PATH=./data
+      - DATABASE_TYPE=sqlite
+      - FILE_STORAGE_TYPE=local
+    ports:
+      - 3000:3000/tcp
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/libre_closet/data:/app/data:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

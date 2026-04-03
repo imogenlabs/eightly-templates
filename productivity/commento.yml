@@ -1,0 +1,27 @@
+---
+services:
+  commento:
+    hostname: commento
+    container_name: commento
+    image: registry.gitlab.com/commento/commento
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - COMMENTO_ORIGIN=https://commento.example.com
+      - COMMENTO_POSTGRES=postgres://postgres:mysupersecurepassword@db:5432/commento?sslmode=disable
+      - COMMENTO_SMTP_HOST=example.com
+      - COMMENTO_SMTP_PORT=587
+      - COMMENTO_SMTP_USERNAME=user@example.com
+      - COMMENTO_SMTP_PASSWORD=smtppassword
+      - COMMENTO_SMTP_FROM_ADDRESS=fromaddress@example.com
+      - COMMENTO_PORT=8080
+    ports:
+      - 8080:8080/tcp
+    networks:
+      - proxy
+networks:
+  proxy:
+    driver: bridge
+    external: true

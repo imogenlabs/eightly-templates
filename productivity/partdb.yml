@@ -1,0 +1,23 @@
+---
+services:
+  partdb:
+    hostname: partdb
+    container_name: partdb
+    image: jbtronics/part-db1:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+    ports:
+      - 80:80/tcp
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/partdb/var/www/html/uploads:/var/www/html/uploads:rw
+      - /opt/appdata/partdb/var/www/html/public/media:/var/www/html/public/media:rw
+      - /opt/appdata/partdb/var/www/html/var/db:/var/www/html/var/db:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

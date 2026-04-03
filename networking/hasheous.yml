@@ -1,0 +1,21 @@
+---
+services:
+  hasheous:
+    hostname: hasheous
+    container_name: hasheous
+    image: ghcr.io/gaseous-project/hasheous:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+    ports:
+      - 7157:80/tcp
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/hasheous/data:/root/.hasheous-server:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

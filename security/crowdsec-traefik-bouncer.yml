@@ -1,0 +1,19 @@
+---
+services:
+  crowdsec-traefik-bouncer:
+    hostname: crowdsec-traefik-bouncer
+    container_name: crowdsec-traefik-bouncer
+    image: fbonalair/traefik-crowdsec-bouncer
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - CROWDSEC_BOUNCER_API_KEY=xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+      - CROWDSEC_AGENT_HOST=192.168.0.10:8081
+    networks:
+      - proxy
+networks:
+  proxy:
+    driver: bridge
+    external: true

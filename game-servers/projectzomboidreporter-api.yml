@@ -1,0 +1,19 @@
+---
+services:
+  projectzomboidreporter-api:
+    hostname: projectzomboidreporter-api
+    container_name: projectzomboidreporter-api
+    image: chrisashtear/zomboid-reporter-backend
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+    ports:
+      - 3001:3001/tcp
+    networks:
+      - proxy
+networks:
+  proxy:
+    driver: bridge
+    external: true

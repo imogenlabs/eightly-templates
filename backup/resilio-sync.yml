@@ -1,0 +1,25 @@
+---
+services:
+  resilio-sync:
+    hostname: resilio-sync
+    container_name: resilio-sync
+    image: lscr.io/linuxserver/resilio-sync
+    restart: unless-stopped
+    environment:
+      - PGID=100
+      - PUID=99
+      - TZ=UTC
+      - UMASK=022
+    ports:
+      - 8888:8888/tcp
+      - 55555:55555/tcp
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/resilio-sync/config:/config:rw
+      - /opt/appdata/resilio-sync/downloads:/downloads:rw
+      - /opt/appdata/resilio-sync/sync:/sync:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

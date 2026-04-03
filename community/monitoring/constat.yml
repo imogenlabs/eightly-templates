@@ -1,0 +1,23 @@
+---
+services:
+  constat:
+    hostname: constat
+    container_name: constat
+    image: ghcr.io/prophetse7en/constat:latest
+    restart: unless-stopped
+    environment:
+      - PGID=100
+      - PUID=99
+      - TZ=America/New_York
+      - UMASK=002
+    ports:
+      - 7890:7890/tcp
+    networks:
+      - proxy
+    volumes:
+      - /var/run/docker.sock:/var/run/docker.sock:rw
+      - /opt/appdata/constat:/config:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

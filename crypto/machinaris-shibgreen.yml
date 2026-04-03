@@ -1,0 +1,30 @@
+---
+services:
+  machinaris-shibgreen:
+    hostname: machinaris-shibgreen
+    container_name: machinaris-shibgreen
+    image: ghcr.io/guydavis/machinaris-shibgreen
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - plots_dir=/plots1
+      - mode=fullnode
+      - blockchains=shibgreen
+      - blockchain_db_download=false
+    ports:
+      - 8939:8939/tcp
+      - 7442:7442/tcp
+      - 18974:18974/tcp
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/machinaris-shibgreen:/root/.chia:rw
+      - /opt/appdata/machinaris/mnemonic.txt:/root/.chia/mnemonic.txt:ro
+      - /opt/appdata/machinaris-shibgreen/plots1:/plots1:rw
+      - /opt/appdata/machinaris-shibgreen/plotting:/plotting:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

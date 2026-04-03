@@ -1,0 +1,21 @@
+---
+services:
+  croodle:
+    hostname: croodle
+    container_name: croodle
+    image: knex666/croodle:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+    ports:
+      - 80:80/tcp
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/croodle/var/www/html/data/:/var/www/html/data/:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

@@ -1,0 +1,21 @@
+---
+services:
+  urban-terror:
+    hostname: urban-terror
+    container_name: urban-terror
+    image: ghcr.io/ich777/urbanterror
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+    ports:
+      - 27960:27960/udp
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/urban-terror/urbanterror:/urbanterror:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

@@ -1,0 +1,25 @@
+---
+services:
+  goldeneyesourceserver:
+    hostname: goldeneyesourceserver
+    container_name: goldeneyesourceserver
+    image: jcoker85/goldeneyesourceserver
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - MAP=ge_archives
+      - MAXPLAYERS=16
+      - INSTALL_MODS=false
+    ports:
+      - 27030:27030/tcp
+      - 27030:27030/udp
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/goldeneyesourceserver/servers/geserver:/servers/geserver:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

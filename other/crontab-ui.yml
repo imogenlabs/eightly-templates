@@ -1,0 +1,24 @@
+---
+services:
+  crontab-ui:
+    hostname: crontab-ui
+    container_name: crontab-ui
+    image: alseambusher/crontab-ui:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - BASIC_AUTH_USER=admin
+      - ENABLE_AUTOSAVE=false|true
+    ports:
+      - 8000:8000/tcp
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/crontab-ui/etc/crontabs:/etc/crontabs:rw
+      - /opt/appdata/crontab-ui:/crontab-ui/crontabs:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

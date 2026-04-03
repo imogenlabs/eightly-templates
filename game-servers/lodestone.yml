@@ -1,0 +1,21 @@
+---
+services:
+  lodestone:
+    hostname: lodestone
+    container_name: lodestone
+    image: ghcr.io/lodestone-team/lodestone_core:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+    ports:
+      - 16662:16662/tcp
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/lodestone/home/user/.lodestone:/home/user/.lodestone:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

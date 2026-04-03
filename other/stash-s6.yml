@@ -1,0 +1,31 @@
+---
+services:
+  stash-s6:
+    hostname: stash-s6
+    container_name: stash-s6
+    image: ghcr.io/feederbox826/stash-s6
+    restart: unless-stopped
+    environment:
+      - PGID=911
+      - PUID=911
+      - TZ=Etc/UTC
+      - AVGID=22
+      - AUTO_AVGID=TRUE
+      - MIGRATE=FALSE
+      - CUSTOM_CERT_PATH=/config/certs
+      - STASH_STASH=/data/
+    ports:
+      - 9999:9999/tcp
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/stash-s6/data:/data:rw
+      - /opt/appdata/stash-s6/config:/config:rw
+      - /opt/appdata/stash-s6/pip-install:/pip-install:rw
+      - /opt/appdata/stash-s6/root/.stash:/root/.stash:rw
+      - /opt/appdata/stash-s6/config/.stash:/config/.stash:rw
+      - /opt/appdata/stash-s6/config/certs:/config/certs:ro
+networks:
+  proxy:
+    driver: bridge
+    external: true

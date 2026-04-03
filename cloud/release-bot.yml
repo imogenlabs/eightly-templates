@@ -1,0 +1,22 @@
+---
+services:
+  release-bot:
+    hostname: release-bot
+    container_name: release-bot
+    image: ghcr.io/janisv/release-bot:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - MAX_REPOS_PER_CHAT=0
+    ports:
+      - 5000:5000/tcp
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/release_bot/data:/app/data:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

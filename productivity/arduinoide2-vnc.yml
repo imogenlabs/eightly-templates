@@ -1,0 +1,21 @@
+---
+services:
+  arduinoide2-vnc:
+    hostname: arduinoide2-vnc
+    container_name: arduinoide2-vnc
+    image: kilrah/arduinoide2-vnc
+    restart: unless-stopped
+    environment:
+      - PGID=100
+      - PUID=99
+      - TZ=UTC
+    ports:
+      - 8080:8080/tcp
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/arduinoide2:/home/arduino/:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

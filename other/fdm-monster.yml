@@ -1,0 +1,22 @@
+---
+services:
+  fdm-monster:
+    hostname: fdm-monster
+    container_name: fdm-monster
+    image: fdmmonster/fdm-monster:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+    ports:
+      - 4000:4000/tcp
+    networks:
+      - proxy
+    volumes:
+      - /mnt/fdm-monster/media:/app/media:rw
+      - /mnt/fdm-monster/database:/app/database:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

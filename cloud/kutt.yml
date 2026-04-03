@@ -1,0 +1,34 @@
+---
+services:
+  kutt:
+    hostname: kutt
+    container_name: kutt
+    image: kutt/kutt
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - DB_PORT=5432
+      - DB_NAME=kutt
+      - DB_USER=kutt
+      - DB_SSL=false
+      - REDIS_PORT=6379
+      - MAIL_SECURE=false
+      - SITE_NAME=Kutt
+      - LINK_LENGTH=6
+      - DISALLOW_REGISTRATION=false
+      - DISALLOW_ANONYMOUS_LINKS=false
+      - USER_LIMIT_PER_DAY=50
+      - NON_USER_COOLDOWN=0
+      - DEFAULT_MAX_STATS_PER_LINK=5000
+      - JWT_SECRET=securekey
+      - PORT=3000
+    ports:
+      - 8080:3000/tcp
+    networks:
+      - proxy
+networks:
+  proxy:
+    driver: bridge
+    external: true

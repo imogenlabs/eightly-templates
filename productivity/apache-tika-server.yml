@@ -1,0 +1,19 @@
+---
+services:
+  apache-tika-server:
+    hostname: apache-tika-server
+    container_name: apache-tika-server
+    image: ghcr.io/paperless-ngx/tika:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+    ports:
+      - 9998:9998/tcp
+    networks:
+      - proxy
+networks:
+  proxy:
+    driver: bridge
+    external: true

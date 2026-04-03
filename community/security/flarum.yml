@@ -1,0 +1,29 @@
+---
+services:
+  flarum:
+    hostname: flarum
+    container_name: flarum
+    image: crazymax/flarum:latest
+    restart: unless-stopped
+    environment:
+      - PGID=100
+      - PUID=99
+      - TZ=UTC
+      - FLARUM_BASE_URL=http://IP:8000
+      - FLARUM_FORUM_TITLE=Flarum Dockerized
+      - DB_PORT=3306
+      - DB_NAME=flarum
+      - DB_USER=flarum
+      - MEMORY_LIMIT=256M
+      - UPLOAD_MAX_SIZE=16M
+      - OPCACHE_MEM_SIZE=128
+    ports:
+      - 8000:8000/tcp
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/flarum/:/data:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

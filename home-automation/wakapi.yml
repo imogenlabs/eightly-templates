@@ -1,0 +1,27 @@
+---
+services:
+  wakapi:
+    hostname: wakapi
+    container_name: wakapi
+    image: ghcr.io/muety/wakapi:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - ENVIRONMENT=dev|prod
+      - WAKAPI_ALLOW_SIGNUP=true|false
+      - WAKAPI_DISABLE_FRONTPAGE=false|true
+      - WAKAPI_EXPOSE_METRICS=false|true
+      - WAKAPI_MAIL_ENABLED=false|true
+      - WAKAPI_MAIL_SMTP_TLS=false|true
+    ports:
+      - 3000:3000/tcp
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/wakapi/data:/data:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

@@ -1,46 +1,31 @@
 ---
 services:
   qbittorrentvpn:
-    cap_add:
-      - "NET_ADMIN"
-    hostname: "qbittorrentvpn"
-    container_name: "qbittorrentvpn"
-    env_file:
-      - "${APPFOLDER}/qbittorrentvpn/qbittorrentvpn.env"
-    image: "binhex/arch-qbittorrentvpn:4.6.7-1-01"
-    restart: "${RESTARTAPP}"
+    hostname: qbittorrentvpn
+    container_name: qbittorrentvpn
+    image: markusmcnugen/qbittorrentvpn
+    restart: unless-stopped
+    environment:
+      - PGID=100
+      - PUID=99
+      - TZ=UTC
+      - WEBUI_PORT=8080
+      - INCOMING_PORT=8999
+      - VPN_ENABLED=yes
+      - LAN_NETWORK=192.168.1.0/24
+      - NAME_SERVERS=8.8.8.8,8.8.4.4
+      - UMASK=002
     ports:
-      - "6881:6881"
-      - "6881:6881/udp"
+      - 8080:8080/tcp
+      - 8999:8999/tcp
+      - 8999:8999/udp
     networks:
-      - ${DOCKERNETWORK}
-    security_opt:
-      - "${SECURITYOPS}:${SECURITYOPSSET}"
+      - proxy
     volumes:
-      - "${APPFOLDER}/qbittorrentvpn/data:/data:rw"
-      - "${APPFOLDER}/qbittorrentvpn/config:/config:rw"
-      - "unionfs:/mnt"
-      - "/etc/localtime:/etc/localtime:ro"
-    labels:
-      - "traefik.enable=true"
-      - "traefik.docker.network=proxy"
-      - "dockupdater.enable=true"
-      - "traefik.http.routers.qbittorrentvpn-rtr.entrypoints=https"
-      - "traefik.http.routers.qbittorrentvpn-rtr.rule=Host(`qbittorrentvpn.${DOMAIN}`)"
-      - "traefik.http.routers.qbittorrentvpn-rtr.tls=true"
-      - "traefik.http.routers.qbittorrentvpn-rtr.tls.certresolver=dns-cloudflare"
-      - "traefik.http.routers.qbittorrentvpn-rtr.middlewares=chain-authelia@file"
-      - "traefik.http.routers.qbittorrentvpn-rtr.service=qbittorrentvpn-svc"
-      - "traefik.http.services.qbittorrentvpn-svc.loadbalancer.server.port=8080"
+      - /opt/appdata/qbittorrentvpn/downloads:/downloads:rw
+      - /mnt/cache/appdata/qbittorrentvpn:/config:rw
+    privileged: true
 networks:
   proxy:
     driver: bridge
     external: true
-
-volumes:
-  unionfs:
-    driver: local
-    driver_opts:
-      type: none
-      o: bind
-      device: /mnt

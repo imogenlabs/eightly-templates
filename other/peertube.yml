@@ -1,0 +1,34 @@
+---
+services:
+  peertube:
+    hostname: peertube
+    container_name: peertube
+    image: chocobozzz/peertube:production-bookworm
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - PEERTUBE_DB_PORT=5432
+      - PEERTUBE_DB_NAME=peertube
+      - PEERTUBE_DB_USERNAME=peertube
+      - PEERTUBE_DB_SSL=false|true
+      - PEERTUBE_REDIS_PORT=6379
+      - PEERTUBE_SMTP_PORT=25
+      - PEERTUBE_SMTP_TLS=false|true
+      - PEERTUBE_SMTP_DISABLE_STARTTLS=false|true
+      - PEERTUBE_WEBSERVER_PORT=9000
+      - PEERTUBE_WEBSERVER_HTTPS=false|true
+      - PEERTUBE_TRUST_PROXY=['127.0.0.1', 'loopback']
+    ports:
+      - 1935:1935/tcp
+      - 9000:9000/tcp
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/peertube/data:/data:rw
+      - /opt/appdata/peertube/config:/config:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

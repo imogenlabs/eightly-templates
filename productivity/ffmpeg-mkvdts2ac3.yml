@@ -1,0 +1,26 @@
+---
+services:
+  ffmpeg-mkvdts2ac3:
+    hostname: ffmpeg-mkvdts2ac3
+    container_name: ffmpeg-mkvdts2ac3
+    image: snoopy86/ffmpeg
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - script=encode.sh
+      - parameters=-map 0;-vcodec copy;-scodec copy;-acodec ac3;-b:a 640k
+      - output_format=mkv
+      - mkvdts2ac3_params=--compress none;-d;-n;-w /output;--new
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/ffmpeg:/config:rw
+      - /opt/appdata/ffmpeg-mkvdts2ac3/watch:/watch:rw
+      - /opt/appdata/ffmpeg-mkvdts2ac3/output:/output:rw
+      - /opt/appdata/ffmpeg-mkvdts2ac3/copy:/copy:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

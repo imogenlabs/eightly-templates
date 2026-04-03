@@ -1,0 +1,19 @@
+---
+services:
+  ebook2audiobook:
+    hostname: ebook2audiobook
+    container_name: ebook2audiobook
+    image: maitresinh/ebook2audiobook:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+    ports:
+      - 7860:7860/tcp
+    networks:
+      - proxy
+networks:
+  proxy:
+    driver: bridge
+    external: true

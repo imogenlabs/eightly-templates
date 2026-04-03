@@ -1,24 +1,20 @@
 ---
-## SET GLOBAL HEADER FOR COMPOSER
 services:
   restic:
-    container_name: "restic"
-    hostname: "restic"
+    hostname: restic
+    container_name: restic
+    image: restic/restic:latest
+    restart: unless-stopped
     environment:
-      - "PGID=${ID}"
-      - "PUID=${ID}"
-      - "TZ=${TZ}"
-    image: "ghcr.io/smashingtags/docker-restic:1.0.0"
-    restart: "${RESTARTAPP}"
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - RESTIC_REPOSITORY=rest:https://user:pass@hostname/
     networks:
-      - ${DOCKERNETWORK}
-    security_opt:
-      - "apparmor:unconfined"
+      - proxy
     volumes:
-      - "${APPFOLDER}/restic:/config:rw"
-      - "${APPFOLDER}:/opt/appdata:rw"
-    labels:
-      - "dockupdater.enable=true"
+      - /opt/appdata/restic/pass:/pass:rw
+      - /opt/appdata/restic/data:/data:rw
 networks:
   proxy:
     driver: bridge

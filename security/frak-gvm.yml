@@ -1,0 +1,17 @@
+---
+services:
+  frak-gvm:
+    hostname: frak-gvm
+    container_name: frak-gvm
+    image: securecompliance/gvm:11.0.1-r3
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+    networks:
+      - proxy
+networks:
+  proxy:
+    driver: bridge
+    external: true

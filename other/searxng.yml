@@ -1,0 +1,21 @@
+---
+services:
+  searxng:
+    hostname: searxng
+    container_name: searxng
+    image: searxng/searxng
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+    ports:
+      - 8080:8080/tcp
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/searxng/:/etc/searxng:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

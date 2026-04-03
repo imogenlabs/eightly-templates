@@ -1,0 +1,23 @@
+---
+services:
+  aura:
+    hostname: aura
+    container_name: aura
+    image: ghcr.io/mediux-team/aura
+    restart: unless-stopped
+    environment:
+      - PGID=100
+      - PUID=99
+      - TZ=UTC
+      - UMASK=022
+    ports:
+      - 3000:3000/tcp
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/aura/:/config:rw
+      - /opt/appdata/aura/data/media:/data/media:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

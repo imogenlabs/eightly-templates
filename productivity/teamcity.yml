@@ -1,0 +1,22 @@
+---
+services:
+  teamcity:
+    hostname: teamcity
+    container_name: teamcity
+    image: jetbrains/teamcity-server
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+    ports:
+      - 8111:8111/tcp
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/teamcity/opt/teamcity/logs:/opt/teamcity/logs:rw
+      - /opt/appdata/teamcity/data/teamcity_server/datadir:/data/teamcity_server/datadir:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

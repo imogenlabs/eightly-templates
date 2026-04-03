@@ -1,0 +1,26 @@
+---
+services:
+  immaculaterr:
+    hostname: immaculaterr
+    container_name: immaculaterr
+    image: ohmzii/immaculaterr:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - UPDATE_CHECK_ENABLED=true|false
+      - DATABASE_URL=file:/data/tcp.sqlite
+      - HOST=0.0.0.0
+      - PORT=5454
+      - APP_DATA_DIR=/data
+    ports:
+      - 5454:5454/tcp
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/immaculaterr/config:/data:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

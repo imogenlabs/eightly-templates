@@ -1,0 +1,28 @@
+---
+services:
+  rdiff-backup-rdiffweb:
+    hostname: rdiff-backup-rdiffweb
+    container_name: rdiff-backup-rdiffweb
+    image: waazaafr/rdiff-backup-rdiffweb:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - CRON_PATTERN=* */12 * * *
+      - EMAIL_HOST=mail.example.com:587
+      - EMAIL_SENDER=sender@example.com
+      - EMAIL_USERNAME=account@example.com
+      - EMAIL_PASSWORD=azerty
+    ports:
+      - 8080:8080/tcp
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/rdiff-backup/:/app:rw
+      - /opt/appdata/rdiff-backup-rdiffweb/backups:/backups:rw
+      - /opt/appdata/rdiff-backup-rdiffweb/source:/source:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

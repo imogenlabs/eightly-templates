@@ -1,0 +1,23 @@
+---
+services:
+  seafile-12:
+    hostname: seafile-12
+    container_name: seafile-12
+    image: seafileltd/seafile-mc:12.0-latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - DB_HOST=seafile-mariadb
+      - DB_ROOT_PASSWD=changeme
+    ports:
+      - 80:80/tcp
+    networks:
+      - proxy
+    volumes:
+      - /mnt/seafile/:/shared/:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

@@ -1,0 +1,22 @@
+---
+services:
+  printguard:
+    hostname: printguard
+    container_name: printguard
+    image: ghcr.io/oliverbravery/printguard:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+    ports:
+      - 8000:8000/tcp
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/printguard/data:/data:rw
+    privileged: true
+networks:
+  proxy:
+    driver: bridge
+    external: true

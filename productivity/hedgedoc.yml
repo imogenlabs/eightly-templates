@@ -1,0 +1,32 @@
+---
+services:
+  hedgedoc:
+    hostname: hedgedoc
+    container_name: hedgedoc
+    image: lscr.io/linuxserver/hedgedoc
+    restart: unless-stopped
+    environment:
+      - PGID=100
+      - PUID=99
+      - TZ=UTC
+      - DB_HOST=hostname or ip
+      - DB_PORT=3306
+      - DB_USER=hedgedoc
+      - DB_PASS=secret password
+      - DB_NAME=hedgedoc
+      - CMD_DOMAIN=localhost
+      - CMD_URL_ADDPORT=false
+      - CMD_PROTOCOL_USESSL=false
+      - CMD_PORT=3000
+      - CMD_ALLOW_ORIGIN='localhost'
+      - UMASK=022
+    ports:
+      - 3000:3000/tcp
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/hedgedoc/config:/config:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

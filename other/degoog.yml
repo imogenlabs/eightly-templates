@@ -1,0 +1,21 @@
+---
+services:
+  degoog:
+    hostname: degoog
+    container_name: degoog
+    image: ghcr.io/fccview/degoog:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+    ports:
+      - 4444:4444/tcp
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/degoog:/app/data:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

@@ -1,0 +1,28 @@
+---
+services:
+  soulbeet:
+    hostname: soulbeet
+    container_name: soulbeet
+    image: docccccc/soulbeet:master
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - SLSKD_URL=http://IP_ADDRESS:5030
+      - DOWNLOAD_PATH=/downloads
+      - BEETS_CONFIG=/config/config.yaml
+      - DATABASE_URL=sqlite:/data/soulbeet.db
+    ports:
+      - 9765:9765/tcp
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/soulbeet/downloads:/downloads:rw
+      - /opt/appdata/soulbeet/music:/music:rw
+      - /opt/appdata/soulbeetNAVIDROME_URL:NAVIDROME_URL:rw
+      - /opt/appdata/soulbeet/data:/data:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

@@ -1,0 +1,21 @@
+---
+services:
+  whoogle-search:
+    hostname: whoogle-search
+    container_name: whoogle-search
+    image: benbusby/whoogle-search
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+    ports:
+      - 5000:5000/tcp
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/whoogle-search/config:/config:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

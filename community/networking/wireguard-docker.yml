@@ -1,0 +1,26 @@
+---
+services:
+  wireguard-docker:
+    hostname: wireguard-docker
+    container_name: wireguard-docker
+    image: lscr.io/linuxserver/wireguard:latest
+    restart: unless-stopped
+    environment:
+      - PGID=100
+      - PUID=1000
+      - TZ=UTC
+      - SERVERPORT=51820
+      - PEERS=5
+      - PEERDNS=auto
+      - INTERNAL_SUBNET=10.10.10.0
+    ports:
+      - 51820:51820/udp
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/wireguard-docker/config:/config:rw
+      - /lib/modules:/lib/modules:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

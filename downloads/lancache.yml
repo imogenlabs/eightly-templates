@@ -1,0 +1,23 @@
+---
+services:
+  lancache:
+    hostname: lancache
+    container_name: lancache
+    image: lancachenet/monolithic:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+    ports:
+      - 80:80/tcp
+      - 443:443/tcp
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/lancache/logs:/data/logs:rw
+      - /opt/appdata/lancache/cache:/data/cache/:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

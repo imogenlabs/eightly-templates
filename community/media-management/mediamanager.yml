@@ -1,0 +1,24 @@
+---
+services:
+  mediamanager:
+    hostname: mediamanager
+    container_name: mediamanager
+    image: ghcr.io/maxdorninger/mediamanager/mediamanager:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - CONFIG_DIR=/app/config
+    ports:
+      - 8000:8000/tcp
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/media_manager/data:/data:rw
+      - /opt/appdata/media_manager/data/images:/data/images:rw
+      - /opt/appdata/media_manager/config:/app/config:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

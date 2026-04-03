@@ -1,0 +1,23 @@
+---
+services:
+  obsidian:
+    hostname: obsidian
+    container_name: obsidian
+    image: lscr.io/linuxserver/obsidian
+    restart: unless-stopped
+    environment:
+      - PGID=100
+      - PUID=99
+      - TZ=UTC
+      - UMASK=022
+    ports:
+      - 3000:3000/tcp
+      - 3001:3001/tcp
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/obsidian/config:/config:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

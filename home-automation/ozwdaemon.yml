@@ -1,0 +1,23 @@
+---
+services:
+  ozwdaemon:
+    hostname: ozwdaemon
+    container_name: ozwdaemon
+    image: openzwave/ozwdaemon:allinone-latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - MQTT_PORT=1883
+    ports:
+      - 7800:7800/tcp
+      - 1983:1983/tcp
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/ozwdaemon/opt/ozw/config:/opt/ozw/config:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

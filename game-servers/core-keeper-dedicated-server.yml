@@ -1,0 +1,21 @@
+---
+services:
+  core-keeper-dedicated-server:
+    hostname: core-keeper-dedicated-server
+    container_name: core-keeper-dedicated-server
+    image: escaping/core-keeper-dedicated
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - WORLD_INDEX=0
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/core-keeper-dedicated-server/home/steam/core-keeper-dedicated:/home/steam/core-keeper-dedicated:rw
+      - /opt/appdata/core-keeper-dedicated-server/home/steam/core-keeper-data:/home/steam/core-keeper-data:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

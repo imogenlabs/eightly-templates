@@ -1,0 +1,21 @@
+---
+services:
+  parkpow-shipping-container-recognizer-snapshot:
+    hostname: parkpow-shipping-container-recognizer-snapshot
+    container_name: parkpow-shipping-container-recognizer-snapshot
+    image: platerecognizer/container:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+    ports:
+      - 3000:8001/tcp
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/shipping_container_recognizer/snapshot:/license:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

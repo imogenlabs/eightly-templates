@@ -1,0 +1,28 @@
+---
+services:
+  virtual-dsm:
+    hostname: virtual-dsm
+    container_name: virtual-dsm
+    image: vdsm/virtual-dsm:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - DISK_SIZE=16G
+      - RAM_SIZE=1G
+      - CPU_CORES=1
+      - DHCP=N
+      - ALLOCATE=Y
+      - DISK_FMT=raw
+    ports:
+      - 5000:5000/tcp
+      - 5001:5001/tcp
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/virtual-dsm/storage:/storage:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

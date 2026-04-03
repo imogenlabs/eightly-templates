@@ -1,0 +1,24 @@
+---
+services:
+  minisatip:
+    hostname: minisatip
+    container_name: minisatip
+    image: lscr.io/linuxserver/minisatip
+    restart: unless-stopped
+    environment:
+      - PGID=100
+      - PUID=99
+      - TZ=UTC
+      - UMASK=022
+    ports:
+      - 8875:8875/tcp
+      - 554:554/tcp
+      - 1900:1900/udp
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/minisatip/config:/config:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

@@ -1,0 +1,19 @@
+---
+services:
+  explainshell:
+    hostname: explainshell
+    container_name: explainshell
+    image: spaceinvaderone/explainshell
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+    ports:
+      - 5000:5000/tcp
+    networks:
+      - proxy
+networks:
+  proxy:
+    driver: bridge
+    external: true

@@ -1,0 +1,23 @@
+---
+services:
+  lifeisfeudal-yourown:
+    hostname: lifeisfeudal-yourown
+    container_name: lifeisfeudal-yourown
+    image: ghcr.io/ich777/steamcmd:lifyo
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+    ports:
+      - 28000-28003:28000-28003/tcp
+      - 28000-28003:28000-28003/udp
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/lifeisfeudal-yourown/serverdata/steamcmd:/serverdata/steamcmd:rw
+      - /opt/appdata/lifeisfeudal-yourown/serverdata/serverfiles:/serverdata/serverfiles:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

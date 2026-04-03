@@ -1,0 +1,22 @@
+---
+services:
+  csmm-7dtd:
+    hostname: csmm-7dtd
+    container_name: csmm-7dtd
+    image: ghcr.io/ich777/csmm-7dtd
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+    ports:
+      - 1337:1337/tcp
+      - 3306:3306/tcp
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/csmm-7dtd/csmm-7dtd:/csmm-7dtd:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

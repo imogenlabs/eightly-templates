@@ -1,0 +1,15 @@
+---
+services:
+  abs-kosync-bridge:
+    hostname: abs-kosync-bridge
+    container_name: abs-kosync-bridge
+    image: ghcr.io/cporcellijr/abs-kosync-bridge:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+    network_mode: host
+    volumes:
+      - /opt/appdata/abs-kosync-bridge/books:/books:rw,slave
+      - /opt/appdata/abs-kosync-bridge/data:/data:rw,slave

@@ -1,0 +1,21 @@
+---
+services:
+  unimus:
+    hostname: unimus
+    container_name: unimus
+    image: croc/unimus
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+    ports:
+      - 8085:8085/tcp
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/unimus/:/etc/unimus/:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

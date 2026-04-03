@@ -1,0 +1,25 @@
+---
+services:
+  chivalry-medievalwarfare:
+    hostname: chivalry-medievalwarfare
+    container_name: chivalry-medievalwarfare
+    image: ghcr.io/ich777/steamcmd:chivalrymw
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - MAP=aocffa-moor_p
+    ports:
+      - 7000:7000/udp
+      - 7010:7010/udp
+      - 27015:27015/udp
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/chivalry-medievalwarfare/serverdata/steamcmd:/serverdata/steamcmd:rw
+      - /opt/appdata/chivalry-medievalwarfare/serverdata/serverfiles:/serverdata/serverfiles:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

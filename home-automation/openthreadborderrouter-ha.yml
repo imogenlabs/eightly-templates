@@ -1,0 +1,26 @@
+---
+services:
+  openthreadborderrouter-ha:
+    hostname: openthreadborderrouter-ha
+    container_name: openthreadborderrouter-ha
+    image: ghcr.io/ownbee/hass-otbr-docker:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - DEVICE=/dev/ttyUSB0
+      - BAUDRATE=460800
+      - FLOW_CONTROL=1
+      - BACKBONE_IF=br0
+      - OTBR_WEB_PORT=8099
+      - OTBR_REST_PORT=8081
+      - NAT64=1
+      - FIREWALL=1
+      - AUTOFLASH_FIRMWARE=0
+      - OTBR_LOG_LEVEL=info
+    network_mode: host
+    volumes:
+      - /opt/appdata/otbr:/data/thread:rw
+      - /etc/localtime:/etc/localtime:ro
+    privileged: true

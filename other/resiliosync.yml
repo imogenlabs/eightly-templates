@@ -1,0 +1,23 @@
+---
+services:
+  resiliosync:
+    hostname: resiliosync
+    container_name: resiliosync
+    image: resilio/sync:latest
+    restart: unless-stopped
+    environment:
+      - PGID=100
+      - PUID=99
+      - TZ=UTC
+      - UMASK=022
+    ports:
+      - 8888:8888/tcp
+      - 55555:55555/tcp
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/ResilioSync/sync:/mnt/sync:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

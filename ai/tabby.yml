@@ -1,0 +1,23 @@
+---
+services:
+  tabby:
+    hostname: tabby
+    container_name: tabby
+    image: tabbyml/tabby
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - NVIDIA_VISIBLE_DEVICES=all
+      - NVIDIA_DRIVER_CAPABILITIES=all
+    ports:
+      - 8080:8080/tcp
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/tabby:/data:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

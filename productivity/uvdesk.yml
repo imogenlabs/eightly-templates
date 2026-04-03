@@ -1,0 +1,30 @@
+---
+services:
+  uvdesk:
+    hostname: uvdesk
+    container_name: uvdesk
+    image: dietermartens/uvdesk:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=America/New_York
+      - MYSQL_HOST=[IP]
+      - MYSQL_PORT=3306
+      - MYSQL_USER=uvdesk
+      - MYSQL_PASSWORD=whateveryoumadethepassworddude
+      - MYSQL_ROOT_PASSWORD=yourmysqlrootpassword
+      - ServerName=https://youripordomainname.here
+      - APP_ENV=dev
+      - APP_SECRET=36d362127cb3e4d4982ce4cf6b716ddc53c5299c
+      - APP_CURRENCY=USD
+    ports:
+      - 6744:80/tcp
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/uvdesk:/app:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

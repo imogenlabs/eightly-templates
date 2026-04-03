@@ -1,0 +1,24 @@
+---
+services:
+  archiveteam-warrior:
+    hostname: archiveteam-warrior
+    container_name: archiveteam-warrior
+    image: atdr.meo.ws/archiveteam/warrior-dockerfile:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - SELECTED_PROJECT=auto
+      - DOWNLOADER=unraid-warrior
+      - CONCURRENT_ITEMS=2
+    ports:
+      - 8001:8001/tcp
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/archiveteam-warrior/var/run/docker.sock:/var/run/docker.sock:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

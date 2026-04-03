@@ -1,0 +1,21 @@
+---
+services:
+  adguardhome-sync:
+    hostname: adguardhome-sync
+    container_name: adguardhome-sync
+    image: ghcr.io/bakito/adguardhome-sync
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - CRON=0 */2 * * *
+      - RUN_ON_START=true
+    ports:
+      - 8080:8080/tcp
+    networks:
+      - proxy
+networks:
+  proxy:
+    driver: bridge
+    external: true

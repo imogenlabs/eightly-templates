@@ -1,0 +1,21 @@
+---
+services:
+  plaxt:
+    hostname: plaxt
+    container_name: plaxt
+    image: xanderstrike/goplaxt
+    restart: unless-stopped
+    environment:
+      - PGID=100
+      - PUID=99
+      - TZ=UTC
+    ports:
+      - 8000:8000/tcp
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/plaxt/app/keystore:/app/keystore:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

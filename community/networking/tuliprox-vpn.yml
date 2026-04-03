@@ -1,0 +1,35 @@
+---
+services:
+  tuliprox-vpn:
+    hostname: tuliprox-vpn
+    container_name: tuliprox-vpn
+    image: ghcr.io/brycelarge/tuliprox-vpn:latest
+    restart: unless-stopped
+    environment:
+      - PGID=100
+      - PUID=99
+      - TZ=UTC
+      - VPN_ENABLED=true
+      - OPENVPN_PROVIDER=NORDVPN
+      - OPENVPN_PROTOCOL=udp
+      - PRIVOXY_ENABLED=false
+      - PRIVOXY_PORT=8118
+      - UMASK=022
+      - DEBUG=false
+    ports:
+      - 8901:8901/tcp
+      - 5004:5004/tcp
+      - 8118:8118/tcp
+      - 3002:3002/tcp
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/tuliprox-vpn/config:/app/config:rw
+      - /opt/appdata/tuliprox-vpn/data:/app/data:rw
+      - /opt/appdata/tuliprox-vpn/backup:/app/backup:rw
+      - /opt/appdata/tuliprox-vpn/downloads:/app/downloads:rw
+      - /opt/appdata/tuliprox-vpn/epg:/app/epg:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

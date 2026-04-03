@@ -1,0 +1,25 @@
+---
+services:
+  mainfrezzer-pelican-wing:
+    hostname: mainfrezzer-pelican-wing
+    container_name: mainfrezzer-pelican-wing
+    image: ghcr.io/mainfrezzer/pelican-wing:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+    ports:
+      - 8080:8080/tcp
+      - 2022:2022/tcp
+    networks:
+      - proxy
+    volumes:
+      - /var/run/docker.sock:/var/run/docker.sock:rw
+      - /opt/appdata/mainfrezzer-pelican-wing/etc/pelican:/etc/pelican:rw
+      - /opt/appdata/mainfrezzer-pelican-wing/tmp/pelican/:/tmp/pelican/:rw
+      - /opt/appdata/mainfrezzer-pelican-wing/mnt/user/appdata/pelican-wing/data:/mnt/user/appdata/pelican-wing/data:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

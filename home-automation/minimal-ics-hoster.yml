@@ -1,0 +1,21 @@
+---
+services:
+  minimal-ics-hoster:
+    hostname: minimal-ics-hoster
+    container_name: minimal-ics-hoster
+    image: patrickstigler/minimal-ics-hoster
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+    ports:
+      - 5004:5000/tcp
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/minimal-ics-hoster/app/data/:/app/data/:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

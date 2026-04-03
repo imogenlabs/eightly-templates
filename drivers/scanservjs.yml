@@ -1,0 +1,25 @@
+---
+services:
+  scanservjs:
+    hostname: scanservjs
+    container_name: scanservjs
+    image: sbs20/scanservjs
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - SCANIMAGE_LIST_IGNORE=false | true
+    ports:
+      - 8080:8080/tcp
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/scanservjs/var/lib/scanservjs/output:/var/lib/scanservjs/output:rw
+      - /opt/appdata/scanservjs/etc/scanservjs:/etc/scanservjs:rw
+      - eng | deu | fra | spa:/var/run/dbus:rw
+    privileged: true
+networks:
+  proxy:
+    driver: bridge
+    external: true

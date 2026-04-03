@@ -1,0 +1,22 @@
+---
+services:
+  cloudcommander:
+    hostname: cloudcommander
+    container_name: cloudcommander
+    image: coderaiser/cloudcmd
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+    ports:
+      - 8765:8000/tcp
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/cloudcommander/UNRAID:/UNRAID:rw
+      - /opt/appdata/cloudcommander/root:/root:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

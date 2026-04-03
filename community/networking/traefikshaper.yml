@@ -1,0 +1,27 @@
+---
+services:
+  traefikshaper:
+    hostname: traefikshaper
+    container_name: traefikshaper
+    image: l4rm4nd/traefikshaper:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - APPURL=http://localhost:5000
+      - DEFAULT_PRIVATE_CLASS_SOURCE_RANGE=True|False
+      - IPSTRATEGY_DEPTH=0
+      - EXPIRATION_TIME=300
+    ports:
+      - 5000:5000/tcp
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/traefikshaper/app/dynamic-whitelist.yml:/app/dynamic-whitelist.yml:rw
+      - /etc/localtime:/etc/localtime:ro
+      - /etc/timezone:/etc/timezone:ro
+networks:
+  proxy:
+    driver: bridge
+    external: true

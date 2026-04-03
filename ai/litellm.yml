@@ -1,35 +1,20 @@
-# Unified LLM proxy — one API for OpenAI, Anthropic, Ollama, and 100+ providers
-# GPU Optional | HomelabARR AI Category
-
+---
 services:
   litellm:
-    hostname: "litellm"
-    container_name: "litellm"
+    hostname: litellm
+    container_name: litellm
+    image: ghcr.io/berriai/litellm:main-latest
+    restart: unless-stopped
     environment:
-      - "TZ=${TZ}"
-      - "NVIDIA_VISIBLE_DEVICES=all"
-      - "LITELLM_MASTER_KEY=sk-change-me"
-      - "DATABASE_URL=sqlite:///app/litellm.db"
-    image: "ghcr.io/berriai/litellm:main-latest"
-    restart: "${RESTARTAPP}"
-    networks:
-      - ${DOCKERNETWORK}
-    security_opt:
-      - "${SECURITYOPS}:${SECURITYOPSSET}"
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
     ports:
-      - "4000:4000"
+      - 4000:4000/tcp
+    networks:
+      - proxy
     volumes:
-      - "${APPFOLDER}/litellm:/app:rw"
-    labels:
-      - "traefik.enable=true"
-      - "traefik.docker.network=proxy"
-      - "traefik.http.routers.litellm-rtr.entrypoints=https"
-      - "traefik.http.routers.litellm-rtr.rule=Host(`litellm.${DOMAIN}`)"
-      - "traefik.http.routers.litellm-rtr.tls=true"
-      - "traefik.http.routers.litellm-rtr.tls.certresolver=dns-cloudflare"
-      - "traefik.http.routers.litellm-rtr.middlewares=chain-authelia@file"
-      - "traefik.http.routers.litellm-rtr.service=litellm-svc"
-      - "traefik.http.services.litellm-svc.loadbalancer.server.port=4000"
+      - /opt/appdata/litellm:/app:rw
 networks:
   proxy:
     driver: bridge

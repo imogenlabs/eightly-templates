@@ -1,0 +1,22 @@
+---
+services:
+  jellyfin-discord-bot:
+    hostname: jellyfin-discord-bot
+    container_name: jellyfin-discord-bot
+    image: ghcr.io/manuel-rw/jellyfin-discord-music-bot:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - LOG_LEVEL=ERROR|WARN|LOG|DEBUG|VERBOSE
+      - ALLOW_EVERYONE_FOR_DEFAULT_PERMS=false|true
+      - UPDATER_DISABLE_NOTIFICATIONS=false|true
+    ports:
+      - 3000:3000/tcp
+    networks:
+      - proxy
+networks:
+  proxy:
+    driver: bridge
+    external: true

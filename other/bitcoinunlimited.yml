@@ -1,0 +1,24 @@
+---
+services:
+  bitcoinunlimited:
+    hostname: bitcoinunlimited
+    container_name: bitcoinunlimited
+    image: amacneil/bitcoinunlimited
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+    ports:
+      - 8332:8332/tcp
+      - 8333:8333/tcp
+      - 18332:18332/tcp
+      - 18333:18333/tcp
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/blockchain:/data:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

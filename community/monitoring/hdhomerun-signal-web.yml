@@ -1,0 +1,21 @@
+---
+services:
+  hdhomerun-signal-web:
+    hostname: hdhomerun-signal-web
+    container_name: hdhomerun-signal-web
+    image: petelombardo/hdhomerun-signal-web
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - PORT=3000
+      - HDHOMERUN_DISABLE_DISCOVERY=false
+    ports:
+      - 3000:3000/tcp
+    networks:
+      - proxy
+networks:
+  proxy:
+    driver: bridge
+    external: true

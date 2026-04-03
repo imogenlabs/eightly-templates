@@ -1,0 +1,22 @@
+---
+services:
+  pomerium-route-sync:
+    hostname: pomerium-route-sync
+    container_name: pomerium-route-sync
+    image: lowess/yasha
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - POMERIUM_ROUTES_DOMAIN=example.duckdns.org
+      - POMERIUM_ROUTES_AUTHORIZED_EMAILS=email@acme.com
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/PomeriumRouteSync/templates/routes.yaml.j2:/templates/routes.yaml.j2:ro
+      - /opt/appdata/Pomerium/config.yaml:/render/config.yaml:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

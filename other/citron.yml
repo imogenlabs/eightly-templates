@@ -1,0 +1,23 @@
+---
+services:
+  citron:
+    hostname: citron
+    container_name: citron
+    image: lscr.io/linuxserver/citron
+    restart: unless-stopped
+    environment:
+      - PGID=100
+      - PUID=99
+      - TZ=UTC
+      - UMASK=022
+    ports:
+      - 3000:3000/tcp
+      - 3001:3001/tcp
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/citron/config:/config:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

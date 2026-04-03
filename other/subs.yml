@@ -1,0 +1,23 @@
+---
+services:
+  subs:
+    hostname: subs
+    container_name: subs
+    image: ghcr.io/ajnart/subs:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - DATABASE_URL=file:/database/db.sqlite
+      - NEXT_PUBLIC_USE_SQLITE=false|true
+    ports:
+      - 3000:3000/tcp
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/subs/database:/database:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

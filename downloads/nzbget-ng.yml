@@ -1,0 +1,25 @@
+---
+services:
+  nzbget-ng:
+    hostname: nzbget-ng
+    container_name: nzbget-ng
+    image: nzbgetcom/nzbget
+    restart: unless-stopped
+    environment:
+      - PGID=100
+      - PUID=99
+      - TZ=UTC
+      - NZBGET_USER=nzbget
+      - NZBGET_PASS=tegbzn6789
+      - UMASK=000
+    ports:
+      - 6789:6789/tcp
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/nzbget-ng:/config:rw
+      - /opt/appdata/nzbget-ng/downloads:/downloads:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

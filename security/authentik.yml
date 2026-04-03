@@ -1,0 +1,29 @@
+---
+services:
+  authentik:
+    hostname: authentik
+    container_name: authentik
+    image: ghcr.io/goauthentik/server:2025.8.1
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - AUTHENTIK_REDIS__HOST=redis
+      - AUTHENTIK_POSTGRESQL__HOST=postgresql
+      - AUTHENTIK_POSTGRESQL__USER=authentik
+      - AUTHENTIK_POSTGRESQL__NAME=authentik
+    ports:
+      - 9000:9000/tcp
+      - 9443:9443/tcp
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/authentik/templates:/templates:rw
+      - /opt/appdata/authentik/var/run/docker.sock:/var/run/docker.sock:ro
+      - /opt/appdata/authentik/media:/media:rw
+    privileged: true
+networks:
+  proxy:
+    driver: bridge
+    external: true

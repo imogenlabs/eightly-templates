@@ -1,0 +1,19 @@
+---
+services:
+  quiz-game:
+    hostname: quiz-game
+    container_name: quiz-game
+    image: patrickstigler/quiz-game
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+    ports:
+      - 80:80/tcp
+    networks:
+      - proxy
+networks:
+  proxy:
+    driver: bridge
+    external: true

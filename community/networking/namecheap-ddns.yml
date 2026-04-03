@@ -1,0 +1,19 @@
+---
+services:
+  namecheap-ddns:
+    hostname: namecheap-ddns
+    container_name: namecheap-ddns
+    image: edchamberlain/namecheap_ddns
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - APP_HOST=www
+      - APP_DOMAIN=your domain.tld
+    networks:
+      - proxy
+networks:
+  proxy:
+    driver: bridge
+    external: true

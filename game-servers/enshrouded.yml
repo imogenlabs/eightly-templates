@@ -1,0 +1,25 @@
+---
+services:
+  enshrouded:
+    hostname: enshrouded
+    container_name: enshrouded
+    image: nodiaque/steamcmd:enshrouded
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - BACKUP=false|true
+      - BACKUP_INTERVAL=120
+      - BACKUPS_TO_KEEP=12
+    ports:
+      - 15637:15637/udp
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/enshrouded/serverdata/steamcmd:/serverdata/steamcmd:rw
+      - /opt/appdata/enshrouded/serverdata/serverfiles:/serverdata/serverfiles:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

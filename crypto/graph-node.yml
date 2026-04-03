@@ -1,0 +1,29 @@
+---
+services:
+  graph-node:
+    hostname: graph-node
+    container_name: graph-node
+    image: graphprotocol/graph-node
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - postgres_host=localhost
+      - postgres_user=USERNAME
+      - postgres_pass=PASSWORD
+      - postgres_db=graph-node
+      - ipfs=ipfs:5001
+      - ethereum=mainnet:http://localhost:8545
+      - postgres_port=5732
+      - GRAPH_LOG=info
+    ports:
+      - 8000:8000/tcp
+      - 8020:8020/tcp
+      - 8001:8001/tcp
+    networks:
+      - proxy
+networks:
+  proxy:
+    driver: bridge
+    external: true

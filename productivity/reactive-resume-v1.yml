@@ -1,0 +1,19 @@
+---
+services:
+  reactive-resume-v1:
+    hostname: reactive-resume-v1
+    container_name: reactive-resume-v1
+    image: amruthpillai/reactive-resume:v1
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+    ports:
+      - 8000:80/tcp
+    networks:
+      - proxy
+networks:
+  proxy:
+    driver: bridge
+    external: true

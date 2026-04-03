@@ -1,0 +1,27 @@
+---
+services:
+  pinepods:
+    hostname: pinepods
+    container_name: pinepods
+    image: madeofpendletonwool/pinepods:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - DB_TYPE=mariadb|postgresql
+      - VALKEY_PORT=6379
+      - SEARCH_API_URL=https://search.pinepods.online/api/search
+      - PEOPLE_API_URL=https://people.pinepods.online
+      - DEBUG=False|True
+    ports:
+      - 8040:8040/tcp
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/pinepods/downloads:/opt/pinepods/downloads:rw
+      - /opt/appdata/pinepods/backups:/opt/pinepods/backups:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

@@ -1,0 +1,20 @@
+---
+services:
+  flixpatrol-top-10-on-trakt:
+    hostname: flixpatrol-top-10-on-trakt
+    container_name: flixpatrol-top-10-on-trakt
+    image: ghcr.io/navino16/flixpatrol-top10-on-trakt:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - LOG_LEVEL=info|err|warn|debug
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/flixpatrol_to_trakt/config:/app/config:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

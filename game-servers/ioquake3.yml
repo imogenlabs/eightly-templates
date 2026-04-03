@@ -1,0 +1,22 @@
+---
+services:
+  ioquake3:
+    hostname: ioquake3
+    container_name: ioquake3
+    image: ghcr.io/ich777/ioquake3
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+    ports:
+      - 27960:27960/udp
+      - 8080:8080/tcp
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/ioquake3/ioquake3:/ioquake3:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

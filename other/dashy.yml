@@ -1,0 +1,24 @@
+---
+services:
+  dashy:
+    hostname: dashy
+    container_name: dashy
+    image: lissy93/dashy:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - UID=99
+      - GID=100
+    ports:
+      - 4000:8080/tcp
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/dashy/app/user-data/:/app/user-data/:rw
+      - /opt/appdata/dashy/app/user-data/item-icons/:/app/user-data/item-icons/:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

@@ -1,0 +1,22 @@
+---
+services:
+  shapeshifter-obfuscator:
+    hostname: shapeshifter-obfuscator
+    container_name: shapeshifter-obfuscator
+    image: juchong/shapeshifter-docker
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - ARGS=-transparent -server -state state -orport 127.0.0.1:3333 -transports obfs4 -bindaddr obfs4-0.0.0.0:2222 -logLevel DEBUG -enableLogging
+    ports:
+      - 2222:2222/tcp
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/shapeshifter-obfuscator:/state:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

@@ -1,0 +1,16 @@
+---
+services:
+  emqx:
+    hostname: emqx
+    container_name: emqx
+    image: emqx/emqx
+    restart: unless-stopped
+    environment:
+      - PGID=100
+      - PUID=99
+      - TZ=UTC
+      - UMASK=022
+    network_mode: host
+    volumes:
+      - /opt/appdata/emqx/opt/emqx/data:/opt/emqx/data:rw
+      - /opt/appdata/emqx/opt/emqx/log:/opt/emqx/log:rw

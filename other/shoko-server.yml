@@ -1,0 +1,23 @@
+---
+services:
+  shoko-server:
+    hostname: shoko-server
+    container_name: shoko-server
+    image: ghcr.io/shokoanime/server:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+    ports:
+      - 8111:8111/tcp
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/shoko-server/home/shoko/.shoko/:/home/shoko/.shoko/:rw
+      - /opt/appdata/shoko-server/anime:/anime:rw
+      - /opt/appdata/shoko-server/import:/import:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

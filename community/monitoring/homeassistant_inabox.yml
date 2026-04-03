@@ -1,0 +1,42 @@
+---
+services:
+  homeassistant-inabox:
+    hostname: homeassistant-inabox
+    container_name: homeassistant-inabox
+    image: spaceinvaderone/ha_inabox:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - CHECKURL=https://www.home-assistant.io/installation/linux
+      - RESTART=Yes|No
+      - CHECK=15
+      - WHATVERSION=2
+    ports:
+      - 8123:8123/tcp
+    networks:
+      - proxy
+    volumes:
+      - /mnt/domains/:/domains:rw
+      - /opt/appdata/HomeAssistant_inabox:/config:rw
+      - /opt/appdata/homeassistant-inabox/icons:/icons:rw
+      - /usr/lib64:/host/usr/lib64:rw
+      - /usr/local/emhttp/plugins/dynamix.vm.manager/templates/images/:/unraid_vm_icons:rw
+      - /etc/libvirt/qemu/nvram/:/etc/libvirt/qemu/nvram/:rw
+      - /boot/config/domain.cfg:/vm/domain.cfg:rw
+      - /usr/lib:/host/usr/lib:rw
+      - /lib64:/host/lib64:rw
+      - /usr/local/emhttp/webGui/scripts/:/host/usr/local/emhttp/webGui/scripts/:rw
+      - /usr/local/emhttp/webGui/include/:/host/usr/local/emhttp/webGui/include/:rw
+      - /tmp/notifications:/host/tmp/notifications:rw
+      - /boot/config/plugins/dynamix/:/host/boot/config/plugins/dynamix/:rw
+      - /var/run/libvirt:/var/run/libvirt:rw
+      - /opt/appdata/homeassistant-inabox/host/usr/bin:/host/usr/bin:rw
+      - /lib:/host/lib:rw
+      - /var/run/docker.sock:/var/run/docker.sock:rw
+    privileged: true
+networks:
+  proxy:
+    driver: bridge
+    external: true

@@ -1,0 +1,31 @@
+---
+services:
+  rejettohfs3:
+    hostname: rejettohfs3
+    container_name: rejettohfs3
+    image: rejetto/hfs:latest
+    restart: unless-stopped
+    environment:
+      - PGID=100
+      - PUID=99
+      - TZ=UTC
+      - HFS_LOG_ROTATION=weekly
+      - HFS_FORCE_HTTPS=true|false
+      - HFS_HTTPS_PORT=443
+      - HFS_PORT=8080
+      - HFS_CERT=/app/certs/cert.pem
+      - HFS_ERROR_LOG=/app/logs/error.log
+      - HFS_PRIVATE_KEY=/app/certs/privkey.key
+      - HFS_LOG=/app/logs/access.log
+      - HFS_VFS={
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/rejettohfs3/config:/home/hfs/.hfs:rw
+      - /opt/appdata/rejettohfs3/certificate:/app/certs:rw
+      - /opt/appdata/rejettohfs3/logs:/app/logs:rw
+      - /mnt/:/app/myDisk:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

@@ -1,0 +1,31 @@
+---
+services:
+  emoncms:
+    hostname: emoncms
+    container_name: emoncms
+    image: galexjunk/emoncms:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - MYSQL_USER=emoncms
+      - MQTT_HOST=localhost
+      - MQTT_LOG_LEVEL=info|error|warn
+      - REDIS_BUFFER=1|0
+      - EMONCMS_LOG_LEVEL=1|2|3
+      - CRT_FILE=/etc/ssl/apache2/server.pem
+      - KEY_FILE=/etc/ssl/apache2/server.key
+      - CNAME=localhost
+    ports:
+      - 8081:80/tcp
+      - 8082:443/tcp
+      - 1883:1883/tcp
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/emoncms/data:/data:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

@@ -1,0 +1,24 @@
+---
+services:
+  duckdns:
+    hostname: duckdns
+    container_name: duckdns
+    image: lscr.io/linuxserver/duckdns
+    restart: unless-stopped
+    environment:
+      - PGID=100
+      - PUID=99
+      - TZ=UTC
+      - SUBDOMAINS=subdomain1,subdomain2
+      - TOKEN=token
+      - UPDATE_IP=ipv4
+      - LOG_FILE=false
+      - UMASK=022
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/duckdns/config:/config:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

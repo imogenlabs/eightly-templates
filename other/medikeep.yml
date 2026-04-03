@@ -1,0 +1,32 @@
+---
+services:
+  medikeep:
+    hostname: medikeep
+    container_name: medikeep
+    image: ghcr.io/afairgiant/medikeep:latest
+    restart: unless-stopped
+    environment:
+      - PGID=100
+      - PUID=99
+      - TZ=America/New_York
+      - DB_HOST=postgres
+      - DB_PORT=5432
+      - DB_NAME=medical_records
+      - DB_USER=medapp
+      - LOG_LEVEL=INFO
+      - ENABLE_SSL=false
+      - SSO_PROVIDER_TYPE=oidc
+      - SSO_ALLOWED_DOMAINS=[]
+      - SSO_ENABLED=false
+    ports:
+      - 8000:8000/tcp
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/medikeep/uploads:/app/uploads:rw
+      - /opt/appdata/medikeep/logs:/app/logs:rw
+      - /opt/appdata/medikeep/backups:/app/backups:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

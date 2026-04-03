@@ -1,0 +1,31 @@
+---
+services:
+  storyscan:
+    hostname: storyscan
+    container_name: storyscan
+    image: ghcr.io/unknowncall/storyscan:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - SCAN_DIRECTORIES=/media-server
+      - SCAN_CRON_ENABLED=true
+      - SCAN_INTERVAL_HOURS=6
+      - SCAN_ON_START=true
+      - TREEMAP_MAX_NODES=20000
+      - TREEMAP_MAX_DEPTH=5
+      - TREEMAP_LIGHT_THRESHOLD=5000
+      - TREEMAP_MODERATE_THRESHOLD=15000
+      - TREEMAP_AGGRESSIVE_THRESHOLD=50000
+    ports:
+      - 3455:3000/tcp
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/storyscan/media-server:/media-server:rw
+      - /opt/appdata/storyscan/app/data:/app/data:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

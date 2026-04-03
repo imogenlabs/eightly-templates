@@ -1,0 +1,26 @@
+---
+services:
+  tracearr-supervised:
+    hostname: tracearr-supervised
+    container_name: tracearr-supervised
+    image: ghcr.io/connorgallopo/tracearr:supervised
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - LOG_LEVEL=info
+      - CORS_ORIGIN=*
+      - PG_MAX_MEMORY=2GB
+    ports:
+      - 3000:3000/tcp
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/tracearr/postgres:/data/postgres:rw
+      - /opt/appdata/tracearr/redis:/data/redis:rw
+      - /opt/appdata/tracearr/data:/data/tracearr:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

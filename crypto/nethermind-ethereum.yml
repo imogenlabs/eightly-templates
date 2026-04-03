@@ -1,0 +1,30 @@
+---
+services:
+  nethermind-ethereum:
+    hostname: nethermind-ethereum
+    container_name: nethermind-ethereum
+    image: nethermind/nethermind
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - NETHERMIND_INITCONFIG_ISMINING=false
+      - NETHERMIND_JSONRPCCONFIG_ENABLED=true
+      - NETHERMIND_JSONRPCCONFIG_HOST=0.0.0.0
+      - NETHERMIND_JSONRPCCONFIG_ENGINEHOST=0.0.0.0
+      - NETHERMIND_JSONRPCCONFIG_ENGINEPORT=8551
+      - NETHERMIND_JSONRPCCONFIG_JWTSECRETFILE=/nethermind/data/keystore/jwt-secret/jwt.hex
+    ports:
+      - 8545:8545/tcp
+      - 8546:8546/tcp
+      - 30303:30303/tcp
+      - 30303:30303/udp
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/ethereum:/nethermind/data:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

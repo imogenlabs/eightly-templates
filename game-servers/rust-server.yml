@@ -1,0 +1,32 @@
+---
+services:
+  rust-server:
+    hostname: rust-server
+    container_name: rust-server
+    image: mdarkness1988/rust-server
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - PUBLIC=1
+      - PVE=0
+      - AUTO=1
+      - WIPE_TITLE=0
+      - OXIDE=0
+      - PERFORMANCE=1
+      - RELEASE=public
+      - PLAYERS=100
+      - MAPSIZE=medium
+      - PASSWORD=changeme
+      - PORTFORWARD_WEB=8080
+      - PORTFORWARD_RUST=28015
+      - PORTFORWARD_RCON=28016
+      - MAPSEED=0
+      - IDENTITY=Server-1
+      - SAVE_INTERVAL=300
+      - ANNOUNCE_DELAY=8
+    network_mode: host
+    volumes:
+      - /opt/appdata/Rust-Server/:/steamcmd/rust:rw
+    privileged: true

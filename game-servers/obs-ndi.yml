@@ -1,0 +1,24 @@
+---
+services:
+  obs-ndi:
+    hostname: obs-ndi
+    container_name: obs-ndi
+    image: asparon/obs-ndi
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - VNC_PW=headless
+    ports:
+      - 5901:5901/tcp
+      - 6901:6901/tcp
+      - 4455:4455/tcp
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/obs-ndi/home/headless/.config/obs-studio:/home/headless/.config/obs-studio:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

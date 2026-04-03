@@ -1,0 +1,22 @@
+---
+services:
+  unmined-gui:
+    hostname: unmined-gui
+    container_name: unmined-gui
+    image: ghcr.io/ich777/unmined
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+    ports:
+      - 8080:8080/tcp
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/unmined-gui/unmined:/unmined:rw
+      - /opt/appdata/unmined-gui/unmined/worlds:/unmined/worlds:ro
+networks:
+  proxy:
+    driver: bridge
+    external: true

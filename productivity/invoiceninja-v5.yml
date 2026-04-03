@@ -1,0 +1,45 @@
+---
+services:
+  invoiceninja-v5:
+    hostname: invoiceninja-v5
+    container_name: invoiceninja-v5
+    image: maihai/invoiceninja_v5
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - APP_ENV=production
+      - APP_DEBUG=0
+      - DB_HOST=unraidIP
+      - DB_PORT=3306
+      - DB_DATABASE=ninjav5
+      - DB_USERNAME=ninjav5
+      - DB_PASSWORD=ninja
+      - APP_URL=https://unraidIP:port
+      - SNAPPDF_EXECUTABLE_PATH=/usr/bin/chromium-browser
+      - PHANTOMJS_PDF_GENERATION=false
+      - QUEUE_CONNECTION=database
+      - MAIL_MAILER=log
+      - MAIL_PORT=587
+      - MAIL_ENCRYPTION=tls
+      - MAIL_HOST=smtp.example.com
+      - MAIL_USERNAME=null
+      - MAIL_FROM_ADDRESS=null
+      - MAIL_FROM_NAME=Invoice Department
+      - MAIL_PASSWORD=SUPERSECRETEMAILPASSWORD
+      - MEMORY_LIMIT=256M
+      - REQUIRE_HTTPS=false
+      - SSL_HOSTNAME=tower
+    ports:
+      - 8000:80/tcp
+      - 8443:443/tcp
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/invoiceninjav5/storage:/var/www/app/storage:rw
+      - /opt/appdata/invoiceninjav5/logo:/var/www/app/public/storage:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

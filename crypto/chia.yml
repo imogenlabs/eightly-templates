@@ -1,0 +1,20 @@
+---
+services:
+  chia:
+    hostname: chia
+    container_name: chia
+    image: ghcr.io/chia-network/chia
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - keys=generate
+      - testnet=false
+      - farmer=false
+      - harvester=false
+    network_mode: host
+    volumes:
+      - /opt/appdata/chia/plots:/plots:rw
+      - /opt/appdata/chia/plotting:/plotting:rw
+      - /opt/appdata/chia/:/root/.chia:rw

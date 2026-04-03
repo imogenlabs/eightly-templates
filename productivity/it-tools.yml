@@ -1,0 +1,19 @@
+---
+services:
+  it-tools:
+    hostname: it-tools
+    container_name: it-tools
+    image: corentinth/it-tools
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+    ports:
+      - 8082:80/tcp
+    networks:
+      - proxy
+networks:
+  proxy:
+    driver: bridge
+    external: true

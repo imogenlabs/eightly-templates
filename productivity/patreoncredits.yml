@@ -1,0 +1,22 @@
+---
+services:
+  patreoncredits:
+    hostname: patreoncredits
+    container_name: patreoncredits
+    image: mscrnt/patreon-credits:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - USE_DUMMY_DATA=false|true
+    ports:
+      - 8787:8787/tcp
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/patreon-credits/output:/app/output:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

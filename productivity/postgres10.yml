@@ -1,0 +1,21 @@
+---
+services:
+  postgres10:
+    hostname: postgres10
+    container_name: postgres10
+    image: postgres:10
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+    ports:
+      - 5432:5432/tcp
+    networks:
+      - proxy
+    volumes:
+      - /mnt/cache/appdata/postgresql10:/var/lib/postgresql/data:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

@@ -1,0 +1,23 @@
+---
+services:
+  zombiepanic-source:
+    hostname: zombiepanic-source
+    container_name: zombiepanic-source
+    image: ghcr.io/ich777/steamcmd:zombiepanic
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+    ports:
+      - 27015:27015/udp
+      - 27015:27015/tcp
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/zombiepanic-source/serverdata/steamcmd:/serverdata/steamcmd:rw
+      - /opt/appdata/zombiepanic-source/serverdata/serverfiles:/serverdata/serverfiles:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

@@ -1,0 +1,26 @@
+---
+services:
+  machinaris-bpx-harvester:
+    hostname: machinaris-bpx-harvester
+    container_name: machinaris-bpx-harvester
+    image: ghcr.io/guydavis/machinaris-bpx
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - plots_dir=/plots1
+      - farmer_port=27914
+      - mode=harvester
+      - blockchains=bpx
+    ports:
+      - 8945:8945/tcp
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/machinaris-bpx:/root/.chia:rw
+      - /opt/appdata/machinaris-bpx-harvester/plots1:/plots1:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

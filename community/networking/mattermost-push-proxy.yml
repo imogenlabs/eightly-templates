@@ -1,0 +1,23 @@
+---
+services:
+  mattermost-push-proxy:
+    hostname: mattermost-push-proxy
+    container_name: mattermost-push-proxy
+    image: mattermost/mattermost-push-proxy:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+    ports:
+      - 8066:8066/tcp
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/mattermost-push-proxy/proxy/:/mattermost-push-proxy:rw
+      - /opt/appdata/mattermost-push-proxy/config/:/config:rw
+      - /opt/appdata/mattermost-push-proxy/certs:/certs:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

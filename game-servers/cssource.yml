@@ -1,0 +1,23 @@
+---
+services:
+  cssource:
+    hostname: cssource
+    container_name: cssource
+    image: ghcr.io/ich777/steamcmd
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+    ports:
+      - 27015:27015/udp
+      - 27015:27015/tcp
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/cssource/serverdata/steamcmd:/serverdata/steamcmd:rw
+      - /opt/appdata/cssource/serverdata/serverfiles:/serverdata/serverfiles:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

@@ -1,0 +1,20 @@
+---
+services:
+  join-bot:
+    hostname: join-bot
+    container_name: join-bot
+    image: ghcr.io/brockbreacher/join-bot
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - TYPE=PLAYING
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/joinbot/guilds:/usr/src/app/guilds:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

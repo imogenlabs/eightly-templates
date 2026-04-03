@@ -1,0 +1,26 @@
+---
+services:
+  nexroll:
+    hostname: nexroll
+    container_name: nexroll
+    image: jbrns/nexroll:latest
+    restart: unless-stopped
+    environment:
+      - PGID=100
+      - PUID=99
+      - TZ=America/New_York
+      - NEXROLL_PORT=9393
+      - NEXROLL_DB_DIR=/data
+      - NEXROLL_PREROLL_PATH=/data/prerolls
+      - NEXROLL_SECRETS_DIR=/data
+    ports:
+      - 9393:9393/tcp
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/nexroll:/data:rw
+      - /mnt/media/prerolls:/data/prerolls:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

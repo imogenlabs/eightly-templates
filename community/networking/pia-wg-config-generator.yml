@@ -1,0 +1,19 @@
+---
+services:
+  pia-wg-config-generator:
+    hostname: pia-wg-config-generator
+    container_name: pia-wg-config-generator
+    image: spaceinvaderone/pia-wg-config-generator:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+    ports:
+      - 8292:80/tcp
+    networks:
+      - proxy
+networks:
+  proxy:
+    driver: bridge
+    external: true

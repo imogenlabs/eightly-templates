@@ -1,0 +1,21 @@
+---
+services:
+  traefik-cloudflare-companion:
+    hostname: traefik-cloudflare-companion
+    container_name: traefik-cloudflare-companion
+    image: tiredofit/traefik-cloudflare-companion:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - DRY_RUN=FALSE
+      - REFRESH_ENTRIES=FALSE
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/traefik-cloudflare-companion/var/run/docker.sock:/var/run/docker.sock:ro
+networks:
+  proxy:
+    driver: bridge
+    external: true

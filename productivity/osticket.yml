@@ -1,0 +1,31 @@
+---
+services:
+  osticket:
+    hostname: osticket
+    container_name: osticket
+    image: osticket/osticket
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - MYSQL_HOST=mariadb
+      - MYSQL_USER=osticket
+      - MYSQL_DATABASE=osticket
+      - MYSQL_PASSWORD=secret
+      - INSTALL_NAME=My Helpdesk
+      - ADMIN_FIRSTNAME=Admin
+      - ADMIN_LASTNAME=User
+      - ADMIN_EMAIL=admin@example.com
+      - ADMIN_USERNAME=ostadmin
+      - MYSQL_PREFIX=ost_
+    ports:
+      - 8080:80/tcp
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/osticket:/var/www/src/:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

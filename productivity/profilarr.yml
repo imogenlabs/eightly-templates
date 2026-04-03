@@ -1,0 +1,21 @@
+---
+services:
+  profilarr:
+    hostname: profilarr
+    container_name: profilarr
+    image: santiagosayshey/profilarr:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+    ports:
+      - 6868:6868/tcp
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/profilarr/config:/config:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

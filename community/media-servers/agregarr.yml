@@ -1,0 +1,21 @@
+---
+services:
+  agregarr:
+    hostname: agregarr
+    container_name: agregarr
+    image: agregarr/agregarr:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+    ports:
+      - 7171:7171/tcp
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/agregarr/app/config:/app/config:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

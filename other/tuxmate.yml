@@ -1,0 +1,19 @@
+---
+services:
+  tuxmate:
+    hostname: tuxmate
+    container_name: tuxmate
+    image: ghcr.io/abusoww/tuxmate:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+    ports:
+      - 3000:80/tcp
+    networks:
+      - proxy
+networks:
+  proxy:
+    driver: bridge
+    external: true

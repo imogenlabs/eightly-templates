@@ -1,0 +1,21 @@
+---
+services:
+  dispatcharr:
+    hostname: dispatcharr
+    container_name: dispatcharr
+    image: ghcr.io/dispatcharr/dispatcharr:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+    ports:
+      - 9191:9191/tcp
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/dispatcharr/data:/data:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

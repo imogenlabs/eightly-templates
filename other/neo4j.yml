@@ -1,0 +1,15 @@
+---
+services:
+  neo4j:
+    hostname: neo4j
+    container_name: neo4j
+    image: neo4j
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - NEO4J_AUTH=none
+    network_mode: host
+    volumes:
+      - /opt/appdata/neo4j/data:/data:rw

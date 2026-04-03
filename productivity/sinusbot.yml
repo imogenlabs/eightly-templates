@@ -1,0 +1,25 @@
+---
+services:
+  sinusbot:
+    hostname: sinusbot
+    container_name: sinusbot
+    image: sinusbot/docker
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - UID=1000
+      - GID=1000
+      - OVERRIDE_PASSWORD=foobar
+    ports:
+      - 8087:8087/tcp
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/sinusbot/scripts:/opt/sinusbot/scripts:rw
+      - /opt/appdata/sinusbot/data:/opt/sinusbot/data:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

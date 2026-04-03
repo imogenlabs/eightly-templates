@@ -1,0 +1,27 @@
+---
+services:
+  cross-seed-cleanup:
+    hostname: cross-seed-cleanup
+    container_name: cross-seed-cleanup
+    image: ghcr.io/mcreekmore/cross-seed-cleanup:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - QB_HOST=localhost
+      - QB_PORT=8080
+      - QB_USERNAME=admin
+      - TAG_REMOVABLE=cross-seed-only
+      - EXCLUDE_TAGS=pinned,keep
+      - MIN_AGE_DAYS=0
+      - RUN_ON_START=true
+      - DRY_RUN=true
+    networks:
+      - proxy
+    volumes:
+      - /mnt/data:/data:ro
+networks:
+  proxy:
+    driver: bridge
+    external: true

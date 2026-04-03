@@ -1,0 +1,21 @@
+---
+services:
+  liquid-dl:
+    hostname: liquid-dl
+    container_name: liquid-dl
+    image: kthulu120/liquid_dl
+    restart: unless-stopped
+    environment:
+      - PGID=100
+      - PUID=99
+      - TZ=UTC
+    ports:
+      - 8000:8000/tcp
+    networks:
+      - proxy
+    volumes:
+      - /mnt/cache/appdata/liquid-dl:/downloads:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

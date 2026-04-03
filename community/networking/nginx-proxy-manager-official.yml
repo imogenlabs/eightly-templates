@@ -1,0 +1,26 @@
+---
+services:
+  nginx-proxy-manager-official:
+    hostname: nginx-proxy-manager-official
+    container_name: nginx-proxy-manager-official
+    image: jc21/nginx-proxy-manager
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+    ports:
+      - 81:81/tcp
+      - 80:80/tcp
+      - 443:443/tcp
+      - 3000:3000/tcp
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/nginx-proxy-manager-official/data:/data:rw
+      - /opt/appdata/nginx-proxy-manager-official/etc/letsencrypt:/etc/letsencrypt:rw
+      - /opt/appdata/nginx-proxy-manager-official/var/log:/var/log:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

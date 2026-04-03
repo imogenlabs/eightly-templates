@@ -1,0 +1,31 @@
+---
+services:
+  nicotine-plus:
+    hostname: nicotine-plus
+    container_name: nicotine-plus
+    image: ghcr.io/fletchto99/nicotine-plus-docker:latest
+    restart: unless-stopped
+    environment:
+      - PGID=100
+      - PUID=99
+      - TZ=UTC
+      - UMASK=002
+    ports:
+      - 6080:6080/tcp
+      - 2234:2234/tcp
+      - 2235:2235/tcp
+      - 2236:2236/tcp
+      - 2237:2237/tcp
+      - 2238:2238/tcp
+      - 2239:2239/tcp
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/nicotine-plus/data/downloads/completed:/data/downloads/completed:rw
+      - /opt/appdata/nicotine-plus/data/downloads/incomplete:/data/downloads/incomplete:rw
+      - /opt/appdata/nicotine-plus/data/share:/data/share:rw
+      - /opt/appdata/nicotine-plus/config:/config:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

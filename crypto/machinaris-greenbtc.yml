@@ -1,0 +1,30 @@
+---
+services:
+  machinaris-greenbtc:
+    hostname: machinaris-greenbtc
+    container_name: machinaris-greenbtc
+    image: ghcr.io/guydavis/machinaris-greenbtc
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - plots_dir=/plots1
+      - mode=fullnode
+      - blockchains=greenbtc
+      - blockchain_db_download=false
+    ports:
+      - 8955:8955/tcp
+      - 23333:23333/tcp
+      - 23332:23332/tcp
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/machinaris-greenbtc:/root/.chia:rw
+      - /opt/appdata/machinaris/mnemonic.txt:/root/.chia/mnemonic.txt:ro
+      - /opt/appdata/machinaris-greenbtc/plots1:/plots1:rw
+      - /opt/appdata/machinaris-greenbtc/plotting:/plotting:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

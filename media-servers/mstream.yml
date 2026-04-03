@@ -1,46 +1,23 @@
 ---
 services:
   mstream:
-    hostname: "mstream"
-    container_name: "mstream"
+    hostname: mstream
+    container_name: mstream
+    image: lscr.io/linuxserver/mstream
+    restart: unless-stopped
     environment:
-      - "PGID=${ID}"
-      - "PUID=${ID}"
-      - "TZ=${TZ}"
-      - "UMASK=${UMASK}"
-    image: "lscr.io/linuxserver/mstream:version-5.12.2"
-    restart: "${RESTARTAPP}"
+      - PGID=100
+      - PUID=99
+      - TZ=UTC
+      - UMASK=022
     ports:
-      - target: 3000
-        published: 3000
-        protocol: tcp
-        mode: host
+      - 3000:3000/tcp
     networks:
-      - ${DOCKERNETWORK}
-    security_opt:
-      - "${SECURITYOPS}:${SECURITYOPSSET}"
+      - proxy
     volumes:
-      - "${APPFOLDER}/mstream:/config:rw"
-      - "unionfs:/mnt:ro"
-    labels:
-      - "traefik.enable=true"
-      - "traefik.docker.network=proxy"
-      - "dockupdater.enable=true"
-      - "traefik.http.routers.mstream-rtr.entrypoints=https"
-      - "traefik.http.routers.mstream-rtr.rule=Host(`mstream.${DOMAIN}`)"
-      - "traefik.http.routers.mstream-rtr.tls=true"
-      - "traefik.http.routers.mstream-rtr.tls.certresolver=dns-cloudflare"
-      - "traefik.http.routers.mstream-rtr.middlewares=chain-authelia@file"
-      - "traefik.http.routers.mstream-rtr.service=mstream-svc"
-      - "traefik.http.services.mstream-svc.loadbalancer.server.port=3000"
+      - /opt/appdata/mstream/config:/config:rw
+      - /opt/appdata/mstream/music:/music:rw
 networks:
   proxy:
     driver: bridge
     external: true
-volumes:
-  unionfs:
-    driver: local
-    driver_opts:
-      type: none
-      o: bind
-      device: /mnt

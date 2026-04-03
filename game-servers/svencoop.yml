@@ -1,0 +1,23 @@
+---
+services:
+  svencoop:
+    hostname: svencoop
+    container_name: svencoop
+    image: ghcr.io/ich777/steamcmd:svencoop
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+    ports:
+      - 27015:27015/udp
+      - 27015:27015/tcp
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/svencoop/serverdata/steamcmd:/serverdata/steamcmd:rw
+      - /opt/appdata/svencoop/serverdata/serverfiles:/serverdata/serverfiles:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

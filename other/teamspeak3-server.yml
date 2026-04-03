@@ -1,0 +1,14 @@
+---
+services:
+  teamspeak3-server:
+    hostname: teamspeak3-server
+    container_name: teamspeak3-server
+    image: gitea.fithwum.tech/fithwum/teamspeak-server:basic
+    restart: unless-stopped
+    environment:
+      - PGID=100
+      - PUID=99
+      - TZ=UTC
+    network_mode: host
+    volumes:
+      - /opt/appdata/teamspeak-server:/ts3server:rw

@@ -1,0 +1,21 @@
+---
+services:
+  monitarr:
+    hostname: monitarr
+    container_name: monitarr
+    image: ghcr.io/nickshanks347/monitarr:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - SONARR_URL=http://sonarr:8989
+      - RADARR_URL=http://radarr:7878
+    ports:
+      - 3000:3000/tcp
+    networks:
+      - proxy
+networks:
+  proxy:
+    driver: bridge
+    external: true

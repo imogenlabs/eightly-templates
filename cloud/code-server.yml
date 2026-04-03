@@ -1,0 +1,27 @@
+---
+services:
+  code-server:
+    hostname: code-server
+    container_name: code-server
+    image: lscr.io/linuxserver/code-server
+    restart: unless-stopped
+    environment:
+      - PGID=100
+      - PUID=99
+      - TZ=UTC
+      - PASSWORD=password
+      - SUDO_PASSWORD=password
+      - PROXY_DOMAIN=code-server.my.domain
+      - DEFAULT_WORKSPACE=/config/workspace
+      - PWA_APPNAME=code-server
+      - UMASK=022
+    ports:
+      - 8443:8443/tcp
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/code-server/config:/config:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

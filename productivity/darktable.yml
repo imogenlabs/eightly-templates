@@ -1,0 +1,23 @@
+---
+services:
+  darktable:
+    hostname: darktable
+    container_name: darktable
+    image: mdschaefer/darktable
+    restart: unless-stopped
+    environment:
+      - PGID=100
+      - PUID=99
+      - TZ=UTC
+    ports:
+      - 8080:8080/tcp
+      - 3389:3389/tcp
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/darktable:/config:rw
+      - /mnt/:/images:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

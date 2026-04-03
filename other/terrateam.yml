@@ -1,0 +1,22 @@
+---
+services:
+  terrateam:
+    hostname: terrateam
+    container_name: terrateam
+    image: ghcr.io/terrateamio/terrat-oss:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - NGROK_ENDPOINT=http://IP_ADDRESS:4040
+      - DB_HOST=IP_ADDRESS
+      - DB_PORT=5432
+      - DB_NAME=terrateam
+      - DB_USER=terrateam
+    networks:
+      - proxy
+networks:
+  proxy:
+    driver: bridge
+    external: true

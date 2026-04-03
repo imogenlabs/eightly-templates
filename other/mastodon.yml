@@ -1,0 +1,46 @@
+---
+services:
+  mastodon:
+    hostname: mastodon
+    container_name: mastodon
+    image: lscr.io/linuxserver/mastodon
+    restart: unless-stopped
+    environment:
+      - PGID=100
+      - PUID=99
+      - TZ=UTC
+      - LOCAL_DOMAIN=example.com
+      - REDIS_HOST=redis
+      - REDIS_PORT=6379
+      - DB_HOST=db
+      - DB_USER=mastodon
+      - DB_NAME=mastodon
+      - DB_PASS=mastodon
+      - DB_PORT=5432
+      - ES_ENABLED=false
+      - SMTP_SERVER=mail.example.com
+      - SMTP_PORT=25
+      - SMTP_FROM_ADDRESS=notifications@example.com
+      - S3_ENABLED=false
+      - WEB_DOMAIN=mastodon.example.com
+      - ES_HOST=es
+      - ES_PORT=9200
+      - ES_USER=elastic
+      - ES_PASS=elastic
+      - SIDEKIQ_ONLY=false
+      - SIDEKIQ_DEFAULT=false
+      - SIDEKIQ_THREADS=5
+      - DB_POOL=5
+      - UMASK=022
+    ports:
+      - 80:80/tcp
+      - 443:443/tcp
+      - 9394:9394/tcp
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/mastodon/config:/config:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

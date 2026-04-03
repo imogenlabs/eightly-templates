@@ -1,0 +1,20 @@
+---
+services:
+  teleradarr:
+    hostname: teleradarr
+    container_name: teleradarr
+    image: ulisses1478/teleradarr
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - RADARR_PROFILE_ID=1
+      - TELEGRAM_BOT_TOKEN=Enable /setinline and /setinlinefeedback when creating your bot
+      - RADARR_CUSTOM_FOLDER=/media/movies
+    networks:
+      - proxy
+networks:
+  proxy:
+    driver: bridge
+    external: true

@@ -1,0 +1,22 @@
+---
+services:
+  trilium:
+    hostname: trilium
+    container_name: trilium
+    image: zadam/trilium:0.54.3
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+    ports:
+      - 8080:8080/tcp
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/trilium:/home/node/trilium-data:rw
+      - /opt/appdata/trilium/backup:/home/node/trilium-data/backup:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

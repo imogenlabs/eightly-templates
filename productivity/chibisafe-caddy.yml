@@ -1,0 +1,22 @@
+---
+services:
+  chibisafe-caddy:
+    hostname: chibisafe-caddy
+    container_name: chibisafe-caddy
+    image: caddy:2-alpine
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+    ports:
+      - 80:80/tcp
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/chibisafe-caddy/etc/caddy/Caddyfile:/etc/caddy/Caddyfile:ro
+      - /opt/appdata/chibisafe-caddy/app/uploads:/app/uploads:ro
+networks:
+  proxy:
+    driver: bridge
+    external: true

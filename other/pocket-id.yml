@@ -1,0 +1,32 @@
+---
+services:
+  pocket-id:
+    hostname: pocket-id
+    container_name: pocket-id
+    image: ghcr.io/pocket-id/pocket-id:latest
+    restart: unless-stopped
+    environment:
+      - PGID=100
+      - PUID=099
+      - TZ=UTC
+      - APP_URL=http://localhost
+      - TRUST_PROXY=false|true
+      - UI_CONFIG_DISABLED=false|true
+      - DB_PROVIDER=sqlite|postgres
+      - DB_CONNECTION_STRING=file:data/pocket-id.db?_pragma=journal_mode(WAL)&_pragma=busy_timeout(2500)&_txlock=immediate
+      - UPLOAD_PATH=data/uploads
+      - KEYS_PATH=data/keys
+      - GEOLITE_DB_PATH=data/GeoLite2-City.mmdb
+      - GEOLITE_DB_URL=https://download.maxmind.com/app/geoip_download?edition_id=GeoLite2-City&license_key=%s&suffix=tar.gz
+      - PORT=1411
+      - HOST=0.0.0.0
+    ports:
+      - 1411:1411/tcp
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/pocket-id/data:/app/data:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

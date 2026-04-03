@@ -1,0 +1,49 @@
+---
+services:
+  anonaddy:
+    hostname: anonaddy
+    container_name: anonaddy
+    image: anonaddy/anonaddy:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - APP_URL=http://localhost:8000/
+      - DB_HOST=localhost
+      - DB_PORT=3306
+      - DB_USERNAME=anonaddy
+      - DB_DATABASE=anonaddy
+      - REDIS_HOST=localhost
+      - REDIS_PORT=6379
+      - REDIS_PASSWORD=null
+      - MAIL_FROM_NAME=AnonAddy
+      - MAIL_PORT=25
+      - MAIL_ENCRYPTION=tls
+      - MAIL_VERIFY_PEER=true|false
+      - ANONADDY_ENABLE_REGISTRATION=true|false
+      - ANONADDY_DNS_RESOLVER=127.0.0.1
+      - ANONADDY_LIMIT=200
+      - ANONADDY_BANDWIDTH_LIMIT=104857600
+      - ANONADDY_NEW_ALIAS_LIMIT=100
+      - ANONADDY_ADDITIONAL_USERNAME_LIMIT=10
+      - APP_NAME=AnonAddy
+      - APP_ENV=production
+      - APP_DEBUG=false|true
+      - APP_LOG_LEVEL=debug
+      - LOG_CHANNEL=stack
+      - DB_CONNECTION=mysql
+      - REDIS_CLIENT=phpredis
+      - MAIL_DRIVER=smtp
+      - ANONADDY_DKIM_SELECTOR=default
+    ports:
+      - 8000:8000/tcp
+      - 25:25/tcp
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/anon_addy/data:/data:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

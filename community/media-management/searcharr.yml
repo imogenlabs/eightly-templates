@@ -1,0 +1,21 @@
+---
+services:
+  searcharr:
+    hostname: searcharr
+    container_name: searcharr
+    image: toddrob/searcharr
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/searcharr/app/data:/app/data:rw
+      - /opt/appdata/searcharr/app/logs:/app/logs:rw
+      - /opt/appdata/searcharr/app/settings.py:/app/settings.py:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

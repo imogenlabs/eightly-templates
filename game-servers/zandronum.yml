@@ -1,0 +1,21 @@
+---
+services:
+  zandronum:
+    hostname: zandronum
+    container_name: zandronum
+    image: ghcr.io/ich777/zandronum
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+    ports:
+      - 10666:10666/udp
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/zandronum/zandronum:/zandronum:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

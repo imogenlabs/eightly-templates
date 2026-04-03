@@ -1,0 +1,23 @@
+---
+services:
+  zurg:
+    hostname: zurg
+    container_name: zurg
+    image: ghcr.io/debridmediamanager/zurg-testing:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+    ports:
+      - 9999:9999/tcp
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/zurg/config.yml:/app/config.yml:rw
+      - /opt/appdata/zurg/app/plex_update.sh:/app/plex_update.sh:rw
+      - /opt/appdata/zurg/data:/app/data:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

@@ -1,0 +1,23 @@
+---
+services:
+  backapp:
+    hostname: backapp
+    container_name: backapp
+    image: ghcr.io/dennis960/backapp:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+    ports:
+      - 8080:8080/tcp
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/backapp/app-data:/data:rw
+      - /opt/appdata/backapp/backups/app:/var/backups/app:rw
+      - /opt/appdata/backapp/backups/archive:/var/backups/archive:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

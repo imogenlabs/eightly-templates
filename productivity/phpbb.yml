@@ -1,0 +1,33 @@
+---
+services:
+  phpbb:
+    hostname: phpbb
+    container_name: phpbb
+    image: bitnami/phpbb:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - ALLOW_EMPTY_PASSWORD=no|yes
+      - PHPBB_DATABASE_HOST=mariadb
+      - PHPBB_DATABASE_PORT_NUMBER=3306
+      - PHPBB_DATABASE_USER=bn_phpbb
+      - PHPBB_DATABASE_PASSWORD=password
+      - PHPBB_DATABASE_NAME=bitnami_phpbb
+      - PHPBB_USERNAME=user
+      - PHPBB_PASSWORD=bitnami
+      - PHPBB_EMAIL=user@example.com
+      - PHPBB_FORUM_NAME=Phpbb
+      - PHPBB_FORUM_DESCRIPTION=A little text to describe your forum
+      - PHP_MEMORY_LIMIT=256M
+    ports:
+      - 8080:8080/tcp
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/phpbb/:/bitnami/phpbb:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

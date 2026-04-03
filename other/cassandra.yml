@@ -1,0 +1,21 @@
+---
+services:
+  cassandra:
+    hostname: cassandra
+    container_name: cassandra
+    image: cassandra:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+    ports:
+      - 9042:9042/tcp
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/cassandra/var/lib/cassandra:/var/lib/cassandra:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

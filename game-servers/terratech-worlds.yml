@@ -1,0 +1,22 @@
+---
+services:
+  terratech-worlds:
+    hostname: terratech-worlds
+    container_name: terratech-worlds
+    image: ghcr.io/ich777/steamcmd:terratechworlds
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+    ports:
+      - 7777:7777/udp
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/terratech-worlds/serverdata/steamcmd:/serverdata/steamcmd:rw
+      - /opt/appdata/terratech-worlds/serverdata/serverfiles:/serverdata/serverfiles:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

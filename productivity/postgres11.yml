@@ -1,0 +1,21 @@
+---
+services:
+  postgres11:
+    hostname: postgres11
+    container_name: postgres11
+    image: postgres:11
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+    ports:
+      - 5432:5432/tcp
+    networks:
+      - proxy
+    volumes:
+      - /mnt/cache/appdata/postgresql11:/var/lib/postgresql/data:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

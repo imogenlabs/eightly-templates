@@ -1,0 +1,23 @@
+---
+services:
+  yacht:
+    hostname: yacht
+    container_name: yacht
+    image: selfhostedpro/yacht
+    restart: unless-stopped
+    environment:
+      - PGID=100
+      - PUID=99
+      - TZ=UTC
+      - ADMIN_EMAIL=admin@yacht.local
+    ports:
+      - 8000:8000/tcp
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/yacht:/config:rw
+      - /var/run/docker.sock:/var/run/docker.sock:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

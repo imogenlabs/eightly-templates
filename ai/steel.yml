@@ -1,0 +1,21 @@
+---
+services:
+  steel:
+    hostname: steel
+    container_name: steel
+    image: ghcr.io/steel-dev/steel-browser:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+    ports:
+      - 5173:5173/tcp
+      - 3000:3000/tcp
+      - 9223:9223/tcp
+    networks:
+      - proxy
+networks:
+  proxy:
+    driver: bridge
+    external: true

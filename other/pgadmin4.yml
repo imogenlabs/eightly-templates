@@ -1,0 +1,21 @@
+---
+services:
+  pgadmin4:
+    hostname: pgadmin4
+    container_name: pgadmin4
+    image: fenglc/pgadmin4
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+    ports:
+      - 5050:5050/tcp
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/pgadmin4/var/lib/pgadmin:/var/lib/pgadmin:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

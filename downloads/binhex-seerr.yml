@@ -1,0 +1,24 @@
+---
+services:
+  binhex-seerr:
+    hostname: binhex-seerr
+    container_name: binhex-seerr
+    image: ghcr.io/binhex/arch-seerr
+    restart: unless-stopped
+    environment:
+      - PGID=100
+      - PUID=99
+      - TZ=UTC
+      - ENABLE_HEALTHCHECK=yes|no
+      - HEALTHCHECK_HOSTNAME=google.com
+      - UMASK=000
+    ports:
+      - 5055:5055/tcp
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/seerr:/config:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

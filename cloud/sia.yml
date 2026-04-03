@@ -1,0 +1,15 @@
+---
+services:
+  sia:
+    hostname: sia
+    container_name: sia
+    image: mtlynch/sia
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - SIA_MODULES=gctw
+    network_mode: host
+    volumes:
+      - /opt/appdata/sia/sia-data:/sia-data:rw

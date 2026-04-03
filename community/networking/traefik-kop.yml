@@ -1,0 +1,26 @@
+---
+services:
+  traefik-kop:
+    hostname: traefik-kop
+    container_name: traefik-kop
+    image: ghcr.io/jittering/traefik-kop:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - KOP_HOSTNAME=foo
+      - REDIS_ADDR=192.168.222.11:6379
+      - BIND_IP=192.168.222.99
+      - REDIS_USER=default
+      - REDIS_DB=0
+      - REDIS_TTL=0
+      - KOP_POLL_INTERVAL=60
+    networks:
+      - proxy
+    volumes:
+      - /var/run/docker.sock:/var/run/docker.sock:ro
+networks:
+  proxy:
+    driver: bridge
+    external: true

@@ -1,0 +1,22 @@
+---
+services:
+  uptimekuma:
+    hostname: uptimekuma
+    container_name: uptimekuma
+    image: louislam/uptime-kuma
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+    ports:
+      - 3001:3001/tcp
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/uptimekuma:/app/data:rw
+      - /var/run/docker.sock:/var/run/docker.sock:ro
+networks:
+  proxy:
+    driver: bridge
+    external: true

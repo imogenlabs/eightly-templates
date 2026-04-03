@@ -1,0 +1,26 @@
+---
+services:
+  trafegodns:
+    hostname: trafegodns
+    container_name: trafegodns
+    image: ghcr.io/elmerfds/trafegodns:latest
+    restart: unless-stopped
+    environment:
+      - PGID=100
+      - PUID=99
+      - TZ=UTC
+      - OPERATION_MODE=traefik|direct
+      - DNS_PROVIDER=cloudflare|digitalocean|route53
+      - TRAEFIK_API_URL=http://traefik:8080/api
+      - CLEANUP_ORPHANED=true|false
+      - LOG_LEVEL=ERROR|WARN|INFO|DEBUG|TRACE
+      - ROUTE53_REGION=eu-west-2
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/trafegodns:/config:rw
+      - /var/run/docker.sock:/var/run/docker.sock:ro
+networks:
+  proxy:
+    driver: bridge
+    external: true

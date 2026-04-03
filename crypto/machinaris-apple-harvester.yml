@@ -1,0 +1,26 @@
+---
+services:
+  machinaris-apple-harvester:
+    hostname: machinaris-apple-harvester
+    container_name: machinaris-apple-harvester
+    image: ghcr.io/guydavis/machinaris-apple
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - plots_dir=/plots1
+      - farmer_port=26667
+      - mode=harvester
+      - blockchains=apple
+    ports:
+      - 8947:8947/tcp
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/machinaris-apple:/root/.chia:rw
+      - /opt/appdata/machinaris-apple-harvester/plots1:/plots1:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

@@ -1,0 +1,23 @@
+---
+services:
+  archisteamfarm:
+    hostname: archisteamfarm
+    container_name: archisteamfarm
+    image: justarchi/archisteamfarm
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+    ports:
+      - 1242:1242/tcp
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/archisteamfarm/app/config:/app/config:rw
+      - /opt/appdata/ASF/plugins:/app/plugins/customPlugins:rw
+      - /opt/appdata/ASF/logs:/app/logs:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

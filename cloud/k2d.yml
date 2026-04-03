@@ -1,0 +1,15 @@
+---
+services:
+  k2d:
+    hostname: k2d
+    container_name: k2d
+    image: portainer/k2d:1.0.0-beta
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+    network_mode: host
+    volumes:
+      - /opt/appdata/k2d/var/run/docker.sock:/var/run/docker.sock:rw
+      - /mnt/cache/k2d:/var/lib/k2d:rw

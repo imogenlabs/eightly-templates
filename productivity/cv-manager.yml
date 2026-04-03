@@ -1,0 +1,22 @@
+---
+services:
+  cv-manager:
+    hostname: cv-manager
+    container_name: cv-manager
+    image: vincentmakes/cv-manager:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - NODE_ENV=production
+    ports:
+      - 3000:3000/tcp
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/cv-manager/data:/app/data:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

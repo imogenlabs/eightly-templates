@@ -1,0 +1,22 @@
+---
+services:
+  neonlink:
+    hostname: neonlink
+    container_name: neonlink
+    image: alexscifier/neonlink:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+    ports:
+      - 3333:3333/tcp
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/neonlink/app/data:/app/data:rw
+      - /opt/appdata/neonlink/app/public/static/media/background:/app/public/static/media/background:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

@@ -1,0 +1,26 @@
+---
+services:
+  machinaris-nchain-harvester:
+    hostname: machinaris-nchain-harvester
+    container_name: machinaris-nchain-harvester
+    image: ghcr.io/guydavis/machinaris-nchain
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - plots_dir=/plots1
+      - farmer_port=38447
+      - mode=harvester
+      - blockchains=nchain
+    ports:
+      - 8929:8929/tcp
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/machinaris-nchain:/root/.chia:rw
+      - /opt/appdata/machinaris-nchain-harvester/plots1:/plots1:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

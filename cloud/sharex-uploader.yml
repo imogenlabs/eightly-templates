@@ -1,0 +1,21 @@
+---
+services:
+  sharex-uploader:
+    hostname: sharex-uploader
+    container_name: sharex-uploader
+    image: ghcr.io/realfascinated/sharex-php-uploader:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+    ports:
+      - 80:80/tcp
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/sharex-uploader/var/www/html:/var/www/html:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

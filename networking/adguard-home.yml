@@ -1,0 +1,24 @@
+---
+services:
+  adguard-home:
+    hostname: adguard-home
+    container_name: adguard-home
+    image: adguard/adguardhome
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+    ports:
+      - 3000:3000/tcp
+      - 53:53/tcp
+      - 53:53/udp
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/adguard_home/workingdir:/opt/adguardhome/work:rw
+      - /opt/appdata/adguard_home/config:/opt/adguardhome/conf:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

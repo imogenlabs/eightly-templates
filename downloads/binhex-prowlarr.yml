@@ -1,0 +1,24 @@
+---
+services:
+  binhex-prowlarr:
+    hostname: binhex-prowlarr
+    container_name: binhex-prowlarr
+    image: ghcr.io/binhex/arch-prowlarr
+    restart: unless-stopped
+    environment:
+      - PGID=100
+      - PUID=99
+      - TZ=UTC
+      - ENABLE_HEALTHCHECK=yes|no
+      - HEALTHCHECK_HOSTNAME=google.com
+      - UMASK=000
+    ports:
+      - 9696:9696/tcp
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/prowlarr:/config:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

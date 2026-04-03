@@ -1,0 +1,25 @@
+---
+services:
+  binhex-syncthing:
+    hostname: binhex-syncthing
+    container_name: binhex-syncthing
+    image: ghcr.io/binhex/arch-syncthing
+    restart: unless-stopped
+    environment:
+      - PGID=100
+      - PUID=99
+      - TZ=UTC
+      - ENABLE_HEALTHCHECK=yes|no
+      - HEALTHCHECK_HOSTNAME=google.com
+      - UMASK=000
+    ports:
+      - 8384:8384/tcp
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/syncthing:/config:rw
+      - /mnt/user:/media:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

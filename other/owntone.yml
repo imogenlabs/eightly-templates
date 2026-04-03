@@ -1,0 +1,18 @@
+---
+services:
+  owntone:
+    hostname: owntone
+    container_name: owntone
+    image: owntone/owntone
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - UID=99
+      - GID=100
+    network_mode: host
+    volumes:
+      - /opt/appdata/owntone/config:/etc/owntone:rw
+      - /opt/appdata/owntone/data:/var/cache/owntone:rw
+      - /opt/appdata/owntone/srv/media:/srv/media:rw

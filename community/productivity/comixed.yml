@@ -1,0 +1,23 @@
+---
+services:
+  comixed:
+    hostname: comixed
+    container_name: comixed
+    image: comixed/comixed:latest
+    restart: unless-stopped
+    environment:
+      - PGID=100
+      - PUID=99
+      - TZ=UTC
+    ports:
+      - 7171:7171/tcp
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/comixed/library:/library:rw
+      - /opt/appdata/comixed/database:/root/.comixed:rw
+      - /opt/appdata/comixed/incoming:/incoming:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

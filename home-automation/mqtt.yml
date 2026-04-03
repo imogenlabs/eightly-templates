@@ -1,0 +1,22 @@
+---
+services:
+  mqtt:
+    hostname: mqtt
+    container_name: mqtt
+    image: spants/mqtt
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+    ports:
+      - 1883:1883/tcp
+      - 9001:9001/tcp
+    networks:
+      - proxy
+    volumes:
+      - /mnt/docker/appdata/MQTT:/config:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

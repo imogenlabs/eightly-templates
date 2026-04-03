@@ -1,0 +1,36 @@
+---
+services:
+  snapsmaps:
+    hostname: snapsmaps
+    container_name: snapsmaps
+    image: shaneisrael/snapsmaps:latest
+    restart: unless-stopped
+    environment:
+      - PGID=100
+      - PUID=99
+      - TZ=UTC
+      - SECRET_KEY=replace-with-random-generated-string
+      - DOMAIN=http://[IP]:[PORT:80]
+      - ALLOWED_DOMAINS=http://[IP]:[PORT:80]
+      - SECURE_COOKIES=false
+      - MAX_UPLOAD_SIZE_IN_MB=10
+      - DB_NAME=snapsmaps
+      - DB_PORT=5432
+      - SMTP_PORT=465
+      - SMTP_SECURITY=ssl
+      - START_URL=https://mydomain.tld
+      - SCOPE=https://mydomain.tld
+      - SITE_NAME=Snapsmaps
+      - DESCRIPTION=Easily share photos with a map pin to friends and family.
+      - NODE_ENV=production
+    ports:
+      - 80:80/tcp
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/snapsmaps/data:/data:rw
+      - /opt/appdata/snapsmaps/content/images:/content/images:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

@@ -1,0 +1,19 @@
+---
+services:
+  x-mariohtml5:
+    hostname: x-mariohtml5
+    container_name: x-mariohtml5
+    image: xavierh/mariohtml5
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+    ports:
+      - 8929:80/tcp
+    networks:
+      - proxy
+networks:
+  proxy:
+    driver: bridge
+    external: true

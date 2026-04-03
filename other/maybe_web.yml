@@ -1,0 +1,29 @@
+---
+services:
+  maybe-web:
+    hostname: maybe-web
+    container_name: maybe-web
+    image: ghcr.io/maybe-finance/maybe:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - DB_PORT=5432
+      - POSTGRES_USER=maybe_user
+      - POSTGRES_DB=maybe_production
+      - REDIS_URL=127.0.0.1:6379/1
+      - SELF_HOSTING_ENABLED=true|false
+      - RAILS_FORCE_SSL=false|true
+      - RAILS_ASSUME_SSL=false|true
+      - GOOD_JOB_EXECUTION_MODE=async
+    ports:
+      - 3000:3000/tcp
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/maybe/app-storage:/rails/storage:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

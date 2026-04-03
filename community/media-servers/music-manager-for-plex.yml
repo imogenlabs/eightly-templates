@@ -1,0 +1,23 @@
+---
+services:
+  music-manager-for-plex:
+    hostname: music-manager-for-plex
+    container_name: music-manager-for-plex
+    image: zcaddick/music-manager-for-plex
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+    ports:
+      - 8501:8501/tcp
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/music-manager-for-plex/exports:/app/Exports:rw
+      - /opt/appdata/music-manager-for-plex/presets:/app/Playlist_Presets:rw
+      - /opt/appdata/music-manager-for-plex/extras:/app/Extras:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

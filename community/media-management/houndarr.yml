@@ -1,0 +1,23 @@
+---
+services:
+  houndarr:
+    hostname: houndarr
+    container_name: houndarr
+    image: ghcr.io/av1155/houndarr:latest
+    restart: unless-stopped
+    environment:
+      - PGID=100
+      - PUID=99
+      - TZ=UTC
+      - HOUNDARR_SECURE_COOKIES=false
+      - HOUNDARR_AUTH_MODE=builtin
+    ports:
+      - 8877:8877/tcp
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/houndarr:/data:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

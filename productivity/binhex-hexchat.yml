@@ -1,0 +1,28 @@
+---
+services:
+  binhex-hexchat:
+    hostname: binhex-hexchat
+    container_name: binhex-hexchat
+    image: ghcr.io/binhex/arch-hexchat
+    restart: unless-stopped
+    environment:
+      - PGID=100
+      - PUID=99
+      - TZ=UTC
+      - WEBPAGE_TITLE=HexChat
+      - ENABLE_STARTUP_SCRIPTS=no|yes
+      - ENABLE_HEALTHCHECK=yes|no
+      - HEALTHCHECK_HOSTNAME=google.com
+      - UMASK=000
+    ports:
+      - 5900:5900/tcp
+      - 6080:6080/tcp
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/hexchat:/config:rw
+      - /opt/appdata/binhex-hexchat/data:/data:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

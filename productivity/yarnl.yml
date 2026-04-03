@@ -1,0 +1,28 @@
+---
+services:
+  yarnl:
+    hostname: yarnl
+    container_name: yarnl
+    image: titandrive/yarnl
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - ADMIN_USERNAME=admin
+      - POSTGRES_HOST=yarnl-db
+      - POSTGRES_PORT=5432
+      - POSTGRES_DB=yarnl
+      - POSTGRES_USER=yarnl
+      - POSTGRES_PASSWORD=yarnl
+    ports:
+      - 3000:3000/tcp
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/yarnl/app/users:/app/users:rw
+      - /opt/appdata/yarnl/backups:/backups:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

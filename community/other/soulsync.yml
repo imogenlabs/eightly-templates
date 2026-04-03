@@ -6,9 +6,9 @@ services:
     image: boulderbadgedad/soulsync:latest
     restart: unless-stopped
     environment:
-      - PGID=1000
-      - PUID=1000
-      - TZ=UTC
+      - PGID=100
+      - PUID=99
+      - TZ=America/New_York
     ports:
       - 8008:8008/tcp
       - 8888:8888/tcp
@@ -16,10 +16,11 @@ services:
     networks:
       - proxy
     volumes:
-      - /opt/appdata/soulsync/config.json:/app/config/config.json:rw
+      - /opt/appdata/soulsync/config:/app/config:rw
       - /opt/appdata/soulsync/logs:/app/logs:rw
-      - /mnt/Music:/host/music:rw
-      - /opt/appdata/soulsync/database:/app/data:rw
+      - /opt/appdata/soulsync/data:/app/data:rw
+      - /mnt/downloads/:/app/downloads:rw
+      - /mnt/library/:/app/Transfer:rw
 networks:
   proxy:
     driver: bridge

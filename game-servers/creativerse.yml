@@ -1,0 +1,24 @@
+---
+services:
+  creativerse:
+    hostname: creativerse
+    container_name: creativerse
+    image: ghcr.io/ich777/steamcmd:creativerse
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+    ports:
+      - 26900:26900/udp
+      - 26901:26901/udp
+      - 26902:26902/tcp
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/creativerse/serverdata/steamcmd:/serverdata/steamcmd:rw
+      - /opt/appdata/creativerse/serverdata/serverfiles:/serverdata/serverfiles:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

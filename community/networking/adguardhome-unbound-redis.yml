@@ -1,0 +1,22 @@
+---
+services:
+  adguardhome-unbound-redis:
+    hostname: adguardhome-unbound-redis
+    container_name: adguardhome-unbound-redis
+    image: imthai/adguardhome-unbound-redis
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+    ports:
+      - 3000:3000/tcp
+      - 53:53/tcp
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/adguardhome-unbound-redis:/config:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

@@ -1,0 +1,22 @@
+---
+services:
+  prom-alertmanager:
+    hostname: prom-alertmanager
+    container_name: prom-alertmanager
+    image: prom/alertmanager:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+    ports:
+      - 9093:9093/tcp
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/alertmanager/storage:/alertmanager:rw
+      - /opt/appdata/alertmanager/alertmanager.yaml:/etc/alertmanager/alertmanager.yaml:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

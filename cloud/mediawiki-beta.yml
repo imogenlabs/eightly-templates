@@ -1,0 +1,27 @@
+---
+services:
+  mediawiki-beta:
+    hostname: mediawiki-beta
+    container_name: mediawiki-beta
+    image: d8sychain/mediawiki:edge
+    restart: unless-stopped
+    environment:
+      - PGID=100
+      - PUID=99
+      - TZ=UTC
+      - UPGRADE_MEDIAWIKI=disable
+      - MYSQL_INSTALL_OPTION=false
+      - MYSQL_ROOT_PASSWORD=ROOT_ACCESS_PASSWORD
+      - BACKUP_MEDIAWIKI=false
+    ports:
+      - 80:80/tcp
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/mediawiki-beta/config/assets:/config/assets:rw
+      - /opt/appdata/mediawiki-beta/config/backup:/config/backup:rw
+      - /opt/appdata/mediawiki-edge:/config:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

@@ -1,0 +1,24 @@
+---
+services:
+  cross-seed:
+    hostname: cross-seed
+    container_name: cross-seed
+    image: ghcr.io/cross-seed/cross-seed:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+    ports:
+      - 2468:2468/tcp
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/cross-seed:/config:rw
+      - /opt/appdata/cross-seed/data:/data:rw
+      - /opt/appdata/cross-seed/torrents:/torrents:ro
+      - /opt/appdata/cross-seed/cross-seeds:/cross-seeds:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

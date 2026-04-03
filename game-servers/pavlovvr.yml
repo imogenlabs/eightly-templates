@@ -1,0 +1,25 @@
+---
+services:
+  pavlovvr:
+    hostname: pavlovvr
+    container_name: pavlovvr
+    image: ghcr.io/ich777/steamcmd:pavlovvr
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+    ports:
+      - 7777:7777/tcp
+      - 7777:7777/udp
+      - 8177:8177/udp
+      - 7977:7977/udp
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/pavlovvr/serverdata/steamcmd:/serverdata/steamcmd:rw
+      - /opt/appdata/pavlovvr/serverdata/serverfiles:/serverdata/serverfiles:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

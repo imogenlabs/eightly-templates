@@ -1,0 +1,21 @@
+---
+services:
+  humhub:
+    hostname: humhub
+    container_name: humhub
+    image: ghcr.io/siwatinc/humhub:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+    ports:
+      - 85:80/tcp
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/humhub:/config:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

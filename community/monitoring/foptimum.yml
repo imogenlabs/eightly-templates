@@ -1,0 +1,22 @@
+---
+services:
+  foptimum:
+    hostname: foptimum
+    container_name: foptimum
+    image: roseatoni/foptimum:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - SPEEDTEST_INTERVAL=1800
+      - PING_INTERVAL=15
+      - SERVER_LIST=1.1.1.1,8.8.8.8
+    ports:
+      - 9191:9191/tcp
+    networks:
+      - proxy
+networks:
+  proxy:
+    driver: bridge
+    external: true

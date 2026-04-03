@@ -1,0 +1,25 @@
+---
+services:
+  cubebackup-microsoft365:
+    hostname: cubebackup-microsoft365
+    container_name: cubebackup-microsoft365
+    image: cubebackup/cube365
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+    ports:
+      - 8188:80/tcp
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/cubebackup365/index:/cubebackup_index:rw
+      - /opt/appdata/cubebackup-microsoft365/cubebackup_data:/cubebackup_data:rw
+      - /opt/appdata/cubebackup365/cfg:/opt/cubebackup365/etc:rw
+      - /opt/appdata/cubebackup365/data:/opt/cubebackup365/data:rw
+      - /opt/appdata/cubebackup365/log:/opt/cubebackup365/log:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

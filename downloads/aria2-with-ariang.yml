@@ -1,0 +1,46 @@
+---
+services:
+  aria2-with-ariang:
+    hostname: aria2-with-ariang
+    container_name: aria2-with-ariang
+    image: fanningert/aria2-with-ariang
+    restart: unless-stopped
+    environment:
+      - PGID=100
+      - PUID=99
+      - TZ=UTC
+      - aria2Secret=YOUR_SECRET_CODE
+      - aria2MaxConcurrentDownloads=5
+      - aria2LogLevel=notice|debug|info|warn|error
+      - aria2ListenPort=6889
+      - aria2EnableDht=true|false
+      - aria2DhtListenPort=6881
+      - aria2SaveSessionInterval=10
+      - aria2BtRequireCrypto=true|false
+      - aria2BtMinCryptoLevel=plain|arc4
+      - aria2BtSaveMetadata=true|false
+      - aria2BtLoadSavedMetadata=true|false
+      - aria2Continue=true|false
+      - aria2MinSplitSize=10M
+      - aria2Split=5
+      - aria2MaxConnectionPerServer=10
+      - aria2SeedRatio=1.0
+      - aria2SeedTime=0
+      - aria2DisableIpv6=true|false
+      - aria2ForceSave=true|false
+      - aria2MaxDownloadLimit=0
+      - aria2MaxOverallDownloadLimit=0
+    ports:
+      - 80:80/tcp
+      - 6800:6800/tcp
+      - 6889:6889/tcp
+      - 6881:6881/tcp
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/aria2-with-ariang/download:/download:rw
+      - /opt/appdata/aria2-with-ariang:/conf:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

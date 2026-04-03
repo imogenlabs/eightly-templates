@@ -1,0 +1,22 @@
+---
+services:
+  plik:
+    hostname: plik
+    container_name: plik
+    image: rootgg/plik:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+    ports:
+      - 8080:8080/tcp
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/plik/data:/data:rw
+      - /opt/appdata/plik/home/plik/server/plikd.cfg:/home/plik/server/plikd.cfg:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

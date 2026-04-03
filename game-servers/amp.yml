@@ -1,0 +1,23 @@
+---
+services:
+  amp:
+    hostname: amp
+    container_name: amp
+    image: mitchtalmadge/amp-dockerized
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=America/Detroit
+      - USERNAME=admin
+      - PASSWORD=password
+    ports:
+      - 8080:8080/tcp
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/amp/home/amp/:/home/amp/:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

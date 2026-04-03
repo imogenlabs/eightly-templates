@@ -1,0 +1,22 @@
+---
+services:
+  scrutiny-collector-performance:
+    hostname: scrutiny-collector-performance
+    container_name: scrutiny-collector-performance
+    image: ghcr.io/starosdev/scrutiny:latest-collector-performance
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - COLLECTOR_PERF_CRON_SCHEDULE=0 2 * * 0
+      - COLLECTOR_PERF_RUN_STARTUP=false
+      - COLLECTOR_PERF_PROFILE=quick
+    networks:
+      - proxy
+    volumes:
+      - /run/udev:/run/udev:ro
+networks:
+  proxy:
+    driver: bridge
+    external: true

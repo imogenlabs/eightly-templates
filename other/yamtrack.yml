@@ -1,0 +1,29 @@
+---
+services:
+  yamtrack:
+    hostname: yamtrack
+    container_name: yamtrack
+    image: ghcr.io/fuzzygrim/yamtrack
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - REDIS_URL=redis://localhost:6379
+      - TMDB_NSFW=False|True
+      - TMDB_LANG=en
+      - MAL_NSFW=False|True
+      - IGDB_NSFW=False|True
+      - REGISTRATION=True|False
+      - DEBUG=False|True
+      - WEB_CONCURRENCY=1
+    ports:
+      - 8000:8000/tcp
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/yamtrack/db:/yamtrack/db:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

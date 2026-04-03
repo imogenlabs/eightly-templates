@@ -1,0 +1,15 @@
+---
+services:
+  foundryvtt:
+    hostname: foundryvtt
+    container_name: foundryvtt
+    image: gitea.fithwum.tech/fithwum/foundry_vtt:alpine
+    restart: unless-stopped
+    environment:
+      - PGID=100
+      - PUID=99
+      - TZ=UTC
+    network_mode: host
+    volumes:
+      - /opt/appdata/foundryvtt/foundry/data:/foundry/data:rw
+      - /opt/appdata/FoundryVTT:/foundry/fvtt:rw

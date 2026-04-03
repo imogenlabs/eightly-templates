@@ -1,0 +1,28 @@
+---
+services:
+  sharry:
+    hostname: sharry
+    container_name: sharry
+    image: jlesage/sharry
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - USER_ID=99
+      - GROUP_ID=100
+      - UMASK=0000
+      - APP_NICENESS=0
+      - SHARRY_BASE_URL=http://localhost:9090
+      - SHARRY_BACKEND_AUTH_FIXED_USER=admin
+      - SHARRY_BACKEND_AUTH_FIXED_PASSWORD=changeme
+    ports:
+      - 7828:9090/tcp
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/sharry:/config:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

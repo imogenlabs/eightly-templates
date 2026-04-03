@@ -1,0 +1,19 @@
+---
+services:
+  py-stocks-api:
+    hostname: py-stocks-api
+    container_name: py-stocks-api
+    image: patrickstigler/py-stocks-api:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+    ports:
+      - 8000:8000/tcp
+    networks:
+      - proxy
+networks:
+  proxy:
+    driver: bridge
+    external: true

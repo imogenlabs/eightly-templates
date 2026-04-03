@@ -1,0 +1,24 @@
+---
+services:
+  storyteller:
+    hostname: storyteller
+    container_name: storyteller
+    image: registry.gitlab.com/storyteller-platform/storyteller:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - STORYTELLER_DATA_DIR=/data
+      - HSA_OVERRIDE_GFX_VERSION=10.3.0
+    ports:
+      - 8001:8001/tcp
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/storyteller:/data:rw
+      - /opt/appdata/storyteller/data/assets:/data/assets:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

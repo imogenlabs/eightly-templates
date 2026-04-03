@@ -1,0 +1,26 @@
+---
+services:
+  mineos-node:
+    hostname: mineos-node
+    container_name: mineos-node
+    image: hexparrot/mineos
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - USER_PASSWORD=mypass
+    ports:
+      - 25565-25575:25565-25575/tcp
+      - 8443:8443/tcp
+      - 8125:8120-8126/tcp
+      - 25565:25565/udp
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/minecraft/:/var/games/minecraft:rw
+      - /mnt/cache/minecraft:/mnt/data:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

@@ -1,0 +1,23 @@
+---
+services:
+  mainfrezzer-pelican-panel:
+    hostname: mainfrezzer-pelican-panel
+    container_name: mainfrezzer-pelican-panel
+    image: ghcr.io/mainfrezzer/pelican-panel:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - APP_URL=http://localhost
+    ports:
+      - 80:80/tcp
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/pelican-panel/pelican-data:/pelican-data:rw
+      - /opt/appdata/pelican-panel/pelican-log:/var/www/html/storage/logs:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

@@ -1,0 +1,23 @@
+---
+services:
+  questdb:
+    hostname: questdb
+    container_name: questdb
+    image: questdb/questdb
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+    ports:
+      - 8812:8812/tcp
+      - 9000:9000/tcp
+      - 9009:9009/tcp
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/questdb/var/lib/questdb:/var/lib/questdb:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

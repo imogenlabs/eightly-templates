@@ -1,0 +1,28 @@
+---
+services:
+  tdarr-node:
+    hostname: tdarr-node
+    container_name: tdarr-node
+    image: ghcr.io/haveagitgat/tdarr_node
+    restart: unless-stopped
+    environment:
+      - PGID=100
+      - PUID=99
+      - TZ=UTC
+      - serverIP=0.0.0.0
+      - serverPort=8266
+      - nodeIP=0.0.0.0
+      - nodeID=Node Name
+    ports:
+      - 8267:8267/tcp
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/tdarr/configs:/app/configs:rw
+      - /opt/appdata/tdarr/logs:/app/logs:rw
+      - /opt/appdata/tdarr-node/mnt/media:/mnt/media:rw
+      - /opt/appdata/tdarr-node/temp:/temp:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

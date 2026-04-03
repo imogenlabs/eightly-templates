@@ -1,0 +1,22 @@
+---
+services:
+  dns-server:
+    hostname: dns-server
+    container_name: dns-server
+    image: technitium/dns-server
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+    ports:
+      - 5380:5380/tcp
+      - 53:53/udp
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/technitium-dnsserver:/etc/dns/:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

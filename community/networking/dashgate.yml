@@ -1,0 +1,28 @@
+---
+services:
+  dashgate:
+    hostname: dashgate
+    container_name: dashgate
+    image: khak1s/dashgate:latest
+    restart: unless-stopped
+    environment:
+      - PGID=100
+      - PUID=99
+      - TZ=UTC
+      - PORT=1738
+      - AUTH_MODE=local|hybrid|authelia
+      - SESSION_DURATION_DAYS=7
+      - DOCKER_DISCOVERY=true
+      - TRAEFIK_DISCOVERY=false
+      - NPM_DISCOVERY=false
+    ports:
+      - 1738:1738/tcp
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/dashgate:/config:rw
+      - /var/run/docker.sock:/var/run/docker.sock:ro
+networks:
+  proxy:
+    driver: bridge
+    external: true

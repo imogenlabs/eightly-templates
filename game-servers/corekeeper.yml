@@ -1,0 +1,20 @@
+---
+services:
+  corekeeper:
+    hostname: corekeeper
+    container_name: corekeeper
+    image: ghcr.io/ich777/steamcmd:corekeeper
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/corekeeper/serverdata/steamcmd:/serverdata/steamcmd:rw
+      - /opt/appdata/corekeeper/serverdata/serverfiles:/serverdata/serverfiles:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

@@ -1,0 +1,37 @@
+---
+services:
+  valhalla:
+    hostname: valhalla
+    container_name: valhalla
+    image: ghcr.io/valhalla/valhalla:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - tile_urls=https://download.geofabrik.de/europe/andorra-latest.osm.pbf
+      - use_tiles_ignore_pbf=False|True
+      - build_tar=True|Force|False
+      - force_rebuild=False|True
+      - build_elevation=False|True|Force
+      - build_admins=False|True|Force
+      - build_time_zones=False|True|Force
+      - build_transit=False|True|Force
+      - tileset_name=valhalla_tiles
+      - traffic_name=traffic.tar
+      - update_existing_config=True|False
+      - use_default_speeds_config=False|True
+      - default_speeds_config_url=https://raw.githubusercontent.com/OpenStreetMapSpeeds/schema/master/default_speeds.json
+      - serve_tiles=True|False
+      - server_threads=2
+    ports:
+      - 8002:8002/tcp
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/valhalla/custom_files:/custom_files:rw
+      - /opt/appdata/valhalla/gtfs_feeds:/gtfs_feeds:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

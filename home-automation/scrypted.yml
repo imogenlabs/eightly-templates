@@ -1,0 +1,14 @@
+---
+services:
+  scrypted:
+    hostname: scrypted
+    container_name: scrypted
+    image: ghcr.io/koush/scrypted
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+    network_mode: host
+    volumes:
+      - /opt/appdata/scrypted/server/volume:/server/volume:rw

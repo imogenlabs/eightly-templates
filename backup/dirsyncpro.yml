@@ -1,0 +1,23 @@
+---
+services:
+  dirsyncpro:
+    hostname: dirsyncpro
+    container_name: dirsyncpro
+    image: ghcr.io/ich777/dirsyncpro
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - CRYFS_BLOCKSIZE=32768
+    ports:
+      - 8080:8080/tcp
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/dirsyncpro/dirsyncpro:/dirsyncpro:rw
+      - /opt/appdata/dirsyncpro/mnt/sourcefiles:/mnt/sourcefiles:ro
+networks:
+  proxy:
+    driver: bridge
+    external: true

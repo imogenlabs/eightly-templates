@@ -3,36 +3,22 @@ services:
   ghost:
     hostname: ghost
     container_name: ghost
-    image: bitnami/ghost
+    image: ghost:latest
     restart: unless-stopped
     environment:
       - PGID=1000
       - PUID=1000
       - TZ=UTC
-      - GHOST_HOST=localhost
-      - GHOST_EMAIL=user@example.com
-      - BLOG_TITLE=User's Blog
-      - MARIADB_HOST=192.168.1.100
-      - MARIADB_PORT_NUMBER=3306
-      - GHOST_DATABASE_NAME=ghost
-      - GHOST_DATABASE_USER=ghost
-      - ALLOW_EMPTY_PASSWORD=no
-      - SMTP_HOST=smtp.gmail.com
-      - SMTP_PORT=587
-      - SMTP_USER=your_email@gmail.com
-      - SMTP_PASSWORD=password
-      - SMTP_FROM_ADDRESS=you@domain.com
-      - SMTP_SERVICE=GMail
-      - SMTP_SECURE_CONNECTION=true
-      - GHOST_PROTOCOL=http
-      - GHOST_USERNAME=user
-      - GHOST_PASSWORD=bitnami123
+      - url=http://localhost:2368
+      - database__connection__port=3306
+      - NODE_ENV=production|development
+      - database__client=mysql
     ports:
       - 2368:2368/tcp
     networks:
       - proxy
     volumes:
-      - /opt/appdata/ghost:/bitnami:rw
+      - /opt/appdata/ghost/content:/var/lib/ghost/content:rw
 networks:
   proxy:
     driver: bridge

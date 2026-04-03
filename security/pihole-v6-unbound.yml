@@ -1,0 +1,34 @@
+---
+services:
+  pihole-v6-unbound:
+    hostname: pihole-v6-unbound
+    container_name: pihole-v6-unbound
+    image: mpgirro/docker-pihole-unbound
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - FTLCONF_webserver_interface_theme=default-auto
+      - FTLCONF_dns_upstreams=127.0.0.1#5335
+      - FTLCONF_dns_listeningMode=single
+      - FTLCONF_misc_etc_dnsmasq_d=false
+      - FTLCONF_dns_revServers=false
+    ports:
+      - 80:80/tcp
+      - 443:443/tcp
+      - 53:53/tcp
+      - 53:53/udp
+      - 5335:5335/tcp
+      - 67:67/udp
+      - 123:123/udp
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/pihole-unbound:/config:rw
+      - /opt/appdata/pihole-unbound/etc_pihole-unbound:/etc/pihole:rw
+      - /opt/appdata/pihole-unbound/etc_pihole_dnsmasq-unbound:/etc/dnsmasq.d:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

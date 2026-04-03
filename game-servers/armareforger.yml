@@ -1,0 +1,24 @@
+---
+services:
+  armareforger:
+    hostname: armareforger
+    container_name: armareforger
+    image: jcoker85/armareforger
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+    ports:
+      - 2001:2001/udp
+      - 19999:19999/udp
+      - 17777:17777/udp
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/armareforger/serverdata/steamcmd:/serverdata/steamcmd:rw
+      - /opt/appdata/armareforger/serverdata/serverfiles:/serverdata/serverfiles:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

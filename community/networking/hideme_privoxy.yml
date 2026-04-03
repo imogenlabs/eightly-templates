@@ -1,0 +1,19 @@
+---
+services:
+  hideme-privoxy:
+    hostname: hideme-privoxy
+    container_name: hideme-privoxy
+    image: alturismo/wg_hideme_privoxy
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/hideme-privoxy/config:/config:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

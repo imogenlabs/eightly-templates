@@ -1,0 +1,23 @@
+---
+services:
+  warp:
+    hostname: warp
+    container_name: warp
+    image: caomingjun/warp
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - WARP_SLEEP=2
+      - GOST_ARGS=-L :1080
+    ports:
+      - 1080:1080/tcp
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/warp/:/var/lib/cloudflare-warp:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

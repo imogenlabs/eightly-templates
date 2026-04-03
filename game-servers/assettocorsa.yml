@@ -1,0 +1,26 @@
+---
+services:
+  assettocorsa:
+    hostname: assettocorsa
+    container_name: assettocorsa
+    image: ghcr.io/ich777/steamcmd:assettocorsa
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+    ports:
+      - 9600:9600/tcp
+      - 9600:9600/udp
+      - 8081:8081/tcp
+      - 50041:50041/tcp
+      - 8772:8772/tcp
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/assettocorsa/serverdata/steamcmd:/serverdata/steamcmd:rw
+      - /opt/appdata/assettocorsa/serverdata/serverfiles:/serverdata/serverfiles:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

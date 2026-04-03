@@ -1,0 +1,23 @@
+---
+services:
+  xbackbone:
+    hostname: xbackbone
+    container_name: xbackbone
+    image: lscr.io/linuxserver/xbackbone
+    restart: unless-stopped
+    environment:
+      - PGID=100
+      - PUID=99
+      - TZ=UTC
+      - UMASK=022
+    ports:
+      - 80:80/tcp
+      - 443:443/tcp
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/xbackbone/config:/config:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

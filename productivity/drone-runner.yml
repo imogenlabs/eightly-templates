@@ -1,0 +1,21 @@
+---
+services:
+  drone-runner:
+    hostname: drone-runner
+    container_name: drone-runner
+    image: drone/drone-runner-docker
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - DRONE_RPC_HOST=drone.example.com
+      - DRONE_RPC_PROTO=https
+    ports:
+      - 3000:3000/tcp
+    networks:
+      - proxy
+networks:
+  proxy:
+    driver: bridge
+    external: true

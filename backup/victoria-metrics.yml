@@ -1,0 +1,23 @@
+---
+services:
+  victoria-metrics:
+    hostname: victoria-metrics
+    container_name: victoria-metrics
+    image: victoriametrics/victoria-metrics:v1.118.0
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - retentionPeriod=99y
+      - promscrape_config_strictParse=false
+    ports:
+      - 8428:8428/tcp
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/victoria-metrics:/victoria-metrics-data:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

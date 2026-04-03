@@ -1,0 +1,22 @@
+---
+services:
+  stayintarkov:
+    hostname: stayintarkov
+    container_name: stayintarkov
+    image: stayintarkov/stayintarkov:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+    ports:
+      - 6969:6969/tcp
+      - 6970:6970/tcp
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/stayintarkov/opt/server:/opt/server:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

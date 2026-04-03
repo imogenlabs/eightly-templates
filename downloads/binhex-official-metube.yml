@@ -1,0 +1,43 @@
+---
+services:
+  binhex-official-metube:
+    hostname: binhex-official-metube
+    container_name: binhex-official-metube
+    image: ghcr.io/alexta69/metube
+    restart: unless-stopped
+    environment:
+      - PGID=100
+      - PUID=99
+      - TZ=UTC
+      - CUSTOM_DIRS=true|false
+      - DOWNLOAD_MODE=sequential|concurrent|limited
+      - MAX_CONCURRENT_DOWNLOADS=3
+      - DOWNLOAD_DIR=/downloads
+      - DEFAULT_THEME=auto|light|dark
+      - DOWNLOAD_DIRS_INDEXABLE=true|false
+      - CREATE_CUSTOM_DIRS=true|false
+      - STATE_DIR=/config/.metube
+      - TEMP_DIR=/downloads
+      - DELETE_FILE_ON_TRASHCAN=true|false
+      - URL_PREFIX=/
+      - HTTPS=false|true
+      - OUTPUT_TEMPLATE=%(title)s.%(ext)s
+      - OUTPUT_TEMPLATE_CHAPTER=%(title)s - %(section_number)s %(section_title)s.%(ext)s
+      - OUTPUT_TEMPLATE_PLAYLIST=%(playlist_title)s/%(title)s.%(ext)s
+      - DEFAULT_OPTION_PLAYLIST_STRICT_MODE=true|false
+      - DEFAULT_OPTION_PLAYLIST_ITEM_LIMIT=0
+      - YTDL_OPTIONS={}
+      - LOGLEVEL=DEBUG|INFO|WARNING|ERROR|CRITICAL|NONE
+      - ENABLE_ACCESSLOG=true|false
+      - UMASK=022
+    ports:
+      - 8333:8081/tcp
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/binhex-official-metube/downloads:/downloads:rw
+      - /opt/appdata/metube:/config:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

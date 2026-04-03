@@ -1,0 +1,24 @@
+---
+services:
+  stoneblock3:
+    hostname: stoneblock3
+    container_name: stoneblock3
+    image: goobaroo/stoneblock3:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - EULA=false
+      - JVM_OPTS=-Xms4096m -Xmx6144m
+      - LEVEL=world
+    ports:
+      - 25565:25565/tcp
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/stoneblock3/:/data:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

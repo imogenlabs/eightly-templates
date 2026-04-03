@@ -1,0 +1,21 @@
+---
+services:
+  owi2plex:
+    hostname: owi2plex
+    container_name: owi2plex
+    image: alturismo/owi2plex
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/owi2plex/config:/config:rw
+      - /opt/appdata/owi2plex/owi2plex:/owi2plex:rw
+      - /opt/appdata/owi2plex/TVH:/TVH:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

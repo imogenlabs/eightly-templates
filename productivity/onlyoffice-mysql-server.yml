@@ -1,0 +1,26 @@
+---
+services:
+  onlyoffice-mysql-server:
+    hostname: onlyoffice-mysql-server
+    container_name: onlyoffice-mysql-server
+    image: xternet/onlyoffice-mysql-5.7
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - MYSQL_ROOT_PASSWORD=my-secret-pw
+      - MYSQL_DATABASE=onlyoffice
+    ports:
+      - 3306:3306/tcp
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/onlyoffice/mysql/conf.d:/etc/mysql/conf.d:rw
+      - /opt/appdata/onlyoffice/mysql/data:/var/lib/mysql:rw
+      - /opt/appdata/onlyoffice/mysql/initdb:/docker-entrypoint-initdb.d:rw
+      - /opt/appdata/onlyoffice/mysql/logs:/var/log/mysql:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

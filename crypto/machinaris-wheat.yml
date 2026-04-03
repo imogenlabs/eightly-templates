@@ -1,0 +1,30 @@
+---
+services:
+  machinaris-wheat:
+    hostname: machinaris-wheat
+    container_name: machinaris-wheat
+    image: ghcr.io/guydavis/machinaris-wheat
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - plots_dir=/plots1
+      - mode=fullnode
+      - blockchains=wheat
+      - blockchain_db_download=false
+    ports:
+      - 8952:8952/tcp
+      - 21333:21333/tcp
+      - 21447:21447/tcp
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/machinaris-wheat:/root/.chia:rw
+      - /opt/appdata/machinaris/mnemonic.txt:/root/.chia/mnemonic.txt:ro
+      - /opt/appdata/machinaris-wheat/plots1:/plots1:rw
+      - /opt/appdata/machinaris-wheat/plotting:/plotting:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

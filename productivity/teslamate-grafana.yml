@@ -1,0 +1,23 @@
+---
+services:
+  teslamate-grafana:
+    hostname: teslamate-grafana
+    container_name: teslamate-grafana
+    image: teslamate/grafana
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - DATABASE_USER=teslamate
+      - DATABASE_NAME=teslamate
+    ports:
+      - 3333:3000/tcp
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/teslamate/grafana/:/var/lib/grafana/:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

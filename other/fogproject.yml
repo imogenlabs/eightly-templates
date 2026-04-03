@@ -1,0 +1,16 @@
+---
+services:
+  fogproject:
+    hostname: fogproject
+    container_name: fogproject
+    image: mudislander/fogproject
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+    network_mode: host
+    volumes:
+      - /opt/appdata/fogproject/var/lib/mysql:/var/lib/mysql:rw
+      - /opt/appdata/fogproject/images:/images:rw
+    privileged: true

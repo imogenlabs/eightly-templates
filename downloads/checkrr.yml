@@ -1,0 +1,22 @@
+---
+services:
+  checkrr:
+    hostname: checkrr
+    container_name: checkrr
+    image: aetaric/checkrr:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+    ports:
+      - 8585:8585/tcp
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/checkrr/config/:/etc/checkrr/:rw
+      - /mnt/data/media/:/media/:ro
+networks:
+  proxy:
+    driver: bridge
+    external: true

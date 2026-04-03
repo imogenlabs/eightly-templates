@@ -1,0 +1,25 @@
+---
+services:
+  koboldcpp:
+    hostname: koboldcpp
+    container_name: koboldcpp
+    image: koboldai/koboldcpp
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - KCPP_DONT_TUNNEL=true
+      - KCPP_ARGS=--model https://huggingface.co/concedo/KobbleTinyV2-1.1B-GGUF/resolve/main/KobbleTiny-Q4_K.gguf
+      - KCPP_DONT_UPDATE=false
+      - KCPP_DONT_REMOVE_MODELS=true
+    ports:
+      - 5002:5001/tcp
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/koboldcpp/workspace:/workspace:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

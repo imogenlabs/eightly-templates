@@ -1,0 +1,20 @@
+---
+services:
+  dependency-track-frontend:
+    hostname: dependency-track-frontend
+    container_name: dependency-track-frontend
+    image: dependencytrack/frontend
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - API_BASE_URL=http://192.168.1.10:8081
+    ports:
+      - 8080:8080/tcp
+    networks:
+      - proxy
+networks:
+  proxy:
+    driver: bridge
+    external: true

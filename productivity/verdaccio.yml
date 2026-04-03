@@ -1,0 +1,21 @@
+---
+services:
+  verdaccio:
+    hostname: verdaccio
+    container_name: verdaccio
+    image: verdaccio/verdaccio
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+    ports:
+      - 4873:4873/tcp
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/verdaccio/verdaccio/conf:/verdaccio/conf:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

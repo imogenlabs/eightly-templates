@@ -1,0 +1,22 @@
+---
+services:
+  borgserver:
+    hostname: borgserver
+    container_name: borgserver
+    image: nold360/borgserver:latest
+    restart: unless-stopped
+    environment:
+      - PGID=100
+      - PUID=99
+      - TZ=UTC
+    ports:
+      - 22:22/tcp
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/borgserver/sshkeys:/sshkeys:rw
+      - /opt/appdata/borgserver/backup:/backup:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

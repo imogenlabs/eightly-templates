@@ -1,0 +1,21 @@
+---
+services:
+  llama-cpp:
+    hostname: llama-cpp
+    container_name: llama-cpp
+    image: ghcr.io/ggml-org/llama.cpp:full
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+    ports:
+      - 8000:8000/tcp
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/llama_cpp/model:/models:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

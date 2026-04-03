@@ -1,0 +1,26 @@
+---
+services:
+  blinko:
+    hostname: blinko
+    container_name: blinko
+    image: blinkospace/blinko:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - NODE_ENV=production
+      - NEXTAUTH_URL=http://localhost:1111
+      - NEXT_PUBLIC_BASE_URL=http://localhost:1111
+      - NEXTAUTH_SECRET=my_ultra_secure_nextauth_secret
+      - DATABASE_URL=postgresql://postgres:mysecretpassword@blinko-postgres:5432/postgres
+    ports:
+      - 1111:1111/tcp
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/Blinko:/app/.blinko:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

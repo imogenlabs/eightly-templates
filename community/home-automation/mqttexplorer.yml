@@ -1,0 +1,24 @@
+---
+services:
+  mqttexplorer:
+    hostname: mqttexplorer
+    container_name: mqttexplorer
+    image: smeagolworms4/mqtt-explorer
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+    ports:
+      - 4000:4000/tcp
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/mqtt-explorer:/mqtt-explorer/config:rw
+      - /opt/appdata/mqttexplorerSSL_KEY_PATH:SSL_KEY_PATH:rw
+      - /opt/appdata/mqttexplorerSSL_CERT_PATH:SSL_CERT_PATH:rw
+      - /opt/appdata/mqttexplorerINITIAL_CONFIG:INITIAL_CONFIG:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

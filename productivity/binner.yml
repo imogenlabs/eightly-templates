@@ -1,0 +1,22 @@
+---
+services:
+  binner:
+    hostname: binner
+    container_name: binner
+    image: devzwf/binner:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+    ports:
+      - 8090:8090/tcp
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/binner/app/db:/app/db:rw
+      - /opt/appdata/binner/app/logs:/app/logs:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

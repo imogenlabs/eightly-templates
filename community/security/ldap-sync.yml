@@ -1,0 +1,22 @@
+---
+services:
+  ldap-sync:
+    hostname: ldap-sync
+    container_name: ldap-sync
+    image: modomofn/ldap-sync:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - DATABASE_URL=postgres://POSTGRES_USER:POSTGRES_PASSWORD@POSTGRES_IP:5432/auth
+      - LDAP_HOST=ldap://IP:PORT
+      - LDAP_ADMIN_DN=cn=admin,dc=authportal,dc=local
+      - BASE_DN=ou=users,dc=authportal,dc=local
+      - LDAP_STARTTLS=false|true
+    networks:
+      - proxy
+networks:
+  proxy:
+    driver: bridge
+    external: true

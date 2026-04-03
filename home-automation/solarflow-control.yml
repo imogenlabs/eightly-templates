@@ -1,0 +1,19 @@
+---
+services:
+  solarflow-control:
+    hostname: solarflow-control
+    container_name: solarflow-control
+    image: rbrandstaedter/solarflow-control
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/solarflow-control/solarflow/config.ini:/solarflow/config.ini:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

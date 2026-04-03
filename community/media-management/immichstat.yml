@@ -1,0 +1,20 @@
+---
+services:
+  immichstat:
+    hostname: immichstat
+    container_name: immichstat
+    image: friendlyfriend/immichstat:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - IMMICH_URL=https://immich.example.com/api
+    ports:
+      - 8675:3000/tcp
+    networks:
+      - proxy
+networks:
+  proxy:
+    driver: bridge
+    external: true

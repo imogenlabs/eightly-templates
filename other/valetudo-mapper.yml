@@ -1,0 +1,19 @@
+---
+services:
+  valetudo-mapper:
+    hostname: valetudo-mapper
+    container_name: valetudo-mapper
+    image: rand256/valetudo-mapper
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/valetudo-mapper/config.json:/app/config.json:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

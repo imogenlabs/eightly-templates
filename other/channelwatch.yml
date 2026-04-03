@@ -1,0 +1,14 @@
+---
+services:
+  channelwatch:
+    hostname: channelwatch
+    container_name: channelwatch
+    image: coderluii/channelwatch:latest
+    restart: unless-stopped
+    environment:
+      - PGID=100
+      - PUID=99
+      - TZ=America/New_York
+    network_mode: host
+    volumes:
+      - /opt/appdata/channelwatch:/config:rw

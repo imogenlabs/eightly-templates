@@ -1,0 +1,19 @@
+---
+services:
+  fluidd:
+    hostname: fluidd
+    container_name: fluidd
+    image: ghcr.io/fluidd-core/fluidd
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+    ports:
+      - 80:80/tcp
+    networks:
+      - proxy
+networks:
+  proxy:
+    driver: bridge
+    external: true

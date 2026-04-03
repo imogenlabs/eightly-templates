@@ -1,0 +1,23 @@
+---
+services:
+  pricecious:
+    hostname: pricecious
+    container_name: pricecious
+    image: ghcr.io/ds-sebastian/pricecious:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - LOG_LEVEL=INFO
+      - SQL_ECHO=false
+    ports:
+      - 8000:8000/tcp
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/pricecious/screenshots:/app/screenshots:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

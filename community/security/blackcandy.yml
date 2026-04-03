@@ -1,0 +1,23 @@
+---
+services:
+  blackcandy:
+    hostname: blackcandy
+    container_name: blackcandy
+    image: ghcr.io/blackcandy-org/blackcandy:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - MEDIA_PATH=/media_data
+    ports:
+      - 3000:3000/tcp
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/blackcandy/media_data:/media_data:ro
+      - /mnt/cache/appdata/blackcandy:/app/storage:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

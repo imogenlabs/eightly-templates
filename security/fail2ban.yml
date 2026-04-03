@@ -1,0 +1,21 @@
+---
+services:
+  fail2ban:
+    hostname: fail2ban
+    container_name: fail2ban
+    image: crazymax/fail2ban:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/fail2ban/var/log:/var/log:rw
+      - /opt/appdata/fail2ban/data:/data:rw
+    privileged: true
+networks:
+  proxy:
+    driver: bridge
+    external: true

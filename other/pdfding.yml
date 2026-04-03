@@ -1,0 +1,47 @@
+---
+services:
+  pdfding:
+    hostname: pdfding
+    container_name: pdfding
+    image: mrmn/pdfding:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - DEFAULT_THEME=dark|light
+      - DEFAULT_THEME_COLOR=green|blue|red|pink|orange|gray
+      - HOST_NAME=127.0.0.1
+      - ACCOUNT_EMAIL_VERIFICATION=TRUE|FALSE
+      - DISABLE_USER_SIGNUPS=FALSE|TRUE
+      - DATABASE_TYPE=SQLITE|POSTGRES
+      - POSTGRES_PORT=5432
+      - OIDC_ENABLE=FALSE|TRUE
+      - OIDC_ONLY=FALSE|TRUE
+      - EMAIL_BACKEND=CONSOLE|SMTP
+      - SMTP_PORT=25
+      - SMTP_USE_TLS=FALSE|TRUE
+      - SMTP_USE_SSL=FALSE|TRUE
+      - CONSUME_ENABLE=FALSE|TRUE
+      - CONSUME_SKIP_EXISTING=TRUE|FALSE
+      - BACKUP_ENABLE=FALSE|TRUE
+      - BACKUP_SCHEDULE=0 0 * * *
+      - BACKUP_SECURE=FALSE|TRUE
+      - BACKUP_ENCRYPTION_ENABLE=FALSE|TRUE
+      - LOG_LEVEL=ERROR|WARN|INFO|DEBUG
+      - CSRF_COOKIE_SECURE=TRUE|FALSE
+      - SESSION_COOKIE_SECURE=TRUE|FALSE
+      - SECURE_SSL_REDIRECT=FALSE|TRUE
+      - ACCOUNT_DEFAULT_HTTP_PROTOCOL=https|http
+      - HOST_PORT=8000
+    ports:
+      - 8000:8000/tcp
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/pdfding/home/nonroot/pdfding/media:/home/nonroot/pdfding/media:rw
+      - /opt/appdata/pdfding/db:/home/nonroot/pdfding/db:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

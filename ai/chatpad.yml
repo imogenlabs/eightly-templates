@@ -1,0 +1,19 @@
+---
+services:
+  chatpad:
+    hostname: chatpad
+    container_name: chatpad
+    image: ghcr.io/deiucanta/chatpad:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+    ports:
+      - 1234:80/tcp
+    networks:
+      - proxy
+networks:
+  proxy:
+    driver: bridge
+    external: true

@@ -1,0 +1,20 @@
+---
+services:
+  zerotier:
+    hostname: zerotier
+    container_name: zerotier
+    image: spikhalskiy/zerotier
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/zerotier/zerotier-one:/var/lib/zerotier-one:rw
+    privileged: true
+networks:
+  proxy:
+    driver: bridge
+    external: true

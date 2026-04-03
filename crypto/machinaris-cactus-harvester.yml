@@ -1,0 +1,26 @@
+---
+services:
+  machinaris-cactus-harvester:
+    hostname: machinaris-cactus-harvester
+    container_name: machinaris-cactus-harvester
+    image: ghcr.io/guydavis/machinaris-cactus
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - plots_dir=/plots1
+      - farmer_port=11447
+      - mode=harvester
+      - blockchains=cactus
+    ports:
+      - 8936:8936/tcp
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/machinaris-cactus:/root/.chia:rw
+      - /opt/appdata/machinaris-cactus-harvester/plots1:/plots1:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

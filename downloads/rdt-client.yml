@@ -1,0 +1,23 @@
+---
+services:
+  rdt-client:
+    hostname: rdt-client
+    container_name: rdt-client
+    image: rogerfar/rdtclient:latest
+    restart: unless-stopped
+    environment:
+      - PGID=100
+      - PUID=99
+      - TZ=UTC
+      - UMASK=022
+    ports:
+      - 6500:6500/tcp
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/rdt-client/db:/data/db:rw
+      - /mnt/user:/data/downloads:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

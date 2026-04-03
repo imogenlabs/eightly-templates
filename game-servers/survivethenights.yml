@@ -1,0 +1,22 @@
+---
+services:
+  survivethenights:
+    hostname: survivethenights
+    container_name: survivethenights
+    image: ghcr.io/ich777/steamcmd:stn
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+    ports:
+      - 7950-7951:7950-7951/udp
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/survivethenights/serverdata/steamcmd:/serverdata/steamcmd:rw
+      - /opt/appdata/survivethenights/serverdata/serverfiles:/serverdata/serverfiles:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

@@ -1,0 +1,22 @@
+---
+services:
+  znc:
+    hostname: znc
+    container_name: znc
+    image: lscr.io/linuxserver/znc
+    restart: unless-stopped
+    environment:
+      - PGID=100
+      - PUID=99
+      - TZ=UTC
+      - UMASK=022
+    ports:
+      - 6501:6501/tcp
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/znc/config:/config:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

@@ -1,0 +1,26 @@
+---
+services:
+  lldap:
+    hostname: lldap
+    container_name: lldap
+    image: nitnelave/lldap
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - UID=1000
+      - GID=1000
+      - LLDAP_LDAP_USER_PASS=password
+      - LLDAP_LDAP_BASE_DN=dc=example,dc=com
+    ports:
+      - 17170:17170/tcp
+      - 3890:3890/tcp
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/lldap/:/data:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

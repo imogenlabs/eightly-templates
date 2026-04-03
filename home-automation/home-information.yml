@@ -1,0 +1,33 @@
+---
+services:
+  home-information:
+    hostname: home-information
+    container_name: home-information
+    image: ghcr.io/cassandra/home-information:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - DJANGO_SUPERUSER_EMAIL=admin@example.com
+      - DJANGO_SETTINGS_MODULE=hi.settings.local
+      - HI_DB_PATH=/data/database
+      - HI_MEDIA_PATH=/data/media
+      - HI_SUPPRESS_AUTHENTICATION=true|false
+      - HI_REDIS_HOST=127.0.0.1
+      - HI_REDIS_PORT=6379
+      - HI_EMAIL_PORT=587
+      - HI_EMAIL_USE_TLS=false
+      - HI_EMAIL_USE_SSL=false
+    ports:
+      - 9411:8000/tcp
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/home-information/database:/data/database:rw
+      - /opt/appdata/home-information/media:/data/media:rw
+      - /opt/appdata/home-information/env:/env:ro
+networks:
+  proxy:
+    driver: bridge
+    external: true

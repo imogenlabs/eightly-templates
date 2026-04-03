@@ -1,0 +1,27 @@
+---
+services:
+  unmanic:
+    hostname: unmanic
+    container_name: unmanic
+    image: josh5/unmanic:latest
+    restart: unless-stopped
+    environment:
+      - PGID=100
+      - PUID=99
+      - TZ=UTC
+      - NVIDIA_VISIBLE_DEVICES=all
+    ports:
+      - 8888:8888/tcp
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/unmanic:/config:rw
+      - /opt/appdata/unmanic/tmp/unmanic:/tmp/unmanic:rw
+      - /opt/appdata/unmanic/library/movies:/library/movies:rw
+      - /opt/appdata/unmanic/library/tv:/library/tv:rw
+      - /opt/appdata/unmanic/library/music:/library/music:rw
+      - /opt/appdata/unmanic/library/pictures:/library/pictures:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

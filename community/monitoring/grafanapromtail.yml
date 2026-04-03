@@ -1,0 +1,22 @@
+---
+services:
+  grafanapromtail:
+    hostname: grafanapromtail
+    container_name: grafanapromtail
+    image: grafana/promtail
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+    ports:
+      - 9080:9080/tcp
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/grafanapromtail/etc/promtail:/etc/promtail:rw
+      - /opt/appdata/grafanapromtail/positions:/positions:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

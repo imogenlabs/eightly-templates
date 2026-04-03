@@ -1,0 +1,23 @@
+---
+services:
+  quickdrop:
+    hostname: quickdrop
+    container_name: quickdrop
+    image: roastslav/quickdrop
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+    ports:
+      - 8080:8080/tcp
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/quickdrop/app/db:/app/db:rw
+      - /opt/appdata/quickdrop/app/log:/app/log:rw
+      - /opt/appdata/quickdrop/files:/files:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

@@ -1,0 +1,21 @@
+---
+services:
+  filestash:
+    hostname: filestash
+    container_name: filestash
+    image: machines/filestash:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+    ports:
+      - 8334:8334/tcp
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/filestash/app/data/state/:/app/data/state/:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

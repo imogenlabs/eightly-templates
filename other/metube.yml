@@ -1,0 +1,38 @@
+---
+services:
+  metube:
+    hostname: metube
+    container_name: metube
+    image: ghcr.io/alexta69/metube:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - DEFAULT_THEME=auto|light|dark
+      - OUTPUT_TEMPLATE=%(title)s.%(ext)s
+      - OUTPUT_TEMPLATE_CHAPTERS=%(title)s - %(section_number)s %(section_title)s.%(ext)s
+      - OUTPUT_TEMPLATE_PLAYLIST=%(playlist_title)s/%(title)s.%(ext)s
+      - DOWNLOAD_DIR=/downloads
+      - AUDIO_DOWNLOAD_DIR=/downloads
+      - DOWNLOAD_DIRS_INDEXABLE=false|true
+      - CUSTOM_DIRS=true|false
+      - CREATE_CUSTOM_DIRS=true|false
+      - STATE_DIR=/downloads/.metube
+      - TEMP_DIR=/downloads
+      - DELETE_FILE_ON_TRASHCAN=false|true
+      - URL_PREFIX=/
+      - HTTPS=false|true
+      - DEFAULT_OPTION_PLAYLIST_STRICT_MODE=false|true
+      - DEFAULT_OPTION_PLAYLIST_ITEM_LIMIT=0
+      - YTDL_OPTIONS={}
+    ports:
+      - 8081:8081/tcp
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/metube/downloads:/downloads:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

@@ -1,0 +1,23 @@
+---
+services:
+  m-i-m-o-s-a:
+    hostname: m-i-m-o-s-a
+    container_name: m-i-m-o-s-a
+    image: devzwf/mimosa:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+    ports:
+      - 5000:5000/tcp
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/m-i-m-o-s-a/app/db:/app/db:rw
+      - /opt/appdata/m-i-m-o-s-a/app/logs:/app/logs:rw
+      - /opt/appdata/m-i-m-o-s-a/app/images:/app/images:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

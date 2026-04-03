@@ -1,0 +1,23 @@
+---
+services:
+  mafl:
+    hostname: mafl
+    container_name: mafl
+    image: ghcr.io/hywax/mafl
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+    ports:
+      - 3000:3000/tcp
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/mafl/config.yaml:/app/data/config.yml:ro
+      - /opt/appdata/mafl/favicons:/app/public/favicons:rw
+      - /opt/appdata/mafl/icons:/app/public/icons:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

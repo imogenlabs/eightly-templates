@@ -1,0 +1,26 @@
+---
+services:
+  machinaris-petroleum-harvester:
+    hostname: machinaris-petroleum-harvester
+    container_name: machinaris-petroleum-harvester
+    image: ghcr.io/guydavis/machinaris-petroleum
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - plots_dir=/plots1
+      - farmer_port=33347
+      - mode=harvester
+      - blockchains=petroleum
+    ports:
+      - 8943:8943/tcp
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/machinaris-petroleum:/root/.chia:rw
+      - /opt/appdata/machinaris-petroleum-harvester/plots1:/plots1:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

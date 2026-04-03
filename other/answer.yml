@@ -1,0 +1,21 @@
+---
+services:
+  answer:
+    hostname: answer
+    container_name: answer
+    image: answerdev/answer
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+    ports:
+      - 80:80/tcp
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/answer/data:/data:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

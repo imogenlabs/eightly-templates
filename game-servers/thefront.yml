@@ -1,0 +1,22 @@
+---
+services:
+  thefront:
+    hostname: thefront
+    container_name: thefront
+    image: ghcr.io/ich777/steamcmd:thefront
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+    ports:
+      - 15636-15638:15636-15638/udp
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/thefront/serverdata/steamcmd:/serverdata/steamcmd:rw
+      - /opt/appdata/thefront/serverdata/serverfiles:/serverdata/serverfiles:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

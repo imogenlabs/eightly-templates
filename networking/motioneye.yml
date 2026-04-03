@@ -1,0 +1,22 @@
+---
+services:
+  motioneye:
+    hostname: motioneye
+    container_name: motioneye
+    image: malvarez00/docker-motioneye
+    restart: unless-stopped
+    environment:
+      - PGID=100
+      - PUID=99
+      - TZ=UTC
+    ports:
+      - 8765:8765/tcp
+    networks:
+      - proxy
+    volumes:
+      - /mnt/cache/appdata/MotionEye/config:/etc/motioneye:rw
+      - /opt/appdata/MotionEye/media:/var/lib/motioneye:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

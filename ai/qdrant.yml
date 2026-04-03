@@ -1,0 +1,21 @@
+---
+services:
+  qdrant:
+    hostname: qdrant
+    container_name: qdrant
+    image: qdrant/qdrant
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+    ports:
+      - 6333:6333/tcp
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/qdrant/qdrant/storage:/qdrant/storage:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

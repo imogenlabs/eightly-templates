@@ -1,0 +1,19 @@
+---
+services:
+  welle-io-cli:
+    hostname: welle-io-cli
+    container_name: welle-io-cli
+    image: freakern/welle.io
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+    ports:
+      - 8000:8000/tcp
+    networks:
+      - proxy
+networks:
+  proxy:
+    driver: bridge
+    external: true

@@ -1,0 +1,26 @@
+---
+services:
+  zoraxy:
+    hostname: zoraxy
+    container_name: zoraxy
+    image: zoraxydocker/zoraxy
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+    ports:
+      - 80:80/tcp
+      - 80:80/udp
+      - 443:443/tcp
+      - 443:443/udp
+      - 8000:8000/tcp
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/zoraxy/opt/zoraxy/config:/opt/zoraxy/config:rw
+      - /opt/appdata/zoraxy/var/run/docker.sock:/var/run/docker.sock:ro
+networks:
+  proxy:
+    driver: bridge
+    external: true

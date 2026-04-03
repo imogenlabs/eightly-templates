@@ -1,0 +1,22 @@
+---
+services:
+  pingvin-share:
+    hostname: pingvin-share
+    container_name: pingvin-share
+    image: stonith404/pingvin-share
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+    ports:
+      - 3000:3000/tcp
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/pingvin-share/opt/app/backend/data:/opt/app/backend/data:rw
+      - /opt/appdata/pingvin-share/opt/app/backend/data/uploads:/opt/app/backend/data/uploads:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

@@ -1,0 +1,23 @@
+---
+services:
+  reubah:
+    hostname: reubah
+    container_name: reubah
+    image: ghcr.io/dendianugerah/reubah:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - PORT=8081
+    ports:
+      - 8081:8081/tcp
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/reubah/tmp:/app/tmp:rw
+      - /opt/appdata/reubah/doc_tmp:/tmp:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

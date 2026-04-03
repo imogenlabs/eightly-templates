@@ -1,0 +1,21 @@
+---
+services:
+  microwakeword-trainer-nvidia:
+    hostname: microwakeword-trainer-nvidia
+    container_name: microwakeword-trainer-nvidia
+    image: ghcr.io/tatertotterson/microwakeword:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+    ports:
+      - 8888:8888/tcp
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/mww/data:/data:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

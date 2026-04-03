@@ -1,0 +1,27 @@
+---
+services:
+  fastapi-dls:
+    hostname: fastapi-dls
+    container_name: fastapi-dls
+    image: collinwebdesigns/fastapi-dls:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - DSL_PORT=4443
+      - DLS_URL=localhost
+      - DATABASE=sqlite:////app/database/db.sqlite
+      - DEBUG=true|false
+      - LEASE_EXPIRE_DAYS=90
+    ports:
+      - 4443:443/tcp
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/fastapi-dls/cert:/app/cert:rw
+      - /opt/appdata/fastapi-dls/data:/app/database:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

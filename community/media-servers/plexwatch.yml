@@ -1,0 +1,21 @@
+---
+services:
+  plexwatch:
+    hostname: plexwatch
+    container_name: plexwatch
+    image: ghcr.io/nichtlegacy/plexwatch:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - RUNNING_IN_DOCKER=true
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/plex_watch/data:/app/data:rw
+      - /opt/appdata/plex_watch/logs:/app/logs:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

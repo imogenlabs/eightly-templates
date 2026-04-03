@@ -1,0 +1,23 @@
+---
+services:
+  octoprint-spants:
+    hostname: octoprint-spants
+    container_name: octoprint-spants
+    image: octoprint/octoprint:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+    ports:
+      - 5000:5000/tcp
+      - 80:80/tcp
+      - 8080:8080/tcp
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/octoprint:/octoprint:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

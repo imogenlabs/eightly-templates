@@ -1,0 +1,16 @@
+---
+services:
+  lomorage:
+    hostname: lomorage
+    container_name: lomorage
+    image: lomorage/amd64-lomorage
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+    network_mode: host
+    volumes:
+      - /opt/appdata/lomorage/media:/media:rw
+      - /opt/appdata/lomorage/lomo:/lomo:rw
+      - /opt/appdata/lomorage/etc/passwd:/etc/passwd:rw

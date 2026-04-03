@@ -1,0 +1,25 @@
+---
+services:
+  apache-php:
+    hostname: apache-php
+    container_name: apache-php
+    image: evilalmus/docker_apache_php:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+    ports:
+      - 8005:80/tcp
+      - 8443:443/tcp
+    networks:
+      - proxy
+    volumes:
+      - /mnt/disks/SSD/www/:/web:rw
+      - /mnt/disks/SSD/appdata/apache-php/logs/:/logs:rw
+      - /etc/localtime:/etc/localtime:ro
+      - /mnt/cache/appdata/Apache-PHP:/config:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

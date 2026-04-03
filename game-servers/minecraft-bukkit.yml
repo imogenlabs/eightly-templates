@@ -1,0 +1,20 @@
+---
+services:
+  minecraft-bukkit:
+    hostname: minecraft-bukkit
+    container_name: minecraft-bukkit
+    image: gitea.fithwum.tech/fithwum/minecraft:bukkit
+    restart: unless-stopped
+    environment:
+      - PGID=100
+      - PUID=99
+      - TZ=UTC
+      - GAME_PORT=25565
+      - ACCEPT_EULA=false|true
+      - XMX_SIZE=4G
+      - XMS_SIZE=2G
+      - XMN_SIZE=1G
+    network_mode: host
+    volumes:
+      - /opt/appdata/minecraft-bukkit/MCserver/backups/:/MCserver/backups/:rw
+      - /opt/appdata/minecraft-bukkit-server:/MCserver:rw

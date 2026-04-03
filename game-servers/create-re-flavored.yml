@@ -1,0 +1,23 @@
+---
+services:
+  create-re-flavored:
+    hostname: create-re-flavored
+    container_name: create-re-flavored
+    image: goobaroo/createreflavored:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - EULA=false
+      - JVM_OPTS=-Xms3072m -Xmx6144m
+    ports:
+      - 25565:25565/tcp
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/createreflavored/:/data:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

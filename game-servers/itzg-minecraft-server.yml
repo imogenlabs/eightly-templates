@@ -1,0 +1,32 @@
+---
+services:
+  itzg-minecraft-server:
+    hostname: itzg-minecraft-server
+    container_name: itzg-minecraft-server
+    image: itzg/minecraft-server
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - MEMORY=1G
+      - TYPE=VANILLA
+      - VERSION=LATEST
+      - MOTD=A Minecraft Docker Server
+      - OVERRIDE_ICON=FALSE
+      - HARDCORE=false
+      - EULA=TRUE
+      - SNOOPER_ENABLED=true
+      - EXEC_DIRECTLY=false
+    ports:
+      - 25565:25565/tcp
+      - 25565:25565/udp
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/itzg-minecraft-server/data:/data:rw
+      - /opt/appdata/itzg-minecraft-server/downloads:/downloads:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

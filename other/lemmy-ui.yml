@@ -1,0 +1,19 @@
+---
+services:
+  lemmy-ui:
+    hostname: lemmy-ui
+    container_name: lemmy-ui
+    image: dessalines/lemmy-ui:0.19.6
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+    ports:
+      - 1236:1236/tcp
+    networks:
+      - proxy
+networks:
+  proxy:
+    driver: bridge
+    external: true

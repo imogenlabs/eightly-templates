@@ -1,0 +1,26 @@
+---
+services:
+  pinchflat:
+    hostname: pinchflat
+    container_name: pinchflat
+    image: ghcr.io/kieraneglin/pinchflat:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=America/New_York
+      - UMASK=000
+      - LOG_LEVEL=info
+      - YT_DLP_WORKER_CONCURRENCY=2
+      - BASE_ROUTE_PATH=/
+    ports:
+      - 8945:8945/tcp
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/pinchflat:/config:rw
+      - /opt/appdata/pinchflat/downloads:/downloads:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

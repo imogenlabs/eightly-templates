@@ -1,0 +1,28 @@
+---
+services:
+  spotizerr-phoenix:
+    hostname: spotizerr-phoenix
+    container_name: spotizerr-phoenix
+    image: spotizerrphoenix/spotizerr
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - REDIS_HOST=redis
+      - REDIS_PORT=6379
+      - REDIS_DB=0
+      - EXPLICIT_FILTER=false
+    ports:
+      - 7171:7171/tcp
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/spotizerr/config:/app/data:rw
+      - /opt/appdata/spotizerr-phoenix/app/downloads:/app/downloads:rw
+      - /opt/appdata/spotizerr/logs:/app/logs:rw
+      - /opt/appdata/spotizerr-phoenix/cache:/app/.cache:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

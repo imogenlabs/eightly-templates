@@ -1,0 +1,21 @@
+---
+services:
+  movie-roulette:
+    hostname: movie-roulette
+    container_name: movie-roulette
+    image: ghcr.io/sahara101/movie-roulette:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+    ports:
+      - 4000:4000/tcp
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/movie-roulette:/app/data:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

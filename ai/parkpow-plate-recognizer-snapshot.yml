@@ -1,0 +1,21 @@
+---
+services:
+  parkpow-plate-recognizer-snapshot:
+    hostname: parkpow-plate-recognizer-snapshot
+    container_name: parkpow-plate-recognizer-snapshot
+    image: platerecognizer/alpr:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+    ports:
+      - 3000:8080/tcp
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/plate_recognizer/snapshot:/license:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

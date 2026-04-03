@@ -3,18 +3,20 @@ services:
   adguardhome-sync:
     hostname: adguardhome-sync
     container_name: adguardhome-sync
-    image: ghcr.io/bakito/adguardhome-sync
+    image: lscr.io/linuxserver/adguardhome-sync
     restart: unless-stopped
     environment:
-      - PGID=1000
-      - PUID=1000
+      - PGID=100
+      - PUID=99
       - TZ=UTC
-      - CRON=0 */2 * * *
-      - RUN_ON_START=true
+      - CONFIGFILE=/config/adguardhome-sync.yaml
+      - UMASK=022
     ports:
       - 8080:8080/tcp
     networks:
       - proxy
+    volumes:
+      - /opt/appdata/adguardhome-sync/config:/config:rw
 networks:
   proxy:
     driver: bridge

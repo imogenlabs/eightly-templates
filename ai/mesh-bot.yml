@@ -1,0 +1,22 @@
+---
+services:
+  mesh-bot:
+    hostname: mesh-bot
+    container_name: mesh-bot
+    image: ghcr.io/spudgunman/meshing-around:main
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - OLLAMA_API_URL=http://IP_ADDRESS:11434
+    ports:
+      - 8420:8420/tcp
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/meshing_around/data:/app:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

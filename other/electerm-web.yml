@@ -1,0 +1,26 @@
+---
+services:
+  electerm-web:
+    hostname: electerm-web
+    container_name: electerm-web
+    image: zxdong262/electerm-web
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - DB_PATH=/home/electerm/data
+      - HOST=0.0.0.0
+      - SERVER_SECRET=some_server_secret
+      - SERVER_PASS=password_to_login
+      - ENABLE_AUTH=1
+    ports:
+      - 5577:5577/tcp
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/electerm/:/home/electerm/data:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

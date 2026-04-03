@@ -1,0 +1,23 @@
+---
+services:
+  tvx:
+    hostname: tvx
+    container_name: tvx
+    image: ghcr.io/dopeytree/tvx:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - VITE_M3U_URL=http://your-tunarr-ip-address:8000/api/channels.m3u
+      - VITE_XMLTV_URL=http://your-tunarr-ip-address:8000/api/xmltv.xml
+    ports:
+      - 8777:80/tcp
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/tvx/config:/config:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

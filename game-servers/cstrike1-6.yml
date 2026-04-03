@@ -1,0 +1,23 @@
+---
+services:
+  cstrike1-6:
+    hostname: cstrike1-6
+    container_name: cstrike1-6
+    image: ghcr.io/ich777/steamcmd:cstrike1.6
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+    ports:
+      - 27015:27015/udp
+      - 27015:27015/tcp
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/cstrike1-6/serverdata/steamcmd:/serverdata/steamcmd:rw
+      - /opt/appdata/cstrike1-6/serverdata/serverfiles:/serverdata/serverfiles:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

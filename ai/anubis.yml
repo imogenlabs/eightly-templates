@@ -1,0 +1,38 @@
+---
+services:
+  anubis:
+    hostname: anubis
+    container_name: anubis
+    image: ghcr.io/techarohq/anubis:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - TARGET=http://localhost:3923
+      - BIND=:8923
+      - BIND_NETWORK=tcp
+      - COOKIE_DYNAMIC_DOMAIN=false|true
+      - COOKIE_EXPIRATION_TIME=168h
+      - COOKIE_PARTITIONED=false|true
+      - COOKIE_SECURE=true|false
+      - DIFFICULTY=4
+      - METRICS_BIND=:9090
+      - METRICS_BIND_NETWORK=tcp
+      - OG_EXPIRY_TIME=24h
+      - OG_PASSTHROUGH=false|true
+      - OG_CACHE_CONSIDER_HOST=false|true
+      - SERVE_ROBOTS_TXT=false|true
+      - STRIP_BASE_PREFIX=false|true
+      - XFF_STRIP_PRIVATE=true|false
+    ports:
+      - 8923:8923/tcp
+      - 9090:9090/tcp
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/anubis/botPolicy.yaml:/data/cfg/botPolicy.yaml:ro
+networks:
+  proxy:
+    driver: bridge
+    external: true

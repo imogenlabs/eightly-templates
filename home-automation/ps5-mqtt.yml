@@ -1,0 +1,24 @@
+---
+services:
+  ps5-mqtt:
+    hostname: ps5-mqtt
+    container_name: ps5-mqtt
+    image: ghcr.io/funkeyflo/ps5-mqtt/amd64:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - MQTT_HOST=0.0.0.0
+      - MQTT_PORT=1883
+      - DISCOVERY_TOPIC=homeassistant
+      - DEVICE_CHECK_INTERVAL=5000
+      - DEVICE_DISCOVERY_INTERVAL=60000
+      - ACCOUNT_CHECK_INTERVAL=5000
+      - INCLUDE_PS4_DEVICES=false|true
+      - FRONTEND_PORT=8645
+      - CREDENTIALS_STORAGE_PATH=/config/credentials.json
+      - DEBUG=@ha:ps5:*
+    network_mode: host
+    volumes:
+      - /opt/appdata/ps5_mqtt/config:/config:rw

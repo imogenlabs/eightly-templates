@@ -1,0 +1,22 @@
+---
+services:
+  search-and-sort-movies:
+    hostname: search-and-sort-movies
+    container_name: search-and-sort-movies
+    image: olprog/search-and-sort-movies
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - FORMAT_FILE=-, name
+    networks:
+      - proxy
+    volumes:
+      - /mnt/dlna/be_sorted/:/be_sorted:rw
+      - /mnt/dlna/series/:/series:rw
+      - /mnt/dlna/movies/:/movies:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

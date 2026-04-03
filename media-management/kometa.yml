@@ -1,27 +1,24 @@
 ---
 services:
   kometa:
-    container_name: "kometa"
-    hostname: "kometa"
-    image: "kometateam/kometa:latest"
-    restart: "${RESTARTAPP}"
+    hostname: kometa
+    container_name: kometa
+    image: lscr.io/linuxserver/kometa
+    restart: unless-stopped
     environment:
-      - "PGID=${ID}"
-      - "PUID=${ID}"
-      - "TZ=${TZ}"
-      - "KOMETA_TIME=${KOMETA_TIME}" # comma-separated list of times to update each day Format: HH:MM
-      - "KOMETA_COLLECTIONS_ONLY=${KOMETA_COLLECTIONS_ONLY}" # Process only collections during the run DEFAULT: false
-      - "KOMETA_LIBRARIES_ONLY=${KOMETA_LIBRARIES_ONLY}" # Process everything but collections during the run DEFAULT: false
-      - "KOMETA_NO_MISSING=${KOMETA_NO_MISSING}" # Run without any of the missing movie/show functions DEFAULT: false
+      - PGID=100
+      - PUID=99
+      - TZ=UTC
+      - KOMETA_CONFIG=/config/config.yml
+      - KOMETA_TIMES=03:00
+      - KOMETA_RUN=False
+      - KOMETA_TESTS=False
+      - KOMETA_NO_MISSING=False
+      - UMASK=022
     networks:
-      - ${DOCKERNETWORK}
-    security_opt:
-      - "${SECURITYOPS}:${SECURITYOPSSET}"
+      - proxy
     volumes:
-      - "/etc/localtime:/etc/localtime:ro"
-      - "${APPFOLDER}/kometa:/config:rw"
-    labels:
-      - "dockupdater.enable=true"
+      - /opt/appdata/kometa/config:/config:rw
 networks:
   proxy:
     driver: bridge

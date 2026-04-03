@@ -1,0 +1,14 @@
+---
+services:
+  opengist:
+    hostname: opengist
+    container_name: opengist
+    image: ghcr.io/thomiceli/opengist
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+    network_mode: host
+    volumes:
+      - /opt/appdata/opengist/opengist:/opengist:rw

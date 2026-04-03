@@ -1,0 +1,21 @@
+---
+services:
+  exercise-dairy:
+    hostname: exercise-dairy
+    container_name: exercise-dairy
+    image: aceberg/exercisediary
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+    ports:
+      - 8851:8851/tcp
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/exercise-dairy/data/ExerciseDiary:/data/ExerciseDiary:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

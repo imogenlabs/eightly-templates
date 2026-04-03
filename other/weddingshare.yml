@@ -1,0 +1,31 @@
+---
+services:
+  weddingshare:
+    hostname: weddingshare
+    container_name: weddingshare
+    image: cirx08/wedding_share:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - TITLE=WeddingShare
+      - LOGO=/images/logo.png
+      - SINGLE_GALLERY_MODE=false
+      - ACCOUNT_OWNER_USERNAME=admin
+      - ACCOUNT_OWNER_PASSWORD=admin
+      - ENCRYPTION_KEY=ChangeMe
+      - ENCRYPTION_SALT=ChangeMe
+    ports:
+      - 5000:5000/tcp
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/WeddingShare/config:/app/config:rw
+      - /opt/appdata/WeddingShare/uploads:/app/wwwroot/uploads:rw
+      - /opt/appdata/WeddingShare/thumbnails:/app/wwwroot/thumbnails:rw
+      - /opt/appdata/WeddingShare/custom_resources:/app/wwwroot/custom_resources:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

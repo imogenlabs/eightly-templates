@@ -1,0 +1,23 @@
+---
+services:
+  koito:
+    hostname: koito
+    container_name: koito
+    image: gabehf/koito:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - KOITO_DATABASE_URL=postgresql://user:password@host:port/database
+      - KOITO_ALLOWED_HOSTS=koito.example.com
+    ports:
+      - 4110:4110/tcp
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/koito/data:/etc/koito:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

@@ -1,0 +1,25 @@
+---
+services:
+  bashupload:
+    hostname: bashupload
+    container_name: bashupload
+    image: ghcr.io/mainfrezzer/bashupload:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - UPLOADSIZE=128M
+      - UID=99
+      - GID=100
+    ports:
+      - 80:80/tcp
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/bashupload:/app:rw
+      - /mnt/bashupload:/app/files:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

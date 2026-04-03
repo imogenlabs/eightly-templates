@@ -1,0 +1,24 @@
+---
+services:
+  dooropener:
+    hostname: dooropener
+    container_name: dooropener
+    image: ghcr.io/sloth-on-meth/dooropener:latest
+    restart: unless-stopped
+    environment:
+      - PGID=100
+      - PUID=099
+      - TZ=UTC
+      - DOOROPENER_PORT=6532
+    ports:
+      - 6532:6532/tcp
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/door_opener/config.ini:/app/config.ini:ro
+      - /opt/appdata/door_opener/users.json:/app/users.json:rw
+      - /opt/appdata/door_opener/logs:/app/logs:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

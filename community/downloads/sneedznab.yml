@@ -1,0 +1,26 @@
+---
+services:
+  sneedznab:
+    hostname: sneedznab
+    container_name: sneedznab
+    image: ghcr.io/turbocheetah/sneedznab:master
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - NYAA_ENABLED=True
+      - ANIMETOSHO_ENABLED=True
+      - RUTRACKER_ENABLED=True
+      - ANIMEBYTES_ENABLED=False
+      - REDIS_ENABLED=False
+      - CACHE_TTL=120
+      - DEBUG=true
+    ports:
+      - 3000:3000/tcp
+    networks:
+      - proxy
+networks:
+  proxy:
+    driver: bridge
+    external: true

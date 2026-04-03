@@ -1,0 +1,19 @@
+---
+services:
+  parkpow-shipping-container-recognizer-stream:
+    hostname: parkpow-shipping-container-recognizer-stream
+    container_name: parkpow-shipping-container-recognizer-stream
+    image: platerecognizer/container-video:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/shipping_container_recognizer/stream:/container-video-data:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

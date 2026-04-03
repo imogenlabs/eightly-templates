@@ -1,0 +1,22 @@
+---
+services:
+  hoobs:
+    hostname: hoobs
+    container_name: hoobs
+    image: hoobs/hoobs
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+    ports:
+      - 51826:51826/tcp
+      - 8082:80/tcp
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/hoobs/:/hoobs:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

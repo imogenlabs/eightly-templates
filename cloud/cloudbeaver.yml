@@ -1,0 +1,21 @@
+---
+services:
+  cloudbeaver:
+    hostname: cloudbeaver
+    container_name: cloudbeaver
+    image: dbeaver/cloudbeaver
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+    ports:
+      - 8978:8978/tcp
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/cloudbeaver:/opt/cloudbeaver/workspace:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

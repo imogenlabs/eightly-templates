@@ -1,0 +1,22 @@
+---
+services:
+  thrifty-api:
+    hostname: thrifty-api
+    container_name: thrifty-api
+    image: tiehfood/thrifty-api:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - SQLITE_DB_PATH=/data/thrifty.sqlite
+    ports:
+      - 8081:8080/tcp
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/thrifty/database:/data:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

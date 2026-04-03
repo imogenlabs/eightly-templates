@@ -1,0 +1,22 @@
+---
+services:
+  buggregator:
+    hostname: buggregator
+    container_name: buggregator
+    image: ghcr.io/buggregator/server:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+    ports:
+      - 8000:8000/tcp
+      - 1025:1025/tcp
+      - 9912:9912/tcp
+      - 9913:9913/tcp
+    networks:
+      - proxy
+networks:
+  proxy:
+    driver: bridge
+    external: true

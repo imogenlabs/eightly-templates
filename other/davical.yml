@@ -1,0 +1,28 @@
+---
+services:
+  davical:
+    hostname: davical
+    container_name: davical
+    image: fintechstudios/davical:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - PGHOST=localhost
+      - PGPORT=5432
+      - PGUSER=davical_app
+      - PGDATABASE=davical
+      - HOST_NAME=localhost
+      - ADMIN_EMAIL=admin@davical.example.com
+      - RUN_MIGRATIONS_AT_STARTUP=false|true
+      - ROOT_PGUSER=davical
+      - DBA_PGUSER=davical_dba
+    ports:
+      - 4080:80/tcp
+    networks:
+      - proxy
+networks:
+  proxy:
+    driver: bridge
+    external: true

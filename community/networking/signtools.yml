@@ -1,0 +1,23 @@
+---
+services:
+  signtools:
+    hostname: signtools
+    container_name: signtools
+    image: signtools/signtools
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+    ports:
+      - 8080:8080/tcp
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/signtools/signer-cfg.yml:/signer-cfg.yml:rw
+      - /opt/appdata/signtools/data:/data:rw
+      - /opt/appdata/signtools/data/profiles/:/data/profiles/:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

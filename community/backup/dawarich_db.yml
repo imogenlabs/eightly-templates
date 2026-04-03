@@ -1,0 +1,24 @@
+---
+services:
+  dawarich-db:
+    hostname: dawarich-db
+    container_name: dawarich-db
+    image: postgis/postgis:17-3.5-alpine
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - POSTGRES_DB=dawarich_development
+      - POSTGRES_USER=postgres
+      - POSTGRES_PASSWORD=postgres
+    ports:
+      - 5432:5432/tcp
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/dawarich/db_data:/var/lib/postgresql/data:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

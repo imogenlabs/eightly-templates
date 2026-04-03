@@ -1,0 +1,20 @@
+---
+services:
+  solarflow-statuspage-online:
+    hostname: solarflow-statuspage-online
+    container_name: solarflow-statuspage-online
+    image: rbrandstaedter/solarflow-statuspage
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - MQTT_PORT=1883
+    ports:
+      - 5000:5000/tcp
+    networks:
+      - proxy
+networks:
+  proxy:
+    driver: bridge
+    external: true

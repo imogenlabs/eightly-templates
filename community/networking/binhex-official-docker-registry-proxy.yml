@@ -1,0 +1,24 @@
+---
+services:
+  binhex-official-docker-registry-proxy:
+    hostname: binhex-official-docker-registry-proxy
+    container_name: binhex-official-docker-registry-proxy
+    image: rpardini/docker-registry-proxy
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - ENABLE_MANIFEST_CACHE=true|false
+    ports:
+      - 3128:3128/tcp
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/binhex-official-docker-registry-proxy:/config:rw
+      - /opt/appdata/binhex-official-docker-registry-proxy/docker_mirror_cache:/docker_mirror_cache:rw
+      - /opt/appdata/binhex-official-docker-registry-proxy/ca:/ca:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

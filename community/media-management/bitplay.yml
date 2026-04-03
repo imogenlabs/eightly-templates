@@ -1,0 +1,21 @@
+---
+services:
+  bitplay:
+    hostname: bitplay
+    container_name: bitplay
+    image: ghcr.io/aculix/bitplay:main
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+    ports:
+      - 3347:3347/tcp
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/bitplay/config:/app/config:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

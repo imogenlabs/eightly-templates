@@ -1,0 +1,34 @@
+---
+services:
+  public-pool:
+    hostname: public-pool
+    container_name: public-pool
+    image: animai/public-pool
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - BITCOIN_RPC_URL=http://192.168.1.100
+      - BITCOIN_RPC_PORT=8332
+      - BITCOIN_RPC_USER=rpcuser
+      - BITCOIN_RPC_PASSWORD=rpcpassword
+      - BITCOIN_ZMQ_HOST=tcp://192.168.1.100:28334
+      - BITCOIN_RPC_TIMEOUT=10000
+      - EXTERNAL_IP=192.168.1.100
+      - POOL_IDENTIFIER=public-pool
+      - NETWORK=mainnet
+      - API_SECURE=false
+    ports:
+      - 3333:3333/tcp
+      - 3334:3334/tcp
+      - 8080:8080/tcp
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/public-pool:/app/data:rw
+      - /opt/appdata/public-pool/mainnet-DB:/app/mainnet-DB:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

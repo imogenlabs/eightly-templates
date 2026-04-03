@@ -1,0 +1,22 @@
+---
+services:
+  navidrome:
+    hostname: navidrome
+    container_name: navidrome
+    image: deluan/navidrome
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+    ports:
+      - 4533:4533/tcp
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/navidrome/data:/data:rw
+      - /opt/appdata/navidrome/music:/music:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

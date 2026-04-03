@@ -1,0 +1,22 @@
+---
+services:
+  newsletterr:
+    hostname: newsletterr
+    container_name: newsletterr
+    image: jma1ice/newsletterr:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - PUBLIC_BASE_URL=http://IP_ADDRESS:6397
+    ports:
+      - 6397:6397/tcp
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/newsletterr/database:/app/database:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

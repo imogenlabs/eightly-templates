@@ -1,0 +1,22 @@
+---
+services:
+  purgebot:
+    hostname: purgebot
+    container_name: purgebot
+    image: ghcr.io/prophetse7en/purgebot:latest
+    restart: unless-stopped
+    environment:
+      - PGID=100
+      - PUID=99
+      - TZ=America/New_York
+      - UMASK=002
+    ports:
+      - 3050:3050/tcp
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/purgebot:/config:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

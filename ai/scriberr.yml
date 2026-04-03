@@ -1,0 +1,35 @@
+---
+services:
+  scriberr:
+    hostname: scriberr
+    container_name: scriberr
+    image: ghcr.io/rishikanthc/scriberr:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - OPENAI_ENDPOINT=http://ollama:11434/v1
+      - OPENAI_MODEL=llama3.2
+      - OPENAI_ROLE=user
+      - POCKETBASE_URL=http://localhost:3000
+      - REDIS_HOST=127.0.0.1
+      - REDIS_PORT=6379
+      - NVIDIA=false|true
+      - CONCURRENCY=1
+      - SCRIBO_FILES=/scriberr
+      - DEV_MODE=false|true
+    ports:
+      - 3000:3000/tcp
+      - 8080:8080/tcp
+      - 9243:9243/tcp
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/scriberr/db:/app/db:rw
+      - /opt/appdata/scriberr/config:/scriberr:rw
+      - /opt/appdata/scriberr/models:/scriberr/models:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

@@ -1,0 +1,24 @@
+---
+services:
+  nextcloudpi:
+    hostname: nextcloudpi
+    container_name: nextcloudpi
+    image: ownyourbits/nextcloudpi
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+    ports:
+      - 80:80/tcp
+      - 443:443/tcp
+      - 4443:4443/tcp
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/nextcloudpi:/data:rw
+    privileged: true
+networks:
+  proxy:
+    driver: bridge
+    external: true

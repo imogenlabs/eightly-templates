@@ -1,0 +1,24 @@
+---
+services:
+  nextcloud-cronjob:
+    hostname: nextcloud-cronjob
+    container_name: nextcloud-cronjob
+    image: rcdailey/nextcloud-cronjob
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - NEXTCLOUD_CONTAINER_NAME=Nextcloud-ffmpeg
+      - NEXTCLOUD_CRON_MINUTE_INTERVAL=15
+      - NEXTCLOUD_EXEC_USER=www-data
+      - NEXTCLOUD_EXEC_SHELL=bash
+    networks:
+      - proxy
+    volumes:
+      - /var/run/docker.sock:/var/run/docker.sock:ro
+      - /opt/appdata/nextcloud-cronjob/cron-scripts:/cron-scripts:ro
+networks:
+  proxy:
+    driver: bridge
+    external: true

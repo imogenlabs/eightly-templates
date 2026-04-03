@@ -1,0 +1,21 @@
+---
+services:
+  servicepulse:
+    hostname: servicepulse
+    container_name: servicepulse
+    image: particular/servicepulse:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - SERVICECONTROL_URL=http://servicecontrol-error:33333
+      - MONITORING_URL=http://servicecontrol-monitoring:33633
+    ports:
+      - 9090:9090/tcp
+    networks:
+      - proxy
+networks:
+  proxy:
+    driver: bridge
+    external: true

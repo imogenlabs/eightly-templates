@@ -1,0 +1,28 @@
+---
+services:
+  automatic-ripping-machine:
+    hostname: automatic-ripping-machine
+    container_name: automatic-ripping-machine
+    image: 1337server/automatic-ripping-machine:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - ARM_UID=1001
+      - ARM_GID=1001
+    ports:
+      - 8080:8080/tcp
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/ARM/:/home/arm:rw
+      - /opt/appdata/ARM/music:/home/arm/Music:rw
+      - /opt/appdata/ARM/config:/etc/arm/config:rw
+      - /opt/appdata/ARM/logs:/home/arm/logs:rw
+      - /opt/appdata/ARM/media:/home/arm/media:rw
+    privileged: true
+networks:
+  proxy:
+    driver: bridge
+    external: true

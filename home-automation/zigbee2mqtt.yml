@@ -1,0 +1,21 @@
+---
+services:
+  zigbee2mqtt:
+    hostname: zigbee2mqtt
+    container_name: zigbee2mqtt
+    image: koenkk/zigbee2mqtt
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+    ports:
+      - 9442:8080/tcp
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/zigbee2mqtt:/app/data:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

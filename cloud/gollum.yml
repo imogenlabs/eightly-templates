@@ -1,0 +1,21 @@
+---
+services:
+  gollum:
+    hostname: gollum
+    container_name: gollum
+    image: gollumwiki/gollum:master
+    restart: unless-stopped
+    environment:
+      - PGID=100
+      - PUID=99
+      - TZ=UTC
+    ports:
+      - 4567:4567/tcp
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/gollum:/wiki:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

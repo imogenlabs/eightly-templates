@@ -1,0 +1,17 @@
+---
+services:
+  proxmox-backup-server:
+    hostname: proxmox-backup-server
+    container_name: proxmox-backup-server
+    image: ayufan/proxmox-backup-server:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=America/Toronto
+    network_mode: host
+    volumes:
+      - /opt/appdata/pbs/etc:/etc/proxmox-backup:rw
+      - /opt/appdata/pbs/logs:/var/log/proxmox-backup:rw
+      - /opt/appdata/pbs/lib:/var/lib/proxmox-backup:rw
+      - /opt/appdata/proxmox-backup-server/backups:/backups:rw

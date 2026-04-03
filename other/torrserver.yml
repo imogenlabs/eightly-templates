@@ -1,0 +1,23 @@
+---
+services:
+  torrserver:
+    hostname: torrserver
+    container_name: torrserver
+    image: ghcr.io/yourok/torrserver:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - TS_HTTPAUTH=0
+    ports:
+      - 8090:8090/tcp
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/torrserver/config:/opt/ts/config:rw
+      - /opt/appdata/torrserver/torrents:/opt/ts/torrents:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

@@ -1,0 +1,22 @@
+---
+services:
+  dasharr:
+    hostname: dasharr
+    container_name: dasharr
+    image: ghcr.io/frenchgithubuser/dasharr:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+    ports:
+      - 3000:80/tcp
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/dasharr/backend/prowlarr/prowlarr.db:/backend/prowlarr/prowlarr.db:ro
+      - /opt/appdata/dasharr/backend/config:/backend/config:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

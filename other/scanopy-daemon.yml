@@ -1,0 +1,16 @@
+---
+services:
+  scanopy-daemon:
+    hostname: scanopy-daemon
+    container_name: scanopy-daemon
+    image: ghcr.io/scanopy/scanopy/daemon:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+    network_mode: host
+    volumes:
+      - /opt/appdata/scanopy-daemon/root/.config/daemon:/root/.config/daemon:rw
+      - /opt/appdata/scanopy-daemon/var/run/docker.sock:/var/run/docker.sock:ro
+    privileged: true

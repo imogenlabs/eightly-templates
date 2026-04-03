@@ -1,0 +1,25 @@
+---
+services:
+  ipfs-kubo:
+    hostname: ipfs-kubo
+    container_name: ipfs-kubo
+    image: ipfs/kubo:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+    ports:
+      - 4001:4001/tcp
+      - 4001:4001/udp
+      - 5001:5001/tcp
+      - 8080:8080/tcp
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/ipfs-kubo/staging:/export:rw
+      - /opt/appdata/ipfs-kubo/data:/data/ipfs:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

@@ -1,0 +1,31 @@
+---
+services:
+  deconz-community:
+    hostname: deconz-community
+    container_name: deconz-community
+    image: deconzcommunity/deconz:stable
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - DECONZ_VNC_MODE=0|1
+      - DECONZ_NOVNC_PORT=6080
+      - DEBUG_INFO=1
+      - DEBUG_APS=0
+      - DEBUG_ZCL=0
+      - DEBUG_ZDP=0
+      - DEBUG_DDF=0
+      - DEBUG_DEV=0
+      - DEBUG_OTA=0
+      - DEBUG_ERROR=0
+      - DEBUG_HTTP=0
+      - DECONZ_UPNP=1|0
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/deconz-community/opt/deCONZ:/opt/deCONZ:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

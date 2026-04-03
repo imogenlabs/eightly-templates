@@ -1,0 +1,24 @@
+---
+services:
+  sync-in:
+    hostname: sync-in
+    container_name: sync-in
+    image: syncin/server:1
+    restart: unless-stopped
+    environment:
+      - PGID=100
+      - PUID=099
+      - TZ=UTC
+      - INIT_ADMIN=true|false
+    ports:
+      - 8080:8080/tcp
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/sync_in/environment.yaml:/app/environment/environment.yaml:rw
+      - /opt/appdata/sync_in/data:/app/data:rw
+      - /opt/appdata/sync_in/releases:/app/static/releases:ro
+networks:
+  proxy:
+    driver: bridge
+    external: true

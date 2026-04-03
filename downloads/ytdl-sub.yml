@@ -1,0 +1,25 @@
+---
+services:
+  ytdl-sub:
+    hostname: ytdl-sub
+    container_name: ytdl-sub
+    image: ghcr.io/jmbannon/ytdl-sub:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/ytdl-sub/config:/config:rw
+      - /opt/appdata/ytdl-sub/tv_shows:/tv_shows:rw
+      - /opt/appdata/ytdl-sub/music:/music:rw
+      - /opt/appdata/ytdl-sub/music_videos:/music_videos:rw
+      - /opt/appdata/ytdl-sub/movies:/movies:rw
+      - /opt/appdata/ytdl-sub/media:/media:rw
+      - /opt/appdata/ytdl-sub/tmp:/tmp:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

@@ -1,0 +1,29 @@
+---
+services:
+  seafile-notification-server:
+    hostname: seafile-notification-server
+    container_name: seafile-notification-server
+    image: seafileltd/notification-server:12.0-latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - SEAFILE_MYSQL_DB_HOST=mariadb
+      - SEAFILE_MYSQL_DB_PORT=3306
+      - SEAFILE_MYSQL_DB_USER=seafile
+      - SEAFILE_MYSQL_DB_CCNET_DB_NAME=ccnet_db
+      - SEAFILE_MYSQL_DB_SEAFILE_DB_NAME=seafile_db
+      - SEAFILE_LOG_TO_STDOUT=false|true
+      - NOTIFICATION_SERVER_LOG_LEVEL=info|error|debug
+    ports:
+      - 8083:8083/tcp
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/Seafile/notification-server/config:/shared:rw
+      - /opt/appdata/Seafile/notification-server/logs:/shared/logs:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

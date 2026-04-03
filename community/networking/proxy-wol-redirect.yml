@@ -1,0 +1,16 @@
+---
+services:
+  proxy-wol-redirect:
+    hostname: proxy-wol-redirect
+    container_name: proxy-wol-redirect
+    image: waaman/proxy-wol-redirect:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - 8565=8565
+      - TIMEOUT=120
+      - MAC=52:54:00:42:35:5C
+      - REDIRECT=https://google.fr
+    network_mode: host

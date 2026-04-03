@@ -3,12 +3,21 @@ services:
   boinc:
     hostname: boinc
     container_name: boinc
-    image: boinc/client
+    image: lscr.io/linuxserver/boinc
     restart: unless-stopped
     environment:
-      - PGID=1000
-      - PUID=1000
+      - PGID=100
+      - PUID=99
       - TZ=UTC
-    network_mode: host
+      - UMASK=022
+    ports:
+      - 8080:8080/tcp
+      - 8181:8181/tcp
+    networks:
+      - proxy
     volumes:
-      - /opt/appdata/boinc:/var/lib/boinc:rw
+      - /opt/appdata/boinc/config:/config:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

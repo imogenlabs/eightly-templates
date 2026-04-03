@@ -1,0 +1,22 @@
+---
+services:
+  sqlserver2022:
+    hostname: sqlserver2022
+    container_name: sqlserver2022
+    image: mcr.microsoft.com/mssql/server:2022-latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - MSSQL_SA_PASSWORD=ChangeMe!
+    ports:
+      - 1433:1433/tcp
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/sqlserver2022/var/opt/mssql:/var/opt/mssql:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

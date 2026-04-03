@@ -1,0 +1,22 @@
+---
+services:
+  ddnet:
+    hostname: ddnet
+    container_name: ddnet
+    image: ghcr.io/ich777/ddnetserver
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+    ports:
+      - 8303:8303/udp
+      - 8303:8303/tcp
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/ddnet/serverdata/serverfiles/:/serverdata/serverfiles/:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

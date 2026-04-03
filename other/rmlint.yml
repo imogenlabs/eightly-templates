@@ -1,0 +1,23 @@
+---
+services:
+  rmlint:
+    hostname: rmlint
+    container_name: rmlint
+    image: bobbintb/docker-rmlint-unraid
+    restart: unless-stopped
+    environment:
+      - PGID=100
+      - PUID=99
+      - TZ=UTC
+      - UMASK=022
+    ports:
+      - 8322:8322/tcp
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/rmlint/data:/data:rw
+      - /opt/appdata/rmlint/config:/config:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

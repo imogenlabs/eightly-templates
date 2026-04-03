@@ -1,0 +1,22 @@
+---
+services:
+  grafanamimir:
+    hostname: grafanamimir
+    container_name: grafanamimir
+    image: grafana/mimir
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+    ports:
+      - 9009:9009/tcp
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/grafanamimir/mimir:/mimir:rw
+      - /opt/appdata/grafanamimir/mimir/config:/mimir/config:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

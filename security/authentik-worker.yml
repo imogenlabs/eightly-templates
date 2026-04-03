@@ -1,0 +1,23 @@
+---
+services:
+  authentik-worker:
+    hostname: authentik-worker
+    container_name: authentik-worker
+    image: ghcr.io/goauthentik/server:2025.8.1
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/authentik-worker/backups:/backups:rw
+      - /opt/appdata/authentik-worker/media:/media:rw
+      - /opt/appdata/authentik-worker/certs:/certs:rw
+      - /opt/appdata/authentik-worker/var/run/docker.sock:/var/run/docker.sock:rw
+      - /opt/appdata/authentik-worker/templates:/templates:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

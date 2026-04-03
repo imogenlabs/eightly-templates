@@ -1,0 +1,54 @@
+---
+services:
+  mail-archiver:
+    hostname: mail-archiver
+    container_name: mail-archiver
+    image: s1t5/mailarchiver
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - ConnectionStrings__DefaultConnection=Host=postgres-ip-address;Port=5432;Database=MailArchiver;Username=mailuser;Password=masterkey;
+      - Authentication__Username=admin
+      - Authentication__Password=secure123!
+      - TimeZone__DisplayTimeZoneId=Etc/UTC
+      - OAuth__Enabled=false
+      - OAuth__Authority=https://auth.example.com/
+      - OAuth__ClientId=mail-archiver
+      - OAuth__DisablePasswordLogin=false
+      - OAuth__AutoApproveUsers=false
+      - OAuth__ClientScopes__0=openid
+      - OAuth__ClientScopes__1=profile
+      - OAuth__ClientScopes__2=email
+      - Authentication__SessionTimeoutMinutes=60
+      - Authentication__CookieName=MailArchiverAuth
+      - MailSync__IntervalMinutes=15
+      - MailSync__TimeoutMinutes=60
+      - MailSync__ConnectionTimeoutSeconds=180
+      - MailSync__CommandTimeoutSeconds=300
+      - MailSync__AlwaysForceFullSync=false
+      - MailSync__IgnoreSelfSignedCert=false
+      - BatchRestore__AsyncThreshold=50
+      - BatchRestore__MaxSyncEmails=150
+      - BatchRestore__MaxAsyncEmails=50000
+      - BatchRestore__SessionTimeoutMinutes=30
+      - BatchRestore__DefaultBatchSize=50
+      - BatchOperation__BatchSize=50
+      - BatchOperation__PauseBetweenEmailsMs=50
+      - BatchOperation__PauseBetweenBatchesMs=250
+      - Selection__MaxSelectableEmails=250
+      - Npgsql__CommandTimeout=900
+      - Upload__MaxFileSizeGB=10
+      - Upload__KeepAliveTimeoutHours=4
+      - Upload__RequestHeadersTimeoutHours=2
+    ports:
+      - 5000:5000/tcp
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/mailarchiver/data-protection-keys:/app/DataProtection-Keys:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

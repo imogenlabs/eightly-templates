@@ -1,0 +1,24 @@
+---
+services:
+  immich-upload-optimizer:
+    hostname: immich-upload-optimizer
+    container_name: immich-upload-optimizer
+    image: ghcr.io/miguelangel-nubla/immich-upload-optimizer:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - IUO_UPSTREAM=http://IMMICH_SERVER_IP:2283
+      - IUO_TASKS_FILE=/config/tasks.yaml
+      - IUO_LISTEN=:2283
+    ports:
+      - 2283:2283/tcp
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/immich-upload-optimizer/config:/config:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

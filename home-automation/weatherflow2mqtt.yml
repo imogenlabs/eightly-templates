@@ -1,0 +1,27 @@
+---
+services:
+  weatherflow2mqtt:
+    hostname: weatherflow2mqtt
+    container_name: weatherflow2mqtt
+    image: briis/weatherflow2mqtt
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - TEMPEST_DEVICE=True
+      - MQTT_HOST=[IP]
+      - MQTT_PORT=1883
+      - ADD_FORECAST=False
+      - FORECAST_INTERVAL=30
+      - UNIT_SYSTEM=metric
+      - ELEVATION=0
+      - LANGUAGE=en
+      - RAPID_WIND_INTERVAL=0
+      - WF_HOST=0.0.0.0
+      - WF_PORT=50222
+      - MQTT_DEBUG=False
+      - DEBUG=False
+    network_mode: host
+    volumes:
+      - /opt/appdata/weatherflow2mqtt:/usr/local/config:rw

@@ -1,0 +1,22 @@
+---
+services:
+  huly-collaborator:
+    hostname: huly-collaborator
+    container_name: huly-collaborator
+    image: hardcoreeng/collaborator:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - ACCOUNTS_URL=http://localhost:3000
+      - MONGO_URL=mongodb://localhost:27017
+      - COLLABORATOR_PORT=3078
+    ports:
+      - 3078:3078/tcp
+    networks:
+      - proxy
+networks:
+  proxy:
+    driver: bridge
+    external: true

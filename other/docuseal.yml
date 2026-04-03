@@ -1,0 +1,22 @@
+---
+services:
+  docuseal:
+    hostname: docuseal
+    container_name: docuseal
+    image: docuseal/docuseal
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - FORCE_SSL=true
+    ports:
+      - 3000:3000/tcp
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/docuseal/data:/data:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

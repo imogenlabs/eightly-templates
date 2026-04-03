@@ -1,0 +1,23 @@
+---
+services:
+  leafwiki:
+    hostname: leafwiki
+    container_name: leafwiki
+    image: ghcr.io/perber/leafwiki:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - LEAFWIKI_PUBLIC_ACCESS=false
+      - LEAFWIKI_ALLOW_INSECURE=false
+    ports:
+      - 8080:8080/tcp
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/leafwiki:/app/data:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

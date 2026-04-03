@@ -1,0 +1,36 @@
+---
+services:
+  binhex-nicotineplus:
+    hostname: binhex-nicotineplus
+    container_name: binhex-nicotineplus
+    image: ghcr.io/binhex/arch-nicotineplus
+    restart: unless-stopped
+    environment:
+      - PGID=100
+      - PUID=99
+      - TZ=UTC
+      - WEBPAGE_TITLE=Nicotine+
+      - ENABLE_STARTUP_SCRIPTS=no|yes
+      - GLUETUN_INCOMING_PORT=no|yes
+      - GLUETUN_CONTROL_SERVER_PORT=8000
+      - GLUETUN_CONTROL_SERVER_USERNAME=controlserver
+      - GLUETUN_CONTROL_SERVER_PASSWORD=controlserver
+      - WEBUI_PORT=6080
+      - DEBUG=no|yes
+      - ENABLE_HEALTHCHECK=yes|no
+      - HEALTHCHECK_HOSTNAME=google.com
+      - UMASK=000
+    ports:
+      - 5900:5900/tcp
+      - 6080:6080/tcp
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/nicotineplus:/config:rw
+      - /opt/appdata/binhex-nicotineplus/data:/data:rw
+      - /mnt/user:/media:rw
+    privileged: true
+networks:
+  proxy:
+    driver: bridge
+    external: true

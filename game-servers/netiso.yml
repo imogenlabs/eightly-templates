@@ -1,0 +1,21 @@
+---
+services:
+  netiso:
+    hostname: netiso
+    container_name: netiso
+    image: ghcr.io/tuxuser/netiso-srv-rs:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+    ports:
+      - 4323:4323/tcp
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/netiso/mnt:/mnt:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

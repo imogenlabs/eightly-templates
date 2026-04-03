@@ -1,0 +1,25 @@
+---
+services:
+  gamevault:
+    hostname: gamevault
+    container_name: gamevault
+    image: phalcode/gamevault-backend:latest
+    restart: unless-stopped
+    environment:
+      - PGID=100
+      - PUID=99
+      - TZ=UTC
+      - DB_PORT=5432
+      - DB_USERNAME=gamevault
+    ports:
+      - 8080:8080/tcp
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/gamevault/files:/files:rw
+      - /opt/appdata/gamevault/media:/media:rw
+      - /opt/appdata/gamevault/logs:/logs:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

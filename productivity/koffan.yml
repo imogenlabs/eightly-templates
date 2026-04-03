@@ -1,0 +1,26 @@
+---
+services:
+  koffan:
+    hostname: koffan
+    container_name: koffan
+    image: ghcr.io/pansalut/koffan:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - APP_PASSWORD=change-me
+      - APP_ENV=development
+      - DISABLE_AUTH=false
+      - DB_PATH=/data/shopping.db
+      - DEFAULT_LANG=en
+    ports:
+      - 3000:80/tcp
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/koffan:/data:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

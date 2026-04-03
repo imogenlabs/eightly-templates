@@ -1,0 +1,18 @@
+---
+services:
+  teslamate-abrp:
+    hostname: teslamate-abrp
+    container_name: teslamate-abrp
+    image: fetzu/teslamate-abrp:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - CAR_NUMBER=1
+    networks:
+      - proxy
+networks:
+  proxy:
+    driver: bridge
+    external: true

@@ -1,0 +1,39 @@
+---
+services:
+  posteria:
+    hostname: posteria
+    container_name: posteria
+    image: bozodev/posteria:latest
+    restart: unless-stopped
+    environment:
+      - PGID=100
+      - PUID=99
+      - TZ=UTC
+      - SITE_TITLE=Posteria
+      - AUTH_USERNAME=changeme
+      - AUTH_PASSWORD=changeme
+      - AUTH_BYPASS=true|false
+      - PLEX_SERVER_URL=PLEXURL
+      - PLEX_TOKEN=PLEXTOKEN
+      - PLEX_REMOVE_OVERLAY_LABEL=true|false
+      - AUTO_IMPORT_ENABLED=true|false
+      - AUTO_IMPORT_SCHEDULE=24h
+      - AUTO_IMPORT_MOVIES=true|false
+      - AUTO_IMPORT_SHOWS=true|false
+      - AUTO_IMPORT_SEASONS=true|false
+      - SORT_BY_DATE_ADDED=true|false
+      - IGNORE_ARTICLES_IN_SORT=true|false
+      - SESSION_DURATION=3600
+      - IMAGES_PER_PAGE=24
+      - MAX_FILE_SIZE=15728640
+    ports:
+      - 1818:80/tcp
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/posteria/config/posters:/config/posters:rw
+      - /opt/appdata/posteria/logs:/config/data:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

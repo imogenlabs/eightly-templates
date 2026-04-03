@@ -1,0 +1,39 @@
+---
+services:
+  documenso:
+    hostname: documenso
+    container_name: documenso
+    image: ghcr.io/documenso/documenso:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - NEXT_PUBLIC_WEBAPP_URL=https://documenso.example.com
+      - AUTH_TRUST_HOST=true
+      - NEXT_PUBLIC_DISABLE_SIGNUP=true
+      - NEXT_PRIVATE_DATABASE_URL=postgresql://user:pass@host:5432/db?sslmode=prefer
+      - NEXT_PRIVATE_DIRECT_DATABASE_URL=postgresql://user:pass@host:5432/db?sslmode=prefer
+      - NEXT_PRIVATE_SMTP_TRANSPORT=smtp-auth
+      - NEXT_PRIVATE_SMTP_HOST=smtp.example.com
+      - NEXT_PRIVATE_SMTP_PORT=587
+      - NEXT_PRIVATE_SMTP_FROM_NAME=Documenso
+      - NEXT_PRIVATE_SMTP_FROM_ADDRESS=no-reply@example.com
+      - NEXT_PRIVATE_SIGNING_TRANSPORT=local
+      - NEXT_PRIVATE_SMTP_SECURE=false
+      - NEXT_PRIVATE_SIGNING_LOCAL_FILE_PATH=/opt/documenso/cert.p12
+      - NEXT_PUBLIC_UPLOAD_TRANSPORT=database
+      - NEXT_PRIVATE_UPLOAD_FORCE_PATH_STYLE=false
+      - NEXT_PRIVATE_UPLOAD_REGION=us-east-1
+      - PORT=3000
+      - NEXT_PUBLIC_DOCUMENT_SIZE_UPLOAD_LIMIT=25
+    ports:
+      - 3000:3000/tcp
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/documenso/cert.p12:/opt/documenso/signing:ro
+networks:
+  proxy:
+    driver: bridge
+    external: true

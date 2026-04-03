@@ -1,0 +1,25 @@
+---
+services:
+  geth-ethereum:
+    hostname: geth-ethereum
+    container_name: geth-ethereum
+    image: ethereum/client-go
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+    ports:
+      - 8551:8551/tcp
+      - 8545:8545/tcp
+      - 8546:8546/tcp
+      - 30303:30303/tcp
+      - 30303:30303/udp
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/ethereum:/root/.ethereum:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

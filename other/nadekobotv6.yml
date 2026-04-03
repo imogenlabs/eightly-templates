@@ -1,0 +1,19 @@
+---
+services:
+  nadekobotv6:
+    hostname: nadekobotv6
+    container_name: nadekobotv6
+    image: ghcr.io/nadeko-bot/nadekobot:v6
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/nadekobotv6/app/data:/app/data:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

@@ -1,0 +1,14 @@
+---
+services:
+  dizquetv:
+    hostname: dizquetv
+    container_name: dizquetv
+    image: vexorian/dizquetv
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+    network_mode: host
+    volumes:
+      - /opt/appdata/dizquetv/home/node/app/.dizquetv:/home/node/app/.dizquetv:rw

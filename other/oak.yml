@@ -1,0 +1,21 @@
+---
+services:
+  oak:
+    hostname: oak
+    container_name: oak
+    image: ghcr.io/bert-mccutchen/oak:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+    ports:
+      - 3002:80/tcp
+    networks:
+      - proxy
+    volumes:
+      - /mnt/cache/appdata/oak/:/rails/storage:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

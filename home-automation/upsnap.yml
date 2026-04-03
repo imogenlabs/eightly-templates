@@ -1,0 +1,14 @@
+---
+services:
+  upsnap:
+    hostname: upsnap
+    container_name: upsnap
+    image: ghcr.io/seriousm4x/upsnap:4
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=Europe/London
+    network_mode: host
+    volumes:
+      - /opt/appdata/upsnap/app/pb_data/:/app/pb_data/:rw

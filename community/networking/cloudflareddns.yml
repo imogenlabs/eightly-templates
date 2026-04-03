@@ -1,0 +1,34 @@
+---
+services:
+  cloudflareddns:
+    hostname: cloudflareddns
+    container_name: cloudflareddns
+    image: ghcr.io/hotio/cloudflareddns:latest
+    restart: unless-stopped
+    environment:
+      - PGID=100
+      - PUID=99
+      - TZ=UTC
+      - INTERVAL=300
+      - DETECTION_MODE=dig-whoami.cloudflare|dig-google.com|dig-opendns.com|curl-icanhazip.com|curl-wtfismyip.com|curl-showmyip.ca|curl-da.gd|curl-seeip.org|curl-ifconfig.co|curl-ipw.cn|local
+      - LOG_LEVEL=3|2|1|0
+      - UPDATE_IPV4=true|false
+      - UPDATE_IPV6=false|true
+      - PRIVOXY_ENABLED=false|true
+      - UNBOUND_ENABLED=false|true
+      - VPN_ENABLED=false|true
+      - VPN_CONF=wg0
+      - VPN_PROVIDER=generic|proton|pia
+      - VPN_LAN_LEAK_ENABLED=false|true
+      - VPN_AUTO_PORT_FORWARD=false
+      - VPN_HEALTHCHECK_ENABLED=false|true
+      - VPN_PIA_PORT_FORWARD_PERSIST=false|true
+      - UMASK=002
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/cloudflareddns/config:/config:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

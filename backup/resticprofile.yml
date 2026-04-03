@@ -1,0 +1,23 @@
+---
+services:
+  resticprofile:
+    hostname: resticprofile
+    container_name: resticprofile
+    image: alexycodes/resticprofile
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+    networks:
+      - proxy
+    volumes:
+      - /mnt/user:/mnt/user:ro
+      - /opt/appdata/resticprofile/profiles:/resticprofile:ro
+      - /opt/appdata/resticprofile/pass:/pass:ro
+      - /opt/appdata/resticprofile/crontab:/crontab:ro
+      - /opt/appdata/resticprofile/root/.cache:/root/.cache:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

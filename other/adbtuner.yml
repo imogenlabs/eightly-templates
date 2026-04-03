@@ -1,0 +1,14 @@
+---
+services:
+  adbtuner:
+    hostname: adbtuner
+    container_name: adbtuner
+    image: turtletank99/adbtuner
+    restart: unless-stopped
+    environment:
+      - PGID=100
+      - PUID=99
+      - TZ=America/New_York
+    network_mode: host
+    volumes:
+      - /opt/appdata/adbtuner:/app/.config:rw

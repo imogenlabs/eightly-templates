@@ -1,0 +1,26 @@
+---
+services:
+  crowdsec-mikrotik-bouncer:
+    hostname: crowdsec-mikrotik-bouncer
+    container_name: crowdsec-mikrotik-bouncer
+    image: ghcr.io/funkolab/cs-mikrotik-bouncer:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - CROWDSEC_BOUNCER_API_KEY=your-api-key
+      - CROWDSEC_URL=http://crowdsec:8080/
+      - MIKROTIK_HOST=your-ip-mikrotik:8728
+      - MIKROTIK_USER=your-mirkotik-user
+      - MIKROTIK_PASS=your-mikrotik-pass
+      - MIKROTIK_IPV6=true
+      - MIKROTIK_TLS=true
+      - CROWDSEC_ORIGINS=none
+      - LOG_LEVEL=1
+    networks:
+      - proxy
+networks:
+  proxy:
+    driver: bridge
+    external: true

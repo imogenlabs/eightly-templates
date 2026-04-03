@@ -1,0 +1,26 @@
+---
+services:
+  bookshelf-traveller:
+    hostname: bookshelf-traveller
+    container_name: bookshelf-traveller
+    image: donkevlar/bookshelf-traveller:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - bookshelfURL=http://127.0.0.1:13378
+      - OWNER_ONLY=True
+      - AUDIO_ENABLED=True
+      - DEFAULT_PROVIDER=audible
+      - PLAYBACK_ROLE=True
+      - MULTI_USER=True
+      - DEBUG_MODE=False
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/bookshelf_traveller/db:/ABSBOT/db:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

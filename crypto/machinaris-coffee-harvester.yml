@@ -1,0 +1,26 @@
+---
+services:
+  machinaris-coffee-harvester:
+    hostname: machinaris-coffee-harvester
+    container_name: machinaris-coffee-harvester
+    image: ghcr.io/guydavis/machinaris-coffee
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - plots_dir=/plots1
+      - farmer_port=33847
+      - mode=harvester
+      - blockchains=coffee
+    ports:
+      - 8954:8954/tcp
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/machinaris-coffee:/root/.chia:rw
+      - /opt/appdata/machinaris-coffee-harvester/plots1:/plots1:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

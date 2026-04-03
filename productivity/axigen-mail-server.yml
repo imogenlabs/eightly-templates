@@ -1,0 +1,19 @@
+---
+services:
+  axigen-mail-server:
+    hostname: axigen-mail-server
+    container_name: axigen-mail-server
+    image: axigen/axigen
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/axigen-mail-server/axigen/var:/axigen/var:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

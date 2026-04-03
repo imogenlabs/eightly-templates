@@ -1,0 +1,14 @@
+---
+services:
+  syncplay:
+    hostname: syncplay
+    container_name: syncplay
+    image: dnomd343/syncplay:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+    network_mode: host
+    volumes:
+      - /opt/appdata/syncplay/data:/data:rw

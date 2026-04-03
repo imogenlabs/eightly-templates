@@ -1,0 +1,16 @@
+---
+services:
+  streamyfin-optimised-versions:
+    hostname: streamyfin-optimised-versions
+    container_name: streamyfin-optimised-versions
+    image: fredrikburmester/streamyfin-optimized-versions-server:master
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - JELLYFIN_URL=http://jellyfin:8096
+      - MAX_CONCURRENT_JOBS=1
+    network_mode: host
+    volumes:
+      - /opt/appdata/streamyfin-optimised-versions/usr/src/app/cache:/usr/src/app/cache:rw

@@ -1,0 +1,23 @@
+---
+services:
+  archivebox:
+    hostname: archivebox
+    container_name: archivebox
+    image: ghcr.io/archivebox/archivebox:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - TIMEOUT=60
+    ports:
+      - 8000:8000/tcp
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/archivebox/data:/data:rw
+      - /opt/appdata/archivebox/data/archive:/data/archive:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

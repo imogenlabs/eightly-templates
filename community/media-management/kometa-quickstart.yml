@@ -1,0 +1,23 @@
+---
+services:
+  kometa-quickstart:
+    hostname: kometa-quickstart
+    container_name: kometa-quickstart
+    image: kometateam/quickstart:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - QS_PORT=7171
+      - QS_DEBUG=0|1
+    ports:
+      - 7171:7171/tcp
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/kometa-quickstart/config:/config:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

@@ -1,0 +1,31 @@
+---
+services:
+  netronome:
+    hostname: netronome
+    container_name: netronome
+    image: ghcr.io/autobrr/netronome:latest
+    restart: unless-stopped
+    environment:
+      - PGID=100
+      - PUID=99
+      - TZ=UTC
+      - NETRONOME__HOST=0.0.0.0
+      - NETRONOME__DB_TYPE=sqlite
+      - NETRONOME__DB_PATH=/data/netronome/netronome.db
+      - NETRONOME__DB_HOST=localhost
+      - NETRONOME__DB_PORT=5432
+      - NETRONOME__DB_USER=postgres
+      - NETRONOME__DB_PASSWORD=secret
+      - NETRONOME__DB_NAME=netronome
+      - NETRONOME__DB_SSLMODE=disable
+      - UMASK=002
+    ports:
+      - 7575:7575/tcp
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/netronome:/data:rw,shared
+networks:
+  proxy:
+    driver: bridge
+    external: true

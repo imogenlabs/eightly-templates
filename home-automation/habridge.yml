@@ -1,0 +1,23 @@
+---
+services:
+  habridge:
+    hostname: habridge
+    container_name: habridge
+    image: lscr.io/linuxserver/habridge
+    restart: unless-stopped
+    environment:
+      - PGID=100
+      - PUID=99
+      - TZ=UTC
+      - UMASK=022
+    ports:
+      - 8080:8080/tcp
+      - 50000:50000/tcp
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/habridge/config:/config:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

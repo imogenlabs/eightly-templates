@@ -1,0 +1,19 @@
+---
+services:
+  runitor:
+    hostname: runitor
+    container_name: runitor
+    image: runitor/runitor:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - HC_API_URL=https://healthchecks.io/ping
+      - "CHECK_UUID=See documentation: https://github.com/bdd/runitor?tab=readme-ov-file#certificate-renewal"
+    networks:
+      - proxy
+networks:
+  proxy:
+    driver: bridge
+    external: true

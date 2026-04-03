@@ -1,0 +1,19 @@
+---
+services:
+  onvif2mqtt:
+    hostname: onvif2mqtt
+    container_name: onvif2mqtt
+    image: kosdk/onvif2mqtt:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/onvif2mqtt/config:/config:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

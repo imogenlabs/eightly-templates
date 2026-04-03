@@ -1,0 +1,19 @@
+---
+services:
+  beoradioscrobbler:
+    hostname: beoradioscrobbler
+    container_name: beoradioscrobbler
+    image: cptpijun/beo_radio_scrobbler
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/beoradioscrobbler/app/appdata:/app/appdata:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

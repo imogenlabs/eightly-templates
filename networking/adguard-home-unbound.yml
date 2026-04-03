@@ -1,0 +1,27 @@
+---
+services:
+  adguard-home-unbound:
+    hostname: adguard-home-unbound
+    container_name: adguard-home-unbound
+    image: ghcr.io/mainfrezzer/adguardhome
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - PROVIDE_CONFIG=no|yes
+      - DNSSEC_ENABLE=0|1
+    ports:
+      - 3000:3000/tcp
+      - 80:80/tcp
+      - 53:53/tcp
+      - 53:53/udp
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/adguard_home/workingdir:/opt/adguardhome/work:rw
+      - /opt/appdata/adguard_home/config:/opt/adguardhome/conf:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

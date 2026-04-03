@@ -1,0 +1,29 @@
+---
+services:
+  owncloud-client:
+    hostname: owncloud-client
+    container_name: owncloud-client
+    image: dyonr/owncloud-client
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - OC_URLPATH=/owncloud/
+      - OC_FILEPATH=/
+      - RUN_UID=99
+      - RUN_GID=100
+      - OC_WEBDAV=remote.php/webdav
+      - OC_PROTO=https
+      - TRUST_SELFSIGN=0
+      - SYNC_HIDDEN=0
+      - SILENCE_OUTPUT=1
+      - RUN_INTERVAL=30
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/owncloud-client/ocdata:/ocdata:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

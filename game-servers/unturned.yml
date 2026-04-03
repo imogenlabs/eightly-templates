@@ -1,0 +1,27 @@
+---
+services:
+  unturned:
+    hostname: unturned
+    container_name: unturned
+    image: ghcr.io/ich777/steamcmd:unturned
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+    ports:
+      - 27015:27015/tcp
+      - 27015:27015/udp
+      - 27016:27016/tcp
+      - 27016:27016/udp
+      - 27017:27017/tcp
+      - 27017:27017/udp
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/unturned/serverdata/steamcmd:/serverdata/steamcmd:rw
+      - /opt/appdata/unturned/serverdata/serverfiles:/serverdata/serverfiles:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

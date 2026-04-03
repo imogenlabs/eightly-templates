@@ -1,0 +1,19 @@
+---
+services:
+  vector:
+    hostname: vector
+    container_name: vector
+    image: timberio/vector:latest-alpine
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/vector:/etc/vector:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

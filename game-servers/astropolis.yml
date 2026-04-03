@@ -1,0 +1,23 @@
+---
+services:
+  astropolis:
+    hostname: astropolis
+    container_name: astropolis
+    image: goobaroo/astropolis:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - EULA=false
+      - JVM_OPTS=-Xms2048m -Xmx4096m
+    ports:
+      - 25565:25565/tcp
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/astropolis/:/data:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

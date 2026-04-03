@@ -1,0 +1,21 @@
+---
+services:
+  tileserver-gl:
+    hostname: tileserver-gl
+    container_name: tileserver-gl
+    image: maptiler/tileserver-gl
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+    ports:
+      - 8080:8080/tcp
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/TileServer-GL/:/data/:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

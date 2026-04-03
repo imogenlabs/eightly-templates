@@ -1,0 +1,21 @@
+---
+services:
+  epic-games-free-games:
+    hostname: epic-games-free-games
+    container_name: epic-games-free-games
+    image: ghcr.io/claabs/epicgames-freegames-node:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+    ports:
+      - 3000:3000/tcp
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/auto-archiver/config:/usr/app/config:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

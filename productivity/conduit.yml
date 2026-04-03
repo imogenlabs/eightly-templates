@@ -1,0 +1,32 @@
+---
+services:
+  conduit:
+    hostname: conduit
+    container_name: conduit
+    image: matrixconduit/matrix-conduit:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - CONDUIT_DATABASE_BACKEND=rocksdb
+      - CONDUIT_ALLOW_REGISTRATION=true
+      - CONDUIT_ALLOW_FEDERATION=false
+      - CONDUIT_ENABLE_LIGHTNING_BOLT=true
+      - CONDUIT_MAX_REQUEST_SIZE=20000000
+      - CONDUIT_MAX_CONCURRENT_REQUESTS=100
+      - CONDUIT_LOG=warn,rocket=off,_=off,sled=off
+      - CONDUIT_ADDRESS=0.0.0.0
+      - UMASK=022
+      - CONDUIT_DATABASE_PATH=/var/lib/matrix-conduit/
+      - CONDUIT_PORT=6167
+    ports:
+      - 6167:6167/tcp
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/conduit:/var/lib/matrix-conduit/:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

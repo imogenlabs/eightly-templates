@@ -1,0 +1,24 @@
+---
+services:
+  americasarmy-pg:
+    hostname: americasarmy-pg
+    container_name: americasarmy-pg
+    image: ghcr.io/ich777/steamcmd:aaprovinggrounds
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+    ports:
+      - 7778:7778/udp
+      - 8778:8778/udp
+      - 27015:27015/udp
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/americasarmy-pg/serverdata/steamcmd:/serverdata/steamcmd:rw
+      - /opt/appdata/americasarmy-pg/serverdata/serverfiles:/serverdata/serverfiles:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

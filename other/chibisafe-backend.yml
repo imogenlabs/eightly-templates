@@ -1,0 +1,23 @@
+---
+services:
+  chibisafe-backend:
+    hostname: chibisafe-backend
+    container_name: chibisafe-backend
+    image: chibisafe/chibisafe:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+    ports:
+      - 8000:8000/tcp
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/chibisafe-server/database:/app/database:rw
+      - /opt/appdata/chibisafe-server/uploads:/app/uploads:rw
+      - /opt/appdata/chibisafe-server/logs:/app/logs:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

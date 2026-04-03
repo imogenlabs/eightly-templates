@@ -1,0 +1,24 @@
+---
+services:
+  opencloud:
+    hostname: opencloud
+    container_name: opencloud
+    image: opencloudeu/opencloud-rolling
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - OC_INSECURE=true|false
+      - PROXY_ENABLE_BASIC_AUTH=true|false
+    ports:
+      - 9200:9200/tcp
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/opencloud/config:/etc/opencloud:rw
+      - /opt/appdata/opencloud/var/lib/opencloud:/var/lib/opencloud:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

@@ -1,0 +1,26 @@
+---
+services:
+  veracryptgui:
+    hostname: veracryptgui
+    container_name: veracryptgui
+    image: dcflachs/veracrypt-gui
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - USER_ID=1000
+    ports:
+      - 5800:5800/tcp
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/veracryptgui/config:/config:rw
+      - /opt/appdata/veracryptgui/mnt/containers:/mnt/containers:rw
+      - /opt/appdata/veracryptgui/mnt/disks:/mnt/disks:rw,shared
+      - /opt/appdata/veracryptgui/media:/media:rw,shared
+    privileged: true
+networks:
+  proxy:
+    driver: bridge
+    external: true

@@ -1,0 +1,63 @@
+---
+services:
+  qbit-guard:
+    hostname: qbit-guard
+    container_name: qbit-guard
+    image: ghcr.io/gengines/qbit-guard
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - QBIT_HOST=http://127.0.0.1:8080
+      - QBIT_USER=admin
+      - QBIT_PASS=adminadmin
+      - QBIT_ALLOWED_CATEGORIES=radarr,tv-sonarr
+      - QBIT_DELETE_FILES=true|false
+      - QBIT_IGNORE_TLS=0|1
+      - QBIT_DRY_RUN=0|1
+      - WATCH_POLL_SECONDS=3.0
+      - WATCH_PROCESS_EXISTING_AT_START=0|1
+      - WATCH_RESCAN_KEYWORD=rescan
+      - ENABLE_PREAIR_CHECK=1|0
+      - SONARR_URL=http://127.0.0.1:8989
+      - SONARR_CATEGORIES=tv-sonarr
+      - EARLY_GRACE_HOURS=6
+      - EARLY_HARD_LIMIT_HOURS=72
+      - WHITELIST_OVERRIDES_HARD_LIMIT=0|1
+      - RESUME_IF_NO_HISTORY=1|0
+      - SONARR_TIMEOUT_SEC=45
+      - SONARR_RETRIES=3
+      - RADARR_URL=http://127.0.0.1:7878
+      - RADARR_CATEGORIES=radarr
+      - RADARR_TIMEOUT_SEC=45
+      - RADARR_RETRIES=3
+      - INTERNET_CHECK_PROVIDER=tvmaze|tvdb|both|off
+      - TVMAZE_BASE=https://api.tvmaze.com
+      - TVMAZE_TIMEOUT_SEC=8
+      - TVDB_BASE=https://api4.thetvdb.com/v4
+      - TVDB_LANGUAGE=eng
+      - TVDB_ORDER=default|official
+      - TVDB_TIMEOUT_SEC=8
+      - TMDB_BASE=https://api.themoviedb.org/3
+      - TMDB_TIMEOUT_SEC=8
+      - TMDB_LANGUAGE=en-US
+      - ENABLE_ISO_CHECK=1|0
+      - MIN_KEEPABLE_VIDEO_MB=50
+      - METADATA_POLL_INTERVAL=1.5
+      - METADATA_MAX_WAIT_SEC=0
+      - METADATA_DOWNLOAD_BUDGET_BYTES=0
+      - GUARD_EXT_STRATEGY=block
+      - GUARD_EXT_DELETE_IF_ALL_BLOCKED=1|0
+      - GUARD_EXT_DELETE_IF_ANY_BLOCKED=0|1
+      - GUARD_UNCHECK_BLOCKED_FILES=0|1
+      - GUARD_EXT_VIOLATION_TAG=trash:ext
+      - GUARD_DISC_EXTS=iso,img,mdf,nrg,cue,bin
+      - LOG_LEVEL=INFO|DEBUG|DETAILED
+      - USER_AGENT=qbit-guard/2.0
+    networks:
+      - proxy
+networks:
+  proxy:
+    driver: bridge
+    external: true

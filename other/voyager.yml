@@ -1,0 +1,20 @@
+---
+services:
+  voyager:
+    hostname: voyager
+    container_name: voyager
+    image: ghcr.io/aeharding/voyager:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - CUSTOM_LEMMY_SERVERS=lemmy.world,lemmy.ml,sh.itjust.works
+    ports:
+      - 5314:5314/tcp
+    networks:
+      - proxy
+networks:
+  proxy:
+    driver: bridge
+    external: true

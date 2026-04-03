@@ -1,0 +1,25 @@
+---
+services:
+  ravencoinp2p:
+    hostname: ravencoinp2p
+    container_name: ravencoinp2p
+    image: angelics/unraid-docker-ravencoin-p2p
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - USER_ID=99
+      - GROUP_ID=100
+      - UMASK=000
+      - BOOTSTRAP=0
+    ports:
+      - 8767:8767/tcp
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/RavencoinP2P/:/storage/.raven/:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

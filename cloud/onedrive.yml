@@ -1,0 +1,22 @@
+---
+services:
+  onedrive:
+    hostname: onedrive
+    container_name: onedrive
+    image: driveone/onedrive:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - ONEDRIVE_UID=999
+      - ONEDRIVE_GID=99
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/onedrive/onedrive/conf/:/onedrive/conf/:rw
+      - /opt/appdata/onedrive/onedrive/data:/onedrive/data:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

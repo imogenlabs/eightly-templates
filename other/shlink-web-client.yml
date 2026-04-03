@@ -1,0 +1,21 @@
+---
+services:
+  shlink-web-client:
+    hostname: shlink-web-client
+    container_name: shlink-web-client
+    image: shlinkio/shlink-web-client:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+    ports:
+      - 8080:8080/tcp
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/shlink-web/servers.json:/usr/share/nginx/html/servers.json:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

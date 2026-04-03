@@ -1,0 +1,26 @@
+---
+services:
+  crowdsec:
+    hostname: crowdsec
+    container_name: crowdsec
+    image: crowdsecurity/crowdsec
+    restart: unless-stopped
+    environment:
+      - PGID=100
+      - PUID=99
+      - TZ=UTC
+    ports:
+      - 8080:8080/tcp
+      - 6060:6060/tcp
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/crowdsec/var/lib/crowdsec/data:/var/lib/crowdsec/data:rw
+      - /opt/appdata/crowdsec/etc/crowdsec:/etc/crowdsec:rw
+      - /opt/appdata/crowdsec/var/log/auth.log:/var/log/auth.log:rw
+      - /opt/appdata/crowdsec/var/log/crowdsec:/var/log/crowdsec:rw
+      - /opt/appdata/crowdsec/syslog:/syslog:ro
+networks:
+  proxy:
+    driver: bridge
+    external: true

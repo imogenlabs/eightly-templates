@@ -1,0 +1,21 @@
+---
+services:
+  subvert:
+    hostname: subvert
+    container_name: subvert
+    image: aschmelyun/subvert
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - UPLOAD_MAX_FILESIZE=1G
+      - MEMORY_LIMIT=2G
+    ports:
+      - 80:80/tcp
+    networks:
+      - proxy
+networks:
+  proxy:
+    driver: bridge
+    external: true

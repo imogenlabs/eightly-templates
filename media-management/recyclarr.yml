@@ -1,27 +1,20 @@
 ---
 services:
   recyclarr:
-    hostname: "recyclarr"
-    container_name: "recyclarr"
-    user: "1000:1000"
-    read_only: true
-    tmpfs: "/tmp"
+    hostname: recyclarr
+    container_name: recyclarr
+    image: ghcr.io/recyclarr/recyclarr:latest
+    restart: unless-stopped
     environment:
-      - "PGID=${ID}"
-      - "PUID=${ID}"
-      - "TZ=${TZ}"
-    image: "ghcr.io/recyclarr/recyclarr:latest"
-    restart: "${RESTARTAPP}"
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - CRON_SCHEDULE=@daily
+      - RECYCLARR_CREATE_CONFIG=false
     networks:
-      - ${DOCKERNETWORK}
-    security_opt:
-      - "${SECURITYOPS}:${SECURITYOPSSET}"
+      - proxy
     volumes:
-      - "${APPFOLDER}/recyclarr:/config:rw"
-      - "/etc/locatime:/etc/localtime:ro"
-    labels:
-      - "dockupdater.enable=true"
-
+      - /opt/appdata/recyclarr/config:/config:rw
 networks:
   proxy:
     driver: bridge

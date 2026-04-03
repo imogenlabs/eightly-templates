@@ -1,0 +1,22 @@
+---
+services:
+  rauthy:
+    hostname: rauthy
+    container_name: rauthy
+    image: ghcr.io/sebadob/rauthy:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+    ports:
+      - 8443:8443/tcp
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/rauthy/config.toml:/app/config.toml:rw
+      - /opt/appdata/rauthy/data:/app/data:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

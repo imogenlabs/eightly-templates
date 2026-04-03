@@ -1,0 +1,21 @@
+---
+services:
+  erugo:
+    hostname: erugo
+    container_name: erugo
+    image: wardy784/erugo:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+    ports:
+      - 9998:80/tcp
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/erugo/storage:/var/www/html/storage:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

@@ -1,0 +1,22 @@
+---
+services:
+  v-rising:
+    hostname: v-rising
+    container_name: v-rising
+    image: ghcr.io/ich777/steamcmd:vrising
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+    ports:
+      - 9876-9877:9876-9877/udp
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/v-rising/serverdata/steamcmd:/serverdata/steamcmd:rw
+      - /opt/appdata/v-rising/serverdata/serverfiles:/serverdata/serverfiles:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

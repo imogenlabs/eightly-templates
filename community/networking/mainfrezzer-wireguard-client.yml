@@ -1,0 +1,26 @@
+---
+services:
+  mainfrezzer-wireguard-client:
+    hostname: mainfrezzer-wireguard-client
+    container_name: mainfrezzer-wireguard-client
+    image: ghcr.io/mainfrezzer/wg-bridge:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - LAN_NETWORK=192.168.2.0/24
+      - LAN_NETWORK6=fd00::/64
+      - HTTPPORT=8080
+      - ENABLE_RANDOM=0
+    ports:
+      - 1080:1080/tcp
+      - 8080:8080/tcp
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/mainfrezzer-wireguard-client/etc/wireguard/:/etc/wireguard/:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

@@ -1,0 +1,30 @@
+---
+services:
+  n8n:
+    hostname: n8n
+    container_name: n8n
+    image: medzin/n8n
+    restart: unless-stopped
+    environment:
+      - PGID=100
+      - PUID=99
+      - TZ=UTC
+      - GENERIC_TIMEZONE=Etc/UTC
+      - N8N_DEFAULT_LOCALE=en
+      - N8N_PORT=5678
+      - EXECUTIONS_DATA_MAX_AGE=168
+      - N8N_HIRING_BANNER_ENABLED=false
+      - N8N_LOG_FORMAT=text
+      - N8N_LOG_LEVEL=info
+      - N8N_PROXY_HOPS=0
+      - N8N_SECURE_COOKIE=true
+    ports:
+      - 5678:5678/tcp
+    networks:
+      - proxy
+    volumes:
+      - /mnt/cache/appdata/n8n:/data:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

@@ -1,0 +1,35 @@
+---
+services:
+  freescout:
+    hostname: freescout
+    container_name: freescout
+    image: tiredofit/freescout:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - APPLICATION_NAME=Freescout
+      - DB_PORT=3306
+      - DB_NAME=freescout
+      - DB_DATABASE=freescout
+      - DB_USER=root
+      - DB_USERNAME=root
+      - DB_PASS=password
+      - DB_PASSWORD=password
+      - SITE_URL=http://IP:8000
+      - DISPLAY_ERRORS=FALSE
+      - ADMIN_EMAIL=admin@example.com
+      - ADMIN_FIRST_NAME=Admin
+      - ADMIN_LAST_NAME=User
+      - ADMIN_PASS=Passw0rd
+    ports:
+      - 8000:80/tcp
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/freescout/:/data:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

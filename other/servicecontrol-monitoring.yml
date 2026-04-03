@@ -1,0 +1,21 @@
+---
+services:
+  servicecontrol-monitoring:
+    hostname: servicecontrol-monitoring
+    container_name: servicecontrol-monitoring
+    image: particular/servicecontrol-monitoring:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+    ports:
+      - 33633:33633/tcp
+    networks:
+      - proxy
+    volumes:
+      - /mnt/cache/appdata/ParticularPlatform/:/usr/share/ParticularSoftware/:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

@@ -1,0 +1,26 @@
+---
+services:
+  steam-headless-secondary:
+    hostname: steam-headless-secondary
+    container_name: steam-headless-secondary
+    image: josh5/steam-headless:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=Pacific/Auckland
+      - USER_PASSWORD=password
+      - USER_LOCALES=en_US.UTF-8 UTF-8
+      - NVIDIA_VISIBLE_DEVICES=all
+      - NVIDIA_DRIVER_CAPABILITIES=all
+      - DISPLAY=:55
+      - MODE=secondary
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/steam-headless-secondary:/home/default:rw
+      - /mnt/Games:/mnt/games:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

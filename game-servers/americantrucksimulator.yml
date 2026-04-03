@@ -1,0 +1,22 @@
+---
+services:
+  americantrucksimulator:
+    hostname: americantrucksimulator
+    container_name: americantrucksimulator
+    image: ghcr.io/ich777/steamcmd:ats
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+    ports:
+      - 27015-27016:27015-27016/udp
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/americantrucksimulator/serverdata/steamcmd:/serverdata/steamcmd:rw
+      - /opt/appdata/americantrucksimulator/serverdata/serverfiles:/serverdata/serverfiles:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

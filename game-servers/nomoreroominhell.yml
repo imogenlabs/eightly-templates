@@ -1,0 +1,23 @@
+---
+services:
+  nomoreroominhell:
+    hostname: nomoreroominhell
+    container_name: nomoreroominhell
+    image: ghcr.io/ich777/steamcmd:nomoreroominhell
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+    ports:
+      - 27015:27015/udp
+      - 27015:27015/tcp
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/nomoreroominhell/serverdata/steamcmd:/serverdata/steamcmd:rw
+      - /opt/appdata/nomoreroominhell/serverdata/serverfiles:/serverdata/serverfiles:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

@@ -1,0 +1,21 @@
+---
+services:
+  peergos-ui:
+    hostname: peergos-ui
+    container_name: peergos-ui
+    image: ghcr.io/peergos/web-ui:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+    ports:
+      - 8000:8000/tcp
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/peergos-ui/opt/peergos/data:/opt/peergos/data:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

@@ -1,0 +1,25 @@
+---
+services:
+  thingsboard-postgres:
+    hostname: thingsboard-postgres
+    container_name: thingsboard-postgres
+    image: thingsboard/tb-postgres
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+    ports:
+      - 9090:9090/tcp
+      - 1883:1883/tcp
+      - 7070:7070/tcp
+      - 5683-5688:5683-5688/udp
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/thingsboard-postgres/data:/data:rw
+      - /opt/appdata/thingsboard-postgres/logs:/var/log/thingsboard:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

@@ -1,0 +1,26 @@
+---
+services:
+  soulsync:
+    hostname: soulsync
+    container_name: soulsync
+    image: boulderbadgedad/soulsync:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+    ports:
+      - 8008:8008/tcp
+      - 8888:8888/tcp
+      - 8889:8889/tcp
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/soulsync/config.json:/app/config/config.json:rw
+      - /opt/appdata/soulsync/logs:/app/logs:rw
+      - /mnt/Music:/host/music:rw
+      - /opt/appdata/soulsync/database:/app/data:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

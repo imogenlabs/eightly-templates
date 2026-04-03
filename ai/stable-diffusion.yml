@@ -1,0 +1,22 @@
+---
+services:
+  stable-diffusion:
+    hostname: stable-diffusion
+    container_name: stable-diffusion
+    image: holaflenain/stable-diffusion:latest
+    restart: unless-stopped
+    environment:
+      - PGID=100
+      - PUID=99
+      - TZ=UTC
+      - WEBUI_VERSION=easy-diffusion
+    ports:
+      - 9000:9000/tcp
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/stable-diffusion/:/config:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

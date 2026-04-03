@@ -1,0 +1,19 @@
+---
+services:
+  hassactronqueneointegration:
+    hostname: hassactronqueneointegration
+    container_name: hassactronqueneointegration
+    image: mikejmcguire/hass-actronque-amd64
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/hassactronqueneointegration/data:/data:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

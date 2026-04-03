@@ -1,0 +1,38 @@
+---
+services:
+  amutorrent:
+    hostname: amutorrent
+    container_name: amutorrent
+    image: g0t3nks/amutorrent:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - AMULE_ENABLED=false|true
+      - AMULE_PORT=4712
+      - RTORRENT_ENABLED=false|true
+      - RTORRENT_PORT=8000
+      - RTORRENT_USE_SSL=false|true
+      - QBITTORRENT_ENABLED=false|true
+      - QBITTORRENT_PORT=8080
+      - QBITTORRENT_USERNAME=admin
+      - QBITTORRENT_USE_SSL=false|true
+      - DELUGE_ENABLED=false|true
+      - DELUGE_PORT=8112
+      - DELUGE_USE_SSL=false|true
+      - TRANSMISSION_ENABLED=false|true
+      - TRANSMISSION_PORT=9091
+      - TRANSMISSION_USE_SSL=false|true
+      - WEB_AUTH_ENABLED=true|false
+    ports:
+      - 4000:4000/tcp
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/amutorrent/data:/usr/src/app/server/data:rw
+      - /opt/appdata/amutorrent/logs:/usr/src/app/server/logs:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

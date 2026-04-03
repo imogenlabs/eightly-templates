@@ -1,0 +1,22 @@
+---
+services:
+  flixor:
+    hostname: flixor
+    container_name: flixor
+    image: ghcr.io/flixorui/flixor:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+    ports:
+      - 8080:80/tcp
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/flixor/config:/app/config:rw
+      - /opt/appdata/flixor/cache:/app/cache:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

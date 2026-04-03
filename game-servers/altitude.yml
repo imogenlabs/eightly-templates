@@ -1,0 +1,21 @@
+---
+services:
+  altitude:
+    hostname: altitude
+    container_name: altitude
+    image: ghcr.io/ich777/altitude
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+    ports:
+      - 27276:27276/udp
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/altitude/altitude:/altitude:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

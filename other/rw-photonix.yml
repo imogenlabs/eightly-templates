@@ -1,0 +1,40 @@
+---
+services:
+  rw-photonix:
+    hostname: rw-photonix
+    container_name: rw-photonix
+    image: photonixapp/photonix
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - ENV=prd
+      - DEMO=0
+      - SAMPLE_DATA=0
+      - ADMIN_USERNAME=admin
+      - ADMIN_PASSWORD=admin
+      - POSTGRES_HOST=photonix_postgres11
+      - POSTGRES_DB=photonix
+      - POSTGRES_USER=postgres
+      - POSTGRES_PASSWORD=postgres
+      - POSTGRES_PORT=5432
+      - REDIS_HOST=photonix_redis
+      - REDIS_PORT=6379
+      - REDIS_DB=0
+      - ALLOWED_HOSTS=*
+      - LOG_LEVEL=INFO
+      - DJANGO_LOG_LEVEL=WARNING
+    ports:
+      - 8080:80/tcp
+    networks:
+      - proxy
+    volumes:
+      - /mnt/user:/data/photos:rw
+      - /opt/appdata/rw-photonix/data/raw-photos-processed:/data/raw-photos-processed:rw
+      - /opt/appdata/rw-photonix/data/cache:/data/cache:rw
+      - /opt/appdata/rw-photonix/data/models:/data/models:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

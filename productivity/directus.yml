@@ -1,0 +1,25 @@
+---
+services:
+  directus:
+    hostname: directus
+    container_name: directus
+    image: directus/directus:latest
+    restart: unless-stopped
+    environment:
+      - PGID=100
+      - PUID=99
+      - TZ=UTC
+      - ADMIN_EMAIL=admin@example.com
+      - UMASK=002
+    ports:
+      - 8055:8055/tcp
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/directus/uploads/:/directus/uploads/:rw
+      - /opt/appdata/directus/extensions/:/directus/extensions/:rw
+      - /opt/appdata/directus/database/:/directus/database/:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

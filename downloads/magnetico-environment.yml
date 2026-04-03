@@ -1,0 +1,29 @@
+---
+services:
+  magnetico-environment:
+    hostname: magnetico-environment
+    container_name: magnetico-environment
+    image: dyonr/magnetico-environment
+    restart: unless-stopped
+    environment:
+      - PGID=100
+      - PUID=99
+      - TZ=UTC
+      - MAGNETICOW_USERNAME=magnetico
+      - MAGNETICOW_PASSWORD=magnetico
+      - MAGNETICOD_NEIGHBORS=1000
+      - MAGNETICOD_LEECHES=50
+      - MAGNETICOW_ADDRESS=0.0.0.0
+      - MAGNETICOD_ADDRESS=0.0.0.0
+      - MAGNETICOD_INTERVAL=`1
+      - MAGNETICOD_PORT=0
+    ports:
+      - 8556:8080/tcp
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/magnetico:/root/.local/share/magneticod:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

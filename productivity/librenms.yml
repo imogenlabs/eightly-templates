@@ -1,0 +1,34 @@
+---
+services:
+  librenms:
+    hostname: librenms
+    container_name: librenms
+    image: librenms/librenms:latest
+    restart: unless-stopped
+    environment:
+      - PGID=100
+      - PUID=99
+      - TZ=UTC
+      - MEMORY_LIMIT=256M
+      - UPLOAD_MAX_SIZE=16M
+      - OPCACHE_MEM_SIZE=128
+      - LISTEN_IPV6=true
+      - REAL_IP_FROM=0.0.0.0/32
+      - REAL_IP_HEADER=X-Forwarded-For
+      - LOG_IP_VAR=remote_addr
+      - DB_PORT=3306
+      - DB_NAME=test
+      - DB_TIMEOUT=60
+      - LIBRENMS_BASE_URL=/
+      - LIBRENMS_SNMP_COMMUNITY=public
+    ports:
+      - 8000:8000/tcp
+      - 514:514/udp
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/librenms/:/data:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

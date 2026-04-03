@@ -1,0 +1,30 @@
+---
+services:
+  docker-wyze-bridge:
+    hostname: docker-wyze-bridge
+    container_name: docker-wyze-bridge
+    image: mrlt8/wyze-bridge
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - WB_AUTH=True
+      - NET_MODE=ANY
+      - FRESH_DATA=False
+      - ENABLE_AUDIO=True
+      - SUBSTREAM=False
+      - ROTATE_DOOR=False
+    ports:
+      - 8554:8554/tcp
+      - 1935:1935/tcp
+      - 8888:8888/tcp
+      - 8889:8889/tcp
+      - 8189:8189/udp
+      - 5000:5000/tcp
+    networks:
+      - proxy
+networks:
+  proxy:
+    driver: bridge
+    external: true

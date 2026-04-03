@@ -1,0 +1,34 @@
+---
+services:
+  imagemaid:
+    hostname: imagemaid
+    container_name: imagemaid
+    image: kometateam/imagemaid
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - MODE=report|move|restore|clear|remove|nothing
+      - LOCAL_DB=False|True
+      - IGNORE_RUNNING=False|True
+      - USE_EXISTING=False|True
+      - PHOTO_TRANSCODER=False|True
+      - EMPTY_TRASH=False|True
+      - CLEAN_BUNDLES=False|True
+      - OPTIMIZE_DB=False|True
+      - OVERLAYS_ONLY=False|True
+      - TIMEOUT=600
+      - NO_VERIFY_SSL=False|True
+      - SLEEP=60
+      - TRACE=False|True
+      - LOG_REQUESTS=False|True
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/imagemaid/config:/config:rw
+      - /opt/appdata/imagemaid/plex:/plex:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

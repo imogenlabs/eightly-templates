@@ -1,0 +1,30 @@
+---
+services:
+  machinaris-profit:
+    hostname: machinaris-profit
+    container_name: machinaris-profit
+    image: ghcr.io/guydavis/machinaris-profit
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - plots_dir=/plots1
+      - mode=fullnode
+      - blockchains=profit
+      - blockchain_db_download=false
+    ports:
+      - 8944:8944/tcp
+      - 48444:48444/tcp
+      - 48447:48447/tcp
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/machinaris-profit:/root/.chia:rw
+      - /opt/appdata/machinaris/mnemonic.txt:/root/.chia/mnemonic.txt:ro
+      - /opt/appdata/machinaris-profit/plots1:/plots1:rw
+      - /opt/appdata/machinaris-profit/plotting:/plotting:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

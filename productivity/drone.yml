@@ -1,0 +1,24 @@
+---
+services:
+  drone:
+    hostname: drone
+    container_name: drone
+    image: drone/drone
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - DRONE_SERVER_HOST=drone.example.com
+      - DRONE_SERVER_PROTO=https
+    ports:
+      - 80:80/tcp
+      - 443:443/tcp
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/drone:/data:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

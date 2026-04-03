@@ -1,0 +1,23 @@
+---
+services:
+  halflife-deathmatch:
+    hostname: halflife-deathmatch
+    container_name: halflife-deathmatch
+    image: ghcr.io/ich777/steamcmd:hldm
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+    ports:
+      - 27015:27015/tcp
+      - 27015:27015/udp
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/halflife-deathmatch/serverdata/steamcmd:/serverdata/steamcmd:rw
+      - /opt/appdata/halflife-deathmatch/serverdata/serverfiles:/serverdata/serverfiles:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

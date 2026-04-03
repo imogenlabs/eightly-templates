@@ -1,0 +1,19 @@
+---
+services:
+  confluence:
+    hostname: confluence
+    container_name: confluence
+    image: atlassian/confluence-server
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/confluence/var/atlassian/application-data/confluence:/var/atlassian/application-data/confluence:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

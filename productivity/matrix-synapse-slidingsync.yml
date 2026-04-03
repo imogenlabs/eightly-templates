@@ -1,0 +1,20 @@
+---
+services:
+  matrix-synapse-slidingsync:
+    hostname: matrix-synapse-slidingsync
+    container_name: matrix-synapse-slidingsync
+    image: ghcr.io/matrix-org/sliding-sync:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - SYNCV3_BINDADDR=0.0.0.0:8009
+    ports:
+      - 8009:8009/tcp
+    networks:
+      - proxy
+networks:
+  proxy:
+    driver: bridge
+    external: true

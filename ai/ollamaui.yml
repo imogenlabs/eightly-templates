@@ -1,0 +1,23 @@
+---
+services:
+  ollamaui:
+    hostname: ollamaui
+    container_name: ollamaui
+    image: ghcr.io/chrizzo84/ollamaui
+    restart: unless-stopped
+    environment:
+      - PGID=100
+      - PUID=99
+      - TZ=UTC
+    ports:
+      - 3000:3000/tcp
+      - 11434:11434/tcp
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/OllamaUI/ollama_models:/root/.ollama:rw
+      - /opt/appdata/OllamaUI/ui_database:/app/data:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

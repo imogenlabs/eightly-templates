@@ -1,0 +1,35 @@
+---
+services:
+  coming-soon:
+    hostname: coming-soon
+    container_name: coming-soon
+    image: chadwpalm/coming-soon:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - CRON_SCHEDULE=0 0 * * *
+      - INPUT_FILE=ComingSoon.mp4
+      - FONT_FILE=MyFont.ttf
+      - FONT_SIZE=70
+      - FONT_COLOR=white
+      - X_COORD=300
+      - Y_COORD=150
+      - CENTER_TEXT=false|true
+      - LINE_SPACING=10
+      - START_TIME=5
+      - END_TIME=13
+      - ICAL_URL_RADARR=http://IP_ADDRESS:7878/feed/v3/calendar/Radarr.ics?apikey=thisismyapikey
+      - ICAL_URL_SONARR=http://IP_ADDRESS:8989/feed/v3/calendar/Sonarr.ics?apikey=thisismyapikey
+      - UID=1000
+      - GID=1000
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/coming_soon/config:/config:rw
+      - /opt/appdata/coming_soon/output:/output:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

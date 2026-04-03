@@ -1,0 +1,26 @@
+---
+services:
+  machinaris-mint-harvester:
+    hostname: machinaris-mint-harvester
+    container_name: machinaris-mint-harvester
+    image: ghcr.io/guydavis/machinaris-mint
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - plots_dir=/plots1
+      - farmer_port=29227
+      - mode=harvester
+      - blockchains=mint
+    ports:
+      - 8950:8950/tcp
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/machinaris-mint:/root/.chia:rw
+      - /opt/appdata/machinaris-mint-harvester/plots1:/plots1:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

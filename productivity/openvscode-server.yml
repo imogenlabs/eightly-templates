@@ -1,0 +1,23 @@
+---
+services:
+  openvscode-server:
+    hostname: openvscode-server
+    container_name: openvscode-server
+    image: lscr.io/linuxserver/openvscode-server
+    restart: unless-stopped
+    environment:
+      - PGID=100
+      - PUID=99
+      - TZ=UTC
+      - SUDO_PASSWORD=password
+      - UMASK=022
+    ports:
+      - 3000:3000/tcp
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/openvscode-server/config:/config:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

@@ -1,0 +1,23 @@
+---
+services:
+  necesse:
+    hostname: necesse
+    container_name: necesse
+    image: ghcr.io/ich777/steamcmd:necesse
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+    ports:
+      - 14159:14159/udp
+      - 8080:8080/tcp
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/necesse/serverdata/steamcmd:/serverdata/steamcmd:rw
+      - /opt/appdata/necesse/serverdata/serverfiles:/serverdata/serverfiles:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

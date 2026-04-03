@@ -1,0 +1,23 @@
+---
+services:
+  pairdrop:
+    hostname: pairdrop
+    container_name: pairdrop
+    image: lscr.io/linuxserver/pairdrop
+    restart: unless-stopped
+    environment:
+      - PGID=100
+      - PUID=99
+      - TZ=UTC
+      - RATE_LIMIT=false
+      - WS_FALLBACK=false
+      - DEBUG_MODE=false
+      - UMASK=022
+    ports:
+      - 3000:3000/tcp
+    networks:
+      - proxy
+networks:
+  proxy:
+    driver: bridge
+    external: true

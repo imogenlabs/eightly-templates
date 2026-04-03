@@ -1,0 +1,23 @@
+---
+services:
+  plex-utills:
+    hostname: plex-utills
+    container_name: plex-utills
+    image: jkirkcaldy/plex-utills
+    restart: unless-stopped
+    environment:
+      - PGID=100
+      - PUID=99
+      - TZ=UTC
+    ports:
+      - 80:80/tcp
+    networks:
+      - proxy
+    volumes:
+      - /mnt/plex-media:/films:ro
+      - /opt/appdata/plex-utills:/config:rw
+      - /mnt/appdata/plex-utills/logs:/logs:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

@@ -1,0 +1,28 @@
+---
+services:
+  mysql:
+    hostname: mysql
+    container_name: mysql
+    image: mysql
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - MYSQL_RANDOM_ROOT_PASSWORD=yes|
+      - MYSQL_DATABASE=MYSQL_DATABASE
+      - MYSQL_USER=MYSQL_USER
+      - MYSQL_PASSWORD=MYSQL_PASSWORD
+    ports:
+      - 3306:3306/tcp
+    networks:
+      - proxy
+    volumes:
+      - /mnt/cache/appdata/mysql/data:/var/lib/mysql:rw
+      - /mnt/cache/appdata/mysql/logs:/var/log/mysql:rw
+      - /mnt/cache/appdata/mysql/conf.d:/etc/mysql/conf.d:rw
+      - /mnt/cache/appdata/mysql/initdb:/docker-entrypoint-initdb.d:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

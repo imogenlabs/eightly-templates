@@ -1,0 +1,31 @@
+---
+services:
+  dsmrreader:
+    hostname: dsmrreader
+    container_name: dsmrreader
+    image: xirixiz/dsmr-reader-docker
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - DJANGO_DATABASE_HOST=[IP]
+      - DSMRREADER_ADMIN_PASSWORD=dsmrreader
+      - DATALOGGER_MODE=receiver|standalone
+      - DATALOGGER_SERIAL_PORT=|/dev/ttyUSB0
+      - DATALOGGER_SERIAL_BAUDRATE=|115200
+      - DJANGO_DATABASE_PORT=5432
+      - DJANGO_DATABASE_NAME=dsmrreader
+      - DATALOGGER_SLEEP=5
+      - SD_USER=nobody
+      - SD_GROUP=users
+    ports:
+      - 80:80/tcp
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/dsmrreader/home/dsmr/app/backups:/home/dsmr/app/backups:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

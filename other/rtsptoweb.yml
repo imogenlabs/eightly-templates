@@ -1,0 +1,21 @@
+---
+services:
+  rtsptoweb:
+    hostname: rtsptoweb
+    container_name: rtsptoweb
+    image: ghcr.io/deepch/rtsptoweb:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+    ports:
+      - 8083:8083/tcp
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/rtsp_to_web/config.json:/config/config.json:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

@@ -1,0 +1,26 @@
+---
+services:
+  2fauth:
+    hostname: 2fauth
+    container_name: 2fauth
+    image: 2fauth/2fauth:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - APP_DEBUG=false|true
+      - LOG_LEVEL=info|debug|notice|warning|error|critical|alert|emergency
+      - MAIL_VERIFY_SSL_PEER=true|false
+      - AUTHENTICATION_GUARD=web-guard|reverse-proxy-guard
+      - WEBAUTHN_USER_VERIFICATION=preferred|required|discouraged
+    ports:
+      - 8000:8000/tcp
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/2fauth/2fauth:/2fauth:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

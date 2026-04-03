@@ -1,0 +1,21 @@
+---
+services:
+  wrapperr:
+    hostname: wrapperr
+    container_name: wrapperr
+    image: aunefyren/wrapperr
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+    ports:
+      - 8282:8282/tcp
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/plex-wrapped:/app/config:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

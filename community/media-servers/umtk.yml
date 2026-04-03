@@ -1,0 +1,20 @@
+---
+services:
+  umtk:
+    hostname: umtk
+    container_name: umtk
+    image: netplexflix/umtk:latest
+    restart: unless-stopped
+    environment:
+      - PGID=100
+      - PUID=099
+      - TZ=UTC
+      - CRON=0 2 * * *
+      - DOCKER=true|false
+    network_mode: host
+    volumes:
+      - /opt/appdata/umtk/app/kometa:/app/kometa:rw
+      - /opt/appdata/umtk/video:/video:rw
+      - /opt/appdata/umtk/data/media/tv:/data/media/tv:rw
+      - /opt/appdata/umtk/data/media/movies:/data/media/movies:rw
+      - /opt/appdata/umtk/config:/app/config:rw

@@ -1,0 +1,23 @@
+---
+services:
+  plauna:
+    hostname: plauna
+    container_name: plauna
+    image: ozangulle/plauna:dev
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - PLAUNA_ARGS=--config-file=/config/plauna.edn
+    ports:
+      - 8080:8080/tcp
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/plauna/data:/data:rw
+      - /opt/appdata/plauna/config:/config:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

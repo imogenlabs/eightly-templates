@@ -1,0 +1,27 @@
+---
+services:
+  flexget:
+    hostname: flexget
+    container_name: flexget
+    image: lscr.io/linuxserver/flexget
+    restart: unless-stopped
+    environment:
+      - PGID=100
+      - PUID=99
+      - TZ=UTC
+      - FG_LOG_LEVEL=info
+      - FG_LOG_FILE=/config/flexget.log
+      - FG_CONFIG_FILE=/config/.flexget/config.yml
+      - FG_WEBUI_PASSWORD=info
+      - UMASK=022
+    ports:
+      - 5050:5050/tcp
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/flexget/config:/config:rw
+      - /opt/appdata/flexget/data:/data:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

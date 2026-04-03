@@ -1,0 +1,25 @@
+---
+services:
+  pritunl:
+    hostname: pritunl
+    container_name: pritunl
+    image: bashninja/docker-pritunl
+    restart: unless-stopped
+    environment:
+      - PGID=100
+      - PUID=99
+      - TZ=UTC
+    ports:
+      - 9699:80/tcp
+      - 9700:443/tcp
+      - 1194:1194/tcp
+      - 1194:1194/udp
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/pritunl:/config:rw
+    privileged: true
+networks:
+  proxy:
+    driver: bridge
+    external: true

@@ -1,0 +1,31 @@
+---
+services:
+  jackettvpn:
+    hostname: jackettvpn
+    container_name: jackettvpn
+    image: dyonr/jackettvpn
+    restart: unless-stopped
+    environment:
+      - PGID=100
+      - PUID=99
+      - TZ=UTC
+      - VPN_ENABLED=yes
+      - VPN_TYPE=openvpn
+      - LAN_NETWORK=192.168.0.0/24
+      - NAME_SERVERS=1.1.1.1,1.0.0.1
+      - UMASK=002
+      - HEALTH_CHECK_HOST=one.one.one.one
+      - HEALTH_CHECK_INTERVAL=300
+      - HEALTH_CHECK_SILENT=1
+    ports:
+      - 9117:9117/tcp
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/jackettvpn/blackhole:/blackhole:rw
+      - /opt/appdata/jackettvpn/:/config:rw
+    privileged: true
+networks:
+  proxy:
+    driver: bridge
+    external: true

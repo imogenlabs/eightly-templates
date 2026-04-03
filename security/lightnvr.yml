@@ -1,0 +1,28 @@
+---
+services:
+  lightnvr:
+    hostname: lightnvr
+    container_name: lightnvr
+    image: ghcr.io/opensensor/lightnvr
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - GO2RTC_CONFIG_PERSIST=True
+      - LIGHTNVR_AUTO_INIT=True
+    ports:
+      - 8080:8080/tcp
+      - 8554:8554/tcp
+      - 8555:8555/tcp
+      - 8555:8555/udp
+      - 1984:1984/tcp
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/lightnvr/config:/etc/lightnvr:rw
+      - /opt/appdata/lightnvr/var/lib/lightnvr/data:/var/lib/lightnvr/data:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

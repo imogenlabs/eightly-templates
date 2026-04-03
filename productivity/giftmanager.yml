@@ -1,0 +1,22 @@
+---
+services:
+  giftmanager:
+    hostname: giftmanager
+    container_name: giftmanager
+    image: icbest/giftmanager
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+    ports:
+      - 5000:5000/tcp
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/giftmanager/app/data:/app/data:rw
+      - /var/run/docker.sock:/var/run/docker.sock:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

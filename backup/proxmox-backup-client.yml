@@ -1,0 +1,18 @@
+---
+services:
+  proxmox-backup-client:
+    hostname: proxmox-backup-client
+    container_name: proxmox-backup-client
+    image: aterfax/pbs-client
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - CRON_SCHEDULE=0 */4 * * *
+    network_mode: host
+    volumes:
+      - /opt/appdata/proxmox-backup-client/root/.config/proxmox-backup/:/root/.config/proxmox-backup/:rw
+      - /opt/appdata/proxmox-backup-client/backups/path1:/backups/path1:ro
+      - /opt/appdata/proxmox-backup-client/backups/path2:/backups/path2:ro
+      - /opt/appdata/proxmox-backup-client/backups/path3:/backups/path3:ro

@@ -1,0 +1,23 @@
+---
+services:
+  odoo18:
+    hostname: odoo18
+    container_name: odoo18
+    image: odoo:18
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+    ports:
+      - 8069:8069/tcp
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/odoo18/var/lib/odoo:/var/lib/odoo:rw
+      - /opt/appdata/odoo18/etc/odoo:/etc/odoo:rw
+      - /opt/appdata/odoo18/mnt/extra-addons:/mnt/extra-addons:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

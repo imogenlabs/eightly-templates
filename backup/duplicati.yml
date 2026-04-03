@@ -1,42 +1,24 @@
 ---
 services:
   duplicati:
-    hostname: "duplicati"
-    container_name: "duplicati"
+    hostname: duplicati
+    container_name: duplicati
+    image: lscr.io/linuxserver/duplicati
+    restart: unless-stopped
     environment:
-      - "PGID=${ID}"
-      - "PUID=${ID}"
-      - "TZ=${TZ}"
-      - "UMASK=${UMASK}"
-    image: "lscr.io/linuxserver/duplicati:version-v2.1.0.4_stable_2025-01-31-ls235"
-    restart: "${RESTARTAPP}"
+      - PGID=100
+      - PUID=99
+      - TZ=UTC
+      - UMASK=022
+    ports:
+      - 8200:8200/tcp
     networks:
-      - ${DOCKERNETWORK}
-    security_opt:
-      - "${SECURITYOPS}:${SECURITYOPSSET}"
+      - proxy
     volumes:
-      - "${APPFOLDER}/duplicati:/config:rw"
-      - "${APPFOLDER}:${APPFOLDER}:rw"
-      - "unionfs:/backups:rw"
-    labels:
-      - "traefik.enable=true"
-      - "traefik.docker.network=proxy"
-      - "dockupdater.enable=true"
-      - "traefik.http.routers.duplicati-rtr.entrypoints=https"
-      - "traefik.http.routers.duplicati-rtr.rule=Host(`duplicati.${DOMAIN}`)"
-      - "traefik.http.routers.duplicati-rtr.tls=true"
-      - "traefik.http.routers.duplicati-rtr.tls.certresolver=dns-cloudflare"
-      - "traefik.http.routers.duplicati-rtr.middlewares=chain-authelia@file"
-      - "traefik.http.routers.duplicati-rtr.service=duplicati-svc"
-      - "traefik.http.services.duplicati-svc.loadbalancer.server.port=8200"
+      - /opt/appdata/duplicati/config:/config:rw
+      - /opt/appdata/duplicati/backups:/backups:rw
+      - /opt/appdata/duplicati/source:/source:rw
 networks:
   proxy:
     driver: bridge
     external: true
-volumes:
-  unionfs:
-    driver: local
-    driver_opts:
-      type: none
-      o: bind
-      device: /mnt

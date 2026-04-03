@@ -1,0 +1,24 @@
+---
+services:
+  plex-discord-role-management:
+    hostname: plex-discord-role-management
+    container_name: plex-discord-role-management
+    image: cyaondanet/plex_discord_role_management:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - defaultPrefix=!
+      - node_hook_port=3000
+      - DEBUG_MODE=0
+    ports:
+      - 3000:3000/tcp
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/plex-discord-role-management/app/config:/app/config:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

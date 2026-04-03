@@ -1,0 +1,21 @@
+---
+services:
+  openrct2:
+    hostname: openrct2
+    container_name: openrct2
+    image: ghcr.io/ich777/openrct2server
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+    ports:
+      - 11753:11753/tcp
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/openrct2/serverdata/serverfiles:/serverdata/serverfiles:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

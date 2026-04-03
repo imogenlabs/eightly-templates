@@ -1,0 +1,30 @@
+---
+services:
+  machinaris-flax:
+    hostname: machinaris-flax
+    container_name: machinaris-flax
+    image: ghcr.io/guydavis/machinaris-flax
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - plots_dir=/plots1
+      - mode=fullnode
+      - blockchains=flax
+      - blockchain_db_download=false
+    ports:
+      - 8928:8928/tcp
+      - 6888:6888/tcp
+      - 6885:6885/tcp
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/machinaris-flax:/root/.chia:rw
+      - /opt/appdata/machinaris/mnemonic.txt:/root/.chia/mnemonic.txt:ro
+      - /opt/appdata/machinaris-flax/plots1:/plots1:rw
+      - /opt/appdata/machinaris-flax/plotting:/plotting:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

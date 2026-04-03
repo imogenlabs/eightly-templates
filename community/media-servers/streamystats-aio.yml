@@ -1,0 +1,14 @@
+---
+services:
+  streamystats-aio:
+    hostname: streamystats-aio
+    container_name: streamystats-aio
+    image: fredrikburmester/streamystats-v2-aio:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+    network_mode: host
+    volumes:
+      - /opt/appdata/streamystats-aio/var/lib/postgresql/data:/var/lib/postgresql/data:rw

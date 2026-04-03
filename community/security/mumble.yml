@@ -1,0 +1,31 @@
+---
+services:
+  mumble:
+    hostname: mumble
+    container_name: mumble
+    image: mumblevoip/mumble-server:latest
+    restart: unless-stopped
+    environment:
+      - PGID=100
+      - PUID=99
+      - TZ=UTC
+      - MUMBLE_CONFIG_welcometext=Welcome! Please be nice.
+      - MUMBLE_CONFIG_users=25
+      - MUMBLE_CONFIG_bandwidth=96000
+      - MUMBLE_CONFIG_allowping=true
+      - MUMBLE_CONFIG_autobanAttempts=10
+      - MUMBLE_CONFIG_autobanTimeframe=120
+      - MUMBLE_CONFIG_autobanTime=300
+      - MUMBLE_VERBOSE=false
+    ports:
+      - 64738:64738/tcp
+      - 64738:64738/udp
+    networks:
+      - proxy
+    volumes:
+      - /etc/localtime:/etc/localtime:ro
+      - /opt/appdata/mumble:/data:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

@@ -1,0 +1,22 @@
+---
+services:
+  network-optimizer-speedtest:
+    hostname: network-optimizer-speedtest
+    container_name: network-optimizer-speedtest
+    image: ghcr.io/ozark-connect/speedtest:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=America/Chicago
+      - OPENSPEEDTEST_PORT=3005
+      - OPENSPEEDTEST_HTTPS=false
+      - OPENSPEEDTEST_HTTPS_PORT=443
+    ports:
+      - 3005:3000/tcp
+    networks:
+      - proxy
+networks:
+  proxy:
+    driver: bridge
+    external: true

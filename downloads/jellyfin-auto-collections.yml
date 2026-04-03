@@ -1,0 +1,15 @@
+---
+services:
+  jellyfin-auto-collections:
+    hostname: jellyfin-auto-collections
+    container_name: jellyfin-auto-collections
+    image: ghcr.io/ghomashudson/jellyfin-auto-collections:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=Europe/London
+      - CRONTAB=0 0 * * *
+    network_mode: host
+    volumes:
+      - /opt/appdata/jellyfin-auto-collections/app/config:/app/config:rw

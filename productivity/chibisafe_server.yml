@@ -1,0 +1,21 @@
+---
+services:
+  chibisafe-server:
+    hostname: chibisafe-server
+    container_name: chibisafe-server
+    image: chibisafe/chibisafe-server:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/chibisafe-server/app/database:/app/database:rw
+      - /opt/appdata/chibisafe-server/app/uploads:/app/uploads:rw
+      - /opt/appdata/chibisafe-server/app/logs:/app/logs:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

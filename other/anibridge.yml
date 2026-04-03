@@ -1,0 +1,22 @@
+---
+services:
+  anibridge:
+    hostname: anibridge
+    container_name: anibridge
+    image: ghcr.io/anibridge/anibridge:beta
+    restart: unless-stopped
+    environment:
+      - PGID=100
+      - PUID=99
+      - TZ=UTC
+      - UMASK=022
+    ports:
+      - 4848:4848/tcp
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/anibridge:/config:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

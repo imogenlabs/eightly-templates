@@ -1,0 +1,22 @@
+---
+services:
+  longvinter:
+    hostname: longvinter
+    container_name: longvinter
+    image: ghcr.io/ich777/steamcmd:longvinter
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+    ports:
+      - 27016:27016/udp
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/longvinter/serverdata/steamcmd:/serverdata/steamcmd:rw
+      - /opt/appdata/longvinter/serverdata/serverfiles:/serverdata/serverfiles:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

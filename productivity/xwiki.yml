@@ -1,0 +1,21 @@
+---
+services:
+  xwiki:
+    hostname: xwiki
+    container_name: xwiki
+    image: xwiki:lts-mysql-tomcat
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+    ports:
+      - 8080:8080/tcp
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/xwiki/usr/local/xwiki:/usr/local/xwiki:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

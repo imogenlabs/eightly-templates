@@ -1,0 +1,21 @@
+---
+services:
+  starmade:
+    hostname: starmade
+    container_name: starmade
+    image: ghcr.io/ich777/starmade-server
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+    ports:
+      - 4242:4242/tcp
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/starmade/starmade:/starmade:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

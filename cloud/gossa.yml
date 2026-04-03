@@ -1,0 +1,26 @@
+---
+services:
+  gossa:
+    hostname: gossa
+    container_name: gossa
+    image: pldubouilh/gossa:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - READONLY=false|true
+      - FOLLOW_SYMLINKS=false|true
+      - PREFIX=/
+      - UID=99
+      - GID=100
+    ports:
+      - 8001:8001/tcp
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/gossa/:/shared:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

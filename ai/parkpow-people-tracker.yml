@@ -1,0 +1,19 @@
+---
+services:
+  parkpow-people-tracker:
+    hostname: parkpow-people-tracker
+    container_name: parkpow-people-tracker
+    image: platerecognizer/people-tracker:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/people_tracker/stream:/people-data:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

@@ -1,0 +1,24 @@
+---
+services:
+  open-ethereum:
+    hostname: open-ethereum
+    container_name: open-ethereum
+    image: openethereum/openethereum
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+    ports:
+      - 8545:8545/tcp
+      - 8546:8546/tcp
+      - 30303:30303/tcp
+      - 30303:30303/udp
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/openethereum:/home/openethereum/.local/share/openethereum/:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

@@ -1,0 +1,21 @@
+---
+services:
+  dependency-track-api-server:
+    hostname: dependency-track-api-server
+    container_name: dependency-track-api-server
+    image: dependencytrack/apiserver
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+    ports:
+      - 8080:8080/tcp
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/dependency-track-api-server/data:/data:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

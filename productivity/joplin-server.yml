@@ -1,0 +1,26 @@
+---
+services:
+  joplin-server:
+    hostname: joplin-server
+    container_name: joplin-server
+    image: joplin/server:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - APP_PORT=22300
+      - APP_BASE_URL=http://[IP]:22300
+      - DB_CLIENT=pg
+      - POSTGRES_HOST=[IP]
+      - POSTGRES_DATABASE=joplindb
+      - POSTGRES_PORT=5432
+      - POSTGRES_USER=joplin
+    ports:
+      - 22300:22300/tcp
+    networks:
+      - proxy
+networks:
+  proxy:
+    driver: bridge
+    external: true

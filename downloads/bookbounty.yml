@@ -1,0 +1,33 @@
+---
+services:
+  bookbounty:
+    hostname: bookbounty
+    container_name: bookbounty
+    image: thewicklowwolf/bookbounty:latest
+    restart: unless-stopped
+    environment:
+      - PGID=100
+      - PUID=99
+      - TZ=UTC
+      - readarr_address=http://192.168.1.2:8787
+      - request_timeout=120
+      - selected_language=English
+      - preferred_extensions_fiction=.epub, .mobi, .azw3, .djvu
+      - library_scan_on_completion=True
+      - search_type=fiction
+      - minimum_match_ratio=90
+      - sleep_interval=0
+      - selected_path_type=file
+      - preferred_extensions_non_fiction=.pdf, .epub, .mobi, .azw3, .djvu
+    ports:
+      - 5000:5000/tcp
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/bookbounty:/bookbounty/config:rw
+      - /mnt/bookbounty:/bookbounty/downloads:rw
+      - /opt/appdata/bookbounty/etc/localtime:/etc/localtime:ro
+networks:
+  proxy:
+    driver: bridge
+    external: true

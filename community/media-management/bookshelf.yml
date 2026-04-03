@@ -1,0 +1,23 @@
+---
+services:
+  bookshelf:
+    hostname: bookshelf
+    container_name: bookshelf
+    image: ghcr.io/pennydreadful/bookshelf:softcover
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+    ports:
+      - 8787:8787/tcp
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/bookshelf/:/config:rw
+      - /opt/appdata/bookshelf/downloads:/downloads:rw
+      - /opt/appdata/bookshelf/media:/media:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

@@ -1,0 +1,30 @@
+---
+services:
+  db-backup:
+    hostname: db-backup
+    container_name: db-backup
+    image: tiredofit/db-backup:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - DB01_TYPE=mysql|pgsql|mongo|redis|influx|couch|mssql|sqlite3
+      - DEFAULT_SPLIT_DB=TRUE|FALSE
+      - DEFAULT_COMPRESSION=ZSTD|BZ|XZ|GZ|NONE
+      - DEFAULT_COMPRESSION_LEVEL=3|1|2|4|5|6|7|8|9|10|11|12|13|14|15|16|17|18|19
+      - DEFAULT_GZ_RSYNCABLE=FALSE|TRUE
+      - DEBUG_MODE=FALSE|TRUE
+      - CONTAINER_ENABLE_MONITORING=FALSE|TRUE
+      - DEFAULT_CHECKSUM=NONE|SHA1|MD5
+      - DEFAULT_CREATE_LATEST_SYMLINK=FALSE|TRUE
+      - DEFAULT_ENABLE_PARALLEL_COMPRESSION=autodetected
+      - DEFAULT_FILESYSTEM_PERMISSION=777
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/db-backup/backup:/backup:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

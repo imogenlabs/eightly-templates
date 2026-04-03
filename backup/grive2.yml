@@ -1,0 +1,19 @@
+---
+services:
+  grive2:
+    hostname: grive2
+    container_name: grive2
+    image: agusalex/grive2
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/grive2/drive:/drive:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

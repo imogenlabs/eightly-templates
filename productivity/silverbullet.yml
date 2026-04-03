@@ -1,0 +1,22 @@
+---
+services:
+  silverbullet:
+    hostname: silverbullet
+    container_name: silverbullet
+    image: zefhemel/silverbullet
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - SB_USER=admin:admin
+    ports:
+      - 3000:3000/tcp
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/silverbullet/data:/space:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

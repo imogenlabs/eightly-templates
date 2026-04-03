@@ -1,0 +1,23 @@
+---
+services:
+  luanti:
+    hostname: luanti
+    container_name: luanti
+    image: lscr.io/linuxserver/luanti
+    restart: unless-stopped
+    environment:
+      - PGID=100
+      - PUID=99
+      - TZ=UTC
+      - CLI_ARGS=--gameid devtest
+      - UMASK=022
+    ports:
+      - 30000:30000/udp
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/luanti/config/.minetest:/config/.minetest:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

@@ -1,0 +1,28 @@
+---
+services:
+  pastey:
+    hostname: pastey
+    container_name: pastey
+    image: cesura/pastey
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - PASTEY_RESTRICT_PASTING=False
+      - PASTEY_RESTRICT_RAW_PASTING=True
+      - PASTEY_RATE_LIMIT=5/hour
+      - PASTEY_RECENT_PASTES=10
+      - PASTEY_BEHIND_PROXY=False
+      - PASTEY_USE_WHITELIST=True
+      - PASTEY_GUESS_THRESHOLD=0.20
+    ports:
+      - 5000:5000/tcp
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/pastey:/app/data:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

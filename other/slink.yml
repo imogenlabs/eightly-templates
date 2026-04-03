@@ -1,0 +1,32 @@
+---
+services:
+  slink:
+    hostname: slink
+    container_name: slink
+    image: anirdev/slink:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - USER_APPROVAL_REQUIRED=true|false
+      - USER_ALLOW_UNAUTHENTICATED_ACCESS=true|false
+      - USER_PASSWORD_MIN_LENGTH=6
+      - USER_PASSWORD_REQUIREMENTS=15
+      - IMAGE_MAX_SIZE=15M
+      - IMAGE_STRIP_EXIF_METADATA=true|false
+      - STORAGE_PROVIDER=local|smb|s3
+      - ORIGIN=http://localhost:3000
+      - SWOOLE_WORKER_NUM=4
+      - API_ENABLED=true|false
+    ports:
+      - 3000:3000/tcp
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/slink/app/slink/images:/app/slink/images:rw
+      - /opt/appdata/slink/data:/app/var/data:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

@@ -1,0 +1,22 @@
+---
+services:
+  seafile-13:
+    hostname: seafile-13
+    container_name: seafile-13
+    image: seafileltd/seafile-mc:13.0-latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - SEAFILE_MYSQL_DB_SEAFILE_DB_NAME=The database name of seafile
+    ports:
+      - 80:80/tcp
+    networks:
+      - proxy
+    volumes:
+      - /mnt/seafile/:/shared/:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

@@ -1,0 +1,28 @@
+---
+services:
+  killingfloor:
+    hostname: killingfloor
+    container_name: killingfloor
+    image: ghcr.io/ich777/steamcmd:killingfloor
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+    ports:
+      - 7707:7707/udp
+      - 7708:7708/udp
+      - 7717:7717/udp
+      - 28852:28852/tcp
+      - 28852:28852/udp
+      - 8075:8075/tcp
+      - 20560:20560/udp
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/killingfloor/serverdata/steamcmd:/serverdata/steamcmd:rw
+      - /opt/appdata/killingfloor/serverdata/serverfiles:/serverdata/serverfiles:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

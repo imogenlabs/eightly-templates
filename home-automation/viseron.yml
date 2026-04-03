@@ -1,0 +1,21 @@
+---
+services:
+  viseron:
+    hostname: viseron
+    container_name: viseron
+    image: roflcoopter/viseron
+    restart: unless-stopped
+    environment:
+      - PGID=0
+      - PUID=0
+      - TZ=UTC
+    ports:
+      - 8888:8888/tcp
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/viseron/config:/config:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

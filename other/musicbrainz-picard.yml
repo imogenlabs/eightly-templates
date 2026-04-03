@@ -1,0 +1,26 @@
+---
+services:
+  musicbrainz-picard:
+    hostname: musicbrainz-picard
+    container_name: musicbrainz-picard
+    image: mikenye/picard
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - DISPLAY_WIDTH=1280
+      - DISPLAY_HEIGHT=768
+      - USER_ID=99
+      - GROUP_ID=100
+    ports:
+      - 5800:5800/tcp
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/musicbrainz-picard/config:/config:rw
+      - /opt/appdata/musicbrainz-picard/storage:/storage:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

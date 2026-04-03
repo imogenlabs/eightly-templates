@@ -1,0 +1,19 @@
+---
+services:
+  s3sync-awscliv2:
+    hostname: s3sync-awscliv2
+    container_name: s3sync-awscliv2
+    image: jvdgt/docker-s3sync
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/s3sync-awscliv2/data/example:/data/example:ro
+networks:
+  proxy:
+    driver: bridge
+    external: true

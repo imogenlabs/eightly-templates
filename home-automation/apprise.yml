@@ -1,0 +1,22 @@
+---
+services:
+  apprise:
+    hostname: apprise
+    container_name: apprise
+    image: caronc/apprise:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - APPRISE_WORKER_COUNT=8
+    ports:
+      - 8000:8000/tcp
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/apprise/:/config:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

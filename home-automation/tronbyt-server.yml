@@ -1,0 +1,23 @@
+---
+services:
+  tronbyt-server:
+    hostname: tronbyt-server
+    container_name: tronbyt-server
+    image: ghcr.io/tronbyt/server:2
+    restart: unless-stopped
+    environment:
+      - PGID=100
+      - PUID=99
+      - TZ=UTC
+    ports:
+      - 8000:8000/tcp
+    networks:
+      - proxy
+    volumes:
+      - /etc/localtime:/etc/localtime:ro
+      - /opt/appdata/tronbyt/data:/app/data:rw
+      - /opt/appdata/tronbyt/users:/app/users:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

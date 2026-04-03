@@ -1,0 +1,21 @@
+---
+services:
+  timetagger:
+    hostname: timetagger
+    container_name: timetagger
+    image: ghcr.io/almarklein/timetagger
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+    ports:
+      - 80:80/tcp
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/timetagger/root/_timetagger:/root/_timetagger:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

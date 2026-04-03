@@ -1,0 +1,23 @@
+---
+services:
+  ontime:
+    hostname: ontime
+    container_name: ontime
+    image: getontime/ontime
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+    ports:
+      - 4001:4001/tcp
+      - 8888:8888/udp
+      - 9999:9999/udp
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/ontime:/data/:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

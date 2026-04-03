@@ -1,0 +1,16 @@
+---
+services:
+  elastiflow:
+    hostname: elastiflow
+    container_name: elastiflow
+    image: elastiflow/flow-collector:5.3.4
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - EF_FLOW_SERVER_UDP_IP=0.0.0.0
+      - EF_FLOW_SERVER_UDP_PORT=9995
+    network_mode: host
+    volumes:
+      - /opt/appdata/elastiflow:/etc/elastiflow:rw

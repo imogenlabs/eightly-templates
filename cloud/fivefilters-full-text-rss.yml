@@ -1,0 +1,19 @@
+---
+services:
+  fivefilters-full-text-rss:
+    hostname: fivefilters-full-text-rss
+    container_name: fivefilters-full-text-rss
+    image: heussd/fivefilters-full-text-rss
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+    ports:
+      - 80:80/tcp
+    networks:
+      - proxy
+networks:
+  proxy:
+    driver: bridge
+    external: true

@@ -1,0 +1,21 @@
+---
+services:
+  vertd:
+    hostname: vertd
+    container_name: vertd
+    image: ghcr.io/vert-sh/vertd:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - VERTD_FORCE_GPU=cpu|nvidia|amd|intel|apple
+      - PUBLIC_URL=https://vertd.example.com
+    ports:
+      - 24153:24153/tcp
+    networks:
+      - proxy
+networks:
+  proxy:
+    driver: bridge
+    external: true

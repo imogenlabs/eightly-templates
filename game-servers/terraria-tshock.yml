@@ -1,0 +1,22 @@
+---
+services:
+  terraria-tshock:
+    hostname: terraria-tshock
+    container_name: terraria-tshock
+    image: ghcr.io/ich777/terrariaserver:tshock
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+    ports:
+      - 7777:7777/tcp
+      - 8080:8080/tcp
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/terraria-tshock/serverdata/serverfiles:/serverdata/serverfiles:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

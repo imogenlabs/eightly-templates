@@ -1,0 +1,23 @@
+---
+services:
+  n8n:
+    hostname: n8n
+    container_name: n8n
+    image: docker.n8n.io/n8nio/n8n
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=America/New_York
+      - GENERIC_TIMEZONE=America/New_York
+      - N8N_SECURE_COOKIE=true
+    ports:
+      - 5678:5678/tcp
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/n8n:/home/node/.n8n:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

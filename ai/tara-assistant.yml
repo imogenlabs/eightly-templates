@@ -1,0 +1,21 @@
+---
+services:
+  tara-assistant:
+    hostname: tara-assistant
+    container_name: tara-assistant
+    image: ghcr.io/tarahome/taraassistant:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+    ports:
+      - 8000:8000/tcp
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/tara_assistant/data:/app/data:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

@@ -1,0 +1,15 @@
+---
+services:
+  mymediaforalexa:
+    hostname: mymediaforalexa
+    container_name: mymediaforalexa
+    image: bizmodeller/mymediaforalexa
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+    network_mode: host
+    volumes:
+      - /opt/appdata/mymediaforalexa/datadir:/datadir:rw
+      - /opt/appdata/mymediaforalexa/medialibrary:/medialibrary:rw

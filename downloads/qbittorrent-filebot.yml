@@ -1,0 +1,30 @@
+---
+services:
+  qbittorrent-filebot:
+    hostname: qbittorrent-filebot
+    container_name: qbittorrent-filebot
+    image: imthai/qbittorrent-filebot
+    restart: unless-stopped
+    environment:
+      - PGID=100
+      - PUID=99
+      - TZ=UTC
+      - FILEBOT_ACTION=copy
+      - MOVIE_FORMAT={plex}
+      - SERIE_FORMAT={plex}
+      - ANIME_FORMAT=animes/{n}/{e.pad(3)} - {t}
+      - MUSIC_FORMAT={plex}
+    ports:
+      - 8080:8080/tcp
+      - 6881:6881/tcp
+      - 6881:6881/udp
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/qbittorrent-filebot/media:/media:rw
+      - /opt/appdata/qbittorrent-filebot/downloads:/downloads:rw
+      - /opt/appdata/qbittorrent-filebot/data:/data:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

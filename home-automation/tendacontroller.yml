@@ -1,0 +1,22 @@
+---
+services:
+  tendacontroller:
+    hostname: tendacontroller
+    container_name: tendacontroller
+    image: ponylucky/tenda-controller
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - ROUTER_IP=192.168.1.1
+    ports:
+      - 8800:80/tcp
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/tenda-controller/:/config:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

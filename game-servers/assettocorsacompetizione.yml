@@ -1,0 +1,22 @@
+---
+services:
+  assettocorsacompetizione:
+    hostname: assettocorsacompetizione
+    container_name: assettocorsacompetizione
+    image: ghcr.io/ich777/accompetizione-server
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+    ports:
+      - 9201:9201/tcp
+      - 9201:9201/udp
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/assettocorsacompetizione/acc:/acc:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

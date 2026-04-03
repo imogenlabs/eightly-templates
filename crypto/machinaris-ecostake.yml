@@ -1,0 +1,30 @@
+---
+services:
+  machinaris-ecostake:
+    hostname: machinaris-ecostake
+    container_name: machinaris-ecostake
+    image: ghcr.io/guydavis/machinaris-ecostake
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - plots_dir=/plots1
+      - mode=fullnode
+      - blockchains=ecostake
+      - blockchain_db_download=false
+    ports:
+      - 8942:8942/tcp
+      - 38444:38444/tcp
+      - 38441:38441/tcp
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/machinaris-ecostake:/root/.chia:rw
+      - /opt/appdata/machinaris/mnemonic.txt:/root/.chia/mnemonic.txt:ro
+      - /opt/appdata/machinaris-ecostake/plots1:/plots1:rw
+      - /opt/appdata/machinaris-ecostake/plotting:/plotting:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

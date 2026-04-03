@@ -1,0 +1,22 @@
+---
+services:
+  kodbox:
+    hostname: kodbox
+    container_name: kodbox
+    image: kodcloud/kodbox:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+    ports:
+      - 80:80/tcp
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/kodbox/var/www/html:/var/www/html:rw
+    privileged: true
+networks:
+  proxy:
+    driver: bridge
+    external: true

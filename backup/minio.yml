@@ -1,0 +1,25 @@
+---
+services:
+  minio:
+    hostname: minio
+    container_name: minio
+    image: ghcr.io/imagegenius/minio
+    restart: unless-stopped
+    environment:
+      - PGID=100
+      - PUID=99
+      - TZ=UTC
+      - MINIO_ROOT_USER=minioadmin
+      - MINIO_ROOT_PASSWORD=minioadmin
+      - UMASK=022
+    ports:
+      - 9001:9001/tcp
+      - 9000:9000/tcp
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/minio/config:/config:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

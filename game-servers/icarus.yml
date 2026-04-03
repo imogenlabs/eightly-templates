@@ -1,0 +1,23 @@
+---
+services:
+  icarus:
+    hostname: icarus
+    container_name: icarus
+    image: ghcr.io/ich777/steamcmd:icarus
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+    ports:
+      - 17777:17777/udp
+      - 27015:27015/udp
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/icarus/serverdata/steamcmd:/serverdata/steamcmd:rw
+      - /opt/appdata/icarus/serverdata/serverfiles:/serverdata/serverfiles:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

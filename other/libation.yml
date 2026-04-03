@@ -1,0 +1,24 @@
+---
+services:
+  libation:
+    hostname: libation
+    container_name: libation
+    image: rmcrackan/libation:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - SLEEP_TIME=30m
+      - LIBATION_CONFIG_DIR=/config
+      - LIBATION_BOOKS_DIR=/data
+      - LIBATION_CREATE_DB=true|false
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/libation/config:/config:rw
+      - /opt/appdata/libation/books:/data:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

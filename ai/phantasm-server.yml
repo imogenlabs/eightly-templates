@@ -1,0 +1,20 @@
+---
+services:
+  phantasm-server:
+    hostname: phantasm-server
+    container_name: phantasm-server
+    image: ghcr.io/phantasmlabs/phantasm/server:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+    ports:
+      - 2505:2505/tcp
+      - 2510:2510/tcp
+    networks:
+      - proxy
+networks:
+  proxy:
+    driver: bridge
+    external: true

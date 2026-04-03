@@ -1,0 +1,23 @@
+---
+services:
+  elasticsearch:
+    hostname: elasticsearch
+    container_name: elasticsearch
+    image: elasticsearch:6.6.2
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - discovery.type=single-node
+    ports:
+      - 9200:9200/tcp
+      - 9300:9300/tcp
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/elasticsearch/data:/usr/share/elasticsearch/data:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

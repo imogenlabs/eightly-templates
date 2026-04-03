@@ -1,0 +1,24 @@
+---
+services:
+  borgitory:
+    hostname: borgitory
+    container_name: borgitory
+    image: mlapaglia/borgitory
+    restart: unless-stopped
+    environment:
+      - PGID=100
+      - PUID=99
+      - TZ=UTC
+      - UMASK=022
+    ports:
+      - 8000:8000/tcp
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/borgitory/mnt/repos:/mnt/repos:rw
+      - /opt/appdata/borgitory/mnt/data:/mnt/data:ro
+      - /opt/appdata/borgitory/app/data:/app/data:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

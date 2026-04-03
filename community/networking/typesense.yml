@@ -1,0 +1,23 @@
+---
+services:
+  typesense:
+    hostname: typesense
+    container_name: typesense
+    image: typesense/typesense:29.0
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - TYPESENSE_DATA_DIR=/data
+      - TYPESENSE_ENABLE_CORS=true
+    ports:
+      - 8108:8108/tcp
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/typesense/data:/data:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

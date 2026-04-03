@@ -1,0 +1,22 @@
+---
+services:
+  vertex:
+    hostname: vertex
+    container_name: vertex
+    image: lswl/vertex:stable
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=Asia/Shanghai
+      - PORT=3000
+    ports:
+      - 3000:3000/tcp
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/vertex/vertex:/vertex:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

@@ -1,0 +1,14 @@
+---
+services:
+  plex-notifier:
+    hostname: plex-notifier
+    container_name: plex-notifier
+    image: jjermany/plex-notifier:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=America/Chicago
+    network_mode: host
+    volumes:
+      - /opt/appdata/plex-notifier:/app/instance:rw

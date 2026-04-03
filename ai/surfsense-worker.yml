@@ -1,0 +1,43 @@
+---
+services:
+  surfsense-worker:
+    hostname: surfsense-worker
+    container_name: surfsense-worker
+    image: ghcr.io/modsetter/surfsense_backend:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - DATABASE_URL=postgresql+asyncpg://USERNAME:PASSWORD@IP_ADDRESS:5432/surfsense
+      - NEXT_FRONTEND_URL=http://MY_IP_ADDRESS:3000
+      - AUTH_TYPE=LOCAL|GOOGLE
+      - GOOGLE_CALENDAR_REDIRECT_URI=http://MY_IP_ADDRESS:8000/api/v1/auth/google/calendar/connector/callback
+      - GOOGLE_GMAIL_REDIRECT_URI=http://MY_IP_ADDRESS:8000/api/v1/auth/google/gmail/connector/callback
+      - AIRTABLE_REDIRECT_URI=http://MY_IP_ADDRESS:8000/api/v1/auth/airtable/connector/callback
+      - EMBEDDING_MODEL=mixedbread-ai/mxbai-embed-large-v1
+      - RERANKERS_MODEL_NAME=ms-marco-MiniLM-L-12-v2
+      - RERANKERS_MODEL_TYPE=flashrank
+      - TTS_SERVICE=openai/tts-1
+      - STT_SERVICE=openai/whisper-1
+      - LOCAL_STT_MODEL=base|tiny|small|medium|large-v3
+      - ETL_SERVICE=UNSTRUCTURED|LLAMACLOUD|DOCLING
+      - CELERY_BROKER_URL=redis://MY_IP_ADDRESS:6379/0
+      - CELERY_RESULT_BACKEND=redis://MY_IP_ADDRESS:6379/0
+      - LANGSMITH_TRACING=true
+      - LANGSMITH_ENDPOINT=https://api.smith.langchain.com
+      - UVICORN_HOST=0.0.0.0
+      - UVICORN_PORT=8000
+      - UVICORN_LOG_LEVEL=info
+      - PYTHONPATH=/app
+    ports:
+      - 3001:8000/tcp
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/surfsense/backend/data:/app:rw
+      - /opt/appdata/surfsense/shared/tmp:/tmp:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

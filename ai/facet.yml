@@ -1,0 +1,23 @@
+---
+services:
+  facet:
+    hostname: facet
+    container_name: facet
+    image: ghcr.io/jesposito/facet:latest
+    restart: unless-stopped
+    environment:
+      - PGID=100
+      - PUID=099
+      - TZ=UTC
+      - TRUST_PROXY=false|true
+    ports:
+      - 8080:8080/tcp
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/facet/data:/data:rw
+      - /opt/appdata/facet/uploads:/uploads:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

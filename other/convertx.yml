@@ -1,0 +1,25 @@
+---
+services:
+  convertx:
+    hostname: convertx
+    container_name: convertx
+    image: c4illin/convertx:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - ACCOUNT_REGISTRATION=false|true
+      - HTTP_ALLOWED=false|true
+      - ALLOW_UNAUTHENTICATED=false|true
+      - AUTO_DELETE_EVERY_N_HOURS=24
+    ports:
+      - 3000:3000/tcp
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/convertx/data:/app/data:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

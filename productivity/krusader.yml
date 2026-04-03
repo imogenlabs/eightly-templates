@@ -1,0 +1,23 @@
+---
+services:
+  krusader:
+    hostname: krusader
+    container_name: krusader
+    image: ghcr.io/ich777/krusader
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - RUNASROOT=false|true
+    ports:
+      - 8080:8080/tcp
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/krusader/krusader:/krusader:rw
+      - /opt/appdata/krusader/mnt/user:/mnt/user:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

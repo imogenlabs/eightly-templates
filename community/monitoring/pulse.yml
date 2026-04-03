@@ -1,0 +1,23 @@
+---
+services:
+  pulse:
+    hostname: pulse
+    container_name: pulse
+    image: rcourtman/pulse:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - PULSE_AUTH_USER=admin
+      - LOG_LEVEL=info
+    ports:
+      - 7655:7655/tcp
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/pulse:/data:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

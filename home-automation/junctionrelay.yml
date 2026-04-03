@@ -1,0 +1,15 @@
+---
+services:
+  junctionrelay:
+    hostname: junctionrelay
+    container_name: junctionrelay
+    image: catapultcase/junctionrelay:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+    network_mode: host
+    volumes:
+      - /opt/appdata/junctionrelay/dev:/dev:rw
+      - /opt/appdata/junctionrelay/app/data:/app/data:rw

@@ -1,0 +1,22 @@
+---
+services:
+  whisper-asr-webservice:
+    hostname: whisper-asr-webservice
+    container_name: whisper-asr-webservice
+    image: onerahmet/openai-whisper-asr-webservice
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - ASR_MODEL=base
+    ports:
+      - 9000:9000/tcp
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/whisper-asr-webservice/root/.cache/whisper:/root/.cache/whisper:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

@@ -1,0 +1,32 @@
+---
+services:
+  stash:
+    hostname: stash
+    container_name: stash
+    image: ghcr.io/hotio/stash:latest
+    restart: unless-stopped
+    environment:
+      - PGID=100
+      - PUID=99
+      - TZ=UTC
+      - PRIVOXY_ENABLED=false|true
+      - UNBOUND_ENABLED=false|true
+      - VPN_ENABLED=false|true
+      - VPN_CONF=wg0
+      - VPN_PROVIDER=generic|proton|pia
+      - VPN_LAN_LEAK_ENABLED=false|true
+      - VPN_AUTO_PORT_FORWARD=false
+      - VPN_HEALTHCHECK_ENABLED=false|true
+      - VPN_PIA_PORT_FORWARD_PERSIST=false|true
+      - UMASK=002
+    ports:
+      - 9999:9999/tcp
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/stash/config:/config:rw
+      - /opt/appdata/stash/data:/data:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

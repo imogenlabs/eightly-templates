@@ -1,0 +1,19 @@
+---
+services:
+  twingate-connector-official:
+    hostname: twingate-connector-official
+    container_name: twingate-connector-official
+    image: twingate/connector:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - TWINGATE_LOG_LEVEL=3
+      - TWINGATE_LABEL_DEPLOYED_BY=unraid
+    networks:
+      - proxy
+networks:
+  proxy:
+    driver: bridge
+    external: true

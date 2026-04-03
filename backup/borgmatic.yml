@@ -1,0 +1,26 @@
+---
+services:
+  borgmatic:
+    hostname: borgmatic
+    container_name: borgmatic
+    image: ghcr.io/borgmatic-collective/borgmatic
+    restart: unless-stopped
+    environment:
+      - PGID=100
+      - PUID=99
+      - TZ=America/New_York
+    networks:
+      - proxy
+    volumes:
+      - /mnt/user:/mnt/user:ro
+      - /boot:/boot:ro
+      - /mnt/disks/borg_backup/repo:/mnt/borg-repository:rw,slave
+      - /mnt/disks/borg_backup/cache:/root/.cache/borg:rw,slave
+      - /opt/appdata/borgmatic/config:/etc/borgmatic.d:rw
+      - /opt/appdata/borgmatic/borg_keys:/root/.config/borg:rw
+      - /opt/appdata/borgmatic/state:/root/.local/state/borgmatic:rw
+      - /opt/appdata/borgmatic/ssh_keys:/root/.ssh:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

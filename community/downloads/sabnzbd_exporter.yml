@@ -1,0 +1,19 @@
+---
+services:
+  sabnzbd-exporter:
+    hostname: sabnzbd-exporter
+    container_name: sabnzbd-exporter
+    image: msroest/sabnzbd_exporter
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+    ports:
+      - 9387:9387/tcp
+    networks:
+      - proxy
+networks:
+  proxy:
+    driver: bridge
+    external: true

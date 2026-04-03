@@ -1,0 +1,26 @@
+---
+services:
+  faridoon:
+    hostname: faridoon
+    container_name: faridoon
+    image: ghcr.io/jamesread/faridoon:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - DB_NAME=faridoon
+      - DB_USER=faridoon
+      - SITE_TITLE=Faridoon
+      - ENABLE_VOTING=0|1
+      - ENABLE_SYNTAX_HIGHLIGHTING=0|1
+    ports:
+      - 8080:8080/tcp
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/faridoon/config:/config:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

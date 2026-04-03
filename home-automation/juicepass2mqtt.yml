@@ -1,0 +1,26 @@
+---
+services:
+  juicepass2mqtt:
+    hostname: juicepass2mqtt
+    container_name: juicepass2mqtt
+    image: ghcr.io/snicker/juicepassproxy:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - UPDATE_UDPC=false
+      - MQTT_HOST=127.0.0.1
+      - MQTT_PORT=1883
+      - DEBUG=False
+    ports:
+      - 8047:8047/udp
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/Juicepass2mqtt/config:/config:rw
+      - /etc/localtime:/etc/localtime:ro
+networks:
+  proxy:
+    driver: bridge
+    external: true

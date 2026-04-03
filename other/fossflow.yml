@@ -1,0 +1,22 @@
+---
+services:
+  fossflow:
+    hostname: fossflow
+    container_name: fossflow
+    image: stnsmith/fossflow
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - ENABLE_SERVER_STORAGE=true|false
+    ports:
+      - 8080:80/tcp
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/fossflow:/data/diagrams:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

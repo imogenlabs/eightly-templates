@@ -1,0 +1,19 @@
+---
+services:
+  ankidock:
+    hostname: ankidock
+    container_name: ankidock
+    image: lawryder/ankidock:latest_stable
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+    ports:
+      - 27701:27701/tcp
+    networks:
+      - proxy
+networks:
+  proxy:
+    driver: bridge
+    external: true

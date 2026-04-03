@@ -1,0 +1,14 @@
+---
+services:
+  httpyac:
+    hostname: httpyac
+    container_name: httpyac
+    image: ghcr.io/anweber/httpyac:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+    network_mode: host
+    volumes:
+      - /opt/appdata/httpyac/data:/data:rw

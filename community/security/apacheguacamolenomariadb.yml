@@ -1,0 +1,31 @@
+---
+services:
+  apacheguacamolenomariadb:
+    hostname: apacheguacamolenomariadb
+    container_name: apacheguacamolenomariadb
+    image: jasonbean/guacamole:latest-nomariadb
+    restart: unless-stopped
+    environment:
+      - PGID=100
+      - PUID=90
+      - TZ=UTC
+      - OPT_MYSQL=Y
+      - OPT_SQLSERVER=N
+      - OPT_OPENID=N
+      - OPT_LDAP=N
+      - OPT_DUO=N
+      - OPT_CAS=N
+      - OPT_TOTP=N
+      - OPT_QUICKCONNECT=N
+      - OPT_HEADER=N
+      - OPT_SAML=N
+    ports:
+      - 8080:8080/tcp
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/ApacheGuacamole:/config:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

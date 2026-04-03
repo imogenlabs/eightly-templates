@@ -1,0 +1,21 @@
+---
+services:
+  genmon:
+    hostname: genmon
+    container_name: genmon
+    image: m0ngr31/genmon
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=America/New_York
+    ports:
+      - 8000:8000/tcp
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/genmon:/etc/genmon:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

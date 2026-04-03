@@ -1,0 +1,23 @@
+---
+services:
+  jfa-go:
+    hostname: jfa-go
+    container_name: jfa-go
+    image: hrfee/jfa-go
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+    ports:
+      - 8056:8056/tcp
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/jfa-go:/data:rw
+      - /opt/appdata/jellyfin/:/jf:rw
+      - /etc/localtime:/etc/localtime:ro
+networks:
+  proxy:
+    driver: bridge
+    external: true

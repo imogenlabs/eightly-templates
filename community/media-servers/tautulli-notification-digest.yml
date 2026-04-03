@@ -1,0 +1,22 @@
+---
+services:
+  tautulli-notification-digest:
+    hostname: tautulli-notification-digest
+    container_name: tautulli-notification-digest
+    image: foxxmd/tautulli-notification-digest
+    restart: unless-stopped
+    environment:
+      - PGID=100
+      - PUID=99
+      - TZ=UTC
+      - CRON=0 17 * * *
+    ports:
+      - 8078:8078/tcp
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/tautulli-notification-digest/config:/config:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

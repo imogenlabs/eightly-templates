@@ -1,0 +1,32 @@
+---
+services:
+  homebox:
+    hostname: homebox
+    container_name: homebox
+    image: ghcr.io/sysadminsmedia/homebox:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - HBOX_LOG_LEVEL=info
+      - HBOX_LOG_FORMAT=text
+      - HBOX_WEB_MAX_UPLOAD_SIZE=10
+      - HBOX_OPTIONS_ALLOW_REGISTRATION=true
+      - HBOX_OPTIONS_CHECK_GITHUB_RELEASE=true
+      - HBOX_MODE=production
+      - HBOX_OPTIONS_AUTO_INCREMENT_ASSET_ID=true
+      - HBOX_WEB_READ_TIMEOUT=10s
+      - HBOX_WEB_WRITE_TIMEOUT=10s
+      - HBOX_WEB_IDLE_TIMEOUT=30s
+      - HBOX_MAILER_PORT=587
+    ports:
+      - 3100:7745/tcp
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/homebox/data:/data:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

@@ -1,0 +1,19 @@
+---
+services:
+  hass-unraid:
+    hostname: hass-unraid
+    container_name: hass-unraid
+    image: ghcr.io/idmedia/hass-unraid:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/hass-unraid:/data:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

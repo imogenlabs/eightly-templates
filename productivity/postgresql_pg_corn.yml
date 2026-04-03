@@ -1,0 +1,21 @@
+---
+services:
+  postgresql-pg-corn:
+    hostname: postgresql-pg-corn
+    container_name: postgresql-pg-corn
+    image: ossapps/postgres:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+    ports:
+      - 5432:5432/tcp
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/postgresql_ossapps:/var/lib/postgresql/data:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

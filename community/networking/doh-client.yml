@@ -1,0 +1,22 @@
+---
+services:
+  doh-client:
+    hostname: doh-client
+    container_name: doh-client
+    image: ghcr.io/ich777/doh-client
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+    ports:
+      - 53:53/udp
+      - 53:53/tcp
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/doh-client/DoH:/DoH:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

@@ -1,0 +1,21 @@
+---
+services:
+  mdblistarr:
+    hostname: mdblistarr
+    container_name: mdblistarr
+    image: linaspurinis/mdblistarr:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+    ports:
+      - 5353:5353/tcp
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/mdblistarr/db:/usr/src/db:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

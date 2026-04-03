@@ -1,0 +1,15 @@
+---
+services:
+  wakebot:
+    hostname: wakebot
+    container_name: wakebot
+    image: dgongut/wakebot
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - LANGUAGE=ES
+    network_mode: host
+    volumes:
+      - /opt/appdata/wakebot/:/app/data:rw

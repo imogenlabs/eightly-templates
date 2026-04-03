@@ -1,0 +1,19 @@
+---
+services:
+  open-alpr-http-wrapper:
+    hostname: open-alpr-http-wrapper
+    container_name: open-alpr-http-wrapper
+    image: sclaflin/open-alpr-http-wrapper
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+    ports:
+      - 3001:3000/tcp
+    networks:
+      - proxy
+networks:
+  proxy:
+    driver: bridge
+    external: true

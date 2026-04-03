@@ -1,0 +1,24 @@
+---
+services:
+  phvalheim-server:
+    hostname: phvalheim-server
+    container_name: phvalheim-server
+    image: theoriginalbrian/phvalheim-server
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+    ports:
+      - 8080:8080/tcp
+      - 8081:8081/tcp
+      - 25000-25100:25000-25100/udp
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/phvalheim-server:/opt/stateful:rw
+      - /opt/appdata/phvalheim-server/backups:/opt/stateful/backups:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

@@ -1,0 +1,20 @@
+---
+services:
+  geoip2influx:
+    hostname: geoip2influx
+    container_name: geoip2influx
+    image: ghcr.io/gilbn/geoip2influx
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/geoip2influx/config:/config:rw
+      - /opt/appdata/geoip2influx/config/log/nginx/:/config/log/nginx/:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

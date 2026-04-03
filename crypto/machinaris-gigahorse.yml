@@ -1,0 +1,31 @@
+---
+services:
+  machinaris-gigahorse:
+    hostname: machinaris-gigahorse
+    container_name: machinaris-gigahorse
+    image: ghcr.io/guydavis/machinaris-gigahorse
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - plots_dir=/plots1
+      - mode=fullnode
+      - blockchains=gigahorse
+      - NVIDIA_VISIBLE_DEVICES=all
+      - NVIDIA_DRIVER_CAPABILITIES=compute,utility
+    ports:
+      - 8959:8959/tcp
+      - 28744:28744/tcp
+      - 28745:28745/tcp
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/machinaris-gigahorse:/root/.chia:rw
+      - /opt/appdata/machinaris/mnemonic.txt:/root/.chia/mnemonic.txt:ro
+      - /opt/appdata/machinaris-gigahorse/plots1:/plots1:rw
+      - /opt/appdata/machinaris-gigahorse/plotting:/plotting:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

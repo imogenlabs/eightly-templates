@@ -1,0 +1,22 @@
+---
+services:
+  lufi:
+    hostname: lufi
+    container_name: lufi
+    image: ghcr.io/megalis-bretagne/lufi:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+    ports:
+      - 8081:8081/tcp
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/lufi/files:/lufi/files:rw
+      - /opt/appdata/lufi/lufi.conf:/home/nonroot/lufi/lufi.conf:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

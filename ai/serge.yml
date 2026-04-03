@@ -1,0 +1,22 @@
+---
+services:
+  serge:
+    hostname: serge
+    container_name: serge
+    image: ghcr.io/serge-chat/serge
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+    ports:
+      - 8008:8008/tcp
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/serge/db:/data/db/:rw
+      - /opt/appdata/serge/weights:/usr/src/app/weights:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

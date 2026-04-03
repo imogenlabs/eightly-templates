@@ -1,0 +1,22 @@
+---
+services:
+  alwaysbringagift:
+    hostname: alwaysbringagift
+    container_name: alwaysbringagift
+    image: ghcr.io/indemnity83/always-bring-a-gift:latest
+    restart: unless-stopped
+    environment:
+      - PGID=100
+      - PUID=99
+      - TZ=UTC
+      - TRUSTED_PROXIES=*
+    ports:
+      - 8000:8000/tcp
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/always-bring-a-gift:/app/storage:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

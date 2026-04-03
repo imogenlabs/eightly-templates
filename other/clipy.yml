@@ -1,0 +1,19 @@
+---
+services:
+  clipy:
+    hostname: clipy
+    container_name: clipy
+    image: knex666/clipy:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/clipy/source/data:/source/data:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

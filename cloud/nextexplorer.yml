@@ -1,0 +1,29 @@
+---
+services:
+  nextexplorer:
+    hostname: nextexplorer
+    container_name: nextexplorer
+    image: nxzai/explorer:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - PUBLIC_URL=http://[IP]:3000
+      - NODE_ENV=production
+      - PORT=3000
+      - OIDC_ENABLED=false
+      - AUTH_MAX_FAILED=5
+      - AUTH_LOCK_MINUTES=15
+    ports:
+      - 3000:3000/tcp
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/nextexplorer/config:/config:rw
+      - /opt/appdata/nextexplorer/cache:/cache:rw
+      - /mnt/user:/mnt/Data:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

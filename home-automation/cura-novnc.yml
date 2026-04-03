@@ -1,0 +1,22 @@
+---
+services:
+  cura-novnc:
+    hostname: cura-novnc
+    container_name: cura-novnc
+    image: mikeah/cura-novnc
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+    ports:
+      - 6080:8080/tcp
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/cura:/home/cura/:rw
+      - /mnt/3D Printing/:/prints/:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

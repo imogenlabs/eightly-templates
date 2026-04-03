@@ -1,0 +1,23 @@
+---
+services:
+  tinyauth:
+    hostname: tinyauth
+    container_name: tinyauth
+    image: ghcr.io/steveiliop56/tinyauth:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - ROOT_URL=https://example.com
+      - APP_URL=https://tinyauth.example.com
+      - PORT=3000
+      - ADDRESS=0.0.0.0
+    ports:
+      - 3000:3000/tcp
+    networks:
+      - proxy
+networks:
+  proxy:
+    driver: bridge
+    external: true

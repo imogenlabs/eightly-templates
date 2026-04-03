@@ -1,0 +1,21 @@
+---
+services:
+  ruckus-unleashed-exporter:
+    hostname: ruckus-unleashed-exporter
+    container_name: ruckus-unleashed-exporter
+    image: ccmpbll/ruckus-unleashed-exporter
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - RUCKUS_USER=admin
+      - LOG_LEVEL=INFO
+    ports:
+      - 9785:9785/tcp
+    networks:
+      - proxy
+networks:
+  proxy:
+    driver: bridge
+    external: true

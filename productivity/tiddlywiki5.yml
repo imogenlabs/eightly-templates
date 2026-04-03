@@ -1,0 +1,23 @@
+---
+services:
+  tiddlywiki5:
+    hostname: tiddlywiki5
+    container_name: tiddlywiki5
+    image: mazzolino/tiddlywiki
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - USERNAME=user
+      - PASSWORD=wiki
+    ports:
+      - 80080:8080/tcp
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/tiddlywiki:/var/lib/tiddlywiki:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

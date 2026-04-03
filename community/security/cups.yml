@@ -1,0 +1,23 @@
+---
+services:
+  cups:
+    hostname: cups
+    container_name: cups
+    image: ydkn/cups
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - ADMIN_PASSWORD=admin
+    ports:
+      - 631:631/tcp
+    networks:
+      - proxy
+    volumes:
+      - /var/run/dbus:/var/run/dbus:rw
+      - /opt/appdata/cups/:/etc/cups/:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

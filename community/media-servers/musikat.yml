@@ -1,0 +1,36 @@
+---
+services:
+  musikat:
+    hostname: musikat
+    container_name: musikat
+    image: ghcr.io/soggy8/musikat:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - NAVIDROME_API_URL=http://IP_ADDRESS:4533
+      - NAVIDROME_SYNC_ENABLED=false|true
+      - SPOTIFY_REDIRECT_URI=http://localhost:8000/callback
+      - OUTPUT_FORMAT=mp3
+      - AUDIO_QUALITY=128
+      - NAVIDROME_SYNC_INTERVAL_HOURS=4
+      - NAVIDROME_SYNC_INITIAL_DELAY_SEC=120
+      - NAVIDROME_SYNC_API_DELAY_SEC=0.12
+      - API_HOST=0.0.0.0
+      - API_PORT=8000
+      - NAVIDROME_MUSIC_PATH=/music
+      - YOUTUBE_COOKIES_PATH=/app/youtube_cookies.txt
+      - CORS_ORIGINS=http://localhost:3000,http://127.0.0.1:3000
+    ports:
+      - 8000:8000/tcp
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/musikat/music:/music:rw
+      - /opt/appdata/music_downloader/downloads:/app/downloads:rw
+      - /opt/appdata/music_downloader/youtube_cookies.txt:/app/youtube_cookies.txt:ro
+networks:
+  proxy:
+    driver: bridge
+    external: true

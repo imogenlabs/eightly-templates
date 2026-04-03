@@ -1,0 +1,26 @@
+---
+services:
+  machinaris-chinilla-harvester:
+    hostname: machinaris-chinilla-harvester
+    container_name: machinaris-chinilla-harvester
+    image: ghcr.io/guydavis/machinaris-chinilla
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - plots_dir=/plots1
+      - farmer_port=43447
+      - mode=harvester
+      - blockchains=chinilla
+    ports:
+      - 8948:8948/tcp
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/machinaris-chinilla:/root/.chia:rw
+      - /opt/appdata/machinaris-chinilla-harvester/plots1:/plots1:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

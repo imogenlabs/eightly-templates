@@ -1,0 +1,21 @@
+---
+services:
+  myjd-api:
+    hostname: myjd-api
+    container_name: myjd-api
+    image: rix1337/docker-myjd-api
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+    ports:
+      - 8080:8080/tcp
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/myjd-api/config:/config:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

@@ -1,0 +1,22 @@
+---
+services:
+  threadfin:
+    hostname: threadfin
+    container_name: threadfin
+    image: fyb3roptik/threadfin
+    restart: unless-stopped
+    environment:
+      - PGID=1001
+      - PUID=1001
+      - TZ=UTC
+    ports:
+      - 34400:34400/tcp
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/threadfin/config:/home/threadfin/conf:rw
+      - /opt/appdata/threadfin/temp:/tmp/threadfin:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

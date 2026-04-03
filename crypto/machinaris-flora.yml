@@ -1,0 +1,30 @@
+---
+services:
+  machinaris-flora:
+    hostname: machinaris-flora
+    container_name: machinaris-flora
+    image: ghcr.io/guydavis/machinaris-flora
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - plots_dir=/plots1
+      - mode=fullnode
+      - blockchains=flora
+      - blockchain_db_download=false
+    ports:
+      - 8932:8932/tcp
+      - 18644:18644/tcp
+      - 18647:18647/tcp
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/machinaris-flora:/root/.chia:rw
+      - /opt/appdata/machinaris-flora/plots1:/plots1:rw
+      - /opt/appdata/machinaris/mnemonic.txt:/root/.chia/mnemonic.txt:ro
+      - /opt/appdata/machinaris-flora/plotting:/plotting:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

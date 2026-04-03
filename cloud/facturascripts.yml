@@ -1,0 +1,21 @@
+---
+services:
+  facturascripts:
+    hostname: facturascripts
+    container_name: facturascripts
+    image: patrickstigler/facturascripts
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+    ports:
+      - 80:80/tcp
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/facturascripts/var/www/html:/var/www/html:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

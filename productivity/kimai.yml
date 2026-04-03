@@ -1,0 +1,21 @@
+---
+services:
+  kimai:
+    hostname: kimai
+    container_name: kimai
+    image: kimai/kimai2:apache
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+    ports:
+      - 8001:8001/tcp
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/kimai/config:/config:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

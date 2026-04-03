@@ -1,0 +1,19 @@
+---
+services:
+  apache-hop-web:
+    hostname: apache-hop-web
+    container_name: apache-hop-web
+    image: apache/hop-web
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+    ports:
+      - 8080:8080/tcp
+    networks:
+      - proxy
+networks:
+  proxy:
+    driver: bridge
+    external: true

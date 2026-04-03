@@ -1,0 +1,17 @@
+---
+services:
+  couchdb-v2-x:
+    hostname: couchdb-v2-x
+    container_name: couchdb-v2-x
+    image: apache/couchdb
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+    networks:
+      - proxy
+networks:
+  proxy:
+    driver: bridge
+    external: true

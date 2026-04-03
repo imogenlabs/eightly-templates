@@ -1,0 +1,22 @@
+---
+services:
+  preroll-plus:
+    hostname: preroll-plus
+    container_name: preroll-plus
+    image: chadwpalm/prerollplus:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+    ports:
+      - 4949:4949/tcp
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/preroll-plus/prerolls:/prerolls:rw
+      - /opt/appdata/prerolls_plus/config:/config:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

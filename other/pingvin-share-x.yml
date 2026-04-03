@@ -1,0 +1,23 @@
+---
+services:
+  pingvin-share-x:
+    hostname: pingvin-share-x
+    container_name: pingvin-share-x
+    image: smp46/pingvin-share-x:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - TRUST_PROXY=false|true
+    ports:
+      - 3000:3000/tcp
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/pingvin_share_x/data:/opt/app/backend/data:rw
+      - /opt/appdata/pingvin_share_x/images:/opt/app/frontend/public/img:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

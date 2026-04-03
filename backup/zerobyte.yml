@@ -1,0 +1,22 @@
+---
+services:
+  zerobyte:
+    hostname: zerobyte
+    container_name: zerobyte
+    image: ghcr.io/nicotsx/zerobyte:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=America/Toronto
+      - BASE_URL=http://localhost:4096
+    ports:
+      - 4096:4096/tcp
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/zerobyte/lib:/var/lib/zerobyte:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

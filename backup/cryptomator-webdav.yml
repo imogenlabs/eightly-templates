@@ -1,0 +1,27 @@
+---
+services:
+  cryptomator-webdav:
+    hostname: cryptomator-webdav
+    container_name: cryptomator-webdav
+    image: greycubesgav/cryptomator-webdav
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - CRYPTOMATOR_VAULT_PASS=strongpass
+      - CRYPTOMATOR_UID=99
+      - CRYPTOMATOR_GID=100
+      - CRYPTOMATOR_UMASK=0077
+    ports:
+      - 18081:8443/tcp
+    networks:
+      - proxy
+    volumes:
+      - /mnt/cryptomator_vault:/vault:rw
+      - /opt/appdata/cryptomator-webdav/vault.pass:/vault.pass:ro
+      - /opt/appdata/cryptomator-webdav/etc/stunnel/stunnel.pem:/etc/stunnel/stunnel.pem:ro
+networks:
+  proxy:
+    driver: bridge
+    external: true

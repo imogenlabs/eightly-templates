@@ -1,0 +1,24 @@
+---
+services:
+  meshmonitor:
+    hostname: meshmonitor
+    container_name: meshmonitor
+    image: ghcr.io/yeraze/meshmonitor
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=America/New_York
+      - COOKIE_SECURE=true|false
+      - NODE_ENV=development|production
+    ports:
+      - 3001:3001/tcp
+      - 4403:4403/tcp
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/meshmonitor/data:/data:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

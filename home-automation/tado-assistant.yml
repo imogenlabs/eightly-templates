@@ -1,0 +1,18 @@
+---
+services:
+  tado-assistant:
+    hostname: tado-assistant
+    container_name: tado-assistant
+    image: brainic/tado-assistant:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - NUM_ACCOUNTS=1
+    networks:
+      - proxy
+networks:
+  proxy:
+    driver: bridge
+    external: true

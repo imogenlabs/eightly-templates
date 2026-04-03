@@ -1,0 +1,24 @@
+---
+services:
+  bitcoin-knots:
+    hostname: bitcoin-knots
+    container_name: bitcoin-knots
+    image: lscr.io/linuxserver/bitcoin-knots
+    restart: unless-stopped
+    environment:
+      - PGID=100
+      - PUID=99
+      - TZ=UTC
+      - UMASK=022
+    ports:
+      - 3000:3000/tcp
+      - 3001:3001/tcp
+      - 8333:8333/tcp
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/bitcoin-knots/config:/config:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

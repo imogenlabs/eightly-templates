@@ -1,0 +1,21 @@
+---
+services:
+  postfix-relay:
+    hostname: postfix-relay
+    container_name: postfix-relay
+    image: mwader/postfix-relay:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+    ports:
+      - 25:25/tcp
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/postfix_relay/opendkim_keys:/etc/opendkim/keys:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

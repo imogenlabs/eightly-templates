@@ -1,0 +1,22 @@
+---
+services:
+  yaade:
+    hostname: yaade
+    container_name: yaade
+    image: esperotech/yaade:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - YAADE_BASE_PATH=/
+    ports:
+      - 9339:9339/tcp
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/yaade/config:/app/data:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

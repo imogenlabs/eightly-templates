@@ -1,0 +1,21 @@
+---
+services:
+  gladys-assistant:
+    hostname: gladys-assistant
+    container_name: gladys-assistant
+    image: gladysassistant/gladys:v4
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=Europe/Paris
+      - SERVER_PORT=80
+      - SQLITE_FILE_PATH=/var/lib/gladysassistant/gladys-production.db
+      - NODE_ENV=production
+    network_mode: host
+    volumes:
+      - /opt/appdata/Gladys:/var/lib/gladysassistant:rw
+      - /dev:/dev:rw
+      - /run/udev:/run/udev:ro
+      - /var/run/docker.sock:/var/run/docker.sock:rw
+    privileged: true

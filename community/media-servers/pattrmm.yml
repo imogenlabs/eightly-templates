@@ -1,0 +1,23 @@
+---
+services:
+  pattrmm:
+    hostname: pattrmm
+    container_name: pattrmm
+    image: insertdisc/pattrmm
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=99
+      - TZ=UTC
+      - RUN_NOW=False
+      - GUID=100
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/pattrmm/data:/data:rw
+      - /opt/appdata/pattrmm/preferences:/preferences:rw
+      - /opt/appdata/kometa:/config:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

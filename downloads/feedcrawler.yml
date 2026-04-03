@@ -1,0 +1,21 @@
+---
+services:
+  feedcrawler:
+    hostname: feedcrawler
+    container_name: feedcrawler
+    image: rix1337/docker-feedcrawler
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+    ports:
+      - 9090:9090/tcp
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/feedcrawler:/config:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

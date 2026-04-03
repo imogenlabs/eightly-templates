@@ -1,0 +1,28 @@
+---
+services:
+  enshrouded-proton:
+    hostname: enshrouded-proton
+    container_name: enshrouded-proton
+    image: nodiaque/steamcmd:enshrouded_proton
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - SERVER_NAME=Enshrouded Docker
+      - SERVER_SLOTS=16
+      - QUERY_PORT=15637
+      - BACKUP=false|true
+      - BACKUP_INTERVAL=120
+      - BACKUPS_TO_KEEP=12
+    ports:
+      - 15637:15637/udp
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/enshrouded-proton/serverdata/steamcmd:/serverdata/steamcmd:rw
+      - /opt/appdata/enshrouded-proton/serverdata/serverfiles:/serverdata/serverfiles:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

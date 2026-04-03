@@ -1,0 +1,21 @@
+---
+services:
+  requestrr:
+    hostname: requestrr
+    container_name: requestrr
+    image: thomst08/requestrr:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+    ports:
+      - 4545:4545/tcp
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/requestrr:/root/config/:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

@@ -1,0 +1,19 @@
+---
+services:
+  openvpn-client:
+    hostname: openvpn-client
+    container_name: openvpn-client
+    image: ghcr.io/ich777/openvpn-client
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/openvpn-client/vpn:/vpn:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

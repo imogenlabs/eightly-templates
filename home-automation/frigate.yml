@@ -1,0 +1,27 @@
+---
+services:
+  frigate:
+    hostname: frigate
+    container_name: frigate
+    image: ghcr.io/blakeblackshear/frigate:stable
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+    ports:
+      - 8971:8971/tcp
+      - 8554:8554/tcp
+      - 5000:5000/tcp
+      - 8555:8555/tcp
+      - 8555:8555/udp
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/frigate:/config:rw
+      - /opt/appdata/frigate/media/frigate:/media/frigate:rw
+      - /opt/appdata/frigate/etc/localtime:/etc/localtime:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

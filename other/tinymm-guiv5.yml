@@ -1,0 +1,17 @@
+---
+services:
+  tinymm-guiv5:
+    hostname: tinymm-guiv5
+    container_name: tinymm-guiv5
+    image: tinymediamanager/tinymediamanager:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+    networks:
+      - proxy
+networks:
+  proxy:
+    driver: bridge
+    external: true

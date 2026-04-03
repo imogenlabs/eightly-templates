@@ -1,0 +1,21 @@
+---
+services:
+  silabs-multipan-thread:
+    hostname: silabs-multipan-thread
+    container_name: silabs-multipan-thread
+    image: b2un0/silabs-multipan-docker
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - DEVICE=/dev/ttyUSB0
+      - BAUDRATE=460800
+      - BACKBONE_IF=eth0
+      - OTBR_REST_LISTEN_PORT=8081
+      - OTBR_WEB_PORT=8086
+      - EZSP_LISTEN_PORT=20108
+    network_mode: host
+    volumes:
+      - /opt/appdata/silabs-multipan:/data:rw
+    privileged: true

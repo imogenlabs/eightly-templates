@@ -1,0 +1,19 @@
+---
+services:
+  cron-ubuntu:
+    hostname: cron-ubuntu
+    container_name: cron-ubuntu
+    image: tozd/cron:ubuntu-trusty
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/cron_ubuntu/config:/etc/cron.d:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

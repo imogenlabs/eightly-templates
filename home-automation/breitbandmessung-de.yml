@@ -1,0 +1,20 @@
+---
+services:
+  breitbandmessung-de:
+    hostname: breitbandmessung-de
+    container_name: breitbandmessung-de
+    image: shneezin/breitbandmessung-node
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/breitbandmessung-de/usr/src/app/config:/usr/src/app/config:rw
+      - /opt/appdata/breitbandmessung-de/export/:/export/:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

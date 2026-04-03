@@ -1,0 +1,20 @@
+---
+services:
+  gluster-server:
+    hostname: gluster-server
+    container_name: gluster-server
+    image: testdasi/gluster-server:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - BRICK_PORT_RANGE=49152-49162
+    network_mode: host
+    volumes:
+      - /opt/appdata/gluster-server/metadata:/var/lib/glusterd:rw
+      - /opt/appdata/gluster-server/config:/etc/glusterfs:rw
+      - /opt/appdata/gluster-server/log:/var/log/glusterfs:rw
+      - /opt/appdata/gluster-server/data:/gluster:rw
+      - /opt/appdata/gluster-server/hosts:/etc/hosts:rw
+    privileged: true

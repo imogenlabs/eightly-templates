@@ -1,0 +1,21 @@
+---
+services:
+  truecommand:
+    hostname: truecommand
+    container_name: truecommand
+    image: ixsystems/truecommand
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+    ports:
+      - 80:80/tcp
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/truecommand/data:/data:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

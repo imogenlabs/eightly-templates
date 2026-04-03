@@ -1,0 +1,26 @@
+---
+services:
+  deconz:
+    hostname: deconz
+    container_name: deconz
+    image: spaceinvaderone/deconz
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - DECONZ_VNC_MODE=0|1
+      - DEBUG_INFO=1
+      - DEBUG_APS=0
+      - DEBUG_ZCL=0
+      - DEBUG_ZDP=0
+      - DEBUG_OTAU=0
+      - DECONZ_UPNP=1|0
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/deconz/root/.local/share/dresden-elektronik/deCONZ:/root/.local/share/dresden-elektronik/deCONZ:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

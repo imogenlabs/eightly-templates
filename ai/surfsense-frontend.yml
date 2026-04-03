@@ -1,0 +1,29 @@
+---
+services:
+  surfsense-frontend:
+    hostname: surfsense-frontend
+    container_name: surfsense-frontend
+    image: ghcr.io/modsetter/surfsense_ui:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - NEXT_PUBLIC_API_URL=http://MY_IP_ADDRESS:3001
+      - NEXT_PUBLIC_FASTAPI_BACKEND_URL=http://MY_IP_ADDRESS:3001
+      - NEXT_PUBLIC_FASTAPI_BACKEND_AUTH_TYPE=LOCAL|GOOGLE
+      - NEXT_PUBLIC_ETL_SERVICE=UNSTRUCTURED|LLAMACLOUD|DOCLING
+      - DATABASE_URL=postgresql://postgres:MY_PASSWORD@db.sdsf.supabase.co:5432/postgres
+      - NEXT_PUBLIC_ELECTRIC_URL=http://MY_IP_ADDRESS:5133
+      - NEXT_PUBLIC_ELECTRIC_AUTH_MODE=insecure
+    ports:
+      - 3000:3000/tcp
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/surfsense/frontend/data:/app:rw
+      - /opt/appdata/surfsense/frontend/node_modules:/app/node_modules:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

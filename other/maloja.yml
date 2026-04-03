@@ -1,0 +1,22 @@
+---
+services:
+  maloja:
+    hostname: maloja
+    container_name: maloja
+    image: krateng/maloja:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - MALOJA_HOST=0.0.0.0
+    ports:
+      - 42010:42010/tcp
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/maloja/config:/config:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

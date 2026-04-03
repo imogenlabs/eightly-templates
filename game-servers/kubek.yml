@@ -1,0 +1,23 @@
+---
+services:
+  kubek:
+    hostname: kubek
+    container_name: kubek
+    image: ghcr.io/rxflex/kubek-minecraft-dashboard:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+    ports:
+      - 3000:3000/tcp
+      - 25565:25565/tcp
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/kubek/servers:/usr/kubek/servers:rw
+      - /opt/appdata/kubek/binaries:/usr/kubek/binaries:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

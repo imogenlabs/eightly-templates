@@ -1,0 +1,29 @@
+---
+services:
+  vpn-gateway:
+    hostname: vpn-gateway
+    container_name: vpn-gateway
+    image: ghcr.io/prophetse7en/vpn-gateway:latest
+    restart: unless-stopped
+    environment:
+      - PGID=100
+      - PUID=99
+      - TZ=America/New_York
+      - VPN_ENABLED=true
+      - VPN_CONF=wg0
+      - VPN_LAN_NETWORK=192.168.1.0/24
+      - VPN_NAMESERVERS=1.1.1.1,8.8.8.8
+      - VPN_HEALTHCHECK_ENABLED=true
+      - VPN_PROVIDER=generic
+      - UMASK=002
+    ports:
+      - 6050:6050/tcp
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/vpn-gateway:/config:rw
+    privileged: true
+networks:
+  proxy:
+    driver: bridge
+    external: true

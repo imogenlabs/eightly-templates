@@ -1,0 +1,26 @@
+---
+services:
+  makerworks-v2-worker:
+    hostname: makerworks-v2-worker
+    container_name: makerworks-v2-worker
+    image: ghcr.io/schartrand77/mkw2:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - DATABASE_URL=postgresql://postgres:postgres@postgres:5432/makerworks?schema=public
+      - REDIS_URL=redis://redis:6379
+      - STORAGE_DIR=/app/storage
+      - PROCESSING_QUEUE_ATTEMPTS=5
+      - PROCESSING_QUEUE_BACKOFF_MS=5000
+      - IMAGE_WORKER_CONCURRENCY=2
+      - PREVIEW_WORKER_CONCURRENCY=1
+    networks:
+      - proxy
+    volumes:
+      - /mnt/makerworks/storage:/app/storage:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

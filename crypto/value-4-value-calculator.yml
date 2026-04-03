@@ -1,0 +1,19 @@
+---
+services:
+  value-4-value-calculator:
+    hostname: value-4-value-calculator
+    container_name: value-4-value-calculator
+    image: dalevisser/v4v-exchange:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+    ports:
+      - 3000:3000/tcp
+    networks:
+      - proxy
+networks:
+  proxy:
+    driver: bridge
+    external: true

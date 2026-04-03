@@ -1,0 +1,30 @@
+---
+services:
+  machinaris-hddcoin:
+    hostname: machinaris-hddcoin
+    container_name: machinaris-hddcoin
+    image: ghcr.io/guydavis/machinaris-hddcoin
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - plots_dir=/plots1
+      - mode=fullnode
+      - blockchains=hddcoin
+      - blockchain_db_download=false
+    ports:
+      - 8930:8930/tcp
+      - 28444:28444/tcp
+      - 28447:28447/tcp
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/machinaris-hddcoin:/root/.chia:rw
+      - /opt/appdata/machinaris/mnemonic.txt:/root/.chia/mnemonic.txt:ro
+      - /opt/appdata/machinaris-hddcoin/plots1:/plots1:rw
+      - /opt/appdata/machinaris-hddcoin/plotting:/plotting:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

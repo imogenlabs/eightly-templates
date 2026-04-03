@@ -1,0 +1,26 @@
+---
+services:
+  nevu:
+    hostname: nevu
+    container_name: nevu
+    image: ipmake/nevu:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - PLEX_SERVER=http://localhost:32400
+      - DISABLE_TLS_VERIFY=false|true
+      - DISABLE_NEVU_SYNC=false|true
+      - DISABLE_REQUEST_LOGGING=false|true
+      - DISABLE_GLOBAL_REVIEWS=false|true
+    ports:
+      - 3000:3000/tcp
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/nevu/data:/data:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

@@ -1,0 +1,24 @@
+---
+services:
+  agent-zero:
+    hostname: agent-zero
+    container_name: agent-zero
+    image: agent0ai/agent-zero:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - NVIDIA_VISIBLE_DEVICES=all
+      - OLLAMA_BASE_URL=http://localhost:11434
+      - LM_STUDIO_BASE_URL=http://localhost:1234/v1
+    ports:
+      - 50080:80/tcp
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/agent-zero:/a0:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

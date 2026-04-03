@@ -1,0 +1,24 @@
+---
+services:
+  wallabag:
+    hostname: wallabag
+    container_name: wallabag
+    image: wallabag/wallabag:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - SYMFONY__ENV__SECRET=LongRandomSecretHere
+      - SYMFONY__ENV__FOSUSER_REGISTRATION=false
+    ports:
+      - 6500:80/tcp
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/wallabag/:/var/www/wallabag/data:rw
+      - /opt/appdata/wallabag/images/:/var/www/wallabag/web/assets/images:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

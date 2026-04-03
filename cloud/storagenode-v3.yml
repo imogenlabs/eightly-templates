@@ -1,0 +1,23 @@
+---
+services:
+  storagenode-v3:
+    hostname: storagenode-v3
+    container_name: storagenode-v3
+    image: storjlabs/storagenode:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - ADDRESS=domain.ddns.net:28967
+      - STORAGE=2TB
+    ports:
+      - 28967:28967/udp
+      - 28967:28967/tcp
+      - 14002:14002/tcp
+    networks:
+      - proxy
+networks:
+  proxy:
+    driver: bridge
+    external: true

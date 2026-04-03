@@ -1,0 +1,26 @@
+---
+services:
+  solo-mine-ckpool:
+    hostname: solo-mine-ckpool
+    container_name: solo-mine-ckpool
+    image: pinkyswear/ckpool-solo:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - RPCUSER=bitcoinrpc
+      - RPCPASSWORD=yourstrongpassword
+      - RPCHOST=bitcoin
+      - RPCPORT=8332
+    ports:
+      - 3333:3333/tcp
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/ckpool/config:/srv/ckpool/conf:rw
+      - /opt/appdata/ckpool/logs:/srv/ckpool/logs:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

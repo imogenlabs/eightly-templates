@@ -1,0 +1,22 @@
+---
+services:
+  theme-park:
+    hostname: theme-park
+    container_name: theme-park
+    image: ghcr.io/themepark-dev/theme.park
+    restart: unless-stopped
+    environment:
+      - PGID=100
+      - PUID=99
+      - TZ=UTC
+    ports:
+      - 80:80/tcp
+      - 443:443/tcp
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/theme-park/config:/config:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

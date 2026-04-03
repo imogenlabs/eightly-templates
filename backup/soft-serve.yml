@@ -1,0 +1,24 @@
+---
+services:
+  soft-serve:
+    hostname: soft-serve
+    container_name: soft-serve
+    image: charmcli/soft-serve:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+    ports:
+      - 23231:23231/tcp
+      - 23232:23232/tcp
+      - 23233:23233/tcp
+      - 9418:9418/tcp
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/softserve:/soft-serve:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

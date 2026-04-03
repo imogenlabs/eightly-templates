@@ -1,0 +1,30 @@
+---
+services:
+  pterodactyl-deamons:
+    hostname: pterodactyl-deamons
+    container_name: pterodactyl-deamons
+    image: ghcr.io/pterodactyl/wings:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - WINGS_UID=988
+      - WINGS_GID=988
+      - WINGS_USERNAME=pterodactyl
+    ports:
+      - 8080:8080/tcp
+      - 2022:2022/tcp
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/pterodactyldeamons/lib/:/mnt/user/appdata/pterodactyldeamons/lib/:rw
+      - /opt/appdata/pterodactyldeamons/logs:/var/log/pterodactyl/:rw
+      - /opt/appdata/pterodactyldeamons/etc:/etc/pterodactyl/:rw
+      - /opt/appdata/pterodactyl-deamons/etc/letsencrypt/live/:/etc/letsencrypt/live/:rw
+      - /tmp/pterodactyl:/tmp/pterodactyl/:rw
+      - /var/run/docker.sock:/var/run/docker.sock:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

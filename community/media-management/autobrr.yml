@@ -1,0 +1,21 @@
+---
+services:
+  autobrr:
+    hostname: autobrr
+    container_name: autobrr
+    image: ghcr.io/autobrr/autobrr:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+    ports:
+      - 7474:7474/tcp
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/autobrr/config:/config:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

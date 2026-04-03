@@ -1,0 +1,21 @@
+---
+services:
+  quickshare:
+    hostname: quickshare
+    container_name: quickshare
+    image: hexxa/quickshare:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+    ports:
+      - 8686:8686/tcp
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/quickshare/quickshare/root:/quickshare/root:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

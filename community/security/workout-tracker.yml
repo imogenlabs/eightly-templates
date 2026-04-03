@@ -1,0 +1,21 @@
+---
+services:
+  workout-tracker:
+    hostname: workout-tracker
+    container_name: workout-tracker
+    image: ghcr.io/jovandeginste/workout-tracker:master
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+    ports:
+      - 8080:8080/tcp
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/workout-tracker:/data:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

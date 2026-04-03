@@ -1,0 +1,21 @@
+---
+services:
+  immich-valkey:
+    hostname: immich-valkey
+    container_name: immich-valkey
+    image: valkey/valkey:8.0.6-trixie
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+    ports:
+      - 6379:6379/tcp
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/Immich/database/valkey:/data:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

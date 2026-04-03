@@ -1,0 +1,24 @@
+---
+services:
+  skyfactory3:
+    hostname: skyfactory3
+    container_name: skyfactory3
+    image: goobaroo/ftbskyfactory3:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - EULA=false
+      - JVM_OPTS=-Xms4096m -Xmx4096m
+      - LEVEL=world
+    ports:
+      - 25565:25565/tcp
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/ftbskyfactory3/:/data:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

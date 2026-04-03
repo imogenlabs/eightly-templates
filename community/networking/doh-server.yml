@@ -1,0 +1,19 @@
+---
+services:
+  doh-server:
+    hostname: doh-server
+    container_name: doh-server
+    image: ghcr.io/ich777/doh-server
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/doh-server/DoH:/DoH:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

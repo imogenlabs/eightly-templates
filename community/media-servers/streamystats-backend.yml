@@ -1,0 +1,20 @@
+---
+services:
+  streamystats-backend:
+    hostname: streamystats-backend
+    container_name: streamystats-backend
+    image: fredrikburmester/streamystats-phoenix:edge
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - DATABASE_URL=ecto://postgres:postgres@db/streamystat
+    ports:
+      - 4000:4000/tcp
+    networks:
+      - proxy
+networks:
+  proxy:
+    driver: bridge
+    external: true

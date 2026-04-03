@@ -1,0 +1,27 @@
+---
+services:
+  shinobipro:
+    hostname: shinobipro
+    container_name: shinobipro
+    image: spaceinvaderone/shinobi_pro_unraid:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+    ports:
+      - 8080:8080/tcp
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/shinobipro/opt/shinobi/videos:/opt/shinobi/videos:rw,slave
+      - /opt/appdata/shinobipro/dev/shm/streams:/dev/shm/streams:rw
+      - /opt/appdata/shinobipro:/config:rw
+      - /opt/appdata/shinobipro/var/lib/mysql:/var/lib/mysql:rw
+      - /opt/appdata/shinobipro/opt/shinobi/libs/customAutoLoad:/opt/shinobi/libs/customAutoLoad:rw
+      - /opt/appdata/shinobipro/usr/share/zoneinfo/:/usr/share/zoneinfo/:ro
+      - /opt/appdata/shinobipro/etc/localtime:/etc/localtime:ro
+networks:
+  proxy:
+    driver: bridge
+    external: true

@@ -1,0 +1,22 @@
+---
+services:
+  rcon-webadmin:
+    hostname: rcon-webadmin
+    container_name: rcon-webadmin
+    image: itzg/rcon
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+    ports:
+      - 4326:4326/tcp
+      - 4327:4327/tcp
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/rcon-webadmin/opt/rcon-web-admin/db:/opt/rcon-web-admin/db:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

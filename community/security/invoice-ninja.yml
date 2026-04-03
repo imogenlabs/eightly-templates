@@ -1,0 +1,35 @@
+---
+services:
+  invoice-ninja:
+    hostname: invoice-ninja
+    container_name: invoice-ninja
+    image: invoiceninja/invoiceninja-debian
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - REQUIRE_HTTPS=false
+      - APP_ENV=production
+      - APP_DEBUG=0
+      - IN_USER_EMAIL=CHANGE_ME_PLEASE
+      - IN_PASSWORD=CHANGE_ME_PLEASE
+      - APP_URL=http://CHANGE_ME_PLEASE/
+      - APP_KEY=CHANGE_ME_PLEASE
+      - DB_TYPE=mysql
+      - DB_STRICT=false
+      - DB_HOST=localhost
+      - DB_DATABASE=ninja
+      - DB_USERNAME=ninja
+      - DB_PASSWORD=ninja
+    ports:
+      - 9000:9000/tcp
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/invoice-ninja/var/invoiceninja/public:/var/invoiceninja/public:rw
+      - /opt/appdata/invoice-ninja/var/invoiceninja/storage:/var/invoiceninja/storage:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

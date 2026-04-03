@@ -1,0 +1,19 @@
+---
+services:
+  axigen-mail-server-with-antispam:
+    hostname: axigen-mail-server-with-antispam
+    container_name: axigen-mail-server-with-antispam
+    image: ghcr.io/siwatinc/axigen-antispam
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/axigen-mail-server-with-antispam/var/opt/axigen:/var/opt/axigen:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

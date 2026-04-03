@@ -1,0 +1,24 @@
+---
+services:
+  skyfactory4:
+    hostname: skyfactory4
+    container_name: skyfactory4
+    image: goobaroo/skyfactory4
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - EULA=false
+      - JVM_OPTS=-Xms3072m -Xmx4096m
+      - LEVEL=world
+    ports:
+      - 25565:25565/tcp
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/skyfactory4/:/data:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

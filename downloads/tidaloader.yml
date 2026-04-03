@@ -1,0 +1,26 @@
+---
+services:
+  tidaloader:
+    hostname: tidaloader
+    container_name: tidaloader
+    image: ghcr.io/rayz3r0/tidaloader:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - MAX_CONCURRENT_DOWNLOADS=3
+      - QUEUE_AUTO_PROCESS=true|false
+      - MUSIC_DIR=/music
+      - USER_UID=099
+      - USER_GID=100
+    ports:
+      - 8001:8001/tcp
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/tidaloader/music:/music:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

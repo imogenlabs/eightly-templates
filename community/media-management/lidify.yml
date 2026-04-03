@@ -1,0 +1,21 @@
+---
+services:
+  lidify:
+    hostname: lidify
+    container_name: lidify
+    image: thewicklowwolf/lidify
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+    ports:
+      - 5000:5000/tcp
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/lidify/lidify/config:/lidify/config:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

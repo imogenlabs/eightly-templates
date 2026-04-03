@@ -1,26 +1,22 @@
 ---
 services:
   rsnapshot:
-    hostname: "rsnapshot"
-    container_name: "rsnapshot"
+    hostname: rsnapshot
+    container_name: rsnapshot
+    image: lscr.io/linuxserver/rsnapshot
+    restart: unless-stopped
     environment:
-      - "PGID=${ID}"
-      - "PUID=${ID}"
-      - "TZ=${TZ}"
-    image: "lscr.io/linuxserver/rsnapshot:version-3.1.1"
-    restart: "${RESTARTAPP}"
+      - PGID=100
+      - PUID=99
+      - TZ=UTC
+      - UMASK=022
     networks:
-      - ${DOCKERNETWORK}
+      - proxy
     volumes:
-      - "${APPFOLDER}/rsnapshot:/config:rw"
-      - "unionfs/snapshots:/data"
-      - "/etc/locatime:/etc/localtime:ro"
-    labels:
-      - "dockupdater.enable=true"
-volumes:
-  unionfs:
-    driver: local
-    driver_opts:
-      type: none
-      o: bind
-      device: /mnt
+      - /opt/appdata/rsnapshot/config:/config:rw
+      - /opt/appdata/rsnapshot/.snapshots:/.snapshots:rw
+      - /opt/appdata/rsnapshot/data:/data:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

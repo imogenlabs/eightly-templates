@@ -1,0 +1,21 @@
+---
+services:
+  panko-gpt:
+    hostname: panko-gpt
+    container_name: panko-gpt
+    image: catalinbertadev/panko-gpt:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+    ports:
+      - 5002:5002/tcp
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/panko-gpt/data:/usr/src/backend/data:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

@@ -1,0 +1,26 @@
+---
+services:
+  machinaris-silicoin-harvester:
+    hostname: machinaris-silicoin-harvester
+    container_name: machinaris-silicoin-harvester
+    image: ghcr.io/guydavis/machinaris-silicoin
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - plots_dir=/plots1
+      - farmer_port=22447
+      - mode=harvester
+      - blockchains=silicoin
+    ports:
+      - 8941:8941/tcp
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/machinaris-silicoin:/root/.chia:rw
+      - /opt/appdata/machinaris-silicoin-harvester/plots1:/plots1:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

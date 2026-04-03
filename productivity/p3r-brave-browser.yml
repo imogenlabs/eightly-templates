@@ -1,0 +1,26 @@
+---
+services:
+  p3r-brave-browser:
+    hostname: p3r-brave-browser
+    container_name: p3r-brave-browser
+    image: p3rco/brave:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - DISPLAY_WIDTH=1920
+      - DISPLAY_HEIGHT=1080
+    ports:
+      - 5800:5800/tcp
+      - 5900:5900/tcp
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/P3R-Brave-Browser/:/config:rw
+      - /opt/appdata/p3r-brave-browser/Downloads/:/Downloads/:rw
+    privileged: true
+networks:
+  proxy:
+    driver: bridge
+    external: true

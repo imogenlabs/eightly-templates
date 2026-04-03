@@ -1,0 +1,21 @@
+---
+services:
+  wishlist:
+    hostname: wishlist
+    container_name: wishlist
+    image: charmcli/wishlist:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+    ports:
+      - 2222:22/tcp
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/wishlist:/.wishlist:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

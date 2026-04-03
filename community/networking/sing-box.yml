@@ -1,0 +1,23 @@
+---
+services:
+  sing-box:
+    hostname: sing-box
+    container_name: sing-box
+    image: ghcr.io/sagernet/sing-box
+    restart: unless-stopped
+    environment:
+      - PGID=100
+      - PUID=99
+      - TZ=UTC
+    ports:
+      - 1080:1080/tcp
+      - 1081:1081/tcp
+      - 9090:9090/tcp
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/sing-box/:/etc/sing-box:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

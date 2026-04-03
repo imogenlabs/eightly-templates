@@ -1,0 +1,14 @@
+---
+services:
+  chimera:
+    hostname: chimera
+    container_name: chimera
+    image: ghcr.io/chimeraos/chimera:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+    network_mode: host
+    volumes:
+      - /opt/appdata/chimera/data/chimera:/data/chimera:rw

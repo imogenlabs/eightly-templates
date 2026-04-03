@@ -1,0 +1,27 @@
+---
+services:
+  binhex-jenkins:
+    hostname: binhex-jenkins
+    container_name: binhex-jenkins
+    image: ghcr.io/binhex/arch-jenkins
+    restart: unless-stopped
+    environment:
+      - PGID=100
+      - PUID=99
+      - TZ=UTC
+      - JAVA_ARGS=-Xmx512m
+      - JAVA_OPTS=-Dhudson.footerURL=http://mycompany.com
+      - ENABLE_HEALTHCHECK=yes|no
+      - HEALTHCHECK_HOSTNAME=google.com
+      - UMASK=000
+    ports:
+      - 8090:8090/tcp
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/jenkins:/config:rw
+    privileged: true
+networks:
+  proxy:
+    driver: bridge
+    external: true

@@ -1,0 +1,23 @@
+---
+services:
+  viniplay:
+    hostname: viniplay
+    container_name: viniplay
+    image: ardovini/viniplay:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - VAPID_CONTACT_EMAIL=mailto:admin@example.com
+    ports:
+      - 8998:8998/tcp
+    networks:
+      - proxy
+    volumes:
+      - /mnt/dvr/viniplay/dvr:/dvr:rw
+      - /opt/appdata/viniplay/data:/data:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

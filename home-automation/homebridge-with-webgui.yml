@@ -1,0 +1,21 @@
+---
+services:
+  homebridge-with-webgui:
+    hostname: homebridge-with-webgui
+    container_name: homebridge-with-webgui
+    image: ghcr.io/siwatinc/homebridge_gui
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - aptpackages=ffmpeg
+      - packages=homebridge-pilight homebridge-info
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/homebridge:/root/.homebridge:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

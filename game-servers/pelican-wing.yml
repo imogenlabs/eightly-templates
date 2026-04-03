@@ -1,0 +1,25 @@
+---
+services:
+  pelican-wing:
+    hostname: pelican-wing
+    container_name: pelican-wing
+    image: ghcr.io/pelican-dev/wings:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+    ports:
+      - 8080:8080/tcp
+      - 2022:2022/tcp
+    networks:
+      - proxy
+    volumes:
+      - /var/run/docker.sock:/var/run/docker.sock:rw
+      - /opt/appdata/pelican-wing/etc/pelican:/etc/pelican:rw
+      - /opt/appdata/pelican-wing/tmp/pelican/:/tmp/pelican/:rw
+      - /opt/appdata/pelican-wing/mnt/user/appdata/pelican-wing/data:/mnt/user/appdata/pelican-wing/data:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

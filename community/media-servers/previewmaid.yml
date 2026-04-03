@@ -1,0 +1,27 @@
+---
+services:
+  previewmaid:
+    hostname: previewmaid
+    container_name: previewmaid
+    image: fletchto99/preview-maid
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - FIND_MISSING_THUMBNAIL_PREVIEWS=True|False
+      - FIND_MISSING_VOICE_ACTIVITY=False|True
+      - FIND_MISSING_INTRO_MARKERS=False|True
+      - FIND_MISSING_CREDITS_MARKERS=False|True
+      - FIND_MISSING_AD_MARKERS=False|True
+      - RUN_ONCE=False|True
+      - RUN_TIME=00:00
+      - DEBUG=False|True
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/previewmaid/logs:/app/logs:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

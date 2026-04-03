@@ -1,0 +1,53 @@
+---
+services:
+  speakr:
+    hostname: speakr
+    container_name: speakr
+    image: learnedmachine/speakr
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - TEXT_MODEL_BASE_URL=https://openrouter.ai/api/v1
+      - TEXT_MODEL_NAME=openai/gpt-4o-mini
+      - TRANSCRIPTION_BASE_URL=https://api.openai.com/v1
+      - WHISPER_MODEL=whisper-1
+      - ADMIN_USERNAME=admin
+      - ADMIN_EMAIL=admin@example.com
+      - ALLOW_REGISTRATION=false
+      - TIMEZONE=UTC
+      - LOG_LEVEL=INFO
+      - SUMMARY_MAX_TOKENS=8000
+      - CHAT_MAX_TOKENS=5000
+      - ENABLE_CHUNKING=true
+      - CHUNK_LIMIT=20MB
+      - CHUNK_OVERLAP_SECONDS=3
+      - ENABLE_INQUIRE_MODE=false
+      - ENABLE_AUTO_PROCESSING=false
+      - AUTO_PROCESS_MODE=admin_only
+      - AUTO_PROCESS_CHECK_INTERVAL=30
+      - ENABLE_AUTO_EXPORT=false
+      - AUTO_EXPORT_TRANSCRIPTION=true
+      - AUTO_EXPORT_SUMMARY=true
+      - ENABLE_AUTO_DELETION=false
+      - GLOBAL_RETENTION_DAYS=90
+      - DELETION_MODE=audio_only
+      - USERS_CAN_DELETE=true
+      - ENABLE_INTERNAL_SHARING=false
+      - SHOW_USERNAMES_IN_UI=false
+      - ENABLE_PUBLIC_SHARING=true
+      - SQLALCHEMY_DATABASE_URI=sqlite:////data/instance/transcriptions.db
+    ports:
+      - 8899:8899/tcp
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/speakr/uploads:/data/uploads:rw
+      - /opt/appdata/speakr/instance:/data/instance:rw
+      - /opt/appdata/speakr/exports:/data/exports:rw
+      - /opt/appdata/speakr/auto-process:/data/auto-process:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

@@ -1,0 +1,28 @@
+---
+services:
+  cicdodo:
+    hostname: cicdodo
+    container_name: cicdodo
+    image: ghcr.io/jordan-dalby/cicdodo:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - MOD_IDS=123456,789012
+      - BOT_TOKEN=your_discord_bot_token_here
+      - MESSAGE_TAG=@everyone
+      - MESSAGE_HEADER=Version {version} is now available!
+      - MESSAGE_FOOTER=Update now!
+      - SHOW_LOGO=true
+      - ANNOUNCE_MESSAGES=true
+      - LOG_LEVEL=INFO
+      - DEBUG=false
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/cicdodo/releases:/app/releases:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

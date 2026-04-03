@@ -1,0 +1,22 @@
+---
+services:
+  yacreaderlibraryserver:
+    hostname: yacreaderlibraryserver
+    container_name: yacreaderlibraryserver
+    image: xthursdayx/yacreaderlibrary-server-docker
+    restart: unless-stopped
+    environment:
+      - PGID=100
+      - PUID=99
+      - TZ=America/New_York
+    ports:
+      - 8080:8080/tcp
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/yacreaderlibraryserver/comics:/comics:rw
+      - /opt/appdata/yacreaderlibraryserver/config:/config:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

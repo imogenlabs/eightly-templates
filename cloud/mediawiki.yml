@@ -1,0 +1,23 @@
+---
+services:
+  mediawiki:
+    hostname: mediawiki
+    container_name: mediawiki
+    image: d8sychain/mediawiki
+    restart: unless-stopped
+    environment:
+      - PGID=100
+      - PUID=99
+      - TZ=UTC
+      - UPGRADE_MEDIAWIKI=disable
+    ports:
+      - 80:80/tcp
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/mediawiki/assets:/assets:rw
+      - /opt/appdata/mediawiki:/config:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

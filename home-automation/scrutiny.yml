@@ -1,0 +1,25 @@
+---
+services:
+  scrutiny:
+    hostname: scrutiny
+    container_name: scrutiny
+    image: ghcr.io/analogj/scrutiny:master-omnibus
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+    ports:
+      - 8080:8080/tcp
+    networks:
+      - proxy
+    volumes:
+      - /run/udev:/run/udev:ro
+      - /dev/disk:/dev/disk:ro
+      - /opt/appdata/scrutiny/opt/scrutiny/config:/opt/scrutiny/config:rw
+      - /opt/appdata/scrutiny/opt/scrutiny/influxdb:/opt/scrutiny/influxdb:rw
+    privileged: true
+networks:
+  proxy:
+    driver: bridge
+    external: true

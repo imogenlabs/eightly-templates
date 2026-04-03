@@ -1,0 +1,24 @@
+---
+services:
+  spotweb:
+    hostname: spotweb
+    container_name: spotweb
+    image: jgeusebroek/spotweb
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - SPOTWEB_DB_NAME=spotweb
+      - SPOTWEB_DB_USER=spotweb
+      - SPOTWEB_DB_TYPE=pdo_mysql
+    ports:
+      - 80:80/tcp
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/spotweb/config:/config:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

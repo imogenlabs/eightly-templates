@@ -1,0 +1,24 @@
+---
+services:
+  firefox:
+    hostname: firefox
+    container_name: firefox
+    image: lscr.io/linuxserver/firefox
+    restart: unless-stopped
+    environment:
+      - PGID=100
+      - PUID=99
+      - TZ=UTC
+      - FIREFOX_CLI=https://www.linuxserver.io/
+      - UMASK=022
+    ports:
+      - 3000:3000/tcp
+      - 3001:3001/tcp
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/firefox/config:/config:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

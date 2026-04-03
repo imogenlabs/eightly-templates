@@ -1,0 +1,25 @@
+---
+services:
+  conanexiles:
+    hostname: conanexiles
+    container_name: conanexiles
+    image: ghcr.io/ich777/steamcmd:conanexiles
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+    ports:
+      - 7777:7777/tcp
+      - 7777:7777/udp
+      - 7778:7778/udp
+      - 27015:27015/udp
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/conanexiles/serverdata/steamcmd:/serverdata/steamcmd:rw
+      - /opt/appdata/conanexiles/serverdata/serverfiles:/serverdata/serverfiles:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

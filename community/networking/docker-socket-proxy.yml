@@ -1,0 +1,48 @@
+---
+services:
+  docker-socket-proxy:
+    hostname: docker-socket-proxy
+    container_name: docker-socket-proxy
+    image: lscr.io/linuxserver/socket-proxy:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - POST=0|1
+      - ALLOW_START=0|1
+      - ALLOW_STOP=0|1
+      - ALLOW_RESTARTS=0|1
+      - AUTH=0|1
+      - BUILD=0|1
+      - COMMIT=0|1
+      - CONFIGS=0|1
+      - CONTAINERS=0|1
+      - DISTRIBUTION=0|1
+      - DISABLE_IPV6=0|1
+      - EVENTS=1|0
+      - EXEC=0|1
+      - IMAGES=0|1
+      - INFO=0|1
+      - NETWORKS=0|1
+      - NODES=0|1
+      - PING=1|0
+      - PLUGINS=0|1
+      - SECRETS=0|1
+      - SERVICES=0|1
+      - SESSION=0|1
+      - SWARM=0|1
+      - SYSTEM=0|1
+      - TASKS=0|1
+      - VERSION=1|0
+      - VOLUMES=0|1
+      - LOG_LEVEL=info|debug|notice|warning|err|crit|alert|emerg
+    networks:
+      - proxy
+    volumes:
+      - /var/run/docker.sock:/var/run/docker.sock:rw
+    privileged: true
+networks:
+  proxy:
+    driver: bridge
+    external: true

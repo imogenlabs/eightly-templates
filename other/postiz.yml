@@ -1,0 +1,34 @@
+---
+services:
+  postiz:
+    hostname: postiz
+    container_name: postiz
+    image: ghcr.io/gitroomhq/postiz-app:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - MAIN_URL=https://SERVER_IP_ADDRESS:5000
+      - FRONTEND_URL=https://SERVER_IP_ADDRESS:5000
+      - NEXT_PUBLIC_BACKEND_URL=https://SERVER_IP_ADDRESS:5000/api
+      - DATABASE_URL=postgresql://USERNAME:PASSWORD@IP:5432/DATABASE_NAME
+      - REDIS_URL=redis://localhost:6379
+      - STORAGE_PROVIDER=local
+      - CLOUDFLARE_BUCKETNAME=postiz
+      - CLOUDFLARE_REGION=auto
+      - FEE_AMOUNT=0.05
+      - NOT_SECURED=false|true
+      - BACKEND_INTERNAL_URL=http://localhost:3000
+      - IS_GENERAL=True|False
+      - NEXT_PUBLIC_UPLOAD_DIRECTORY=/uploads
+    ports:
+      - 5000:5000/tcp
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/postiz/config:/config:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

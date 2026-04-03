@@ -1,0 +1,22 @@
+---
+services:
+  nginxpagespeed:
+    hostname: nginxpagespeed
+    container_name: nginxpagespeed
+    image: ghcr.io/siwatinc/nginx-pagespeed
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+    ports:
+      - 81:80/tcp
+      - 444:443/tcp
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/nginx-pagespeed:/config:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

@@ -1,0 +1,20 @@
+---
+services:
+  acronis:
+    hostname: acronis
+    container_name: acronis
+    image: acronisdocker/backup_agent:12960
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/acronis/mnt/user/:/mnt/user/:ro
+    privileged: true
+networks:
+  proxy:
+    driver: bridge
+    external: true

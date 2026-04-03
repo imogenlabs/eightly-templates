@@ -1,0 +1,21 @@
+---
+services:
+  slash:
+    hostname: slash
+    container_name: slash
+    image: yourselfhosted/slash:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+    ports:
+      - 5231:5231/tcp
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/slash/var/opt/slash:/var/opt/slash:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

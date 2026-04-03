@@ -1,0 +1,26 @@
+---
+services:
+  machinaris-moon-harvester:
+    hostname: machinaris-moon-harvester
+    container_name: machinaris-moon-harvester
+    image: ghcr.io/guydavis/machinaris-moon
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - plots_dir=/plots1
+      - farmer_port=26882
+      - mode=harvester
+      - blockchains=moon
+    ports:
+      - 8953:8953/tcp
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/machinaris-moon:/root/.chia:rw
+      - /opt/appdata/machinaris-moon-harvester/plots1:/plots1:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

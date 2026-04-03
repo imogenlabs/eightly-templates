@@ -1,0 +1,21 @@
+---
+services:
+  streamsphere-content:
+    hostname: streamsphere-content
+    container_name: streamsphere-content
+    image: streamsphere/streamsphere-content:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+    ports:
+      - 3500:3500/tcp
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/streamsphere-content/app/content:/app/content:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

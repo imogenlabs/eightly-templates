@@ -1,0 +1,19 @@
+---
+services:
+  binance-to-influxdb:
+    hostname: binance-to-influxdb
+    container_name: binance-to-influxdb
+    image: nixoninnes/binance-to-influxdb:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/binance-ingester:/config:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

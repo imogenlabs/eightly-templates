@@ -1,0 +1,21 @@
+---
+services:
+  superstreamer-app:
+    hostname: superstreamer-app
+    container_name: superstreamer-app
+    image: superstreamerapp/app:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - PUBLIC_API_ENDPOINT=http://localhost:520001
+      - PUBLIC_STITCHER_ENDPOINT=http://localhost:52002
+    ports:
+      - 52000:52000/tcp
+    networks:
+      - proxy
+networks:
+  proxy:
+    driver: bridge
+    external: true

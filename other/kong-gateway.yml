@@ -1,0 +1,38 @@
+---
+services:
+  kong-gateway:
+    hostname: kong-gateway
+    container_name: kong-gateway
+    image: kong/kong-gateway:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - KONG_ADMIN_GUI_URL=http://IP_ADDRESS:28002
+      - KONG_DECLARATIVE_CONFIG=/kong/declarative/config.yml
+      - KONG_DATABASE=off
+      - KONG_PROXY_LISTEN=0.0.0.0:28000
+      - KONG_ADMIN_LISTEN=0.0.0.0:28001
+      - KONG_ADMIN_GUI_LISTEN=0.0.0.0:28002
+      - KONG_PROXY_ACCESS_LOG=/dev/stdout
+      - KONG_PROXY_ERROR_LOG=/dev/stderr
+      - KONG_ADMIN_ACCESS_LOG=/dev/stdout
+      - KONG_ADMIN_ERROR_LOG=/dev/stderr
+    ports:
+      - 28000:28000/tcp
+      - 28443:28443/tcp
+      - 28001:28001/tcp
+      - 28444:28444/tcp
+      - 28002:28002/tcp
+      - 28445:28445/tcp
+      - 28003:28003/tcp
+      - 28004:28004/tcp
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/kong:/kong/declarative:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

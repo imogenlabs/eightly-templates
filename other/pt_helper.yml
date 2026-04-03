@@ -1,0 +1,21 @@
+---
+services:
+  pt-helper:
+    hostname: pt-helper
+    container_name: pt-helper
+    image: crazyq/pt_helper
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+    ports:
+      - 8192:8192/tcp
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/pt-helper/data:/data:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

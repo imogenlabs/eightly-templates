@@ -1,0 +1,29 @@
+---
+services:
+  swiparr:
+    hostname: swiparr
+    container_name: swiparr
+    image: ghcr.io/m3sserstudi0s/swiparr:latest
+    restart: unless-stopped
+    environment:
+      - PGID=100
+      - PUID=099
+      - TZ=UTC
+      - JELLYFIN_URL=http://IP_ADDRESS:8096
+      - JELLYFIN_USE_WATCHLIST=false|true
+      - USE_SECURE_COOKIES=false|true
+      - DATABASE_URL=file:/app/data/swiparr.db
+      - PORT=4321
+      - HOSTNAME=0.0.0.0
+      - X_FRAME_OPTIONS=DENY
+      - CSP_FRAME_ANCESTORS=none
+    ports:
+      - 4321:4321/tcp
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/swiparr/data:/app/data:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

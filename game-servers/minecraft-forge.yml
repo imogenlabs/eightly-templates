@@ -1,0 +1,16 @@
+---
+services:
+  minecraft-forge:
+    hostname: minecraft-forge
+    container_name: minecraft-forge
+    image: gitea.fithwum.tech/fithwum/minecraft:forge
+    restart: unless-stopped
+    environment:
+      - PGID=100
+      - PUID=99
+      - TZ=UTC
+      - ACCEPT_EULA=false|true
+    network_mode: host
+    volumes:
+      - /opt/appdata/minecraft-forge/MCserver/backups/:/MCserver/backups/:rw,slave
+      - /opt/appdata/minecraft-forge-server:/MCserver:rw

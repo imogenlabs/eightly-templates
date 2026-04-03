@@ -1,0 +1,49 @@
+---
+services:
+  netprobe:
+    hostname: netprobe
+    container_name: netprobe
+    image: bmmbmm01/netprobe:postgres16
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - PROBE_INTERVAL=30
+      - PING_COUNT=20
+      - APP_TIMEZONE=UTC
+      - SITES=fast.com,google.com,youtube.com
+      - ROUTER_IP=192.168.1.1
+      - DNS_TEST_SITE=google.com
+      - DNS_NAMESERVER_4=My_DNS_Server
+      - DNS_NAMESERVER_4_IP=192.168.1.1
+      - SPEEDTEST_ENABLED=True
+      - SPEEDTEST_INTERVAL=14400
+      - DNS_NAMESERVER_1=Google_DNS
+      - DNS_NAMESERVER_1_IP=8.8.8.8
+      - DNS_NAMESERVER_2=Quad9_DNS
+      - DNS_NAMESERVER_2_IP=9.9.9.9
+      - DNS_NAMESERVER_3=CloudFlare_DNS
+      - DNS_NAMESERVER_3_IP=1.1.1.1
+      - USE_POSTGRES=true
+      - DB_ENGINE=postgres
+      - WEIGHT_LOSS=-0.6
+      - WEIGHT_LATENCY=0.15
+      - WEIGHT_JITTER=0.2
+      - WEIGHT_DNS_LATENCY=0.05
+      - THRESHOLD_LOSS=5
+      - THRESHOLD_LATENCY=100
+      - THRESHOLD_JITTER=30
+      - THRESHOLD_DNS_LATENCY=100
+      - WEB_PORT=8080
+      - CA_TS_FALLBACK_DIR=/data/
+    ports:
+      - 8080:8080/tcp
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/netprobe_database:/data/:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

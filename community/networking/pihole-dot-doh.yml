@@ -1,0 +1,31 @@
+---
+services:
+  pihole-dot-doh:
+    hostname: pihole-dot-doh
+    container_name: pihole-dot-doh
+    image: devzwf/pihole-dot-doh:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=Europe/London
+      - FTLCONF_dns_upstreams=127.1.1.1#5153;127.2.2.2#5253
+      - FTLCONF_webserver_api_password=password
+      - FTLCONF_dns_interface=eth0
+      - FTLCONF_dns_listeningMode=all
+    ports:
+      - 53:53/tcp
+      - 53:53/udp
+      - 67:67/udp
+      - 80:80/tcp
+      - 443:443/tcp
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/pihole-dot-doh/pihole/:/etc/pihole/:rw,slave
+      - /opt/appdata/pihole-dot-doh/dnsmasq.d/:/etc/dnsmasq.d/:rw,slave
+      - /opt/appdata/pihole-dot-doh/config/:/config:rw,slave
+networks:
+  proxy:
+    driver: bridge
+    external: true

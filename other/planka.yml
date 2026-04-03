@@ -1,0 +1,26 @@
+---
+services:
+  planka:
+    hostname: planka
+    container_name: planka
+    image: ghcr.io/plankanban/planka
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - BASE_URL=http://localhost:3000
+      - DATABASE_URL=postgresql://postgres@postgres/planka
+      - SECRET_KEY=notsecretkey
+    ports:
+      - 3000:1337/tcp
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/planka/user-avatars:/app/public/user-avatars:rw
+      - /opt/appdata/planka/project-background-images:/app/public/project-background-images:rw
+      - /opt/appdata/planka/attachments:/app/private/attachments:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

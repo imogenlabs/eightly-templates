@@ -1,0 +1,24 @@
+---
+services:
+  binhex-flaresolverr:
+    hostname: binhex-flaresolverr
+    container_name: binhex-flaresolverr
+    image: ghcr.io/binhex/arch-flaresolverr
+    restart: unless-stopped
+    environment:
+      - PGID=100
+      - PUID=99
+      - TZ=UTC
+      - ENABLE_HEALTHCHECK=yes|no
+      - HEALTHCHECK_HOSTNAME=google.com
+      - UMASK=000
+    ports:
+      - 8191:8191/tcp
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/flaresolverr:/config:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

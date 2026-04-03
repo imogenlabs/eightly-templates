@@ -1,0 +1,27 @@
+---
+services:
+  quant-ux-backend:
+    hostname: quant-ux-backend
+    container_name: quant-ux-backend
+    image: bmcgonag/qux-be
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - QUX_HTTP_HOST=http://quant-ux-frontend:8082
+      - QUX_MONGO_DB_NAME=quantux
+      - QUX_MONGO_TABLE_PREFIX=quantux
+      - QUX_MONGO_CONNECTION_STRING=mongodb://quant-ux-mongo:27017
+      - QUX_MAIL_USER=mail_admin@example.com
+      - QUX_MAIL_HOST=mail.example.com
+      - QUX_IMAGE_FOLDER_USER=/qux-images
+      - QUX_IMAGE_FOLDER_APPS=/qux-image-apps
+    ports:
+      - 8383:8080/tcp
+    networks:
+      - proxy
+networks:
+  proxy:
+    driver: bridge
+    external: true

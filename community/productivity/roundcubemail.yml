@@ -1,0 +1,22 @@
+---
+services:
+  roundcubemail:
+    hostname: roundcubemail
+    container_name: roundcubemail
+    image: roundcube/roundcubemail:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+    ports:
+      - 80:80/tcp
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/roundcubemail/html:/var/www/html:rw
+      - /opt/appdata/roundcubemail/db:/var/roundcube/db:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

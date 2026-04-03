@@ -1,0 +1,23 @@
+---
+services:
+  openttd:
+    hostname: openttd
+    container_name: openttd
+    image: ghcr.io/ich777/openttdserver
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+    ports:
+      - 3979:3979/tcp
+      - 3979:3979/udp
+      - 8080:8080/tcp
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/openttd/serverdata/serverfiles:/serverdata/serverfiles:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

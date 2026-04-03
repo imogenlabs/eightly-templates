@@ -1,0 +1,23 @@
+---
+services:
+  javinizer:
+    hostname: javinizer
+    container_name: javinizer
+    image: angelics/unraid-docker-javinizer
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+    ports:
+      - 8600:8600/tcp
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/Javinizer/config:/config:rw
+      - /opt/appdata/Javinizer/logs:/logs:rw
+      - /mnt/:/mnt:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

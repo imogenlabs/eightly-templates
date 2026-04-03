@@ -1,0 +1,28 @@
+---
+services:
+  openaiwebui:
+    hostname: openaiwebui
+    container_name: openaiwebui
+    image: infotrend/openai_webui:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - OAIWUI_SAVEDIR=/iti/savedir
+      - WANTED_UID=99
+      - WANTED_GID=100
+      - OAIWUI_GPT_ONLY=False
+      - OAIWUI_GPT_MODELS=chatgpt-4o-latest gemini-2.0-flash sonar
+      - OAIWUI_IMAGE_MODELS=dall-e-3 gpt-image-1
+      - OAIWUI_GPT_VISION=True
+    ports:
+      - 8501:8501/tcp
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/openai_webui:/iti/savedir:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

@@ -1,0 +1,26 @@
+---
+services:
+  unifi-protect-backup:
+    hostname: unifi-protect-backup
+    container_name: unifi-protect-backup
+    image: ghcr.io/ep1cman/unifi-protect-backup:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - UFP_PORT=443
+      - UFP_SSL_VERIFY=false
+      - RCLONE_RETENTION=7d
+      - RCLONE_DESTINATION=local:/data
+      - VERBOSITY=v
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/unifi-protect-backup/rclone/:/config/rclone:r
+      - /opt/appdata/unifi-protect-backup/database/:/config/database:r
+      - /opt/appdata/unifi-protect-backup/clips:/data:r
+networks:
+  proxy:
+    driver: bridge
+    external: true

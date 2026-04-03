@@ -1,0 +1,21 @@
+---
+services:
+  webgrabplus:
+    hostname: webgrabplus
+    container_name: webgrabplus
+    image: lscr.io/linuxserver/webgrabplus
+    restart: unless-stopped
+    environment:
+      - PGID=100
+      - PUID=99
+      - TZ=UTC
+      - UMASK=022
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/webgrabplus/config:/config:rw
+      - /opt/appdata/webgrabplus/data:/data:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

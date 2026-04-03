@@ -1,0 +1,22 @@
+---
+services:
+  hishtory-server:
+    hostname: hishtory-server
+    container_name: hishtory-server
+    image: lscr.io/linuxserver/hishtory-server
+    restart: unless-stopped
+    environment:
+      - PGID=100
+      - PUID=99
+      - TZ=UTC
+      - HISHTORY_POSTGRES_DB=postgresql://${HISHTORY_DB_USER}:${HISHTORY_DB_PASS}@hishtory-db:5432/hishtory?sslmode=disable
+      - HISHTORY_SQLITE_DB=/config/hishtory.db
+      - UMASK=022
+    ports:
+      - 8080:8080/tcp
+    networks:
+      - proxy
+networks:
+  proxy:
+    driver: bridge
+    external: true

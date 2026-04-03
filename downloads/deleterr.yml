@@ -1,0 +1,21 @@
+---
+services:
+  deleterr:
+    hostname: deleterr
+    container_name: deleterr
+    image: rfsbraz/deleterr:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - LOG_LEVEL=INFO|DEBUG|ERROR
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/deleterr/config:/config:rw
+      - /opt/appdata/deleterr/logs:/config/logs:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

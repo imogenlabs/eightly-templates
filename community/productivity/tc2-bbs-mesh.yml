@@ -1,0 +1,19 @@
+---
+services:
+  tc2-bbs-mesh:
+    hostname: tc2-bbs-mesh
+    container_name: tc2-bbs-mesh
+    image: thealhu/tc2-bbs-mesh:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/tc2_bbs_mesh/config:/config:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

@@ -1,0 +1,21 @@
+---
+services:
+  ungoogled-chromium:
+    hostname: ungoogled-chromium
+    container_name: ungoogled-chromium
+    image: ghcr.io/ich777/ungoogled-chromium
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+    ports:
+      - 8080:8080/tcp
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/ungoogled-chromium/ungoogledchromium:/ungoogledchromium:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

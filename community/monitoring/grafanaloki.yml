@@ -1,0 +1,22 @@
+---
+services:
+  grafanaloki:
+    hostname: grafanaloki
+    container_name: grafanaloki
+    image: grafana/loki:master
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+    ports:
+      - 3100:3100/tcp
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/grafanaloki/etc/loki:/etc/loki:rw
+      - /opt/appdata/grafanaloki/loki:/loki:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

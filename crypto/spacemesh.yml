@@ -1,0 +1,24 @@
+---
+services:
+  spacemesh:
+    hostname: spacemesh
+    container_name: spacemesh
+    image: furritos/go-spacemesh:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+    ports:
+      - 7513:7513/tcp
+      - 9092:9092/tcp
+      - 9093:9093/tcp
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/spacemesh/node:/root/spacemesh:rw
+      - /opt/appdata/spacemesh/post:/root/post:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

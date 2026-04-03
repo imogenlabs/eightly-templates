@@ -1,0 +1,28 @@
+---
+services:
+  npmplus:
+    hostname: npmplus
+    container_name: npmplus
+    image: zoeyvid/npmplus
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - GOA=false
+    ports:
+      - 81:81/tcp
+      - 80:80/tcp
+      - 443:443/tcp
+      - 443:443/udp
+      - 91:91/tcp
+    networks:
+      - proxy
+    volumes:
+      - /mnt/cache/appdata/npmplus/data/:/data:rw
+      - /mnt/cache/appdata/npmplus/letsencrypt/:/etc/letsencrypt:rw
+      - /mnt/cache/appdata/npmplus/www:/var/www:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

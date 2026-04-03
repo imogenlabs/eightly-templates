@@ -1,0 +1,25 @@
+---
+services:
+  bitwarden-portal:
+    hostname: bitwarden-portal
+    container_name: bitwarden-portal
+    image: reaper0x1/bitwarden-portal:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - CRON_SCHEDULE=0 0 * * *
+      - SOURCE_SERVER=https://vault.bitwarden.com
+      - DEST_SERVER=https://vault.bitwarden.com
+      - ENABLE_PRUNING=true|false
+      - RETENTION_DAYS=30
+      - MIN_FILES=10
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/bitwarden_portal/backups:/app/backups:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

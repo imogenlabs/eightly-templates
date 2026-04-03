@@ -1,0 +1,22 @@
+---
+services:
+  eurotrucksimulator2:
+    hostname: eurotrucksimulator2
+    container_name: eurotrucksimulator2
+    image: ghcr.io/ich777/steamcmd:ets2
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+    ports:
+      - 27015-27016:27015-27016/udp
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/eurotrucksimulator2/serverdata/steamcmd:/serverdata/steamcmd:rw
+      - /opt/appdata/eurotrucksimulator2/serverdata/serverfiles:/serverdata/serverfiles:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

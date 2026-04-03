@@ -1,0 +1,23 @@
+---
+services:
+  httrack:
+    hostname: httrack
+    container_name: httrack
+    image: ghcr.io/corneliousjd/httrack
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - DISPLAY=:1
+    ports:
+      - 5998:5800/tcp
+      - 5999:5901/tcp
+    networks:
+      - proxy
+    volumes:
+      - /mnt/archive/websites/:/root/websites:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

@@ -1,0 +1,19 @@
+---
+services:
+  binhex-official-simple-google-solver:
+    hostname: binhex-official-simple-google-solver
+    container_name: binhex-official-simple-google-solver
+    image: ghcr.io/nlevee/simple-google-solver:sha-a3cdb8b
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+    ports:
+      - 8191:8080/tcp
+    networks:
+      - proxy
+networks:
+  proxy:
+    driver: bridge
+    external: true

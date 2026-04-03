@@ -1,0 +1,21 @@
+---
+services:
+  refact:
+    hostname: refact
+    container_name: refact
+    image: smallcloud/refact_self_hosting
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+    ports:
+      - 8008:8008/tcp
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/refact:/perm_storage:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true
