@@ -20,6 +20,12 @@ services:
       - /opt/appdata/radarr:/config:rw
       - /mnt/user:/media:rw
       - /opt/appdata/binhex-radarr/data:/data:rw
+    healthcheck:
+      test: ["CMD-SHELL", "curl -f http://localhost:7878/ping || exit 1"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 60s
     labels:
       - "traefik.enable=true"
       - "traefik.docker.network=proxy"

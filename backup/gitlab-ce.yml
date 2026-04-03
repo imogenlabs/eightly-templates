@@ -19,6 +19,12 @@ services:
       - /mnt/cache/appdata/gitlab-ce/config:/etc/gitlab:rw
       - /mnt/cache/appdata/gitlab-ce/data:/var/opt/gitlab:rw
       - /mnt/cache/appdata/gitlab-ce/log:/var/log/gitlab:rw
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:80/-/health"]
+      interval: 60s
+      timeout: 10s
+      retries: 5
+      start_period: 300s
     labels:
       - "traefik.enable=true"
       - "traefik.docker.network=proxy"

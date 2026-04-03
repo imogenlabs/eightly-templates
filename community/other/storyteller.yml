@@ -18,6 +18,12 @@ services:
     volumes:
       - /opt/appdata/storyteller:/data:rw
       - /opt/appdata/storyteller/data/assets:/data/assets:rw
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:80/-/health"]
+      interval: 60s
+      timeout: 10s
+      retries: 5
+      start_period: 300s
     labels:
       - "traefik.enable=true"
       - "traefik.docker.network=proxy"

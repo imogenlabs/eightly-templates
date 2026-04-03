@@ -24,6 +24,12 @@ services:
       - proxy
     volumes:
       - /opt/appdata/nginx-proxy-manager:/config:rw
+    healthcheck:
+      test: ["CMD-SHELL", "curl -f http://localhost:81/ || exit 1"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 60s
     labels:
       - "traefik.enable=true"
       - "traefik.docker.network=proxy"

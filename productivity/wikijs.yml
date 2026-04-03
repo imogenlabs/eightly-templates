@@ -18,6 +18,12 @@ services:
     volumes:
       - /opt/appdata/wikijs/config:/config:rw
       - /opt/appdata/wikijs/data:/data:rw
+    healthcheck:
+      test: ["CMD-SHELL", "curl -f http://localhost:3000/healthz || exit 1"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 60s
     labels:
       - "traefik.enable=true"
       - "traefik.docker.network=proxy"

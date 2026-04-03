@@ -25,6 +25,12 @@ services:
       - proxy
     volumes:
       - /opt/appdata/ApacheGuacamole:/config:rw
+    healthcheck:
+      test: ["CMD", "healthcheck.sh", "--connect", "--innodb_initialized"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 30s
     labels:
       - "traefik.enable=true"
       - "traefik.docker.network=proxy"

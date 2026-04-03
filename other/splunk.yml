@@ -21,6 +21,12 @@ services:
       - /opt/appdata/splunkenterprise/splunkdata:/splunkdata:rw
       - /opt/appdata/splunkenterprise/etc/apps:/opt/splunk/etc/apps:rw
       - /opt/appdata/splunkenterprise/etc/auth:/opt/splunk/etc/auth:rw
+    healthcheck:
+      test: ["CMD-SHELL", "wget --no-verbose --tries=1 --spider http://localhost:8000/ || exit 1"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 30s
     labels:
       - "traefik.enable=true"
       - "traefik.docker.network=proxy"

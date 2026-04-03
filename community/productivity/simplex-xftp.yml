@@ -19,6 +19,12 @@ services:
       - /opt/appdata/simplex/xftp/config:/etc/opt/simplex-xftp:rw,shared
       - /opt/appdata/simplex/xftp/logs:/var/opt/simplex-xftp:rw,shared
       - /opt/appdata/simplex/xftp/files:/srv/xftp:rw,shared
+    healthcheck:
+      test: ["CMD-SHELL", "curl -f http://localhost:32400/identity || exit 1"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 120s
     labels:
       - "traefik.enable=true"
       - "traefik.docker.network=proxy"

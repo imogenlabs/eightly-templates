@@ -17,6 +17,12 @@ services:
       - "TUNNEL_DNS_ADDRESS=0.0.0.0" #This should not be changed unless you know what you are doing
       - "TUNNEL_DNS_PORT=5053" #This should not be changed unless you know what you are doing
       - "TUNNEL_METRICS=0.0.0.0:49312" #This should not be changed unless you know what you are doing
+    healthcheck:
+      test: ["CMD-SHELL", "wget --no-verbose --tries=1 --spider http://localhost:5053/ || exit 1"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 30s
     labels:
       - "dockupdater.enable=true"
     restart: "${RESTARTAPP}"

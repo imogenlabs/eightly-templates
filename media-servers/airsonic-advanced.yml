@@ -22,6 +22,12 @@ services:
       - /opt/appdata/airsonic-advanced/var/music:/var/music:rw
       - /opt/appdata/airsonic-advanced/var/podcasts:/var/podcasts:rw
       - /opt/appdata/airsonic-advanced/var/playlists:/var/playlists:rw
+    healthcheck:
+      test: ["CMD-SHELL", "wget --no-verbose --tries=1 --spider http://localhost:4040/ || exit 1"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 30s
     labels:
       - "traefik.enable=true"
       - "traefik.docker.network=proxy"

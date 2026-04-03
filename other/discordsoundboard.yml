@@ -21,6 +21,12 @@ services:
       - /opt/appdata/discordsoundboard/etc/DiscordSoundboard/bin/sounds:/etc/DiscordSoundboard/bin/sounds:rw
       - /opt/appdata/DiscordSoundboard:/discordDB:rw
       - /opt/appdata/DiscordSoundboard:/etc/DiscordSoundboard/config:rw
+    healthcheck:
+      test: ["CMD-SHELL", "wget --no-verbose --tries=1 --spider http://localhost:8080/ || exit 1"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 30s
     labels:
       - "traefik.enable=true"
       - "traefik.docker.network=proxy"

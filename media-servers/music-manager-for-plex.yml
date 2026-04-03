@@ -17,6 +17,12 @@ services:
       - /opt/appdata/music-manager-for-plex/exports:/app/Exports:rw
       - /opt/appdata/music-manager-for-plex/presets:/app/Playlist_Presets:rw
       - /opt/appdata/music-manager-for-plex/extras:/app/Extras:rw
+    healthcheck:
+      test: ["CMD-SHELL", "curl -f http://localhost:32400/identity || exit 1"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 120s
     labels:
       - "traefik.enable=true"
       - "traefik.docker.network=proxy"

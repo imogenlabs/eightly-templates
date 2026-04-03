@@ -16,6 +16,12 @@ services:
     volumes:
       - /opt/appdata/teamcity/opt/teamcity/logs:/opt/teamcity/logs:rw
       - /opt/appdata/teamcity/data/teamcity_server/datadir:/data/teamcity_server/datadir:rw
+    healthcheck:
+      test: ["CMD-SHELL", "wget --no-verbose --tries=1 --spider http://localhost:8111/ || exit 1"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 30s
     labels:
       - "traefik.enable=true"
       - "traefik.docker.network=proxy"

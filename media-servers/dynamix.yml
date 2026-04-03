@@ -19,6 +19,12 @@ services:
       - /opt/appdata/dynamix/used_collections.json:/app/used_collections.json:rw
       - /opt/appdata/dynamix/run_state.json:/app/run_state.json:rw
       - /opt/appdata/dynamix/logs:/app/logs:rw
+    healthcheck:
+      test: ["CMD-SHELL", "wget --no-verbose --tries=1 --spider http://localhost:1166/ || exit 1"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 30s
     labels:
       - "traefik.enable=true"
       - "traefik.docker.network=proxy"

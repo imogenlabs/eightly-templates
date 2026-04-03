@@ -25,6 +25,12 @@ services:
       - proxy
     volumes:
       - /opt/appdata/jackett/config:/config:rw
+    healthcheck:
+      test: ["CMD-SHELL", "curl -f http://localhost:9117/UI/Dashboard || exit 1"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 30s
     labels:
       - "traefik.enable=true"
       - "traefik.docker.network=proxy"

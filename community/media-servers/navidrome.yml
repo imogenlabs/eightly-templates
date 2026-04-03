@@ -16,6 +16,12 @@ services:
     volumes:
       - /opt/appdata/navidrome/data:/data:rw
       - /opt/appdata/navidrome/music:/music:rw
+    healthcheck:
+      test: ["CMD-SHELL", "wget -q --spider http://localhost:4533/api/ping || exit 1"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 30s
     labels:
       - "traefik.enable=true"
       - "traefik.docker.network=proxy"

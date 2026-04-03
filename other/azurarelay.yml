@@ -71,6 +71,12 @@ services:
       - /opt/appdata/azuracast_relay/acme:/var/app/acme:rw
       - /opt/appdata/azuracast_relay/tmp:/var/app/www_tmp:rw
       - /opt/appdata/azuracast_relay/stations:/var/app/stations:rw
+    healthcheck:
+      test: ["CMD-SHELL", "wget --no-verbose --tries=1 --spider http://localhost:80/ || exit 1"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 30s
     labels:
       - "traefik.enable=true"
       - "traefik.docker.network=proxy"

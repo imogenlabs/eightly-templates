@@ -13,6 +13,12 @@ services:
       - proxy
     volumes:
       - /opt/appdata/pia-wireguard/etc/wireguard:/etc/wireguard:rw
+    healthcheck:
+      test: ["CMD-SHELL", "wg show | grep -q interface || exit 1"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 30s
 networks:
   proxy:
     driver: bridge

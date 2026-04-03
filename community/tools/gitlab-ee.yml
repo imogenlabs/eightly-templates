@@ -19,6 +19,12 @@ services:
       - /opt/appdata/gitlab-ee/data:/var/opt/gitlab:rw
     networks:
       - proxy
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:80/-/health"]
+      interval: 60s
+      timeout: 10s
+      retries: 5
+      start_period: 300s
     labels:
       - "traefik.enable=true"
       - "traefik.docker.network=proxy"

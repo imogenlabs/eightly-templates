@@ -21,6 +21,12 @@ services:
     volumes:
       - /opt/appdata/jenkins:/config:rw
     privileged: true
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8080/login"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 120s
     labels:
       - "traefik.enable=true"
       - "traefik.docker.network=proxy"

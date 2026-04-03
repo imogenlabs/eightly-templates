@@ -22,6 +22,12 @@ services:
       - /opt/appdata/jellyfin-with-request/data/tvshows:/data/tvshows:rw
       - /opt/appdata/jellyfin-with-request/data/movies:/data/movies:rw
       - /opt/appdata/jellyfin_with_request:/config:rw
+    healthcheck:
+      test: ["CMD-SHELL", "curl -f http://localhost:8096/health || exit 1"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 30s
     labels:
       - "traefik.enable=true"
       - "traefik.docker.network=proxy"

@@ -17,6 +17,12 @@ services:
       - proxy
     volumes:
       - /opt/appdata/mysql-workbench/config:/config:rw
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 30s
     labels:
       - "traefik.enable=true"
       - "traefik.docker.network=proxy"

@@ -19,6 +19,12 @@ services:
     volumes:
       - /opt/appdata/syncthing:/config:rw
       - /mnt/user:/media:rw
+    healthcheck:
+      test: ["CMD-SHELL", "curl -fksSL http://localhost:8384/rest/noauth/health || exit 1"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 30s
     labels:
       - "traefik.enable=true"
       - "traefik.docker.network=proxy"

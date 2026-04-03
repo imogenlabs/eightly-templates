@@ -21,6 +21,12 @@ services:
       - /var/run/utmp:/var/run/utmp:ro
       - /etc/machine-id:/etc/machine-id:ro
     privileged: true
+    healthcheck:
+      test: ["CMD-SHELL", "wget --no-verbose --tries=1 --spider http://localhost:5454/ || exit 1"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 30s
     labels:
       - "traefik.enable=true"
       - "traefik.docker.network=proxy"

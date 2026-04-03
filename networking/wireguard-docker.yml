@@ -20,6 +20,12 @@ services:
     volumes:
       - /opt/appdata/wireguard-docker/config:/config:rw
       - /lib/modules:/lib/modules:rw
+    healthcheck:
+      test: ["CMD-SHELL", "wg show | grep -q interface || exit 1"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 30s
     labels:
       - "traefik.enable=true"
       - "traefik.docker.network=proxy"

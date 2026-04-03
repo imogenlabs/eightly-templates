@@ -19,6 +19,12 @@ services:
       - /opt/appdata/glances/var/run/docker.sock:/var/run/docker.sock:ro
       - /opt/appdata/glances/etc/glances:/etc/glances:rw
       - /opt/appdata/glances/etc/os-release:/etc/os-release:ro
+    healthcheck:
+      test: ["CMD-SHELL", "wget --no-verbose --tries=1 --spider http://localhost:61208/ || exit 1"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 30s
     labels:
       - "traefik.enable=true"
       - "traefik.docker.network=proxy"

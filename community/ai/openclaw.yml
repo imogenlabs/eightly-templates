@@ -20,6 +20,12 @@ services:
       - /opt/appdata/openclaw/workspace:/home/node/clawd:rw
       - /opt/appdata/openclaw/projects:/projects:rw
       - /opt/appdata/openclaw/homebrew:/home/linuxbrew/.linuxbrew:rw
+    healthcheck:
+      test: ["CMD-SHELL", "wget --no-verbose --tries=1 --spider http://localhost:18789/ || exit 1"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 30s
     labels:
       - "traefik.enable=true"
       - "traefik.docker.network=proxy"

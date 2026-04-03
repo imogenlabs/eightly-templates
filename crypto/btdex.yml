@@ -19,6 +19,12 @@ services:
       - /opt/appdata/btdex/opt/btdex/.config/btdex:/opt/btdex/.config/btdex:rw
       - /opt/appdata/btdex/opt/btdex/cache:/opt/btdex/cache:rw
       - /opt/appdata/btdex/opt/btdex/plots:/opt/btdex/plots:rw
+    healthcheck:
+      test: ["CMD-SHELL", "wget --no-verbose --tries=1 --spider http://localhost:3000/ || exit 1"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 30s
     labels:
       - "traefik.enable=true"
       - "traefik.docker.network=proxy"

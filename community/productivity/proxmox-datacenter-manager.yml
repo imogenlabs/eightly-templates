@@ -20,6 +20,12 @@ services:
       - /opt/appdata/proxmox-datacenter-manager/data:/var/log/proxmox-datacenter-manager:rw
       - /opt/appdata/proxmox-datacenter-manager/root:/root:rw
       - /sys/fs/cgroup:/sys/fs/cgroup:rw
+    healthcheck:
+      test: ["CMD-SHELL", "wget --no-verbose --tries=1 --spider http://localhost:8443/ || exit 1"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 30s
     labels:
       - "traefik.enable=true"
       - "traefik.docker.network=proxy"

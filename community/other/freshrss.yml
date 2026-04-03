@@ -16,6 +16,12 @@ services:
       - proxy
     volumes:
       - /opt/appdata/freshrss/config:/config:rw
+    healthcheck:
+      test: ["CMD", "php", "cli/health.php"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 60s
     labels:
       - "traefik.enable=true"
       - "traefik.docker.network=proxy"

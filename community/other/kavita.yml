@@ -16,6 +16,12 @@ services:
     volumes:
       - /opt/appdata/kavita/kavita/config:/kavita/config:rw
       - /opt/appdata/kavita/library:/library:rw
+    healthcheck:
+      test: ["CMD", "curl", "-fsS", "http://localhost:5000/api/health"]
+      interval: 30s
+      timeout: 15s
+      retries: 3
+      start_period: 30s
     labels:
       - "traefik.enable=true"
       - "traefik.docker.network=proxy"

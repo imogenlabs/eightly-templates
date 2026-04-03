@@ -16,6 +16,12 @@ services:
     volumes:
       - /opt/appdata/odoo17/mnt/extra-addons:/mnt/extra-addons:rw
       - /opt/appdata/odoo17/etc/odoo:/etc/odoo:rw
+    healthcheck:
+      test: ["CMD-SHELL", "wget --no-verbose --tries=1 --spider http://localhost:8069/ || exit 1"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 30s
     labels:
       - "traefik.enable=true"
       - "traefik.docker.network=proxy"

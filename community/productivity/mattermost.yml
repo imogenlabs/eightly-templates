@@ -22,6 +22,12 @@ services:
       - /opt/appdata/mattermost/plugins/:/mattermost/plugins:rw
       - /opt/appdata/mattermost/client/plugins/:/mattermost/client/plugins:rw
       - /opt/appdata/mattermost/mattermost/bleve-indexes:/mattermost/bleve-indexes:rw
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8065/api/v4/system/ping"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 120s
     labels:
       - "traefik.enable=true"
       - "traefik.docker.network=proxy"

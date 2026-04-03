@@ -17,6 +17,12 @@ services:
       - /opt/appdata/shoko-server/home/shoko/.shoko/:/home/shoko/.shoko/:rw
       - /opt/appdata/shoko-server/anime:/anime:rw
       - /opt/appdata/shoko-server/import:/import:rw
+    healthcheck:
+      test: ["CMD-SHELL", "wget --no-verbose --tries=1 --spider http://localhost:8111/ || exit 1"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 30s
     labels:
       - "traefik.enable=true"
       - "traefik.docker.network=proxy"

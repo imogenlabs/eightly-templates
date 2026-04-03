@@ -21,6 +21,12 @@ services:
     volumes:
       - /opt/appdata/deluge/config:/config:rw
       - /opt/appdata/deluge/downloads:/downloads:rw
+    healthcheck:
+      test: ["CMD-SHELL", "curl -f http://localhost:8112/ || exit 1"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 30s
     labels:
       - "traefik.enable=true"
       - "traefik.docker.network=proxy"

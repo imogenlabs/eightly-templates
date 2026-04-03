@@ -22,6 +22,12 @@ services:
       - /opt/appdata/soulbeet/music:/music:rw
       - /opt/appdata/soulbeetNAVIDROME_URL:NAVIDROME_URL:rw
       - /opt/appdata/soulbeet/data:/data:rw
+    healthcheck:
+      test: ["CMD-SHELL", "wget --no-verbose --tries=1 --spider http://localhost:9765/ || exit 1"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 30s
     labels:
       - "traefik.enable=true"
       - "traefik.docker.network=proxy"

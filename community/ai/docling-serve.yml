@@ -23,6 +23,12 @@ services:
       - /opt/appdata/docling/models:/opt/app-root/src/.cache/docling/models:rw
       - /opt/appdata/docling/huggingface_cache:/opt/app-root/src/.cache/huggingface:rw
       - /opt/appdata/docling/easyocr_cache:/opt/app-root/.EasyOCR:rw
+    healthcheck:
+      test: ["CMD-SHELL", "wget --no-verbose --tries=1 --spider http://localhost:5001/ || exit 1"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 30s
     labels:
       - "traefik.enable=true"
       - "traefik.docker.network=proxy"

@@ -17,6 +17,12 @@ services:
       - "${APPFOLDER}/endlessh:/config"
     ports:
       - "22:2222"
+    healthcheck:
+      test: ["CMD-SHELL", "wget --no-verbose --tries=1 --spider http://localhost:2222/ || exit 1"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 30s
     labels:
       - "dockupdater.enable=true"
       # HomelabARR CLI - Traefik Configuration

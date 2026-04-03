@@ -16,6 +16,12 @@ services:
     volumes:
       - /opt/appdata/grafanamimir/mimir:/mimir:rw
       - /opt/appdata/grafanamimir/mimir/config:/mimir/config:rw
+    healthcheck:
+      test: ["CMD-SHELL", "curl -f http://localhost:3000/api/health || exit 1"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 30s
     labels:
       - "traefik.enable=true"
       - "traefik.docker.network=proxy"

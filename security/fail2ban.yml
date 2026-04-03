@@ -15,6 +15,12 @@ services:
       - /opt/appdata/fail2ban/var/log:/var/log:rw
       - /opt/appdata/fail2ban/data:/data:rw
     privileged: true
+    healthcheck:
+      test: ["CMD", "fail2ban-client", "ping"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 10s
 networks:
   proxy:
     driver: bridge

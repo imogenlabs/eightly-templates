@@ -19,6 +19,12 @@ services:
     volumes:
       - /opt/appdata/simplex/smp/config:/etc/opt/simplex:rw,shared
       - /opt/appdata/simplex/smp/logs:/var/opt/simplex:rw,shared
+    healthcheck:
+      test: ["CMD-SHELL", "curl -f http://localhost:32400/identity || exit 1"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 120s
     labels:
       - "traefik.enable=true"
       - "traefik.docker.network=proxy"

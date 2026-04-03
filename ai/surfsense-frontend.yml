@@ -23,6 +23,12 @@ services:
     volumes:
       - /opt/appdata/surfsense/frontend/data:/app:rw
       - /opt/appdata/surfsense/frontend/node_modules:/app/node_modules:rw
+    healthcheck:
+      test: ["CMD-SHELL", "wget --no-verbose --tries=1 --spider http://localhost:3000/ || exit 1"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 30s
     labels:
       - "traefik.enable=true"
       - "traefik.docker.network=proxy"

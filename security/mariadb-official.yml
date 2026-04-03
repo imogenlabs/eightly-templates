@@ -16,6 +16,12 @@ services:
     volumes:
       - /opt/appdata/mariadb-official/var/lib/mysql:/var/lib/mysql:rw
       - /opt/appdata/mariadb-official/etc/mysql/conf.d:/etc/mysql/conf.d:rw
+    healthcheck:
+      test: ["CMD", "healthcheck.sh", "--connect", "--innodb_initialized"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 30s
     labels:
       - "traefik.enable=true"
       - "traefik.docker.network=proxy"

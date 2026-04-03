@@ -29,6 +29,12 @@ services:
     volumes:
       - /opt/appdata/vikunja:/app/vikunja/files:rw
       - /opt/appdata/vikunja/config:/etc/vikunja:rw
+    healthcheck:
+      test: ["CMD", "/app/vikunja/vikunja", "healthcheck"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 30s
     labels:
       - "traefik.enable=true"
       - "traefik.docker.network=proxy"

@@ -21,6 +21,12 @@ services:
     volumes:
       - /opt/appdata/tmodloader/data:/data:rw
       - /opt/appdata/tmodloader/terraria/terraria-server/serverconfig.txt:/terraria/terraria-server/serverconfig.txt:rw
+    healthcheck:
+      test: ["CMD-SHELL", "wget --no-verbose --tries=1 --spider http://localhost:7777/ || exit 1"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 30s
     labels:
       - "traefik.enable=true"
       - "traefik.docker.network=proxy"

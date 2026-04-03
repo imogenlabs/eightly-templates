@@ -34,6 +34,12 @@ services:
       - /opt/appdata/aqtion_server_deathmatch/maps:/aq2server/action/maps:rw
       - /opt/appdata/aqtion_server_deathmatch/logs:/aq2server/action/logs:rw
       - /opt/appdata/aqtion_server_deathmatch/demos:/aq2server/action/demos:rw
+    healthcheck:
+      test: ["CMD-SHELL", "wget --no-verbose --tries=1 --spider http://localhost:27940/ || exit 1"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 30s
     labels:
       - "traefik.enable=true"
       - "traefik.docker.network=proxy"
