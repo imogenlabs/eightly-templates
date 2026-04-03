@@ -1,0 +1,24 @@
+---
+services:
+  collabora-online:
+    hostname: collabora-online
+    container_name: collabora-online
+    image: tiredofit/collabora-online:latest
+    restart: unless-stopped
+    cap_add:
+      - MKNOD
+    environment:
+      - PUID=1000
+      - PGID=1000
+      - TZ=UTC
+    ports:
+      - "9980:9980/tcp"
+    volumes:
+      - /opt/appdata/collabora-online/config:/etc/loolwsd:rw
+      - /opt/appdata/collabora-online/logs:/var/log/loolwsd:rw
+    networks:
+      - proxy
+networks:
+  proxy:
+    driver: bridge
+    external: true

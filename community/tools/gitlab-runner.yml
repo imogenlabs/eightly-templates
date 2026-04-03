@@ -1,0 +1,20 @@
+---
+services:
+  gitlab-runner:
+    hostname: gitlab-runner
+    container_name: gitlab-runner
+    image: tiredofit/gitlab-runner:latest
+    restart: unless-stopped
+    environment:
+      - PUID=1000
+      - PGID=1000
+      - TZ=UTC
+    volumes:
+      - /opt/appdata/gitlab-runner/config:/etc/gitlab-runner:rw
+      - /var/run/docker.sock:/var/run/docker.sock:ro
+    networks:
+      - proxy
+networks:
+  proxy:
+    driver: bridge
+    external: true
