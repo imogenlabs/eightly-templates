@@ -1,0 +1,25 @@
+---
+services:
+  gitlab-ee:
+    hostname: gitlab-ee
+    container_name: gitlab-ee
+    image: tiredofit/gitlab-ee:latest
+    restart: unless-stopped
+    environment:
+      - PUID=1000
+      - PGID=1000
+      - TZ=UTC
+    ports:
+      - "8443:443/tcp"
+      - "8022:22/tcp"
+      - "8080:80/tcp"
+    volumes:
+      - /opt/appdata/gitlab-ee/config:/etc/gitlab:rw
+      - /opt/appdata/gitlab-ee/logs:/var/log/gitlab:rw
+      - /opt/appdata/gitlab-ee/data:/var/opt/gitlab:rw
+    networks:
+      - proxy
+networks:
+  proxy:
+    driver: bridge
+    external: true
