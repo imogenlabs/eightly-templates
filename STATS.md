@@ -1,6 +1,6 @@
 # HomelabARR Templates -- Catalog Statistics
 
-Generated: 2026-04-03T04:11:46.446786+00:00
+Generated: 2026-04-03T04:14:53.277933+00:00
 
 ## Overview
 
