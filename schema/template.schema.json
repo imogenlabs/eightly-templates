@@ -1,0 +1,305 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://homelabarr.com/schemas/template.schema.json",
+  "title": "HomelabARR Docker Compose Template",
+  "description": "Validates HomelabARR Docker Compose templates. Permissive on values (templates use ${VAR} syntax), strict on structure.",
+  "type": "object",
+  "required": ["services"],
+  "properties": {
+    "version": {
+      "type": "string"
+    },
+    "services": {
+      "type": "object",
+      "minProperties": 1,
+      "additionalProperties": {
+        "$ref": "#/definitions/service"
+      }
+    },
+    "networks": {
+      "type": "object",
+      "additionalProperties": {
+        "$ref": "#/definitions/network"
+      }
+    },
+    "volumes": {
+      "type": "object",
+      "additionalProperties": {
+        "$ref": "#/definitions/volume"
+      }
+    }
+  },
+  "additionalProperties": false,
+  "definitions": {
+    "service": {
+      "type": "object",
+      "required": ["image"],
+      "properties": {
+        "image": {
+          "type": "string"
+        },
+        "container_name": {
+          "type": "string"
+        },
+        "hostname": {
+          "type": "string"
+        },
+        "restart": {
+          "type": "string"
+        },
+        "environment": {
+          "oneOf": [
+            {
+              "type": "array",
+              "items": { "type": "string" }
+            },
+            {
+              "type": "object",
+              "additionalProperties": {
+                "type": ["string", "number", "boolean", "null"]
+              }
+            }
+          ]
+        },
+        "volumes": {
+          "type": "array",
+          "items": {
+            "oneOf": [
+              { "type": "string" },
+              { "$ref": "#/definitions/volume_mount" }
+            ]
+          }
+        },
+        "ports": {
+          "type": "array",
+          "items": {
+            "oneOf": [
+              { "type": "string" },
+              { "type": "number" },
+              { "$ref": "#/definitions/port_object" }
+            ]
+          }
+        },
+        "labels": {
+          "oneOf": [
+            {
+              "type": "array",
+              "items": { "type": "string" }
+            },
+            {
+              "type": "object",
+              "additionalProperties": { "type": "string" }
+            }
+          ]
+        },
+        "networks": {
+          "oneOf": [
+            {
+              "type": "array",
+              "items": { "type": "string" }
+            },
+            {
+              "type": "object",
+              "additionalProperties": {
+                "oneOf": [
+                  { "type": "null" },
+                  { "$ref": "#/definitions/service_network" }
+                ]
+              }
+            }
+          ]
+        },
+        "healthcheck": {
+          "$ref": "#/definitions/healthcheck"
+        },
+        "deploy": {
+          "type": "object",
+          "properties": {
+            "resources": {
+              "type": "object",
+              "properties": {
+                "limits": {
+                  "type": "object",
+                  "properties": {
+                    "cpus": { "type": "string" },
+                    "memory": { "type": "string" }
+                  },
+                  "additionalProperties": true
+                },
+                "reservations": {
+                  "type": "object",
+                  "properties": {
+                    "cpus": { "type": "string" },
+                    "memory": { "type": "string" },
+                    "devices": {
+                      "type": "array",
+                      "items": { "type": "object" }
+                    }
+                  },
+                  "additionalProperties": true
+                }
+              },
+              "additionalProperties": true
+            },
+            "replicas": { "type": "integer" }
+          },
+          "additionalProperties": true
+        },
+        "depends_on": {
+          "oneOf": [
+            {
+              "type": "array",
+              "items": { "type": "string" }
+            },
+            {
+              "type": "object",
+              "additionalProperties": {
+                "type": "object",
+                "properties": {
+                  "condition": { "type": "string" }
+                }
+              }
+            }
+          ]
+        },
+        "command": {
+          "oneOf": [
+            { "type": "string" },
+            { "type": "array", "items": { "type": "string" } }
+          ]
+        },
+        "entrypoint": {
+          "oneOf": [
+            { "type": "string" },
+            { "type": "array", "items": { "type": "string" } }
+          ]
+        },
+        "user": { "type": "string" },
+        "working_dir": { "type": "string" },
+        "privileged": { "type": "boolean" },
+        "cap_add": { "type": "array", "items": { "type": "string" } },
+        "cap_drop": { "type": "array", "items": { "type": "string" } },
+        "devices": { "type": "array", "items": { "type": "string" } },
+        "dns": {
+          "oneOf": [
+            { "type": "string" },
+            { "type": "array", "items": { "type": "string" } }
+          ]
+        },
+        "extra_hosts": { "type": "array", "items": { "type": "string" } },
+        "logging": { "type": "object" },
+        "security_opt": { "type": "array", "items": { "type": "string" } },
+        "sysctls": {
+          "oneOf": [
+            { "type": "array", "items": { "type": "string" } },
+            { "type": "object" }
+          ]
+        },
+        "tmpfs": {
+          "oneOf": [
+            { "type": "string" },
+            { "type": "array", "items": { "type": "string" } }
+          ]
+        },
+        "tty": { "type": "boolean" },
+        "stdin_open": { "type": "boolean" },
+        "runtime": { "type": "string" },
+        "shm_size": { "type": "string" },
+        "stop_grace_period": { "type": "string" },
+        "network_mode": { "type": "string" },
+        "pid": { "type": "string" },
+        "ipc": { "type": "string" }
+      },
+      "additionalProperties": true
+    },
+    "healthcheck": {
+      "type": "object",
+      "properties": {
+        "test": {
+          "oneOf": [
+            { "type": "string" },
+            { "type": "array", "items": { "type": "string" } }
+          ]
+        },
+        "interval": { "type": "string" },
+        "timeout": { "type": "string" },
+        "retries": { "type": "integer" },
+        "start_period": { "type": "string" },
+        "disable": { "type": "boolean" }
+      },
+      "additionalProperties": false
+    },
+    "port_object": {
+      "type": "object",
+      "properties": {
+        "target": { "type": "integer" },
+        "published": { "type": ["integer", "string"] },
+        "protocol": { "type": "string", "enum": ["tcp", "udp"] },
+        "mode": { "type": "string" }
+      },
+      "required": ["target"]
+    },
+    "volume_mount": {
+      "type": "object",
+      "properties": {
+        "type": { "type": "string" },
+        "source": { "type": "string" },
+        "target": { "type": "string" },
+        "read_only": { "type": "boolean" }
+      },
+      "required": ["type", "target"]
+    },
+    "service_network": {
+      "type": "object",
+      "properties": {
+        "aliases": { "type": "array", "items": { "type": "string" } },
+        "ipv4_address": { "type": "string" },
+        "ipv6_address": { "type": "string" }
+      },
+      "additionalProperties": true
+    },
+    "network": {
+      "oneOf": [
+        { "type": "null" },
+        {
+          "type": "object",
+          "properties": {
+            "driver": { "type": "string" },
+            "external": { "type": "boolean" },
+            "name": { "type": "string" },
+            "driver_opts": { "type": "object" },
+            "ipam": { "type": "object" },
+            "labels": {
+              "oneOf": [
+                { "type": "array", "items": { "type": "string" } },
+                { "type": "object" }
+              ]
+            }
+          },
+          "additionalProperties": true
+        }
+      ]
+    },
+    "volume": {
+      "oneOf": [
+        { "type": "null" },
+        {
+          "type": "object",
+          "properties": {
+            "driver": { "type": "string" },
+            "driver_opts": { "type": "object" },
+            "external": { "type": "boolean" },
+            "name": { "type": "string" },
+            "labels": {
+              "oneOf": [
+                { "type": "array", "items": { "type": "string" } },
+                { "type": "object" }
+              ]
+            }
+          },
+          "additionalProperties": true
+        }
+      ]
+    }
+  }
+}
