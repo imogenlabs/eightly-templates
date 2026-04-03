@@ -23,10 +23,6 @@ services:
     volumes:
       - /opt/appdata/7daystodie/serverdata/steamcmd:/serverdata/steamcmd:rw
       - /opt/appdata/7daystodie/serverdata/serverfiles:/serverdata/serverfiles:rw
-networks:
-  proxy:
-    driver: bridge
-    external: true
     labels:
       - "traefik.enable=true"
       - "traefik.docker.network=proxy"
@@ -37,3 +33,8 @@ networks:
       - "traefik.http.routers.7daystodie-rtr.middlewares=chain-authelia@file"
       - "traefik.http.routers.7daystodie-rtr.service=7daystodie-svc"
       - "traefik.http.services.7daystodie-svc.loadbalancer.server.port=26900"
+
+networks:
+  proxy:
+    driver: bridge
+    external: true

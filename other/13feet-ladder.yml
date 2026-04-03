@@ -13,10 +13,6 @@ services:
       - 5000:5000/tcp
     networks:
       - proxy
-networks:
-  proxy:
-    driver: bridge
-    external: true
     labels:
       - "traefik.enable=true"
       - "traefik.docker.network=proxy"
@@ -27,3 +23,8 @@ networks:
       - "traefik.http.routers.13feet-ladder-rtr.middlewares=chain-authelia@file"
       - "traefik.http.routers.13feet-ladder-rtr.service=13feet-ladder-svc"
       - "traefik.http.services.13feet-ladder-svc.loadbalancer.server.port=5000"
+
+networks:
+  proxy:
+    driver: bridge
+    external: true

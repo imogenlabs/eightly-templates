@@ -20,10 +20,6 @@ services:
       - proxy
     volumes:
       - /opt/appdata/2fauth/2fauth:/2fauth:rw
-networks:
-  proxy:
-    driver: bridge
-    external: true
     labels:
       - "traefik.enable=true"
       - "traefik.docker.network=proxy"
@@ -34,3 +30,8 @@ networks:
       - "traefik.http.routers.2fauth-rtr.middlewares=chain-authelia@file"
       - "traefik.http.routers.2fauth-rtr.service=2fauth-svc"
       - "traefik.http.services.2fauth-svc.loadbalancer.server.port=8000"
+
+networks:
+  proxy:
+    driver: bridge
+    external: true
