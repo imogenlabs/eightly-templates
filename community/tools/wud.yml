@@ -1,0 +1,22 @@
+---
+services:
+  wud:
+    hostname: wud
+    container_name: wud
+    image: getwud/wud:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+    ports:
+      - 3001:3000/tcp
+    networks:
+      - proxy
+    volumes:
+      - /var/run/docker.sock:/var/run/docker.sock:ro
+      - /opt/appdata/wud/store:/store:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

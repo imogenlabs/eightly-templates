@@ -1,0 +1,21 @@
+---
+services:
+  midarr:
+    hostname: midarr
+    container_name: midarr
+    image: ghcr.io/midarrlabs/midarr-server:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+    ports:
+      - 4000:4000/tcp
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/midarr/config:/config:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

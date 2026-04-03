@@ -1,0 +1,22 @@
+---
+services:
+  shaarli:
+    hostname: shaarli
+    container_name: shaarli
+    image: shaarli/shaarli:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+    ports:
+      - 8880:80/tcp
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/shaarli/cache:/var/www/shaarli/cache:rw
+      - /opt/appdata/shaarli/data:/var/www/shaarli/data:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

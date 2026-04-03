@@ -1,0 +1,21 @@
+---
+services:
+  actualbudget:
+    hostname: actualbudget
+    container_name: actualbudget
+    image: actualbudget/actual-server:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+    ports:
+      - 5006:5006/tcp
+    networks:
+      - proxy
+    volumes:
+      - /opt/appdata/actualbudget/data:/data:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true
