@@ -22,6 +22,16 @@ services:
     volumes:
       - /opt/appdata/dashgate:/config:rw
       - /var/run/docker.sock:/var/run/docker.sock:ro
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.dashgate-rtr.entrypoints=https"
+      - "traefik.http.routers.dashgate-rtr.rule=Host(`dashgate.${DOMAIN}`)"
+      - "traefik.http.routers.dashgate-rtr.tls=true"
+      - "traefik.http.routers.dashgate-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.dashgate-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.dashgate-rtr.service=dashgate-svc"
+      - "traefik.http.services.dashgate-svc.loadbalancer.server.port=1738"
 networks:
   proxy:
     driver: bridge

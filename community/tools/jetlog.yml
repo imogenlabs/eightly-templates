@@ -16,6 +16,16 @@ services:
       - proxy
     volumes:
       - /opt/appdata/jetlog/data:/data:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.jetlog-rtr.entrypoints=https"
+      - "traefik.http.routers.jetlog-rtr.rule=Host(`jetlog.${DOMAIN}`)"
+      - "traefik.http.routers.jetlog-rtr.tls=true"
+      - "traefik.http.routers.jetlog-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.jetlog-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.jetlog-rtr.service=jetlog-svc"
+      - "traefik.http.services.jetlog-svc.loadbalancer.server.port=3000"
 networks:
   proxy:
     driver: bridge

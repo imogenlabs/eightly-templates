@@ -13,6 +13,16 @@ services:
       - 6379:6379/tcp
     networks:
       - proxy
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.seafile-redis-rtr.entrypoints=https"
+      - "traefik.http.routers.seafile-redis-rtr.rule=Host(`seafile-redis.${DOMAIN}`)"
+      - "traefik.http.routers.seafile-redis-rtr.tls=true"
+      - "traefik.http.routers.seafile-redis-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.seafile-redis-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.seafile-redis-rtr.service=seafile-redis-svc"
+      - "traefik.http.services.seafile-redis-svc.loadbalancer.server.port=6379"
 networks:
   proxy:
     driver: bridge

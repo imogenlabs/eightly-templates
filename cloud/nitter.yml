@@ -15,6 +15,16 @@ services:
       - proxy
     volumes:
       - /opt/appdata/nitter/src/nitter.conf:/src/nitter.conf:ro
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.nitter-rtr.entrypoints=https"
+      - "traefik.http.routers.nitter-rtr.rule=Host(`nitter.${DOMAIN}`)"
+      - "traefik.http.routers.nitter-rtr.tls=true"
+      - "traefik.http.routers.nitter-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.nitter-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.nitter-rtr.service=nitter-svc"
+      - "traefik.http.services.nitter-svc.loadbalancer.server.port=8080"
 networks:
   proxy:
     driver: bridge

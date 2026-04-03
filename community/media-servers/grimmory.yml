@@ -22,6 +22,16 @@ services:
       - /opt/appdata/grimmory:/app/data:rw
       - /mnt/grimmory-bookdrop:/bookdrop:rw
       - /mnt/Books:/books:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.grimmory-rtr.entrypoints=https"
+      - "traefik.http.routers.grimmory-rtr.rule=Host(`grimmory.${DOMAIN}`)"
+      - "traefik.http.routers.grimmory-rtr.tls=true"
+      - "traefik.http.routers.grimmory-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.grimmory-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.grimmory-rtr.service=grimmory-svc"
+      - "traefik.http.services.grimmory-svc.loadbalancer.server.port=6060"
 networks:
   proxy:
     driver: bridge

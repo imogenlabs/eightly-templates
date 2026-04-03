@@ -13,6 +13,16 @@ services:
       - 1236:1236/tcp
     networks:
       - proxy
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.lemmy-ui-rtr.entrypoints=https"
+      - "traefik.http.routers.lemmy-ui-rtr.rule=Host(`lemmy-ui.${DOMAIN}`)"
+      - "traefik.http.routers.lemmy-ui-rtr.tls=true"
+      - "traefik.http.routers.lemmy-ui-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.lemmy-ui-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.lemmy-ui-rtr.service=lemmy-ui-svc"
+      - "traefik.http.services.lemmy-ui-svc.loadbalancer.server.port=1236"
 networks:
   proxy:
     driver: bridge

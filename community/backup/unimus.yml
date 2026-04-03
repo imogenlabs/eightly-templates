@@ -15,6 +15,16 @@ services:
       - proxy
     volumes:
       - /opt/appdata/unimus/:/etc/unimus/:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.unimus-rtr.entrypoints=https"
+      - "traefik.http.routers.unimus-rtr.rule=Host(`unimus.${DOMAIN}`)"
+      - "traefik.http.routers.unimus-rtr.tls=true"
+      - "traefik.http.routers.unimus-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.unimus-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.unimus-rtr.service=unimus-svc"
+      - "traefik.http.services.unimus-svc.loadbalancer.server.port=8085"
 networks:
   proxy:
     driver: bridge

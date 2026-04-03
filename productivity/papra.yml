@@ -17,6 +17,16 @@ services:
       - proxy
     volumes:
       - /opt/appdata/papra:/app/app-data:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.papra-rtr.entrypoints=https"
+      - "traefik.http.routers.papra-rtr.rule=Host(`papra.${DOMAIN}`)"
+      - "traefik.http.routers.papra-rtr.tls=true"
+      - "traefik.http.routers.papra-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.papra-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.papra-rtr.service=papra-svc"
+      - "traefik.http.services.papra-svc.loadbalancer.server.port=1221"
 networks:
   proxy:
     driver: bridge

@@ -41,6 +41,16 @@ services:
     volumes:
       - /opt/appdata/pdfding/home/nonroot/pdfding/media:/home/nonroot/pdfding/media:rw
       - /opt/appdata/pdfding/db:/home/nonroot/pdfding/db:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.pdfding-rtr.entrypoints=https"
+      - "traefik.http.routers.pdfding-rtr.rule=Host(`pdfding.${DOMAIN}`)"
+      - "traefik.http.routers.pdfding-rtr.tls=true"
+      - "traefik.http.routers.pdfding-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.pdfding-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.pdfding-rtr.service=pdfding-svc"
+      - "traefik.http.services.pdfding-svc.loadbalancer.server.port=8000"
 networks:
   proxy:
     driver: bridge

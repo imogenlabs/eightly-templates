@@ -17,6 +17,16 @@ services:
     volumes:
       - /opt/appdata/archivebox/data:/data:rw
       - /opt/appdata/archivebox/data/archive:/data/archive:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.archivebox-rtr.entrypoints=https"
+      - "traefik.http.routers.archivebox-rtr.rule=Host(`archivebox.${DOMAIN}`)"
+      - "traefik.http.routers.archivebox-rtr.tls=true"
+      - "traefik.http.routers.archivebox-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.archivebox-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.archivebox-rtr.service=archivebox-svc"
+      - "traefik.http.services.archivebox-svc.loadbalancer.server.port=8000"
 networks:
   proxy:
     driver: bridge

@@ -17,6 +17,16 @@ services:
     volumes:
       - /opt/appdata/autopulse/config.yaml:/app/config.yaml:rw
       - /opt/appdata/autopulse/data:/app/data:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.autopulse-rtr.entrypoints=https"
+      - "traefik.http.routers.autopulse-rtr.rule=Host(`autopulse.${DOMAIN}`)"
+      - "traefik.http.routers.autopulse-rtr.tls=true"
+      - "traefik.http.routers.autopulse-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.autopulse-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.autopulse-rtr.service=autopulse-svc"
+      - "traefik.http.services.autopulse-svc.loadbalancer.server.port=2875"
 networks:
   proxy:
     driver: bridge

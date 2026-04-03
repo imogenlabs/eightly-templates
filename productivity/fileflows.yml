@@ -19,6 +19,16 @@ services:
       - /opt/appdata/fileflows/logs:/app/Logs:rw
       - /mnt/cache/temp/fileflows:/temp:rw
       - /mnt/user:/media/:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.fileflows-rtr.entrypoints=https"
+      - "traefik.http.routers.fileflows-rtr.rule=Host(`fileflows.${DOMAIN}`)"
+      - "traefik.http.routers.fileflows-rtr.tls=true"
+      - "traefik.http.routers.fileflows-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.fileflows-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.fileflows-rtr.service=fileflows-svc"
+      - "traefik.http.services.fileflows-svc.loadbalancer.server.port=5000"
 networks:
   proxy:
     driver: bridge

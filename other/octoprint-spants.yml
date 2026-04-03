@@ -17,6 +17,16 @@ services:
       - proxy
     volumes:
       - /opt/appdata/octoprint:/octoprint:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.octoprint-spants-rtr.entrypoints=https"
+      - "traefik.http.routers.octoprint-spants-rtr.rule=Host(`octoprint-spants.${DOMAIN}`)"
+      - "traefik.http.routers.octoprint-spants-rtr.tls=true"
+      - "traefik.http.routers.octoprint-spants-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.octoprint-spants-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.octoprint-spants-rtr.service=octoprint-spants-svc"
+      - "traefik.http.services.octoprint-spants-svc.loadbalancer.server.port=5000"
 networks:
   proxy:
     driver: bridge

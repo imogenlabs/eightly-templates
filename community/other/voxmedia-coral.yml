@@ -13,3 +13,19 @@ services:
       - TZ=${TZ}
     volumes:
       - ${APPFOLDER}/coral:/config
+    networks:
+      - proxy
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.voxmedia-coral-rtr.entrypoints=https"
+      - "traefik.http.routers.voxmedia-coral-rtr.rule=Host(`voxmedia-coral.${DOMAIN}`)"
+      - "traefik.http.routers.voxmedia-coral-rtr.tls=true"
+      - "traefik.http.routers.voxmedia-coral-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.voxmedia-coral-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.voxmedia-coral-rtr.service=voxmedia-coral-svc"
+      - "traefik.http.services.voxmedia-coral-svc.loadbalancer.server.port=6379"
+networks:
+  proxy:
+    driver: bridge
+    external: true

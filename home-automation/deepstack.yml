@@ -23,6 +23,16 @@ services:
     volumes:
       - /opt/appdata/deepstack:/datastore:rw
       - /opt/appdata/deepstack/custom_models:/modelstore/detection:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.deepstack-rtr.entrypoints=https"
+      - "traefik.http.routers.deepstack-rtr.rule=Host(`deepstack.${DOMAIN}`)"
+      - "traefik.http.routers.deepstack-rtr.tls=true"
+      - "traefik.http.routers.deepstack-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.deepstack-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.deepstack-rtr.service=deepstack-svc"
+      - "traefik.http.services.deepstack-svc.loadbalancer.server.port=5000"
 networks:
   proxy:
     driver: bridge

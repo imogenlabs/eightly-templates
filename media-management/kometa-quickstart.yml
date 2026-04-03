@@ -17,6 +17,16 @@ services:
       - proxy
     volumes:
       - /opt/appdata/kometa-quickstart/config:/config:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.kometa-quickstart-rtr.entrypoints=https"
+      - "traefik.http.routers.kometa-quickstart-rtr.rule=Host(`kometa-quickstart.${DOMAIN}`)"
+      - "traefik.http.routers.kometa-quickstart-rtr.tls=true"
+      - "traefik.http.routers.kometa-quickstart-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.kometa-quickstart-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.kometa-quickstart-rtr.service=kometa-quickstart-svc"
+      - "traefik.http.services.kometa-quickstart-svc.loadbalancer.server.port=7171"
 networks:
   proxy:
     driver: bridge

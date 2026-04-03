@@ -17,6 +17,16 @@ services:
       - proxy
     volumes:
       - /opt/appdata/audacity/config:/config:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.audacity-rtr.entrypoints=https"
+      - "traefik.http.routers.audacity-rtr.rule=Host(`audacity.${DOMAIN}`)"
+      - "traefik.http.routers.audacity-rtr.tls=true"
+      - "traefik.http.routers.audacity-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.audacity-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.audacity-rtr.service=audacity-svc"
+      - "traefik.http.services.audacity-svc.loadbalancer.server.port=3000"
 networks:
   proxy:
     driver: bridge

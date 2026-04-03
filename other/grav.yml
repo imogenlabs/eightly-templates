@@ -16,6 +16,16 @@ services:
       - proxy
     volumes:
       - /opt/appdata/grav/config:/config:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.grav-rtr.entrypoints=https"
+      - "traefik.http.routers.grav-rtr.rule=Host(`grav.${DOMAIN}`)"
+      - "traefik.http.routers.grav-rtr.tls=true"
+      - "traefik.http.routers.grav-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.grav-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.grav-rtr.service=grav-svc"
+      - "traefik.http.services.grav-svc.loadbalancer.server.port=80"
 networks:
   proxy:
     driver: bridge

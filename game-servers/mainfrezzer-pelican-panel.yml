@@ -17,6 +17,16 @@ services:
     volumes:
       - /opt/appdata/pelican-panel/pelican-data:/pelican-data:rw
       - /opt/appdata/pelican-panel/pelican-log:/var/www/html/storage/logs:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.mainfrezzer-pelican-panel-rtr.entrypoints=https"
+      - "traefik.http.routers.mainfrezzer-pelican-panel-rtr.rule=Host(`mainfrezzer-pelican-panel.${DOMAIN}`)"
+      - "traefik.http.routers.mainfrezzer-pelican-panel-rtr.tls=true"
+      - "traefik.http.routers.mainfrezzer-pelican-panel-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.mainfrezzer-pelican-panel-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.mainfrezzer-pelican-panel-rtr.service=mainfrezzer-pelican-panel-svc"
+      - "traefik.http.services.mainfrezzer-pelican-panel-svc.loadbalancer.server.port=80"
 networks:
   proxy:
     driver: bridge

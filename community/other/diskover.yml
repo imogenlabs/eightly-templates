@@ -19,6 +19,16 @@ services:
     volumes:
       - /opt/appdata/diskover/config:/config:rw
       - /opt/appdata/diskover/data:/data:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.diskover-rtr.entrypoints=https"
+      - "traefik.http.routers.diskover-rtr.rule=Host(`diskover.${DOMAIN}`)"
+      - "traefik.http.routers.diskover-rtr.tls=true"
+      - "traefik.http.routers.diskover-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.diskover-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.diskover-rtr.service=diskover-svc"
+      - "traefik.http.services.diskover-svc.loadbalancer.server.port=80"
 networks:
   proxy:
     driver: bridge

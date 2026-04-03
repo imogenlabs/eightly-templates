@@ -23,6 +23,16 @@ services:
     volumes:
       - /opt/appdata/filebrowser:/config:rw
       - /mnt/user:/media:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.binhex-filebrowser-rtr.entrypoints=https"
+      - "traefik.http.routers.binhex-filebrowser-rtr.rule=Host(`binhex-filebrowser.${DOMAIN}`)"
+      - "traefik.http.routers.binhex-filebrowser-rtr.tls=true"
+      - "traefik.http.routers.binhex-filebrowser-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.binhex-filebrowser-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.binhex-filebrowser-rtr.service=binhex-filebrowser-svc"
+      - "traefik.http.services.binhex-filebrowser-svc.loadbalancer.server.port=8125"
 networks:
   proxy:
     driver: bridge

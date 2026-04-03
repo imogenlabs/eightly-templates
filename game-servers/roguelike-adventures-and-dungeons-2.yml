@@ -17,6 +17,16 @@ services:
       - proxy
     volumes:
       - /opt/appdata/roguelikead2/:/data:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.roguelike-adventures-and-dungeons-2-rtr.entrypoints=https"
+      - "traefik.http.routers.roguelike-adventures-and-dungeons-2-rtr.rule=Host(`roguelike-adventures-and-dungeons-2.${DOMAIN}`)"
+      - "traefik.http.routers.roguelike-adventures-and-dungeons-2-rtr.tls=true"
+      - "traefik.http.routers.roguelike-adventures-and-dungeons-2-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.roguelike-adventures-and-dungeons-2-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.roguelike-adventures-and-dungeons-2-rtr.service=roguelike-adventures-and-dungeons-2-svc"
+      - "traefik.http.services.roguelike-adventures-and-dungeons-2-svc.loadbalancer.server.port=25565"
 networks:
   proxy:
     driver: bridge

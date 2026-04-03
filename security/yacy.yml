@@ -16,6 +16,16 @@ services:
       - proxy
     volumes:
       - /opt/appdata/yacy/:/opt/yacy_search_server/DATA:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.yacy-rtr.entrypoints=https"
+      - "traefik.http.routers.yacy-rtr.rule=Host(`yacy.${DOMAIN}`)"
+      - "traefik.http.routers.yacy-rtr.tls=true"
+      - "traefik.http.routers.yacy-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.yacy-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.yacy-rtr.service=yacy-svc"
+      - "traefik.http.services.yacy-svc.loadbalancer.server.port=8090"
 networks:
   proxy:
     driver: bridge

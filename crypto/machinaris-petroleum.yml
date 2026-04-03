@@ -24,6 +24,16 @@ services:
       - /opt/appdata/machinaris/mnemonic.txt:/root/.chia/mnemonic.txt:ro
       - /opt/appdata/machinaris-petroleum/plots1:/plots1:rw
       - /opt/appdata/machinaris-petroleum/plotting:/plotting:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.machinaris-petroleum-rtr.entrypoints=https"
+      - "traefik.http.routers.machinaris-petroleum-rtr.rule=Host(`machinaris-petroleum.${DOMAIN}`)"
+      - "traefik.http.routers.machinaris-petroleum-rtr.tls=true"
+      - "traefik.http.routers.machinaris-petroleum-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.machinaris-petroleum-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.machinaris-petroleum-rtr.service=machinaris-petroleum-svc"
+      - "traefik.http.services.machinaris-petroleum-svc.loadbalancer.server.port=8943"
 networks:
   proxy:
     driver: bridge

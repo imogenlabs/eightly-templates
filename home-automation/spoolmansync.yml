@@ -16,6 +16,16 @@ services:
       - proxy
     volumes:
       - /opt/appdata/spoolmansync:/data:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.spoolmansync-rtr.entrypoints=https"
+      - "traefik.http.routers.spoolmansync-rtr.rule=Host(`spoolmansync.${DOMAIN}`)"
+      - "traefik.http.routers.spoolmansync-rtr.tls=true"
+      - "traefik.http.routers.spoolmansync-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.spoolmansync-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.spoolmansync-rtr.service=spoolmansync-svc"
+      - "traefik.http.services.spoolmansync-svc.loadbalancer.server.port=3000"
 networks:
   proxy:
     driver: bridge

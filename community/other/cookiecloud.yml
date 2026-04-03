@@ -13,6 +13,16 @@ services:
       - 8088:8088/tcp
     networks:
       - proxy
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.cookiecloud-rtr.entrypoints=https"
+      - "traefik.http.routers.cookiecloud-rtr.rule=Host(`cookiecloud.${DOMAIN}`)"
+      - "traefik.http.routers.cookiecloud-rtr.tls=true"
+      - "traefik.http.routers.cookiecloud-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.cookiecloud-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.cookiecloud-rtr.service=cookiecloud-svc"
+      - "traefik.http.services.cookiecloud-svc.loadbalancer.server.port=8088"
 networks:
   proxy:
     driver: bridge

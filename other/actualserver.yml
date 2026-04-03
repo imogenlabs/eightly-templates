@@ -15,6 +15,16 @@ services:
       - proxy
     volumes:
       - /opt/appdata/actual-server:/data:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.actualserver-rtr.entrypoints=https"
+      - "traefik.http.routers.actualserver-rtr.rule=Host(`actualserver.${DOMAIN}`)"
+      - "traefik.http.routers.actualserver-rtr.tls=true"
+      - "traefik.http.routers.actualserver-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.actualserver-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.actualserver-rtr.service=actualserver-svc"
+      - "traefik.http.services.actualserver-svc.loadbalancer.server.port=5006"
 networks:
   proxy:
     driver: bridge

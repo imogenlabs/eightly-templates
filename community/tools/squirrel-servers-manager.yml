@@ -12,3 +12,19 @@ services:
       - TZ=${TZ}
     volumes:
       - ${APPFOLDER}/squirrel-servers-manager:/config
+    networks:
+      - proxy
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.squirrel-servers-manager-rtr.entrypoints=https"
+      - "traefik.http.routers.squirrel-servers-manager-rtr.rule=Host(`squirrel-servers-manager.${DOMAIN}`)"
+      - "traefik.http.routers.squirrel-servers-manager-rtr.tls=true"
+      - "traefik.http.routers.squirrel-servers-manager-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.squirrel-servers-manager-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.squirrel-servers-manager-rtr.service=squirrel-servers-manager-svc"
+      - "traefik.http.services.squirrel-servers-manager-svc.loadbalancer.server.port=8000"
+networks:
+  proxy:
+    driver: bridge
+    external: true

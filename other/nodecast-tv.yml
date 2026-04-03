@@ -17,6 +17,16 @@ services:
       - proxy
     volumes:
       - /opt/appdata/nodecast_tv/data:/app/data:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.nodecast-tv-rtr.entrypoints=https"
+      - "traefik.http.routers.nodecast-tv-rtr.rule=Host(`nodecast-tv.${DOMAIN}`)"
+      - "traefik.http.routers.nodecast-tv-rtr.tls=true"
+      - "traefik.http.routers.nodecast-tv-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.nodecast-tv-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.nodecast-tv-rtr.service=nodecast-tv-svc"
+      - "traefik.http.services.nodecast-tv-svc.loadbalancer.server.port=3000"
 networks:
   proxy:
     driver: bridge

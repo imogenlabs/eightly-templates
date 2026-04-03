@@ -21,6 +21,16 @@ services:
       - /opt/appdata/shinobi/videos:/home/Shinobi/videos:rw
       - /opt/appdata/shinobi/plugins:/home/Shinobi/plugins:rw
       - /etc/localtime:/etc/localtime:ro
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.shinobi-pro-cctv-rtr.entrypoints=https"
+      - "traefik.http.routers.shinobi-pro-cctv-rtr.rule=Host(`shinobi-pro-cctv.${DOMAIN}`)"
+      - "traefik.http.routers.shinobi-pro-cctv-rtr.tls=true"
+      - "traefik.http.routers.shinobi-pro-cctv-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.shinobi-pro-cctv-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.shinobi-pro-cctv-rtr.service=shinobi-pro-cctv-svc"
+      - "traefik.http.services.shinobi-pro-cctv-svc.loadbalancer.server.port=8080"
 networks:
   proxy:
     driver: bridge

@@ -16,6 +16,16 @@ services:
     volumes:
       - /opt/appdata/grafanapromtail/etc/promtail:/etc/promtail:rw
       - /opt/appdata/grafanapromtail/positions:/positions:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.grafanapromtail-rtr.entrypoints=https"
+      - "traefik.http.routers.grafanapromtail-rtr.rule=Host(`grafanapromtail.${DOMAIN}`)"
+      - "traefik.http.routers.grafanapromtail-rtr.tls=true"
+      - "traefik.http.routers.grafanapromtail-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.grafanapromtail-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.grafanapromtail-rtr.service=grafanapromtail-svc"
+      - "traefik.http.services.grafanapromtail-svc.loadbalancer.server.port=9080"
 networks:
   proxy:
     driver: bridge

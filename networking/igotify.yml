@@ -15,6 +15,16 @@ services:
       - proxy
     volumes:
       - /opt/appdata/igotify/api-data/:/app/data:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.igotify-rtr.entrypoints=https"
+      - "traefik.http.routers.igotify-rtr.rule=Host(`igotify.${DOMAIN}`)"
+      - "traefik.http.routers.igotify-rtr.tls=true"
+      - "traefik.http.routers.igotify-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.igotify-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.igotify-rtr.service=igotify-svc"
+      - "traefik.http.services.igotify-svc.loadbalancer.server.port=8080"
 networks:
   proxy:
     driver: bridge

@@ -17,6 +17,16 @@ services:
       - proxy
     volumes:
       - /opt/appdata/decursioprojectexpert/:/data:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.the-decursio-project-rtr.entrypoints=https"
+      - "traefik.http.routers.the-decursio-project-rtr.rule=Host(`the-decursio-project.${DOMAIN}`)"
+      - "traefik.http.routers.the-decursio-project-rtr.tls=true"
+      - "traefik.http.routers.the-decursio-project-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.the-decursio-project-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.the-decursio-project-rtr.service=the-decursio-project-svc"
+      - "traefik.http.services.the-decursio-project-svc.loadbalancer.server.port=25565"
 networks:
   proxy:
     driver: bridge

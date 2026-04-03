@@ -15,6 +15,16 @@ services:
       - proxy
     volumes:
       - /opt/appdata/xonotic/serverdata/serverfiles:/serverdata/serverfiles:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.xonotic-rtr.entrypoints=https"
+      - "traefik.http.routers.xonotic-rtr.rule=Host(`xonotic.${DOMAIN}`)"
+      - "traefik.http.routers.xonotic-rtr.tls=true"
+      - "traefik.http.routers.xonotic-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.xonotic-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.xonotic-rtr.service=xonotic-svc"
+      - "traefik.http.services.xonotic-svc.loadbalancer.server.port=26000"
 networks:
   proxy:
     driver: bridge

@@ -15,6 +15,16 @@ services:
       - proxy
     volumes:
       - /opt/appdata/companion/:/companion/:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.bitfocus-companion-rtr.entrypoints=https"
+      - "traefik.http.routers.bitfocus-companion-rtr.rule=Host(`bitfocus-companion.${DOMAIN}`)"
+      - "traefik.http.routers.bitfocus-companion-rtr.tls=true"
+      - "traefik.http.routers.bitfocus-companion-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.bitfocus-companion-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.bitfocus-companion-rtr.service=bitfocus-companion-svc"
+      - "traefik.http.services.bitfocus-companion-svc.loadbalancer.server.port=8000"
 networks:
   proxy:
     driver: bridge

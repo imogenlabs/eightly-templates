@@ -15,6 +15,16 @@ services:
       - proxy
     volumes:
       - /opt/appdata/commafeed/data:/commafeed/data:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.commafeed-rtr.entrypoints=https"
+      - "traefik.http.routers.commafeed-rtr.rule=Host(`commafeed.${DOMAIN}`)"
+      - "traefik.http.routers.commafeed-rtr.tls=true"
+      - "traefik.http.routers.commafeed-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.commafeed-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.commafeed-rtr.service=commafeed-svc"
+      - "traefik.http.services.commafeed-svc.loadbalancer.server.port=8082"
 networks:
   proxy:
     driver: bridge

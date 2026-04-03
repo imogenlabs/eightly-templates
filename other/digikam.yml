@@ -17,6 +17,16 @@ services:
       - proxy
     volumes:
       - /opt/appdata/digikam/config:/config:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.digikam-rtr.entrypoints=https"
+      - "traefik.http.routers.digikam-rtr.rule=Host(`digikam.${DOMAIN}`)"
+      - "traefik.http.routers.digikam-rtr.tls=true"
+      - "traefik.http.routers.digikam-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.digikam-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.digikam-rtr.service=digikam-svc"
+      - "traefik.http.services.digikam-svc.loadbalancer.server.port=3000"
 networks:
   proxy:
     driver: bridge

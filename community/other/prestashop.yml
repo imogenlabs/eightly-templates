@@ -14,3 +14,19 @@ services:
       - TZ=${TZ}
     volumes:
       - ${APPFOLDER}/prestashop:/config
+    networks:
+      - proxy
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.prestashop-rtr.entrypoints=https"
+      - "traefik.http.routers.prestashop-rtr.rule=Host(`prestashop.${DOMAIN}`)"
+      - "traefik.http.routers.prestashop-rtr.tls=true"
+      - "traefik.http.routers.prestashop-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.prestashop-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.prestashop-rtr.service=prestashop-svc"
+      - "traefik.http.services.prestashop-svc.loadbalancer.server.port=3306"
+networks:
+  proxy:
+    driver: bridge
+    external: true

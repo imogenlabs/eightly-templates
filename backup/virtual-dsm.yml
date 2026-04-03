@@ -22,6 +22,16 @@ services:
       - proxy
     volumes:
       - /opt/appdata/virtual-dsm/storage:/storage:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.virtual-dsm-rtr.entrypoints=https"
+      - "traefik.http.routers.virtual-dsm-rtr.rule=Host(`virtual-dsm.${DOMAIN}`)"
+      - "traefik.http.routers.virtual-dsm-rtr.tls=true"
+      - "traefik.http.routers.virtual-dsm-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.virtual-dsm-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.virtual-dsm-rtr.service=virtual-dsm-svc"
+      - "traefik.http.services.virtual-dsm-svc.loadbalancer.server.port=5000"
 networks:
   proxy:
     driver: bridge

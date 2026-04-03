@@ -18,6 +18,16 @@ services:
     volumes:
       - /opt/appdata/whats-up-docker:/store:rw
       - /var/run/docker.sock:/var/run/docker.sock:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.whats-up-docker-rtr.entrypoints=https"
+      - "traefik.http.routers.whats-up-docker-rtr.rule=Host(`whats-up-docker.${DOMAIN}`)"
+      - "traefik.http.routers.whats-up-docker-rtr.tls=true"
+      - "traefik.http.routers.whats-up-docker-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.whats-up-docker-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.whats-up-docker-rtr.service=whats-up-docker-svc"
+      - "traefik.http.services.whats-up-docker-svc.loadbalancer.server.port=3000"
 networks:
   proxy:
     driver: bridge

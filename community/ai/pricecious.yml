@@ -17,6 +17,16 @@ services:
       - proxy
     volumes:
       - /opt/appdata/pricecious/screenshots:/app/screenshots:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.pricecious-rtr.entrypoints=https"
+      - "traefik.http.routers.pricecious-rtr.rule=Host(`pricecious.${DOMAIN}`)"
+      - "traefik.http.routers.pricecious-rtr.tls=true"
+      - "traefik.http.routers.pricecious-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.pricecious-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.pricecious-rtr.service=pricecious-svc"
+      - "traefik.http.services.pricecious-svc.loadbalancer.server.port=8000"
 networks:
   proxy:
     driver: bridge

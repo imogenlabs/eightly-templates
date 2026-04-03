@@ -17,6 +17,16 @@ services:
       - /opt/appdata/rolemaster-era-server/srv/ERA-Linux/:/srv/ERA-Linux/:rw
       - /opt/appdata/rolemaster-era-server/srv/Characters:/srv/Characters:rw
       - /opt/appdata/rolemaster-era-server/srv/Modules:/srv/Modules:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.rolemaster-era-server-rtr.entrypoints=https"
+      - "traefik.http.routers.rolemaster-era-server-rtr.rule=Host(`rolemaster-era-server.${DOMAIN}`)"
+      - "traefik.http.routers.rolemaster-era-server-rtr.tls=true"
+      - "traefik.http.routers.rolemaster-era-server-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.rolemaster-era-server-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.rolemaster-era-server-rtr.service=rolemaster-era-server-svc"
+      - "traefik.http.services.rolemaster-era-server-svc.loadbalancer.server.port=7777"
 networks:
   proxy:
     driver: bridge

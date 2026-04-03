@@ -14,3 +14,19 @@ services:
       - TZ=${TZ}
     volumes:
       - ${APPFOLDER}/atlas-cmms:/config
+    networks:
+      - proxy
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.atlas-cmms-rtr.entrypoints=https"
+      - "traefik.http.routers.atlas-cmms-rtr.rule=Host(`atlas-cmms.${DOMAIN}`)"
+      - "traefik.http.routers.atlas-cmms-rtr.tls=true"
+      - "traefik.http.routers.atlas-cmms-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.atlas-cmms-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.atlas-cmms-rtr.service=atlas-cmms-svc"
+      - "traefik.http.services.atlas-cmms-svc.loadbalancer.server.port=5432"
+networks:
+  proxy:
+    driver: bridge
+    external: true

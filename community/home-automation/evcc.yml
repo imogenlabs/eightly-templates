@@ -21,6 +21,16 @@ services:
     volumes:
       - /opt/appdata/evcc/evcc.yaml:/etc/evcc.yaml:rw
       - /opt/appdata/evcc/db/:/root/.evcc:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.evcc-rtr.entrypoints=https"
+      - "traefik.http.routers.evcc-rtr.rule=Host(`evcc.${DOMAIN}`)"
+      - "traefik.http.routers.evcc-rtr.tls=true"
+      - "traefik.http.routers.evcc-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.evcc-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.evcc-rtr.service=evcc-svc"
+      - "traefik.http.services.evcc-svc.loadbalancer.server.port=7070"
 networks:
   proxy:
     driver: bridge

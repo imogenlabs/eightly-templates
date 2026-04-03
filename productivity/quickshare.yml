@@ -15,6 +15,16 @@ services:
       - proxy
     volumes:
       - /opt/appdata/quickshare/quickshare/root:/quickshare/root:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.quickshare-rtr.entrypoints=https"
+      - "traefik.http.routers.quickshare-rtr.rule=Host(`quickshare.${DOMAIN}`)"
+      - "traefik.http.routers.quickshare-rtr.tls=true"
+      - "traefik.http.routers.quickshare-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.quickshare-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.quickshare-rtr.service=quickshare-svc"
+      - "traefik.http.services.quickshare-svc.loadbalancer.server.port=8686"
 networks:
   proxy:
     driver: bridge

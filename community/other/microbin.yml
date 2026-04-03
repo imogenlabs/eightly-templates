@@ -23,6 +23,16 @@ services:
       - proxy
     volumes:
       - /opt/appdata/microbin/:/app:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.microbin-rtr.entrypoints=https"
+      - "traefik.http.routers.microbin-rtr.rule=Host(`microbin.${DOMAIN}`)"
+      - "traefik.http.routers.microbin-rtr.tls=true"
+      - "traefik.http.routers.microbin-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.microbin-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.microbin-rtr.service=microbin-svc"
+      - "traefik.http.services.microbin-svc.loadbalancer.server.port=8080"
 networks:
   proxy:
     driver: bridge

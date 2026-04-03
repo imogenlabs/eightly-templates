@@ -21,6 +21,16 @@ services:
       - /opt/appdata/splunkenterprise/splunkdata:/splunkdata:rw
       - /opt/appdata/splunkenterprise/etc/apps:/opt/splunk/etc/apps:rw
       - /opt/appdata/splunkenterprise/etc/auth:/opt/splunk/etc/auth:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.splunk-rtr.entrypoints=https"
+      - "traefik.http.routers.splunk-rtr.rule=Host(`splunk.${DOMAIN}`)"
+      - "traefik.http.routers.splunk-rtr.tls=true"
+      - "traefik.http.routers.splunk-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.splunk-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.splunk-rtr.service=splunk-svc"
+      - "traefik.http.services.splunk-svc.loadbalancer.server.port=8000"
 networks:
   proxy:
     driver: bridge

@@ -19,6 +19,16 @@ services:
     volumes:
       - /opt/appdata/wurmunlimited/serverdata/steamcmd:/serverdata/steamcmd:rw
       - /opt/appdata/wurmunlimited/serverdata/serverfiles:/serverdata/serverfiles:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.wurmunlimited-rtr.entrypoints=https"
+      - "traefik.http.routers.wurmunlimited-rtr.rule=Host(`wurmunlimited.${DOMAIN}`)"
+      - "traefik.http.routers.wurmunlimited-rtr.tls=true"
+      - "traefik.http.routers.wurmunlimited-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.wurmunlimited-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.wurmunlimited-rtr.service=wurmunlimited-svc"
+      - "traefik.http.services.wurmunlimited-svc.loadbalancer.server.port=8766"
 networks:
   proxy:
     driver: bridge

@@ -16,6 +16,16 @@ services:
       - proxy
     volumes:
       - /opt/appdata/wanderer/db:/pb_data:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.wanderer-database-rtr.entrypoints=https"
+      - "traefik.http.routers.wanderer-database-rtr.rule=Host(`wanderer-database.${DOMAIN}`)"
+      - "traefik.http.routers.wanderer-database-rtr.tls=true"
+      - "traefik.http.routers.wanderer-database-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.wanderer-database-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.wanderer-database-rtr.service=wanderer-database-svc"
+      - "traefik.http.services.wanderer-database-svc.loadbalancer.server.port=8090"
 networks:
   proxy:
     driver: bridge

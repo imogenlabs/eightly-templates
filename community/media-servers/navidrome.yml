@@ -16,6 +16,16 @@ services:
     volumes:
       - /opt/appdata/navidrome/data:/data:rw
       - /opt/appdata/navidrome/music:/music:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.navidrome-rtr.entrypoints=https"
+      - "traefik.http.routers.navidrome-rtr.rule=Host(`navidrome.${DOMAIN}`)"
+      - "traefik.http.routers.navidrome-rtr.tls=true"
+      - "traefik.http.routers.navidrome-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.navidrome-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.navidrome-rtr.service=navidrome-svc"
+      - "traefik.http.services.navidrome-svc.loadbalancer.server.port=4533"
 networks:
   proxy:
     driver: bridge

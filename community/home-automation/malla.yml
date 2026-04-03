@@ -21,6 +21,16 @@ services:
     volumes:
       - /opt/appdata/malla/config.yaml:/app/config.yaml:ro
       - /opt/appdata/malla/data:/app/data:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.malla-rtr.entrypoints=https"
+      - "traefik.http.routers.malla-rtr.rule=Host(`malla.${DOMAIN}`)"
+      - "traefik.http.routers.malla-rtr.tls=true"
+      - "traefik.http.routers.malla-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.malla-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.malla-rtr.service=malla-svc"
+      - "traefik.http.services.malla-svc.loadbalancer.server.port=5008"
 networks:
   proxy:
     driver: bridge

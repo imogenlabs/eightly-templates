@@ -25,6 +25,16 @@ services:
       - /etc/group:/host/etc/group:ro
       - /etc/passwd:/host/etc/passwd:ro
       - /etc/os-release:/host/etc/os-release:ro
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.netdata-glibc-rtr.entrypoints=https"
+      - "traefik.http.routers.netdata-glibc-rtr.rule=Host(`netdata-glibc.${DOMAIN}`)"
+      - "traefik.http.routers.netdata-glibc-rtr.tls=true"
+      - "traefik.http.routers.netdata-glibc-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.netdata-glibc-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.netdata-glibc-rtr.service=netdata-glibc-svc"
+      - "traefik.http.services.netdata-glibc-svc.loadbalancer.server.port=19999"
 networks:
   proxy:
     driver: bridge

@@ -17,6 +17,16 @@ services:
     volumes:
       - /opt/appdata/dumbterm/root/.config:/root/.config:rw
       - /opt/appdata/dumbterm/root/data:/root/data:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.dumbterm-rtr.entrypoints=https"
+      - "traefik.http.routers.dumbterm-rtr.rule=Host(`dumbterm.${DOMAIN}`)"
+      - "traefik.http.routers.dumbterm-rtr.tls=true"
+      - "traefik.http.routers.dumbterm-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.dumbterm-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.dumbterm-rtr.service=dumbterm-svc"
+      - "traefik.http.services.dumbterm-svc.loadbalancer.server.port=3000"
 networks:
   proxy:
     driver: bridge

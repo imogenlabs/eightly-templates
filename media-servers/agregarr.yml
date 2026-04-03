@@ -15,6 +15,16 @@ services:
       - proxy
     volumes:
       - /opt/appdata/agregarr/app/config:/app/config:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.agregarr-rtr.entrypoints=https"
+      - "traefik.http.routers.agregarr-rtr.rule=Host(`agregarr.${DOMAIN}`)"
+      - "traefik.http.routers.agregarr-rtr.tls=true"
+      - "traefik.http.routers.agregarr-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.agregarr-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.agregarr-rtr.service=agregarr-svc"
+      - "traefik.http.services.agregarr-svc.loadbalancer.server.port=7171"
 networks:
   proxy:
     driver: bridge

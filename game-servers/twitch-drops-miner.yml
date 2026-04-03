@@ -22,6 +22,16 @@ services:
     volumes:
       - /opt/appdata/twitch-drops-miner/config:/TwitchDropsMiner/config:rw
       - /opt/appdata/twitch-drops-miner/cache:/TwitchDropsMiner/cache:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.twitch-drops-miner-rtr.entrypoints=https"
+      - "traefik.http.routers.twitch-drops-miner-rtr.rule=Host(`twitch-drops-miner.${DOMAIN}`)"
+      - "traefik.http.routers.twitch-drops-miner-rtr.tls=true"
+      - "traefik.http.routers.twitch-drops-miner-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.twitch-drops-miner-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.twitch-drops-miner-rtr.service=twitch-drops-miner-svc"
+      - "traefik.http.services.twitch-drops-miner-svc.loadbalancer.server.port=5800"
 networks:
   proxy:
     driver: bridge

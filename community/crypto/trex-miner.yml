@@ -16,6 +16,16 @@ services:
       - proxy
     volumes:
       - /opt/appdata/trex-miner/config:/config:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.trex-miner-rtr.entrypoints=https"
+      - "traefik.http.routers.trex-miner-rtr.rule=Host(`trex-miner.${DOMAIN}`)"
+      - "traefik.http.routers.trex-miner-rtr.tls=true"
+      - "traefik.http.routers.trex-miner-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.trex-miner-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.trex-miner-rtr.service=trex-miner-svc"
+      - "traefik.http.services.trex-miner-svc.loadbalancer.server.port=4067"
 networks:
   proxy:
     driver: bridge

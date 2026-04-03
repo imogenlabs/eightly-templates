@@ -13,3 +13,19 @@ services:
       - TZ=${TZ}
     volumes:
       - ${APPFOLDER}/deepsubx:/config
+    networks:
+      - proxy
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.deepsubx-rtr.entrypoints=https"
+      - "traefik.http.routers.deepsubx-rtr.rule=Host(`deepsubx.${DOMAIN}`)"
+      - "traefik.http.routers.deepsubx-rtr.tls=true"
+      - "traefik.http.routers.deepsubx-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.deepsubx-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.deepsubx-rtr.service=deepsubx-svc"
+      - "traefik.http.services.deepsubx-svc.loadbalancer.server.port=3000"
+networks:
+  proxy:
+    driver: bridge
+    external: true

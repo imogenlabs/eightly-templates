@@ -18,6 +18,16 @@ services:
       - 5006:5006/tcp
     networks:
       - proxy
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.umlautadaptarr-rtr.entrypoints=https"
+      - "traefik.http.routers.umlautadaptarr-rtr.rule=Host(`umlautadaptarr.${DOMAIN}`)"
+      - "traefik.http.routers.umlautadaptarr-rtr.tls=true"
+      - "traefik.http.routers.umlautadaptarr-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.umlautadaptarr-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.umlautadaptarr-rtr.service=umlautadaptarr-svc"
+      - "traefik.http.services.umlautadaptarr-svc.loadbalancer.server.port=5005"
 networks:
   proxy:
     driver: bridge

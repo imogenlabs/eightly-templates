@@ -18,6 +18,16 @@ services:
     volumes:
       - /opt/appdata/tunarr/config:/config/tunarr:rw
       - /opt/appdata/tunarr/.dizquetv:/.dizquetv:ro
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.tunarr-rtr.entrypoints=https"
+      - "traefik.http.routers.tunarr-rtr.rule=Host(`tunarr.${DOMAIN}`)"
+      - "traefik.http.routers.tunarr-rtr.tls=true"
+      - "traefik.http.routers.tunarr-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.tunarr-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.tunarr-rtr.service=tunarr-svc"
+      - "traefik.http.services.tunarr-svc.loadbalancer.server.port=8000"
 networks:
   proxy:
     driver: bridge

@@ -14,3 +14,19 @@ services:
       - TZ=${TZ}
     volumes:
       - ${APPFOLDER}/appwrite:/config
+    networks:
+      - proxy
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.appwrite-rtr.entrypoints=https"
+      - "traefik.http.routers.appwrite-rtr.rule=Host(`appwrite.${DOMAIN}`)"
+      - "traefik.http.routers.appwrite-rtr.tls=true"
+      - "traefik.http.routers.appwrite-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.appwrite-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.appwrite-rtr.service=appwrite-svc"
+      - "traefik.http.services.appwrite-svc.loadbalancer.server.port=80"
+networks:
+  proxy:
+    driver: bridge
+    external: true

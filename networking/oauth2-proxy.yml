@@ -15,6 +15,16 @@ services:
       - proxy
     volumes:
       - /opt/appdata/oauth2-proxy/etc/oauth2/:/etc/oauth2/:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.oauth2-proxy-rtr.entrypoints=https"
+      - "traefik.http.routers.oauth2-proxy-rtr.rule=Host(`oauth2-proxy.${DOMAIN}`)"
+      - "traefik.http.routers.oauth2-proxy-rtr.tls=true"
+      - "traefik.http.routers.oauth2-proxy-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.oauth2-proxy-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.oauth2-proxy-rtr.service=oauth2-proxy-svc"
+      - "traefik.http.services.oauth2-proxy-svc.loadbalancer.server.port=4180"
 networks:
   proxy:
     driver: bridge

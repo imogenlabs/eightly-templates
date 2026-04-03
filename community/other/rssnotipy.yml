@@ -15,6 +15,16 @@ services:
       - proxy
     volumes:
       - /opt/appdata/rssnotipy/source/data:/source/data:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.rssnotipy-rtr.entrypoints=https"
+      - "traefik.http.routers.rssnotipy-rtr.rule=Host(`rssnotipy.${DOMAIN}`)"
+      - "traefik.http.routers.rssnotipy-rtr.tls=true"
+      - "traefik.http.routers.rssnotipy-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.rssnotipy-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.rssnotipy-rtr.service=rssnotipy-svc"
+      - "traefik.http.services.rssnotipy-svc.loadbalancer.server.port=3247"
 networks:
   proxy:
     driver: bridge

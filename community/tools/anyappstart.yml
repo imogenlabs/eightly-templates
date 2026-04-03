@@ -13,3 +13,19 @@ services:
       - TZ=${TZ}
     volumes:
       - ${APPFOLDER}/anyappstart:/config
+    networks:
+      - proxy
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.anyappstart-rtr.entrypoints=https"
+      - "traefik.http.routers.anyappstart-rtr.rule=Host(`anyappstart.${DOMAIN}`)"
+      - "traefik.http.routers.anyappstart-rtr.tls=true"
+      - "traefik.http.routers.anyappstart-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.anyappstart-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.anyappstart-rtr.service=anyappstart-svc"
+      - "traefik.http.services.anyappstart-svc.loadbalancer.server.port=8850"
+networks:
+  proxy:
+    driver: bridge
+    external: true

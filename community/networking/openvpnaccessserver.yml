@@ -17,6 +17,16 @@ services:
       - proxy
     volumes:
       - /opt/appdata/openvpn-as:/openvpn:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.openvpnaccessserver-rtr.entrypoints=https"
+      - "traefik.http.routers.openvpnaccessserver-rtr.rule=Host(`openvpnaccessserver.${DOMAIN}`)"
+      - "traefik.http.routers.openvpnaccessserver-rtr.tls=true"
+      - "traefik.http.routers.openvpnaccessserver-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.openvpnaccessserver-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.openvpnaccessserver-rtr.service=openvpnaccessserver-svc"
+      - "traefik.http.services.openvpnaccessserver-svc.loadbalancer.server.port=943"
 networks:
   proxy:
     driver: bridge

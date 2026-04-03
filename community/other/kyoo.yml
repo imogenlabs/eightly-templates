@@ -12,3 +12,19 @@ services:
       - TZ=${TZ}
     volumes:
       - ${APPFOLDER}/kyoo:/config
+    networks:
+      - proxy
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.kyoo-rtr.entrypoints=https"
+      - "traefik.http.routers.kyoo-rtr.rule=Host(`kyoo.${DOMAIN}`)"
+      - "traefik.http.routers.kyoo-rtr.tls=true"
+      - "traefik.http.routers.kyoo-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.kyoo-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.kyoo-rtr.service=kyoo-svc"
+      - "traefik.http.services.kyoo-svc.loadbalancer.server.port=8901"
+networks:
+  proxy:
+    driver: bridge
+    external: true

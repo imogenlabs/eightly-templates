@@ -30,6 +30,16 @@ services:
       - /opt/appdata/jotty/app/data:/app/data:rw
       - /opt/appdata/jotty/app/config:/app/config:rw
       - /opt/appdata/jotty/app/.next/cache:/app/.next/cache:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.jotty-rtr.entrypoints=https"
+      - "traefik.http.routers.jotty-rtr.rule=Host(`jotty.${DOMAIN}`)"
+      - "traefik.http.routers.jotty-rtr.tls=true"
+      - "traefik.http.routers.jotty-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.jotty-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.jotty-rtr.service=jotty-svc"
+      - "traefik.http.services.jotty-svc.loadbalancer.server.port=3000"
 networks:
   proxy:
     driver: bridge

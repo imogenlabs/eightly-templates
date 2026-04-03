@@ -16,6 +16,16 @@ services:
       - proxy
     volumes:
       - /opt/appdata/foldingathome/config:/config:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.foldingathome-rtr.entrypoints=https"
+      - "traefik.http.routers.foldingathome-rtr.rule=Host(`foldingathome.${DOMAIN}`)"
+      - "traefik.http.routers.foldingathome-rtr.tls=true"
+      - "traefik.http.routers.foldingathome-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.foldingathome-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.foldingathome-rtr.service=foldingathome-svc"
+      - "traefik.http.services.foldingathome-svc.loadbalancer.server.port=7396"
 networks:
   proxy:
     driver: bridge

@@ -32,6 +32,16 @@ services:
       - proxy
     volumes:
       - /opt/appdata/open-webui:/app/backend/data:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.open-webui-rtr.entrypoints=https"
+      - "traefik.http.routers.open-webui-rtr.rule=Host(`open-webui.${DOMAIN}`)"
+      - "traefik.http.routers.open-webui-rtr.tls=true"
+      - "traefik.http.routers.open-webui-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.open-webui-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.open-webui-rtr.service=open-webui-svc"
+      - "traefik.http.services.open-webui-svc.loadbalancer.server.port=8080"
 networks:
   proxy:
     driver: bridge

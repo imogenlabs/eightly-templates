@@ -17,6 +17,16 @@ services:
       - proxy
     volumes:
       - /opt/appdata/azahar/config:/config:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.azahar-rtr.entrypoints=https"
+      - "traefik.http.routers.azahar-rtr.rule=Host(`azahar.${DOMAIN}`)"
+      - "traefik.http.routers.azahar-rtr.tls=true"
+      - "traefik.http.routers.azahar-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.azahar-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.azahar-rtr.service=azahar-svc"
+      - "traefik.http.services.azahar-svc.loadbalancer.server.port=3000"
 networks:
   proxy:
     driver: bridge

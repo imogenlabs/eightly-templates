@@ -17,6 +17,16 @@ services:
     volumes:
       - /opt/appdata/OllamaUI/ollama_models:/root/.ollama:rw
       - /opt/appdata/OllamaUI/ui_database:/app/data:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.ollamaui-rtr.entrypoints=https"
+      - "traefik.http.routers.ollamaui-rtr.rule=Host(`ollamaui.${DOMAIN}`)"
+      - "traefik.http.routers.ollamaui-rtr.tls=true"
+      - "traefik.http.routers.ollamaui-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.ollamaui-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.ollamaui-rtr.service=ollamaui-svc"
+      - "traefik.http.services.ollamaui-svc.loadbalancer.server.port=3000"
 networks:
   proxy:
     driver: bridge

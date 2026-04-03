@@ -17,6 +17,16 @@ services:
     volumes:
       - /opt/appdata/picthor-io/root/picthor/cache:/root/picthor/cache:rw
       - /opt/appdata/picthor-io/root/picthor-root-1:/root/picthor-root-1:ro
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.picthor-io-rtr.entrypoints=https"
+      - "traefik.http.routers.picthor-io-rtr.rule=Host(`picthor-io.${DOMAIN}`)"
+      - "traefik.http.routers.picthor-io-rtr.tls=true"
+      - "traefik.http.routers.picthor-io-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.picthor-io-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.picthor-io-rtr.service=picthor-io-svc"
+      - "traefik.http.services.picthor-io-svc.loadbalancer.server.port=5000"
 networks:
   proxy:
     driver: bridge

@@ -16,6 +16,16 @@ services:
       - proxy
     volumes:
       - /opt/appdata/znc/config:/config:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.znc-rtr.entrypoints=https"
+      - "traefik.http.routers.znc-rtr.rule=Host(`znc.${DOMAIN}`)"
+      - "traefik.http.routers.znc-rtr.tls=true"
+      - "traefik.http.routers.znc-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.znc-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.znc-rtr.service=znc-svc"
+      - "traefik.http.services.znc-svc.loadbalancer.server.port=6501"
 networks:
   proxy:
     driver: bridge

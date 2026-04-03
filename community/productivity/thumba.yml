@@ -16,6 +16,16 @@ services:
     volumes:
       - /opt/appdata/thumba:/config:rw
       - /opt/appdata/thumba/app/video:/app/video:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.thumba-rtr.entrypoints=https"
+      - "traefik.http.routers.thumba-rtr.rule=Host(`thumba.${DOMAIN}`)"
+      - "traefik.http.routers.thumba-rtr.tls=true"
+      - "traefik.http.routers.thumba-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.thumba-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.thumba-rtr.service=thumba-svc"
+      - "traefik.http.services.thumba-svc.loadbalancer.server.port=10010"
 networks:
   proxy:
     driver: bridge

@@ -16,6 +16,16 @@ services:
     volumes:
       - /opt/appdata/grafanaloki/etc/loki:/etc/loki:rw
       - /opt/appdata/grafanaloki/loki:/loki:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.grafanaloki-rtr.entrypoints=https"
+      - "traefik.http.routers.grafanaloki-rtr.rule=Host(`grafanaloki.${DOMAIN}`)"
+      - "traefik.http.routers.grafanaloki-rtr.tls=true"
+      - "traefik.http.routers.grafanaloki-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.grafanaloki-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.grafanaloki-rtr.service=grafanaloki-svc"
+      - "traefik.http.services.grafanaloki-svc.loadbalancer.server.port=3100"
 networks:
   proxy:
     driver: bridge

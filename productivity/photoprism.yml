@@ -17,6 +17,16 @@ services:
       - /opt/appdata/photoprism/photoprism/storage:/photoprism/storage:rw
       - /opt/appdata/photoprism/photoprism/originals:/photoprism/originals:rw
       - /opt/appdata/photoprism/photoprism/import:/photoprism/import:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.photoprism-rtr.entrypoints=https"
+      - "traefik.http.routers.photoprism-rtr.rule=Host(`photoprism.${DOMAIN}`)"
+      - "traefik.http.routers.photoprism-rtr.tls=true"
+      - "traefik.http.routers.photoprism-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.photoprism-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.photoprism-rtr.service=photoprism-svc"
+      - "traefik.http.services.photoprism-svc.loadbalancer.server.port=2342"
 networks:
   proxy:
     driver: bridge

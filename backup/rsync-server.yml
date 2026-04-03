@@ -15,6 +15,16 @@ services:
       - proxy
     volumes:
       - /opt/appdata/rsync-server/mnt/user/:/mnt/user/:ro
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.rsync-server-rtr.entrypoints=https"
+      - "traefik.http.routers.rsync-server-rtr.rule=Host(`rsync-server.${DOMAIN}`)"
+      - "traefik.http.routers.rsync-server-rtr.tls=true"
+      - "traefik.http.routers.rsync-server-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.rsync-server-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.rsync-server-rtr.service=rsync-server-svc"
+      - "traefik.http.services.rsync-server-svc.loadbalancer.server.port=22"
 networks:
   proxy:
     driver: bridge

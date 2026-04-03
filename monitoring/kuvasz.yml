@@ -15,6 +15,16 @@ services:
       - proxy
     volumes:
       - /opt/appdata/kuvasz/config/kuvasz.yml:/config/kuvasz.yml:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.kuvasz-rtr.entrypoints=https"
+      - "traefik.http.routers.kuvasz-rtr.rule=Host(`kuvasz.${DOMAIN}`)"
+      - "traefik.http.routers.kuvasz-rtr.tls=true"
+      - "traefik.http.routers.kuvasz-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.kuvasz-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.kuvasz-rtr.service=kuvasz-svc"
+      - "traefik.http.services.kuvasz-svc.loadbalancer.server.port=8080"
 networks:
   proxy:
     driver: bridge

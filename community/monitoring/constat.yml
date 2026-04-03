@@ -17,6 +17,16 @@ services:
     volumes:
       - /var/run/docker.sock:/var/run/docker.sock:rw
       - /opt/appdata/constat:/config:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.constat-rtr.entrypoints=https"
+      - "traefik.http.routers.constat-rtr.rule=Host(`constat.${DOMAIN}`)"
+      - "traefik.http.routers.constat-rtr.tls=true"
+      - "traefik.http.routers.constat-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.constat-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.constat-rtr.service=constat-svc"
+      - "traefik.http.services.constat-svc.loadbalancer.server.port=7890"
 networks:
   proxy:
     driver: bridge

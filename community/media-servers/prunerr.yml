@@ -15,6 +15,16 @@ services:
       - proxy
     volumes:
       - /opt/appdata/prunerr:/app/data:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.prunerr-rtr.entrypoints=https"
+      - "traefik.http.routers.prunerr-rtr.rule=Host(`prunerr.${DOMAIN}`)"
+      - "traefik.http.routers.prunerr-rtr.tls=true"
+      - "traefik.http.routers.prunerr-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.prunerr-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.prunerr-rtr.service=prunerr-svc"
+      - "traefik.http.services.prunerr-svc.loadbalancer.server.port=3000"
 networks:
   proxy:
     driver: bridge

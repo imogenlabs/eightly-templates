@@ -16,6 +16,16 @@ services:
       - proxy
     volumes:
       - /opt/appdata/freebox-dashboard/:/app/data:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.freebox-ultra-dashboard-rtr.entrypoints=https"
+      - "traefik.http.routers.freebox-ultra-dashboard-rtr.rule=Host(`freebox-ultra-dashboard.${DOMAIN}`)"
+      - "traefik.http.routers.freebox-ultra-dashboard-rtr.tls=true"
+      - "traefik.http.routers.freebox-ultra-dashboard-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.freebox-ultra-dashboard-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.freebox-ultra-dashboard-rtr.service=freebox-ultra-dashboard-svc"
+      - "traefik.http.services.freebox-ultra-dashboard-svc.loadbalancer.server.port=3000"
 networks:
   proxy:
     driver: bridge

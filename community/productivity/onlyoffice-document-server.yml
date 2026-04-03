@@ -21,6 +21,16 @@ services:
       - /opt/appdata/onlyoffice/DocumentServer/db:/var/lib/postgresql:rw
       - /opt/appdata/onlyoffice/DocumentServer/fonts:/usr/share/fonts/truetype/custom:rw
       - /opt/appdata/onlyoffice/DocumentServer/forgotten:/var/lib/onlyoffice/documentserver/App_Data/cache/files/forgotten:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.onlyoffice-document-server-rtr.entrypoints=https"
+      - "traefik.http.routers.onlyoffice-document-server-rtr.rule=Host(`onlyoffice-document-server.${DOMAIN}`)"
+      - "traefik.http.routers.onlyoffice-document-server-rtr.tls=true"
+      - "traefik.http.routers.onlyoffice-document-server-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.onlyoffice-document-server-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.onlyoffice-document-server-rtr.service=onlyoffice-document-server-svc"
+      - "traefik.http.services.onlyoffice-document-server-svc.loadbalancer.server.port=80"
 networks:
   proxy:
     driver: bridge

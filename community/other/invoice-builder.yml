@@ -13,3 +13,19 @@ services:
       - TZ=${TZ}
     volumes:
       - ${APPFOLDER}/invoice-builder:/config
+    networks:
+      - proxy
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.invoice-builder-rtr.entrypoints=https"
+      - "traefik.http.routers.invoice-builder-rtr.rule=Host(`invoice-builder.${DOMAIN}`)"
+      - "traefik.http.routers.invoice-builder-rtr.tls=true"
+      - "traefik.http.routers.invoice-builder-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.invoice-builder-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.invoice-builder-rtr.service=invoice-builder-svc"
+      - "traefik.http.services.invoice-builder-svc.loadbalancer.server.port=3000"
+networks:
+  proxy:
+    driver: bridge
+    external: true

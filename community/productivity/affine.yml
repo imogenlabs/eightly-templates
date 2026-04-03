@@ -17,6 +17,16 @@ services:
       - proxy
     volumes:
       - /opt/appdata/affine/root/.affine:/root/.affine:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.affine-rtr.entrypoints=https"
+      - "traefik.http.routers.affine-rtr.rule=Host(`affine.${DOMAIN}`)"
+      - "traefik.http.routers.affine-rtr.tls=true"
+      - "traefik.http.routers.affine-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.affine-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.affine-rtr.service=affine-svc"
+      - "traefik.http.services.affine-svc.loadbalancer.server.port=3010"
 networks:
   proxy:
     driver: bridge

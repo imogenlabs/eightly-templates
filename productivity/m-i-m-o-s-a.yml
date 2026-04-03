@@ -17,6 +17,16 @@ services:
       - /opt/appdata/m-i-m-o-s-a/app/db:/app/db:rw
       - /opt/appdata/m-i-m-o-s-a/app/logs:/app/logs:rw
       - /opt/appdata/m-i-m-o-s-a/app/images:/app/images:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.m-i-m-o-s-a-rtr.entrypoints=https"
+      - "traefik.http.routers.m-i-m-o-s-a-rtr.rule=Host(`m-i-m-o-s-a.${DOMAIN}`)"
+      - "traefik.http.routers.m-i-m-o-s-a-rtr.tls=true"
+      - "traefik.http.routers.m-i-m-o-s-a-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.m-i-m-o-s-a-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.m-i-m-o-s-a-rtr.service=m-i-m-o-s-a-svc"
+      - "traefik.http.services.m-i-m-o-s-a-svc.loadbalancer.server.port=5000"
 networks:
   proxy:
     driver: bridge

@@ -15,6 +15,16 @@ services:
       - proxy
     volumes:
       - /opt/appdata/peergos-ui/opt/peergos/data:/opt/peergos/data:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.peergos-ui-rtr.entrypoints=https"
+      - "traefik.http.routers.peergos-ui-rtr.rule=Host(`peergos-ui.${DOMAIN}`)"
+      - "traefik.http.routers.peergos-ui-rtr.tls=true"
+      - "traefik.http.routers.peergos-ui-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.peergos-ui-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.peergos-ui-rtr.service=peergos-ui-svc"
+      - "traefik.http.services.peergos-ui-svc.loadbalancer.server.port=8000"
 networks:
   proxy:
     driver: bridge

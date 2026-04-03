@@ -17,6 +17,16 @@ services:
       - proxy
     volumes:
       - /mnt/cache/appdata/glauth/config/:/app/config:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.glauth-rtr.entrypoints=https"
+      - "traefik.http.routers.glauth-rtr.rule=Host(`glauth.${DOMAIN}`)"
+      - "traefik.http.routers.glauth-rtr.tls=true"
+      - "traefik.http.routers.glauth-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.glauth-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.glauth-rtr.service=glauth-svc"
+      - "traefik.http.services.glauth-svc.loadbalancer.server.port=389"
 networks:
   proxy:
     driver: bridge

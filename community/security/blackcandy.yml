@@ -17,6 +17,16 @@ services:
     volumes:
       - /opt/appdata/blackcandy/media_data:/media_data:ro
       - /mnt/cache/appdata/blackcandy:/app/storage:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.blackcandy-rtr.entrypoints=https"
+      - "traefik.http.routers.blackcandy-rtr.rule=Host(`blackcandy.${DOMAIN}`)"
+      - "traefik.http.routers.blackcandy-rtr.tls=true"
+      - "traefik.http.routers.blackcandy-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.blackcandy-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.blackcandy-rtr.service=blackcandy-svc"
+      - "traefik.http.services.blackcandy-svc.loadbalancer.server.port=3000"
 networks:
   proxy:
     driver: bridge

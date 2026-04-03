@@ -17,6 +17,16 @@ services:
       - proxy
     volumes:
       - /opt/appdata/sudhanplayz-discord-musicbot-v5/usr/src/app/config.js:/usr/src/app/config.js:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.sudhanplayz-discord-musicbot-v5-rtr.entrypoints=https"
+      - "traefik.http.routers.sudhanplayz-discord-musicbot-v5-rtr.rule=Host(`sudhanplayz-discord-musicbot-v5.${DOMAIN}`)"
+      - "traefik.http.routers.sudhanplayz-discord-musicbot-v5-rtr.tls=true"
+      - "traefik.http.routers.sudhanplayz-discord-musicbot-v5-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.sudhanplayz-discord-musicbot-v5-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.sudhanplayz-discord-musicbot-v5-rtr.service=sudhanplayz-discord-musicbot-v5-svc"
+      - "traefik.http.services.sudhanplayz-discord-musicbot-v5-svc.loadbalancer.server.port=4200"
 networks:
   proxy:
     driver: bridge

@@ -19,6 +19,16 @@ services:
       - /mnt:/host/mnt:ro
       - /var:/host/var:ro
     privileged: true
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.system-monitor-rtr.entrypoints=https"
+      - "traefik.http.routers.system-monitor-rtr.rule=Host(`system-monitor.${DOMAIN}`)"
+      - "traefik.http.routers.system-monitor-rtr.tls=true"
+      - "traefik.http.routers.system-monitor-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.system-monitor-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.system-monitor-rtr.service=system-monitor-svc"
+      - "traefik.http.services.system-monitor-svc.loadbalancer.server.port=3000"
 networks:
   proxy:
     driver: bridge

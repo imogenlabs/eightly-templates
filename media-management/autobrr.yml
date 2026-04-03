@@ -15,6 +15,16 @@ services:
       - proxy
     volumes:
       - /opt/appdata/autobrr/config:/config:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.autobrr-rtr.entrypoints=https"
+      - "traefik.http.routers.autobrr-rtr.rule=Host(`autobrr.${DOMAIN}`)"
+      - "traefik.http.routers.autobrr-rtr.tls=true"
+      - "traefik.http.routers.autobrr-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.autobrr-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.autobrr-rtr.service=autobrr-svc"
+      - "traefik.http.services.autobrr-svc.loadbalancer.server.port=7474"
 networks:
   proxy:
     driver: bridge

@@ -18,6 +18,16 @@ services:
       - proxy
     volumes:
       - /opt/appdata/ics_proxy/db:/app/db:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.ics-proxy-rtr.entrypoints=https"
+      - "traefik.http.routers.ics-proxy-rtr.rule=Host(`ics-proxy.${DOMAIN}`)"
+      - "traefik.http.routers.ics-proxy-rtr.tls=true"
+      - "traefik.http.routers.ics-proxy-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.ics-proxy-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.ics-proxy-rtr.service=ics-proxy-svc"
+      - "traefik.http.services.ics-proxy-svc.loadbalancer.server.port=8080"
 networks:
   proxy:
     driver: bridge

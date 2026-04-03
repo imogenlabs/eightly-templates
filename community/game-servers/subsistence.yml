@@ -17,6 +17,16 @@ services:
     volumes:
       - /opt/appdata/subsistence/serverdata/steamcmd:/serverdata/steamcmd:rw
       - /opt/appdata/subsistence/serverdata/serverfiles:/serverdata/serverfiles:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.subsistence-rtr.entrypoints=https"
+      - "traefik.http.routers.subsistence-rtr.rule=Host(`subsistence.${DOMAIN}`)"
+      - "traefik.http.routers.subsistence-rtr.tls=true"
+      - "traefik.http.routers.subsistence-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.subsistence-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.subsistence-rtr.service=subsistence-svc"
+      - "traefik.http.services.subsistence-svc.loadbalancer.server.port=7777"
 networks:
   proxy:
     driver: bridge

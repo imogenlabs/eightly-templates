@@ -17,6 +17,16 @@ services:
       - /opt/appdata/backapp/app-data:/data:rw
       - /opt/appdata/backapp/backups/app:/var/backups/app:rw
       - /opt/appdata/backapp/backups/archive:/var/backups/archive:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.backapp-rtr.entrypoints=https"
+      - "traefik.http.routers.backapp-rtr.rule=Host(`backapp.${DOMAIN}`)"
+      - "traefik.http.routers.backapp-rtr.tls=true"
+      - "traefik.http.routers.backapp-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.backapp-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.backapp-rtr.service=backapp-svc"
+      - "traefik.http.services.backapp-svc.loadbalancer.server.port=8080"
 networks:
   proxy:
     driver: bridge

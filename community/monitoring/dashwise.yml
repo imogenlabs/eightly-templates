@@ -14,3 +14,19 @@ services:
       - TZ=${TZ}
     volumes:
       - ${APPFOLDER}/dashwise:/config
+    networks:
+      - proxy
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.dashwise-rtr.entrypoints=https"
+      - "traefik.http.routers.dashwise-rtr.rule=Host(`dashwise.${DOMAIN}`)"
+      - "traefik.http.routers.dashwise-rtr.tls=true"
+      - "traefik.http.routers.dashwise-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.dashwise-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.dashwise-rtr.service=dashwise-svc"
+      - "traefik.http.services.dashwise-svc.loadbalancer.server.port=3000"
+networks:
+  proxy:
+    driver: bridge
+    external: true

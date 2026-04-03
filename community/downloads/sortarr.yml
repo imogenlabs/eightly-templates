@@ -12,3 +12,19 @@ services:
       - TZ=${TZ}
     volumes:
       - ${APPFOLDER}/sortarr:/config
+    networks:
+      - proxy
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.sortarr-rtr.entrypoints=https"
+      - "traefik.http.routers.sortarr-rtr.rule=Host(`sortarr.${DOMAIN}`)"
+      - "traefik.http.routers.sortarr-rtr.tls=true"
+      - "traefik.http.routers.sortarr-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.sortarr-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.sortarr-rtr.service=sortarr-svc"
+      - "traefik.http.services.sortarr-svc.loadbalancer.server.port=8787"
+networks:
+  proxy:
+    driver: bridge
+    external: true

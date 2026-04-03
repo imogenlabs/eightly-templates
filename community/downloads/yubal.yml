@@ -13,3 +13,19 @@ services:
       - TZ=${TZ}
     volumes:
       - ${APPFOLDER}/yubal:/config
+    networks:
+      - proxy
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.yubal-rtr.entrypoints=https"
+      - "traefik.http.routers.yubal-rtr.rule=Host(`yubal.${DOMAIN}`)"
+      - "traefik.http.routers.yubal-rtr.tls=true"
+      - "traefik.http.routers.yubal-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.yubal-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.yubal-rtr.service=yubal-svc"
+      - "traefik.http.services.yubal-svc.loadbalancer.server.port=1000"
+networks:
+  proxy:
+    driver: bridge
+    external: true

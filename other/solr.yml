@@ -17,6 +17,16 @@ services:
       - proxy
     volumes:
       - /opt/appdata/solr/:/bitnami:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.solr-rtr.entrypoints=https"
+      - "traefik.http.routers.solr-rtr.rule=Host(`solr.${DOMAIN}`)"
+      - "traefik.http.routers.solr-rtr.tls=true"
+      - "traefik.http.routers.solr-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.solr-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.solr-rtr.service=solr-svc"
+      - "traefik.http.services.solr-svc.loadbalancer.server.port=8983"
 networks:
   proxy:
     driver: bridge

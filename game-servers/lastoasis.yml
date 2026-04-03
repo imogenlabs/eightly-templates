@@ -17,6 +17,16 @@ services:
     volumes:
       - /opt/appdata/lastoasis/serverdata/steamcmd:/serverdata/steamcmd:rw
       - /opt/appdata/lastoasis/serverdata/serverfiles:/serverdata/serverfiles:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.lastoasis-rtr.entrypoints=https"
+      - "traefik.http.routers.lastoasis-rtr.rule=Host(`lastoasis.${DOMAIN}`)"
+      - "traefik.http.routers.lastoasis-rtr.tls=true"
+      - "traefik.http.routers.lastoasis-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.lastoasis-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.lastoasis-rtr.service=lastoasis-svc"
+      - "traefik.http.services.lastoasis-svc.loadbalancer.server.port=5555"
 networks:
   proxy:
     driver: bridge

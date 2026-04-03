@@ -19,6 +19,16 @@ services:
       - 17808:17808/tcp
     networks:
       - proxy
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.golang-kanban-rtr.entrypoints=https"
+      - "traefik.http.routers.golang-kanban-rtr.rule=Host(`golang-kanban.${DOMAIN}`)"
+      - "traefik.http.routers.golang-kanban-rtr.tls=true"
+      - "traefik.http.routers.golang-kanban-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.golang-kanban-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.golang-kanban-rtr.service=golang-kanban-svc"
+      - "traefik.http.services.golang-kanban-svc.loadbalancer.server.port=17808"
 networks:
   proxy:
     driver: bridge

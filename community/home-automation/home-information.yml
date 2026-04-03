@@ -27,6 +27,16 @@ services:
       - /opt/appdata/home-information/database:/data/database:rw
       - /opt/appdata/home-information/media:/data/media:rw
       - /opt/appdata/home-information/env:/env:ro
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.home-information-rtr.entrypoints=https"
+      - "traefik.http.routers.home-information-rtr.rule=Host(`home-information.${DOMAIN}`)"
+      - "traefik.http.routers.home-information-rtr.tls=true"
+      - "traefik.http.routers.home-information-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.home-information-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.home-information-rtr.service=home-information-svc"
+      - "traefik.http.services.home-information-svc.loadbalancer.server.port=8000"
 networks:
   proxy:
     driver: bridge

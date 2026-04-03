@@ -16,6 +16,16 @@ services:
       - proxy
     volumes:
       - /opt/appdata/crypto-exchanges-gateway/:/root/crypto-exchanges-gateway/custom_config:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.crypto-exchanges-gateway-rtr.entrypoints=https"
+      - "traefik.http.routers.crypto-exchanges-gateway-rtr.rule=Host(`crypto-exchanges-gateway.${DOMAIN}`)"
+      - "traefik.http.routers.crypto-exchanges-gateway-rtr.tls=true"
+      - "traefik.http.routers.crypto-exchanges-gateway-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.crypto-exchanges-gateway-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.crypto-exchanges-gateway-rtr.service=crypto-exchanges-gateway-svc"
+      - "traefik.http.services.crypto-exchanges-gateway-svc.loadbalancer.server.port=8000"
 networks:
   proxy:
     driver: bridge

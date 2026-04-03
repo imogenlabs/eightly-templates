@@ -14,3 +14,19 @@ services:
       - TZ=${TZ}
     volumes:
       - ${APPFOLDER}/chartbrew:/config
+    networks:
+      - proxy
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.chartbrew-rtr.entrypoints=https"
+      - "traefik.http.routers.chartbrew-rtr.rule=Host(`chartbrew.${DOMAIN}`)"
+      - "traefik.http.routers.chartbrew-rtr.tls=true"
+      - "traefik.http.routers.chartbrew-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.chartbrew-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.chartbrew-rtr.service=chartbrew-svc"
+      - "traefik.http.services.chartbrew-svc.loadbalancer.server.port=6379"
+networks:
+  proxy:
+    driver: bridge
+    external: true

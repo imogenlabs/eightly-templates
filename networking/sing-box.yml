@@ -17,6 +17,16 @@ services:
       - proxy
     volumes:
       - /opt/appdata/sing-box/:/etc/sing-box:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.sing-box-rtr.entrypoints=https"
+      - "traefik.http.routers.sing-box-rtr.rule=Host(`sing-box.${DOMAIN}`)"
+      - "traefik.http.routers.sing-box-rtr.tls=true"
+      - "traefik.http.routers.sing-box-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.sing-box-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.sing-box-rtr.service=sing-box-svc"
+      - "traefik.http.services.sing-box-svc.loadbalancer.server.port=1080"
 networks:
   proxy:
     driver: bridge

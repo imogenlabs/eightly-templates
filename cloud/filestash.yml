@@ -15,6 +15,16 @@ services:
       - proxy
     volumes:
       - /opt/appdata/filestash/app/data/state/:/app/data/state/:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.filestash-rtr.entrypoints=https"
+      - "traefik.http.routers.filestash-rtr.rule=Host(`filestash.${DOMAIN}`)"
+      - "traefik.http.routers.filestash-rtr.tls=true"
+      - "traefik.http.routers.filestash-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.filestash-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.filestash-rtr.service=filestash-svc"
+      - "traefik.http.services.filestash-svc.loadbalancer.server.port=8334"
 networks:
   proxy:
     driver: bridge

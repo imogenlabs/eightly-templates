@@ -20,6 +20,16 @@ services:
       - proxy
     volumes:
       - /opt/appdata/mousehole/data:/srv/mousehole:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.mousehole-rtr.entrypoints=https"
+      - "traefik.http.routers.mousehole-rtr.rule=Host(`mousehole.${DOMAIN}`)"
+      - "traefik.http.routers.mousehole-rtr.tls=true"
+      - "traefik.http.routers.mousehole-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.mousehole-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.mousehole-rtr.service=mousehole-svc"
+      - "traefik.http.services.mousehole-svc.loadbalancer.server.port=5010"
 networks:
   proxy:
     driver: bridge

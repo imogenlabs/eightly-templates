@@ -26,6 +26,16 @@ services:
     volumes:
       - /opt/appdata/whisparr/config:/config:rw
       - /opt/appdata/whisparr/data:/data:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.whisparr-rtr.entrypoints=https"
+      - "traefik.http.routers.whisparr-rtr.rule=Host(`whisparr.${DOMAIN}`)"
+      - "traefik.http.routers.whisparr-rtr.tls=true"
+      - "traefik.http.routers.whisparr-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.whisparr-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.whisparr-rtr.service=whisparr-svc"
+      - "traefik.http.services.whisparr-svc.loadbalancer.server.port=6969"
 networks:
   proxy:
     driver: bridge

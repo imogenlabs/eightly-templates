@@ -15,6 +15,16 @@ services:
       - proxy
     volumes:
       - /opt/appdata/bitplay/config:/app/config:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.bitplay-rtr.entrypoints=https"
+      - "traefik.http.routers.bitplay-rtr.rule=Host(`bitplay.${DOMAIN}`)"
+      - "traefik.http.routers.bitplay-rtr.tls=true"
+      - "traefik.http.routers.bitplay-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.bitplay-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.bitplay-rtr.service=bitplay-svc"
+      - "traefik.http.services.bitplay-svc.loadbalancer.server.port=3347"
 networks:
   proxy:
     driver: bridge

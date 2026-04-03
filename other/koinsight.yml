@@ -16,6 +16,16 @@ services:
       - proxy
     volumes:
       - /opt/appdata/koinsight/data:/app/data:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.koinsight-rtr.entrypoints=https"
+      - "traefik.http.routers.koinsight-rtr.rule=Host(`koinsight.${DOMAIN}`)"
+      - "traefik.http.routers.koinsight-rtr.tls=true"
+      - "traefik.http.routers.koinsight-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.koinsight-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.koinsight-rtr.service=koinsight-svc"
+      - "traefik.http.services.koinsight-svc.loadbalancer.server.port=3000"
 networks:
   proxy:
     driver: bridge

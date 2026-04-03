@@ -15,6 +15,16 @@ services:
       - proxy
     volumes:
       - /opt/appdata/lodestone/home/user/.lodestone:/home/user/.lodestone:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.lodestone-rtr.entrypoints=https"
+      - "traefik.http.routers.lodestone-rtr.rule=Host(`lodestone.${DOMAIN}`)"
+      - "traefik.http.routers.lodestone-rtr.tls=true"
+      - "traefik.http.routers.lodestone-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.lodestone-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.lodestone-rtr.service=lodestone-svc"
+      - "traefik.http.services.lodestone-svc.loadbalancer.server.port=16662"
 networks:
   proxy:
     driver: bridge

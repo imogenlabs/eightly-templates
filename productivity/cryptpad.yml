@@ -26,6 +26,16 @@ services:
       - /opt/appdata/cryptpad/config/config.js:/cryptpad/config/config.js:rw
       - /opt/appdata/cryptpad/cryptpad/onlyoffice-conf:/cryptpad/onlyoffice-conf:rw
       - /opt/appdata/cryptpad/cryptpad/www/common/onlyoffice/dist:/cryptpad/www/common/onlyoffice/dist:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.cryptpad-rtr.entrypoints=https"
+      - "traefik.http.routers.cryptpad-rtr.rule=Host(`cryptpad.${DOMAIN}`)"
+      - "traefik.http.routers.cryptpad-rtr.tls=true"
+      - "traefik.http.routers.cryptpad-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.cryptpad-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.cryptpad-rtr.service=cryptpad-svc"
+      - "traefik.http.services.cryptpad-svc.loadbalancer.server.port=3000"
 networks:
   proxy:
     driver: bridge

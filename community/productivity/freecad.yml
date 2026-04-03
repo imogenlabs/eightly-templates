@@ -17,6 +17,16 @@ services:
       - proxy
     volumes:
       - /opt/appdata/freecad/config:/config:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.freecad-rtr.entrypoints=https"
+      - "traefik.http.routers.freecad-rtr.rule=Host(`freecad.${DOMAIN}`)"
+      - "traefik.http.routers.freecad-rtr.tls=true"
+      - "traefik.http.routers.freecad-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.freecad-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.freecad-rtr.service=freecad-svc"
+      - "traefik.http.services.freecad-svc.loadbalancer.server.port=3000"
 networks:
   proxy:
     driver: bridge

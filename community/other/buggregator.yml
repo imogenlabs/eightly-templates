@@ -16,6 +16,16 @@ services:
       - 9913:9913/tcp
     networks:
       - proxy
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.buggregator-rtr.entrypoints=https"
+      - "traefik.http.routers.buggregator-rtr.rule=Host(`buggregator.${DOMAIN}`)"
+      - "traefik.http.routers.buggregator-rtr.tls=true"
+      - "traefik.http.routers.buggregator-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.buggregator-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.buggregator-rtr.service=buggregator-svc"
+      - "traefik.http.services.buggregator-svc.loadbalancer.server.port=8000"
 networks:
   proxy:
     driver: bridge

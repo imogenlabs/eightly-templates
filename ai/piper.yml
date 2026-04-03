@@ -21,6 +21,16 @@ services:
       - proxy
     volumes:
       - /opt/appdata/piper/config:/config:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.piper-rtr.entrypoints=https"
+      - "traefik.http.routers.piper-rtr.rule=Host(`piper.${DOMAIN}`)"
+      - "traefik.http.routers.piper-rtr.tls=true"
+      - "traefik.http.routers.piper-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.piper-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.piper-rtr.service=piper-svc"
+      - "traefik.http.services.piper-svc.loadbalancer.server.port=10200"
 networks:
   proxy:
     driver: bridge

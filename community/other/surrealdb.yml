@@ -15,6 +15,16 @@ services:
       - proxy
     volumes:
       - /mnt/surrealdb/data:/mydata:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.surrealdb-rtr.entrypoints=https"
+      - "traefik.http.routers.surrealdb-rtr.rule=Host(`surrealdb.${DOMAIN}`)"
+      - "traefik.http.routers.surrealdb-rtr.tls=true"
+      - "traefik.http.routers.surrealdb-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.surrealdb-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.surrealdb-rtr.service=surrealdb-svc"
+      - "traefik.http.services.surrealdb-svc.loadbalancer.server.port=8000"
 networks:
   proxy:
     driver: bridge

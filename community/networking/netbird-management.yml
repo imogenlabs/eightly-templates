@@ -16,6 +16,16 @@ services:
     volumes:
       - /opt/appdata/netbird-management/etc/netbird/management.json:/etc/netbird/management.json:rw
       - /opt/appdata/netbird-management/var/lib/netbird:/var/lib/netbird:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.netbird-management-rtr.entrypoints=https"
+      - "traefik.http.routers.netbird-management-rtr.rule=Host(`netbird-management.${DOMAIN}`)"
+      - "traefik.http.routers.netbird-management-rtr.tls=true"
+      - "traefik.http.routers.netbird-management-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.netbird-management-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.netbird-management-rtr.service=netbird-management-svc"
+      - "traefik.http.services.netbird-management-svc.loadbalancer.server.port=443"
 networks:
   proxy:
     driver: bridge

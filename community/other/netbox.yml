@@ -16,6 +16,16 @@ services:
       - proxy
     volumes:
       - /opt/appdata/netbox/config:/config:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.netbox-rtr.entrypoints=https"
+      - "traefik.http.routers.netbox-rtr.rule=Host(`netbox.${DOMAIN}`)"
+      - "traefik.http.routers.netbox-rtr.tls=true"
+      - "traefik.http.routers.netbox-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.netbox-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.netbox-rtr.service=netbox-svc"
+      - "traefik.http.services.netbox-svc.loadbalancer.server.port=8000"
 networks:
   proxy:
     driver: bridge

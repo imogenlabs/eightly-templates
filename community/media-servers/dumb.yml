@@ -25,6 +25,16 @@ services:
       - /opt/appdata/DUMB/mnt/debrid:/mnt/debrid:rw,shared
       - /opt/appdata/DUMB/cache:/cache:rw
       - /opt/appdata/DUMB/data:/data:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.dumb-rtr.entrypoints=https"
+      - "traefik.http.routers.dumb-rtr.rule=Host(`dumb.${DOMAIN}`)"
+      - "traefik.http.routers.dumb-rtr.tls=true"
+      - "traefik.http.routers.dumb-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.dumb-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.dumb-rtr.service=dumb-svc"
+      - "traefik.http.services.dumb-svc.loadbalancer.server.port=32400"
 networks:
   proxy:
     driver: bridge

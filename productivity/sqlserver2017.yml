@@ -16,6 +16,16 @@ services:
       - proxy
     volumes:
       - /opt/appdata/sqlserver2017/var/opt/mssql:/var/opt/mssql:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.sqlserver2017-rtr.entrypoints=https"
+      - "traefik.http.routers.sqlserver2017-rtr.rule=Host(`sqlserver2017.${DOMAIN}`)"
+      - "traefik.http.routers.sqlserver2017-rtr.tls=true"
+      - "traefik.http.routers.sqlserver2017-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.sqlserver2017-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.sqlserver2017-rtr.service=sqlserver2017-svc"
+      - "traefik.http.services.sqlserver2017-svc.loadbalancer.server.port=1433"
 networks:
   proxy:
     driver: bridge

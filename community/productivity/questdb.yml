@@ -17,6 +17,16 @@ services:
       - proxy
     volumes:
       - /opt/appdata/questdb/var/lib/questdb:/var/lib/questdb:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.questdb-rtr.entrypoints=https"
+      - "traefik.http.routers.questdb-rtr.rule=Host(`questdb.${DOMAIN}`)"
+      - "traefik.http.routers.questdb-rtr.tls=true"
+      - "traefik.http.routers.questdb-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.questdb-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.questdb-rtr.service=questdb-svc"
+      - "traefik.http.services.questdb-svc.loadbalancer.server.port=8812"
 networks:
   proxy:
     driver: bridge

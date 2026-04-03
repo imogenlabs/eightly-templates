@@ -21,6 +21,16 @@ services:
       - /opt/appdata/syncthing/config:/config:rw
       - /opt/appdata/syncthing/data1:/data1:rw
       - /opt/appdata/syncthing/data2:/data2:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.syncthing-rtr.entrypoints=https"
+      - "traefik.http.routers.syncthing-rtr.rule=Host(`syncthing.${DOMAIN}`)"
+      - "traefik.http.routers.syncthing-rtr.tls=true"
+      - "traefik.http.routers.syncthing-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.syncthing-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.syncthing-rtr.service=syncthing-svc"
+      - "traefik.http.services.syncthing-svc.loadbalancer.server.port=8384"
 networks:
   proxy:
     driver: bridge

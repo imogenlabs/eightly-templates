@@ -16,6 +16,16 @@ services:
     volumes:
       - /opt/appdata/dockhand:/app/data:rw
       - /var/run/docker.sock:/var/run/docker.sock:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.dockhand-rtr.entrypoints=https"
+      - "traefik.http.routers.dockhand-rtr.rule=Host(`dockhand.${DOMAIN}`)"
+      - "traefik.http.routers.dockhand-rtr.tls=true"
+      - "traefik.http.routers.dockhand-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.dockhand-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.dockhand-rtr.service=dockhand-svc"
+      - "traefik.http.services.dockhand-svc.loadbalancer.server.port=3000"
 networks:
   proxy:
     driver: bridge

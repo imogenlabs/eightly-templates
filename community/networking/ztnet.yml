@@ -14,3 +14,19 @@ services:
       - TZ=${TZ}
     volumes:
       - ${APPFOLDER}/ztnet:/config
+    networks:
+      - proxy
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.ztnet-rtr.entrypoints=https"
+      - "traefik.http.routers.ztnet-rtr.rule=Host(`ztnet.${DOMAIN}`)"
+      - "traefik.http.routers.ztnet-rtr.tls=true"
+      - "traefik.http.routers.ztnet-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.ztnet-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.ztnet-rtr.service=ztnet-svc"
+      - "traefik.http.services.ztnet-svc.loadbalancer.server.port=9993"
+networks:
+  proxy:
+    driver: bridge
+    external: true

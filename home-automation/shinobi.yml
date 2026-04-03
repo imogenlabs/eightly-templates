@@ -20,6 +20,16 @@ services:
       - /opt/appdata/shinobi/mysql:/var/lib/mysql:rw
       - /opt/appdata/shinobi/plugins:/home/Shinobi/plugins:rw
       - /etc/localtime:/etc/localtime:r
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.shinobi-rtr.entrypoints=https"
+      - "traefik.http.routers.shinobi-rtr.rule=Host(`shinobi.${DOMAIN}`)"
+      - "traefik.http.routers.shinobi-rtr.tls=true"
+      - "traefik.http.routers.shinobi-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.shinobi-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.shinobi-rtr.service=shinobi-svc"
+      - "traefik.http.services.shinobi-svc.loadbalancer.server.port=8080"
 networks:
   proxy:
     driver: bridge

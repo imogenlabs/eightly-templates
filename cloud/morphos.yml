@@ -15,6 +15,16 @@ services:
       - proxy
     volumes:
       - /tmp:/tmp:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.morphos-rtr.entrypoints=https"
+      - "traefik.http.routers.morphos-rtr.rule=Host(`morphos.${DOMAIN}`)"
+      - "traefik.http.routers.morphos-rtr.tls=true"
+      - "traefik.http.routers.morphos-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.morphos-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.morphos-rtr.service=morphos-svc"
+      - "traefik.http.services.morphos-svc.loadbalancer.server.port=8080"
 networks:
   proxy:
     driver: bridge

@@ -16,6 +16,16 @@ services:
     volumes:
       - /opt/appdata/serge/db:/data/db/:rw
       - /opt/appdata/serge/weights:/usr/src/app/weights:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.serge-rtr.entrypoints=https"
+      - "traefik.http.routers.serge-rtr.rule=Host(`serge.${DOMAIN}`)"
+      - "traefik.http.routers.serge-rtr.tls=true"
+      - "traefik.http.routers.serge-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.serge-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.serge-rtr.service=serge-svc"
+      - "traefik.http.services.serge-svc.loadbalancer.server.port=8008"
 networks:
   proxy:
     driver: bridge

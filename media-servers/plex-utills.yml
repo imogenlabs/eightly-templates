@@ -17,6 +17,16 @@ services:
       - /mnt/plex-media:/films:ro
       - /opt/appdata/plex-utills:/config:rw
       - /mnt/appdata/plex-utills/logs:/logs:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.plex-utills-rtr.entrypoints=https"
+      - "traefik.http.routers.plex-utills-rtr.rule=Host(`plex-utills.${DOMAIN}`)"
+      - "traefik.http.routers.plex-utills-rtr.tls=true"
+      - "traefik.http.routers.plex-utills-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.plex-utills-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.plex-utills-rtr.service=plex-utills-svc"
+      - "traefik.http.services.plex-utills-svc.loadbalancer.server.port=80"
 networks:
   proxy:
     driver: bridge

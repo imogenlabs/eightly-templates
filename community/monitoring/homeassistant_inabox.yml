@@ -36,6 +36,16 @@ services:
       - /lib:/host/lib:rw
       - /var/run/docker.sock:/var/run/docker.sock:rw
     privileged: true
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.homeassistant-inabox-rtr.entrypoints=https"
+      - "traefik.http.routers.homeassistant-inabox-rtr.rule=Host(`homeassistant-inabox.${DOMAIN}`)"
+      - "traefik.http.routers.homeassistant-inabox-rtr.tls=true"
+      - "traefik.http.routers.homeassistant-inabox-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.homeassistant-inabox-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.homeassistant-inabox-rtr.service=homeassistant-inabox-svc"
+      - "traefik.http.services.homeassistant-inabox-svc.loadbalancer.server.port=8123"
 networks:
   proxy:
     driver: bridge

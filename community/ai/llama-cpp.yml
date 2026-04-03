@@ -15,6 +15,16 @@ services:
       - proxy
     volumes:
       - /opt/appdata/llama_cpp/model:/models:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.llama-cpp-rtr.entrypoints=https"
+      - "traefik.http.routers.llama-cpp-rtr.rule=Host(`llama-cpp.${DOMAIN}`)"
+      - "traefik.http.routers.llama-cpp-rtr.tls=true"
+      - "traefik.http.routers.llama-cpp-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.llama-cpp-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.llama-cpp-rtr.service=llama-cpp-svc"
+      - "traefik.http.services.llama-cpp-svc.loadbalancer.server.port=8000"
 networks:
   proxy:
     driver: bridge

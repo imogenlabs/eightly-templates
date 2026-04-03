@@ -12,3 +12,19 @@ services:
       - TZ=${TZ}
     volumes:
       - ${APPFOLDER}/briefing:/config
+    networks:
+      - proxy
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.briefing-rtr.entrypoints=https"
+      - "traefik.http.routers.briefing-rtr.rule=Host(`briefing.${DOMAIN}`)"
+      - "traefik.http.routers.briefing-rtr.tls=true"
+      - "traefik.http.routers.briefing-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.briefing-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.briefing-rtr.service=briefing-svc"
+      - "traefik.http.services.briefing-svc.loadbalancer.server.port=8080"
+networks:
+  proxy:
+    driver: bridge
+    external: true

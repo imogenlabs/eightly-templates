@@ -13,3 +13,19 @@ services:
       - TZ=${TZ}
     volumes:
       - ${APPFOLDER}/nodebb:/config
+    networks:
+      - proxy
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.nodebb-rtr.entrypoints=https"
+      - "traefik.http.routers.nodebb-rtr.rule=Host(`nodebb.${DOMAIN}`)"
+      - "traefik.http.routers.nodebb-rtr.tls=true"
+      - "traefik.http.routers.nodebb-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.nodebb-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.nodebb-rtr.service=nodebb-svc"
+      - "traefik.http.services.nodebb-svc.loadbalancer.server.port=4567"
+networks:
+  proxy:
+    driver: bridge
+    external: true

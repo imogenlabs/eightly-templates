@@ -14,3 +14,19 @@ services:
       - TZ=${TZ}
     volumes:
       - ${APPFOLDER}/keeper:/config
+    networks:
+      - proxy
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.keeper-rtr.entrypoints=https"
+      - "traefik.http.routers.keeper-rtr.rule=Host(`keeper.${DOMAIN}`)"
+      - "traefik.http.routers.keeper-rtr.tls=true"
+      - "traefik.http.routers.keeper-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.keeper-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.keeper-rtr.service=keeper-svc"
+      - "traefik.http.services.keeper-svc.loadbalancer.server.port=5432"
+networks:
+  proxy:
+    driver: bridge
+    external: true

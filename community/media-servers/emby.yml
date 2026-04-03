@@ -20,6 +20,16 @@ services:
       - /opt/appdata/emby/data/tvshows:/data/tvshows:rw
       - /opt/appdata/emby/data/movies:/data/movies:rw
       - /opt/appdata/emby/opt/vc/lib:/opt/vc/lib:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.emby-rtr.entrypoints=https"
+      - "traefik.http.routers.emby-rtr.rule=Host(`emby.${DOMAIN}`)"
+      - "traefik.http.routers.emby-rtr.tls=true"
+      - "traefik.http.routers.emby-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.emby-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.emby-rtr.service=emby-svc"
+      - "traefik.http.services.emby-svc.loadbalancer.server.port=8096"
 networks:
   proxy:
     driver: bridge

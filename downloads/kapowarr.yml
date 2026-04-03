@@ -17,6 +17,16 @@ services:
       - /opt/appdata/kapowarr/app/temp_downloads:/app/temp_downloads:rw
       - /opt/appdata/kapowarr/content:/content:rw
       - /opt/appdata/kapowarr/app/db:/app/db:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.kapowarr-rtr.entrypoints=https"
+      - "traefik.http.routers.kapowarr-rtr.rule=Host(`kapowarr.${DOMAIN}`)"
+      - "traefik.http.routers.kapowarr-rtr.tls=true"
+      - "traefik.http.routers.kapowarr-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.kapowarr-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.kapowarr-rtr.service=kapowarr-svc"
+      - "traefik.http.services.kapowarr-svc.loadbalancer.server.port=5656"
 networks:
   proxy:
     driver: bridge

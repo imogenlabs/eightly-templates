@@ -15,6 +15,16 @@ services:
       - proxy
     volumes:
       - /opt/appdata/mgw-data:/app/data:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.matchering-rtr.entrypoints=https"
+      - "traefik.http.routers.matchering-rtr.rule=Host(`matchering.${DOMAIN}`)"
+      - "traefik.http.routers.matchering-rtr.tls=true"
+      - "traefik.http.routers.matchering-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.matchering-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.matchering-rtr.service=matchering-svc"
+      - "traefik.http.services.matchering-svc.loadbalancer.server.port=8360"
 networks:
   proxy:
     driver: bridge

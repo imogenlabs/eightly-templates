@@ -20,6 +20,16 @@ services:
       - /opt/appdata/headendarr/recordings:/recordings:rw
       - /opt/appdata/headendarr/timeshift:/timeshift:rw
       - /opt/appdata/headendarr/library:/library:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.headendarr-rtr.entrypoints=https"
+      - "traefik.http.routers.headendarr-rtr.rule=Host(`headendarr.${DOMAIN}`)"
+      - "traefik.http.routers.headendarr-rtr.tls=true"
+      - "traefik.http.routers.headendarr-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.headendarr-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.headendarr-rtr.service=headendarr-svc"
+      - "traefik.http.services.headendarr-svc.loadbalancer.server.port=9985"
 networks:
   proxy:
     driver: bridge

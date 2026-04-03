@@ -19,6 +19,16 @@ services:
       - proxy
     volumes:
       - /opt/appdata/kokoro-tts/temp:/app/api/temp_files:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.kokoro-fastapi-gpu-rtr.entrypoints=https"
+      - "traefik.http.routers.kokoro-fastapi-gpu-rtr.rule=Host(`kokoro-fastapi-gpu.${DOMAIN}`)"
+      - "traefik.http.routers.kokoro-fastapi-gpu-rtr.tls=true"
+      - "traefik.http.routers.kokoro-fastapi-gpu-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.kokoro-fastapi-gpu-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.kokoro-fastapi-gpu-rtr.service=kokoro-fastapi-gpu-svc"
+      - "traefik.http.services.kokoro-fastapi-gpu-svc.loadbalancer.server.port=8880"
 networks:
   proxy:
     driver: bridge

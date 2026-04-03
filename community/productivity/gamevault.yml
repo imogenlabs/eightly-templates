@@ -19,6 +19,16 @@ services:
       - /opt/appdata/gamevault/files:/files:rw
       - /opt/appdata/gamevault/media:/media:rw
       - /opt/appdata/gamevault/logs:/logs:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.gamevault-rtr.entrypoints=https"
+      - "traefik.http.routers.gamevault-rtr.rule=Host(`gamevault.${DOMAIN}`)"
+      - "traefik.http.routers.gamevault-rtr.tls=true"
+      - "traefik.http.routers.gamevault-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.gamevault-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.gamevault-rtr.service=gamevault-svc"
+      - "traefik.http.services.gamevault-svc.loadbalancer.server.port=8080"
 networks:
   proxy:
     driver: bridge

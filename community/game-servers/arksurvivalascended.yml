@@ -18,6 +18,16 @@ services:
       - /opt/appdata/arksurvivalascended/usr/games/.wine/drive_c/POK/Steam/steamapps/common/ARK Survival Ascended Dedicated Server/ShooterGame:/usr/games/.wine/drive_c/POK/Steam/steamapps/common/ARK Survival Ascended Dedicated Server/ShooterGame:rw
       - /opt/appdata/arksurvivalascended/usr/games/.wine/drive_c/POK/Steam/steamapps/common/ARK Survival Ascended Dedicated Server:/usr/games/.wine/drive_c/POK/Steam/steamapps/common/ARK Survival Ascended Dedicated Server:rw
       - /opt/appdata/arksurvivalascended/usr/games/.wine/drive_c/POK/Steam/steamapps/downloading:/usr/games/.wine/drive_c/POK/Steam/steamapps/downloading:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.arksurvivalascended-rtr.entrypoints=https"
+      - "traefik.http.routers.arksurvivalascended-rtr.rule=Host(`arksurvivalascended.${DOMAIN}`)"
+      - "traefik.http.routers.arksurvivalascended-rtr.tls=true"
+      - "traefik.http.routers.arksurvivalascended-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.arksurvivalascended-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.arksurvivalascended-rtr.service=arksurvivalascended-svc"
+      - "traefik.http.services.arksurvivalascended-svc.loadbalancer.server.port=7777"
 networks:
   proxy:
     driver: bridge

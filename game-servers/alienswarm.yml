@@ -17,6 +17,16 @@ services:
     volumes:
       - /opt/appdata/alienswarm/serverdata/steamcmd:/serverdata/steamcmd:rw
       - /opt/appdata/alienswarm/serverdata/serverfiles:/serverdata/serverfiles:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.alienswarm-rtr.entrypoints=https"
+      - "traefik.http.routers.alienswarm-rtr.rule=Host(`alienswarm.${DOMAIN}`)"
+      - "traefik.http.routers.alienswarm-rtr.tls=true"
+      - "traefik.http.routers.alienswarm-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.alienswarm-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.alienswarm-rtr.service=alienswarm-svc"
+      - "traefik.http.services.alienswarm-svc.loadbalancer.server.port=27015"
 networks:
   proxy:
     driver: bridge

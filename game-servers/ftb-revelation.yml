@@ -18,6 +18,16 @@ services:
       - proxy
     volumes:
       - /opt/appdata/ftbrevelation/:/data:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.ftb-revelation-rtr.entrypoints=https"
+      - "traefik.http.routers.ftb-revelation-rtr.rule=Host(`ftb-revelation.${DOMAIN}`)"
+      - "traefik.http.routers.ftb-revelation-rtr.tls=true"
+      - "traefik.http.routers.ftb-revelation-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.ftb-revelation-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.ftb-revelation-rtr.service=ftb-revelation-svc"
+      - "traefik.http.services.ftb-revelation-svc.loadbalancer.server.port=25565"
 networks:
   proxy:
     driver: bridge

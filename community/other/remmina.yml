@@ -17,6 +17,16 @@ services:
       - proxy
     volumes:
       - /opt/appdata/remmina/config:/config:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.remmina-rtr.entrypoints=https"
+      - "traefik.http.routers.remmina-rtr.rule=Host(`remmina.${DOMAIN}`)"
+      - "traefik.http.routers.remmina-rtr.tls=true"
+      - "traefik.http.routers.remmina-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.remmina-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.remmina-rtr.service=remmina-svc"
+      - "traefik.http.services.remmina-svc.loadbalancer.server.port=3000"
 networks:
   proxy:
     driver: bridge

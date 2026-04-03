@@ -25,6 +25,16 @@ services:
       - /opt/appdata/WeddingShare/uploads:/app/wwwroot/uploads:rw
       - /opt/appdata/WeddingShare/thumbnails:/app/wwwroot/thumbnails:rw
       - /opt/appdata/WeddingShare/custom_resources:/app/wwwroot/custom_resources:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.weddingshare-rtr.entrypoints=https"
+      - "traefik.http.routers.weddingshare-rtr.rule=Host(`weddingshare.${DOMAIN}`)"
+      - "traefik.http.routers.weddingshare-rtr.tls=true"
+      - "traefik.http.routers.weddingshare-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.weddingshare-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.weddingshare-rtr.service=weddingshare-svc"
+      - "traefik.http.services.weddingshare-svc.loadbalancer.server.port=5000"
 networks:
   proxy:
     driver: bridge

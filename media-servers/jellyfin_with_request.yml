@@ -22,6 +22,16 @@ services:
       - /opt/appdata/jellyfin-with-request/data/tvshows:/data/tvshows:rw
       - /opt/appdata/jellyfin-with-request/data/movies:/data/movies:rw
       - /opt/appdata/jellyfin_with_request:/config:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.jellyfin-with-request-rtr.entrypoints=https"
+      - "traefik.http.routers.jellyfin-with-request-rtr.rule=Host(`jellyfin-with-request.${DOMAIN}`)"
+      - "traefik.http.routers.jellyfin-with-request-rtr.tls=true"
+      - "traefik.http.routers.jellyfin-with-request-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.jellyfin-with-request-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.jellyfin-with-request-rtr.service=jellyfin-with-request-svc"
+      - "traefik.http.services.jellyfin-with-request-svc.loadbalancer.server.port=8096"
 networks:
   proxy:
     driver: bridge

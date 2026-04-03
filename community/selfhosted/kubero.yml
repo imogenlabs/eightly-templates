@@ -12,3 +12,19 @@ services:
       - TZ=${TZ}
     volumes:
       - ${APPFOLDER}/kubero:/config
+    networks:
+      - proxy
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.kubero-rtr.entrypoints=https"
+      - "traefik.http.routers.kubero-rtr.rule=Host(`kubero.${DOMAIN}`)"
+      - "traefik.http.routers.kubero-rtr.tls=true"
+      - "traefik.http.routers.kubero-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.kubero-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.kubero-rtr.service=kubero-svc"
+      - "traefik.http.services.kubero-svc.loadbalancer.server.port=2000"
+networks:
+  proxy:
+    driver: bridge
+    external: true

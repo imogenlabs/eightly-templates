@@ -21,6 +21,16 @@ services:
       - /opt/appdata/traefikshaper/app/dynamic-whitelist.yml:/app/dynamic-whitelist.yml:rw
       - /etc/localtime:/etc/localtime:ro
       - /etc/timezone:/etc/timezone:ro
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.traefikshaper-rtr.entrypoints=https"
+      - "traefik.http.routers.traefikshaper-rtr.rule=Host(`traefikshaper.${DOMAIN}`)"
+      - "traefik.http.routers.traefikshaper-rtr.tls=true"
+      - "traefik.http.routers.traefikshaper-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.traefikshaper-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.traefikshaper-rtr.service=traefikshaper-svc"
+      - "traefik.http.services.traefikshaper-svc.loadbalancer.server.port=5000"
 networks:
   proxy:
     driver: bridge

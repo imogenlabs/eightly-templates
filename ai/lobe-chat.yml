@@ -14,6 +14,16 @@ services:
       - 3210:3210/tcp
     networks:
       - proxy
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.lobe-chat-rtr.entrypoints=https"
+      - "traefik.http.routers.lobe-chat-rtr.rule=Host(`lobe-chat.${DOMAIN}`)"
+      - "traefik.http.routers.lobe-chat-rtr.tls=true"
+      - "traefik.http.routers.lobe-chat-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.lobe-chat-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.lobe-chat-rtr.service=lobe-chat-svc"
+      - "traefik.http.services.lobe-chat-svc.loadbalancer.server.port=3210"
 networks:
   proxy:
     driver: bridge

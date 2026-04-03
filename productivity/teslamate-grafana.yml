@@ -17,6 +17,16 @@ services:
       - proxy
     volumes:
       - /opt/appdata/teslamate/grafana/:/var/lib/grafana/:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.teslamate-grafana-rtr.entrypoints=https"
+      - "traefik.http.routers.teslamate-grafana-rtr.rule=Host(`teslamate-grafana.${DOMAIN}`)"
+      - "traefik.http.routers.teslamate-grafana-rtr.tls=true"
+      - "traefik.http.routers.teslamate-grafana-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.teslamate-grafana-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.teslamate-grafana-rtr.service=teslamate-grafana-svc"
+      - "traefik.http.services.teslamate-grafana-svc.loadbalancer.server.port=3000"
 networks:
   proxy:
     driver: bridge

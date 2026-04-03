@@ -35,6 +35,16 @@ services:
     volumes:
       - /mnt/cache/appdata/ferdium-server/data:/data:rw
       - /mnt/cache/appdata/ferdium-server/recipes:/app/recipes:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.ferdium-server-rtr.entrypoints=https"
+      - "traefik.http.routers.ferdium-server-rtr.rule=Host(`ferdium-server.${DOMAIN}`)"
+      - "traefik.http.routers.ferdium-server-rtr.tls=true"
+      - "traefik.http.routers.ferdium-server-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.ferdium-server-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.ferdium-server-rtr.service=ferdium-server-svc"
+      - "traefik.http.services.ferdium-server-svc.loadbalancer.server.port=3333"
 networks:
   proxy:
     driver: bridge

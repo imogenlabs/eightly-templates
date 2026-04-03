@@ -25,6 +25,16 @@ services:
     volumes:
       - /opt/appdata/storyscan/media-server:/media-server:rw
       - /opt/appdata/storyscan/app/data:/app/data:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.storyscan-rtr.entrypoints=https"
+      - "traefik.http.routers.storyscan-rtr.rule=Host(`storyscan.${DOMAIN}`)"
+      - "traefik.http.routers.storyscan-rtr.tls=true"
+      - "traefik.http.routers.storyscan-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.storyscan-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.storyscan-rtr.service=storyscan-svc"
+      - "traefik.http.services.storyscan-svc.loadbalancer.server.port=3000"
 networks:
   proxy:
     driver: bridge

@@ -18,6 +18,16 @@ services:
     volumes:
       - /opt/appdata/seerr:/app/config:rw
       - /opt/appdata/seerr/logs:/app/config/logs:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.seerr-rtr.entrypoints=https"
+      - "traefik.http.routers.seerr-rtr.rule=Host(`seerr.${DOMAIN}`)"
+      - "traefik.http.routers.seerr-rtr.tls=true"
+      - "traefik.http.routers.seerr-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.seerr-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.seerr-rtr.service=seerr-svc"
+      - "traefik.http.services.seerr-svc.loadbalancer.server.port=5055"
 networks:
   proxy:
     driver: bridge

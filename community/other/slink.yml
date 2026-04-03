@@ -26,6 +26,16 @@ services:
     volumes:
       - /opt/appdata/slink/app/slink/images:/app/slink/images:rw
       - /opt/appdata/slink/data:/app/var/data:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.slink-rtr.entrypoints=https"
+      - "traefik.http.routers.slink-rtr.rule=Host(`slink.${DOMAIN}`)"
+      - "traefik.http.routers.slink-rtr.tls=true"
+      - "traefik.http.routers.slink-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.slink-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.slink-rtr.service=slink-svc"
+      - "traefik.http.services.slink-svc.loadbalancer.server.port=3000"
 networks:
   proxy:
     driver: bridge

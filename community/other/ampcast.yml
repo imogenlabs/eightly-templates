@@ -17,6 +17,16 @@ services:
       - 8000:8000/tcp
     networks:
       - proxy
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.ampcast-rtr.entrypoints=https"
+      - "traefik.http.routers.ampcast-rtr.rule=Host(`ampcast.${DOMAIN}`)"
+      - "traefik.http.routers.ampcast-rtr.tls=true"
+      - "traefik.http.routers.ampcast-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.ampcast-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.ampcast-rtr.service=ampcast-svc"
+      - "traefik.http.services.ampcast-svc.loadbalancer.server.port=8000"
 networks:
   proxy:
     driver: bridge

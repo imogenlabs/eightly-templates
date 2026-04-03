@@ -41,6 +41,16 @@ services:
       - 8000:8000/tcp
     networks:
       - proxy
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.ryot-rtr.entrypoints=https"
+      - "traefik.http.routers.ryot-rtr.rule=Host(`ryot.${DOMAIN}`)"
+      - "traefik.http.routers.ryot-rtr.tls=true"
+      - "traefik.http.routers.ryot-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.ryot-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.ryot-rtr.service=ryot-svc"
+      - "traefik.http.services.ryot-svc.loadbalancer.server.port=8000"
 networks:
   proxy:
     driver: bridge

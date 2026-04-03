@@ -19,6 +19,16 @@ services:
       - proxy
     volumes:
       - /opt/appdata/aiostreams/app/data:/app/data:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.aiostreams-rtr.entrypoints=https"
+      - "traefik.http.routers.aiostreams-rtr.rule=Host(`aiostreams.${DOMAIN}`)"
+      - "traefik.http.routers.aiostreams-rtr.tls=true"
+      - "traefik.http.routers.aiostreams-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.aiostreams-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.aiostreams-rtr.service=aiostreams-svc"
+      - "traefik.http.services.aiostreams-svc.loadbalancer.server.port=3000"
 networks:
   proxy:
     driver: bridge

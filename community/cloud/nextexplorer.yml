@@ -23,6 +23,16 @@ services:
       - /opt/appdata/nextexplorer/config:/config:rw
       - /opt/appdata/nextexplorer/cache:/cache:rw
       - /mnt/user:/mnt/Data:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.nextexplorer-rtr.entrypoints=https"
+      - "traefik.http.routers.nextexplorer-rtr.rule=Host(`nextexplorer.${DOMAIN}`)"
+      - "traefik.http.routers.nextexplorer-rtr.tls=true"
+      - "traefik.http.routers.nextexplorer-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.nextexplorer-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.nextexplorer-rtr.service=nextexplorer-svc"
+      - "traefik.http.services.nextexplorer-svc.loadbalancer.server.port=3000"
 networks:
   proxy:
     driver: bridge

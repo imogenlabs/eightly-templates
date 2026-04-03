@@ -22,6 +22,16 @@ services:
       - proxy
     volumes:
       - /opt/appdata/ff-syncserver/db/:/data:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.firefoxsyncserver-rtr.entrypoints=https"
+      - "traefik.http.routers.firefoxsyncserver-rtr.rule=Host(`firefoxsyncserver.${DOMAIN}`)"
+      - "traefik.http.routers.firefoxsyncserver-rtr.tls=true"
+      - "traefik.http.routers.firefoxsyncserver-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.firefoxsyncserver-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.firefoxsyncserver-rtr.service=firefoxsyncserver-svc"
+      - "traefik.http.services.firefoxsyncserver-svc.loadbalancer.server.port=5000"
 networks:
   proxy:
     driver: bridge

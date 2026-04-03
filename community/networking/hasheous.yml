@@ -15,6 +15,16 @@ services:
       - proxy
     volumes:
       - /opt/appdata/hasheous/data:/root/.hasheous-server:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.hasheous-rtr.entrypoints=https"
+      - "traefik.http.routers.hasheous-rtr.rule=Host(`hasheous.${DOMAIN}`)"
+      - "traefik.http.routers.hasheous-rtr.tls=true"
+      - "traefik.http.routers.hasheous-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.hasheous-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.hasheous-rtr.service=hasheous-svc"
+      - "traefik.http.services.hasheous-svc.loadbalancer.server.port=80"
 networks:
   proxy:
     driver: bridge

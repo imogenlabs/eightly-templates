@@ -15,6 +15,16 @@ services:
       - proxy
     volumes:
       - /opt/appdata/cadquery-jupyter/home/cq:/home/cq:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.cadquery-jupyter-rtr.entrypoints=https"
+      - "traefik.http.routers.cadquery-jupyter-rtr.rule=Host(`cadquery-jupyter.${DOMAIN}`)"
+      - "traefik.http.routers.cadquery-jupyter-rtr.tls=true"
+      - "traefik.http.routers.cadquery-jupyter-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.cadquery-jupyter-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.cadquery-jupyter-rtr.service=cadquery-jupyter-svc"
+      - "traefik.http.services.cadquery-jupyter-svc.loadbalancer.server.port=8888"
 networks:
   proxy:
     driver: bridge

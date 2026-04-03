@@ -31,6 +31,16 @@ services:
       - /opt/appdata/dmb-fastapi/postgres/data:/postgres_data:rw
       - /opt/appdata/dmb-fastapi/pgadmin/data:/pgadmin/data:rw
       - /mnt/DMB/zilean/data:/zilean/app/data:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.dmb-fastapi-rtr.entrypoints=https"
+      - "traefik.http.routers.dmb-fastapi-rtr.rule=Host(`dmb-fastapi.${DOMAIN}`)"
+      - "traefik.http.routers.dmb-fastapi-rtr.tls=true"
+      - "traefik.http.routers.dmb-fastapi-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.dmb-fastapi-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.dmb-fastapi-rtr.service=dmb-fastapi-svc"
+      - "traefik.http.services.dmb-fastapi-svc.loadbalancer.server.port=3000"
 networks:
   proxy:
     driver: bridge

@@ -25,6 +25,16 @@ services:
       - /opt/appdata/meshcentral/user_files:/opt/meshcentral/meshcentral-files:rw
       - /opt/appdata/meshcentral/web:/opt/meshcentral/meshcentral-web:rw
       - /opt/appdata/meshcentral/backups:/opt/meshcentral/meshcentral-backups:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.meshcentral-rtr.entrypoints=https"
+      - "traefik.http.routers.meshcentral-rtr.rule=Host(`meshcentral.${DOMAIN}`)"
+      - "traefik.http.routers.meshcentral-rtr.tls=true"
+      - "traefik.http.routers.meshcentral-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.meshcentral-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.meshcentral-rtr.service=meshcentral-svc"
+      - "traefik.http.services.meshcentral-svc.loadbalancer.server.port=443"
 networks:
   proxy:
     driver: bridge

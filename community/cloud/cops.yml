@@ -18,6 +18,16 @@ services:
     volumes:
       - /opt/appdata/cops/config:/config:rw
       - /opt/appdata/cops/books:/books:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.cops-rtr.entrypoints=https"
+      - "traefik.http.routers.cops-rtr.rule=Host(`cops.${DOMAIN}`)"
+      - "traefik.http.routers.cops-rtr.tls=true"
+      - "traefik.http.routers.cops-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.cops-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.cops-rtr.service=cops-svc"
+      - "traefik.http.services.cops-svc.loadbalancer.server.port=80"
 networks:
   proxy:
     driver: bridge

@@ -16,6 +16,16 @@ services:
       - proxy
     volumes:
       - /opt/appdata/teeworlds/serverdata/serverfiles/:/serverdata/serverfiles/:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.teeworlds-rtr.entrypoints=https"
+      - "traefik.http.routers.teeworlds-rtr.rule=Host(`teeworlds.${DOMAIN}`)"
+      - "traefik.http.routers.teeworlds-rtr.tls=true"
+      - "traefik.http.routers.teeworlds-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.teeworlds-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.teeworlds-rtr.service=teeworlds-svc"
+      - "traefik.http.services.teeworlds-svc.loadbalancer.server.port=8303"
 networks:
   proxy:
     driver: bridge

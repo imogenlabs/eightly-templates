@@ -13,3 +13,19 @@ services:
       - TZ=${TZ}
     volumes:
       - ${APPFOLDER}/statistics-for-strava:/config
+    networks:
+      - proxy
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.strava-statistics-rtr.entrypoints=https"
+      - "traefik.http.routers.strava-statistics-rtr.rule=Host(`strava-statistics.${DOMAIN}`)"
+      - "traefik.http.routers.strava-statistics-rtr.tls=true"
+      - "traefik.http.routers.strava-statistics-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.strava-statistics-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.strava-statistics-rtr.service=strava-statistics-svc"
+      - "traefik.http.services.strava-statistics-svc.loadbalancer.server.port=8080"
+networks:
+  proxy:
+    driver: bridge
+    external: true

@@ -16,6 +16,16 @@ services:
     volumes:
       - /opt/appdata/mariadb-official/var/lib/mysql:/var/lib/mysql:rw
       - /opt/appdata/mariadb-official/etc/mysql/conf.d:/etc/mysql/conf.d:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.mariadb-official-rtr.entrypoints=https"
+      - "traefik.http.routers.mariadb-official-rtr.rule=Host(`mariadb-official.${DOMAIN}`)"
+      - "traefik.http.routers.mariadb-official-rtr.tls=true"
+      - "traefik.http.routers.mariadb-official-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.mariadb-official-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.mariadb-official-rtr.service=mariadb-official-svc"
+      - "traefik.http.services.mariadb-official-svc.loadbalancer.server.port=3306"
 networks:
   proxy:
     driver: bridge

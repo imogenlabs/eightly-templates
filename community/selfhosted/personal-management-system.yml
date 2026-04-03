@@ -14,3 +14,19 @@ services:
       - TZ=${TZ}
     volumes:
       - ${APPFOLDER}/personal-management-system:/config
+    networks:
+      - proxy
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.personal-management-system-rtr.entrypoints=https"
+      - "traefik.http.routers.personal-management-system-rtr.rule=Host(`personal-management-system.${DOMAIN}`)"
+      - "traefik.http.routers.personal-management-system-rtr.tls=true"
+      - "traefik.http.routers.personal-management-system-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.personal-management-system-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.personal-management-system-rtr.service=personal-management-system-svc"
+      - "traefik.http.services.personal-management-system-svc.loadbalancer.server.port=80"
+networks:
+  proxy:
+    driver: bridge
+    external: true

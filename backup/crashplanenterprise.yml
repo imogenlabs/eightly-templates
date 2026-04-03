@@ -38,6 +38,16 @@ services:
     volumes:
       - /opt/appdata/crashplan-enterprise:/config:rw
       - /mnt/user:/storage:ro
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.crashplanenterprise-rtr.entrypoints=https"
+      - "traefik.http.routers.crashplanenterprise-rtr.rule=Host(`crashplanenterprise.${DOMAIN}`)"
+      - "traefik.http.routers.crashplanenterprise-rtr.tls=true"
+      - "traefik.http.routers.crashplanenterprise-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.crashplanenterprise-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.crashplanenterprise-rtr.service=crashplanenterprise-svc"
+      - "traefik.http.services.crashplanenterprise-svc.loadbalancer.server.port=5800"
 networks:
   proxy:
     driver: bridge

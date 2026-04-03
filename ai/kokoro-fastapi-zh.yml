@@ -27,6 +27,16 @@ services:
     volumes:
       - /opt/appdata/kokoro-fastapi-zh/models:/app/api/src/models:rw
       - /opt/appdata/kokoro-fastapi-zh/voices:/app/api/src/voices:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.kokoro-fastapi-zh-rtr.entrypoints=https"
+      - "traefik.http.routers.kokoro-fastapi-zh-rtr.rule=Host(`kokoro-fastapi-zh.${DOMAIN}`)"
+      - "traefik.http.routers.kokoro-fastapi-zh-rtr.tls=true"
+      - "traefik.http.routers.kokoro-fastapi-zh-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.kokoro-fastapi-zh-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.kokoro-fastapi-zh-rtr.service=kokoro-fastapi-zh-svc"
+      - "traefik.http.services.kokoro-fastapi-zh-svc.loadbalancer.server.port=8880"
 networks:
   proxy:
     driver: bridge

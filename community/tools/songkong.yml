@@ -16,6 +16,16 @@ services:
     volumes:
       - /opt/appdata/songkong/music:/music:rw
       - /opt/appdata/songkong/songkong:/songkong:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.songkong-rtr.entrypoints=https"
+      - "traefik.http.routers.songkong-rtr.rule=Host(`songkong.${DOMAIN}`)"
+      - "traefik.http.routers.songkong-rtr.tls=true"
+      - "traefik.http.routers.songkong-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.songkong-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.songkong-rtr.service=songkong-svc"
+      - "traefik.http.services.songkong-svc.loadbalancer.server.port=4567"
 networks:
   proxy:
     driver: bridge

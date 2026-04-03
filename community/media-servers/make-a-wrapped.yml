@@ -42,6 +42,16 @@ services:
       - proxy
     volumes:
       - /opt/appdata/make_a_wrapped/data:/app/data:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.make-a-wrapped-rtr.entrypoints=https"
+      - "traefik.http.routers.make-a-wrapped-rtr.rule=Host(`make-a-wrapped.${DOMAIN}`)"
+      - "traefik.http.routers.make-a-wrapped-rtr.tls=true"
+      - "traefik.http.routers.make-a-wrapped-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.make-a-wrapped-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.make-a-wrapped-rtr.service=make-a-wrapped-svc"
+      - "traefik.http.services.make-a-wrapped-svc.loadbalancer.server.port=8000"
 networks:
   proxy:
     driver: bridge

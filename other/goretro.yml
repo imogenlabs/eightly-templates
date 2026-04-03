@@ -16,6 +16,16 @@ services:
     volumes:
       - /mnt/data/media/roms:/roms:rw
       - /opt/appdata/goretro:/config:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.goretro-rtr.entrypoints=https"
+      - "traefik.http.routers.goretro-rtr.rule=Host(`goretro.${DOMAIN}`)"
+      - "traefik.http.routers.goretro-rtr.tls=true"
+      - "traefik.http.routers.goretro-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.goretro-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.goretro-rtr.service=goretro-svc"
+      - "traefik.http.services.goretro-svc.loadbalancer.server.port=8080"
 networks:
   proxy:
     driver: bridge

@@ -17,6 +17,16 @@ services:
       - proxy
     volumes:
       - /opt/appdata/sharkord:/home/bun/.config/sharkord:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.sharkord-rtr.entrypoints=https"
+      - "traefik.http.routers.sharkord-rtr.rule=Host(`sharkord.${DOMAIN}`)"
+      - "traefik.http.routers.sharkord-rtr.tls=true"
+      - "traefik.http.routers.sharkord-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.sharkord-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.sharkord-rtr.service=sharkord-svc"
+      - "traefik.http.services.sharkord-svc.loadbalancer.server.port=4991"
 networks:
   proxy:
     driver: bridge

@@ -29,6 +29,16 @@ services:
       - proxy
     volumes:
       - /opt/appdata/ddns-updater:/updater/data:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.ddns-updater-rtr.entrypoints=https"
+      - "traefik.http.routers.ddns-updater-rtr.rule=Host(`ddns-updater.${DOMAIN}`)"
+      - "traefik.http.routers.ddns-updater-rtr.tls=true"
+      - "traefik.http.routers.ddns-updater-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.ddns-updater-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.ddns-updater-rtr.service=ddns-updater-svc"
+      - "traefik.http.services.ddns-updater-svc.loadbalancer.server.port=8000"
 networks:
   proxy:
     driver: bridge

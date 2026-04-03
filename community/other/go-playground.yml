@@ -15,6 +15,16 @@ services:
       - 8000:8000/tcp
     networks:
       - proxy
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.go-playground-rtr.entrypoints=https"
+      - "traefik.http.routers.go-playground-rtr.rule=Host(`go-playground.${DOMAIN}`)"
+      - "traefik.http.routers.go-playground-rtr.tls=true"
+      - "traefik.http.routers.go-playground-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.go-playground-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.go-playground-rtr.service=go-playground-svc"
+      - "traefik.http.services.go-playground-svc.loadbalancer.server.port=8000"
 networks:
   proxy:
     driver: bridge

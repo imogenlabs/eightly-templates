@@ -26,6 +26,16 @@ services:
       - proxy
     volumes:
       - /opt/appdata/unifi-controller-reborn:/unifi/var:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.unifi-controller-reborn-rtr.entrypoints=https"
+      - "traefik.http.routers.unifi-controller-reborn-rtr.rule=Host(`unifi-controller-reborn.${DOMAIN}`)"
+      - "traefik.http.routers.unifi-controller-reborn-rtr.tls=true"
+      - "traefik.http.routers.unifi-controller-reborn-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.unifi-controller-reborn-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.unifi-controller-reborn-rtr.service=unifi-controller-reborn-svc"
+      - "traefik.http.services.unifi-controller-reborn-svc.loadbalancer.server.port=8443"
 networks:
   proxy:
     driver: bridge

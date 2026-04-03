@@ -17,6 +17,16 @@ services:
       - proxy
     volumes:
       - /opt/appdata/pangolin/app/config:/app/config:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.pangolin-rtr.entrypoints=https"
+      - "traefik.http.routers.pangolin-rtr.rule=Host(`pangolin.${DOMAIN}`)"
+      - "traefik.http.routers.pangolin-rtr.tls=true"
+      - "traefik.http.routers.pangolin-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.pangolin-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.pangolin-rtr.service=pangolin-svc"
+      - "traefik.http.services.pangolin-svc.loadbalancer.server.port=3002"
 networks:
   proxy:
     driver: bridge

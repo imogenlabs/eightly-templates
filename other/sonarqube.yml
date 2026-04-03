@@ -18,6 +18,16 @@ services:
       - /opt/appdata/sonarqube/opt/sonarqube/data:/opt/sonarqube/data:rw
       - /opt/appdata/sonarqube/opt/sonarqube/logs:/opt/sonarqube/logs:rw
       - /opt/appdata/sonarqube/opt/sonarqube/extensions:/opt/sonarqube/extensions:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.sonarqube-rtr.entrypoints=https"
+      - "traefik.http.routers.sonarqube-rtr.rule=Host(`sonarqube.${DOMAIN}`)"
+      - "traefik.http.routers.sonarqube-rtr.tls=true"
+      - "traefik.http.routers.sonarqube-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.sonarqube-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.sonarqube-rtr.service=sonarqube-svc"
+      - "traefik.http.services.sonarqube-svc.loadbalancer.server.port=9000"
 networks:
   proxy:
     driver: bridge

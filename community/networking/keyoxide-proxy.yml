@@ -15,6 +15,16 @@ services:
       - 3001:3000/tcp
     networks:
       - proxy
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.keyoxide-proxy-rtr.entrypoints=https"
+      - "traefik.http.routers.keyoxide-proxy-rtr.rule=Host(`keyoxide-proxy.${DOMAIN}`)"
+      - "traefik.http.routers.keyoxide-proxy-rtr.tls=true"
+      - "traefik.http.routers.keyoxide-proxy-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.keyoxide-proxy-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.keyoxide-proxy-rtr.service=keyoxide-proxy-svc"
+      - "traefik.http.services.keyoxide-proxy-svc.loadbalancer.server.port=3000"
 networks:
   proxy:
     driver: bridge

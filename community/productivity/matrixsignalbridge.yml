@@ -15,6 +15,16 @@ services:
       - proxy
     volumes:
       - /opt/appdata/matrixsignalbridge/data:/data:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.matrixsignalbridge-rtr.entrypoints=https"
+      - "traefik.http.routers.matrixsignalbridge-rtr.rule=Host(`matrixsignalbridge.${DOMAIN}`)"
+      - "traefik.http.routers.matrixsignalbridge-rtr.tls=true"
+      - "traefik.http.routers.matrixsignalbridge-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.matrixsignalbridge-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.matrixsignalbridge-rtr.service=matrixsignalbridge-svc"
+      - "traefik.http.services.matrixsignalbridge-svc.loadbalancer.server.port=29328"
 networks:
   proxy:
     driver: bridge

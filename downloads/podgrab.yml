@@ -17,6 +17,16 @@ services:
     volumes:
       - /opt/appdata/podgrab/config:/config:rw
       - /opt/appdata/podgrab/assets:/assets:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.podgrab-rtr.entrypoints=https"
+      - "traefik.http.routers.podgrab-rtr.rule=Host(`podgrab.${DOMAIN}`)"
+      - "traefik.http.routers.podgrab-rtr.tls=true"
+      - "traefik.http.routers.podgrab-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.podgrab-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.podgrab-rtr.service=podgrab-svc"
+      - "traefik.http.services.podgrab-svc.loadbalancer.server.port=8080"
 networks:
   proxy:
     driver: bridge

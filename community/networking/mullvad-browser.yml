@@ -18,6 +18,16 @@ services:
       - proxy
     volumes:
       - /opt/appdata/mullvad-browser/config:/config:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.mullvad-browser-rtr.entrypoints=https"
+      - "traefik.http.routers.mullvad-browser-rtr.rule=Host(`mullvad-browser.${DOMAIN}`)"
+      - "traefik.http.routers.mullvad-browser-rtr.tls=true"
+      - "traefik.http.routers.mullvad-browser-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.mullvad-browser-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.mullvad-browser-rtr.service=mullvad-browser-svc"
+      - "traefik.http.services.mullvad-browser-svc.loadbalancer.server.port=3000"
 networks:
   proxy:
     driver: bridge

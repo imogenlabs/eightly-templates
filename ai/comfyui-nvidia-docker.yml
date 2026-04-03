@@ -28,6 +28,16 @@ services:
     volumes:
       - /opt/appdata/comfyui-nvidia/mnt:/comfy/mnt:rw
       - /opt/appdata/comfyui-nvidia/basedir:/basedir:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.comfyui-nvidia-docker-rtr.entrypoints=https"
+      - "traefik.http.routers.comfyui-nvidia-docker-rtr.rule=Host(`comfyui-nvidia-docker.${DOMAIN}`)"
+      - "traefik.http.routers.comfyui-nvidia-docker-rtr.tls=true"
+      - "traefik.http.routers.comfyui-nvidia-docker-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.comfyui-nvidia-docker-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.comfyui-nvidia-docker-rtr.service=comfyui-nvidia-docker-svc"
+      - "traefik.http.services.comfyui-nvidia-docker-svc.loadbalancer.server.port=8188"
 networks:
   proxy:
     driver: bridge

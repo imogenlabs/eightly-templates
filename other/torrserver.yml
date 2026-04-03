@@ -17,6 +17,16 @@ services:
     volumes:
       - /opt/appdata/torrserver/config:/opt/ts/config:rw
       - /opt/appdata/torrserver/torrents:/opt/ts/torrents:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.torrserver-rtr.entrypoints=https"
+      - "traefik.http.routers.torrserver-rtr.rule=Host(`torrserver.${DOMAIN}`)"
+      - "traefik.http.routers.torrserver-rtr.tls=true"
+      - "traefik.http.routers.torrserver-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.torrserver-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.torrserver-rtr.service=torrserver-svc"
+      - "traefik.http.services.torrserver-svc.loadbalancer.server.port=8090"
 networks:
   proxy:
     driver: bridge

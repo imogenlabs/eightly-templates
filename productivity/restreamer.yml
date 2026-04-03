@@ -15,6 +15,16 @@ services:
       - proxy
     volumes:
       - /opt/appdata/restreamer/core/config:/core/config:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.restreamer-rtr.entrypoints=https"
+      - "traefik.http.routers.restreamer-rtr.rule=Host(`restreamer.${DOMAIN}`)"
+      - "traefik.http.routers.restreamer-rtr.tls=true"
+      - "traefik.http.routers.restreamer-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.restreamer-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.restreamer-rtr.service=restreamer-svc"
+      - "traefik.http.services.restreamer-svc.loadbalancer.server.port=8080"
 networks:
   proxy:
     driver: bridge

@@ -16,6 +16,16 @@ services:
       - proxy
     volumes:
       - /opt/appdata/nginx-pagespeed:/config:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.nginxpagespeed-rtr.entrypoints=https"
+      - "traefik.http.routers.nginxpagespeed-rtr.rule=Host(`nginxpagespeed.${DOMAIN}`)"
+      - "traefik.http.routers.nginxpagespeed-rtr.tls=true"
+      - "traefik.http.routers.nginxpagespeed-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.nginxpagespeed-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.nginxpagespeed-rtr.service=nginxpagespeed-svc"
+      - "traefik.http.services.nginxpagespeed-svc.loadbalancer.server.port=80"
 networks:
   proxy:
     driver: bridge

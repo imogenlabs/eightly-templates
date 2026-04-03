@@ -17,6 +17,16 @@ services:
     volumes:
       - /opt/appdata/dayofinfamy/serverdata/steamcmd:/serverdata/steamcmd:rw
       - /opt/appdata/dayofinfamy/serverdata/serverfiles:/serverdata/serverfiles:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.dayofinfamy-rtr.entrypoints=https"
+      - "traefik.http.routers.dayofinfamy-rtr.rule=Host(`dayofinfamy.${DOMAIN}`)"
+      - "traefik.http.routers.dayofinfamy-rtr.tls=true"
+      - "traefik.http.routers.dayofinfamy-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.dayofinfamy-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.dayofinfamy-rtr.service=dayofinfamy-svc"
+      - "traefik.http.services.dayofinfamy-svc.loadbalancer.server.port=27015"
 networks:
   proxy:
     driver: bridge

@@ -18,6 +18,16 @@ services:
     volumes:
       - /opt/appdata/storyteller:/data:rw
       - /opt/appdata/storyteller/data/assets:/data/assets:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.storyteller-rtr.entrypoints=https"
+      - "traefik.http.routers.storyteller-rtr.rule=Host(`storyteller.${DOMAIN}`)"
+      - "traefik.http.routers.storyteller-rtr.tls=true"
+      - "traefik.http.routers.storyteller-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.storyteller-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.storyteller-rtr.service=storyteller-svc"
+      - "traefik.http.services.storyteller-svc.loadbalancer.server.port=8001"
 networks:
   proxy:
     driver: bridge

@@ -18,6 +18,16 @@ services:
       - /opt/appdata/meshview/data:/var/lib/meshview:rw
       - /opt/appdata/meshview/logs:/var/log/meshview:rw
       - /opt/appdata/meshview/backups:/var/lib/meshview/backups:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.meshview-rtr.entrypoints=https"
+      - "traefik.http.routers.meshview-rtr.rule=Host(`meshview.${DOMAIN}`)"
+      - "traefik.http.routers.meshview-rtr.tls=true"
+      - "traefik.http.routers.meshview-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.meshview-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.meshview-rtr.service=meshview-svc"
+      - "traefik.http.services.meshview-svc.loadbalancer.server.port=8081"
 networks:
   proxy:
     driver: bridge

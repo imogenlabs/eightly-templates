@@ -13,6 +13,16 @@ services:
       - 1976:1976/tcp
     networks:
       - proxy
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.vhs-server-rtr.entrypoints=https"
+      - "traefik.http.routers.vhs-server-rtr.rule=Host(`vhs-server.${DOMAIN}`)"
+      - "traefik.http.routers.vhs-server-rtr.tls=true"
+      - "traefik.http.routers.vhs-server-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.vhs-server-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.vhs-server-rtr.service=vhs-server-svc"
+      - "traefik.http.services.vhs-server-svc.loadbalancer.server.port=1976"
 networks:
   proxy:
     driver: bridge

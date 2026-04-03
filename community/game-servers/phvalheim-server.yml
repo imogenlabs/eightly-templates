@@ -18,6 +18,16 @@ services:
     volumes:
       - /opt/appdata/phvalheim-server:/opt/stateful:rw
       - /opt/appdata/phvalheim-server/backups:/opt/stateful/backups:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.phvalheim-server-rtr.entrypoints=https"
+      - "traefik.http.routers.phvalheim-server-rtr.rule=Host(`phvalheim-server.${DOMAIN}`)"
+      - "traefik.http.routers.phvalheim-server-rtr.tls=true"
+      - "traefik.http.routers.phvalheim-server-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.phvalheim-server-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.phvalheim-server-rtr.service=phvalheim-server-svc"
+      - "traefik.http.services.phvalheim-server-svc.loadbalancer.server.port=8080"
 networks:
   proxy:
     driver: bridge

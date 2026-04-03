@@ -15,6 +15,16 @@ services:
       - proxy
     volumes:
       - /opt/appdata/zendo/app/storage:/app/storage:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.zendo-rtr.entrypoints=https"
+      - "traefik.http.routers.zendo-rtr.rule=Host(`zendo.${DOMAIN}`)"
+      - "traefik.http.routers.zendo-rtr.tls=true"
+      - "traefik.http.routers.zendo-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.zendo-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.zendo-rtr.service=zendo-svc"
+      - "traefik.http.services.zendo-svc.loadbalancer.server.port=8080"
 networks:
   proxy:
     driver: bridge

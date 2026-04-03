@@ -21,6 +21,16 @@ services:
       - proxy
     volumes:
       - /opt/appdata/jellystat/backup-data:/app/backend/backup-data:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.jellystat-rtr.entrypoints=https"
+      - "traefik.http.routers.jellystat-rtr.rule=Host(`jellystat.${DOMAIN}`)"
+      - "traefik.http.routers.jellystat-rtr.tls=true"
+      - "traefik.http.routers.jellystat-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.jellystat-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.jellystat-rtr.service=jellystat-svc"
+      - "traefik.http.services.jellystat-svc.loadbalancer.server.port=3000"
 networks:
   proxy:
     driver: bridge

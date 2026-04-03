@@ -19,6 +19,16 @@ services:
       - proxy
     volumes:
       - /opt/appdata/matrix/data:/data:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.matrix-rtr.entrypoints=https"
+      - "traefik.http.routers.matrix-rtr.rule=Host(`matrix.${DOMAIN}`)"
+      - "traefik.http.routers.matrix-rtr.tls=true"
+      - "traefik.http.routers.matrix-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.matrix-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.matrix-rtr.service=matrix-svc"
+      - "traefik.http.services.matrix-svc.loadbalancer.server.port=8008"
 networks:
   proxy:
     driver: bridge

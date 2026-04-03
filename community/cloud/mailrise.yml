@@ -15,6 +15,16 @@ services:
       - proxy
     volumes:
       - /opt/appdata/mailrise/etc/mailrise:/etc/mailrise:ro
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.mailrise-rtr.entrypoints=https"
+      - "traefik.http.routers.mailrise-rtr.rule=Host(`mailrise.${DOMAIN}`)"
+      - "traefik.http.routers.mailrise-rtr.tls=true"
+      - "traefik.http.routers.mailrise-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.mailrise-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.mailrise-rtr.service=mailrise-svc"
+      - "traefik.http.services.mailrise-svc.loadbalancer.server.port=8025"
 networks:
   proxy:
     driver: bridge

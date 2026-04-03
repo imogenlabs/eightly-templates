@@ -19,6 +19,16 @@ services:
       - proxy
     volumes:
       - /opt/appdata/ghost/content:/var/lib/ghost/content:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.ghost-rtr.entrypoints=https"
+      - "traefik.http.routers.ghost-rtr.rule=Host(`ghost.${DOMAIN}`)"
+      - "traefik.http.routers.ghost-rtr.tls=true"
+      - "traefik.http.routers.ghost-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.ghost-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.ghost-rtr.service=ghost-svc"
+      - "traefik.http.services.ghost-svc.loadbalancer.server.port=2368"
 networks:
   proxy:
     driver: bridge

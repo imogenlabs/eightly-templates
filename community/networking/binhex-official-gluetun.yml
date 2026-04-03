@@ -68,6 +68,16 @@ services:
       - proxy
     volumes:
       - /mnt/cache/appdata/gluetun:/gluetun:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.binhex-official-gluetun-rtr.entrypoints=https"
+      - "traefik.http.routers.binhex-official-gluetun-rtr.rule=Host(`binhex-official-gluetun.${DOMAIN}`)"
+      - "traefik.http.routers.binhex-official-gluetun-rtr.tls=true"
+      - "traefik.http.routers.binhex-official-gluetun-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.binhex-official-gluetun-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.binhex-official-gluetun-rtr.service=binhex-official-gluetun-svc"
+      - "traefik.http.services.binhex-official-gluetun-svc.loadbalancer.server.port=8000"
 networks:
   proxy:
     driver: bridge

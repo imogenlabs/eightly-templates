@@ -18,6 +18,16 @@ services:
       - /var/run/docker.sock:/var/run/docker.sock:rw
       - /opt/appdata/dockge/data:/app/data:rw
       - /opt/appdata/dockge/stacks:/mnt/user/appdata/dockge/stacks:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.dockge-rtr.entrypoints=https"
+      - "traefik.http.routers.dockge-rtr.rule=Host(`dockge.${DOMAIN}`)"
+      - "traefik.http.routers.dockge-rtr.tls=true"
+      - "traefik.http.routers.dockge-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.dockge-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.dockge-rtr.service=dockge-svc"
+      - "traefik.http.services.dockge-svc.loadbalancer.server.port=5001"
 networks:
   proxy:
     driver: bridge

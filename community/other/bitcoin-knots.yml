@@ -18,6 +18,16 @@ services:
       - proxy
     volumes:
       - /opt/appdata/bitcoin-knots/config:/config:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.bitcoin-knots-rtr.entrypoints=https"
+      - "traefik.http.routers.bitcoin-knots-rtr.rule=Host(`bitcoin-knots.${DOMAIN}`)"
+      - "traefik.http.routers.bitcoin-knots-rtr.tls=true"
+      - "traefik.http.routers.bitcoin-knots-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.bitcoin-knots-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.bitcoin-knots-rtr.service=bitcoin-knots-svc"
+      - "traefik.http.services.bitcoin-knots-svc.loadbalancer.server.port=3000"
 networks:
   proxy:
     driver: bridge

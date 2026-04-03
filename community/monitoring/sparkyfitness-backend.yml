@@ -28,6 +28,16 @@ services:
     volumes:
       - /opt/appdata/sparkyfitness/backup:/app/SparkyFitnessServer/backup:rw
       - /opt/appdata/sparkyfitness/uploads:/app/SparkyFitnessServer/uploads:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.sparkyfitness-backend-rtr.entrypoints=https"
+      - "traefik.http.routers.sparkyfitness-backend-rtr.rule=Host(`sparkyfitness-backend.${DOMAIN}`)"
+      - "traefik.http.routers.sparkyfitness-backend-rtr.tls=true"
+      - "traefik.http.routers.sparkyfitness-backend-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.sparkyfitness-backend-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.sparkyfitness-backend-rtr.service=sparkyfitness-backend-svc"
+      - "traefik.http.services.sparkyfitness-backend-svc.loadbalancer.server.port=3010"
 networks:
   proxy:
     driver: bridge

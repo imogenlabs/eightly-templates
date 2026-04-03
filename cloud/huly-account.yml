@@ -19,6 +19,16 @@ services:
       - 3000:3000/tcp
     networks:
       - proxy
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.huly-account-rtr.entrypoints=https"
+      - "traefik.http.routers.huly-account-rtr.rule=Host(`huly-account.${DOMAIN}`)"
+      - "traefik.http.routers.huly-account-rtr.tls=true"
+      - "traefik.http.routers.huly-account-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.huly-account-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.huly-account-rtr.service=huly-account-svc"
+      - "traefik.http.services.huly-account-svc.loadbalancer.server.port=3000"
 networks:
   proxy:
     driver: bridge

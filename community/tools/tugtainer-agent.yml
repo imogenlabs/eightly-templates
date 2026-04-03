@@ -15,6 +15,16 @@ services:
       - proxy
     volumes:
       - /var/run/docker.sock:/var/run/docker.sock:ro
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.tugtainer-agent-rtr.entrypoints=https"
+      - "traefik.http.routers.tugtainer-agent-rtr.rule=Host(`tugtainer-agent.${DOMAIN}`)"
+      - "traefik.http.routers.tugtainer-agent-rtr.tls=true"
+      - "traefik.http.routers.tugtainer-agent-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.tugtainer-agent-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.tugtainer-agent-rtr.service=tugtainer-agent-svc"
+      - "traefik.http.services.tugtainer-agent-svc.loadbalancer.server.port=8001"
 networks:
   proxy:
     driver: bridge

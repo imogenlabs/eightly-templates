@@ -20,6 +20,16 @@ services:
     volumes:
       - /opt/appdata/smokeping/config:/config:rw
       - /opt/appdata/smokeping/data:/data:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.smokeping-rtr.entrypoints=https"
+      - "traefik.http.routers.smokeping-rtr.rule=Host(`smokeping.${DOMAIN}`)"
+      - "traefik.http.routers.smokeping-rtr.tls=true"
+      - "traefik.http.routers.smokeping-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.smokeping-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.smokeping-rtr.service=smokeping-svc"
+      - "traefik.http.services.smokeping-svc.loadbalancer.server.port=80"
 networks:
   proxy:
     driver: bridge

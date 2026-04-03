@@ -15,6 +15,16 @@ services:
       - proxy
     volumes:
       - /opt/appdata/tile38/data:/data:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.tile38-rtr.entrypoints=https"
+      - "traefik.http.routers.tile38-rtr.rule=Host(`tile38.${DOMAIN}`)"
+      - "traefik.http.routers.tile38-rtr.tls=true"
+      - "traefik.http.routers.tile38-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.tile38-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.tile38-rtr.service=tile38-svc"
+      - "traefik.http.services.tile38-svc.loadbalancer.server.port=9851"
 networks:
   proxy:
     driver: bridge

@@ -47,6 +47,16 @@ services:
     volumes:
       - /opt/appdata/clipcascade/database:/database:rw
       - /opt/appdata/clipcascade/logs:/logs:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.clipcascade-rtr.entrypoints=https"
+      - "traefik.http.routers.clipcascade-rtr.rule=Host(`clipcascade.${DOMAIN}`)"
+      - "traefik.http.routers.clipcascade-rtr.tls=true"
+      - "traefik.http.routers.clipcascade-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.clipcascade-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.clipcascade-rtr.service=clipcascade-svc"
+      - "traefik.http.services.clipcascade-svc.loadbalancer.server.port=8080"
 networks:
   proxy:
     driver: bridge

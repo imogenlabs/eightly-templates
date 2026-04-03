@@ -16,6 +16,16 @@ services:
     volumes:
       - /opt/appdata/jump/backgrounds:/backgrounds:rw
       - /opt/appdata/jump/sites:/sites:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.jump-rtr.entrypoints=https"
+      - "traefik.http.routers.jump-rtr.rule=Host(`jump.${DOMAIN}`)"
+      - "traefik.http.routers.jump-rtr.tls=true"
+      - "traefik.http.routers.jump-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.jump-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.jump-rtr.service=jump-svc"
+      - "traefik.http.services.jump-svc.loadbalancer.server.port=8080"
 networks:
   proxy:
     driver: bridge

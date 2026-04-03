@@ -13,6 +13,16 @@ services:
       - 8087:80/tcp
     networks:
       - proxy
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.pasta-rtr.entrypoints=https"
+      - "traefik.http.routers.pasta-rtr.rule=Host(`pasta.${DOMAIN}`)"
+      - "traefik.http.routers.pasta-rtr.tls=true"
+      - "traefik.http.routers.pasta-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.pasta-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.pasta-rtr.service=pasta-svc"
+      - "traefik.http.services.pasta-svc.loadbalancer.server.port=80"
 networks:
   proxy:
     driver: bridge

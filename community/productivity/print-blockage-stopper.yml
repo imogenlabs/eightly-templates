@@ -22,6 +22,16 @@ services:
     volumes:
       - /opt/appdata/print-blockage-stopper:/data:rw
       - /usr/local/emhttp/webGui/scripts/notify:/unraid/notify:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.print-blockage-stopper-rtr.entrypoints=https"
+      - "traefik.http.routers.print-blockage-stopper-rtr.rule=Host(`print-blockage-stopper.${DOMAIN}`)"
+      - "traefik.http.routers.print-blockage-stopper-rtr.tls=true"
+      - "traefik.http.routers.print-blockage-stopper-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.print-blockage-stopper-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.print-blockage-stopper-rtr.service=print-blockage-stopper-svc"
+      - "traefik.http.services.print-blockage-stopper-svc.loadbalancer.server.port=8631"
 networks:
   proxy:
     driver: bridge

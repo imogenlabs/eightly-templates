@@ -16,6 +16,16 @@ services:
     volumes:
       - /opt/appdata/sportarr/sports:/sports:rw
       - /opt/appdata/sportarr/config:/config:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.sportarr-rtr.entrypoints=https"
+      - "traefik.http.routers.sportarr-rtr.rule=Host(`sportarr.${DOMAIN}`)"
+      - "traefik.http.routers.sportarr-rtr.tls=true"
+      - "traefik.http.routers.sportarr-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.sportarr-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.sportarr-rtr.service=sportarr-svc"
+      - "traefik.http.services.sportarr-svc.loadbalancer.server.port=1867"
 networks:
   proxy:
     driver: bridge

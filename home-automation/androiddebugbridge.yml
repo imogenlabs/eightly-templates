@@ -16,6 +16,16 @@ services:
       - 5037:5037/tcp
     networks:
       - proxy
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.androiddebugbridge-rtr.entrypoints=https"
+      - "traefik.http.routers.androiddebugbridge-rtr.rule=Host(`androiddebugbridge.${DOMAIN}`)"
+      - "traefik.http.routers.androiddebugbridge-rtr.tls=true"
+      - "traefik.http.routers.androiddebugbridge-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.androiddebugbridge-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.androiddebugbridge-rtr.service=androiddebugbridge-svc"
+      - "traefik.http.services.androiddebugbridge-svc.loadbalancer.server.port=5037"
 networks:
   proxy:
     driver: bridge

@@ -17,6 +17,16 @@ services:
       - proxy
     volumes:
       - /opt/appdata/ozwdaemon/opt/ozw/config:/opt/ozw/config:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.ozwdaemon-rtr.entrypoints=https"
+      - "traefik.http.routers.ozwdaemon-rtr.rule=Host(`ozwdaemon.${DOMAIN}`)"
+      - "traefik.http.routers.ozwdaemon-rtr.tls=true"
+      - "traefik.http.routers.ozwdaemon-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.ozwdaemon-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.ozwdaemon-rtr.service=ozwdaemon-svc"
+      - "traefik.http.services.ozwdaemon-svc.loadbalancer.server.port=7800"
 networks:
   proxy:
     driver: bridge

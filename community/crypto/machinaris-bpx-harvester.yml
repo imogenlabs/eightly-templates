@@ -20,6 +20,16 @@ services:
     volumes:
       - /opt/appdata/machinaris-bpx:/root/.chia:rw
       - /opt/appdata/machinaris-bpx-harvester/plots1:/plots1:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.machinaris-bpx-harvester-rtr.entrypoints=https"
+      - "traefik.http.routers.machinaris-bpx-harvester-rtr.rule=Host(`machinaris-bpx-harvester.${DOMAIN}`)"
+      - "traefik.http.routers.machinaris-bpx-harvester-rtr.tls=true"
+      - "traefik.http.routers.machinaris-bpx-harvester-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.machinaris-bpx-harvester-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.machinaris-bpx-harvester-rtr.service=machinaris-bpx-harvester-svc"
+      - "traefik.http.services.machinaris-bpx-harvester-svc.loadbalancer.server.port=8945"
 networks:
   proxy:
     driver: bridge

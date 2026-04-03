@@ -17,6 +17,16 @@ services:
       - /opt/appdata/dakosys/data:/app/data:rw
       - /opt/appdata/dakosys/kometa:/kometa:rw
       - /opt/appdata/dakosys/config:/app/config:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.dakosys-rtr.entrypoints=https"
+      - "traefik.http.routers.dakosys-rtr.rule=Host(`dakosys.${DOMAIN}`)"
+      - "traefik.http.routers.dakosys-rtr.tls=true"
+      - "traefik.http.routers.dakosys-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.dakosys-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.dakosys-rtr.service=dakosys-svc"
+      - "traefik.http.services.dakosys-svc.loadbalancer.server.port=8000"
 networks:
   proxy:
     driver: bridge

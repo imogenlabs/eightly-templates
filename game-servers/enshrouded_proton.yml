@@ -22,6 +22,16 @@ services:
     volumes:
       - /opt/appdata/enshrouded-proton/serverdata/steamcmd:/serverdata/steamcmd:rw
       - /opt/appdata/enshrouded-proton/serverdata/serverfiles:/serverdata/serverfiles:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.enshrouded-proton-rtr.entrypoints=https"
+      - "traefik.http.routers.enshrouded-proton-rtr.rule=Host(`enshrouded-proton.${DOMAIN}`)"
+      - "traefik.http.routers.enshrouded-proton-rtr.tls=true"
+      - "traefik.http.routers.enshrouded-proton-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.enshrouded-proton-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.enshrouded-proton-rtr.service=enshrouded-proton-svc"
+      - "traefik.http.services.enshrouded-proton-svc.loadbalancer.server.port=15637"
 networks:
   proxy:
     driver: bridge

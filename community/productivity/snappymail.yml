@@ -14,3 +14,19 @@ services:
       - TZ=${TZ}
     volumes:
       - ${APPFOLDER}/snappymail:/config
+    networks:
+      - proxy
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.snappymail-rtr.entrypoints=https"
+      - "traefik.http.routers.snappymail-rtr.rule=Host(`snappymail.${DOMAIN}`)"
+      - "traefik.http.routers.snappymail-rtr.tls=true"
+      - "traefik.http.routers.snappymail-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.snappymail-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.snappymail-rtr.service=snappymail-svc"
+      - "traefik.http.services.snappymail-svc.loadbalancer.server.port=0"
+networks:
+  proxy:
+    driver: bridge
+    external: true

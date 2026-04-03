@@ -18,6 +18,16 @@ services:
       - proxy
     volumes:
       - /opt/appdata/webserver:/var/www:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.webserver-php8-3-rtr.entrypoints=https"
+      - "traefik.http.routers.webserver-php8-3-rtr.rule=Host(`webserver-php8-3.${DOMAIN}`)"
+      - "traefik.http.routers.webserver-php8-3-rtr.tls=true"
+      - "traefik.http.routers.webserver-php8-3-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.webserver-php8-3-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.webserver-php8-3-rtr.service=webserver-php8-3-svc"
+      - "traefik.http.services.webserver-php8-3-svc.loadbalancer.server.port=80"
 networks:
   proxy:
     driver: bridge

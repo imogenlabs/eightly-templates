@@ -17,6 +17,16 @@ services:
     volumes:
       - /opt/appdata/mediawiki/assets:/assets:rw
       - /opt/appdata/mediawiki:/config:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.mediawiki-rtr.entrypoints=https"
+      - "traefik.http.routers.mediawiki-rtr.rule=Host(`mediawiki.${DOMAIN}`)"
+      - "traefik.http.routers.mediawiki-rtr.tls=true"
+      - "traefik.http.routers.mediawiki-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.mediawiki-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.mediawiki-rtr.service=mediawiki-svc"
+      - "traefik.http.services.mediawiki-svc.loadbalancer.server.port=80"
 networks:
   proxy:
     driver: bridge

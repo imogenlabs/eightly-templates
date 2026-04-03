@@ -18,6 +18,16 @@ services:
       - /opt/appdata/borgitory/mnt/repos:/mnt/repos:rw
       - /opt/appdata/borgitory/mnt/data:/mnt/data:ro
       - /opt/appdata/borgitory/app/data:/app/data:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.borgitory-rtr.entrypoints=https"
+      - "traefik.http.routers.borgitory-rtr.rule=Host(`borgitory.${DOMAIN}`)"
+      - "traefik.http.routers.borgitory-rtr.tls=true"
+      - "traefik.http.routers.borgitory-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.borgitory-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.borgitory-rtr.service=borgitory-svc"
+      - "traefik.http.services.borgitory-svc.loadbalancer.server.port=8000"
 networks:
   proxy:
     driver: bridge

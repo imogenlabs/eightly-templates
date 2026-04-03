@@ -15,6 +15,16 @@ services:
       - proxy
     volumes:
       - /opt/appdata/postgresql_ossapps:/var/lib/postgresql/data:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.postgresql-pg-corn-rtr.entrypoints=https"
+      - "traefik.http.routers.postgresql-pg-corn-rtr.rule=Host(`postgresql-pg-corn.${DOMAIN}`)"
+      - "traefik.http.routers.postgresql-pg-corn-rtr.tls=true"
+      - "traefik.http.routers.postgresql-pg-corn-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.postgresql-pg-corn-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.postgresql-pg-corn-rtr.service=postgresql-pg-corn-svc"
+      - "traefik.http.services.postgresql-pg-corn-svc.loadbalancer.server.port=5432"
 networks:
   proxy:
     driver: bridge

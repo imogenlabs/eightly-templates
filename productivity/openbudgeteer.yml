@@ -24,6 +24,16 @@ services:
       - 8080:8080/tcp
     networks:
       - proxy
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.openbudgeteer-rtr.entrypoints=https"
+      - "traefik.http.routers.openbudgeteer-rtr.rule=Host(`openbudgeteer.${DOMAIN}`)"
+      - "traefik.http.routers.openbudgeteer-rtr.tls=true"
+      - "traefik.http.routers.openbudgeteer-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.openbudgeteer-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.openbudgeteer-rtr.service=openbudgeteer-svc"
+      - "traefik.http.services.openbudgeteer-svc.loadbalancer.server.port=8080"
 networks:
   proxy:
     driver: bridge

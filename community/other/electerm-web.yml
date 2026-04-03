@@ -20,6 +20,16 @@ services:
       - proxy
     volumes:
       - /opt/appdata/electerm/:/home/electerm/data:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.electerm-web-rtr.entrypoints=https"
+      - "traefik.http.routers.electerm-web-rtr.rule=Host(`electerm-web.${DOMAIN}`)"
+      - "traefik.http.routers.electerm-web-rtr.tls=true"
+      - "traefik.http.routers.electerm-web-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.electerm-web-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.electerm-web-rtr.service=electerm-web-svc"
+      - "traefik.http.services.electerm-web-svc.loadbalancer.server.port=5577"
 networks:
   proxy:
     driver: bridge

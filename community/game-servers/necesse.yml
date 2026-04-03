@@ -17,6 +17,16 @@ services:
     volumes:
       - /opt/appdata/necesse/serverdata/steamcmd:/serverdata/steamcmd:rw
       - /opt/appdata/necesse/serverdata/serverfiles:/serverdata/serverfiles:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.necesse-rtr.entrypoints=https"
+      - "traefik.http.routers.necesse-rtr.rule=Host(`necesse.${DOMAIN}`)"
+      - "traefik.http.routers.necesse-rtr.tls=true"
+      - "traefik.http.routers.necesse-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.necesse-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.necesse-rtr.service=necesse-svc"
+      - "traefik.http.services.necesse-svc.loadbalancer.server.port=14159"
 networks:
   proxy:
     driver: bridge

@@ -29,6 +29,16 @@ services:
     volumes:
       - /opt/appdata/authentik/media:/media:rw
       - /opt/appdata/authentik/templates:/templates:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.authentik-server-rtr.entrypoints=https"
+      - "traefik.http.routers.authentik-server-rtr.rule=Host(`authentik-server.${DOMAIN}`)"
+      - "traefik.http.routers.authentik-server-rtr.tls=true"
+      - "traefik.http.routers.authentik-server-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.authentik-server-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.authentik-server-rtr.service=authentik-server-svc"
+      - "traefik.http.services.authentik-server-svc.loadbalancer.server.port=9000"
 networks:
   proxy:
     driver: bridge

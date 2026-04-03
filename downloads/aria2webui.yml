@@ -40,6 +40,16 @@ services:
     volumes:
       - /opt/appdata/aria2webui/download:/download:rw
       - /opt/appdata/aria2-with-webui:/conf:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.aria2webui-rtr.entrypoints=https"
+      - "traefik.http.routers.aria2webui-rtr.rule=Host(`aria2webui.${DOMAIN}`)"
+      - "traefik.http.routers.aria2webui-rtr.tls=true"
+      - "traefik.http.routers.aria2webui-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.aria2webui-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.aria2webui-rtr.service=aria2webui-svc"
+      - "traefik.http.services.aria2webui-svc.loadbalancer.server.port=80"
 networks:
   proxy:
     driver: bridge

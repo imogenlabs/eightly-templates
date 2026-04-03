@@ -20,6 +20,16 @@ services:
       - /opt/appdata/crowdsec/var/log/auth.log:/var/log/auth.log:rw
       - /opt/appdata/crowdsec/var/log/crowdsec:/var/log/crowdsec:rw
       - /opt/appdata/crowdsec/syslog:/syslog:ro
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.crowdsec-rtr.entrypoints=https"
+      - "traefik.http.routers.crowdsec-rtr.rule=Host(`crowdsec.${DOMAIN}`)"
+      - "traefik.http.routers.crowdsec-rtr.tls=true"
+      - "traefik.http.routers.crowdsec-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.crowdsec-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.crowdsec-rtr.service=crowdsec-svc"
+      - "traefik.http.services.crowdsec-svc.loadbalancer.server.port=8080"
 networks:
   proxy:
     driver: bridge

@@ -20,6 +20,16 @@ services:
     volumes:
       - /opt/appdata/snipe-it/config:/config:rw
       - /opt/appdata/snipeit/data:/var/lib/snipeit:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.snipe-it-rtr.entrypoints=https"
+      - "traefik.http.routers.snipe-it-rtr.rule=Host(`snipe-it.${DOMAIN}`)"
+      - "traefik.http.routers.snipe-it-rtr.tls=true"
+      - "traefik.http.routers.snipe-it-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.snipe-it-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.snipe-it-rtr.service=snipe-it-svc"
+      - "traefik.http.services.snipe-it-svc.loadbalancer.server.port=80"
 networks:
   proxy:
     driver: bridge

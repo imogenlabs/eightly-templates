@@ -18,6 +18,16 @@ services:
       - proxy
     volumes:
       - /opt/appdata/clonehero:/data:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.clonehero-rtr.entrypoints=https"
+      - "traefik.http.routers.clonehero-rtr.rule=Host(`clonehero.${DOMAIN}`)"
+      - "traefik.http.routers.clonehero-rtr.tls=true"
+      - "traefik.http.routers.clonehero-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.clonehero-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.clonehero-rtr.service=clonehero-svc"
+      - "traefik.http.services.clonehero-svc.loadbalancer.server.port=14242"
 networks:
   proxy:
     driver: bridge

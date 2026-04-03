@@ -17,6 +17,16 @@ services:
       - proxy
     volumes:
       - /opt/appdata/scratch_map/database:/data:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.scratch-map-rtr.entrypoints=https"
+      - "traefik.http.routers.scratch-map-rtr.rule=Host(`scratch-map.${DOMAIN}`)"
+      - "traefik.http.routers.scratch-map-rtr.tls=true"
+      - "traefik.http.routers.scratch-map-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.scratch-map-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.scratch-map-rtr.service=scratch-map-svc"
+      - "traefik.http.services.scratch-map-svc.loadbalancer.server.port=8080"
 networks:
   proxy:
     driver: bridge

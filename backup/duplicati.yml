@@ -18,6 +18,16 @@ services:
       - /opt/appdata/duplicati/config:/config:rw
       - /opt/appdata/duplicati/backups:/backups:rw
       - /opt/appdata/duplicati/source:/source:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.duplicati-rtr.entrypoints=https"
+      - "traefik.http.routers.duplicati-rtr.rule=Host(`duplicati.${DOMAIN}`)"
+      - "traefik.http.routers.duplicati-rtr.tls=true"
+      - "traefik.http.routers.duplicati-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.duplicati-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.duplicati-rtr.service=duplicati-svc"
+      - "traefik.http.services.duplicati-svc.loadbalancer.server.port=8200"
 networks:
   proxy:
     driver: bridge

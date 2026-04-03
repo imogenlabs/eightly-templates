@@ -20,6 +20,16 @@ services:
       - proxy
     volumes:
       - /opt/appdata/immaculaterr/config:/data:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.immaculaterr-rtr.entrypoints=https"
+      - "traefik.http.routers.immaculaterr-rtr.rule=Host(`immaculaterr.${DOMAIN}`)"
+      - "traefik.http.routers.immaculaterr-rtr.tls=true"
+      - "traefik.http.routers.immaculaterr-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.immaculaterr-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.immaculaterr-rtr.service=immaculaterr-svc"
+      - "traefik.http.services.immaculaterr-svc.loadbalancer.server.port=5454"
 networks:
   proxy:
     driver: bridge

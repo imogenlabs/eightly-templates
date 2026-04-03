@@ -16,6 +16,16 @@ services:
     volumes:
       - /opt/appdata/howler/app1/logs:/app1/logs:rw
       - /opt/appdata/howler/config:/config:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.howler-rtr.entrypoints=https"
+      - "traefik.http.routers.howler-rtr.rule=Host(`howler.${DOMAIN}`)"
+      - "traefik.http.routers.howler-rtr.tls=true"
+      - "traefik.http.routers.howler-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.howler-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.howler-rtr.service=howler-svc"
+      - "traefik.http.services.howler-svc.loadbalancer.server.port=8080"
 networks:
   proxy:
     driver: bridge

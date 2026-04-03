@@ -17,6 +17,16 @@ services:
     volumes:
       - /opt/appdata/mstream/config:/config:rw
       - /opt/appdata/mstream/music:/music:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.mstream-rtr.entrypoints=https"
+      - "traefik.http.routers.mstream-rtr.rule=Host(`mstream.${DOMAIN}`)"
+      - "traefik.http.routers.mstream-rtr.tls=true"
+      - "traefik.http.routers.mstream-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.mstream-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.mstream-rtr.service=mstream-svc"
+      - "traefik.http.services.mstream-svc.loadbalancer.server.port=3000"
 networks:
   proxy:
     driver: bridge

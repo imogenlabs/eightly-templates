@@ -18,6 +18,16 @@ services:
       - 8000:8000/tcp
     networks:
       - proxy
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.bugsink-rtr.entrypoints=https"
+      - "traefik.http.routers.bugsink-rtr.rule=Host(`bugsink.${DOMAIN}`)"
+      - "traefik.http.routers.bugsink-rtr.tls=true"
+      - "traefik.http.routers.bugsink-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.bugsink-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.bugsink-rtr.service=bugsink-svc"
+      - "traefik.http.services.bugsink-svc.loadbalancer.server.port=8000"
 networks:
   proxy:
     driver: bridge

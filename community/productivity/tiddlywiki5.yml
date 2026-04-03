@@ -17,6 +17,16 @@ services:
       - proxy
     volumes:
       - /opt/appdata/tiddlywiki:/var/lib/tiddlywiki:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.tiddlywiki5-rtr.entrypoints=https"
+      - "traefik.http.routers.tiddlywiki5-rtr.rule=Host(`tiddlywiki5.${DOMAIN}`)"
+      - "traefik.http.routers.tiddlywiki5-rtr.tls=true"
+      - "traefik.http.routers.tiddlywiki5-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.tiddlywiki5-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.tiddlywiki5-rtr.service=tiddlywiki5-svc"
+      - "traefik.http.services.tiddlywiki5-svc.loadbalancer.server.port=8080"
 networks:
   proxy:
     driver: bridge

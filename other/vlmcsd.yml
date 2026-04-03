@@ -13,6 +13,16 @@ services:
       - 1688:1688/tcp
     networks:
       - proxy
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.vlmcsd-rtr.entrypoints=https"
+      - "traefik.http.routers.vlmcsd-rtr.rule=Host(`vlmcsd.${DOMAIN}`)"
+      - "traefik.http.routers.vlmcsd-rtr.tls=true"
+      - "traefik.http.routers.vlmcsd-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.vlmcsd-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.vlmcsd-rtr.service=vlmcsd-svc"
+      - "traefik.http.services.vlmcsd-svc.loadbalancer.server.port=1688"
 networks:
   proxy:
     driver: bridge

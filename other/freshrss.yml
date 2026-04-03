@@ -16,6 +16,16 @@ services:
       - proxy
     volumes:
       - /opt/appdata/freshrss/config:/config:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.freshrss-rtr.entrypoints=https"
+      - "traefik.http.routers.freshrss-rtr.rule=Host(`freshrss.${DOMAIN}`)"
+      - "traefik.http.routers.freshrss-rtr.tls=true"
+      - "traefik.http.routers.freshrss-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.freshrss-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.freshrss-rtr.service=freshrss-svc"
+      - "traefik.http.services.freshrss-svc.loadbalancer.server.port=80"
 networks:
   proxy:
     driver: bridge

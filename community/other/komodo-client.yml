@@ -23,6 +23,16 @@ services:
       - /opt/appdata/komodo-client/mnt/user:/mnt/user:ro
       - /proc:/proc:rw
       - /etc/komodo:/etc/komodo:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.komodo-client-rtr.entrypoints=https"
+      - "traefik.http.routers.komodo-client-rtr.rule=Host(`komodo-client.${DOMAIN}`)"
+      - "traefik.http.routers.komodo-client-rtr.tls=true"
+      - "traefik.http.routers.komodo-client-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.komodo-client-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.komodo-client-rtr.service=komodo-client-svc"
+      - "traefik.http.services.komodo-client-svc.loadbalancer.server.port=8120"
 networks:
   proxy:
     driver: bridge

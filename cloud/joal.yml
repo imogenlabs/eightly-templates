@@ -21,6 +21,16 @@ services:
       - proxy
     volumes:
       - /opt/appdata/joal/:/config:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.joal-rtr.entrypoints=https"
+      - "traefik.http.routers.joal-rtr.rule=Host(`joal.${DOMAIN}`)"
+      - "traefik.http.routers.joal-rtr.tls=true"
+      - "traefik.http.routers.joal-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.joal-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.joal-rtr.service=joal-svc"
+      - "traefik.http.services.joal-svc.loadbalancer.server.port=3965"
 networks:
   proxy:
     driver: bridge

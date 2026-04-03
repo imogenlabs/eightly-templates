@@ -15,6 +15,16 @@ services:
       - proxy
     volumes:
       - /opt/appdata/mainsail/usr/share/nginx/html/config.json:/usr/share/nginx/html/config.json:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.mainsail-rtr.entrypoints=https"
+      - "traefik.http.routers.mainsail-rtr.rule=Host(`mainsail.${DOMAIN}`)"
+      - "traefik.http.routers.mainsail-rtr.tls=true"
+      - "traefik.http.routers.mainsail-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.mainsail-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.mainsail-rtr.service=mainsail-svc"
+      - "traefik.http.services.mainsail-svc.loadbalancer.server.port=80"
 networks:
   proxy:
     driver: bridge

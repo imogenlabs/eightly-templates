@@ -23,6 +23,16 @@ services:
     volumes:
       - /opt/appdata/surfsense/frontend/data:/app:rw
       - /opt/appdata/surfsense/frontend/node_modules:/app/node_modules:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.surfsense-frontend-rtr.entrypoints=https"
+      - "traefik.http.routers.surfsense-frontend-rtr.rule=Host(`surfsense-frontend.${DOMAIN}`)"
+      - "traefik.http.routers.surfsense-frontend-rtr.tls=true"
+      - "traefik.http.routers.surfsense-frontend-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.surfsense-frontend-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.surfsense-frontend-rtr.service=surfsense-frontend-svc"
+      - "traefik.http.services.surfsense-frontend-svc.loadbalancer.server.port=3000"
 networks:
   proxy:
     driver: bridge

@@ -17,6 +17,16 @@ services:
       - proxy
     volumes:
       - /opt/appdata/tabby:/data:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.tabby-rtr.entrypoints=https"
+      - "traefik.http.routers.tabby-rtr.rule=Host(`tabby.${DOMAIN}`)"
+      - "traefik.http.routers.tabby-rtr.tls=true"
+      - "traefik.http.routers.tabby-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.tabby-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.tabby-rtr.service=tabby-svc"
+      - "traefik.http.services.tabby-svc.loadbalancer.server.port=8080"
 networks:
   proxy:
     driver: bridge

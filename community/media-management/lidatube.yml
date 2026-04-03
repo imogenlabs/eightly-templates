@@ -16,6 +16,16 @@ services:
     volumes:
       - /opt/appdata/lidatube/lidatube/downloads:/lidatube/downloads:rw,shared
       - /opt/appdata/lidatube/etc/localtime:/etc/localtime:ro
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.lidatube-rtr.entrypoints=https"
+      - "traefik.http.routers.lidatube-rtr.rule=Host(`lidatube.${DOMAIN}`)"
+      - "traefik.http.routers.lidatube-rtr.tls=true"
+      - "traefik.http.routers.lidatube-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.lidatube-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.lidatube-rtr.service=lidatube-svc"
+      - "traefik.http.services.lidatube-svc.loadbalancer.server.port=5000"
 networks:
   proxy:
     driver: bridge

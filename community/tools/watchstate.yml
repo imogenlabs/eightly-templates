@@ -15,6 +15,16 @@ services:
       - proxy
     volumes:
       - /opt/appdata/watchstate/config:/config:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.watchstate-rtr.entrypoints=https"
+      - "traefik.http.routers.watchstate-rtr.rule=Host(`watchstate.${DOMAIN}`)"
+      - "traefik.http.routers.watchstate-rtr.tls=true"
+      - "traefik.http.routers.watchstate-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.watchstate-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.watchstate-rtr.service=watchstate-svc"
+      - "traefik.http.services.watchstate-svc.loadbalancer.server.port=8080"
 networks:
   proxy:
     driver: bridge

@@ -37,6 +37,16 @@ services:
     volumes:
       - /opt/appdata/tsmuxer:/config:rw
       - /mnt/user:/storage:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.tsmuxer-rtr.entrypoints=https"
+      - "traefik.http.routers.tsmuxer-rtr.rule=Host(`tsmuxer.${DOMAIN}`)"
+      - "traefik.http.routers.tsmuxer-rtr.tls=true"
+      - "traefik.http.routers.tsmuxer-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.tsmuxer-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.tsmuxer-rtr.service=tsmuxer-svc"
+      - "traefik.http.services.tsmuxer-svc.loadbalancer.server.port=5800"
 networks:
   proxy:
     driver: bridge

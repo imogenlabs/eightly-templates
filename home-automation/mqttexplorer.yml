@@ -18,6 +18,16 @@ services:
       - /opt/appdata/mqttexplorerSSL_KEY_PATH:SSL_KEY_PATH:rw
       - /opt/appdata/mqttexplorerSSL_CERT_PATH:SSL_CERT_PATH:rw
       - /opt/appdata/mqttexplorerINITIAL_CONFIG:INITIAL_CONFIG:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.mqttexplorer-rtr.entrypoints=https"
+      - "traefik.http.routers.mqttexplorer-rtr.rule=Host(`mqttexplorer.${DOMAIN}`)"
+      - "traefik.http.routers.mqttexplorer-rtr.tls=true"
+      - "traefik.http.routers.mqttexplorer-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.mqttexplorer-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.mqttexplorer-rtr.service=mqttexplorer-svc"
+      - "traefik.http.services.mqttexplorer-svc.loadbalancer.server.port=4000"
 networks:
   proxy:
     driver: bridge

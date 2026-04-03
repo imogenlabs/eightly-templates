@@ -19,6 +19,16 @@ services:
       - proxy
     volumes:
       - /opt/appdata/RavencoinP2P/:/storage/.raven/:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.ravencoinp2p-rtr.entrypoints=https"
+      - "traefik.http.routers.ravencoinp2p-rtr.rule=Host(`ravencoinp2p.${DOMAIN}`)"
+      - "traefik.http.routers.ravencoinp2p-rtr.tls=true"
+      - "traefik.http.routers.ravencoinp2p-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.ravencoinp2p-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.ravencoinp2p-rtr.service=ravencoinp2p-svc"
+      - "traefik.http.services.ravencoinp2p-svc.loadbalancer.server.port=8767"
 networks:
   proxy:
     driver: bridge

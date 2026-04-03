@@ -18,6 +18,16 @@ services:
       - proxy
     volumes:
       - /opt/appdata/docuwiki/storage:/storage:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.docuwiki-rtr.entrypoints=https"
+      - "traefik.http.routers.docuwiki-rtr.rule=Host(`docuwiki.${DOMAIN}`)"
+      - "traefik.http.routers.docuwiki-rtr.tls=true"
+      - "traefik.http.routers.docuwiki-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.docuwiki-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.docuwiki-rtr.service=docuwiki-svc"
+      - "traefik.http.services.docuwiki-svc.loadbalancer.server.port=8080"
 networks:
   proxy:
     driver: bridge

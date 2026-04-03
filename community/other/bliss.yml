@@ -17,6 +17,16 @@ services:
     volumes:
       - /opt/appdata/bliss/music:/music:rw
       - /opt/appdata/bliss/config:/config:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.bliss-rtr.entrypoints=https"
+      - "traefik.http.routers.bliss-rtr.rule=Host(`bliss.${DOMAIN}`)"
+      - "traefik.http.routers.bliss-rtr.tls=true"
+      - "traefik.http.routers.bliss-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.bliss-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.bliss-rtr.service=bliss-svc"
+      - "traefik.http.services.bliss-svc.loadbalancer.server.port=3220"
 networks:
   proxy:
     driver: bridge

@@ -19,6 +19,16 @@ services:
     volumes:
       - /opt/appdata/urbackup:/config:rw
       - /mnt/user:/media:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.binhex-urbackup-rtr.entrypoints=https"
+      - "traefik.http.routers.binhex-urbackup-rtr.rule=Host(`binhex-urbackup.${DOMAIN}`)"
+      - "traefik.http.routers.binhex-urbackup-rtr.tls=true"
+      - "traefik.http.routers.binhex-urbackup-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.binhex-urbackup-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.binhex-urbackup-rtr.service=binhex-urbackup-svc"
+      - "traefik.http.services.binhex-urbackup-svc.loadbalancer.server.port=55414"
 networks:
   proxy:
     driver: bridge

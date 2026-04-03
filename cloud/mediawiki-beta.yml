@@ -21,6 +21,16 @@ services:
       - /opt/appdata/mediawiki-beta/config/assets:/config/assets:rw
       - /opt/appdata/mediawiki-beta/config/backup:/config/backup:rw
       - /opt/appdata/mediawiki-edge:/config:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.mediawiki-beta-rtr.entrypoints=https"
+      - "traefik.http.routers.mediawiki-beta-rtr.rule=Host(`mediawiki-beta.${DOMAIN}`)"
+      - "traefik.http.routers.mediawiki-beta-rtr.tls=true"
+      - "traefik.http.routers.mediawiki-beta-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.mediawiki-beta-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.mediawiki-beta-rtr.service=mediawiki-beta-svc"
+      - "traefik.http.services.mediawiki-beta-svc.loadbalancer.server.port=80"
 networks:
   proxy:
     driver: bridge

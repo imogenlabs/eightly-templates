@@ -14,3 +14,19 @@ services:
       - TZ=${TZ}
     volumes:
       - ${APPFOLDER}/mailcow:/config
+    networks:
+      - proxy
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.mailcow-rtr.entrypoints=https"
+      - "traefik.http.routers.mailcow-rtr.rule=Host(`mailcow.${DOMAIN}`)"
+      - "traefik.http.routers.mailcow-rtr.tls=true"
+      - "traefik.http.routers.mailcow-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.mailcow-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.mailcow-rtr.service=mailcow-svc"
+      - "traefik.http.services.mailcow-svc.loadbalancer.server.port=13306"
+networks:
+  proxy:
+    driver: bridge
+    external: true

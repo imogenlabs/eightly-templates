@@ -15,6 +15,16 @@ services:
       - proxy
     volumes:
       - /opt/appdata/epicgames-freegames/:/usr/app/config:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.epicgames-freegames-rtr.entrypoints=https"
+      - "traefik.http.routers.epicgames-freegames-rtr.rule=Host(`epicgames-freegames.${DOMAIN}`)"
+      - "traefik.http.routers.epicgames-freegames-rtr.tls=true"
+      - "traefik.http.routers.epicgames-freegames-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.epicgames-freegames-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.epicgames-freegames-rtr.service=epicgames-freegames-svc"
+      - "traefik.http.services.epicgames-freegames-svc.loadbalancer.server.port=3000"
 networks:
   proxy:
     driver: bridge

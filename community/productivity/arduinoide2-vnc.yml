@@ -15,6 +15,16 @@ services:
       - proxy
     volumes:
       - /opt/appdata/arduinoide2:/home/arduino/:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.arduinoide2-vnc-rtr.entrypoints=https"
+      - "traefik.http.routers.arduinoide2-vnc-rtr.rule=Host(`arduinoide2-vnc.${DOMAIN}`)"
+      - "traefik.http.routers.arduinoide2-vnc-rtr.tls=true"
+      - "traefik.http.routers.arduinoide2-vnc-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.arduinoide2-vnc-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.arduinoide2-vnc-rtr.service=arduinoide2-vnc-svc"
+      - "traefik.http.services.arduinoide2-vnc-svc.loadbalancer.server.port=8080"
 networks:
   proxy:
     driver: bridge

@@ -17,6 +17,16 @@ services:
       - proxy
     volumes:
       - /opt/appdata/brave/config:/config:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.brave-rtr.entrypoints=https"
+      - "traefik.http.routers.brave-rtr.rule=Host(`brave.${DOMAIN}`)"
+      - "traefik.http.routers.brave-rtr.tls=true"
+      - "traefik.http.routers.brave-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.brave-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.brave-rtr.service=brave-svc"
+      - "traefik.http.services.brave-svc.loadbalancer.server.port=3000"
 networks:
   proxy:
     driver: bridge

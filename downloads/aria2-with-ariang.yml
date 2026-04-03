@@ -40,6 +40,16 @@ services:
     volumes:
       - /opt/appdata/aria2-with-ariang/download:/download:rw
       - /opt/appdata/aria2-with-ariang:/conf:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.aria2-with-ariang-rtr.entrypoints=https"
+      - "traefik.http.routers.aria2-with-ariang-rtr.rule=Host(`aria2-with-ariang.${DOMAIN}`)"
+      - "traefik.http.routers.aria2-with-ariang-rtr.tls=true"
+      - "traefik.http.routers.aria2-with-ariang-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.aria2-with-ariang-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.aria2-with-ariang-rtr.service=aria2-with-ariang-svc"
+      - "traefik.http.services.aria2-with-ariang-svc.loadbalancer.server.port=80"
 networks:
   proxy:
     driver: bridge

@@ -21,6 +21,16 @@ services:
       - /opt/appdata/soulsync/data:/app/data:rw
       - /mnt/downloads/:/app/downloads:rw
       - /mnt/library/:/app/Transfer:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.soulsync-rtr.entrypoints=https"
+      - "traefik.http.routers.soulsync-rtr.rule=Host(`soulsync.${DOMAIN}`)"
+      - "traefik.http.routers.soulsync-rtr.tls=true"
+      - "traefik.http.routers.soulsync-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.soulsync-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.soulsync-rtr.service=soulsync-svc"
+      - "traefik.http.services.soulsync-svc.loadbalancer.server.port=8008"
 networks:
   proxy:
     driver: bridge

@@ -17,6 +17,16 @@ services:
     volumes:
       - /opt/appdata/ovpn-privoxy/config:/config:rw
     privileged: true
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.ovpn-privoxy-rtr.entrypoints=https"
+      - "traefik.http.routers.ovpn-privoxy-rtr.rule=Host(`ovpn-privoxy.${DOMAIN}`)"
+      - "traefik.http.routers.ovpn-privoxy-rtr.tls=true"
+      - "traefik.http.routers.ovpn-privoxy-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.ovpn-privoxy-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.ovpn-privoxy-rtr.service=ovpn-privoxy-svc"
+      - "traefik.http.services.ovpn-privoxy-svc.loadbalancer.server.port=8080"
 networks:
   proxy:
     driver: bridge

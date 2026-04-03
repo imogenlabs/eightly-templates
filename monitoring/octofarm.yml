@@ -18,6 +18,16 @@ services:
       - /opt/appdata/octofarm/app/logs:/app/logs:rw
       - /opt/appdata/octofarm/scripts:/scripts:rw
       - /opt/appdata/octofarm/app/images:/app/images:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.octofarm-rtr.entrypoints=https"
+      - "traefik.http.routers.octofarm-rtr.rule=Host(`octofarm.${DOMAIN}`)"
+      - "traefik.http.routers.octofarm-rtr.tls=true"
+      - "traefik.http.routers.octofarm-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.octofarm-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.octofarm-rtr.service=octofarm-svc"
+      - "traefik.http.services.octofarm-svc.loadbalancer.server.port=4000"
 networks:
   proxy:
     driver: bridge

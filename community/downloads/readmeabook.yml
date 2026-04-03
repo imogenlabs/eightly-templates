@@ -21,6 +21,16 @@ services:
       - /opt/appdata/readmeabook/pgdata:/var/lib/postgresql/data:rw
       - /opt/appdata/readmeabook/redis:/var/lib/redis:rw
       - /opt/appdata/readmeabook/cache:/app/cache:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.readmeabook-rtr.entrypoints=https"
+      - "traefik.http.routers.readmeabook-rtr.rule=Host(`readmeabook.${DOMAIN}`)"
+      - "traefik.http.routers.readmeabook-rtr.tls=true"
+      - "traefik.http.routers.readmeabook-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.readmeabook-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.readmeabook-rtr.service=readmeabook-svc"
+      - "traefik.http.services.readmeabook-svc.loadbalancer.server.port=3030"
 networks:
   proxy:
     driver: bridge

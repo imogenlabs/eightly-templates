@@ -12,3 +12,19 @@ services:
       - TZ=${TZ}
     volumes:
       - ${APPFOLDER}/tianji:/config
+    networks:
+      - proxy
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.tianji-rtr.entrypoints=https"
+      - "traefik.http.routers.tianji-rtr.rule=Host(`tianji.${DOMAIN}`)"
+      - "traefik.http.routers.tianji-rtr.tls=true"
+      - "traefik.http.routers.tianji-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.tianji-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.tianji-rtr.service=tianji-svc"
+      - "traefik.http.services.tianji-svc.loadbalancer.server.port=12345"
+networks:
+  proxy:
+    driver: bridge
+    external: true

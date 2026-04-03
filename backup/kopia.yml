@@ -22,6 +22,16 @@ services:
       - /opt/appdata/kopia/source:/source:rw
       - /opt/appdata/kopia/cache:/cache:rw
       - /opt/appdata/kopia/local:/local:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.kopia-rtr.entrypoints=https"
+      - "traefik.http.routers.kopia-rtr.rule=Host(`kopia.${DOMAIN}`)"
+      - "traefik.http.routers.kopia-rtr.tls=true"
+      - "traefik.http.routers.kopia-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.kopia-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.kopia-rtr.service=kopia-svc"
+      - "traefik.http.services.kopia-svc.loadbalancer.server.port=51515"
 networks:
   proxy:
     driver: bridge

@@ -15,6 +15,16 @@ services:
       - proxy
     volumes:
       - /opt/appdata/trackerautologin/config/:/app/config/:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.trackerautologin-rtr.entrypoints=https"
+      - "traefik.http.routers.trackerautologin-rtr.rule=Host(`trackerautologin.${DOMAIN}`)"
+      - "traefik.http.routers.trackerautologin-rtr.tls=true"
+      - "traefik.http.routers.trackerautologin-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.trackerautologin-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.trackerautologin-rtr.service=trackerautologin-svc"
+      - "traefik.http.services.trackerautologin-svc.loadbalancer.server.port=99"
 networks:
   proxy:
     driver: bridge

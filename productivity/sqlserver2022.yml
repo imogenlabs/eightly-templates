@@ -16,6 +16,16 @@ services:
       - proxy
     volumes:
       - /opt/appdata/sqlserver2022/var/opt/mssql:/var/opt/mssql:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.sqlserver2022-rtr.entrypoints=https"
+      - "traefik.http.routers.sqlserver2022-rtr.rule=Host(`sqlserver2022.${DOMAIN}`)"
+      - "traefik.http.routers.sqlserver2022-rtr.tls=true"
+      - "traefik.http.routers.sqlserver2022-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.sqlserver2022-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.sqlserver2022-rtr.service=sqlserver2022-svc"
+      - "traefik.http.services.sqlserver2022-svc.loadbalancer.server.port=1433"
 networks:
   proxy:
     driver: bridge

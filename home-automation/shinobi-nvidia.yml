@@ -20,6 +20,16 @@ services:
       - /opt/appdata/shinobi/mysql:/var/lib/mysql:rw
       - /opt/appdata/shinobi/plugins:/home/Shinobi/plugins:rw
       - /etc/localtime:/etc/localtime:r
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.shinobi-nvidia-rtr.entrypoints=https"
+      - "traefik.http.routers.shinobi-nvidia-rtr.rule=Host(`shinobi-nvidia.${DOMAIN}`)"
+      - "traefik.http.routers.shinobi-nvidia-rtr.tls=true"
+      - "traefik.http.routers.shinobi-nvidia-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.shinobi-nvidia-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.shinobi-nvidia-rtr.service=shinobi-nvidia-svc"
+      - "traefik.http.services.shinobi-nvidia-svc.loadbalancer.server.port=8080"
 networks:
   proxy:
     driver: bridge

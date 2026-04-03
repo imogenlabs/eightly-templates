@@ -24,6 +24,16 @@ services:
       - /opt/appdata/machinaris/mnemonic.txt:/root/.chia/mnemonic.txt:ro
       - /opt/appdata/machinaris-littlelambocoin/plots1:/plots1:rw
       - /opt/appdata/machinaris-littlelambocoin/plotting:/plotting:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.machinaris-littlelambocoin-rtr.entrypoints=https"
+      - "traefik.http.routers.machinaris-littlelambocoin-rtr.rule=Host(`machinaris-littlelambocoin.${DOMAIN}`)"
+      - "traefik.http.routers.machinaris-littlelambocoin-rtr.tls=true"
+      - "traefik.http.routers.machinaris-littlelambocoin-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.machinaris-littlelambocoin-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.machinaris-littlelambocoin-rtr.service=machinaris-littlelambocoin-svc"
+      - "traefik.http.services.machinaris-littlelambocoin-svc.loadbalancer.server.port=8946"
 networks:
   proxy:
     driver: bridge

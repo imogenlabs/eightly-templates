@@ -20,6 +20,16 @@ services:
       - /opt/appdata/teddycloud/teddycloud/certs:/teddycloud/certs:rw
       - /opt/appdata/teddycloud/teddycloud/data/library:/teddycloud/data/library:rw
       - /opt/appdata/teddycloud/teddycloud/data/firmware:/teddycloud/data/firmware:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.teddycloud-rtr.entrypoints=https"
+      - "traefik.http.routers.teddycloud-rtr.rule=Host(`teddycloud.${DOMAIN}`)"
+      - "traefik.http.routers.teddycloud-rtr.tls=true"
+      - "traefik.http.routers.teddycloud-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.teddycloud-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.teddycloud-rtr.service=teddycloud-svc"
+      - "traefik.http.services.teddycloud-svc.loadbalancer.server.port=80"
 networks:
   proxy:
     driver: bridge

@@ -16,6 +16,16 @@ services:
     volumes:
       - /opt/appdata/codeproject-ai-servergpu/etc/codeproject/ai:/etc/codeproject/ai:rw
       - /opt/appdata/codeproject-ai-servergpu/app/modules:/app/modules:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.codeproject-ai-servergpu-rtr.entrypoints=https"
+      - "traefik.http.routers.codeproject-ai-servergpu-rtr.rule=Host(`codeproject-ai-servergpu.${DOMAIN}`)"
+      - "traefik.http.routers.codeproject-ai-servergpu-rtr.tls=true"
+      - "traefik.http.routers.codeproject-ai-servergpu-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.codeproject-ai-servergpu-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.codeproject-ai-servergpu-rtr.service=codeproject-ai-servergpu-svc"
+      - "traefik.http.services.codeproject-ai-servergpu-svc.loadbalancer.server.port=32168"
 networks:
   proxy:
     driver: bridge

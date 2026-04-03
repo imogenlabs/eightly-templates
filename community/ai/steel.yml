@@ -15,6 +15,16 @@ services:
       - 9223:9223/tcp
     networks:
       - proxy
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.steel-rtr.entrypoints=https"
+      - "traefik.http.routers.steel-rtr.rule=Host(`steel.${DOMAIN}`)"
+      - "traefik.http.routers.steel-rtr.tls=true"
+      - "traefik.http.routers.steel-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.steel-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.steel-rtr.service=steel-svc"
+      - "traefik.http.services.steel-svc.loadbalancer.server.port=5173"
 networks:
   proxy:
     driver: bridge

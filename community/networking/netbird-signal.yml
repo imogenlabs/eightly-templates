@@ -15,6 +15,16 @@ services:
       - proxy
     volumes:
       - /opt/appdata/netbird-signal/var/lib/netbird:/var/lib/netbird:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.netbird-signal-rtr.entrypoints=https"
+      - "traefik.http.routers.netbird-signal-rtr.rule=Host(`netbird-signal.${DOMAIN}`)"
+      - "traefik.http.routers.netbird-signal-rtr.tls=true"
+      - "traefik.http.routers.netbird-signal-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.netbird-signal-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.netbird-signal-rtr.service=netbird-signal-svc"
+      - "traefik.http.services.netbird-signal-svc.loadbalancer.server.port=80"
 networks:
   proxy:
     driver: bridge

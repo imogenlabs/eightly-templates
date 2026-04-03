@@ -35,6 +35,16 @@ services:
     volumes:
       - /opt/appdata/standalone-emoncms/var/opt/emoncms/phpfina/:/var/opt/emoncms/phpfina/:rw
       - /opt/appdata/standalone-emoncms/var/opt/emoncms/phptimeseries/:/var/opt/emoncms/phptimeseries/:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.standalone-emoncms-rtr.entrypoints=https"
+      - "traefik.http.routers.standalone-emoncms-rtr.rule=Host(`standalone-emoncms.${DOMAIN}`)"
+      - "traefik.http.routers.standalone-emoncms-rtr.tls=true"
+      - "traefik.http.routers.standalone-emoncms-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.standalone-emoncms-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.standalone-emoncms-rtr.service=standalone-emoncms-svc"
+      - "traefik.http.services.standalone-emoncms-svc.loadbalancer.server.port=80"
 networks:
   proxy:
     driver: bridge

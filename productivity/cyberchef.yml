@@ -13,6 +13,16 @@ services:
       - 8000:80/tcp
     networks:
       - proxy
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.cyberchef-rtr.entrypoints=https"
+      - "traefik.http.routers.cyberchef-rtr.rule=Host(`cyberchef.${DOMAIN}`)"
+      - "traefik.http.routers.cyberchef-rtr.tls=true"
+      - "traefik.http.routers.cyberchef-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.cyberchef-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.cyberchef-rtr.service=cyberchef-svc"
+      - "traefik.http.services.cyberchef-svc.loadbalancer.server.port=80"
 networks:
   proxy:
     driver: bridge

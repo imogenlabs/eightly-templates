@@ -13,3 +13,19 @@ services:
       - TZ=${TZ}
     volumes:
       - ${APPFOLDER}/music-service:/config
+    networks:
+      - proxy
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.music-service-rtr.entrypoints=https"
+      - "traefik.http.routers.music-service-rtr.rule=Host(`music-service.${DOMAIN}`)"
+      - "traefik.http.routers.music-service-rtr.tls=true"
+      - "traefik.http.routers.music-service-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.music-service-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.music-service-rtr.service=music-service-svc"
+      - "traefik.http.services.music-service-svc.loadbalancer.server.port=5678"
+networks:
+  proxy:
+    driver: bridge
+    external: true

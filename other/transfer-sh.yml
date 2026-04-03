@@ -18,6 +18,16 @@ services:
       - proxy
     volumes:
       - /opt/appdata/transfer-sh/tmp:/tmp:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.transfer-sh-rtr.entrypoints=https"
+      - "traefik.http.routers.transfer-sh-rtr.rule=Host(`transfer-sh.${DOMAIN}`)"
+      - "traefik.http.routers.transfer-sh-rtr.tls=true"
+      - "traefik.http.routers.transfer-sh-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.transfer-sh-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.transfer-sh-rtr.service=transfer-sh-svc"
+      - "traefik.http.services.transfer-sh-svc.loadbalancer.server.port=8080"
 networks:
   proxy:
     driver: bridge

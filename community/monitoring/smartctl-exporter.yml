@@ -14,6 +14,16 @@ services:
     networks:
       - proxy
     privileged: true
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.smartctl-exporter-rtr.entrypoints=https"
+      - "traefik.http.routers.smartctl-exporter-rtr.rule=Host(`smartctl-exporter.${DOMAIN}`)"
+      - "traefik.http.routers.smartctl-exporter-rtr.tls=true"
+      - "traefik.http.routers.smartctl-exporter-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.smartctl-exporter-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.smartctl-exporter-rtr.service=smartctl-exporter-svc"
+      - "traefik.http.services.smartctl-exporter-svc.loadbalancer.server.port=9633"
 networks:
   proxy:
     driver: bridge

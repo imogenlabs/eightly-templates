@@ -16,6 +16,16 @@ services:
     volumes:
       - /opt/appdata/e-note-ion/config.toml:/app/config.toml:rw
       - /opt/appdata/e-note-ion/content:/app/content/user:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.e-note-ion-rtr.entrypoints=https"
+      - "traefik.http.routers.e-note-ion-rtr.rule=Host(`e-note-ion.${DOMAIN}`)"
+      - "traefik.http.routers.e-note-ion-rtr.tls=true"
+      - "traefik.http.routers.e-note-ion-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.e-note-ion-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.e-note-ion-rtr.service=e-note-ion-svc"
+      - "traefik.http.services.e-note-ion-svc.loadbalancer.server.port=8080"
 networks:
   proxy:
     driver: bridge

@@ -14,6 +14,16 @@ services:
       - 3298:3333/tcp
     networks:
       - proxy
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.taskcafe-rtr.entrypoints=https"
+      - "traefik.http.routers.taskcafe-rtr.rule=Host(`taskcafe.${DOMAIN}`)"
+      - "traefik.http.routers.taskcafe-rtr.tls=true"
+      - "traefik.http.routers.taskcafe-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.taskcafe-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.taskcafe-rtr.service=taskcafe-svc"
+      - "traefik.http.services.taskcafe-svc.loadbalancer.server.port=3333"
 networks:
   proxy:
     driver: bridge

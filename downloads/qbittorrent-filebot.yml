@@ -24,6 +24,16 @@ services:
       - /opt/appdata/qbittorrent-filebot/media:/media:rw
       - /opt/appdata/qbittorrent-filebot/downloads:/downloads:rw
       - /opt/appdata/qbittorrent-filebot/data:/data:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.qbittorrent-filebot-rtr.entrypoints=https"
+      - "traefik.http.routers.qbittorrent-filebot-rtr.rule=Host(`qbittorrent-filebot.${DOMAIN}`)"
+      - "traefik.http.routers.qbittorrent-filebot-rtr.tls=true"
+      - "traefik.http.routers.qbittorrent-filebot-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.qbittorrent-filebot-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.qbittorrent-filebot-rtr.service=qbittorrent-filebot-svc"
+      - "traefik.http.services.qbittorrent-filebot-svc.loadbalancer.server.port=8080"
 networks:
   proxy:
     driver: bridge

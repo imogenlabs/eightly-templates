@@ -22,6 +22,16 @@ services:
     volumes:
       - /opt/appdata/code-server:/config:rw
       - /opt/appdata/binhex-code-server/data:/data:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.binhex-code-server-rtr.entrypoints=https"
+      - "traefik.http.routers.binhex-code-server-rtr.rule=Host(`binhex-code-server.${DOMAIN}`)"
+      - "traefik.http.routers.binhex-code-server-rtr.tls=true"
+      - "traefik.http.routers.binhex-code-server-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.binhex-code-server-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.binhex-code-server-rtr.service=binhex-code-server-svc"
+      - "traefik.http.services.binhex-code-server-svc.loadbalancer.server.port=8500"
 networks:
   proxy:
     driver: bridge

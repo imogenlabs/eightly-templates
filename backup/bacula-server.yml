@@ -26,6 +26,16 @@ services:
       - /opt/appdata/bacula-server/log/bacula:/opt/bacula/log:rw
       - /opt/appdata/bacula-server/log/apache2:/var/log/apache2:rw
       - /opt/appdata/bacula-server/bacularis:/etc/bacularis:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.bacula-server-rtr.entrypoints=https"
+      - "traefik.http.routers.bacula-server-rtr.rule=Host(`bacula-server.${DOMAIN}`)"
+      - "traefik.http.routers.bacula-server-rtr.tls=true"
+      - "traefik.http.routers.bacula-server-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.bacula-server-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.bacula-server-rtr.service=bacula-server-svc"
+      - "traefik.http.services.bacula-server-svc.loadbalancer.server.port=9103"
 networks:
   proxy:
     driver: bridge

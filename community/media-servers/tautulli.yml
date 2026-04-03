@@ -15,6 +15,16 @@ services:
       - proxy
     volumes:
       - /mnt/cache/appdata/tautulli:/config:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.tautulli-rtr.entrypoints=https"
+      - "traefik.http.routers.tautulli-rtr.rule=Host(`tautulli.${DOMAIN}`)"
+      - "traefik.http.routers.tautulli-rtr.tls=true"
+      - "traefik.http.routers.tautulli-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.tautulli-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.tautulli-rtr.service=tautulli-svc"
+      - "traefik.http.services.tautulli-svc.loadbalancer.server.port=8181"
 networks:
   proxy:
     driver: bridge

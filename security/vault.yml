@@ -16,6 +16,16 @@ services:
     volumes:
       - /opt/appdata/vault/data/:/vault/file/:rw
       - /opt/appdata/vault/config.hcl:/vault/config/config.hcl:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.vault-rtr.entrypoints=https"
+      - "traefik.http.routers.vault-rtr.rule=Host(`vault.${DOMAIN}`)"
+      - "traefik.http.routers.vault-rtr.tls=true"
+      - "traefik.http.routers.vault-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.vault-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.vault-rtr.service=vault-svc"
+      - "traefik.http.services.vault-svc.loadbalancer.server.port=8200"
 networks:
   proxy:
     driver: bridge

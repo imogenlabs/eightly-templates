@@ -17,6 +17,16 @@ services:
       - proxy
     volumes:
       - /opt/appdata/kali-linux/config:/config:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.kali-linux-rtr.entrypoints=https"
+      - "traefik.http.routers.kali-linux-rtr.rule=Host(`kali-linux.${DOMAIN}`)"
+      - "traefik.http.routers.kali-linux-rtr.tls=true"
+      - "traefik.http.routers.kali-linux-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.kali-linux-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.kali-linux-rtr.service=kali-linux-svc"
+      - "traefik.http.services.kali-linux-svc.loadbalancer.server.port=3000"
 networks:
   proxy:
     driver: bridge

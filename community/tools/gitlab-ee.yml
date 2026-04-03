@@ -19,6 +19,16 @@ services:
       - /opt/appdata/gitlab-ee/data:/var/opt/gitlab:rw
     networks:
       - proxy
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.gitlab-ee-rtr.entrypoints=https"
+      - "traefik.http.routers.gitlab-ee-rtr.rule=Host(`gitlab-ee.${DOMAIN}`)"
+      - "traefik.http.routers.gitlab-ee-rtr.tls=true"
+      - "traefik.http.routers.gitlab-ee-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.gitlab-ee-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.gitlab-ee-rtr.service=gitlab-ee-svc"
+      - "traefik.http.services.gitlab-ee-svc.loadbalancer.server.port=443"
 networks:
   proxy:
     driver: bridge

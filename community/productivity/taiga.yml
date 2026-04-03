@@ -12,3 +12,19 @@ services:
       - TZ=${TZ}
     volumes:
       - ${APPFOLDER}/taiga:/config
+    networks:
+      - proxy
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.taiga-rtr.entrypoints=https"
+      - "traefik.http.routers.taiga-rtr.rule=Host(`taiga.${DOMAIN}`)"
+      - "traefik.http.routers.taiga-rtr.tls=true"
+      - "traefik.http.routers.taiga-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.taiga-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.taiga-rtr.service=taiga-svc"
+      - "traefik.http.services.taiga-svc.loadbalancer.server.port=80"
+networks:
+  proxy:
+    driver: bridge
+    external: true

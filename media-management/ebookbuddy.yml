@@ -16,6 +16,16 @@ services:
     volumes:
       - /opt/appdata/ebookbuddy:/ebookbuddy/config:rw
       - /opt/appdata/ebookbuddy/etc/localtime:/etc/localtime:ro
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.ebookbuddy-rtr.entrypoints=https"
+      - "traefik.http.routers.ebookbuddy-rtr.rule=Host(`ebookbuddy.${DOMAIN}`)"
+      - "traefik.http.routers.ebookbuddy-rtr.tls=true"
+      - "traefik.http.routers.ebookbuddy-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.ebookbuddy-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.ebookbuddy-rtr.service=ebookbuddy-svc"
+      - "traefik.http.services.ebookbuddy-svc.loadbalancer.server.port=5000"
 networks:
   proxy:
     driver: bridge

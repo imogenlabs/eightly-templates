@@ -15,6 +15,16 @@ services:
       - 7302:80/tcp
     networks:
       - proxy
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.develancacheui-frontend-rtr.entrypoints=https"
+      - "traefik.http.routers.develancacheui-frontend-rtr.rule=Host(`develancacheui-frontend.${DOMAIN}`)"
+      - "traefik.http.routers.develancacheui-frontend-rtr.tls=true"
+      - "traefik.http.routers.develancacheui-frontend-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.develancacheui-frontend-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.develancacheui-frontend-rtr.service=develancacheui-frontend-svc"
+      - "traefik.http.services.develancacheui-frontend-svc.loadbalancer.server.port=80"
 networks:
   proxy:
     driver: bridge

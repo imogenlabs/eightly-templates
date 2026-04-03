@@ -20,6 +20,16 @@ services:
       - proxy
     volumes:
       - /opt/appdata/Blinko:/app/.blinko:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.blinko-rtr.entrypoints=https"
+      - "traefik.http.routers.blinko-rtr.rule=Host(`blinko.${DOMAIN}`)"
+      - "traefik.http.routers.blinko-rtr.tls=true"
+      - "traefik.http.routers.blinko-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.blinko-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.blinko-rtr.service=blinko-svc"
+      - "traefik.http.services.blinko-svc.loadbalancer.server.port=1111"
 networks:
   proxy:
     driver: bridge

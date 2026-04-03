@@ -17,6 +17,16 @@ services:
     volumes:
       - /opt/appdata/go-auto-yt/downloads:/app/downloads:rw
       - /opt/appdata/go-auto-yt/config:/app/config:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.go-auto-yt-rtr.entrypoints=https"
+      - "traefik.http.routers.go-auto-yt-rtr.rule=Host(`go-auto-yt.${DOMAIN}`)"
+      - "traefik.http.routers.go-auto-yt-rtr.tls=true"
+      - "traefik.http.routers.go-auto-yt-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.go-auto-yt-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.go-auto-yt-rtr.service=go-auto-yt-svc"
+      - "traefik.http.services.go-auto-yt-svc.loadbalancer.server.port=8080"
 networks:
   proxy:
     driver: bridge

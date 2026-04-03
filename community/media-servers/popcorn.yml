@@ -16,6 +16,16 @@ services:
       - proxy
     volumes:
       - /opt/appdata/popcorn:/data:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.popcorn-rtr.entrypoints=https"
+      - "traefik.http.routers.popcorn-rtr.rule=Host(`popcorn.${DOMAIN}`)"
+      - "traefik.http.routers.popcorn-rtr.tls=true"
+      - "traefik.http.routers.popcorn-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.popcorn-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.popcorn-rtr.service=popcorn-svc"
+      - "traefik.http.services.popcorn-svc.loadbalancer.server.port=5000"
 networks:
   proxy:
     driver: bridge

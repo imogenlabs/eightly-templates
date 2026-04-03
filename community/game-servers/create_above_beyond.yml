@@ -17,6 +17,16 @@ services:
       - proxy
     volumes:
       - /opt/appdata/create-above-beyond/:/data:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.create-above-beyond-rtr.entrypoints=https"
+      - "traefik.http.routers.create-above-beyond-rtr.rule=Host(`create-above-beyond.${DOMAIN}`)"
+      - "traefik.http.routers.create-above-beyond-rtr.tls=true"
+      - "traefik.http.routers.create-above-beyond-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.create-above-beyond-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.create-above-beyond-rtr.service=create-above-beyond-svc"
+      - "traefik.http.services.create-above-beyond-svc.loadbalancer.server.port=25565"
 networks:
   proxy:
     driver: bridge

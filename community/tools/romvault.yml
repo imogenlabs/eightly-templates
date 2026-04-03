@@ -29,6 +29,16 @@ services:
       - /opt/appdata/ROMVault/RomRoot:/config/RomRoot:rw,slave
       - /opt/appdata/ROMVault/ToSort:/config/ToSort:rw
       - /opt/appdata/ROMVault:/config:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.romvault-rtr.entrypoints=https"
+      - "traefik.http.routers.romvault-rtr.rule=Host(`romvault.${DOMAIN}`)"
+      - "traefik.http.routers.romvault-rtr.tls=true"
+      - "traefik.http.routers.romvault-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.romvault-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.romvault-rtr.service=romvault-svc"
+      - "traefik.http.services.romvault-svc.loadbalancer.server.port=5800"
 networks:
   proxy:
     driver: bridge

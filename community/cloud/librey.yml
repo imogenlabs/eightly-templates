@@ -43,6 +43,16 @@ services:
     volumes:
       - /opt/appdata/librey/nginx:/var/log/nginx:rw
       - /opt/appdata/librey/php:/var/log/php83:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.librey-rtr.entrypoints=https"
+      - "traefik.http.routers.librey-rtr.rule=Host(`librey.${DOMAIN}`)"
+      - "traefik.http.routers.librey-rtr.tls=true"
+      - "traefik.http.routers.librey-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.librey-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.librey-rtr.service=librey-svc"
+      - "traefik.http.services.librey-svc.loadbalancer.server.port=8080"
 networks:
   proxy:
     driver: bridge

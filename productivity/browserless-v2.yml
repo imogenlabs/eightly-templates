@@ -13,6 +13,16 @@ services:
       - 3000:3000/tcp
     networks:
       - proxy
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.browserless-v2-rtr.entrypoints=https"
+      - "traefik.http.routers.browserless-v2-rtr.rule=Host(`browserless-v2.${DOMAIN}`)"
+      - "traefik.http.routers.browserless-v2-rtr.tls=true"
+      - "traefik.http.routers.browserless-v2-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.browserless-v2-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.browserless-v2-rtr.service=browserless-v2-svc"
+      - "traefik.http.services.browserless-v2-svc.loadbalancer.server.port=3000"
 networks:
   proxy:
     driver: bridge

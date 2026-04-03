@@ -23,6 +23,16 @@ services:
     volumes:
       - /opt/appdata/tartube/storage:/storage:rw
       - /opt/appdata/tartube/config:/config:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.tartube-rtr.entrypoints=https"
+      - "traefik.http.routers.tartube-rtr.rule=Host(`tartube.${DOMAIN}`)"
+      - "traefik.http.routers.tartube-rtr.tls=true"
+      - "traefik.http.routers.tartube-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.tartube-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.tartube-rtr.service=tartube-svc"
+      - "traefik.http.services.tartube-svc.loadbalancer.server.port=5800"
 networks:
   proxy:
     driver: bridge

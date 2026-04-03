@@ -19,6 +19,16 @@ services:
       - proxy
     volumes:
       - /opt/appdata/typecho/data:/data:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.typecho-rtr.entrypoints=https"
+      - "traefik.http.routers.typecho-rtr.rule=Host(`typecho.${DOMAIN}`)"
+      - "traefik.http.routers.typecho-rtr.tls=true"
+      - "traefik.http.routers.typecho-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.typecho-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.typecho-rtr.service=typecho-svc"
+      - "traefik.http.services.typecho-svc.loadbalancer.server.port=80"
 networks:
   proxy:
     driver: bridge

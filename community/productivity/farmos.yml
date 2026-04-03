@@ -15,6 +15,16 @@ services:
       - proxy
     volumes:
       - /opt/appdata/farmos:/var/www/html/sites:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.farmos-rtr.entrypoints=https"
+      - "traefik.http.routers.farmos-rtr.rule=Host(`farmos.${DOMAIN}`)"
+      - "traefik.http.routers.farmos-rtr.tls=true"
+      - "traefik.http.routers.farmos-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.farmos-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.farmos-rtr.service=farmos-svc"
+      - "traefik.http.services.farmos-svc.loadbalancer.server.port=80"
 networks:
   proxy:
     driver: bridge

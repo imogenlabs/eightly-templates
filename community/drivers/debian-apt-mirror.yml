@@ -17,6 +17,16 @@ services:
     volumes:
       - /opt/appdata/debian-apt-mirror/debian-mirror/data:/debian-mirror/data:rw
       - /opt/appdata/debian-apt-mirror/debian-mirror/config:/debian-mirror/config:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.debian-apt-mirror-rtr.entrypoints=https"
+      - "traefik.http.routers.debian-apt-mirror-rtr.rule=Host(`debian-apt-mirror.${DOMAIN}`)"
+      - "traefik.http.routers.debian-apt-mirror-rtr.tls=true"
+      - "traefik.http.routers.debian-apt-mirror-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.debian-apt-mirror-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.debian-apt-mirror-rtr.service=debian-apt-mirror-svc"
+      - "traefik.http.services.debian-apt-mirror-svc.loadbalancer.server.port=980"
 networks:
   proxy:
     driver: bridge

@@ -18,6 +18,16 @@ services:
       - /opt/appdata/fr24feed-piaware/etc/piaware.conf:/etc/piaware.conf:rw
       - /opt/appdata/fr24feed-piaware/usr/lib/fr24/public_html/config.js:/usr/lib/fr24/public_html/config.js:rw
       - /opt/appdata/fr24feed-piaware/etc/fr24feed.ini:/etc/fr24feed.ini:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.fr24feed-piaware-rtr.entrypoints=https"
+      - "traefik.http.routers.fr24feed-piaware-rtr.rule=Host(`fr24feed-piaware.${DOMAIN}`)"
+      - "traefik.http.routers.fr24feed-piaware-rtr.tls=true"
+      - "traefik.http.routers.fr24feed-piaware-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.fr24feed-piaware-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.fr24feed-piaware-rtr.service=fr24feed-piaware-svc"
+      - "traefik.http.services.fr24feed-piaware-svc.loadbalancer.server.port=8080"
 networks:
   proxy:
     driver: bridge

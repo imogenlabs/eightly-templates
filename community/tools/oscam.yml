@@ -16,6 +16,16 @@ services:
       - proxy
     volumes:
       - /opt/appdata/oscam/config:/config:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.oscam-rtr.entrypoints=https"
+      - "traefik.http.routers.oscam-rtr.rule=Host(`oscam.${DOMAIN}`)"
+      - "traefik.http.routers.oscam-rtr.tls=true"
+      - "traefik.http.routers.oscam-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.oscam-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.oscam-rtr.service=oscam-svc"
+      - "traefik.http.services.oscam-svc.loadbalancer.server.port=8888"
 networks:
   proxy:
     driver: bridge

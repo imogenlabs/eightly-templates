@@ -17,6 +17,16 @@ services:
       - /opt/appdata/cronicle/data:/opt/cronicle/data:rw
       - /opt/appdata/cronicle/logs:/opt/cronicle/logs:rw
       - /opt/appdata/cronicle/plugins:/opt/cronicle/plugins:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.cronicle-rtr.entrypoints=https"
+      - "traefik.http.routers.cronicle-rtr.rule=Host(`cronicle.${DOMAIN}`)"
+      - "traefik.http.routers.cronicle-rtr.tls=true"
+      - "traefik.http.routers.cronicle-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.cronicle-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.cronicle-rtr.service=cronicle-svc"
+      - "traefik.http.services.cronicle-svc.loadbalancer.server.port=3012"
 networks:
   proxy:
     driver: bridge

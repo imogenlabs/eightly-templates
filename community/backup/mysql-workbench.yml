@@ -17,6 +17,16 @@ services:
       - proxy
     volumes:
       - /opt/appdata/mysql-workbench/config:/config:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.mysql-workbench-rtr.entrypoints=https"
+      - "traefik.http.routers.mysql-workbench-rtr.rule=Host(`mysql-workbench.${DOMAIN}`)"
+      - "traefik.http.routers.mysql-workbench-rtr.tls=true"
+      - "traefik.http.routers.mysql-workbench-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.mysql-workbench-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.mysql-workbench-rtr.service=mysql-workbench-svc"
+      - "traefik.http.services.mysql-workbench-svc.loadbalancer.server.port=3000"
 networks:
   proxy:
     driver: bridge

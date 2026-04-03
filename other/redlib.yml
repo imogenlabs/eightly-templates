@@ -13,6 +13,16 @@ services:
       - 8080:8080/tcp
     networks:
       - proxy
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.redlib-rtr.entrypoints=https"
+      - "traefik.http.routers.redlib-rtr.rule=Host(`redlib.${DOMAIN}`)"
+      - "traefik.http.routers.redlib-rtr.tls=true"
+      - "traefik.http.routers.redlib-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.redlib-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.redlib-rtr.service=redlib-svc"
+      - "traefik.http.services.redlib-svc.loadbalancer.server.port=8080"
 networks:
   proxy:
     driver: bridge

@@ -12,3 +12,19 @@ services:
       - TZ=${TZ}
     volumes:
       - ${APPFOLDER}/oneuptime:/config
+    networks:
+      - proxy
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.oneuptime-rtr.entrypoints=https"
+      - "traefik.http.routers.oneuptime-rtr.rule=Host(`oneuptime.${DOMAIN}`)"
+      - "traefik.http.routers.oneuptime-rtr.tls=true"
+      - "traefik.http.routers.oneuptime-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.oneuptime-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.oneuptime-rtr.service=oneuptime-svc"
+      - "traefik.http.services.oneuptime-svc.loadbalancer.server.port=5432"
+networks:
+  proxy:
+    driver: bridge
+    external: true

@@ -25,6 +25,16 @@ services:
       - /opt/appdata/pihole-dot-doh/pihole/:/etc/pihole/:rw,slave
       - /opt/appdata/pihole-dot-doh/dnsmasq.d/:/etc/dnsmasq.d/:rw,slave
       - /opt/appdata/pihole-dot-doh/config/:/config:rw,slave
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.pihole-dot-doh-rtr.entrypoints=https"
+      - "traefik.http.routers.pihole-dot-doh-rtr.rule=Host(`pihole-dot-doh.${DOMAIN}`)"
+      - "traefik.http.routers.pihole-dot-doh-rtr.tls=true"
+      - "traefik.http.routers.pihole-dot-doh-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.pihole-dot-doh-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.pihole-dot-doh-rtr.service=pihole-dot-doh-svc"
+      - "traefik.http.services.pihole-dot-doh-svc.loadbalancer.server.port=53"
 networks:
   proxy:
     driver: bridge

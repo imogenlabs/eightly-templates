@@ -19,6 +19,16 @@ services:
     volumes:
       - /opt/appdata/ghorg/data:/data:rw
       - /opt/appdata/ghorg/config:/config:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.ghorg-rtr.entrypoints=https"
+      - "traefik.http.routers.ghorg-rtr.rule=Host(`ghorg.${DOMAIN}`)"
+      - "traefik.http.routers.ghorg-rtr.tls=true"
+      - "traefik.http.routers.ghorg-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.ghorg-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.ghorg-rtr.service=ghorg-svc"
+      - "traefik.http.services.ghorg-svc.loadbalancer.server.port=8080"
 networks:
   proxy:
     driver: bridge

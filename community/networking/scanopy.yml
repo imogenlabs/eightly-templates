@@ -13,3 +13,19 @@ services:
       - TZ=${TZ}
     volumes:
       - ${APPFOLDER}/scanopy:/config
+    networks:
+      - proxy
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.scanopy-rtr.entrypoints=https"
+      - "traefik.http.routers.scanopy-rtr.rule=Host(`scanopy.${DOMAIN}`)"
+      - "traefik.http.routers.scanopy-rtr.tls=true"
+      - "traefik.http.routers.scanopy-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.scanopy-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.scanopy-rtr.service=scanopy-svc"
+      - "traefik.http.services.scanopy-svc.loadbalancer.server.port=60072"
+networks:
+  proxy:
+    driver: bridge
+    external: true

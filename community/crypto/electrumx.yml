@@ -24,6 +24,16 @@ services:
       - proxy
     volumes:
       - /mnt/bitcoin/electrumx/:/data:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.electrumx-rtr.entrypoints=https"
+      - "traefik.http.routers.electrumx-rtr.rule=Host(`electrumx.${DOMAIN}`)"
+      - "traefik.http.routers.electrumx-rtr.tls=true"
+      - "traefik.http.routers.electrumx-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.electrumx-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.electrumx-rtr.service=electrumx-svc"
+      - "traefik.http.services.electrumx-svc.loadbalancer.server.port=50001"
 networks:
   proxy:
     driver: bridge

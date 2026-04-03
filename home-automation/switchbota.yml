@@ -13,6 +13,16 @@ services:
       - 8080:80/tcp
     networks:
       - proxy
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.switchbota-rtr.entrypoints=https"
+      - "traefik.http.routers.switchbota-rtr.rule=Host(`switchbota.${DOMAIN}`)"
+      - "traefik.http.routers.switchbota-rtr.tls=true"
+      - "traefik.http.routers.switchbota-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.switchbota-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.switchbota-rtr.service=switchbota-svc"
+      - "traefik.http.services.switchbota-svc.loadbalancer.server.port=80"
 networks:
   proxy:
     driver: bridge

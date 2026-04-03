@@ -15,6 +15,16 @@ services:
       - 8080:8080/tcp
     networks:
       - proxy
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.salt-rim-rtr.entrypoints=https"
+      - "traefik.http.routers.salt-rim-rtr.rule=Host(`salt-rim.${DOMAIN}`)"
+      - "traefik.http.routers.salt-rim-rtr.tls=true"
+      - "traefik.http.routers.salt-rim-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.salt-rim-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.salt-rim-rtr.service=salt-rim-svc"
+      - "traefik.http.services.salt-rim-svc.loadbalancer.server.port=8080"
 networks:
   proxy:
     driver: bridge

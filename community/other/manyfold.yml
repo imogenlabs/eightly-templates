@@ -17,6 +17,16 @@ services:
     volumes:
       - /opt/appdata/manyfold/config:/config:rw
       - /opt/appdata/manyfold/libraries:/libraries:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.manyfold-rtr.entrypoints=https"
+      - "traefik.http.routers.manyfold-rtr.rule=Host(`manyfold.${DOMAIN}`)"
+      - "traefik.http.routers.manyfold-rtr.tls=true"
+      - "traefik.http.routers.manyfold-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.manyfold-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.manyfold-rtr.service=manyfold-svc"
+      - "traefik.http.services.manyfold-svc.loadbalancer.server.port=3214"
 networks:
   proxy:
     driver: bridge

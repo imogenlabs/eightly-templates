@@ -16,6 +16,16 @@ services:
       - proxy
     volumes:
       - /opt/appdata/wtwp:/app/data:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.wtwp-rtr.entrypoints=https"
+      - "traefik.http.routers.wtwp-rtr.rule=Host(`wtwp.${DOMAIN}`)"
+      - "traefik.http.routers.wtwp-rtr.tls=true"
+      - "traefik.http.routers.wtwp-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.wtwp-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.wtwp-rtr.service=wtwp-svc"
+      - "traefik.http.services.wtwp-svc.loadbalancer.server.port=3000"
 networks:
   proxy:
     driver: bridge

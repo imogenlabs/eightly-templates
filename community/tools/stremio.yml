@@ -17,6 +17,16 @@ services:
       - proxy
     volumes:
       - /opt/appdata/stremio:/root/.stremio-server:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.stremio-rtr.entrypoints=https"
+      - "traefik.http.routers.stremio-rtr.rule=Host(`stremio.${DOMAIN}`)"
+      - "traefik.http.routers.stremio-rtr.tls=true"
+      - "traefik.http.routers.stremio-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.stremio-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.stremio-rtr.service=stremio-svc"
+      - "traefik.http.services.stremio-svc.loadbalancer.server.port=8080"
 networks:
   proxy:
     driver: bridge

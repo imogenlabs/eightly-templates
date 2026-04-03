@@ -18,6 +18,16 @@ services:
     volumes:
       - /opt/appdata/blynk-server/data:/data:rw
       - /opt/appdata/blynk-server/config:/config:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.blynk-server-rtr.entrypoints=https"
+      - "traefik.http.routers.blynk-server-rtr.rule=Host(`blynk-server.${DOMAIN}`)"
+      - "traefik.http.routers.blynk-server-rtr.tls=true"
+      - "traefik.http.routers.blynk-server-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.blynk-server-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.blynk-server-rtr.service=blynk-server-svc"
+      - "traefik.http.services.blynk-server-svc.loadbalancer.server.port=8080"
 networks:
   proxy:
     driver: bridge

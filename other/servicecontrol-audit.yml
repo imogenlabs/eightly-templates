@@ -17,6 +17,16 @@ services:
       - proxy
     volumes:
       - /mnt/cache/appdata/ParticularPlatform/:/usr/share/ParticularSoftware/:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.servicecontrol-audit-rtr.entrypoints=https"
+      - "traefik.http.routers.servicecontrol-audit-rtr.rule=Host(`servicecontrol-audit.${DOMAIN}`)"
+      - "traefik.http.routers.servicecontrol-audit-rtr.tls=true"
+      - "traefik.http.routers.servicecontrol-audit-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.servicecontrol-audit-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.servicecontrol-audit-rtr.service=servicecontrol-audit-svc"
+      - "traefik.http.services.servicecontrol-audit-svc.loadbalancer.server.port=44444"
 networks:
   proxy:
     driver: bridge

@@ -15,6 +15,16 @@ services:
       - proxy
     volumes:
       - /opt/appdata/plex-wrapped:/app/config:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.wrapperr-rtr.entrypoints=https"
+      - "traefik.http.routers.wrapperr-rtr.rule=Host(`wrapperr.${DOMAIN}`)"
+      - "traefik.http.routers.wrapperr-rtr.tls=true"
+      - "traefik.http.routers.wrapperr-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.wrapperr-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.wrapperr-rtr.service=wrapperr-svc"
+      - "traefik.http.services.wrapperr-svc.loadbalancer.server.port=8282"
 networks:
   proxy:
     driver: bridge

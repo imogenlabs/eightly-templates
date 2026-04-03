@@ -39,6 +39,16 @@ services:
     volumes:
       - /opt/appdata/tixati:/config:rw
       - /opt/appdata/tixati/output:/output:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.tixati-rtr.entrypoints=https"
+      - "traefik.http.routers.tixati-rtr.rule=Host(`tixati.${DOMAIN}`)"
+      - "traefik.http.routers.tixati-rtr.tls=true"
+      - "traefik.http.routers.tixati-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.tixati-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.tixati-rtr.service=tixati-svc"
+      - "traefik.http.services.tixati-svc.loadbalancer.server.port=5800"
 networks:
   proxy:
     driver: bridge

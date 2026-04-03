@@ -17,6 +17,16 @@ services:
     volumes:
       - /opt/appdata/headscale/data:/var/lib/headscale:rw
       - /opt/appdata/headscale/etc/headscale:/etc/headscale:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.headscale-rtr.entrypoints=https"
+      - "traefik.http.routers.headscale-rtr.rule=Host(`headscale.${DOMAIN}`)"
+      - "traefik.http.routers.headscale-rtr.tls=true"
+      - "traefik.http.routers.headscale-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.headscale-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.headscale-rtr.service=headscale-svc"
+      - "traefik.http.services.headscale-svc.loadbalancer.server.port=8085"
 networks:
   proxy:
     driver: bridge

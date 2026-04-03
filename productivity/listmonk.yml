@@ -17,6 +17,16 @@ services:
       - proxy
     volumes:
       - /opt/appdata/listmonk/uploads:/listmonk/uploads:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.listmonk-rtr.entrypoints=https"
+      - "traefik.http.routers.listmonk-rtr.rule=Host(`listmonk.${DOMAIN}`)"
+      - "traefik.http.routers.listmonk-rtr.tls=true"
+      - "traefik.http.routers.listmonk-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.listmonk-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.listmonk-rtr.service=listmonk-svc"
+      - "traefik.http.services.listmonk-svc.loadbalancer.server.port=9000"
 networks:
   proxy:
     driver: bridge

@@ -15,6 +15,16 @@ services:
       - proxy
     volumes:
       - /opt/appdata/opodsync/config:/var/www/server/data:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.opodsync-rtr.entrypoints=https"
+      - "traefik.http.routers.opodsync-rtr.rule=Host(`opodsync.${DOMAIN}`)"
+      - "traefik.http.routers.opodsync-rtr.tls=true"
+      - "traefik.http.routers.opodsync-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.opodsync-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.opodsync-rtr.service=opodsync-svc"
+      - "traefik.http.services.opodsync-svc.loadbalancer.server.port=8080"
 networks:
   proxy:
     driver: bridge

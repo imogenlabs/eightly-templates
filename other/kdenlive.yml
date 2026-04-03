@@ -17,6 +17,16 @@ services:
       - proxy
     volumes:
       - /opt/appdata/kdenlive/config:/config:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.kdenlive-rtr.entrypoints=https"
+      - "traefik.http.routers.kdenlive-rtr.rule=Host(`kdenlive.${DOMAIN}`)"
+      - "traefik.http.routers.kdenlive-rtr.tls=true"
+      - "traefik.http.routers.kdenlive-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.kdenlive-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.kdenlive-rtr.service=kdenlive-svc"
+      - "traefik.http.services.kdenlive-svc.loadbalancer.server.port=3000"
 networks:
   proxy:
     driver: bridge

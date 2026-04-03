@@ -15,6 +15,16 @@ services:
       - proxy
     volumes:
       - /opt/appdata/media-roller/download:/download:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.media-roller-rtr.entrypoints=https"
+      - "traefik.http.routers.media-roller-rtr.rule=Host(`media-roller.${DOMAIN}`)"
+      - "traefik.http.routers.media-roller-rtr.tls=true"
+      - "traefik.http.routers.media-roller-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.media-roller-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.media-roller-rtr.service=media-roller-svc"
+      - "traefik.http.services.media-roller-svc.loadbalancer.server.port=3000"
 networks:
   proxy:
     driver: bridge

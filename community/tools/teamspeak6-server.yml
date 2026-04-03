@@ -21,6 +21,16 @@ services:
       - proxy
     volumes:
       - /opt/appdata/teamspeak6-server:/var/tsserver:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.teamspeak6-server-rtr.entrypoints=https"
+      - "traefik.http.routers.teamspeak6-server-rtr.rule=Host(`teamspeak6-server.${DOMAIN}`)"
+      - "traefik.http.routers.teamspeak6-server-rtr.tls=true"
+      - "traefik.http.routers.teamspeak6-server-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.teamspeak6-server-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.teamspeak6-server-rtr.service=teamspeak6-server-svc"
+      - "traefik.http.services.teamspeak6-server-svc.loadbalancer.server.port=9987"
 networks:
   proxy:
     driver: bridge

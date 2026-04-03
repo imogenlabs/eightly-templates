@@ -17,6 +17,16 @@ services:
       - proxy
     volumes:
       - /opt/appdata/multitheftauto/serverdata/serverfiles:/serverdata/serverfiles:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.multitheftauto-rtr.entrypoints=https"
+      - "traefik.http.routers.multitheftauto-rtr.rule=Host(`multitheftauto.${DOMAIN}`)"
+      - "traefik.http.routers.multitheftauto-rtr.tls=true"
+      - "traefik.http.routers.multitheftauto-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.multitheftauto-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.multitheftauto-rtr.service=multitheftauto-svc"
+      - "traefik.http.services.multitheftauto-svc.loadbalancer.server.port=22003"
 networks:
   proxy:
     driver: bridge

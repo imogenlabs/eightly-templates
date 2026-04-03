@@ -15,6 +15,16 @@ services:
       - proxy
     volumes:
       - /opt/appdata/mww/data:/data:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.microwakeword-trainer-nvidia-rtr.entrypoints=https"
+      - "traefik.http.routers.microwakeword-trainer-nvidia-rtr.rule=Host(`microwakeword-trainer-nvidia.${DOMAIN}`)"
+      - "traefik.http.routers.microwakeword-trainer-nvidia-rtr.tls=true"
+      - "traefik.http.routers.microwakeword-trainer-nvidia-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.microwakeword-trainer-nvidia-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.microwakeword-trainer-nvidia-rtr.service=microwakeword-trainer-nvidia-svc"
+      - "traefik.http.services.microwakeword-trainer-nvidia-svc.loadbalancer.server.port=8888"
 networks:
   proxy:
     driver: bridge

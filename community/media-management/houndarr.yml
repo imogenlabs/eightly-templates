@@ -17,6 +17,16 @@ services:
       - proxy
     volumes:
       - /opt/appdata/houndarr:/data:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.houndarr-rtr.entrypoints=https"
+      - "traefik.http.routers.houndarr-rtr.rule=Host(`houndarr.${DOMAIN}`)"
+      - "traefik.http.routers.houndarr-rtr.tls=true"
+      - "traefik.http.routers.houndarr-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.houndarr-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.houndarr-rtr.service=houndarr-svc"
+      - "traefik.http.services.houndarr-svc.loadbalancer.server.port=8877"
 networks:
   proxy:
     driver: bridge

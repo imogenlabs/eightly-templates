@@ -17,6 +17,16 @@ services:
     volumes:
       - /opt/appdata/aura/:/config:rw
       - /opt/appdata/aura/data/media:/data/media:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.aura-rtr.entrypoints=https"
+      - "traefik.http.routers.aura-rtr.rule=Host(`aura.${DOMAIN}`)"
+      - "traefik.http.routers.aura-rtr.tls=true"
+      - "traefik.http.routers.aura-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.aura-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.aura-rtr.service=aura-svc"
+      - "traefik.http.services.aura-svc.loadbalancer.server.port=3000"
 networks:
   proxy:
     driver: bridge

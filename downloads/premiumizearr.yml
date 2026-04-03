@@ -23,6 +23,16 @@ services:
       - /opt/appdata/premiumizearr/unzip:/unzip:rw
       - /opt/appdata/premiumizearr/downloads:/downloads:rw
       - /opt/appdata/premiumizearr/transfers:/transfers:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.premiumizearr-rtr.entrypoints=https"
+      - "traefik.http.routers.premiumizearr-rtr.rule=Host(`premiumizearr.${DOMAIN}`)"
+      - "traefik.http.routers.premiumizearr-rtr.tls=true"
+      - "traefik.http.routers.premiumizearr-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.premiumizearr-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.premiumizearr-rtr.service=premiumizearr-svc"
+      - "traefik.http.services.premiumizearr-svc.loadbalancer.server.port=8182"
 networks:
   proxy:
     driver: bridge

@@ -24,6 +24,16 @@ services:
       - /opt/appdata/machinaris/mnemonic.txt:/root/.chia/mnemonic.txt:ro
       - /opt/appdata/machinaris-shibgreen/plots1:/plots1:rw
       - /opt/appdata/machinaris-shibgreen/plotting:/plotting:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.machinaris-shibgreen-rtr.entrypoints=https"
+      - "traefik.http.routers.machinaris-shibgreen-rtr.rule=Host(`machinaris-shibgreen.${DOMAIN}`)"
+      - "traefik.http.routers.machinaris-shibgreen-rtr.tls=true"
+      - "traefik.http.routers.machinaris-shibgreen-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.machinaris-shibgreen-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.machinaris-shibgreen-rtr.service=machinaris-shibgreen-svc"
+      - "traefik.http.services.machinaris-shibgreen-svc.loadbalancer.server.port=8939"
 networks:
   proxy:
     driver: bridge

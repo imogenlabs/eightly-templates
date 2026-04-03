@@ -17,6 +17,16 @@ services:
       - proxy
     volumes:
       - /opt/appdata/sqlitebrowser/config:/config:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.sqlitebrowser-rtr.entrypoints=https"
+      - "traefik.http.routers.sqlitebrowser-rtr.rule=Host(`sqlitebrowser.${DOMAIN}`)"
+      - "traefik.http.routers.sqlitebrowser-rtr.tls=true"
+      - "traefik.http.routers.sqlitebrowser-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.sqlitebrowser-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.sqlitebrowser-rtr.service=sqlitebrowser-svc"
+      - "traefik.http.services.sqlitebrowser-svc.loadbalancer.server.port=3000"
 networks:
   proxy:
     driver: bridge

@@ -19,6 +19,16 @@ services:
     volumes:
       - /opt/appdata/memories-of-mars/serverdata/steamcmd:/serverdata/steamcmd:rw
       - /opt/appdata/memories-of-mars/serverdata/serverfiles:/serverdata/serverfiles:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.memories-of-mars-rtr.entrypoints=https"
+      - "traefik.http.routers.memories-of-mars-rtr.rule=Host(`memories-of-mars.${DOMAIN}`)"
+      - "traefik.http.routers.memories-of-mars-rtr.tls=true"
+      - "traefik.http.routers.memories-of-mars-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.memories-of-mars-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.memories-of-mars-rtr.service=memories-of-mars-svc"
+      - "traefik.http.services.memories-of-mars-svc.loadbalancer.server.port=7777"
 networks:
   proxy:
     driver: bridge

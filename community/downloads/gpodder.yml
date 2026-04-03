@@ -16,6 +16,16 @@ services:
     volumes:
       - /opt/appdata/gpodder/downloads:/downloads:rw
       - /mnt/cache/appdata/gpodder:/config:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.gpodder-rtr.entrypoints=https"
+      - "traefik.http.routers.gpodder-rtr.rule=Host(`gpodder.${DOMAIN}`)"
+      - "traefik.http.routers.gpodder-rtr.tls=true"
+      - "traefik.http.routers.gpodder-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.gpodder-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.gpodder-rtr.service=gpodder-svc"
+      - "traefik.http.services.gpodder-svc.loadbalancer.server.port=3000"
 networks:
   proxy:
     driver: bridge

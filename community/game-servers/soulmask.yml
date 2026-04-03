@@ -17,6 +17,16 @@ services:
     volumes:
       - /opt/appdata/soulmask/serverdata/steamcmd:/serverdata/steamcmd:rw
       - /opt/appdata/soulmask/serverdata/serverfiles:/serverdata/serverfiles:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.soulmask-rtr.entrypoints=https"
+      - "traefik.http.routers.soulmask-rtr.rule=Host(`soulmask.${DOMAIN}`)"
+      - "traefik.http.routers.soulmask-rtr.tls=true"
+      - "traefik.http.routers.soulmask-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.soulmask-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.soulmask-rtr.service=soulmask-svc"
+      - "traefik.http.services.soulmask-svc.loadbalancer.server.port=8777"
 networks:
   proxy:
     driver: bridge

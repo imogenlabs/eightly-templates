@@ -16,6 +16,16 @@ services:
       - proxy
     volumes:
       - /opt/appdata/psitransfer/:/data:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.psitransfer-rtr.entrypoints=https"
+      - "traefik.http.routers.psitransfer-rtr.rule=Host(`psitransfer.${DOMAIN}`)"
+      - "traefik.http.routers.psitransfer-rtr.tls=true"
+      - "traefik.http.routers.psitransfer-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.psitransfer-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.psitransfer-rtr.service=psitransfer-svc"
+      - "traefik.http.services.psitransfer-svc.loadbalancer.server.port=3000"
 networks:
   proxy:
     driver: bridge

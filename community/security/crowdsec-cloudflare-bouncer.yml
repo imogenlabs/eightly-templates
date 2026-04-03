@@ -16,6 +16,16 @@ services:
       - proxy
     volumes:
       - /opt/appdata/crowdsec/:/etc/crowdsec:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.crowdsec-cloudflare-bouncer-rtr.entrypoints=https"
+      - "traefik.http.routers.crowdsec-cloudflare-bouncer-rtr.rule=Host(`crowdsec-cloudflare-bouncer.${DOMAIN}`)"
+      - "traefik.http.routers.crowdsec-cloudflare-bouncer-rtr.tls=true"
+      - "traefik.http.routers.crowdsec-cloudflare-bouncer-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.crowdsec-cloudflare-bouncer-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.crowdsec-cloudflare-bouncer-rtr.service=crowdsec-cloudflare-bouncer-svc"
+      - "traefik.http.services.crowdsec-cloudflare-bouncer-svc.loadbalancer.server.port=2112"
 networks:
   proxy:
     driver: bridge

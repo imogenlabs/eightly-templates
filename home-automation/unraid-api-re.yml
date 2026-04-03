@@ -23,6 +23,16 @@ services:
       - proxy
     volumes:
       - /opt/appdata/Unraid-API:/app/config:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.unraid-api-re-rtr.entrypoints=https"
+      - "traefik.http.routers.unraid-api-re-rtr.rule=Host(`unraid-api-re.${DOMAIN}`)"
+      - "traefik.http.routers.unraid-api-re-rtr.tls=true"
+      - "traefik.http.routers.unraid-api-re-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.unraid-api-re-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.unraid-api-re-rtr.service=unraid-api-re-svc"
+      - "traefik.http.services.unraid-api-re-svc.loadbalancer.server.port=80"
 networks:
   proxy:
     driver: bridge

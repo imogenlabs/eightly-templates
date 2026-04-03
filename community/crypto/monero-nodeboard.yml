@@ -21,6 +21,16 @@ services:
     volumes:
       - /opt/appdata/monero-nodeboard/app/blockchain:/app/blockchain:rw
       - /opt/appdata/monero-nodeboard/config:/config:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.monero-nodeboard-rtr.entrypoints=https"
+      - "traefik.http.routers.monero-nodeboard-rtr.rule=Host(`monero-nodeboard.${DOMAIN}`)"
+      - "traefik.http.routers.monero-nodeboard-rtr.tls=true"
+      - "traefik.http.routers.monero-nodeboard-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.monero-nodeboard-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.monero-nodeboard-rtr.service=monero-nodeboard-svc"
+      - "traefik.http.services.monero-nodeboard-svc.loadbalancer.server.port=3000"
 networks:
   proxy:
     driver: bridge

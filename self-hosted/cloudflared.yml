@@ -20,6 +20,16 @@ services:
     labels:
       - "dockupdater.enable=true"
     restart: "${RESTARTAPP}"
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.cloudflared-rtr.entrypoints=https"
+      - "traefik.http.routers.cloudflared-rtr.rule=Host(`cloudflared.${DOMAIN}`)"
+      - "traefik.http.routers.cloudflared-rtr.tls=true"
+      - "traefik.http.routers.cloudflared-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.cloudflared-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.cloudflared-rtr.service=cloudflared-svc"
+      - "traefik.http.services.cloudflared-svc.loadbalancer.server.port=5053"
 networks:
   proxy:
     driver: bridge

@@ -39,6 +39,16 @@ services:
       - proxy
     volumes:
       - /opt/appdata/signserver-ce/mnt/persistent:/mnt/persistent:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.signserver-ce-rtr.entrypoints=https"
+      - "traefik.http.routers.signserver-ce-rtr.rule=Host(`signserver-ce.${DOMAIN}`)"
+      - "traefik.http.routers.signserver-ce-rtr.tls=true"
+      - "traefik.http.routers.signserver-ce-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.signserver-ce-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.signserver-ce-rtr.service=signserver-ce-svc"
+      - "traefik.http.services.signserver-ce-svc.loadbalancer.server.port=8009"
 networks:
   proxy:
     driver: bridge

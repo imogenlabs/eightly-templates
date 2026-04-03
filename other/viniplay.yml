@@ -17,6 +17,16 @@ services:
     volumes:
       - /mnt/dvr/viniplay/dvr:/dvr:rw
       - /opt/appdata/viniplay/data:/data:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.viniplay-rtr.entrypoints=https"
+      - "traefik.http.routers.viniplay-rtr.rule=Host(`viniplay.${DOMAIN}`)"
+      - "traefik.http.routers.viniplay-rtr.tls=true"
+      - "traefik.http.routers.viniplay-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.viniplay-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.viniplay-rtr.service=viniplay-svc"
+      - "traefik.http.services.viniplay-svc.loadbalancer.server.port=8998"
 networks:
   proxy:
     driver: bridge

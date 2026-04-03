@@ -18,6 +18,16 @@ services:
       - proxy
     volumes:
       - /opt/appdata/bluesky_pds/data:/pds:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.bluesky-pds-rtr.entrypoints=https"
+      - "traefik.http.routers.bluesky-pds-rtr.rule=Host(`bluesky-pds.${DOMAIN}`)"
+      - "traefik.http.routers.bluesky-pds-rtr.tls=true"
+      - "traefik.http.routers.bluesky-pds-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.bluesky-pds-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.bluesky-pds-rtr.service=bluesky-pds-svc"
+      - "traefik.http.services.bluesky-pds-svc.loadbalancer.server.port=3000"
 networks:
   proxy:
     driver: bridge

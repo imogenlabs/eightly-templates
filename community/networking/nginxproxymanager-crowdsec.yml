@@ -24,6 +24,16 @@ services:
       - /opt/appdata/NginxProxyManager-CrowdSec/:/config:rw
       - /opt/appdata/NginxProxyManager-CrowdSec/UnraidData/certifications:/etc/letsencrypt:rw
       - /opt/appdata/NginxProxyManager-CrowdSec/UnraidData/logs:/var/log:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.nginxproxymanager-crowdsec-rtr.entrypoints=https"
+      - "traefik.http.routers.nginxproxymanager-crowdsec-rtr.rule=Host(`nginxproxymanager-crowdsec.${DOMAIN}`)"
+      - "traefik.http.routers.nginxproxymanager-crowdsec-rtr.tls=true"
+      - "traefik.http.routers.nginxproxymanager-crowdsec-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.nginxproxymanager-crowdsec-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.nginxproxymanager-crowdsec-rtr.service=nginxproxymanager-crowdsec-svc"
+      - "traefik.http.services.nginxproxymanager-crowdsec-svc.loadbalancer.server.port=8181"
 networks:
   proxy:
     driver: bridge

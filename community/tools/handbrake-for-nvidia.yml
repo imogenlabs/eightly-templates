@@ -52,6 +52,16 @@ services:
       - /opt/appdata/handbrake-for-nvidia/output:/output:rw
       - /opt/appdata/HandBrake:/config:rw
       - /opt/appdata/handbrake-for-nvidia/trash:/trash:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.handbrake-for-nvidia-rtr.entrypoints=https"
+      - "traefik.http.routers.handbrake-for-nvidia-rtr.rule=Host(`handbrake-for-nvidia.${DOMAIN}`)"
+      - "traefik.http.routers.handbrake-for-nvidia-rtr.tls=true"
+      - "traefik.http.routers.handbrake-for-nvidia-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.handbrake-for-nvidia-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.handbrake-for-nvidia-rtr.service=handbrake-for-nvidia-svc"
+      - "traefik.http.services.handbrake-for-nvidia-svc.loadbalancer.server.port=5800"
 networks:
   proxy:
     driver: bridge

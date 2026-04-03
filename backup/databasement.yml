@@ -19,6 +19,16 @@ services:
       - proxy
     volumes:
       - /opt/appdata/databasement/data:/data:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.databasement-rtr.entrypoints=https"
+      - "traefik.http.routers.databasement-rtr.rule=Host(`databasement.${DOMAIN}`)"
+      - "traefik.http.routers.databasement-rtr.tls=true"
+      - "traefik.http.routers.databasement-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.databasement-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.databasement-rtr.service=databasement-svc"
+      - "traefik.http.services.databasement-svc.loadbalancer.server.port=2226"
 networks:
   proxy:
     driver: bridge

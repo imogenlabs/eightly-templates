@@ -22,6 +22,16 @@ services:
       - /mnt:/host/mnt:ro,rslave
       - /dev/disk/by-id:/host/dev/disk/by-id:ro
     privileged: true
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.unraid-stats-rtr.entrypoints=https"
+      - "traefik.http.routers.unraid-stats-rtr.rule=Host(`unraid-stats.${DOMAIN}`)"
+      - "traefik.http.routers.unraid-stats-rtr.tls=true"
+      - "traefik.http.routers.unraid-stats-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.unraid-stats-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.unraid-stats-rtr.service=unraid-stats-svc"
+      - "traefik.http.services.unraid-stats-svc.loadbalancer.server.port=8085"
 networks:
   proxy:
     driver: bridge

@@ -25,6 +25,16 @@ services:
       - /opt/appdata/nicotine-plus/data/downloads/incomplete:/data/downloads/incomplete:rw
       - /opt/appdata/nicotine-plus/data/share:/data/share:rw
       - /opt/appdata/nicotine-plus/config:/config:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.nicotine-plus-rtr.entrypoints=https"
+      - "traefik.http.routers.nicotine-plus-rtr.rule=Host(`nicotine-plus.${DOMAIN}`)"
+      - "traefik.http.routers.nicotine-plus-rtr.tls=true"
+      - "traefik.http.routers.nicotine-plus-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.nicotine-plus-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.nicotine-plus-rtr.service=nicotine-plus-svc"
+      - "traefik.http.services.nicotine-plus-svc.loadbalancer.server.port=6080"
 networks:
   proxy:
     driver: bridge

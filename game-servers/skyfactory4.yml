@@ -18,6 +18,16 @@ services:
       - proxy
     volumes:
       - /opt/appdata/skyfactory4/:/data:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.skyfactory4-rtr.entrypoints=https"
+      - "traefik.http.routers.skyfactory4-rtr.rule=Host(`skyfactory4.${DOMAIN}`)"
+      - "traefik.http.routers.skyfactory4-rtr.tls=true"
+      - "traefik.http.routers.skyfactory4-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.skyfactory4-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.skyfactory4-rtr.service=skyfactory4-svc"
+      - "traefik.http.services.skyfactory4-svc.loadbalancer.server.port=25565"
 networks:
   proxy:
     driver: bridge

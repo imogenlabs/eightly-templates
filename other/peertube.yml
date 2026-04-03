@@ -28,6 +28,16 @@ services:
     volumes:
       - /opt/appdata/peertube/data:/data:rw
       - /opt/appdata/peertube/config:/config:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.peertube-rtr.entrypoints=https"
+      - "traefik.http.routers.peertube-rtr.rule=Host(`peertube.${DOMAIN}`)"
+      - "traefik.http.routers.peertube-rtr.tls=true"
+      - "traefik.http.routers.peertube-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.peertube-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.peertube-rtr.service=peertube-svc"
+      - "traefik.http.services.peertube-svc.loadbalancer.server.port=1935"
 networks:
   proxy:
     driver: bridge

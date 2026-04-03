@@ -18,6 +18,16 @@ services:
       - proxy
     volumes:
       - /opt/appdata/meshmonitor/data:/data:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.meshmonitor-rtr.entrypoints=https"
+      - "traefik.http.routers.meshmonitor-rtr.rule=Host(`meshmonitor.${DOMAIN}`)"
+      - "traefik.http.routers.meshmonitor-rtr.tls=true"
+      - "traefik.http.routers.meshmonitor-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.meshmonitor-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.meshmonitor-rtr.service=meshmonitor-svc"
+      - "traefik.http.services.meshmonitor-svc.loadbalancer.server.port=3001"
 networks:
   proxy:
     driver: bridge

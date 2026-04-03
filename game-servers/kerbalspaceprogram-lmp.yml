@@ -15,6 +15,16 @@ services:
       - proxy
     volumes:
       - /opt/appdata/kerbalspaceprogram-lmp/lunamultiplayer:/lunamultiplayer:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.kerbalspaceprogram-lmp-rtr.entrypoints=https"
+      - "traefik.http.routers.kerbalspaceprogram-lmp-rtr.rule=Host(`kerbalspaceprogram-lmp.${DOMAIN}`)"
+      - "traefik.http.routers.kerbalspaceprogram-lmp-rtr.tls=true"
+      - "traefik.http.routers.kerbalspaceprogram-lmp-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.kerbalspaceprogram-lmp-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.kerbalspaceprogram-lmp-rtr.service=kerbalspaceprogram-lmp-svc"
+      - "traefik.http.services.kerbalspaceprogram-lmp-svc.loadbalancer.server.port=8800"
 networks:
   proxy:
     driver: bridge

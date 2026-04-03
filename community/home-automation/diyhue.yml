@@ -18,6 +18,16 @@ services:
       - proxy
     volumes:
       - /opt/appdata/diyhue/opt/hue-emulator/config/:/opt/hue-emulator/config/:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.diyhue-rtr.entrypoints=https"
+      - "traefik.http.routers.diyhue-rtr.rule=Host(`diyhue.${DOMAIN}`)"
+      - "traefik.http.routers.diyhue-rtr.tls=true"
+      - "traefik.http.routers.diyhue-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.diyhue-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.diyhue-rtr.service=diyhue-svc"
+      - "traefik.http.services.diyhue-svc.loadbalancer.server.port=80"
 networks:
   proxy:
     driver: bridge

@@ -22,6 +22,16 @@ services:
       - /var/run/docker.sock:/var/run/docker.sock:ro
       - /opt/appdata/recyclarr:/recyclarr:rw
       - /opt/appdata/heldash/boot:/boot:ro
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.heldash-rtr.entrypoints=https"
+      - "traefik.http.routers.heldash-rtr.rule=Host(`heldash.${DOMAIN}`)"
+      - "traefik.http.routers.heldash-rtr.tls=true"
+      - "traefik.http.routers.heldash-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.heldash-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.heldash-rtr.service=heldash-svc"
+      - "traefik.http.services.heldash-svc.loadbalancer.server.port=8282"
 networks:
   proxy:
     driver: bridge

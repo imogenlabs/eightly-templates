@@ -12,3 +12,19 @@ services:
       - TZ=${TZ}
     volumes:
       - ${APPFOLDER}/loops:/config
+    networks:
+      - proxy
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.loops-rtr.entrypoints=https"
+      - "traefik.http.routers.loops-rtr.rule=Host(`loops.${DOMAIN}`)"
+      - "traefik.http.routers.loops-rtr.tls=true"
+      - "traefik.http.routers.loops-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.loops-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.loops-rtr.service=loops-svc"
+      - "traefik.http.services.loops-svc.loadbalancer.server.port=8080"
+networks:
+  proxy:
+    driver: bridge
+    external: true

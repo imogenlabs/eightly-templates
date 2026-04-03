@@ -17,6 +17,16 @@ services:
       - proxy
     volumes:
       - /opt/appdata/webstation/config:/config:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.webstation-rtr.entrypoints=https"
+      - "traefik.http.routers.webstation-rtr.rule=Host(`webstation.${DOMAIN}`)"
+      - "traefik.http.routers.webstation-rtr.tls=true"
+      - "traefik.http.routers.webstation-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.webstation-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.webstation-rtr.service=webstation-svc"
+      - "traefik.http.services.webstation-svc.loadbalancer.server.port=3000"
 networks:
   proxy:
     driver: bridge

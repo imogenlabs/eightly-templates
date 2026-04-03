@@ -33,6 +33,16 @@ services:
     volumes:
       - /opt/appdata/posteria/config/posters:/config/posters:rw
       - /opt/appdata/posteria/logs:/config/data:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.posteria-rtr.entrypoints=https"
+      - "traefik.http.routers.posteria-rtr.rule=Host(`posteria.${DOMAIN}`)"
+      - "traefik.http.routers.posteria-rtr.tls=true"
+      - "traefik.http.routers.posteria-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.posteria-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.posteria-rtr.service=posteria-svc"
+      - "traefik.http.services.posteria-svc.loadbalancer.server.port=80"
 networks:
   proxy:
     driver: bridge

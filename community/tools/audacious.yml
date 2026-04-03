@@ -37,6 +37,16 @@ services:
     volumes:
       - /opt/appdata/audacious:/config:rw
       - /mnt/user:/storage:ro
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.audacious-rtr.entrypoints=https"
+      - "traefik.http.routers.audacious-rtr.rule=Host(`audacious.${DOMAIN}`)"
+      - "traefik.http.routers.audacious-rtr.tls=true"
+      - "traefik.http.routers.audacious-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.audacious-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.audacious-rtr.service=audacious-svc"
+      - "traefik.http.services.audacious-svc.loadbalancer.server.port=5800"
 networks:
   proxy:
     driver: bridge

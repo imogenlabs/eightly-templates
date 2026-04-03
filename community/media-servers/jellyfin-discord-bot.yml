@@ -16,6 +16,16 @@ services:
       - 3000:3000/tcp
     networks:
       - proxy
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.jellyfin-discord-bot-rtr.entrypoints=https"
+      - "traefik.http.routers.jellyfin-discord-bot-rtr.rule=Host(`jellyfin-discord-bot.${DOMAIN}`)"
+      - "traefik.http.routers.jellyfin-discord-bot-rtr.tls=true"
+      - "traefik.http.routers.jellyfin-discord-bot-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.jellyfin-discord-bot-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.jellyfin-discord-bot-rtr.service=jellyfin-discord-bot-svc"
+      - "traefik.http.services.jellyfin-discord-bot-svc.loadbalancer.server.port=3000"
 networks:
   proxy:
     driver: bridge

@@ -21,6 +21,16 @@ services:
     volumes:
       - /opt/appdata/unturned/serverdata/steamcmd:/serverdata/steamcmd:rw
       - /opt/appdata/unturned/serverdata/serverfiles:/serverdata/serverfiles:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.unturned-rtr.entrypoints=https"
+      - "traefik.http.routers.unturned-rtr.rule=Host(`unturned.${DOMAIN}`)"
+      - "traefik.http.routers.unturned-rtr.tls=true"
+      - "traefik.http.routers.unturned-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.unturned-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.unturned-rtr.service=unturned-svc"
+      - "traefik.http.services.unturned-svc.loadbalancer.server.port=27015"
 networks:
   proxy:
     driver: bridge

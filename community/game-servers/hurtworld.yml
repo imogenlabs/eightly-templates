@@ -17,6 +17,16 @@ services:
     volumes:
       - /opt/appdata/hurtworld/serverdata/steamcmd:/serverdata/steamcmd:rw
       - /opt/appdata/hurtworld/serverdata/serverfiles:/serverdata/serverfiles:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.hurtworld-rtr.entrypoints=https"
+      - "traefik.http.routers.hurtworld-rtr.rule=Host(`hurtworld.${DOMAIN}`)"
+      - "traefik.http.routers.hurtworld-rtr.tls=true"
+      - "traefik.http.routers.hurtworld-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.hurtworld-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.hurtworld-rtr.service=hurtworld-svc"
+      - "traefik.http.services.hurtworld-svc.loadbalancer.server.port=12871"
 networks:
   proxy:
     driver: bridge

@@ -31,6 +31,16 @@ services:
     volumes:
       - /opt/appdata/valhalla/custom_files:/custom_files:rw
       - /opt/appdata/valhalla/gtfs_feeds:/gtfs_feeds:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.valhalla-rtr.entrypoints=https"
+      - "traefik.http.routers.valhalla-rtr.rule=Host(`valhalla.${DOMAIN}`)"
+      - "traefik.http.routers.valhalla-rtr.tls=true"
+      - "traefik.http.routers.valhalla-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.valhalla-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.valhalla-rtr.service=valhalla-svc"
+      - "traefik.http.services.valhalla-svc.loadbalancer.server.port=8002"
 networks:
   proxy:
     driver: bridge

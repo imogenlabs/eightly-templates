@@ -17,6 +17,16 @@ services:
       - proxy
     volumes:
       - /opt/appdata/vscodium/config:/config:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.vscodium-rtr.entrypoints=https"
+      - "traefik.http.routers.vscodium-rtr.rule=Host(`vscodium.${DOMAIN}`)"
+      - "traefik.http.routers.vscodium-rtr.tls=true"
+      - "traefik.http.routers.vscodium-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.vscodium-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.vscodium-rtr.service=vscodium-svc"
+      - "traefik.http.services.vscodium-svc.loadbalancer.server.port=3000"
 networks:
   proxy:
     driver: bridge

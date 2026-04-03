@@ -16,6 +16,16 @@ services:
     volumes:
       - /opt/appdata/playerr/config:/app/config:rw
       - /mnt/games:/media:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.playerr-rtr.entrypoints=https"
+      - "traefik.http.routers.playerr-rtr.rule=Host(`playerr.${DOMAIN}`)"
+      - "traefik.http.routers.playerr-rtr.tls=true"
+      - "traefik.http.routers.playerr-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.playerr-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.playerr-rtr.service=playerr-svc"
+      - "traefik.http.services.playerr-svc.loadbalancer.server.port=2727"
 networks:
   proxy:
     driver: bridge

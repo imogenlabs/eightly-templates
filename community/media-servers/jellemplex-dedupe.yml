@@ -15,6 +15,16 @@ services:
       - proxy
     volumes:
       - /opt/appdata/jellEmPlex-Dedupe:/app/serverconfig:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.jellemplex-dedupe-rtr.entrypoints=https"
+      - "traefik.http.routers.jellemplex-dedupe-rtr.rule=Host(`jellemplex-dedupe.${DOMAIN}`)"
+      - "traefik.http.routers.jellemplex-dedupe-rtr.tls=true"
+      - "traefik.http.routers.jellemplex-dedupe-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.jellemplex-dedupe-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.jellemplex-dedupe-rtr.service=jellemplex-dedupe-svc"
+      - "traefik.http.services.jellemplex-dedupe-svc.loadbalancer.server.port=80"
 networks:
   proxy:
     driver: bridge

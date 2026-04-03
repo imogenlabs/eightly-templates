@@ -16,6 +16,16 @@ services:
     volumes:
       - /opt/appdata/petio/config:/app/api/config:rw
       - /opt/appdata/petio/logs:/app/logs:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.petio-rtr.entrypoints=https"
+      - "traefik.http.routers.petio-rtr.rule=Host(`petio.${DOMAIN}`)"
+      - "traefik.http.routers.petio-rtr.tls=true"
+      - "traefik.http.routers.petio-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.petio-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.petio-rtr.service=petio-svc"
+      - "traefik.http.services.petio-svc.loadbalancer.server.port=7777"
 networks:
   proxy:
     driver: bridge

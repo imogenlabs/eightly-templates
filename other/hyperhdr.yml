@@ -21,6 +21,16 @@ services:
       - proxy
     volumes:
       - /opt/appdata/hyperhdr/config:/config:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.hyperhdr-rtr.entrypoints=https"
+      - "traefik.http.routers.hyperhdr-rtr.rule=Host(`hyperhdr.${DOMAIN}`)"
+      - "traefik.http.routers.hyperhdr-rtr.tls=true"
+      - "traefik.http.routers.hyperhdr-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.hyperhdr-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.hyperhdr-rtr.service=hyperhdr-svc"
+      - "traefik.http.services.hyperhdr-svc.loadbalancer.server.port=8090"
 networks:
   proxy:
     driver: bridge

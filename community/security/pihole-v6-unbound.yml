@@ -28,6 +28,16 @@ services:
       - /opt/appdata/pihole-unbound:/config:rw
       - /opt/appdata/pihole-unbound/etc_pihole-unbound:/etc/pihole:rw
       - /opt/appdata/pihole-unbound/etc_pihole_dnsmasq-unbound:/etc/dnsmasq.d:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.pihole-v6-unbound-rtr.entrypoints=https"
+      - "traefik.http.routers.pihole-v6-unbound-rtr.rule=Host(`pihole-v6-unbound.${DOMAIN}`)"
+      - "traefik.http.routers.pihole-v6-unbound-rtr.tls=true"
+      - "traefik.http.routers.pihole-v6-unbound-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.pihole-v6-unbound-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.pihole-v6-unbound-rtr.service=pihole-v6-unbound-svc"
+      - "traefik.http.services.pihole-v6-unbound-svc.loadbalancer.server.port=80"
 networks:
   proxy:
     driver: bridge

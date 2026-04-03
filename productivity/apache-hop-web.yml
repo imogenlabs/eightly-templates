@@ -13,6 +13,16 @@ services:
       - 8080:8080/tcp
     networks:
       - proxy
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.apache-hop-web-rtr.entrypoints=https"
+      - "traefik.http.routers.apache-hop-web-rtr.rule=Host(`apache-hop-web.${DOMAIN}`)"
+      - "traefik.http.routers.apache-hop-web-rtr.tls=true"
+      - "traefik.http.routers.apache-hop-web-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.apache-hop-web-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.apache-hop-web-rtr.service=apache-hop-web-svc"
+      - "traefik.http.services.apache-hop-web-svc.loadbalancer.server.port=8080"
 networks:
   proxy:
     driver: bridge

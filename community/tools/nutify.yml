@@ -25,6 +25,16 @@ services:
       - /run/udev:/run/udev:ro
       - /dev:/dev:rw
     privileged: true
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.nutify-rtr.entrypoints=https"
+      - "traefik.http.routers.nutify-rtr.rule=Host(`nutify.${DOMAIN}`)"
+      - "traefik.http.routers.nutify-rtr.tls=true"
+      - "traefik.http.routers.nutify-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.nutify-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.nutify-rtr.service=nutify-svc"
+      - "traefik.http.services.nutify-svc.loadbalancer.server.port=443"
 networks:
   proxy:
     driver: bridge

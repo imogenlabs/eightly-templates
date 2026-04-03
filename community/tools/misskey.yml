@@ -16,6 +16,16 @@ services:
     volumes:
       - /opt/appdata/misskey/misskey/files:/misskey/files:rw
       - /opt/appdata/misskey/misskey/.config:/misskey/.config:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.misskey-rtr.entrypoints=https"
+      - "traefik.http.routers.misskey-rtr.rule=Host(`misskey.${DOMAIN}`)"
+      - "traefik.http.routers.misskey-rtr.tls=true"
+      - "traefik.http.routers.misskey-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.misskey-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.misskey-rtr.service=misskey-svc"
+      - "traefik.http.services.misskey-svc.loadbalancer.server.port=3000"
 networks:
   proxy:
     driver: bridge

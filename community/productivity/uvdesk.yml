@@ -24,6 +24,16 @@ services:
       - proxy
     volumes:
       - /opt/appdata/uvdesk:/app:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.uvdesk-rtr.entrypoints=https"
+      - "traefik.http.routers.uvdesk-rtr.rule=Host(`uvdesk.${DOMAIN}`)"
+      - "traefik.http.routers.uvdesk-rtr.tls=true"
+      - "traefik.http.routers.uvdesk-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.uvdesk-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.uvdesk-rtr.service=uvdesk-svc"
+      - "traefik.http.services.uvdesk-svc.loadbalancer.server.port=80"
 networks:
   proxy:
     driver: bridge

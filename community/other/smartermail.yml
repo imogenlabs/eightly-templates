@@ -26,6 +26,16 @@ services:
     volumes:
       - /opt/appdata/smartermail/data:/app/Data:rw
       - /opt/appdata/smartermail/systemdata:/app/SystemData:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.smartermail-rtr.entrypoints=https"
+      - "traefik.http.routers.smartermail-rtr.rule=Host(`smartermail.${DOMAIN}`)"
+      - "traefik.http.routers.smartermail-rtr.tls=true"
+      - "traefik.http.routers.smartermail-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.smartermail-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.smartermail-rtr.service=smartermail-svc"
+      - "traefik.http.services.smartermail-svc.loadbalancer.server.port=80"
 networks:
   proxy:
     driver: bridge

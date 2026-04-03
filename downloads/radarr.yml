@@ -26,6 +26,16 @@ services:
     volumes:
       - /opt/appdata/radarr/config:/config:rw
       - /opt/appdata/radarr/data:/data:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.radarr-rtr.entrypoints=https"
+      - "traefik.http.routers.radarr-rtr.rule=Host(`radarr.${DOMAIN}`)"
+      - "traefik.http.routers.radarr-rtr.tls=true"
+      - "traefik.http.routers.radarr-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.radarr-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.radarr-rtr.service=radarr-svc"
+      - "traefik.http.services.radarr-svc.loadbalancer.server.port=7878"
 networks:
   proxy:
     driver: bridge

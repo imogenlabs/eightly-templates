@@ -23,6 +23,16 @@ services:
       - proxy
     volumes:
       - /opt/appdata/chevereto/images:/var/www/html/images:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.chevereto-rtr.entrypoints=https"
+      - "traefik.http.routers.chevereto-rtr.rule=Host(`chevereto.${DOMAIN}`)"
+      - "traefik.http.routers.chevereto-rtr.tls=true"
+      - "traefik.http.routers.chevereto-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.chevereto-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.chevereto-rtr.service=chevereto-svc"
+      - "traefik.http.services.chevereto-svc.loadbalancer.server.port=80"
 networks:
   proxy:
     driver: bridge

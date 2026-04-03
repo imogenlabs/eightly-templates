@@ -22,6 +22,16 @@ services:
       - /opt/appdata/airsonic-advanced/var/music:/var/music:rw
       - /opt/appdata/airsonic-advanced/var/podcasts:/var/podcasts:rw
       - /opt/appdata/airsonic-advanced/var/playlists:/var/playlists:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.airsonic-advanced-rtr.entrypoints=https"
+      - "traefik.http.routers.airsonic-advanced-rtr.rule=Host(`airsonic-advanced.${DOMAIN}`)"
+      - "traefik.http.routers.airsonic-advanced-rtr.tls=true"
+      - "traefik.http.routers.airsonic-advanced-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.airsonic-advanced-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.airsonic-advanced-rtr.service=airsonic-advanced-svc"
+      - "traefik.http.services.airsonic-advanced-svc.loadbalancer.server.port=4040"
 networks:
   proxy:
     driver: bridge

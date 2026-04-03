@@ -25,6 +25,16 @@ services:
       - proxy
     volumes:
       - /mnt/cache/appdata/spt-fika:/opt/server:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.spt-fika-rtr.entrypoints=https"
+      - "traefik.http.routers.spt-fika-rtr.rule=Host(`spt-fika.${DOMAIN}`)"
+      - "traefik.http.routers.spt-fika-rtr.tls=true"
+      - "traefik.http.routers.spt-fika-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.spt-fika-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.spt-fika-rtr.service=spt-fika-svc"
+      - "traefik.http.services.spt-fika-svc.loadbalancer.server.port=6969"
 networks:
   proxy:
     driver: bridge

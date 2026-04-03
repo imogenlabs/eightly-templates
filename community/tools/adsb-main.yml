@@ -23,6 +23,16 @@ services:
       - 30005:30005/tcp
     networks:
       - proxy
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.adsb-main-rtr.entrypoints=https"
+      - "traefik.http.routers.adsb-main-rtr.rule=Host(`adsb-main.${DOMAIN}`)"
+      - "traefik.http.routers.adsb-main-rtr.tls=true"
+      - "traefik.http.routers.adsb-main-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.adsb-main-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.adsb-main-rtr.service=adsb-main-svc"
+      - "traefik.http.services.adsb-main-svc.loadbalancer.server.port=8080"
 networks:
   proxy:
     driver: bridge

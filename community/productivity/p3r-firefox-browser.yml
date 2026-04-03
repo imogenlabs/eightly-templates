@@ -20,6 +20,16 @@ services:
       - /opt/appdata/P3R-Firefox-Browser/:/config:rw
       - /opt/appdata/p3r-firefox-browser/Downloads/:/Downloads/:rw
     privileged: true
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.p3r-firefox-browser-rtr.entrypoints=https"
+      - "traefik.http.routers.p3r-firefox-browser-rtr.rule=Host(`p3r-firefox-browser.${DOMAIN}`)"
+      - "traefik.http.routers.p3r-firefox-browser-rtr.tls=true"
+      - "traefik.http.routers.p3r-firefox-browser-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.p3r-firefox-browser-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.p3r-firefox-browser-rtr.service=p3r-firefox-browser-svc"
+      - "traefik.http.services.p3r-firefox-browser-svc.loadbalancer.server.port=5800"
 networks:
   proxy:
     driver: bridge

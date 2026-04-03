@@ -19,6 +19,16 @@ services:
       - /etc/localtime:/etc/localtime:ro
       - /opt/appdata/blocky/app/config:/app/config:rw
       - /opt/appdata/blocky/logs:/logs:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.blocky-rtr.entrypoints=https"
+      - "traefik.http.routers.blocky-rtr.rule=Host(`blocky.${DOMAIN}`)"
+      - "traefik.http.routers.blocky-rtr.tls=true"
+      - "traefik.http.routers.blocky-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.blocky-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.blocky-rtr.service=blocky-svc"
+      - "traefik.http.services.blocky-svc.loadbalancer.server.port=53"
 networks:
   proxy:
     driver: bridge

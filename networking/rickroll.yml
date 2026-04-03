@@ -13,6 +13,16 @@ services:
       - 7344:8080/tcp
     networks:
       - proxy
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.rickroll-rtr.entrypoints=https"
+      - "traefik.http.routers.rickroll-rtr.rule=Host(`rickroll.${DOMAIN}`)"
+      - "traefik.http.routers.rickroll-rtr.tls=true"
+      - "traefik.http.routers.rickroll-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.rickroll-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.rickroll-rtr.service=rickroll-svc"
+      - "traefik.http.services.rickroll-svc.loadbalancer.server.port=8080"
 networks:
   proxy:
     driver: bridge

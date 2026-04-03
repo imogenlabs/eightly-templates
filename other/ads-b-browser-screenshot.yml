@@ -21,6 +21,16 @@ services:
       - 5042:5042/tcp
     networks:
       - proxy
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.ads-b-browser-screenshot-rtr.entrypoints=https"
+      - "traefik.http.routers.ads-b-browser-screenshot-rtr.rule=Host(`ads-b-browser-screenshot.${DOMAIN}`)"
+      - "traefik.http.routers.ads-b-browser-screenshot-rtr.tls=true"
+      - "traefik.http.routers.ads-b-browser-screenshot-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.ads-b-browser-screenshot-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.ads-b-browser-screenshot-rtr.service=ads-b-browser-screenshot-svc"
+      - "traefik.http.services.ads-b-browser-screenshot-svc.loadbalancer.server.port=5042"
 networks:
   proxy:
     driver: bridge

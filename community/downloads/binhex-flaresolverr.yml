@@ -18,6 +18,16 @@ services:
       - proxy
     volumes:
       - /opt/appdata/flaresolverr:/config:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.binhex-flaresolverr-rtr.entrypoints=https"
+      - "traefik.http.routers.binhex-flaresolverr-rtr.rule=Host(`binhex-flaresolverr.${DOMAIN}`)"
+      - "traefik.http.routers.binhex-flaresolverr-rtr.tls=true"
+      - "traefik.http.routers.binhex-flaresolverr-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.binhex-flaresolverr-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.binhex-flaresolverr-rtr.service=binhex-flaresolverr-svc"
+      - "traefik.http.services.binhex-flaresolverr-svc.loadbalancer.server.port=8191"
 networks:
   proxy:
     driver: bridge

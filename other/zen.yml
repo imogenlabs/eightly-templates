@@ -17,6 +17,16 @@ services:
       - proxy
     volumes:
       - /opt/appdata/zen/config:/config:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.zen-rtr.entrypoints=https"
+      - "traefik.http.routers.zen-rtr.rule=Host(`zen.${DOMAIN}`)"
+      - "traefik.http.routers.zen-rtr.tls=true"
+      - "traefik.http.routers.zen-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.zen-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.zen-rtr.service=zen-svc"
+      - "traefik.http.services.zen-svc.loadbalancer.server.port=3000"
 networks:
   proxy:
     driver: bridge

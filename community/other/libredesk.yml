@@ -14,3 +14,19 @@ services:
       - TZ=${TZ}
     volumes:
       - ${APPFOLDER}/libredesk:/config
+    networks:
+      - proxy
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.libredesk-rtr.entrypoints=https"
+      - "traefik.http.routers.libredesk-rtr.rule=Host(`libredesk.${DOMAIN}`)"
+      - "traefik.http.routers.libredesk-rtr.tls=true"
+      - "traefik.http.routers.libredesk-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.libredesk-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.libredesk-rtr.service=libredesk-svc"
+      - "traefik.http.services.libredesk-svc.loadbalancer.server.port=9000"
+networks:
+  proxy:
+    driver: bridge
+    external: true

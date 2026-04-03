@@ -13,6 +13,16 @@ services:
       - 8000:80/tcp
     networks:
       - proxy
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.reactive-resume-v1-rtr.entrypoints=https"
+      - "traefik.http.routers.reactive-resume-v1-rtr.rule=Host(`reactive-resume-v1.${DOMAIN}`)"
+      - "traefik.http.routers.reactive-resume-v1-rtr.tls=true"
+      - "traefik.http.routers.reactive-resume-v1-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.reactive-resume-v1-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.reactive-resume-v1-rtr.service=reactive-resume-v1-svc"
+      - "traefik.http.services.reactive-resume-v1-svc.loadbalancer.server.port=80"
 networks:
   proxy:
     driver: bridge

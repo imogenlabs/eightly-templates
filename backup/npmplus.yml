@@ -22,6 +22,16 @@ services:
       - /mnt/cache/appdata/npmplus/data/:/data:rw
       - /mnt/cache/appdata/npmplus/letsencrypt/:/etc/letsencrypt:rw
       - /mnt/cache/appdata/npmplus/www:/var/www:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.npmplus-rtr.entrypoints=https"
+      - "traefik.http.routers.npmplus-rtr.rule=Host(`npmplus.${DOMAIN}`)"
+      - "traefik.http.routers.npmplus-rtr.tls=true"
+      - "traefik.http.routers.npmplus-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.npmplus-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.npmplus-rtr.service=npmplus-svc"
+      - "traefik.http.services.npmplus-svc.loadbalancer.server.port=81"
 networks:
   proxy:
     driver: bridge

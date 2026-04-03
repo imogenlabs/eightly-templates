@@ -12,3 +12,19 @@ services:
       - TZ=${TZ}
     volumes:
       - ${APPFOLDER}/spliit:/config
+    networks:
+      - proxy
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.spliit-rtr.entrypoints=https"
+      - "traefik.http.routers.spliit-rtr.rule=Host(`spliit.${DOMAIN}`)"
+      - "traefik.http.routers.spliit-rtr.tls=true"
+      - "traefik.http.routers.spliit-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.spliit-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.spliit-rtr.service=spliit-svc"
+      - "traefik.http.services.spliit-svc.loadbalancer.server.port=3000"
+networks:
+  proxy:
+    driver: bridge
+    external: true

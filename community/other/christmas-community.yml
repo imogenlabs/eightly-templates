@@ -31,6 +31,16 @@ services:
       - proxy
     volumes:
       - /opt/appdata/christmas_community/data:/data:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.christmas-community-rtr.entrypoints=https"
+      - "traefik.http.routers.christmas-community-rtr.rule=Host(`christmas-community.${DOMAIN}`)"
+      - "traefik.http.routers.christmas-community-rtr.tls=true"
+      - "traefik.http.routers.christmas-community-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.christmas-community-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.christmas-community-rtr.service=christmas-community-svc"
+      - "traefik.http.services.christmas-community-svc.loadbalancer.server.port=80"
 networks:
   proxy:
     driver: bridge

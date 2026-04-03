@@ -16,6 +16,16 @@ services:
       - proxy
     volumes:
       - /opt/appdata/htpcmanager/config:/config:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.htpcmanager-rtr.entrypoints=https"
+      - "traefik.http.routers.htpcmanager-rtr.rule=Host(`htpcmanager.${DOMAIN}`)"
+      - "traefik.http.routers.htpcmanager-rtr.tls=true"
+      - "traefik.http.routers.htpcmanager-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.htpcmanager-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.htpcmanager-rtr.service=htpcmanager-svc"
+      - "traefik.http.services.htpcmanager-svc.loadbalancer.server.port=8085"
 networks:
   proxy:
     driver: bridge

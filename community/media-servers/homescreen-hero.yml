@@ -19,6 +19,16 @@ services:
       - proxy
     volumes:
       - /opt/appdata/homescreen-hero:/data:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.homescreen-hero-rtr.entrypoints=https"
+      - "traefik.http.routers.homescreen-hero-rtr.rule=Host(`homescreen-hero.${DOMAIN}`)"
+      - "traefik.http.routers.homescreen-hero-rtr.tls=true"
+      - "traefik.http.routers.homescreen-hero-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.homescreen-hero-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.homescreen-hero-rtr.service=homescreen-hero-svc"
+      - "traefik.http.services.homescreen-hero-svc.loadbalancer.server.port=8000"
 networks:
   proxy:
     driver: bridge

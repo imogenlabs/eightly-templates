@@ -12,3 +12,19 @@ services:
       - TZ=${TZ}
     volumes:
       - ${APPFOLDER}/nixopus:/config
+    networks:
+      - proxy
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.nixopus-rtr.entrypoints=https"
+      - "traefik.http.routers.nixopus-rtr.rule=Host(`nixopus.${DOMAIN}`)"
+      - "traefik.http.routers.nixopus-rtr.tls=true"
+      - "traefik.http.routers.nixopus-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.nixopus-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.nixopus-rtr.service=nixopus-svc"
+      - "traefik.http.services.nixopus-svc.loadbalancer.server.port=7443"
+networks:
+  proxy:
+    driver: bridge
+    external: true

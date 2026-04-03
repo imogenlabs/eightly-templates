@@ -22,6 +22,16 @@ services:
       - proxy
     volumes:
       - /opt/appdata/ampd:/opt/ampd/home:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.ampd-rtr.entrypoints=https"
+      - "traefik.http.routers.ampd-rtr.rule=Host(`ampd.${DOMAIN}`)"
+      - "traefik.http.routers.ampd-rtr.tls=true"
+      - "traefik.http.routers.ampd-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.ampd-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.ampd-rtr.service=ampd-svc"
+      - "traefik.http.services.ampd-svc.loadbalancer.server.port=8080"
 networks:
   proxy:
     driver: bridge

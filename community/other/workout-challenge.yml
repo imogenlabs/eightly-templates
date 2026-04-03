@@ -14,3 +14,19 @@ services:
       - TZ=${TZ}
     volumes:
       - ${APPFOLDER}/workout-challenge:/config
+    networks:
+      - proxy
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.workout-challenge-rtr.entrypoints=https"
+      - "traefik.http.routers.workout-challenge-rtr.rule=Host(`workout-challenge.${DOMAIN}`)"
+      - "traefik.http.routers.workout-challenge-rtr.tls=true"
+      - "traefik.http.routers.workout-challenge-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.workout-challenge-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.workout-challenge-rtr.service=workout-challenge-svc"
+      - "traefik.http.services.workout-challenge-svc.loadbalancer.server.port=80"
+networks:
+  proxy:
+    driver: bridge
+    external: true

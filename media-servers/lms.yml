@@ -17,6 +17,16 @@ services:
       - /opt/appdata/lms/music:/music:ro
       - /opt/appdata/lms/var/lms:/var/lms:rw
       - /opt/appdata/lms/etc/:/etc/:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.lms-rtr.entrypoints=https"
+      - "traefik.http.routers.lms-rtr.rule=Host(`lms.${DOMAIN}`)"
+      - "traefik.http.routers.lms-rtr.tls=true"
+      - "traefik.http.routers.lms-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.lms-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.lms-rtr.service=lms-svc"
+      - "traefik.http.services.lms-svc.loadbalancer.server.port=5082"
 networks:
   proxy:
     driver: bridge

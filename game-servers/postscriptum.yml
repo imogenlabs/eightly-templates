@@ -17,6 +17,16 @@ services:
     volumes:
       - /opt/appdata/postscriptum/serverdata/steamcmd:/serverdata/steamcmd:rw
       - /opt/appdata/postscriptum/serverdata/serverfiles:/serverdata/serverfiles:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.postscriptum-rtr.entrypoints=https"
+      - "traefik.http.routers.postscriptum-rtr.rule=Host(`postscriptum.${DOMAIN}`)"
+      - "traefik.http.routers.postscriptum-rtr.tls=true"
+      - "traefik.http.routers.postscriptum-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.postscriptum-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.postscriptum-rtr.service=postscriptum-svc"
+      - "traefik.http.services.postscriptum-svc.loadbalancer.server.port=10027"
 networks:
   proxy:
     driver: bridge

@@ -16,6 +16,16 @@ services:
       - proxy
     volumes:
       - /opt/appdata/thrifty/database:/data:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.thrifty-api-rtr.entrypoints=https"
+      - "traefik.http.routers.thrifty-api-rtr.rule=Host(`thrifty-api.${DOMAIN}`)"
+      - "traefik.http.routers.thrifty-api-rtr.tls=true"
+      - "traefik.http.routers.thrifty-api-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.thrifty-api-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.thrifty-api-rtr.service=thrifty-api-svc"
+      - "traefik.http.services.thrifty-api-svc.loadbalancer.server.port=8080"
 networks:
   proxy:
     driver: bridge

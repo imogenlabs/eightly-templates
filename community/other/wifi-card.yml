@@ -13,6 +13,16 @@ services:
       - 8000:80/tcp
     networks:
       - proxy
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.wifi-card-rtr.entrypoints=https"
+      - "traefik.http.routers.wifi-card-rtr.rule=Host(`wifi-card.${DOMAIN}`)"
+      - "traefik.http.routers.wifi-card-rtr.tls=true"
+      - "traefik.http.routers.wifi-card-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.wifi-card-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.wifi-card-rtr.service=wifi-card-svc"
+      - "traefik.http.services.wifi-card-svc.loadbalancer.server.port=80"
 networks:
   proxy:
     driver: bridge

@@ -15,6 +15,16 @@ services:
       - proxy
     volumes:
       - /opt/appdata/flood-ui/.local/share/flood:/.local/share/flood:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.flood-ui-rtr.entrypoints=https"
+      - "traefik.http.routers.flood-ui-rtr.rule=Host(`flood-ui.${DOMAIN}`)"
+      - "traefik.http.routers.flood-ui-rtr.tls=true"
+      - "traefik.http.routers.flood-ui-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.flood-ui-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.flood-ui-rtr.service=flood-ui-svc"
+      - "traefik.http.services.flood-ui-svc.loadbalancer.server.port=3000"
 networks:
   proxy:
     driver: bridge

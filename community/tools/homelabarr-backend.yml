@@ -20,6 +20,16 @@ services:
     volumes:
       - /var/run/docker.sock:/var/run/docker.sock:rw
     privileged: true
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.homelabarr-backend-rtr.entrypoints=https"
+      - "traefik.http.routers.homelabarr-backend-rtr.rule=Host(`homelabarr-backend.${DOMAIN}`)"
+      - "traefik.http.routers.homelabarr-backend-rtr.tls=true"
+      - "traefik.http.routers.homelabarr-backend-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.homelabarr-backend-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.homelabarr-backend-rtr.service=homelabarr-backend-svc"
+      - "traefik.http.services.homelabarr-backend-svc.loadbalancer.server.port=3001"
 networks:
   proxy:
     driver: bridge

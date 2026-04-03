@@ -15,6 +15,16 @@ services:
       - proxy
     volumes:
       - /opt/appdata/myspeed:/myspeed/data:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.myspeed-rtr.entrypoints=https"
+      - "traefik.http.routers.myspeed-rtr.rule=Host(`myspeed.${DOMAIN}`)"
+      - "traefik.http.routers.myspeed-rtr.tls=true"
+      - "traefik.http.routers.myspeed-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.myspeed-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.myspeed-rtr.service=myspeed-svc"
+      - "traefik.http.services.myspeed-svc.loadbalancer.server.port=5216"
 networks:
   proxy:
     driver: bridge

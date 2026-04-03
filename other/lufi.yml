@@ -16,6 +16,16 @@ services:
     volumes:
       - /opt/appdata/lufi/files:/lufi/files:rw
       - /opt/appdata/lufi/lufi.conf:/home/nonroot/lufi/lufi.conf:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.lufi-rtr.entrypoints=https"
+      - "traefik.http.routers.lufi-rtr.rule=Host(`lufi.${DOMAIN}`)"
+      - "traefik.http.routers.lufi-rtr.tls=true"
+      - "traefik.http.routers.lufi-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.lufi-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.lufi-rtr.service=lufi-svc"
+      - "traefik.http.services.lufi-svc.loadbalancer.server.port=8081"
 networks:
   proxy:
     driver: bridge

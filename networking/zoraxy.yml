@@ -20,6 +20,16 @@ services:
     volumes:
       - /opt/appdata/zoraxy/opt/zoraxy/config:/opt/zoraxy/config:rw
       - /opt/appdata/zoraxy/var/run/docker.sock:/var/run/docker.sock:ro
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.zoraxy-rtr.entrypoints=https"
+      - "traefik.http.routers.zoraxy-rtr.rule=Host(`zoraxy.${DOMAIN}`)"
+      - "traefik.http.routers.zoraxy-rtr.tls=true"
+      - "traefik.http.routers.zoraxy-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.zoraxy-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.zoraxy-rtr.service=zoraxy-svc"
+      - "traefik.http.services.zoraxy-svc.loadbalancer.server.port=80"
 networks:
   proxy:
     driver: bridge

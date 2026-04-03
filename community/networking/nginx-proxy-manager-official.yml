@@ -20,6 +20,16 @@ services:
       - /opt/appdata/nginx-proxy-manager-official/data:/data:rw
       - /opt/appdata/nginx-proxy-manager-official/etc/letsencrypt:/etc/letsencrypt:rw
       - /opt/appdata/nginx-proxy-manager-official/var/log:/var/log:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.nginx-proxy-manager-official-rtr.entrypoints=https"
+      - "traefik.http.routers.nginx-proxy-manager-official-rtr.rule=Host(`nginx-proxy-manager-official.${DOMAIN}`)"
+      - "traefik.http.routers.nginx-proxy-manager-official-rtr.tls=true"
+      - "traefik.http.routers.nginx-proxy-manager-official-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.nginx-proxy-manager-official-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.nginx-proxy-manager-official-rtr.service=nginx-proxy-manager-official-svc"
+      - "traefik.http.services.nginx-proxy-manager-official-svc.loadbalancer.server.port=81"
 networks:
   proxy:
     driver: bridge

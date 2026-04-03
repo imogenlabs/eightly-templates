@@ -17,6 +17,16 @@ services:
       - proxy
     volumes:
       - /opt/appdata/albyhub:/data:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.albyhub-rtr.entrypoints=https"
+      - "traefik.http.routers.albyhub-rtr.rule=Host(`albyhub.${DOMAIN}`)"
+      - "traefik.http.routers.albyhub-rtr.tls=true"
+      - "traefik.http.routers.albyhub-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.albyhub-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.albyhub-rtr.service=albyhub-svc"
+      - "traefik.http.services.albyhub-svc.loadbalancer.server.port=8080"
 networks:
   proxy:
     driver: bridge

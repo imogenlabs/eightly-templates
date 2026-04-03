@@ -18,6 +18,16 @@ services:
       - proxy
     volumes:
       - /opt/appdata/joplinweb:/app/.config:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.joplinapp-rtr.entrypoints=https"
+      - "traefik.http.routers.joplinapp-rtr.rule=Host(`joplinapp.${DOMAIN}`)"
+      - "traefik.http.routers.joplinapp-rtr.tls=true"
+      - "traefik.http.routers.joplinapp-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.joplinapp-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.joplinapp-rtr.service=joplinapp-svc"
+      - "traefik.http.services.joplinapp-svc.loadbalancer.server.port=5800"
 networks:
   proxy:
     driver: bridge

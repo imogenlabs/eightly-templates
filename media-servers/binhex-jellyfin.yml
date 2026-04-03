@@ -19,6 +19,16 @@ services:
     volumes:
       - /opt/appdata/jellyfin:/config:rw
       - /mnt/user:/media:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.binhex-jellyfin-rtr.entrypoints=https"
+      - "traefik.http.routers.binhex-jellyfin-rtr.rule=Host(`binhex-jellyfin.${DOMAIN}`)"
+      - "traefik.http.routers.binhex-jellyfin-rtr.tls=true"
+      - "traefik.http.routers.binhex-jellyfin-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.binhex-jellyfin-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.binhex-jellyfin-rtr.service=binhex-jellyfin-svc"
+      - "traefik.http.services.binhex-jellyfin-svc.loadbalancer.server.port=8096"
 networks:
   proxy:
     driver: bridge

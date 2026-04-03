@@ -18,6 +18,16 @@ services:
       - /opt/appdata/bazarr/config:/config:rw
       - /opt/appdata/bazarr/movies:/movies:rw
       - /opt/appdata/bazarr/tv:/tv:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.bazarr-rtr.entrypoints=https"
+      - "traefik.http.routers.bazarr-rtr.rule=Host(`bazarr.${DOMAIN}`)"
+      - "traefik.http.routers.bazarr-rtr.tls=true"
+      - "traefik.http.routers.bazarr-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.bazarr-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.bazarr-rtr.service=bazarr-svc"
+      - "traefik.http.services.bazarr-svc.loadbalancer.server.port=6767"
 networks:
   proxy:
     driver: bridge

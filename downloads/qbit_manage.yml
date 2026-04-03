@@ -35,6 +35,16 @@ services:
     volumes:
       - /mnt/user:/Same/path/as/qbittorrent/downloads/:rw
       - /opt/appdata/qbit_manage:/config:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.qbit-manage-rtr.entrypoints=https"
+      - "traefik.http.routers.qbit-manage-rtr.rule=Host(`qbit-manage.${DOMAIN}`)"
+      - "traefik.http.routers.qbit-manage-rtr.tls=true"
+      - "traefik.http.routers.qbit-manage-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.qbit-manage-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.qbit-manage-rtr.service=qbit-manage-svc"
+      - "traefik.http.services.qbit-manage-svc.loadbalancer.server.port=8080"
 networks:
   proxy:
     driver: bridge

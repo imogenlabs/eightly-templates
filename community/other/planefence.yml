@@ -17,6 +17,16 @@ services:
     volumes:
       - /opt/appdata/planefence/data:/usr/share/planefence/persist:rw
       - /opt/appdata/planefence/html:/usr/share/planefence/html:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.planefence-rtr.entrypoints=https"
+      - "traefik.http.routers.planefence-rtr.rule=Host(`planefence.${DOMAIN}`)"
+      - "traefik.http.routers.planefence-rtr.tls=true"
+      - "traefik.http.routers.planefence-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.planefence-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.planefence-rtr.service=planefence-svc"
+      - "traefik.http.services.planefence-svc.loadbalancer.server.port=80"
 networks:
   proxy:
     driver: bridge

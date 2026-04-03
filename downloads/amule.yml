@@ -21,6 +21,16 @@ services:
       - /opt/appdata/amule/home/amule/.aMule:/home/amule/.aMule:rw
       - /opt/appdata/amule/incoming:/incoming:rw
       - /opt/appdata/amule/temp:/temp:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.amule-rtr.entrypoints=https"
+      - "traefik.http.routers.amule-rtr.rule=Host(`amule.${DOMAIN}`)"
+      - "traefik.http.routers.amule-rtr.tls=true"
+      - "traefik.http.routers.amule-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.amule-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.amule-rtr.service=amule-svc"
+      - "traefik.http.services.amule-svc.loadbalancer.server.port=4711"
 networks:
   proxy:
     driver: bridge

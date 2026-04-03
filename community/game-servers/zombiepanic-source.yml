@@ -17,6 +17,16 @@ services:
     volumes:
       - /opt/appdata/zombiepanic-source/serverdata/steamcmd:/serverdata/steamcmd:rw
       - /opt/appdata/zombiepanic-source/serverdata/serverfiles:/serverdata/serverfiles:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.zombiepanic-source-rtr.entrypoints=https"
+      - "traefik.http.routers.zombiepanic-source-rtr.rule=Host(`zombiepanic-source.${DOMAIN}`)"
+      - "traefik.http.routers.zombiepanic-source-rtr.tls=true"
+      - "traefik.http.routers.zombiepanic-source-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.zombiepanic-source-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.zombiepanic-source-rtr.service=zombiepanic-source-svc"
+      - "traefik.http.services.zombiepanic-source-svc.loadbalancer.server.port=27015"
 networks:
   proxy:
     driver: bridge

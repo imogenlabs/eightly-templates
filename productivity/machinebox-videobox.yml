@@ -16,6 +16,16 @@ services:
       - 8084:8080/tcp
     networks:
       - proxy
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.machinebox-videobox-rtr.entrypoints=https"
+      - "traefik.http.routers.machinebox-videobox-rtr.rule=Host(`machinebox-videobox.${DOMAIN}`)"
+      - "traefik.http.routers.machinebox-videobox-rtr.tls=true"
+      - "traefik.http.routers.machinebox-videobox-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.machinebox-videobox-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.machinebox-videobox-rtr.service=machinebox-videobox-svc"
+      - "traefik.http.services.machinebox-videobox-svc.loadbalancer.server.port=8080"
 networks:
   proxy:
     driver: bridge

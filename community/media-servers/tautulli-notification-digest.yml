@@ -16,6 +16,16 @@ services:
       - proxy
     volumes:
       - /opt/appdata/tautulli-notification-digest/config:/config:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.tautulli-notification-digest-rtr.entrypoints=https"
+      - "traefik.http.routers.tautulli-notification-digest-rtr.rule=Host(`tautulli-notification-digest.${DOMAIN}`)"
+      - "traefik.http.routers.tautulli-notification-digest-rtr.tls=true"
+      - "traefik.http.routers.tautulli-notification-digest-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.tautulli-notification-digest-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.tautulli-notification-digest-rtr.service=tautulli-notification-digest-svc"
+      - "traefik.http.services.tautulli-notification-digest-svc.loadbalancer.server.port=8078"
 networks:
   proxy:
     driver: bridge

@@ -13,6 +13,16 @@ services:
       - 80:80/tcp
     networks:
       - proxy
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.quiz-game-rtr.entrypoints=https"
+      - "traefik.http.routers.quiz-game-rtr.rule=Host(`quiz-game.${DOMAIN}`)"
+      - "traefik.http.routers.quiz-game-rtr.tls=true"
+      - "traefik.http.routers.quiz-game-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.quiz-game-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.quiz-game-rtr.service=quiz-game-svc"
+      - "traefik.http.services.quiz-game-svc.loadbalancer.server.port=80"
 networks:
   proxy:
     driver: bridge

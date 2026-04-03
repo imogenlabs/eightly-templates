@@ -17,6 +17,16 @@ services:
       - proxy
     volumes:
       - /opt/appdata/bookstack/config:/config:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.bookstack-rtr.entrypoints=https"
+      - "traefik.http.routers.bookstack-rtr.rule=Host(`bookstack.${DOMAIN}`)"
+      - "traefik.http.routers.bookstack-rtr.tls=true"
+      - "traefik.http.routers.bookstack-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.bookstack-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.bookstack-rtr.service=bookstack-svc"
+      - "traefik.http.services.bookstack-svc.loadbalancer.server.port=80"
 networks:
   proxy:
     driver: bridge

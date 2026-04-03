@@ -17,6 +17,16 @@ services:
       - proxy
     volumes:
       - /opt/appdata/webcord/config:/config:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.webcord-rtr.entrypoints=https"
+      - "traefik.http.routers.webcord-rtr.rule=Host(`webcord.${DOMAIN}`)"
+      - "traefik.http.routers.webcord-rtr.tls=true"
+      - "traefik.http.routers.webcord-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.webcord-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.webcord-rtr.service=webcord-svc"
+      - "traefik.http.services.webcord-svc.loadbalancer.server.port=3000"
 networks:
   proxy:
     driver: bridge

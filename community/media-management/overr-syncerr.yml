@@ -45,6 +45,16 @@ services:
       - /opt/appdata/overr-syncerr/kometa/config:/kometa/config:rw
       - /opt/appdata/overr-syncerr/config:/config:rw
       - /var/run/docker.sock:/var/run/docker.sock:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.overr-syncerr-rtr.entrypoints=https"
+      - "traefik.http.routers.overr-syncerr-rtr.rule=Host(`overr-syncerr.${DOMAIN}`)"
+      - "traefik.http.routers.overr-syncerr-rtr.tls=true"
+      - "traefik.http.routers.overr-syncerr-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.overr-syncerr-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.overr-syncerr-rtr.service=overr-syncerr-svc"
+      - "traefik.http.services.overr-syncerr-svc.loadbalancer.server.port=8089"
 networks:
   proxy:
     driver: bridge

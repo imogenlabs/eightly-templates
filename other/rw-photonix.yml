@@ -34,6 +34,16 @@ services:
       - /opt/appdata/rw-photonix/data/raw-photos-processed:/data/raw-photos-processed:rw
       - /opt/appdata/rw-photonix/data/cache:/data/cache:rw
       - /opt/appdata/rw-photonix/data/models:/data/models:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.rw-photonix-rtr.entrypoints=https"
+      - "traefik.http.routers.rw-photonix-rtr.rule=Host(`rw-photonix.${DOMAIN}`)"
+      - "traefik.http.routers.rw-photonix-rtr.tls=true"
+      - "traefik.http.routers.rw-photonix-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.rw-photonix-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.rw-photonix-rtr.service=rw-photonix-svc"
+      - "traefik.http.services.rw-photonix-svc.loadbalancer.server.port=80"
 networks:
   proxy:
     driver: bridge

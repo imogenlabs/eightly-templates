@@ -21,6 +21,16 @@ services:
       - /opt/appdata/scraperr/api_data:/project/app/data:rw
       - /var/run/docker.sock:/var/run/docker.sock:ro
     privileged: true
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.scraperr-api-rtr.entrypoints=https"
+      - "traefik.http.routers.scraperr-api-rtr.rule=Host(`scraperr-api.${DOMAIN}`)"
+      - "traefik.http.routers.scraperr-api-rtr.tls=true"
+      - "traefik.http.routers.scraperr-api-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.scraperr-api-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.scraperr-api-rtr.service=scraperr-api-svc"
+      - "traefik.http.services.scraperr-api-svc.loadbalancer.server.port=8000"
 networks:
   proxy:
     driver: bridge

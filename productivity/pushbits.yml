@@ -15,6 +15,16 @@ services:
       - proxy
     volumes:
       - /opt/appdata/pushbits/data:/data:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.pushbits-rtr.entrypoints=https"
+      - "traefik.http.routers.pushbits-rtr.rule=Host(`pushbits.${DOMAIN}`)"
+      - "traefik.http.routers.pushbits-rtr.tls=true"
+      - "traefik.http.routers.pushbits-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.pushbits-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.pushbits-rtr.service=pushbits-svc"
+      - "traefik.http.services.pushbits-svc.loadbalancer.server.port=8080"
 networks:
   proxy:
     driver: bridge

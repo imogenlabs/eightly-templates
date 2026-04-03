@@ -14,3 +14,19 @@ services:
       - TZ=${TZ}
     volumes:
       - ${APPFOLDER}/tooljet:/config
+    networks:
+      - proxy
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.tooljet-rtr.entrypoints=https"
+      - "traefik.http.routers.tooljet-rtr.rule=Host(`tooljet.${DOMAIN}`)"
+      - "traefik.http.routers.tooljet-rtr.tls=true"
+      - "traefik.http.routers.tooljet-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.tooljet-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.tooljet-rtr.service=tooljet-svc"
+      - "traefik.http.services.tooljet-svc.loadbalancer.server.port=8082"
+networks:
+  proxy:
+    driver: bridge
+    external: true

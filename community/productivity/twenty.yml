@@ -15,6 +15,16 @@ services:
       - /opt/appdata/twenty/data:/data:rw
     networks:
       - proxy
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.twenty-rtr.entrypoints=https"
+      - "traefik.http.routers.twenty-rtr.rule=Host(`twenty.${DOMAIN}`)"
+      - "traefik.http.routers.twenty-rtr.tls=true"
+      - "traefik.http.routers.twenty-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.twenty-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.twenty-rtr.service=twenty-svc"
+      - "traefik.http.services.twenty-svc.loadbalancer.server.port=3000"
 networks:
   proxy:
     driver: bridge

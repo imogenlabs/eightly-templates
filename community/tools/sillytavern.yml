@@ -17,6 +17,16 @@ services:
       - /opt/appdata/STConfig/Config:/home/node/app/config:rw
       - /opt/appdata/STConfig/Plugins:/plugins:rw
       - /opt/appdata/STConfig/Data:/home/node/app/data:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.sillytavern-rtr.entrypoints=https"
+      - "traefik.http.routers.sillytavern-rtr.rule=Host(`sillytavern.${DOMAIN}`)"
+      - "traefik.http.routers.sillytavern-rtr.tls=true"
+      - "traefik.http.routers.sillytavern-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.sillytavern-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.sillytavern-rtr.service=sillytavern-svc"
+      - "traefik.http.services.sillytavern-svc.loadbalancer.server.port=8000"
 networks:
   proxy:
     driver: bridge

@@ -15,6 +15,16 @@ services:
       - proxy
     volumes:
       - /opt/appdata/scraparr/config/:/scraparr/config/:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.scraparr-rtr.entrypoints=https"
+      - "traefik.http.routers.scraparr-rtr.rule=Host(`scraparr.${DOMAIN}`)"
+      - "traefik.http.routers.scraparr-rtr.tls=true"
+      - "traefik.http.routers.scraparr-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.scraparr-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.scraparr-rtr.service=scraparr-svc"
+      - "traefik.http.services.scraparr-svc.loadbalancer.server.port=7100"
 networks:
   proxy:
     driver: bridge

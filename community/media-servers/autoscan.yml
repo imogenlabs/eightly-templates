@@ -16,6 +16,16 @@ services:
       - proxy
     volumes:
       - /opt/appdata/autoscan/config:/config:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.autoscan-rtr.entrypoints=https"
+      - "traefik.http.routers.autoscan-rtr.rule=Host(`autoscan.${DOMAIN}`)"
+      - "traefik.http.routers.autoscan-rtr.tls=true"
+      - "traefik.http.routers.autoscan-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.autoscan-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.autoscan-rtr.service=autoscan-svc"
+      - "traefik.http.services.autoscan-svc.loadbalancer.server.port=3030"
 networks:
   proxy:
     driver: bridge

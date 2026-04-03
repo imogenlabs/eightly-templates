@@ -22,6 +22,16 @@ services:
       - 8080:8080/tcp
     networks:
       - proxy
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.authportal-rtr.entrypoints=https"
+      - "traefik.http.routers.authportal-rtr.rule=Host(`authportal.${DOMAIN}`)"
+      - "traefik.http.routers.authportal-rtr.tls=true"
+      - "traefik.http.routers.authportal-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.authportal-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.authportal-rtr.service=authportal-svc"
+      - "traefik.http.services.authportal-svc.loadbalancer.server.port=8080"
 networks:
   proxy:
     driver: bridge

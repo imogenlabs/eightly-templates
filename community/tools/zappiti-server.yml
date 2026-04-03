@@ -17,6 +17,16 @@ services:
     volumes:
       - /opt/appdata/zappiti/bin:/app/bin:rw,slave
       - /opt/appdata/zappiti/data:/app/data:rw,slave
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.zappiti-server-rtr.entrypoints=https"
+      - "traefik.http.routers.zappiti-server-rtr.rule=Host(`zappiti-server.${DOMAIN}`)"
+      - "traefik.http.routers.zappiti-server-rtr.tls=true"
+      - "traefik.http.routers.zappiti-server-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.zappiti-server-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.zappiti-server-rtr.service=zappiti-server-svc"
+      - "traefik.http.services.zappiti-server-svc.loadbalancer.server.port=8777"
 networks:
   proxy:
     driver: bridge

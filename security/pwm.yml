@@ -16,6 +16,16 @@ services:
       - proxy
     volumes:
       - /opt/appdata/pwm/usr/share/pwm:/usr/share/pwm:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.pwm-rtr.entrypoints=https"
+      - "traefik.http.routers.pwm-rtr.rule=Host(`pwm.${DOMAIN}`)"
+      - "traefik.http.routers.pwm-rtr.tls=true"
+      - "traefik.http.routers.pwm-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.pwm-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.pwm-rtr.service=pwm-svc"
+      - "traefik.http.services.pwm-svc.loadbalancer.server.port=8080"
 networks:
   proxy:
     driver: bridge

@@ -17,6 +17,16 @@ services:
       - /opt/appdata/music-manager-for-plex/exports:/app/Exports:rw
       - /opt/appdata/music-manager-for-plex/presets:/app/Playlist_Presets:rw
       - /opt/appdata/music-manager-for-plex/extras:/app/Extras:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.music-manager-for-plex-rtr.entrypoints=https"
+      - "traefik.http.routers.music-manager-for-plex-rtr.rule=Host(`music-manager-for-plex.${DOMAIN}`)"
+      - "traefik.http.routers.music-manager-for-plex-rtr.tls=true"
+      - "traefik.http.routers.music-manager-for-plex-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.music-manager-for-plex-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.music-manager-for-plex-rtr.service=music-manager-for-plex-svc"
+      - "traefik.http.services.music-manager-for-plex-svc.loadbalancer.server.port=8501"
 networks:
   proxy:
     driver: bridge

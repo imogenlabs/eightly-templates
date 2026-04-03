@@ -20,6 +20,16 @@ services:
     volumes:
       - /opt/appdata/coolercontrol:/etc/coolercontrol:rw
       - /sys/class/hwmon:/sys/class/hwmon:ro
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.coolercontrol-rtr.entrypoints=https"
+      - "traefik.http.routers.coolercontrol-rtr.rule=Host(`coolercontrol.${DOMAIN}`)"
+      - "traefik.http.routers.coolercontrol-rtr.tls=true"
+      - "traefik.http.routers.coolercontrol-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.coolercontrol-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.coolercontrol-rtr.service=coolercontrol-svc"
+      - "traefik.http.services.coolercontrol-svc.loadbalancer.server.port=11987"
 networks:
   proxy:
     driver: bridge

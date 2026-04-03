@@ -15,6 +15,16 @@ services:
       - 8363:8363/tcp
     networks:
       - proxy
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.couchtube-rtr.entrypoints=https"
+      - "traefik.http.routers.couchtube-rtr.rule=Host(`couchtube.${DOMAIN}`)"
+      - "traefik.http.routers.couchtube-rtr.tls=true"
+      - "traefik.http.routers.couchtube-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.couchtube-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.couchtube-rtr.service=couchtube-svc"
+      - "traefik.http.services.couchtube-svc.loadbalancer.server.port=8363"
 networks:
   proxy:
     driver: bridge

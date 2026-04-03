@@ -20,6 +20,16 @@ services:
       - /opt/appdata/onlyoffice/mysql/data:/var/lib/mysql:rw
       - /opt/appdata/onlyoffice/mysql/initdb:/docker-entrypoint-initdb.d:rw
       - /opt/appdata/onlyoffice/mysql/logs:/var/log/mysql:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.onlyoffice-mysql-server-rtr.entrypoints=https"
+      - "traefik.http.routers.onlyoffice-mysql-server-rtr.rule=Host(`onlyoffice-mysql-server.${DOMAIN}`)"
+      - "traefik.http.routers.onlyoffice-mysql-server-rtr.tls=true"
+      - "traefik.http.routers.onlyoffice-mysql-server-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.onlyoffice-mysql-server-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.onlyoffice-mysql-server-rtr.service=onlyoffice-mysql-server-svc"
+      - "traefik.http.services.onlyoffice-mysql-server-svc.loadbalancer.server.port=3306"
 networks:
   proxy:
     driver: bridge

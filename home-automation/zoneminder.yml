@@ -17,6 +17,16 @@ services:
     volumes:
       - /opt/appdata/Zoneminder:/config:rw
       - /mnt/zoneminder_data:/var/user/zoneminder:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.zoneminder-rtr.entrypoints=https"
+      - "traefik.http.routers.zoneminder-rtr.rule=Host(`zoneminder.${DOMAIN}`)"
+      - "traefik.http.routers.zoneminder-rtr.tls=true"
+      - "traefik.http.routers.zoneminder-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.zoneminder-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.zoneminder-rtr.service=zoneminder-svc"
+      - "traefik.http.services.zoneminder-svc.loadbalancer.server.port=443"
 networks:
   proxy:
     driver: bridge

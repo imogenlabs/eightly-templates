@@ -1,6 +1,6 @@
 # HomelabARR Templates -- Catalog Statistics
 
-Generated: 2026-04-03T03:46:46.785362+00:00
+Generated: 2026-04-03T03:51:17.465244+00:00
 
 ## Overview
 
@@ -16,32 +16,32 @@ Generated: 2026-04-03T03:46:46.785362+00:00
 | Tier   | Count | Pct    | Bar                            |
 |--------|-------|--------|--------------------------------|
 | Gold   |     9 |   0.1% | `..............................` |
-| Silver |    60 |   1.0% | `..............................` |
-| Bronze | 6,064 |  98.9% | `##############################` |
+| Silver | 4,577 |  74.6% | `######################........` |
+| Bronze | 1,547 |  25.2% | `########......................` |
 
 ## Categories
 
 | Category | Total | Curated | Community | Gold | Silver | Bronze |
 |----------|-------|---------|-----------|------|--------|--------|
-| ai | 229 | 109 | 120 | 6 | 1 | 222 |
-| backup | 259 | 120 | 139 | 0 | 0 | 259 |
-| cloud | 300 | 132 | 168 | 0 | 0 | 300 |
-| crypto | 203 | 101 | 102 | 0 | 0 | 203 |
-| downloads | 359 | 175 | 184 | 0 | 4 | 355 |
-| drivers | 12 | 6 | 6 | 0 | 0 | 12 |
-| game-servers | 518 | 257 | 261 | 0 | 0 | 518 |
-| home-automation | 298 | 147 | 151 | 0 | 0 | 298 |
-| media-management | 148 | 73 | 75 | 1 | 8 | 139 |
-| media-servers | 348 | 166 | 182 | 0 | 1 | 347 |
-| monitoring | 157 | 62 | 95 | 1 | 2 | 154 |
-| networking | 334 | 157 | 177 | 0 | 0 | 334 |
-| other | 1,284 | 554 | 730 | 0 | 0 | 1,284 |
-| productivity | 932 | 396 | 536 | 0 | 0 | 932 |
-| security | 229 | 99 | 130 | 0 | 0 | 229 |
-| self-hosted | 34 | 34 | 0 | 1 | 22 | 11 |
-| selfhosted | 25 | 0 | 25 | 0 | 0 | 25 |
-| system | 12 | 12 | 0 | 0 | 8 | 4 |
-| tools | 437 | 0 | 437 | 0 | 0 | 437 |
+| ai | 229 | 109 | 120 | 6 | 192 | 31 |
+| backup | 259 | 120 | 139 | 0 | 183 | 76 |
+| cloud | 300 | 132 | 168 | 0 | 224 | 76 |
+| crypto | 203 | 101 | 102 | 0 | 194 | 9 |
+| downloads | 359 | 175 | 184 | 0 | 262 | 97 |
+| drivers | 12 | 6 | 6 | 0 | 8 | 4 |
+| game-servers | 518 | 257 | 261 | 0 | 464 | 54 |
+| home-automation | 298 | 147 | 151 | 0 | 183 | 115 |
+| media-management | 148 | 73 | 75 | 1 | 103 | 44 |
+| media-servers | 348 | 166 | 182 | 0 | 232 | 116 |
+| monitoring | 157 | 62 | 95 | 1 | 93 | 63 |
+| networking | 334 | 157 | 177 | 0 | 220 | 114 |
+| other | 1,284 | 554 | 730 | 0 | 963 | 321 |
+| productivity | 932 | 396 | 536 | 0 | 772 | 160 |
+| security | 229 | 99 | 130 | 0 | 160 | 69 |
+| self-hosted | 34 | 34 | 0 | 1 | 25 | 8 |
+| selfhosted | 25 | 0 | 25 | 0 | 10 | 15 |
+| system | 12 | 12 | 0 | 0 | 9 | 3 |
+| tools | 437 | 0 | 437 | 0 | 266 | 171 |
 | transcoding | 4 | 4 | 0 | 0 | 4 | 0 |
 | virtual-desktops | 11 | 10 | 1 | 0 | 10 | 1 |
 
@@ -49,8 +49,8 @@ Generated: 2026-04-03T03:46:46.785362+00:00
 
 | Feature          | Count | Coverage |
 |------------------|-------|----------|
-| Traefik support | 68 | 1.1% |
-| Authelia support | 65 | 1.1% |
+| Traefik support | 4,585 | 74.8% |
+| Authelia support | 4,582 | 74.7% |
 | Health checks | 4 | 0.1% |
 | Resource limits | 9 | 0.1% |
 | Named volumes | 32 | 0.5% |
@@ -95,7 +95,7 @@ Generated: 2026-04-03T03:46:46.785362+00:00
 
 | Network | Templates | Share |
 |---------|-----------|-------|
-| proxy | 5,186 | 84.6% |
-| none (default bridge) | 947 | 15.4% |
+| proxy | 5,424 | 88.4% |
+| none (default bridge) | 709 | 11.6% |
 | ${DOCKERNETWORK} | 76 | 1.2% |
 | default | 5 | 0.1% |

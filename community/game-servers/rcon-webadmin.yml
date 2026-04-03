@@ -16,6 +16,16 @@ services:
       - proxy
     volumes:
       - /opt/appdata/rcon-webadmin/opt/rcon-web-admin/db:/opt/rcon-web-admin/db:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.rcon-webadmin-rtr.entrypoints=https"
+      - "traefik.http.routers.rcon-webadmin-rtr.rule=Host(`rcon-webadmin.${DOMAIN}`)"
+      - "traefik.http.routers.rcon-webadmin-rtr.tls=true"
+      - "traefik.http.routers.rcon-webadmin-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.rcon-webadmin-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.rcon-webadmin-rtr.service=rcon-webadmin-svc"
+      - "traefik.http.services.rcon-webadmin-svc.loadbalancer.server.port=4326"
 networks:
   proxy:
     driver: bridge

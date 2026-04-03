@@ -20,6 +20,16 @@ services:
       - /opt/appdata/selfhst-icons/app/icons/png:/app/icons/png:ro
       - /opt/appdata/selfhst-icons/app/icons/ico:/app/icons/ico:ro
       - /opt/appdata/selfhst-icons/app/icons/custom:/app/icons/custom:ro
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.selfhst-icons-rtr.entrypoints=https"
+      - "traefik.http.routers.selfhst-icons-rtr.rule=Host(`selfhst-icons.${DOMAIN}`)"
+      - "traefik.http.routers.selfhst-icons-rtr.tls=true"
+      - "traefik.http.routers.selfhst-icons-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.selfhst-icons-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.selfhst-icons-rtr.service=selfhst-icons-svc"
+      - "traefik.http.services.selfhst-icons-svc.loadbalancer.server.port=4050"
 networks:
   proxy:
     driver: bridge

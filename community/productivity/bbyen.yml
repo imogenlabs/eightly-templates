@@ -12,3 +12,19 @@ services:
       - TZ=${TZ}
     volumes:
       - ${APPFOLDER}/bbyen:/config
+    networks:
+      - proxy
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.bbyen-rtr.entrypoints=https"
+      - "traefik.http.routers.bbyen-rtr.rule=Host(`bbyen.${DOMAIN}`)"
+      - "traefik.http.routers.bbyen-rtr.tls=true"
+      - "traefik.http.routers.bbyen-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.bbyen-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.bbyen-rtr.service=bbyen-svc"
+      - "traefik.http.services.bbyen-svc.loadbalancer.server.port=3050"
+networks:
+  proxy:
+    driver: bridge
+    external: true

@@ -16,6 +16,16 @@ services:
     volumes:
       - /opt/appdata/posterr/usr/src/app/config:/usr/src/app/config:rw
       - /opt/appdata/posterr/usr/src/app/public/custom:/usr/src/app/public/custom:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.posterr-rtr.entrypoints=https"
+      - "traefik.http.routers.posterr-rtr.rule=Host(`posterr.${DOMAIN}`)"
+      - "traefik.http.routers.posterr-rtr.tls=true"
+      - "traefik.http.routers.posterr-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.posterr-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.posterr-rtr.service=posterr-svc"
+      - "traefik.http.services.posterr-svc.loadbalancer.server.port=3000"
 networks:
   proxy:
     driver: bridge

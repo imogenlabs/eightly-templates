@@ -17,6 +17,16 @@ services:
     volumes:
       - /opt/appdata/lifeisfeudal-yourown/serverdata/steamcmd:/serverdata/steamcmd:rw
       - /opt/appdata/lifeisfeudal-yourown/serverdata/serverfiles:/serverdata/serverfiles:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.lifeisfeudal-yourown-rtr.entrypoints=https"
+      - "traefik.http.routers.lifeisfeudal-yourown-rtr.rule=Host(`lifeisfeudal-yourown.${DOMAIN}`)"
+      - "traefik.http.routers.lifeisfeudal-yourown-rtr.tls=true"
+      - "traefik.http.routers.lifeisfeudal-yourown-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.lifeisfeudal-yourown-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.lifeisfeudal-yourown-rtr.service=lifeisfeudal-yourown-svc"
+      - "traefik.http.services.lifeisfeudal-yourown-svc.loadbalancer.server.port=28000"
 networks:
   proxy:
     driver: bridge

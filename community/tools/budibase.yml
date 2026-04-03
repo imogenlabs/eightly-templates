@@ -22,6 +22,16 @@ services:
     volumes:
       - /opt/appdata/budibase/data/:/data:rw
       - /opt/appdata/budibase/couchdb_data/:/opt/couchdb/data:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.budibase-rtr.entrypoints=https"
+      - "traefik.http.routers.budibase-rtr.rule=Host(`budibase.${DOMAIN}`)"
+      - "traefik.http.routers.budibase-rtr.tls=true"
+      - "traefik.http.routers.budibase-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.budibase-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.budibase-rtr.service=budibase-svc"
+      - "traefik.http.services.budibase-svc.loadbalancer.server.port=80"
 networks:
   proxy:
     driver: bridge

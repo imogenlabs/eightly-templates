@@ -20,6 +20,16 @@ services:
     volumes:
       - /opt/appdata/machinaris-hddcoin:/root/.chia:rw
       - /opt/appdata/machinaris-hddcoin-harvester/plots1:/plots1:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.machinaris-hddcoin-harvester-rtr.entrypoints=https"
+      - "traefik.http.routers.machinaris-hddcoin-harvester-rtr.rule=Host(`machinaris-hddcoin-harvester.${DOMAIN}`)"
+      - "traefik.http.routers.machinaris-hddcoin-harvester-rtr.tls=true"
+      - "traefik.http.routers.machinaris-hddcoin-harvester-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.machinaris-hddcoin-harvester-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.machinaris-hddcoin-harvester-rtr.service=machinaris-hddcoin-harvester-svc"
+      - "traefik.http.services.machinaris-hddcoin-harvester-svc.loadbalancer.server.port=8930"
 networks:
   proxy:
     driver: bridge

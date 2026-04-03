@@ -15,6 +15,16 @@ services:
       - proxy
     volumes:
       - /opt/appdata/myjd-api/config:/config:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.myjd-api-rtr.entrypoints=https"
+      - "traefik.http.routers.myjd-api-rtr.rule=Host(`myjd-api.${DOMAIN}`)"
+      - "traefik.http.routers.myjd-api-rtr.tls=true"
+      - "traefik.http.routers.myjd-api-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.myjd-api-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.myjd-api-rtr.service=myjd-api-svc"
+      - "traefik.http.services.myjd-api-svc.loadbalancer.server.port=8080"
 networks:
   proxy:
     driver: bridge

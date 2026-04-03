@@ -15,6 +15,16 @@ services:
       - proxy
     volumes:
       - /opt/appdata/zigbee2mqtt:/app/data:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.zigbee2mqtt-rtr.entrypoints=https"
+      - "traefik.http.routers.zigbee2mqtt-rtr.rule=Host(`zigbee2mqtt.${DOMAIN}`)"
+      - "traefik.http.routers.zigbee2mqtt-rtr.tls=true"
+      - "traefik.http.routers.zigbee2mqtt-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.zigbee2mqtt-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.zigbee2mqtt-rtr.service=zigbee2mqtt-svc"
+      - "traefik.http.services.zigbee2mqtt-svc.loadbalancer.server.port=8080"
 networks:
   proxy:
     driver: bridge

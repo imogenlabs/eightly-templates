@@ -15,6 +15,16 @@ services:
       - proxy
     volumes:
       - /mnt/cache/appdata/pgvector18:/var/lib/postgresql:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.pgvector-18-rtr.entrypoints=https"
+      - "traefik.http.routers.pgvector-18-rtr.rule=Host(`pgvector-18.${DOMAIN}`)"
+      - "traefik.http.routers.pgvector-18-rtr.tls=true"
+      - "traefik.http.routers.pgvector-18-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.pgvector-18-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.pgvector-18-rtr.service=pgvector-18-svc"
+      - "traefik.http.services.pgvector-18-svc.loadbalancer.server.port=5432"
 networks:
   proxy:
     driver: bridge

@@ -16,6 +16,16 @@ services:
     volumes:
       - /opt/appdata/printbed/print-files:/print-files:rw
       - /opt/appdata/printbed/appdata:/appdata:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.printbed-rtr.entrypoints=https"
+      - "traefik.http.routers.printbed-rtr.rule=Host(`printbed.${DOMAIN}`)"
+      - "traefik.http.routers.printbed-rtr.tls=true"
+      - "traefik.http.routers.printbed-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.printbed-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.printbed-rtr.service=printbed-svc"
+      - "traefik.http.services.printbed-svc.loadbalancer.server.port=8080"
 networks:
   proxy:
     driver: bridge

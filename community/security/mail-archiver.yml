@@ -48,6 +48,16 @@ services:
       - proxy
     volumes:
       - /opt/appdata/mailarchiver/data-protection-keys:/app/DataProtection-Keys:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.mail-archiver-rtr.entrypoints=https"
+      - "traefik.http.routers.mail-archiver-rtr.rule=Host(`mail-archiver.${DOMAIN}`)"
+      - "traefik.http.routers.mail-archiver-rtr.tls=true"
+      - "traefik.http.routers.mail-archiver-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.mail-archiver-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.mail-archiver-rtr.service=mail-archiver-svc"
+      - "traefik.http.services.mail-archiver-svc.loadbalancer.server.port=5000"
 networks:
   proxy:
     driver: bridge

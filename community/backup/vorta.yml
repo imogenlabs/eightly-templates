@@ -25,6 +25,16 @@ services:
       - /mnt/:/unraid/destination:rw
       - /mnt/:/restore/:rw
       - /opt/appdata/vorta:/config:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.vorta-rtr.entrypoints=https"
+      - "traefik.http.routers.vorta-rtr.rule=Host(`vorta.${DOMAIN}`)"
+      - "traefik.http.routers.vorta-rtr.tls=true"
+      - "traefik.http.routers.vorta-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.vorta-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.vorta-rtr.service=vorta-svc"
+      - "traefik.http.services.vorta-svc.loadbalancer.server.port=5800"
 networks:
   proxy:
     driver: bridge

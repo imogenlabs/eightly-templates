@@ -17,6 +17,16 @@ services:
     volumes:
       - /opt/appdata/anythingllm/.env:/app/server/.env:rw
       - /opt/appdata/anythingllm:/app/server/storage:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.anythingllm-rtr.entrypoints=https"
+      - "traefik.http.routers.anythingllm-rtr.rule=Host(`anythingllm.${DOMAIN}`)"
+      - "traefik.http.routers.anythingllm-rtr.tls=true"
+      - "traefik.http.routers.anythingllm-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.anythingllm-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.anythingllm-rtr.service=anythingllm-svc"
+      - "traefik.http.services.anythingllm-svc.loadbalancer.server.port=3001"
 networks:
   proxy:
     driver: bridge

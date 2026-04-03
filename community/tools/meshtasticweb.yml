@@ -14,6 +14,16 @@ services:
       - 8080:8080/tcp
     networks:
       - proxy
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.meshtasticweb-rtr.entrypoints=https"
+      - "traefik.http.routers.meshtasticweb-rtr.rule=Host(`meshtasticweb.${DOMAIN}`)"
+      - "traefik.http.routers.meshtasticweb-rtr.tls=true"
+      - "traefik.http.routers.meshtasticweb-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.meshtasticweb-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.meshtasticweb-rtr.service=meshtasticweb-svc"
+      - "traefik.http.services.meshtasticweb-svc.loadbalancer.server.port=8080"
 networks:
   proxy:
     driver: bridge

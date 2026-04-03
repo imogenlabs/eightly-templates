@@ -14,3 +14,19 @@ services:
       - TZ=${TZ}
     volumes:
       - ${APPFOLDER}/newsblur:/config
+    networks:
+      - proxy
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.newsblur-rtr.entrypoints=https"
+      - "traefik.http.routers.newsblur-rtr.rule=Host(`newsblur.${DOMAIN}`)"
+      - "traefik.http.routers.newsblur-rtr.tls=true"
+      - "traefik.http.routers.newsblur-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.newsblur-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.newsblur-rtr.service=newsblur-svc"
+      - "traefik.http.services.newsblur-svc.loadbalancer.server.port=8000"
+networks:
+  proxy:
+    driver: bridge
+    external: true

@@ -37,6 +37,16 @@ services:
     volumes:
       - /opt/appdata/mediainfo:/config:rw
       - /mnt/user:/storage:ro
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.mediainfo-rtr.entrypoints=https"
+      - "traefik.http.routers.mediainfo-rtr.rule=Host(`mediainfo.${DOMAIN}`)"
+      - "traefik.http.routers.mediainfo-rtr.tls=true"
+      - "traefik.http.routers.mediainfo-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.mediainfo-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.mediainfo-rtr.service=mediainfo-svc"
+      - "traefik.http.services.mediainfo-svc.loadbalancer.server.port=5800"
 networks:
   proxy:
     driver: bridge

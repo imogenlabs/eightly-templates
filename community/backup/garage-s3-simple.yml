@@ -21,6 +21,16 @@ services:
       - /opt/appdata/garage-s3-simple/meta:/meta:rw
       - /opt/appdata/garage-s3-simple/data:/data:rw
       - /opt/appdata/garage-s3-simple/config:/config:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.garage-s3-simple-rtr.entrypoints=https"
+      - "traefik.http.routers.garage-s3-simple-rtr.rule=Host(`garage-s3-simple.${DOMAIN}`)"
+      - "traefik.http.routers.garage-s3-simple-rtr.tls=true"
+      - "traefik.http.routers.garage-s3-simple-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.garage-s3-simple-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.garage-s3-simple-rtr.service=garage-s3-simple-svc"
+      - "traefik.http.services.garage-s3-simple-svc.loadbalancer.server.port=9000"
 networks:
   proxy:
     driver: bridge

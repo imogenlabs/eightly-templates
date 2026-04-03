@@ -18,6 +18,16 @@ services:
     volumes:
       - /opt/appdata/dashy/app/user-data/:/app/user-data/:rw
       - /opt/appdata/dashy/app/user-data/item-icons/:/app/user-data/item-icons/:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.dashy-rtr.entrypoints=https"
+      - "traefik.http.routers.dashy-rtr.rule=Host(`dashy.${DOMAIN}`)"
+      - "traefik.http.routers.dashy-rtr.tls=true"
+      - "traefik.http.routers.dashy-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.dashy-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.dashy-rtr.service=dashy-svc"
+      - "traefik.http.services.dashy-svc.loadbalancer.server.port=8080"
 networks:
   proxy:
     driver: bridge

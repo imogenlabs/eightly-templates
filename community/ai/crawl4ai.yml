@@ -16,6 +16,16 @@ services:
       - proxy
     volumes:
       - /dev/shm:/dev/shm:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.crawl4ai-rtr.entrypoints=https"
+      - "traefik.http.routers.crawl4ai-rtr.rule=Host(`crawl4ai.${DOMAIN}`)"
+      - "traefik.http.routers.crawl4ai-rtr.tls=true"
+      - "traefik.http.routers.crawl4ai-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.crawl4ai-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.crawl4ai-rtr.service=crawl4ai-svc"
+      - "traefik.http.services.crawl4ai-svc.loadbalancer.server.port=11235"
 networks:
   proxy:
     driver: bridge

@@ -18,6 +18,16 @@ services:
       - /opt/appdata/starbase/app/public/favicon.ico:/app/public/favicon.ico:rw
       - /opt/appdata/starbase/app/public/logo.png:/app/public/logo.png:rw
       - /opt/appdata/starbase/app/public/icons:/app/public/icons:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.starbase-rtr.entrypoints=https"
+      - "traefik.http.routers.starbase-rtr.rule=Host(`starbase.${DOMAIN}`)"
+      - "traefik.http.routers.starbase-rtr.tls=true"
+      - "traefik.http.routers.starbase-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.starbase-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.starbase-rtr.service=starbase-svc"
+      - "traefik.http.services.starbase-svc.loadbalancer.server.port=4173"
 networks:
   proxy:
     driver: bridge

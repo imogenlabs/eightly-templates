@@ -17,6 +17,16 @@ services:
       - proxy
     volumes:
       - /opt/appdata/ps3netsrv/games:/games:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.ps3netsrv-rtr.entrypoints=https"
+      - "traefik.http.routers.ps3netsrv-rtr.rule=Host(`ps3netsrv.${DOMAIN}`)"
+      - "traefik.http.routers.ps3netsrv-rtr.tls=true"
+      - "traefik.http.routers.ps3netsrv-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.ps3netsrv-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.ps3netsrv-rtr.service=ps3netsrv-svc"
+      - "traefik.http.services.ps3netsrv-svc.loadbalancer.server.port=38008"
 networks:
   proxy:
     driver: bridge

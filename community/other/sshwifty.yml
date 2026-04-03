@@ -16,6 +16,16 @@ services:
     volumes:
       - /opt/appdata/sshwifty/certs/:/certs/:rw
       - /opt/appdata/sshwifty/home/sshwifty/.config/:/home/sshwifty/.config/:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.sshwifty-rtr.entrypoints=https"
+      - "traefik.http.routers.sshwifty-rtr.rule=Host(`sshwifty.${DOMAIN}`)"
+      - "traefik.http.routers.sshwifty-rtr.tls=true"
+      - "traefik.http.routers.sshwifty-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.sshwifty-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.sshwifty-rtr.service=sshwifty-svc"
+      - "traefik.http.services.sshwifty-svc.loadbalancer.server.port=8182"
 networks:
   proxy:
     driver: bridge

@@ -15,6 +15,16 @@ services:
       - 8123:8080/tcp
     networks:
       - proxy
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.kitchenowl-web-rtr.entrypoints=https"
+      - "traefik.http.routers.kitchenowl-web-rtr.rule=Host(`kitchenowl-web.${DOMAIN}`)"
+      - "traefik.http.routers.kitchenowl-web-rtr.tls=true"
+      - "traefik.http.routers.kitchenowl-web-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.kitchenowl-web-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.kitchenowl-web-rtr.service=kitchenowl-web-svc"
+      - "traefik.http.services.kitchenowl-web-svc.loadbalancer.server.port=8080"
 networks:
   proxy:
     driver: bridge

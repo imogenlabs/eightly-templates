@@ -21,6 +21,16 @@ services:
     volumes:
       - /opt/appdata/pinepods/downloads:/opt/pinepods/downloads:rw
       - /opt/appdata/pinepods/backups:/opt/pinepods/backups:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.pinepods-rtr.entrypoints=https"
+      - "traefik.http.routers.pinepods-rtr.rule=Host(`pinepods.${DOMAIN}`)"
+      - "traefik.http.routers.pinepods-rtr.tls=true"
+      - "traefik.http.routers.pinepods-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.pinepods-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.pinepods-rtr.service=pinepods-svc"
+      - "traefik.http.services.pinepods-svc.loadbalancer.server.port=8040"
 networks:
   proxy:
     driver: bridge

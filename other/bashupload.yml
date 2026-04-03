@@ -19,6 +19,16 @@ services:
     volumes:
       - /opt/appdata/bashupload:/app:rw
       - /mnt/bashupload:/app/files:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.bashupload-rtr.entrypoints=https"
+      - "traefik.http.routers.bashupload-rtr.rule=Host(`bashupload.${DOMAIN}`)"
+      - "traefik.http.routers.bashupload-rtr.tls=true"
+      - "traefik.http.routers.bashupload-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.bashupload-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.bashupload-rtr.service=bashupload-svc"
+      - "traefik.http.services.bashupload-svc.loadbalancer.server.port=80"
 networks:
   proxy:
     driver: bridge

@@ -13,6 +13,16 @@ services:
       - 10400:10400/tcp
     networks:
       - proxy
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.openwakeword-rtr.entrypoints=https"
+      - "traefik.http.routers.openwakeword-rtr.rule=Host(`openwakeword.${DOMAIN}`)"
+      - "traefik.http.routers.openwakeword-rtr.tls=true"
+      - "traefik.http.routers.openwakeword-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.openwakeword-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.openwakeword-rtr.service=openwakeword-svc"
+      - "traefik.http.services.openwakeword-svc.loadbalancer.server.port=10400"
 networks:
   proxy:
     driver: bridge

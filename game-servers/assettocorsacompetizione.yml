@@ -16,6 +16,16 @@ services:
       - proxy
     volumes:
       - /opt/appdata/assettocorsacompetizione/acc:/acc:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.assettocorsacompetizione-rtr.entrypoints=https"
+      - "traefik.http.routers.assettocorsacompetizione-rtr.rule=Host(`assettocorsacompetizione.${DOMAIN}`)"
+      - "traefik.http.routers.assettocorsacompetizione-rtr.tls=true"
+      - "traefik.http.routers.assettocorsacompetizione-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.assettocorsacompetizione-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.assettocorsacompetizione-rtr.service=assettocorsacompetizione-svc"
+      - "traefik.http.services.assettocorsacompetizione-svc.loadbalancer.server.port=9201"
 networks:
   proxy:
     driver: bridge

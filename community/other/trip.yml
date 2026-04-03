@@ -12,3 +12,19 @@ services:
       - TZ=${TZ}
     volumes:
       - ${APPFOLDER}/trip:/config
+    networks:
+      - proxy
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.trip-rtr.entrypoints=https"
+      - "traefik.http.routers.trip-rtr.rule=Host(`trip.${DOMAIN}`)"
+      - "traefik.http.routers.trip-rtr.tls=true"
+      - "traefik.http.routers.trip-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.trip-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.trip-rtr.service=trip-svc"
+      - "traefik.http.services.trip-svc.loadbalancer.server.port=8080"
+networks:
+  proxy:
+    driver: bridge
+    external: true

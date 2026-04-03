@@ -15,6 +15,16 @@ services:
       - proxy
     volumes:
       - /opt/appdata/Jenkins:/var/jenkins_home:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.jenkins-rtr.entrypoints=https"
+      - "traefik.http.routers.jenkins-rtr.rule=Host(`jenkins.${DOMAIN}`)"
+      - "traefik.http.routers.jenkins-rtr.tls=true"
+      - "traefik.http.routers.jenkins-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.jenkins-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.jenkins-rtr.service=jenkins-svc"
+      - "traefik.http.services.jenkins-svc.loadbalancer.server.port=8080"
 networks:
   proxy:
     driver: bridge

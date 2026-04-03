@@ -37,6 +37,16 @@ services:
     volumes:
       - /opt/appdata/imgburn:/config:rw
       - /mnt/user:/storage:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.imgburn-rtr.entrypoints=https"
+      - "traefik.http.routers.imgburn-rtr.rule=Host(`imgburn.${DOMAIN}`)"
+      - "traefik.http.routers.imgburn-rtr.tls=true"
+      - "traefik.http.routers.imgburn-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.imgburn-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.imgburn-rtr.service=imgburn-svc"
+      - "traefik.http.services.imgburn-svc.loadbalancer.server.port=5800"
 networks:
   proxy:
     driver: bridge

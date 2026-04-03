@@ -25,6 +25,16 @@ services:
       - proxy
     volumes:
       - /opt/appdata/planka/config:/config:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.planka-rtr.entrypoints=https"
+      - "traefik.http.routers.planka-rtr.rule=Host(`planka.${DOMAIN}`)"
+      - "traefik.http.routers.planka-rtr.tls=true"
+      - "traefik.http.routers.planka-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.planka-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.planka-rtr.service=planka-svc"
+      - "traefik.http.services.planka-svc.loadbalancer.server.port=1337"
 networks:
   proxy:
     driver: bridge

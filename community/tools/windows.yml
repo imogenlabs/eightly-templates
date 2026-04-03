@@ -25,6 +25,16 @@ services:
       - /dev/kvm:/dev/kvm:rw
       - /dev/net/tun:/dev/net/tun:rw
     privileged: true
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.windows-rtr.entrypoints=https"
+      - "traefik.http.routers.windows-rtr.rule=Host(`windows.${DOMAIN}`)"
+      - "traefik.http.routers.windows-rtr.tls=true"
+      - "traefik.http.routers.windows-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.windows-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.windows-rtr.service=windows-svc"
+      - "traefik.http.services.windows-svc.loadbalancer.server.port=8006"
 networks:
   proxy:
     driver: bridge

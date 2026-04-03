@@ -34,6 +34,16 @@ services:
       - 2342:2343/tcp
     networks:
       - proxy
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.photoprism-helper-rtr.entrypoints=https"
+      - "traefik.http.routers.photoprism-helper-rtr.rule=Host(`photoprism-helper.${DOMAIN}`)"
+      - "traefik.http.routers.photoprism-helper-rtr.tls=true"
+      - "traefik.http.routers.photoprism-helper-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.photoprism-helper-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.photoprism-helper-rtr.service=photoprism-helper-svc"
+      - "traefik.http.services.photoprism-helper-svc.loadbalancer.server.port=2343"
 networks:
   proxy:
     driver: bridge

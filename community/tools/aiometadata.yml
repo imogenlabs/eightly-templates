@@ -17,6 +17,16 @@ services:
       - proxy
     volumes:
       - /opt/appdata/aiometadata/app/addon/data:/app/addon/data:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.aiometadata-rtr.entrypoints=https"
+      - "traefik.http.routers.aiometadata-rtr.rule=Host(`aiometadata.${DOMAIN}`)"
+      - "traefik.http.routers.aiometadata-rtr.tls=true"
+      - "traefik.http.routers.aiometadata-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.aiometadata-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.aiometadata-rtr.service=aiometadata-svc"
+      - "traefik.http.services.aiometadata-svc.loadbalancer.server.port=3232"
 networks:
   proxy:
     driver: bridge

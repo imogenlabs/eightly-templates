@@ -16,6 +16,16 @@ services:
     volumes:
       - /opt/appdata/puter/config:/etc/puter:rw
       - /opt/appdata/puter/data:/var/puter:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.puter-rtr.entrypoints=https"
+      - "traefik.http.routers.puter-rtr.rule=Host(`puter.${DOMAIN}`)"
+      - "traefik.http.routers.puter-rtr.tls=true"
+      - "traefik.http.routers.puter-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.puter-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.puter-rtr.service=puter-svc"
+      - "traefik.http.services.puter-svc.loadbalancer.server.port=4100"
 networks:
   proxy:
     driver: bridge

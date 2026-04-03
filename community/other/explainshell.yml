@@ -13,6 +13,16 @@ services:
       - 5000:5000/tcp
     networks:
       - proxy
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.explainshell-rtr.entrypoints=https"
+      - "traefik.http.routers.explainshell-rtr.rule=Host(`explainshell.${DOMAIN}`)"
+      - "traefik.http.routers.explainshell-rtr.tls=true"
+      - "traefik.http.routers.explainshell-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.explainshell-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.explainshell-rtr.service=explainshell-svc"
+      - "traefik.http.services.explainshell-svc.loadbalancer.server.port=5000"
 networks:
   proxy:
     driver: bridge

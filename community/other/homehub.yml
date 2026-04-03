@@ -20,6 +20,16 @@ services:
       - /opt/appdata/homehub/media:/app/media:rw
       - /opt/appdata/homehub/pdfs:/app/pdfs:rw
       - /opt/appdata/homehub/data:/app/data:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.homehub-rtr.entrypoints=https"
+      - "traefik.http.routers.homehub-rtr.rule=Host(`homehub.${DOMAIN}`)"
+      - "traefik.http.routers.homehub-rtr.tls=true"
+      - "traefik.http.routers.homehub-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.homehub-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.homehub-rtr.service=homehub-svc"
+      - "traefik.http.services.homehub-svc.loadbalancer.server.port=5000"
 networks:
   proxy:
     driver: bridge

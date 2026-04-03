@@ -20,6 +20,16 @@ services:
       - proxy
     volumes:
       - /opt/appdata/sure/app-storage:/rails/storage:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.sure-web-rtr.entrypoints=https"
+      - "traefik.http.routers.sure-web-rtr.rule=Host(`sure-web.${DOMAIN}`)"
+      - "traefik.http.routers.sure-web-rtr.tls=true"
+      - "traefik.http.routers.sure-web-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.sure-web-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.sure-web-rtr.service=sure-web-svc"
+      - "traefik.http.services.sure-web-svc.loadbalancer.server.port=3000"
 networks:
   proxy:
     driver: bridge

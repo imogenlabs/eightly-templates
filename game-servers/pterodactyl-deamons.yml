@@ -24,6 +24,16 @@ services:
       - /opt/appdata/pterodactyl-deamons/etc/letsencrypt/live/:/etc/letsencrypt/live/:rw
       - /tmp/pterodactyl:/tmp/pterodactyl/:rw
       - /var/run/docker.sock:/var/run/docker.sock:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.pterodactyl-deamons-rtr.entrypoints=https"
+      - "traefik.http.routers.pterodactyl-deamons-rtr.rule=Host(`pterodactyl-deamons.${DOMAIN}`)"
+      - "traefik.http.routers.pterodactyl-deamons-rtr.tls=true"
+      - "traefik.http.routers.pterodactyl-deamons-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.pterodactyl-deamons-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.pterodactyl-deamons-rtr.service=pterodactyl-deamons-svc"
+      - "traefik.http.services.pterodactyl-deamons-svc.loadbalancer.server.port=8080"
 networks:
   proxy:
     driver: bridge

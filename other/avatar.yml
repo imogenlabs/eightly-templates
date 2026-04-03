@@ -15,6 +15,16 @@ services:
       - proxy
     volumes:
       - /opt/appdata/avatar/config:/app/config:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.avatar-rtr.entrypoints=https"
+      - "traefik.http.routers.avatar-rtr.rule=Host(`avatar.${DOMAIN}`)"
+      - "traefik.http.routers.avatar-rtr.tls=true"
+      - "traefik.http.routers.avatar-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.avatar-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.avatar-rtr.service=avatar-svc"
+      - "traefik.http.services.avatar-svc.loadbalancer.server.port=9000"
 networks:
   proxy:
     driver: bridge

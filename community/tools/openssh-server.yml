@@ -17,6 +17,16 @@ services:
       - proxy
     volumes:
       - /opt/appdata/openssh-server:/config:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.openssh-server-rtr.entrypoints=https"
+      - "traefik.http.routers.openssh-server-rtr.rule=Host(`openssh-server.${DOMAIN}`)"
+      - "traefik.http.routers.openssh-server-rtr.tls=true"
+      - "traefik.http.routers.openssh-server-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.openssh-server-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.openssh-server-rtr.service=openssh-server-svc"
+      - "traefik.http.services.openssh-server-svc.loadbalancer.server.port=2222"
 networks:
   proxy:
     driver: bridge

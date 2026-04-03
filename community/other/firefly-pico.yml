@@ -19,6 +19,16 @@ services:
       - 6976:80/tcp
     networks:
       - proxy
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.firefly-pico-rtr.entrypoints=https"
+      - "traefik.http.routers.firefly-pico-rtr.rule=Host(`firefly-pico.${DOMAIN}`)"
+      - "traefik.http.routers.firefly-pico-rtr.tls=true"
+      - "traefik.http.routers.firefly-pico-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.firefly-pico-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.firefly-pico-rtr.service=firefly-pico-svc"
+      - "traefik.http.services.firefly-pico-svc.loadbalancer.server.port=80"
 networks:
   proxy:
     driver: bridge

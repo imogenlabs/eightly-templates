@@ -17,6 +17,16 @@ services:
       - /opt/appdata/calibre-web-automated:/config:rw
       - /opt/appdata/calibre-web-automated/cwa-book-ingest:/cwa-book-ingest:rw
       - /opt/appdata/calibre-web-automated/calibre-library:/calibre-library:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.calibre-web-automated-rtr.entrypoints=https"
+      - "traefik.http.routers.calibre-web-automated-rtr.rule=Host(`calibre-web-automated.${DOMAIN}`)"
+      - "traefik.http.routers.calibre-web-automated-rtr.tls=true"
+      - "traefik.http.routers.calibre-web-automated-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.calibre-web-automated-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.calibre-web-automated-rtr.service=calibre-web-automated-svc"
+      - "traefik.http.services.calibre-web-automated-svc.loadbalancer.server.port=8083"
 networks:
   proxy:
     driver: bridge

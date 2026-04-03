@@ -23,6 +23,16 @@ services:
     volumes:
       - /opt/appdata/iobroker/opt/iobroker:/opt/iobroker:rw
       - /opt/appdata/iobroker/opt/userscripts:/opt/userscripts:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.iobroker-rtr.entrypoints=https"
+      - "traefik.http.routers.iobroker-rtr.rule=Host(`iobroker.${DOMAIN}`)"
+      - "traefik.http.routers.iobroker-rtr.tls=true"
+      - "traefik.http.routers.iobroker-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.iobroker-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.iobroker-rtr.service=iobroker-svc"
+      - "traefik.http.services.iobroker-svc.loadbalancer.server.port=5683"
 networks:
   proxy:
     driver: bridge

@@ -16,6 +16,16 @@ services:
       - proxy
     volumes:
       - /opt/appdata/ioquake3/ioquake3:/ioquake3:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.ioquake3-rtr.entrypoints=https"
+      - "traefik.http.routers.ioquake3-rtr.rule=Host(`ioquake3.${DOMAIN}`)"
+      - "traefik.http.routers.ioquake3-rtr.tls=true"
+      - "traefik.http.routers.ioquake3-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.ioquake3-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.ioquake3-rtr.service=ioquake3-svc"
+      - "traefik.http.services.ioquake3-svc.loadbalancer.server.port=27960"
 networks:
   proxy:
     driver: bridge

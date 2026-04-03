@@ -16,6 +16,16 @@ services:
     volumes:
       - /mnt/cache/kometa/assets:/assets:rw
       - /opt/appdata/kam:/config:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.kometa-asset-manager-rtr.entrypoints=https"
+      - "traefik.http.routers.kometa-asset-manager-rtr.rule=Host(`kometa-asset-manager.${DOMAIN}`)"
+      - "traefik.http.routers.kometa-asset-manager-rtr.tls=true"
+      - "traefik.http.routers.kometa-asset-manager-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.kometa-asset-manager-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.kometa-asset-manager-rtr.service=kometa-asset-manager-svc"
+      - "traefik.http.services.kometa-asset-manager-svc.loadbalancer.server.port=8000"
 networks:
   proxy:
     driver: bridge

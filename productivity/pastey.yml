@@ -22,6 +22,16 @@ services:
       - proxy
     volumes:
       - /opt/appdata/pastey:/app/data:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.pastey-rtr.entrypoints=https"
+      - "traefik.http.routers.pastey-rtr.rule=Host(`pastey.${DOMAIN}`)"
+      - "traefik.http.routers.pastey-rtr.tls=true"
+      - "traefik.http.routers.pastey-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.pastey-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.pastey-rtr.service=pastey-svc"
+      - "traefik.http.services.pastey-svc.loadbalancer.server.port=5000"
 networks:
   proxy:
     driver: bridge

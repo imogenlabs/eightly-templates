@@ -22,6 +22,16 @@ services:
       - /opt/appdata/youtube-dl-material/app/video/:/app/video/:rw
       - /opt/appdata/youtube-dl-material/app/subscriptions/:/app/subscriptions/:rw
       - /opt/appdata/youtubedl-material:/app/appdata:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.youtube-dl-material-rtr.entrypoints=https"
+      - "traefik.http.routers.youtube-dl-material-rtr.rule=Host(`youtube-dl-material.${DOMAIN}`)"
+      - "traefik.http.routers.youtube-dl-material-rtr.tls=true"
+      - "traefik.http.routers.youtube-dl-material-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.youtube-dl-material-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.youtube-dl-material-rtr.service=youtube-dl-material-svc"
+      - "traefik.http.services.youtube-dl-material-svc.loadbalancer.server.port=17442"
 networks:
   proxy:
     driver: bridge

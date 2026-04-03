@@ -17,6 +17,16 @@ services:
       - proxy
     volumes:
       - /opt/appdata/kicad/config:/config:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.kicad-rtr.entrypoints=https"
+      - "traefik.http.routers.kicad-rtr.rule=Host(`kicad.${DOMAIN}`)"
+      - "traefik.http.routers.kicad-rtr.tls=true"
+      - "traefik.http.routers.kicad-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.kicad-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.kicad-rtr.service=kicad-svc"
+      - "traefik.http.services.kicad-svc.loadbalancer.server.port=3000"
 networks:
   proxy:
     driver: bridge

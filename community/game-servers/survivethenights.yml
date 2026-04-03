@@ -16,6 +16,16 @@ services:
     volumes:
       - /opt/appdata/survivethenights/serverdata/steamcmd:/serverdata/steamcmd:rw
       - /opt/appdata/survivethenights/serverdata/serverfiles:/serverdata/serverfiles:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.survivethenights-rtr.entrypoints=https"
+      - "traefik.http.routers.survivethenights-rtr.rule=Host(`survivethenights.${DOMAIN}`)"
+      - "traefik.http.routers.survivethenights-rtr.tls=true"
+      - "traefik.http.routers.survivethenights-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.survivethenights-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.survivethenights-rtr.service=survivethenights-svc"
+      - "traefik.http.services.survivethenights-svc.loadbalancer.server.port=7950"
 networks:
   proxy:
     driver: bridge

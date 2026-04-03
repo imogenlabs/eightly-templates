@@ -15,6 +15,16 @@ services:
       - proxy
     volumes:
       - /opt/appdata/enpass/enpass:/enpass:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.enpass-rtr.entrypoints=https"
+      - "traefik.http.routers.enpass-rtr.rule=Host(`enpass.${DOMAIN}`)"
+      - "traefik.http.routers.enpass-rtr.tls=true"
+      - "traefik.http.routers.enpass-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.enpass-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.enpass-rtr.service=enpass-svc"
+      - "traefik.http.services.enpass-svc.loadbalancer.server.port=8080"
 networks:
   proxy:
     driver: bridge

@@ -22,6 +22,16 @@ services:
     volumes:
       - /opt/appdata/hexchat:/config:rw
       - /opt/appdata/binhex-hexchat/data:/data:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.binhex-hexchat-rtr.entrypoints=https"
+      - "traefik.http.routers.binhex-hexchat-rtr.rule=Host(`binhex-hexchat.${DOMAIN}`)"
+      - "traefik.http.routers.binhex-hexchat-rtr.tls=true"
+      - "traefik.http.routers.binhex-hexchat-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.binhex-hexchat-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.binhex-hexchat-rtr.service=binhex-hexchat-svc"
+      - "traefik.http.services.binhex-hexchat-svc.loadbalancer.server.port=5900"
 networks:
   proxy:
     driver: bridge

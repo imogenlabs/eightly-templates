@@ -15,6 +15,16 @@ services:
       - proxy
     volumes:
       - /opt/appdata/wsgidav/storage:/var/wsgidav-root:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.wsgidav-rtr.entrypoints=https"
+      - "traefik.http.routers.wsgidav-rtr.rule=Host(`wsgidav.${DOMAIN}`)"
+      - "traefik.http.routers.wsgidav-rtr.tls=true"
+      - "traefik.http.routers.wsgidav-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.wsgidav-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.wsgidav-rtr.service=wsgidav-svc"
+      - "traefik.http.services.wsgidav-svc.loadbalancer.server.port=8080"
 networks:
   proxy:
     driver: bridge

@@ -19,6 +19,16 @@ services:
       - /opt/appdata/serveo/certs/letsencrypt.crt:/certs/letsencrypt.crt:rw
       - /opt/appdata/serveo/certs/letsencrypt.key:/certs/letsencrypt.key:rw
       - /opt/appdata/serveo/root/.ssh:/root/.ssh:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.serveo-rtr.entrypoints=https"
+      - "traefik.http.routers.serveo-rtr.rule=Host(`serveo.${DOMAIN}`)"
+      - "traefik.http.routers.serveo-rtr.tls=true"
+      - "traefik.http.routers.serveo-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.serveo-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.serveo-rtr.service=serveo-svc"
+      - "traefik.http.services.serveo-svc.loadbalancer.server.port=80"
 networks:
   proxy:
     driver: bridge

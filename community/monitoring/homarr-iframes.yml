@@ -13,3 +13,19 @@ services:
       - TZ=${TZ}
     volumes:
       - ${APPFOLDER}/homarr-iframes:/config
+    networks:
+      - proxy
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.homarr-iframes-rtr.entrypoints=https"
+      - "traefik.http.routers.homarr-iframes-rtr.rule=Host(`homarr-iframes.${DOMAIN}`)"
+      - "traefik.http.routers.homarr-iframes-rtr.tls=true"
+      - "traefik.http.routers.homarr-iframes-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.homarr-iframes-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.homarr-iframes-rtr.service=homarr-iframes-svc"
+      - "traefik.http.services.homarr-iframes-svc.loadbalancer.server.port=1000"
+networks:
+  proxy:
+    driver: bridge
+    external: true

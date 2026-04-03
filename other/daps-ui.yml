@@ -18,6 +18,16 @@ services:
       - /opt/appdata/daps-ui/posters:/posters:rw
       - /opt/appdata/daps-ui/assets:/assets:rw
       - /opt/appdata/daps-ui/config:/config:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.daps-ui-rtr.entrypoints=https"
+      - "traefik.http.routers.daps-ui-rtr.rule=Host(`daps-ui.${DOMAIN}`)"
+      - "traefik.http.routers.daps-ui-rtr.tls=true"
+      - "traefik.http.routers.daps-ui-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.daps-ui-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.daps-ui-rtr.service=daps-ui-svc"
+      - "traefik.http.services.daps-ui-svc.loadbalancer.server.port=8000"
 networks:
   proxy:
     driver: bridge

@@ -15,6 +15,16 @@ services:
       - proxy
     volumes:
       - /opt/appdata/timetagger/root/_timetagger:/root/_timetagger:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.timetagger-rtr.entrypoints=https"
+      - "traefik.http.routers.timetagger-rtr.rule=Host(`timetagger.${DOMAIN}`)"
+      - "traefik.http.routers.timetagger-rtr.tls=true"
+      - "traefik.http.routers.timetagger-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.timetagger-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.timetagger-rtr.service=timetagger-svc"
+      - "traefik.http.services.timetagger-svc.loadbalancer.server.port=80"
 networks:
   proxy:
     driver: bridge

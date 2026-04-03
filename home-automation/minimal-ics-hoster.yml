@@ -15,6 +15,16 @@ services:
       - proxy
     volumes:
       - /opt/appdata/minimal-ics-hoster/app/data/:/app/data/:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.minimal-ics-hoster-rtr.entrypoints=https"
+      - "traefik.http.routers.minimal-ics-hoster-rtr.rule=Host(`minimal-ics-hoster.${DOMAIN}`)"
+      - "traefik.http.routers.minimal-ics-hoster-rtr.tls=true"
+      - "traefik.http.routers.minimal-ics-hoster-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.minimal-ics-hoster-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.minimal-ics-hoster-rtr.service=minimal-ics-hoster-svc"
+      - "traefik.http.services.minimal-ics-hoster-svc.loadbalancer.server.port=5000"
 networks:
   proxy:
     driver: bridge

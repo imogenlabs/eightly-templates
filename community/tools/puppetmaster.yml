@@ -18,6 +18,16 @@ services:
       - /opt/appdata/puppetmaster/etc/puppetlabs/puppet:/etc/puppetlabs/puppet:rw
       - /opt/appdata/puppetmaster/etc/puppetlabs/puppet/ssl:/etc/puppetlabs/puppet/ssl:rw
       - /opt/appdata/puppetmaster/etc/puppetlabs/code:/etc/puppetlabs/code:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.puppetmaster-rtr.entrypoints=https"
+      - "traefik.http.routers.puppetmaster-rtr.rule=Host(`puppetmaster.${DOMAIN}`)"
+      - "traefik.http.routers.puppetmaster-rtr.tls=true"
+      - "traefik.http.routers.puppetmaster-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.puppetmaster-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.puppetmaster-rtr.service=puppetmaster-svc"
+      - "traefik.http.services.puppetmaster-svc.loadbalancer.server.port=8140"
 networks:
   proxy:
     driver: bridge

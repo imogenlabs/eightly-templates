@@ -25,6 +25,16 @@ services:
       - proxy
     volumes:
       - /opt/appdata/conduwuit/database:/var/lib/conduwuit:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.conduwuit-rtr.entrypoints=https"
+      - "traefik.http.routers.conduwuit-rtr.rule=Host(`conduwuit.${DOMAIN}`)"
+      - "traefik.http.routers.conduwuit-rtr.tls=true"
+      - "traefik.http.routers.conduwuit-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.conduwuit-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.conduwuit-rtr.service=conduwuit-svc"
+      - "traefik.http.services.conduwuit-svc.loadbalancer.server.port=6167"
 networks:
   proxy:
     driver: bridge

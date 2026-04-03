@@ -27,6 +27,16 @@ services:
       - proxy
     volumes:
       - /opt/appdata/openvpn-aio-client:/etc/openvpn:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.openvpn-aio-client-rtr.entrypoints=https"
+      - "traefik.http.routers.openvpn-aio-client-rtr.rule=Host(`openvpn-aio-client.${DOMAIN}`)"
+      - "traefik.http.routers.openvpn-aio-client-rtr.tls=true"
+      - "traefik.http.routers.openvpn-aio-client-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.openvpn-aio-client-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.openvpn-aio-client-rtr.service=openvpn-aio-client-svc"
+      - "traefik.http.services.openvpn-aio-client-svc.loadbalancer.server.port=53"
 networks:
   proxy:
     driver: bridge

@@ -22,6 +22,16 @@ services:
     volumes:
       - /opt/appdata/iventoy/app/iso:/app/iso:rw
     privileged: true
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.iventoy-rtr.entrypoints=https"
+      - "traefik.http.routers.iventoy-rtr.rule=Host(`iventoy.${DOMAIN}`)"
+      - "traefik.http.routers.iventoy-rtr.tls=true"
+      - "traefik.http.routers.iventoy-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.iventoy-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.iventoy-rtr.service=iventoy-svc"
+      - "traefik.http.services.iventoy-svc.loadbalancer.server.port=26000"
 networks:
   proxy:
     driver: bridge

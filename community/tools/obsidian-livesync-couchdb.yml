@@ -17,6 +17,16 @@ services:
       - 5984:5984/tcp
     networks:
       - proxy
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.obsidian-livesync-couchdb-rtr.entrypoints=https"
+      - "traefik.http.routers.obsidian-livesync-couchdb-rtr.rule=Host(`obsidian-livesync-couchdb.${DOMAIN}`)"
+      - "traefik.http.routers.obsidian-livesync-couchdb-rtr.tls=true"
+      - "traefik.http.routers.obsidian-livesync-couchdb-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.obsidian-livesync-couchdb-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.obsidian-livesync-couchdb-rtr.service=obsidian-livesync-couchdb-svc"
+      - "traefik.http.services.obsidian-livesync-couchdb-svc.loadbalancer.server.port=5984"
 networks:
   proxy:
     driver: bridge

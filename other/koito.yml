@@ -17,6 +17,16 @@ services:
       - proxy
     volumes:
       - /opt/appdata/koito/data:/etc/koito:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.koito-rtr.entrypoints=https"
+      - "traefik.http.routers.koito-rtr.rule=Host(`koito.${DOMAIN}`)"
+      - "traefik.http.routers.koito-rtr.tls=true"
+      - "traefik.http.routers.koito-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.koito-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.koito-rtr.service=koito-svc"
+      - "traefik.http.services.koito-svc.loadbalancer.server.port=4110"
 networks:
   proxy:
     driver: bridge

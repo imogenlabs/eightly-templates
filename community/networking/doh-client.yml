@@ -16,6 +16,16 @@ services:
       - proxy
     volumes:
       - /opt/appdata/doh-client/DoH:/DoH:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.doh-client-rtr.entrypoints=https"
+      - "traefik.http.routers.doh-client-rtr.rule=Host(`doh-client.${DOMAIN}`)"
+      - "traefik.http.routers.doh-client-rtr.tls=true"
+      - "traefik.http.routers.doh-client-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.doh-client-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.doh-client-rtr.service=doh-client-svc"
+      - "traefik.http.services.doh-client-svc.loadbalancer.server.port=53"
 networks:
   proxy:
     driver: bridge

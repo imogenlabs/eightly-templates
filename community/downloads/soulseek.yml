@@ -16,6 +16,16 @@ services:
       - /opt/appdata/soulseek/downloads:/downloads:rw
     networks:
       - proxy
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.soulseek-rtr.entrypoints=https"
+      - "traefik.http.routers.soulseek-rtr.rule=Host(`soulseek.${DOMAIN}`)"
+      - "traefik.http.routers.soulseek-rtr.tls=true"
+      - "traefik.http.routers.soulseek-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.soulseek-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.soulseek-rtr.service=soulseek-svc"
+      - "traefik.http.services.soulseek-svc.loadbalancer.server.port=2234"
 networks:
   proxy:
     driver: bridge

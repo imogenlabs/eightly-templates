@@ -18,6 +18,16 @@ services:
       - /opt/appdata/twitch-channel-points-miner-v2/analytics/:/usr/src/app/analytics/:rw
       - /opt/appdata/twitch-channel-points-miner-v2/usr/src/app/cookies/:/usr/src/app/cookies/:rw
       - /opt/appdata/twitch-miner-v2/logs/:/usr/src/app/logs/:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.twitch-channel-points-miner-v2-rtr.entrypoints=https"
+      - "traefik.http.routers.twitch-channel-points-miner-v2-rtr.rule=Host(`twitch-channel-points-miner-v2.${DOMAIN}`)"
+      - "traefik.http.routers.twitch-channel-points-miner-v2-rtr.tls=true"
+      - "traefik.http.routers.twitch-channel-points-miner-v2-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.twitch-channel-points-miner-v2-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.twitch-channel-points-miner-v2-rtr.service=twitch-channel-points-miner-v2-svc"
+      - "traefik.http.services.twitch-channel-points-miner-v2-svc.loadbalancer.server.port=5000"
 networks:
   proxy:
     driver: bridge

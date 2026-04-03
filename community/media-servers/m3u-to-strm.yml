@@ -20,6 +20,16 @@ services:
       - /opt/appdata/m3u-to-strm/movies:/movies:rw
       - /opt/appdata/m3u-to-strm/tvshows:/tvshows:rw
       - /opt/appdata/m3u-to-strm/:/config:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.m3u-to-strm-rtr.entrypoints=https"
+      - "traefik.http.routers.m3u-to-strm-rtr.rule=Host(`m3u-to-strm.${DOMAIN}`)"
+      - "traefik.http.routers.m3u-to-strm-rtr.tls=true"
+      - "traefik.http.routers.m3u-to-strm-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.m3u-to-strm-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.m3u-to-strm-rtr.service=m3u-to-strm-svc"
+      - "traefik.http.services.m3u-to-strm-svc.loadbalancer.server.port=8080"
 networks:
   proxy:
     driver: bridge

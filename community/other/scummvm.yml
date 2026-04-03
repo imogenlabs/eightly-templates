@@ -17,6 +17,16 @@ services:
       - proxy
     volumes:
       - /opt/appdata/scummvm/config:/config:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.scummvm-rtr.entrypoints=https"
+      - "traefik.http.routers.scummvm-rtr.rule=Host(`scummvm.${DOMAIN}`)"
+      - "traefik.http.routers.scummvm-rtr.tls=true"
+      - "traefik.http.routers.scummvm-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.scummvm-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.scummvm-rtr.service=scummvm-svc"
+      - "traefik.http.services.scummvm-svc.loadbalancer.server.port=3000"
 networks:
   proxy:
     driver: bridge

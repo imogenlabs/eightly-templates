@@ -23,6 +23,16 @@ services:
       - /opt/appdata/crafty-4/logs/:/crafty/logs:rw
       - /opt/appdata/crafty-4/config/:/crafty/app/config:rw
       - /opt/appdata/crafty-4/import/:/crafty/import:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.crafty-4-rtr.entrypoints=https"
+      - "traefik.http.routers.crafty-4-rtr.rule=Host(`crafty-4.${DOMAIN}`)"
+      - "traefik.http.routers.crafty-4-rtr.tls=true"
+      - "traefik.http.routers.crafty-4-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.crafty-4-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.crafty-4-rtr.service=crafty-4-svc"
+      - "traefik.http.services.crafty-4-svc.loadbalancer.server.port=8443"
 networks:
   proxy:
     driver: bridge

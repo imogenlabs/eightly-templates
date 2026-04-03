@@ -15,6 +15,16 @@ services:
       - proxy
     volumes:
       - /opt/appdata/whatseerr/config:/config:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.whatseerr-rtr.entrypoints=https"
+      - "traefik.http.routers.whatseerr-rtr.rule=Host(`whatseerr.${DOMAIN}`)"
+      - "traefik.http.routers.whatseerr-rtr.tls=true"
+      - "traefik.http.routers.whatseerr-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.whatseerr-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.whatseerr-rtr.service=whatseerr-svc"
+      - "traefik.http.services.whatseerr-svc.loadbalancer.server.port=3006"
 networks:
   proxy:
     driver: bridge

@@ -17,6 +17,16 @@ services:
       - proxy
     volumes:
       - /opt/appdata/n8n:/home/node/.n8n:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.n8n-rtr.entrypoints=https"
+      - "traefik.http.routers.n8n-rtr.rule=Host(`n8n.${DOMAIN}`)"
+      - "traefik.http.routers.n8n-rtr.tls=true"
+      - "traefik.http.routers.n8n-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.n8n-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.n8n-rtr.service=n8n-svc"
+      - "traefik.http.services.n8n-svc.loadbalancer.server.port=5678"
 networks:
   proxy:
     driver: bridge

@@ -13,3 +13,19 @@ services:
       - TZ=${TZ}
     volumes:
       - ${APPFOLDER}/doco-cd:/config
+    networks:
+      - proxy
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.doco-cd-rtr.entrypoints=https"
+      - "traefik.http.routers.doco-cd-rtr.rule=Host(`doco-cd.${DOMAIN}`)"
+      - "traefik.http.routers.doco-cd-rtr.tls=true"
+      - "traefik.http.routers.doco-cd-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.doco-cd-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.doco-cd-rtr.service=doco-cd-svc"
+      - "traefik.http.services.doco-cd-svc.loadbalancer.server.port=80"
+networks:
+  proxy:
+    driver: bridge
+    external: true

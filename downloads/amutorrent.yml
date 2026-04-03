@@ -32,6 +32,16 @@ services:
     volumes:
       - /opt/appdata/amutorrent/data:/usr/src/app/server/data:rw
       - /opt/appdata/amutorrent/logs:/usr/src/app/server/logs:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.amutorrent-rtr.entrypoints=https"
+      - "traefik.http.routers.amutorrent-rtr.rule=Host(`amutorrent.${DOMAIN}`)"
+      - "traefik.http.routers.amutorrent-rtr.tls=true"
+      - "traefik.http.routers.amutorrent-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.amutorrent-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.amutorrent-rtr.service=amutorrent-svc"
+      - "traefik.http.services.amutorrent-svc.loadbalancer.server.port=4000"
 networks:
   proxy:
     driver: bridge

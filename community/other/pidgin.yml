@@ -17,6 +17,16 @@ services:
       - proxy
     volumes:
       - /opt/appdata/pidgin/config:/config:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.pidgin-rtr.entrypoints=https"
+      - "traefik.http.routers.pidgin-rtr.rule=Host(`pidgin.${DOMAIN}`)"
+      - "traefik.http.routers.pidgin-rtr.tls=true"
+      - "traefik.http.routers.pidgin-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.pidgin-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.pidgin-rtr.service=pidgin-svc"
+      - "traefik.http.services.pidgin-svc.loadbalancer.server.port=3000"
 networks:
   proxy:
     driver: bridge

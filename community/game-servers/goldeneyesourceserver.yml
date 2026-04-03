@@ -19,6 +19,16 @@ services:
       - proxy
     volumes:
       - /opt/appdata/goldeneyesourceserver/servers/geserver:/servers/geserver:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.goldeneyesourceserver-rtr.entrypoints=https"
+      - "traefik.http.routers.goldeneyesourceserver-rtr.rule=Host(`goldeneyesourceserver.${DOMAIN}`)"
+      - "traefik.http.routers.goldeneyesourceserver-rtr.tls=true"
+      - "traefik.http.routers.goldeneyesourceserver-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.goldeneyesourceserver-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.goldeneyesourceserver-rtr.service=goldeneyesourceserver-svc"
+      - "traefik.http.services.goldeneyesourceserver-svc.loadbalancer.server.port=27030"
 networks:
   proxy:
     driver: bridge

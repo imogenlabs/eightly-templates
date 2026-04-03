@@ -22,6 +22,16 @@ services:
       - proxy
     volumes:
       - /opt/appdata/openai_webui:/iti/savedir:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.openaiwebui-rtr.entrypoints=https"
+      - "traefik.http.routers.openaiwebui-rtr.rule=Host(`openaiwebui.${DOMAIN}`)"
+      - "traefik.http.routers.openaiwebui-rtr.tls=true"
+      - "traefik.http.routers.openaiwebui-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.openaiwebui-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.openaiwebui-rtr.service=openaiwebui-svc"
+      - "traefik.http.services.openaiwebui-svc.loadbalancer.server.port=8501"
 networks:
   proxy:
     driver: bridge

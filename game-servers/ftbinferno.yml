@@ -18,6 +18,16 @@ services:
       - proxy
     volumes:
       - /opt/appdata/ftbinferno/:/data:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.ftbinferno-rtr.entrypoints=https"
+      - "traefik.http.routers.ftbinferno-rtr.rule=Host(`ftbinferno.${DOMAIN}`)"
+      - "traefik.http.routers.ftbinferno-rtr.tls=true"
+      - "traefik.http.routers.ftbinferno-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.ftbinferno-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.ftbinferno-rtr.service=ftbinferno-svc"
+      - "traefik.http.services.ftbinferno-svc.loadbalancer.server.port=25565"
 networks:
   proxy:
     driver: bridge

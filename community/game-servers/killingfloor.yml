@@ -22,6 +22,16 @@ services:
     volumes:
       - /opt/appdata/killingfloor/serverdata/steamcmd:/serverdata/steamcmd:rw
       - /opt/appdata/killingfloor/serverdata/serverfiles:/serverdata/serverfiles:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.killingfloor-rtr.entrypoints=https"
+      - "traefik.http.routers.killingfloor-rtr.rule=Host(`killingfloor.${DOMAIN}`)"
+      - "traefik.http.routers.killingfloor-rtr.tls=true"
+      - "traefik.http.routers.killingfloor-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.killingfloor-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.killingfloor-rtr.service=killingfloor-svc"
+      - "traefik.http.services.killingfloor-svc.loadbalancer.server.port=7707"
 networks:
   proxy:
     driver: bridge

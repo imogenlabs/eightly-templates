@@ -16,6 +16,16 @@ services:
       - proxy
     volumes:
       - /opt/appdata/dumbbudget/app/data:/app/data:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.dumbbudget-rtr.entrypoints=https"
+      - "traefik.http.routers.dumbbudget-rtr.rule=Host(`dumbbudget.${DOMAIN}`)"
+      - "traefik.http.routers.dumbbudget-rtr.tls=true"
+      - "traefik.http.routers.dumbbudget-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.dumbbudget-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.dumbbudget-rtr.service=dumbbudget-svc"
+      - "traefik.http.services.dumbbudget-svc.loadbalancer.server.port=3000"
 networks:
   proxy:
     driver: bridge

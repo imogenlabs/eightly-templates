@@ -34,6 +34,16 @@ services:
       - /mnt/T_Media/Torrent/watch/:/watch:rw
       - /mnt/T_Media/Torrent/:/mnt/user/T_Media/Torrent/:rw
     privileged: true
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.transmission-vpn-rtr.entrypoints=https"
+      - "traefik.http.routers.transmission-vpn-rtr.rule=Host(`transmission-vpn.${DOMAIN}`)"
+      - "traefik.http.routers.transmission-vpn-rtr.tls=true"
+      - "traefik.http.routers.transmission-vpn-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.transmission-vpn-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.transmission-vpn-rtr.service=transmission-vpn-svc"
+      - "traefik.http.services.transmission-vpn-svc.loadbalancer.server.port=9091"
 networks:
   proxy:
     driver: bridge

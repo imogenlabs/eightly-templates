@@ -15,6 +15,16 @@ services:
       - proxy
     volumes:
       - /opt/appdata/scoutarr/app/config:/app/config:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.scoutarr-rtr.entrypoints=https"
+      - "traefik.http.routers.scoutarr-rtr.rule=Host(`scoutarr.${DOMAIN}`)"
+      - "traefik.http.routers.scoutarr-rtr.tls=true"
+      - "traefik.http.routers.scoutarr-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.scoutarr-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.scoutarr-rtr.service=scoutarr-svc"
+      - "traefik.http.services.scoutarr-svc.loadbalancer.server.port=5839"
 networks:
   proxy:
     driver: bridge

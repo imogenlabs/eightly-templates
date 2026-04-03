@@ -21,6 +21,16 @@ services:
       - 8080:8080/tcp
     networks:
       - proxy
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.shlink-rtr.entrypoints=https"
+      - "traefik.http.routers.shlink-rtr.rule=Host(`shlink.${DOMAIN}`)"
+      - "traefik.http.routers.shlink-rtr.tls=true"
+      - "traefik.http.routers.shlink-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.shlink-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.shlink-rtr.service=shlink-svc"
+      - "traefik.http.services.shlink-svc.loadbalancer.server.port=8080"
 networks:
   proxy:
     driver: bridge

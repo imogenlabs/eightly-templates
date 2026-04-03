@@ -16,6 +16,16 @@ services:
     volumes:
       - /opt/appdata/dovi-convert/media:/media:rw
       - /opt/appdata/dovi-convert:/config:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.dovi-convert-rtr.entrypoints=https"
+      - "traefik.http.routers.dovi-convert-rtr.rule=Host(`dovi-convert.${DOMAIN}`)"
+      - "traefik.http.routers.dovi-convert-rtr.tls=true"
+      - "traefik.http.routers.dovi-convert-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.dovi-convert-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.dovi-convert-rtr.service=dovi-convert-svc"
+      - "traefik.http.services.dovi-convert-svc.loadbalancer.server.port=8080"
 networks:
   proxy:
     driver: bridge

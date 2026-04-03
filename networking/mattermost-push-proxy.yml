@@ -17,6 +17,16 @@ services:
       - /opt/appdata/mattermost-push-proxy/proxy/:/mattermost-push-proxy:rw
       - /opt/appdata/mattermost-push-proxy/config/:/config:rw
       - /opt/appdata/mattermost-push-proxy/certs:/certs:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.mattermost-push-proxy-rtr.entrypoints=https"
+      - "traefik.http.routers.mattermost-push-proxy-rtr.rule=Host(`mattermost-push-proxy.${DOMAIN}`)"
+      - "traefik.http.routers.mattermost-push-proxy-rtr.tls=true"
+      - "traefik.http.routers.mattermost-push-proxy-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.mattermost-push-proxy-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.mattermost-push-proxy-rtr.service=mattermost-push-proxy-svc"
+      - "traefik.http.services.mattermost-push-proxy-svc.loadbalancer.server.port=8066"
 networks:
   proxy:
     driver: bridge

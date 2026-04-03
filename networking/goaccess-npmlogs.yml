@@ -21,6 +21,16 @@ services:
       - proxy
     volumes:
       - /opt/appdata/:/opt/log:ro
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.goaccess-npmlogs-rtr.entrypoints=https"
+      - "traefik.http.routers.goaccess-npmlogs-rtr.rule=Host(`goaccess-npmlogs.${DOMAIN}`)"
+      - "traefik.http.routers.goaccess-npmlogs-rtr.tls=true"
+      - "traefik.http.routers.goaccess-npmlogs-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.goaccess-npmlogs-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.goaccess-npmlogs-rtr.service=goaccess-npmlogs-svc"
+      - "traefik.http.services.goaccess-npmlogs-svc.loadbalancer.server.port=7880"
 networks:
   proxy:
     driver: bridge

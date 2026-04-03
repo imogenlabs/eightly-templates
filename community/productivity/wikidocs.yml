@@ -15,6 +15,16 @@ services:
       - proxy
     volumes:
       - /opt/appdata/wikidocs/datasets:/datasets:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.wikidocs-rtr.entrypoints=https"
+      - "traefik.http.routers.wikidocs-rtr.rule=Host(`wikidocs.${DOMAIN}`)"
+      - "traefik.http.routers.wikidocs-rtr.tls=true"
+      - "traefik.http.routers.wikidocs-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.wikidocs-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.wikidocs-rtr.service=wikidocs-svc"
+      - "traefik.http.services.wikidocs-svc.loadbalancer.server.port=80"
 networks:
   proxy:
     driver: bridge

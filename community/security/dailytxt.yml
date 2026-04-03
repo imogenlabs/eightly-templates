@@ -13,3 +13,19 @@ services:
       - TZ=${TZ}
     volumes:
       - ${APPFOLDER}/dailytxt:/config
+    networks:
+      - proxy
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.dailytxt-rtr.entrypoints=https"
+      - "traefik.http.routers.dailytxt-rtr.rule=Host(`dailytxt.${DOMAIN}`)"
+      - "traefik.http.routers.dailytxt-rtr.tls=true"
+      - "traefik.http.routers.dailytxt-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.dailytxt-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.dailytxt-rtr.service=dailytxt-svc"
+      - "traefik.http.services.dailytxt-svc.loadbalancer.server.port=80"
+networks:
+  proxy:
+    driver: bridge
+    external: true

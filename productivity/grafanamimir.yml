@@ -16,6 +16,16 @@ services:
     volumes:
       - /opt/appdata/grafanamimir/mimir:/mimir:rw
       - /opt/appdata/grafanamimir/mimir/config:/mimir/config:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.grafanamimir-rtr.entrypoints=https"
+      - "traefik.http.routers.grafanamimir-rtr.rule=Host(`grafanamimir.${DOMAIN}`)"
+      - "traefik.http.routers.grafanamimir-rtr.tls=true"
+      - "traefik.http.routers.grafanamimir-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.grafanamimir-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.grafanamimir-rtr.service=grafanamimir-svc"
+      - "traefik.http.services.grafanamimir-svc.loadbalancer.server.port=9009"
 networks:
   proxy:
     driver: bridge

@@ -16,6 +16,16 @@ services:
     volumes:
       - /opt/appdata/wallos/db:/var/www/html/db:rw
       - /opt/appdata/wallos/logos:/var/www/html/images/uploads/logos:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.wallos-rtr.entrypoints=https"
+      - "traefik.http.routers.wallos-rtr.rule=Host(`wallos.${DOMAIN}`)"
+      - "traefik.http.routers.wallos-rtr.tls=true"
+      - "traefik.http.routers.wallos-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.wallos-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.wallos-rtr.service=wallos-svc"
+      - "traefik.http.services.wallos-svc.loadbalancer.server.port=80"
 networks:
   proxy:
     driver: bridge

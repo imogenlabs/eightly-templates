@@ -13,6 +13,16 @@ services:
       - 8080:80/tcp
     networks:
       - proxy
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.caddygen-rtr.entrypoints=https"
+      - "traefik.http.routers.caddygen-rtr.rule=Host(`caddygen.${DOMAIN}`)"
+      - "traefik.http.routers.caddygen-rtr.tls=true"
+      - "traefik.http.routers.caddygen-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.caddygen-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.caddygen-rtr.service=caddygen-svc"
+      - "traefik.http.services.caddygen-svc.loadbalancer.server.port=80"
 networks:
   proxy:
     driver: bridge

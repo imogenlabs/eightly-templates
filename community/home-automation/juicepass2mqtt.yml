@@ -20,6 +20,16 @@ services:
     volumes:
       - /opt/appdata/Juicepass2mqtt/config:/config:rw
       - /etc/localtime:/etc/localtime:ro
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.juicepass2mqtt-rtr.entrypoints=https"
+      - "traefik.http.routers.juicepass2mqtt-rtr.rule=Host(`juicepass2mqtt.${DOMAIN}`)"
+      - "traefik.http.routers.juicepass2mqtt-rtr.tls=true"
+      - "traefik.http.routers.juicepass2mqtt-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.juicepass2mqtt-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.juicepass2mqtt-rtr.service=juicepass2mqtt-svc"
+      - "traefik.http.services.juicepass2mqtt-svc.loadbalancer.server.port=8047"
 networks:
   proxy:
     driver: bridge

@@ -20,6 +20,16 @@ services:
     volumes:
       - /opt/appdata/arksurvivalevolved/serverdata/steamcmd:/serverdata/steamcmd:rw
       - /opt/appdata/arksurvivalevolved/serverdata/serverfiles:/serverdata/serverfiles:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.arksurvivalevolved-rtr.entrypoints=https"
+      - "traefik.http.routers.arksurvivalevolved-rtr.rule=Host(`arksurvivalevolved.${DOMAIN}`)"
+      - "traefik.http.routers.arksurvivalevolved-rtr.tls=true"
+      - "traefik.http.routers.arksurvivalevolved-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.arksurvivalevolved-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.arksurvivalevolved-rtr.service=arksurvivalevolved-svc"
+      - "traefik.http.services.arksurvivalevolved-svc.loadbalancer.server.port=7777"
 networks:
   proxy:
     driver: bridge

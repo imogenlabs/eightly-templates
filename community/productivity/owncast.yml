@@ -16,6 +16,16 @@ services:
       - proxy
     volumes:
       - /opt/appdata/owncast/owncast:/owncast:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.owncast-rtr.entrypoints=https"
+      - "traefik.http.routers.owncast-rtr.rule=Host(`owncast.${DOMAIN}`)"
+      - "traefik.http.routers.owncast-rtr.tls=true"
+      - "traefik.http.routers.owncast-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.owncast-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.owncast-rtr.service=owncast-svc"
+      - "traefik.http.services.owncast-svc.loadbalancer.server.port=8080"
 networks:
   proxy:
     driver: bridge

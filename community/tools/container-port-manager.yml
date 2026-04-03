@@ -17,6 +17,16 @@ services:
     volumes:
       - /var/run/docker.sock:/var/run/docker.sock:rw
     privileged: true
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.container-port-manager-rtr.entrypoints=https"
+      - "traefik.http.routers.container-port-manager-rtr.rule=Host(`container-port-manager.${DOMAIN}`)"
+      - "traefik.http.routers.container-port-manager-rtr.tls=true"
+      - "traefik.http.routers.container-port-manager-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.container-port-manager-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.container-port-manager-rtr.service=container-port-manager-svc"
+      - "traefik.http.services.container-port-manager-svc.loadbalancer.server.port=4173"
 networks:
   proxy:
     driver: bridge

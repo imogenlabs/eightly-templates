@@ -12,3 +12,19 @@ services:
       - TZ=${TZ}
     volumes:
       - ${APPFOLDER}/unraid-guardian:/config
+    networks:
+      - proxy
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.unraid-guardian-rtr.entrypoints=https"
+      - "traefik.http.routers.unraid-guardian-rtr.rule=Host(`unraid-guardian.${DOMAIN}`)"
+      - "traefik.http.routers.unraid-guardian-rtr.tls=true"
+      - "traefik.http.routers.unraid-guardian-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.unraid-guardian-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.unraid-guardian-rtr.service=unraid-guardian-svc"
+      - "traefik.http.services.unraid-guardian-svc.loadbalancer.server.port=7842"
+networks:
+  proxy:
+    driver: bridge
+    external: true

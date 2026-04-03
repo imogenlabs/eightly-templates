@@ -13,6 +13,16 @@ services:
       - 8080:8080/tcp
     networks:
       - proxy
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.weatherstar-rtr.entrypoints=https"
+      - "traefik.http.routers.weatherstar-rtr.rule=Host(`weatherstar.${DOMAIN}`)"
+      - "traefik.http.routers.weatherstar-rtr.tls=true"
+      - "traefik.http.routers.weatherstar-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.weatherstar-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.weatherstar-rtr.service=weatherstar-svc"
+      - "traefik.http.services.weatherstar-svc.loadbalancer.server.port=8080"
 networks:
   proxy:
     driver: bridge

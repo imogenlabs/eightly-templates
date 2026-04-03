@@ -16,6 +16,16 @@ services:
       - proxy
     volumes:
       - /mnt/docker/appdata/MQTT:/config:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.mqtt-rtr.entrypoints=https"
+      - "traefik.http.routers.mqtt-rtr.rule=Host(`mqtt.${DOMAIN}`)"
+      - "traefik.http.routers.mqtt-rtr.tls=true"
+      - "traefik.http.routers.mqtt-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.mqtt-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.mqtt-rtr.service=mqtt-svc"
+      - "traefik.http.services.mqtt-svc.loadbalancer.server.port=1883"
 networks:
   proxy:
     driver: bridge

@@ -16,6 +16,16 @@ services:
       - proxy
     volumes:
       - /opt/appdata/terraria-tshock/serverdata/serverfiles:/serverdata/serverfiles:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.terraria-tshock-rtr.entrypoints=https"
+      - "traefik.http.routers.terraria-tshock-rtr.rule=Host(`terraria-tshock.${DOMAIN}`)"
+      - "traefik.http.routers.terraria-tshock-rtr.tls=true"
+      - "traefik.http.routers.terraria-tshock-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.terraria-tshock-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.terraria-tshock-rtr.service=terraria-tshock-svc"
+      - "traefik.http.services.terraria-tshock-svc.loadbalancer.server.port=7777"
 networks:
   proxy:
     driver: bridge

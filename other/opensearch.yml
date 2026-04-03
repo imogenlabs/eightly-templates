@@ -22,6 +22,16 @@ services:
       - proxy
     volumes:
       - /opt/appdata/opensearch/usr/share/opensearch/data:/usr/share/opensearch/data:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.opensearch-rtr.entrypoints=https"
+      - "traefik.http.routers.opensearch-rtr.rule=Host(`opensearch.${DOMAIN}`)"
+      - "traefik.http.routers.opensearch-rtr.tls=true"
+      - "traefik.http.routers.opensearch-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.opensearch-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.opensearch-rtr.service=opensearch-svc"
+      - "traefik.http.services.opensearch-svc.loadbalancer.server.port=9200"
 networks:
   proxy:
     driver: bridge

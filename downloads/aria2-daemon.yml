@@ -39,6 +39,16 @@ services:
     volumes:
       - /opt/appdata/aria2-daemon/download:/download:rw
       - /opt/appdata/aria2-daemon/:/conf:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.aria2-daemon-rtr.entrypoints=https"
+      - "traefik.http.routers.aria2-daemon-rtr.rule=Host(`aria2-daemon.${DOMAIN}`)"
+      - "traefik.http.routers.aria2-daemon-rtr.tls=true"
+      - "traefik.http.routers.aria2-daemon-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.aria2-daemon-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.aria2-daemon-rtr.service=aria2-daemon-svc"
+      - "traefik.http.services.aria2-daemon-svc.loadbalancer.server.port=6800"
 networks:
   proxy:
     driver: bridge

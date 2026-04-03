@@ -18,6 +18,16 @@ services:
       - proxy
     volumes:
       - /opt/appdata/ftbintegration/:/data:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.ftbintegrationbypartsdx-rtr.entrypoints=https"
+      - "traefik.http.routers.ftbintegrationbypartsdx-rtr.rule=Host(`ftbintegrationbypartsdx.${DOMAIN}`)"
+      - "traefik.http.routers.ftbintegrationbypartsdx-rtr.tls=true"
+      - "traefik.http.routers.ftbintegrationbypartsdx-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.ftbintegrationbypartsdx-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.ftbintegrationbypartsdx-rtr.service=ftbintegrationbypartsdx-svc"
+      - "traefik.http.services.ftbintegrationbypartsdx-svc.loadbalancer.server.port=25565"
 networks:
   proxy:
     driver: bridge

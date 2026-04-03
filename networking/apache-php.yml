@@ -19,6 +19,16 @@ services:
       - /mnt/disks/SSD/appdata/apache-php/logs/:/logs:rw
       - /etc/localtime:/etc/localtime:ro
       - /mnt/cache/appdata/Apache-PHP:/config:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.apache-php-rtr.entrypoints=https"
+      - "traefik.http.routers.apache-php-rtr.rule=Host(`apache-php.${DOMAIN}`)"
+      - "traefik.http.routers.apache-php-rtr.tls=true"
+      - "traefik.http.routers.apache-php-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.apache-php-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.apache-php-rtr.service=apache-php-svc"
+      - "traefik.http.services.apache-php-svc.loadbalancer.server.port=80"
 networks:
   proxy:
     driver: bridge

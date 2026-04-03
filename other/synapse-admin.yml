@@ -13,6 +13,16 @@ services:
       - 8010:80/tcp
     networks:
       - proxy
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.synapse-admin-rtr.entrypoints=https"
+      - "traefik.http.routers.synapse-admin-rtr.rule=Host(`synapse-admin.${DOMAIN}`)"
+      - "traefik.http.routers.synapse-admin-rtr.tls=true"
+      - "traefik.http.routers.synapse-admin-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.synapse-admin-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.synapse-admin-rtr.service=synapse-admin-svc"
+      - "traefik.http.services.synapse-admin-svc.loadbalancer.server.port=80"
 networks:
   proxy:
     driver: bridge

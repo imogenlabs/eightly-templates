@@ -13,6 +13,16 @@ services:
       - 8080:8080/tcp
     networks:
       - proxy
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.axym-reader-rtr.entrypoints=https"
+      - "traefik.http.routers.axym-reader-rtr.rule=Host(`axym-reader.${DOMAIN}`)"
+      - "traefik.http.routers.axym-reader-rtr.tls=true"
+      - "traefik.http.routers.axym-reader-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.axym-reader-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.axym-reader-rtr.service=axym-reader-svc"
+      - "traefik.http.services.axym-reader-svc.loadbalancer.server.port=8080"
 networks:
   proxy:
     driver: bridge

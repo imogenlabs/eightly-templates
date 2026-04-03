@@ -16,6 +16,16 @@ services:
       - proxy
     volumes:
       - /opt/appdata/stun-turn-server/stun-turn:/stun-turn:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.stun-turn-server-rtr.entrypoints=https"
+      - "traefik.http.routers.stun-turn-server-rtr.rule=Host(`stun-turn-server.${DOMAIN}`)"
+      - "traefik.http.routers.stun-turn-server-rtr.tls=true"
+      - "traefik.http.routers.stun-turn-server-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.stun-turn-server-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.stun-turn-server-rtr.service=stun-turn-server-svc"
+      - "traefik.http.services.stun-turn-server-svc.loadbalancer.server.port=5349"
 networks:
   proxy:
     driver: bridge

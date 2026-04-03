@@ -15,6 +15,16 @@ services:
       - proxy
     volumes:
       - /opt/appdata/cern-root/config:/appdata:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.root-rtr.entrypoints=https"
+      - "traefik.http.routers.root-rtr.rule=Host(`root.${DOMAIN}`)"
+      - "traefik.http.routers.root-rtr.tls=true"
+      - "traefik.http.routers.root-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.root-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.root-rtr.service=root-svc"
+      - "traefik.http.services.root-svc.loadbalancer.server.port=8888"
 networks:
   proxy:
     driver: bridge

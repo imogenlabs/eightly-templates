@@ -17,6 +17,16 @@ services:
       - proxy
     volumes:
       - /opt/appdata/dosbox-staging/config:/config:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.dosbox-staging-rtr.entrypoints=https"
+      - "traefik.http.routers.dosbox-staging-rtr.rule=Host(`dosbox-staging.${DOMAIN}`)"
+      - "traefik.http.routers.dosbox-staging-rtr.tls=true"
+      - "traefik.http.routers.dosbox-staging-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.dosbox-staging-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.dosbox-staging-rtr.service=dosbox-staging-svc"
+      - "traefik.http.services.dosbox-staging-svc.loadbalancer.server.port=3000"
 networks:
   proxy:
     driver: bridge

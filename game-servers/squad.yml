@@ -22,6 +22,16 @@ services:
     volumes:
       - /opt/appdata/squad/serverdata/steamcmd:/serverdata/steamcmd:rw
       - /opt/appdata/squad/serverdata/serverfiles:/serverdata/serverfiles:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.squad-rtr.entrypoints=https"
+      - "traefik.http.routers.squad-rtr.rule=Host(`squad.${DOMAIN}`)"
+      - "traefik.http.routers.squad-rtr.tls=true"
+      - "traefik.http.routers.squad-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.squad-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.squad-rtr.service=squad-svc"
+      - "traefik.http.services.squad-svc.loadbalancer.server.port=7787"
 networks:
   proxy:
     driver: bridge

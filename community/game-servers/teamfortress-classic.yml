@@ -17,6 +17,16 @@ services:
     volumes:
       - /opt/appdata/teamfortress-classic/serverdata/steamcmd:/serverdata/steamcmd:rw
       - /opt/appdata/teamfortress-classic/serverdata/serverfiles:/serverdata/serverfiles:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.teamfortress-classic-rtr.entrypoints=https"
+      - "traefik.http.routers.teamfortress-classic-rtr.rule=Host(`teamfortress-classic.${DOMAIN}`)"
+      - "traefik.http.routers.teamfortress-classic-rtr.tls=true"
+      - "traefik.http.routers.teamfortress-classic-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.teamfortress-classic-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.teamfortress-classic-rtr.service=teamfortress-classic-svc"
+      - "traefik.http.services.teamfortress-classic-svc.loadbalancer.server.port=27015"
 networks:
   proxy:
     driver: bridge

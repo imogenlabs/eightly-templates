@@ -24,6 +24,16 @@ services:
       - /opt/appdata/localdeepresearch/local_collections/personal_notes:/local_collections/personal_notes:ro
       - /opt/appdata/localdeepresearch/local_collections/project_docs:/local_collections/project_docs:ro
       - /opt/appdata/localdeepresearch/local_collections/research_papers:/local_collections/research_papers:ro
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.localdeepresearch-rtr.entrypoints=https"
+      - "traefik.http.routers.localdeepresearch-rtr.rule=Host(`localdeepresearch.${DOMAIN}`)"
+      - "traefik.http.routers.localdeepresearch-rtr.tls=true"
+      - "traefik.http.routers.localdeepresearch-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.localdeepresearch-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.localdeepresearch-rtr.service=localdeepresearch-svc"
+      - "traefik.http.services.localdeepresearch-svc.loadbalancer.server.port=5000"
 networks:
   proxy:
     driver: bridge

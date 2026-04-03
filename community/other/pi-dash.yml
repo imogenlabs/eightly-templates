@@ -15,6 +15,16 @@ services:
       - proxy
     volumes:
       - /opt/appdata/pi-dash/config.json:/app/config.json:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.pi-dash-rtr.entrypoints=https"
+      - "traefik.http.routers.pi-dash-rtr.rule=Host(`pi-dash.${DOMAIN}`)"
+      - "traefik.http.routers.pi-dash-rtr.tls=true"
+      - "traefik.http.routers.pi-dash-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.pi-dash-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.pi-dash-rtr.service=pi-dash-svc"
+      - "traefik.http.services.pi-dash-svc.loadbalancer.server.port=5001"
 networks:
   proxy:
     driver: bridge

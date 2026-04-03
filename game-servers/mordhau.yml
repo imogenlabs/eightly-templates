@@ -18,6 +18,16 @@ services:
     volumes:
       - /opt/appdata/mordhau/serverdata/steamcmd:/serverdata/steamcmd:rw
       - /opt/appdata/mordhau/serverdata/serverfiles:/serverdata/serverfiles:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.mordhau-rtr.entrypoints=https"
+      - "traefik.http.routers.mordhau-rtr.rule=Host(`mordhau.${DOMAIN}`)"
+      - "traefik.http.routers.mordhau-rtr.tls=true"
+      - "traefik.http.routers.mordhau-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.mordhau-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.mordhau-rtr.service=mordhau-svc"
+      - "traefik.http.services.mordhau-svc.loadbalancer.server.port=7777"
 networks:
   proxy:
     driver: bridge

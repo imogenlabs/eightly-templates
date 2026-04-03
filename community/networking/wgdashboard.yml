@@ -19,6 +19,16 @@ services:
       - /opt/appdata/wgdashboard/data:/data:rw
       - /opt/appdata/wgdashboard/etc/amnezia/amneziawg:/etc/amnezia/amneziawg:rw
       - /opt/appdata/wgdashboard/etc/wireguard:/etc/wireguard:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.wgdashboard-rtr.entrypoints=https"
+      - "traefik.http.routers.wgdashboard-rtr.rule=Host(`wgdashboard.${DOMAIN}`)"
+      - "traefik.http.routers.wgdashboard-rtr.tls=true"
+      - "traefik.http.routers.wgdashboard-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.wgdashboard-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.wgdashboard-rtr.service=wgdashboard-svc"
+      - "traefik.http.services.wgdashboard-svc.loadbalancer.server.port=10086"
 networks:
   proxy:
     driver: bridge

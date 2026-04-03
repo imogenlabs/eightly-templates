@@ -16,6 +16,16 @@ services:
     volumes:
       - /opt/appdata/teslacam-browser/config:/config:rw
       - /opt/appdata/teslacam-browser/media/TeslaCam:/media/TeslaCam:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.teslacam-browser-rtr.entrypoints=https"
+      - "traefik.http.routers.teslacam-browser-rtr.rule=Host(`teslacam-browser.${DOMAIN}`)"
+      - "traefik.http.routers.teslacam-browser-rtr.tls=true"
+      - "traefik.http.routers.teslacam-browser-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.teslacam-browser-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.teslacam-browser-rtr.service=teslacam-browser-svc"
+      - "traefik.http.services.teslacam-browser-svc.loadbalancer.server.port=8088"
 networks:
   proxy:
     driver: bridge

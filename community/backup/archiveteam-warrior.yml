@@ -18,6 +18,16 @@ services:
       - proxy
     volumes:
       - /opt/appdata/archiveteam-warrior/var/run/docker.sock:/var/run/docker.sock:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.archiveteam-warrior-rtr.entrypoints=https"
+      - "traefik.http.routers.archiveteam-warrior-rtr.rule=Host(`archiveteam-warrior.${DOMAIN}`)"
+      - "traefik.http.routers.archiveteam-warrior-rtr.tls=true"
+      - "traefik.http.routers.archiveteam-warrior-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.archiveteam-warrior-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.archiveteam-warrior-rtr.service=archiveteam-warrior-svc"
+      - "traefik.http.services.archiveteam-warrior-svc.loadbalancer.server.port=8001"
 networks:
   proxy:
     driver: bridge

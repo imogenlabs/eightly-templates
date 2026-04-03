@@ -21,6 +21,16 @@ services:
       - proxy
     volumes:
       - /mnt/hoodik/:/data:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.hoodik-rtr.entrypoints=https"
+      - "traefik.http.routers.hoodik-rtr.rule=Host(`hoodik.${DOMAIN}`)"
+      - "traefik.http.routers.hoodik-rtr.tls=true"
+      - "traefik.http.routers.hoodik-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.hoodik-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.hoodik-rtr.service=hoodik-svc"
+      - "traefik.http.services.hoodik-svc.loadbalancer.server.port=5443"
 networks:
   proxy:
     driver: bridge

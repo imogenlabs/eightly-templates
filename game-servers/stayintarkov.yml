@@ -16,6 +16,16 @@ services:
       - proxy
     volumes:
       - /opt/appdata/stayintarkov/opt/server:/opt/server:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.stayintarkov-rtr.entrypoints=https"
+      - "traefik.http.routers.stayintarkov-rtr.rule=Host(`stayintarkov.${DOMAIN}`)"
+      - "traefik.http.routers.stayintarkov-rtr.tls=true"
+      - "traefik.http.routers.stayintarkov-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.stayintarkov-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.stayintarkov-rtr.service=stayintarkov-svc"
+      - "traefik.http.services.stayintarkov-svc.loadbalancer.server.port=6969"
 networks:
   proxy:
     driver: bridge

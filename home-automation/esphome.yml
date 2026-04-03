@@ -17,6 +17,16 @@ services:
       - proxy
     volumes:
       - /opt/appdata/esphome/config:/config:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.esphome-rtr.entrypoints=https"
+      - "traefik.http.routers.esphome-rtr.rule=Host(`esphome.${DOMAIN}`)"
+      - "traefik.http.routers.esphome-rtr.tls=true"
+      - "traefik.http.routers.esphome-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.esphome-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.esphome-rtr.service=esphome-svc"
+      - "traefik.http.services.esphome-svc.loadbalancer.server.port=6052"
 networks:
   proxy:
     driver: bridge

@@ -13,6 +13,16 @@ services:
       - 8080:80/tcp
     networks:
       - proxy
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.airsonic-refix-ui-rtr.entrypoints=https"
+      - "traefik.http.routers.airsonic-refix-ui-rtr.rule=Host(`airsonic-refix-ui.${DOMAIN}`)"
+      - "traefik.http.routers.airsonic-refix-ui-rtr.tls=true"
+      - "traefik.http.routers.airsonic-refix-ui-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.airsonic-refix-ui-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.airsonic-refix-ui-rtr.service=airsonic-refix-ui-svc"
+      - "traefik.http.services.airsonic-refix-ui-svc.loadbalancer.server.port=80"
 networks:
   proxy:
     driver: bridge

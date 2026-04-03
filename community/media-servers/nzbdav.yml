@@ -15,6 +15,16 @@ services:
       - proxy
     volumes:
       - /opt/appdata/nzb_dav/config:/config:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.nzbdav-rtr.entrypoints=https"
+      - "traefik.http.routers.nzbdav-rtr.rule=Host(`nzbdav.${DOMAIN}`)"
+      - "traefik.http.routers.nzbdav-rtr.tls=true"
+      - "traefik.http.routers.nzbdav-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.nzbdav-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.nzbdav-rtr.service=nzbdav-svc"
+      - "traefik.http.services.nzbdav-svc.loadbalancer.server.port=3000"
 networks:
   proxy:
     driver: bridge

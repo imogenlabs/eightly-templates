@@ -23,6 +23,16 @@ services:
       - proxy
     volumes:
       - /opt/appdata/wanderer/uploads:/app/uploads:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.wanderer-rtr.entrypoints=https"
+      - "traefik.http.routers.wanderer-rtr.rule=Host(`wanderer.${DOMAIN}`)"
+      - "traefik.http.routers.wanderer-rtr.tls=true"
+      - "traefik.http.routers.wanderer-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.wanderer-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.wanderer-rtr.service=wanderer-svc"
+      - "traefik.http.services.wanderer-svc.loadbalancer.server.port=3000"
 networks:
   proxy:
     driver: bridge

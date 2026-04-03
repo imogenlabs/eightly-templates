@@ -16,6 +16,16 @@ services:
       - proxy
     volumes:
       - /opt/appdata/ha-fusion/app/data:/app/data:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.ha-fusion-rtr.entrypoints=https"
+      - "traefik.http.routers.ha-fusion-rtr.rule=Host(`ha-fusion.${DOMAIN}`)"
+      - "traefik.http.routers.ha-fusion-rtr.tls=true"
+      - "traefik.http.routers.ha-fusion-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.ha-fusion-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.ha-fusion-rtr.service=ha-fusion-svc"
+      - "traefik.http.services.ha-fusion-svc.loadbalancer.server.port=5050"
 networks:
   proxy:
     driver: bridge

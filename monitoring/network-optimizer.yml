@@ -26,6 +26,16 @@ services:
       - /opt/appdata/network-optimizer/data:/app/data:rw
       - /opt/appdata/network-optimizer/ssh-keys:/app/ssh-keys:ro
       - /opt/appdata/network-optimizer/logs:/app/logs:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.network-optimizer-rtr.entrypoints=https"
+      - "traefik.http.routers.network-optimizer-rtr.rule=Host(`network-optimizer.${DOMAIN}`)"
+      - "traefik.http.routers.network-optimizer-rtr.tls=true"
+      - "traefik.http.routers.network-optimizer-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.network-optimizer-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.network-optimizer-rtr.service=network-optimizer-svc"
+      - "traefik.http.services.network-optimizer-svc.loadbalancer.server.port=8042"
 networks:
   proxy:
     driver: bridge

@@ -22,6 +22,16 @@ services:
       - 8080:8080/tcp
     networks:
       - proxy
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.keycloak-rtr.entrypoints=https"
+      - "traefik.http.routers.keycloak-rtr.rule=Host(`keycloak.${DOMAIN}`)"
+      - "traefik.http.routers.keycloak-rtr.tls=true"
+      - "traefik.http.routers.keycloak-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.keycloak-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.keycloak-rtr.service=keycloak-svc"
+      - "traefik.http.services.keycloak-svc.loadbalancer.server.port=8080"
 networks:
   proxy:
     driver: bridge

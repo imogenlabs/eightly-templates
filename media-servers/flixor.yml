@@ -16,6 +16,16 @@ services:
     volumes:
       - /opt/appdata/flixor/config:/app/config:rw
       - /opt/appdata/flixor/cache:/app/cache:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.flixor-rtr.entrypoints=https"
+      - "traefik.http.routers.flixor-rtr.rule=Host(`flixor.${DOMAIN}`)"
+      - "traefik.http.routers.flixor-rtr.tls=true"
+      - "traefik.http.routers.flixor-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.flixor-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.flixor-rtr.service=flixor-svc"
+      - "traefik.http.services.flixor-svc.loadbalancer.server.port=80"
 networks:
   proxy:
     driver: bridge

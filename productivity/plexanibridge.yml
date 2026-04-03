@@ -23,6 +23,16 @@ services:
       - proxy
     volumes:
       - /opt/appdata/plexanibridge/config:/config:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.plexanibridge-rtr.entrypoints=https"
+      - "traefik.http.routers.plexanibridge-rtr.rule=Host(`plexanibridge.${DOMAIN}`)"
+      - "traefik.http.routers.plexanibridge-rtr.tls=true"
+      - "traefik.http.routers.plexanibridge-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.plexanibridge-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.plexanibridge-rtr.service=plexanibridge-svc"
+      - "traefik.http.services.plexanibridge-svc.loadbalancer.server.port=4848"
 networks:
   proxy:
     driver: bridge

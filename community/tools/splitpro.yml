@@ -14,6 +14,16 @@ services:
       - 3000:3000/tcp
     networks:
       - proxy
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.splitpro-rtr.entrypoints=https"
+      - "traefik.http.routers.splitpro-rtr.rule=Host(`splitpro.${DOMAIN}`)"
+      - "traefik.http.routers.splitpro-rtr.tls=true"
+      - "traefik.http.routers.splitpro-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.splitpro-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.splitpro-rtr.service=splitpro-svc"
+      - "traefik.http.services.splitpro-svc.loadbalancer.server.port=3000"
 networks:
   proxy:
     driver: bridge

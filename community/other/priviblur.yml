@@ -14,3 +14,19 @@ services:
       - TZ=${TZ}
     volumes:
       - ${APPFOLDER}/priviblur:/config
+    networks:
+      - proxy
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.priviblur-rtr.entrypoints=https"
+      - "traefik.http.routers.priviblur-rtr.rule=Host(`priviblur.${DOMAIN}`)"
+      - "traefik.http.routers.priviblur-rtr.tls=true"
+      - "traefik.http.routers.priviblur-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.priviblur-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.priviblur-rtr.service=priviblur-svc"
+      - "traefik.http.services.priviblur-svc.loadbalancer.server.port=8000"
+networks:
+  proxy:
+    driver: bridge
+    external: true

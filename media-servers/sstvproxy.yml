@@ -17,6 +17,16 @@ services:
       - proxy
     volumes:
       - /opt/appdata/sstvproxy/config:/config:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.sstvproxy-rtr.entrypoints=https"
+      - "traefik.http.routers.sstvproxy-rtr.rule=Host(`sstvproxy.${DOMAIN}`)"
+      - "traefik.http.routers.sstvproxy-rtr.tls=true"
+      - "traefik.http.routers.sstvproxy-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.sstvproxy-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.sstvproxy-rtr.service=sstvproxy-svc"
+      - "traefik.http.services.sstvproxy-svc.loadbalancer.server.port=8098"
 networks:
   proxy:
     driver: bridge

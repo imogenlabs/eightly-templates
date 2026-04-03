@@ -19,6 +19,16 @@ services:
       - proxy
     volumes:
       - /opt/appdata/koboldcpp/workspace:/workspace:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.koboldcpp-rtr.entrypoints=https"
+      - "traefik.http.routers.koboldcpp-rtr.rule=Host(`koboldcpp.${DOMAIN}`)"
+      - "traefik.http.routers.koboldcpp-rtr.tls=true"
+      - "traefik.http.routers.koboldcpp-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.koboldcpp-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.koboldcpp-rtr.service=koboldcpp-svc"
+      - "traefik.http.services.koboldcpp-svc.loadbalancer.server.port=5001"
 networks:
   proxy:
     driver: bridge

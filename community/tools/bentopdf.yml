@@ -13,6 +13,16 @@ services:
       - 8080:8080/tcp
     networks:
       - proxy
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.bentopdf-rtr.entrypoints=https"
+      - "traefik.http.routers.bentopdf-rtr.rule=Host(`bentopdf.${DOMAIN}`)"
+      - "traefik.http.routers.bentopdf-rtr.tls=true"
+      - "traefik.http.routers.bentopdf-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.bentopdf-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.bentopdf-rtr.service=bentopdf-svc"
+      - "traefik.http.services.bentopdf-svc.loadbalancer.server.port=8080"
 networks:
   proxy:
     driver: bridge

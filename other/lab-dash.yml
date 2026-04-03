@@ -18,6 +18,16 @@ services:
       - /opt/appdata/lab-dash/uploads:/app/public/uploads:rw
       - /sys:/sys:ro
       - /var/run/docker.sock:/var/run/docker.sock:ro
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.lab-dash-rtr.entrypoints=https"
+      - "traefik.http.routers.lab-dash-rtr.rule=Host(`lab-dash.${DOMAIN}`)"
+      - "traefik.http.routers.lab-dash-rtr.tls=true"
+      - "traefik.http.routers.lab-dash-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.lab-dash-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.lab-dash-rtr.service=lab-dash-svc"
+      - "traefik.http.services.lab-dash-svc.loadbalancer.server.port=2022"
 networks:
   proxy:
     driver: bridge

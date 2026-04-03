@@ -15,6 +15,16 @@ services:
       - proxy
     volumes:
       - /opt/appdata/nudgarr:/config:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.nudgarr-rtr.entrypoints=https"
+      - "traefik.http.routers.nudgarr-rtr.rule=Host(`nudgarr.${DOMAIN}`)"
+      - "traefik.http.routers.nudgarr-rtr.tls=true"
+      - "traefik.http.routers.nudgarr-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.nudgarr-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.nudgarr-rtr.service=nudgarr-svc"
+      - "traefik.http.services.nudgarr-svc.loadbalancer.server.port=8085"
 networks:
   proxy:
     driver: bridge

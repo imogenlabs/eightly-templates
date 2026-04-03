@@ -16,6 +16,16 @@ services:
       - 3000:3000/tcp
     networks:
       - proxy
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.hearchco-frontend-rtr.entrypoints=https"
+      - "traefik.http.routers.hearchco-frontend-rtr.rule=Host(`hearchco-frontend.${DOMAIN}`)"
+      - "traefik.http.routers.hearchco-frontend-rtr.tls=true"
+      - "traefik.http.routers.hearchco-frontend-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.hearchco-frontend-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.hearchco-frontend-rtr.service=hearchco-frontend-svc"
+      - "traefik.http.services.hearchco-frontend-svc.loadbalancer.server.port=3000"
 networks:
   proxy:
     driver: bridge

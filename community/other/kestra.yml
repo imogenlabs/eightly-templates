@@ -13,3 +13,19 @@ services:
       - TZ=${TZ}
     volumes:
       - ${APPFOLDER}/kestra:/config
+    networks:
+      - proxy
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.kestra-rtr.entrypoints=https"
+      - "traefik.http.routers.kestra-rtr.rule=Host(`kestra.${DOMAIN}`)"
+      - "traefik.http.routers.kestra-rtr.tls=true"
+      - "traefik.http.routers.kestra-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.kestra-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.kestra-rtr.service=kestra-svc"
+      - "traefik.http.services.kestra-svc.loadbalancer.server.port=8080"
+networks:
+  proxy:
+    driver: bridge
+    external: true

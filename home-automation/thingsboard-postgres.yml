@@ -19,6 +19,16 @@ services:
     volumes:
       - /opt/appdata/thingsboard-postgres/data:/data:rw
       - /opt/appdata/thingsboard-postgres/logs:/var/log/thingsboard:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.thingsboard-postgres-rtr.entrypoints=https"
+      - "traefik.http.routers.thingsboard-postgres-rtr.rule=Host(`thingsboard-postgres.${DOMAIN}`)"
+      - "traefik.http.routers.thingsboard-postgres-rtr.tls=true"
+      - "traefik.http.routers.thingsboard-postgres-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.thingsboard-postgres-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.thingsboard-postgres-rtr.service=thingsboard-postgres-svc"
+      - "traefik.http.services.thingsboard-postgres-svc.loadbalancer.server.port=9090"
 networks:
   proxy:
     driver: bridge

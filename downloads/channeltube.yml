@@ -18,6 +18,16 @@ services:
       - /mnt/channeltube/video:/channeltube/downloads:rw
       - /mnt/channeltube/audio:/channeltube/audio_downloads:rw
       - /opt/appdata/channeltube/etc/localtime:/etc/localtime:ro
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.channeltube-rtr.entrypoints=https"
+      - "traefik.http.routers.channeltube-rtr.rule=Host(`channeltube.${DOMAIN}`)"
+      - "traefik.http.routers.channeltube-rtr.tls=true"
+      - "traefik.http.routers.channeltube-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.channeltube-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.channeltube-rtr.service=channeltube-svc"
+      - "traefik.http.services.channeltube-svc.loadbalancer.server.port=5000"
 networks:
   proxy:
     driver: bridge

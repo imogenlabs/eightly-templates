@@ -17,6 +17,16 @@ services:
     volumes:
       - /opt/appdata/yacht:/config:rw
       - /var/run/docker.sock:/var/run/docker.sock:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.yacht-rtr.entrypoints=https"
+      - "traefik.http.routers.yacht-rtr.rule=Host(`yacht.${DOMAIN}`)"
+      - "traefik.http.routers.yacht-rtr.tls=true"
+      - "traefik.http.routers.yacht-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.yacht-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.yacht-rtr.service=yacht-svc"
+      - "traefik.http.services.yacht-svc.loadbalancer.server.port=8000"
 networks:
   proxy:
     driver: bridge

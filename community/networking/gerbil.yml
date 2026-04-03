@@ -17,6 +17,16 @@ services:
       - proxy
     volumes:
       - /opt/appdata/gerbil/var/config:/var/config:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.gerbil-rtr.entrypoints=https"
+      - "traefik.http.routers.gerbil-rtr.rule=Host(`gerbil.${DOMAIN}`)"
+      - "traefik.http.routers.gerbil-rtr.tls=true"
+      - "traefik.http.routers.gerbil-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.gerbil-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.gerbil-rtr.service=gerbil-svc"
+      - "traefik.http.services.gerbil-svc.loadbalancer.server.port=51822"
 networks:
   proxy:
     driver: bridge

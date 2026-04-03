@@ -16,6 +16,16 @@ services:
       - proxy
     volumes:
       - /opt/appdata/owntracksrecorder/store:/store:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.owntracksrecorder-rtr.entrypoints=https"
+      - "traefik.http.routers.owntracksrecorder-rtr.rule=Host(`owntracksrecorder.${DOMAIN}`)"
+      - "traefik.http.routers.owntracksrecorder-rtr.tls=true"
+      - "traefik.http.routers.owntracksrecorder-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.owntracksrecorder-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.owntracksrecorder-rtr.service=owntracksrecorder-svc"
+      - "traefik.http.services.owntracksrecorder-svc.loadbalancer.server.port=8083"
 networks:
   proxy:
     driver: bridge

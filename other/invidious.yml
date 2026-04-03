@@ -15,6 +15,16 @@ services:
       - proxy
     volumes:
       - /opt/appdata/invidious/config/:/invidious/config:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.invidious-rtr.entrypoints=https"
+      - "traefik.http.routers.invidious-rtr.rule=Host(`invidious.${DOMAIN}`)"
+      - "traefik.http.routers.invidious-rtr.tls=true"
+      - "traefik.http.routers.invidious-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.invidious-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.invidious-rtr.service=invidious-svc"
+      - "traefik.http.services.invidious-svc.loadbalancer.server.port=3000"
 networks:
   proxy:
     driver: bridge

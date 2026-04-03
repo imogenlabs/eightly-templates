@@ -14,3 +14,19 @@ services:
       - TZ=${TZ}
     volumes:
       - ${APPFOLDER}/dittofeed:/config
+    networks:
+      - proxy
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.dittofeed-rtr.entrypoints=https"
+      - "traefik.http.routers.dittofeed-rtr.rule=Host(`dittofeed.${DOMAIN}`)"
+      - "traefik.http.routers.dittofeed-rtr.tls=true"
+      - "traefik.http.routers.dittofeed-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.dittofeed-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.dittofeed-rtr.service=dittofeed-svc"
+      - "traefik.http.services.dittofeed-svc.loadbalancer.server.port=3000"
+networks:
+  proxy:
+    driver: bridge
+    external: true

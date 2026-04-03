@@ -21,6 +21,16 @@ services:
       - /opt/appdata/velocity/server:/server:rw
       - /opt/appdata/velocity/config:/config:ro
       - /opt/appdata/velocity/plugins:/plugins:ro
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.velocity-rtr.entrypoints=https"
+      - "traefik.http.routers.velocity-rtr.rule=Host(`velocity.${DOMAIN}`)"
+      - "traefik.http.routers.velocity-rtr.tls=true"
+      - "traefik.http.routers.velocity-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.velocity-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.velocity-rtr.service=velocity-svc"
+      - "traefik.http.services.velocity-svc.loadbalancer.server.port=25565"
 networks:
   proxy:
     driver: bridge

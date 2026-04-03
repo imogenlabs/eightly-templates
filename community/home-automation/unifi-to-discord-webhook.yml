@@ -18,6 +18,16 @@ services:
       - proxy
     volumes:
       - /opt/appdata/unifi-to-discord-webhook/var/:/var/:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.unifi-to-discord-webhook-rtr.entrypoints=https"
+      - "traefik.http.routers.unifi-to-discord-webhook-rtr.rule=Host(`unifi-to-discord-webhook.${DOMAIN}`)"
+      - "traefik.http.routers.unifi-to-discord-webhook-rtr.tls=true"
+      - "traefik.http.routers.unifi-to-discord-webhook-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.unifi-to-discord-webhook-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.unifi-to-discord-webhook-rtr.service=unifi-to-discord-webhook-svc"
+      - "traefik.http.services.unifi-to-discord-webhook-svc.loadbalancer.server.port=8080"
 networks:
   proxy:
     driver: bridge

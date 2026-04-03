@@ -22,6 +22,16 @@ services:
       - 5555:5555/tcp
     networks:
       - proxy
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.cal-com-rtr.entrypoints=https"
+      - "traefik.http.routers.cal-com-rtr.rule=Host(`cal-com.${DOMAIN}`)"
+      - "traefik.http.routers.cal-com-rtr.tls=true"
+      - "traefik.http.routers.cal-com-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.cal-com-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.cal-com-rtr.service=cal-com-svc"
+      - "traefik.http.services.cal-com-svc.loadbalancer.server.port=3000"
 networks:
   proxy:
     driver: bridge

@@ -16,6 +16,16 @@ services:
     volumes:
       - /opt/appdata/teamcity/opt/teamcity/logs:/opt/teamcity/logs:rw
       - /opt/appdata/teamcity/data/teamcity_server/datadir:/data/teamcity_server/datadir:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.teamcity-rtr.entrypoints=https"
+      - "traefik.http.routers.teamcity-rtr.rule=Host(`teamcity.${DOMAIN}`)"
+      - "traefik.http.routers.teamcity-rtr.tls=true"
+      - "traefik.http.routers.teamcity-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.teamcity-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.teamcity-rtr.service=teamcity-svc"
+      - "traefik.http.services.teamcity-svc.loadbalancer.server.port=8111"
 networks:
   proxy:
     driver: bridge

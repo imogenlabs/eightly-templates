@@ -23,6 +23,16 @@ services:
       - /opt/appdata/mydia/media/tv:/media/tv:rw
       - /opt/appdata/mydia/media/downloads:/media/downloads:rw
       - /opt/appdata/mydia/config:/config:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.mydia-rtr.entrypoints=https"
+      - "traefik.http.routers.mydia-rtr.rule=Host(`mydia.${DOMAIN}`)"
+      - "traefik.http.routers.mydia-rtr.tls=true"
+      - "traefik.http.routers.mydia-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.mydia-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.mydia-rtr.service=mydia-svc"
+      - "traefik.http.services.mydia-svc.loadbalancer.server.port=4000"
 networks:
   proxy:
     driver: bridge

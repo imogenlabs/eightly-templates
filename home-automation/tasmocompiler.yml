@@ -13,6 +13,16 @@ services:
       - 3000:3000/tcp
     networks:
       - proxy
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.tasmocompiler-rtr.entrypoints=https"
+      - "traefik.http.routers.tasmocompiler-rtr.rule=Host(`tasmocompiler.${DOMAIN}`)"
+      - "traefik.http.routers.tasmocompiler-rtr.tls=true"
+      - "traefik.http.routers.tasmocompiler-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.tasmocompiler-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.tasmocompiler-rtr.service=tasmocompiler-svc"
+      - "traefik.http.services.tasmocompiler-svc.loadbalancer.server.port=3000"
 networks:
   proxy:
     driver: bridge

@@ -15,6 +15,16 @@ services:
       - proxy
     volumes:
       - /opt/appdata/urban-terror/urbanterror:/urbanterror:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.urban-terror-rtr.entrypoints=https"
+      - "traefik.http.routers.urban-terror-rtr.rule=Host(`urban-terror.${DOMAIN}`)"
+      - "traefik.http.routers.urban-terror-rtr.tls=true"
+      - "traefik.http.routers.urban-terror-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.urban-terror-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.urban-terror-rtr.service=urban-terror-svc"
+      - "traefik.http.services.urban-terror-svc.loadbalancer.server.port=27960"
 networks:
   proxy:
     driver: bridge

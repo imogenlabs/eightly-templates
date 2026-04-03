@@ -19,6 +19,16 @@ services:
       - /var/run/docker.sock:/var/run/docker.sock:rw
       - /mnt/pterodactyl-node/data:/mnt/user/pterodactyl-node/data:rw
       - /tmp/pterodactyl:/tmp/pterodactyl:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.pterodactyl-daemon-rtr.entrypoints=https"
+      - "traefik.http.routers.pterodactyl-daemon-rtr.rule=Host(`pterodactyl-daemon.${DOMAIN}`)"
+      - "traefik.http.routers.pterodactyl-daemon-rtr.tls=true"
+      - "traefik.http.routers.pterodactyl-daemon-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.pterodactyl-daemon-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.pterodactyl-daemon-rtr.service=pterodactyl-daemon-svc"
+      - "traefik.http.services.pterodactyl-daemon-svc.loadbalancer.server.port=2022"
 networks:
   proxy:
     driver: bridge

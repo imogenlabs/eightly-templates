@@ -21,6 +21,16 @@ services:
     volumes:
       - /opt/appdata/happypandax/:/data:rw
       - /opt/appdata/happypandax/content:/content:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.happypandax-rtr.entrypoints=https"
+      - "traefik.http.routers.happypandax-rtr.rule=Host(`happypandax.${DOMAIN}`)"
+      - "traefik.http.routers.happypandax-rtr.tls=true"
+      - "traefik.http.routers.happypandax-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.happypandax-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.happypandax-rtr.service=happypandax-svc"
+      - "traefik.http.services.happypandax-svc.loadbalancer.server.port=7007"
 networks:
   proxy:
     driver: bridge

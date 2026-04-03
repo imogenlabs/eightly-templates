@@ -19,6 +19,16 @@ services:
       - /opt/appdata/agent-dvr/agent/Media/XML/:/agent/Media/XML/:rw
       - /opt/appdata/agent-dvr/agent/Media/WebServerRoot/Media/:/agent/Media/WebServerRoot/Media/:rw
       - /opt/appdata/agent-dvr/agent/Commands:/agent/Commands:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.agent-dvr-rtr.entrypoints=https"
+      - "traefik.http.routers.agent-dvr-rtr.rule=Host(`agent-dvr.${DOMAIN}`)"
+      - "traefik.http.routers.agent-dvr-rtr.tls=true"
+      - "traefik.http.routers.agent-dvr-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.agent-dvr-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.agent-dvr-rtr.service=agent-dvr-svc"
+      - "traefik.http.services.agent-dvr-svc.loadbalancer.server.port=8090"
 networks:
   proxy:
     driver: bridge

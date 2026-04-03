@@ -15,6 +15,16 @@ services:
       - proxy
     volumes:
       - /opt/appdata/compreface-gpu/var/lib/postgresql/data:/var/lib/postgresql/data:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.compreface-gpu-rtr.entrypoints=https"
+      - "traefik.http.routers.compreface-gpu-rtr.rule=Host(`compreface-gpu.${DOMAIN}`)"
+      - "traefik.http.routers.compreface-gpu-rtr.tls=true"
+      - "traefik.http.routers.compreface-gpu-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.compreface-gpu-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.compreface-gpu-rtr.service=compreface-gpu-svc"
+      - "traefik.http.services.compreface-gpu-svc.loadbalancer.server.port=80"
 networks:
   proxy:
     driver: bridge

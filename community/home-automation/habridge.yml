@@ -17,6 +17,16 @@ services:
       - proxy
     volumes:
       - /opt/appdata/habridge/config:/config:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.habridge-rtr.entrypoints=https"
+      - "traefik.http.routers.habridge-rtr.rule=Host(`habridge.${DOMAIN}`)"
+      - "traefik.http.routers.habridge-rtr.tls=true"
+      - "traefik.http.routers.habridge-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.habridge-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.habridge-rtr.service=habridge-svc"
+      - "traefik.http.services.habridge-svc.loadbalancer.server.port=8080"
 networks:
   proxy:
     driver: bridge

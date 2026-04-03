@@ -23,6 +23,16 @@ services:
       - proxy
     volumes:
       - /opt/appdata/Pomerium/config.yaml:/pomerium/config.yaml:ro
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.pomerium-rtr.entrypoints=https"
+      - "traefik.http.routers.pomerium-rtr.rule=Host(`pomerium.${DOMAIN}`)"
+      - "traefik.http.routers.pomerium-rtr.tls=true"
+      - "traefik.http.routers.pomerium-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.pomerium-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.pomerium-rtr.service=pomerium-svc"
+      - "traefik.http.services.pomerium-svc.loadbalancer.server.port=80"
 networks:
   proxy:
     driver: bridge

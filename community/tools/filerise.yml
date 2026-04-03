@@ -22,6 +22,16 @@ services:
       - /opt/appdata/FileRise/:/var/www/users:rw
       - /opt/appdata/FileRise/:/var/www/metadata:rw
       - /opt/appdata/FileRise/sessions/:/var/www/sessions:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.filerise-rtr.entrypoints=https"
+      - "traefik.http.routers.filerise-rtr.rule=Host(`filerise.${DOMAIN}`)"
+      - "traefik.http.routers.filerise-rtr.tls=true"
+      - "traefik.http.routers.filerise-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.filerise-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.filerise-rtr.service=filerise-svc"
+      - "traefik.http.services.filerise-svc.loadbalancer.server.port=80"
 networks:
   proxy:
     driver: bridge

@@ -19,6 +19,16 @@ services:
       - proxy
     volumes:
       - /opt/appdata/classifarr/data:/app/data:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.classifarr-rtr.entrypoints=https"
+      - "traefik.http.routers.classifarr-rtr.rule=Host(`classifarr.${DOMAIN}`)"
+      - "traefik.http.routers.classifarr-rtr.tls=true"
+      - "traefik.http.routers.classifarr-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.classifarr-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.classifarr-rtr.service=classifarr-svc"
+      - "traefik.http.services.classifarr-svc.loadbalancer.server.port=21324"
 networks:
   proxy:
     driver: bridge

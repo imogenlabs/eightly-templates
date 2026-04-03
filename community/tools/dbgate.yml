@@ -16,6 +16,16 @@ services:
       - proxy
     volumes:
       - /opt/appdata/dbgate/root/.dbgate:/root/.dbgate:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.dbgate-rtr.entrypoints=https"
+      - "traefik.http.routers.dbgate-rtr.rule=Host(`dbgate.${DOMAIN}`)"
+      - "traefik.http.routers.dbgate-rtr.tls=true"
+      - "traefik.http.routers.dbgate-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.dbgate-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.dbgate-rtr.service=dbgate-svc"
+      - "traefik.http.services.dbgate-svc.loadbalancer.server.port=3000"
 networks:
   proxy:
     driver: bridge

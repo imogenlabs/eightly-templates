@@ -17,6 +17,16 @@ services:
     volumes:
       - /opt/appdata/citadel-forgedwithfire/serverdata/steamcmd:/serverdata/steamcmd:rw
       - /opt/appdata/citadel-forgedwithfire/serverdata/serverfiles:/serverdata/serverfiles:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.citadel-forgedwithfire-rtr.entrypoints=https"
+      - "traefik.http.routers.citadel-forgedwithfire-rtr.rule=Host(`citadel-forgedwithfire.${DOMAIN}`)"
+      - "traefik.http.routers.citadel-forgedwithfire-rtr.tls=true"
+      - "traefik.http.routers.citadel-forgedwithfire-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.citadel-forgedwithfire-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.citadel-forgedwithfire-rtr.service=citadel-forgedwithfire-svc"
+      - "traefik.http.services.citadel-forgedwithfire-svc.loadbalancer.server.port=7777"
 networks:
   proxy:
     driver: bridge

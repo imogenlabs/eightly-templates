@@ -20,6 +20,16 @@ services:
     volumes:
       - /opt/appdata/pinchflat:/config:rw
       - /opt/appdata/pinchflat/downloads:/downloads:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.pinchflat-rtr.entrypoints=https"
+      - "traefik.http.routers.pinchflat-rtr.rule=Host(`pinchflat.${DOMAIN}`)"
+      - "traefik.http.routers.pinchflat-rtr.tls=true"
+      - "traefik.http.routers.pinchflat-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.pinchflat-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.pinchflat-rtr.service=pinchflat-svc"
+      - "traefik.http.services.pinchflat-svc.loadbalancer.server.port=8945"
 networks:
   proxy:
     driver: bridge

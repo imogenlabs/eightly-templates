@@ -16,6 +16,16 @@ services:
       - 1200:1200/tcp
     networks:
       - proxy
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.rsshub-rtr.entrypoints=https"
+      - "traefik.http.routers.rsshub-rtr.rule=Host(`rsshub.${DOMAIN}`)"
+      - "traefik.http.routers.rsshub-rtr.tls=true"
+      - "traefik.http.routers.rsshub-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.rsshub-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.rsshub-rtr.service=rsshub-svc"
+      - "traefik.http.services.rsshub-svc.loadbalancer.server.port=1200"
 networks:
   proxy:
     driver: bridge

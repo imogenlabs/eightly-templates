@@ -12,3 +12,19 @@ services:
       - TZ=${TZ}
     volumes:
       - ${APPFOLDER}/mybibliotheca:/config
+    networks:
+      - proxy
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.mybibliotecha-rtr.entrypoints=https"
+      - "traefik.http.routers.mybibliotecha-rtr.rule=Host(`mybibliotecha.${DOMAIN}`)"
+      - "traefik.http.routers.mybibliotecha-rtr.tls=true"
+      - "traefik.http.routers.mybibliotecha-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.mybibliotecha-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.mybibliotecha-rtr.service=mybibliotecha-svc"
+      - "traefik.http.services.mybibliotecha-svc.loadbalancer.server.port=5054"
+networks:
+  proxy:
+    driver: bridge
+    external: true

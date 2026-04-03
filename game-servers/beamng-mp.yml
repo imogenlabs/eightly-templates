@@ -17,6 +17,16 @@ services:
       - proxy
     volumes:
       - /opt/appdata/beamng-mp/beamngmp:/beamngmp:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.beamng-mp-rtr.entrypoints=https"
+      - "traefik.http.routers.beamng-mp-rtr.rule=Host(`beamng-mp.${DOMAIN}`)"
+      - "traefik.http.routers.beamng-mp-rtr.tls=true"
+      - "traefik.http.routers.beamng-mp-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.beamng-mp-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.beamng-mp-rtr.service=beamng-mp-svc"
+      - "traefik.http.services.beamng-mp-svc.loadbalancer.server.port=30814"
 networks:
   proxy:
     driver: bridge

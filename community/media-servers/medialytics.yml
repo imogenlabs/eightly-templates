@@ -13,3 +13,19 @@ services:
       - TZ=${TZ}
     volumes:
       - ${APPFOLDER}/medialytics:/config
+    networks:
+      - proxy
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.medialytics-rtr.entrypoints=https"
+      - "traefik.http.routers.medialytics-rtr.rule=Host(`medialytics.${DOMAIN}`)"
+      - "traefik.http.routers.medialytics-rtr.tls=true"
+      - "traefik.http.routers.medialytics-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.medialytics-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.medialytics-rtr.service=medialytics-svc"
+      - "traefik.http.services.medialytics-svc.loadbalancer.server.port=32400"
+networks:
+  proxy:
+    driver: bridge
+    external: true

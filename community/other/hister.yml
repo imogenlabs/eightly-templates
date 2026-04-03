@@ -13,3 +13,19 @@ services:
       - TZ=${TZ}
     volumes:
       - ${APPFOLDER}/hister:/config
+    networks:
+      - proxy
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.hister-rtr.entrypoints=https"
+      - "traefik.http.routers.hister-rtr.rule=Host(`hister.${DOMAIN}`)"
+      - "traefik.http.routers.hister-rtr.tls=true"
+      - "traefik.http.routers.hister-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.hister-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.hister-rtr.service=hister-svc"
+      - "traefik.http.services.hister-svc.loadbalancer.server.port=4433"
+networks:
+  proxy:
+    driver: bridge
+    external: true

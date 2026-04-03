@@ -15,6 +15,16 @@ services:
       - proxy
     volumes:
       - /opt/appdata/debian-bookworm/debian:/debian:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.debian-bookworm-rtr.entrypoints=https"
+      - "traefik.http.routers.debian-bookworm-rtr.rule=Host(`debian-bookworm.${DOMAIN}`)"
+      - "traefik.http.routers.debian-bookworm-rtr.tls=true"
+      - "traefik.http.routers.debian-bookworm-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.debian-bookworm-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.debian-bookworm-rtr.service=debian-bookworm-svc"
+      - "traefik.http.services.debian-bookworm-svc.loadbalancer.server.port=8080"
 networks:
   proxy:
     driver: bridge

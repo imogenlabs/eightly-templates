@@ -20,6 +20,16 @@ services:
       - proxy
     volumes:
       - /opt/appdata/beaver_habits/data:/app/.user:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.beaver-habit-tracker-rtr.entrypoints=https"
+      - "traefik.http.routers.beaver-habit-tracker-rtr.rule=Host(`beaver-habit-tracker.${DOMAIN}`)"
+      - "traefik.http.routers.beaver-habit-tracker-rtr.tls=true"
+      - "traefik.http.routers.beaver-habit-tracker-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.beaver-habit-tracker-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.beaver-habit-tracker-rtr.service=beaver-habit-tracker-svc"
+      - "traefik.http.services.beaver-habit-tracker-svc.loadbalancer.server.port=8080"
 networks:
   proxy:
     driver: bridge

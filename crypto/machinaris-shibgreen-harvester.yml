@@ -20,6 +20,16 @@ services:
     volumes:
       - /opt/appdata/machinaris-shibgreen:/root/.chia:rw
       - /opt/appdata/machinaris-shibgreen-harvester/plots1:/plots1:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.machinaris-shibgreen-harvester-rtr.entrypoints=https"
+      - "traefik.http.routers.machinaris-shibgreen-harvester-rtr.rule=Host(`machinaris-shibgreen-harvester.${DOMAIN}`)"
+      - "traefik.http.routers.machinaris-shibgreen-harvester-rtr.tls=true"
+      - "traefik.http.routers.machinaris-shibgreen-harvester-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.machinaris-shibgreen-harvester-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.machinaris-shibgreen-harvester-rtr.service=machinaris-shibgreen-harvester-svc"
+      - "traefik.http.services.machinaris-shibgreen-harvester-svc.loadbalancer.server.port=8939"
 networks:
   proxy:
     driver: bridge

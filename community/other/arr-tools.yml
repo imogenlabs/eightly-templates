@@ -16,6 +16,16 @@ services:
     volumes:
       - /opt/appdata/arr-tools:/app/backend/data:rw
       - /opt/appdata/arr-tools/app/backend/musicVideoOutput:/app/backend/musicVideoOutput:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.arr-tools-rtr.entrypoints=https"
+      - "traefik.http.routers.arr-tools-rtr.rule=Host(`arr-tools.${DOMAIN}`)"
+      - "traefik.http.routers.arr-tools-rtr.tls=true"
+      - "traefik.http.routers.arr-tools-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.arr-tools-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.arr-tools-rtr.service=arr-tools-svc"
+      - "traefik.http.services.arr-tools-svc.loadbalancer.server.port=9000"
 networks:
   proxy:
     driver: bridge

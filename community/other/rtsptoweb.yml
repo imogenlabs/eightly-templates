@@ -15,6 +15,16 @@ services:
       - proxy
     volumes:
       - /opt/appdata/rtsp_to_web/config.json:/config/config.json:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.rtsptoweb-rtr.entrypoints=https"
+      - "traefik.http.routers.rtsptoweb-rtr.rule=Host(`rtsptoweb.${DOMAIN}`)"
+      - "traefik.http.routers.rtsptoweb-rtr.tls=true"
+      - "traefik.http.routers.rtsptoweb-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.rtsptoweb-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.rtsptoweb-rtr.service=rtsptoweb-svc"
+      - "traefik.http.services.rtsptoweb-svc.loadbalancer.server.port=8083"
 networks:
   proxy:
     driver: bridge

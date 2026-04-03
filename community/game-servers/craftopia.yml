@@ -17,6 +17,16 @@ services:
     volumes:
       - /opt/appdata/craftopia/serverdata/steamcmd:/serverdata/steamcmd:rw
       - /opt/appdata/craftopia/serverdata/serverfiles:/serverdata/serverfiles:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.craftopia-rtr.entrypoints=https"
+      - "traefik.http.routers.craftopia-rtr.rule=Host(`craftopia.${DOMAIN}`)"
+      - "traefik.http.routers.craftopia-rtr.tls=true"
+      - "traefik.http.routers.craftopia-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.craftopia-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.craftopia-rtr.service=craftopia-svc"
+      - "traefik.http.services.craftopia-svc.loadbalancer.server.port=8787"
 networks:
   proxy:
     driver: bridge

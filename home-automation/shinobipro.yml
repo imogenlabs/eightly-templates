@@ -21,6 +21,16 @@ services:
       - /opt/appdata/shinobipro/opt/shinobi/libs/customAutoLoad:/opt/shinobi/libs/customAutoLoad:rw
       - /opt/appdata/shinobipro/usr/share/zoneinfo/:/usr/share/zoneinfo/:ro
       - /opt/appdata/shinobipro/etc/localtime:/etc/localtime:ro
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.shinobipro-rtr.entrypoints=https"
+      - "traefik.http.routers.shinobipro-rtr.rule=Host(`shinobipro.${DOMAIN}`)"
+      - "traefik.http.routers.shinobipro-rtr.tls=true"
+      - "traefik.http.routers.shinobipro-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.shinobipro-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.shinobipro-rtr.service=shinobipro-svc"
+      - "traefik.http.services.shinobipro-svc.loadbalancer.server.port=8080"
 networks:
   proxy:
     driver: bridge

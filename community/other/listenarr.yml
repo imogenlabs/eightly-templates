@@ -18,6 +18,16 @@ services:
       - /opt/appdata/listenarr:/app/config:rw
       - /opt/appdata/listenarr/audiobooks:/audiobooks:rw
       - /opt/appdata/listenarr/downloads:/downloads:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.listenarr-rtr.entrypoints=https"
+      - "traefik.http.routers.listenarr-rtr.rule=Host(`listenarr.${DOMAIN}`)"
+      - "traefik.http.routers.listenarr-rtr.tls=true"
+      - "traefik.http.routers.listenarr-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.listenarr-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.listenarr-rtr.service=listenarr-svc"
+      - "traefik.http.services.listenarr-svc.loadbalancer.server.port=4545"
 networks:
   proxy:
     driver: bridge

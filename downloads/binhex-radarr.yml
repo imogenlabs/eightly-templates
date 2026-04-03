@@ -20,6 +20,16 @@ services:
       - /opt/appdata/radarr:/config:rw
       - /mnt/user:/media:rw
       - /opt/appdata/binhex-radarr/data:/data:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.binhex-radarr-rtr.entrypoints=https"
+      - "traefik.http.routers.binhex-radarr-rtr.rule=Host(`binhex-radarr.${DOMAIN}`)"
+      - "traefik.http.routers.binhex-radarr-rtr.tls=true"
+      - "traefik.http.routers.binhex-radarr-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.binhex-radarr-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.binhex-radarr-rtr.service=binhex-radarr-svc"
+      - "traefik.http.services.binhex-radarr-svc.loadbalancer.server.port=7878"
 networks:
   proxy:
     driver: bridge

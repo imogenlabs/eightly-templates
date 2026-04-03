@@ -16,6 +16,16 @@ services:
     volumes:
       - /opt/appdata/infcloud/config.js:/usr/share/nginx/infcloud/config.js:ro
       - /opt/appdata/infcloud/php:/usr/share/nginx/infcloud:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.infcloud-rtr.entrypoints=https"
+      - "traefik.http.routers.infcloud-rtr.rule=Host(`infcloud.${DOMAIN}`)"
+      - "traefik.http.routers.infcloud-rtr.tls=true"
+      - "traefik.http.routers.infcloud-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.infcloud-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.infcloud-rtr.service=infcloud-svc"
+      - "traefik.http.services.infcloud-svc.loadbalancer.server.port=80"
 networks:
   proxy:
     driver: bridge

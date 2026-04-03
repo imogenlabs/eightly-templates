@@ -17,6 +17,16 @@ services:
       - proxy
     volumes:
       - /opt/appdata/pokehaan-craft/:/data:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.pokehaan-craft-rtr.entrypoints=https"
+      - "traefik.http.routers.pokehaan-craft-rtr.rule=Host(`pokehaan-craft.${DOMAIN}`)"
+      - "traefik.http.routers.pokehaan-craft-rtr.tls=true"
+      - "traefik.http.routers.pokehaan-craft-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.pokehaan-craft-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.pokehaan-craft-rtr.service=pokehaan-craft-svc"
+      - "traefik.http.services.pokehaan-craft-svc.loadbalancer.server.port=25565"
 networks:
   proxy:
     driver: bridge

@@ -25,6 +25,16 @@ services:
       - proxy
     volumes:
       - /opt/appdata/automatisch/storage:/automatisch/storage:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.automatisch-gui-rtr.entrypoints=https"
+      - "traefik.http.routers.automatisch-gui-rtr.rule=Host(`automatisch-gui.${DOMAIN}`)"
+      - "traefik.http.routers.automatisch-gui-rtr.tls=true"
+      - "traefik.http.routers.automatisch-gui-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.automatisch-gui-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.automatisch-gui-rtr.service=automatisch-gui-svc"
+      - "traefik.http.services.automatisch-gui-svc.loadbalancer.server.port=3000"
 networks:
   proxy:
     driver: bridge

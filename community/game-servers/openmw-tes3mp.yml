@@ -16,6 +16,16 @@ services:
       - proxy
     volumes:
       - /opt/appdata/openmw-tes3mp/openmw:/openmw:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.openmw-tes3mp-rtr.entrypoints=https"
+      - "traefik.http.routers.openmw-tes3mp-rtr.rule=Host(`openmw-tes3mp.${DOMAIN}`)"
+      - "traefik.http.routers.openmw-tes3mp-rtr.tls=true"
+      - "traefik.http.routers.openmw-tes3mp-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.openmw-tes3mp-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.openmw-tes3mp-rtr.service=openmw-tes3mp-svc"
+      - "traefik.http.services.openmw-tes3mp-svc.loadbalancer.server.port=25565"
 networks:
   proxy:
     driver: bridge

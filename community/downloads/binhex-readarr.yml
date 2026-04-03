@@ -20,6 +20,16 @@ services:
       - /opt/appdata/readarr:/config:rw
       - /mnt/user:/media:rw
       - /opt/appdata/binhex-readarr/data:/data:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.binhex-readarr-rtr.entrypoints=https"
+      - "traefik.http.routers.binhex-readarr-rtr.rule=Host(`binhex-readarr.${DOMAIN}`)"
+      - "traefik.http.routers.binhex-readarr-rtr.tls=true"
+      - "traefik.http.routers.binhex-readarr-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.binhex-readarr-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.binhex-readarr-rtr.service=binhex-readarr-svc"
+      - "traefik.http.services.binhex-readarr-svc.loadbalancer.server.port=8787"
 networks:
   proxy:
     driver: bridge

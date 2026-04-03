@@ -13,6 +13,16 @@ services:
       - 8292:80/tcp
     networks:
       - proxy
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.pia-wg-config-generator-rtr.entrypoints=https"
+      - "traefik.http.routers.pia-wg-config-generator-rtr.rule=Host(`pia-wg-config-generator.${DOMAIN}`)"
+      - "traefik.http.routers.pia-wg-config-generator-rtr.tls=true"
+      - "traefik.http.routers.pia-wg-config-generator-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.pia-wg-config-generator-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.pia-wg-config-generator-rtr.service=pia-wg-config-generator-svc"
+      - "traefik.http.services.pia-wg-config-generator-svc.loadbalancer.server.port=80"
 networks:
   proxy:
     driver: bridge

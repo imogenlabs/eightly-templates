@@ -17,6 +17,16 @@ services:
     volumes:
       - /opt/appdata/develancacheui/backend/:/var/develancacheuidata/:rw
       - /opt/appdata/lancache/logs:/var/develancacheui/lancachelogs/:ro
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.develancacheui-backend-rtr.entrypoints=https"
+      - "traefik.http.routers.develancacheui-backend-rtr.rule=Host(`develancacheui-backend.${DOMAIN}`)"
+      - "traefik.http.routers.develancacheui-backend-rtr.tls=true"
+      - "traefik.http.routers.develancacheui-backend-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.develancacheui-backend-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.develancacheui-backend-rtr.service=develancacheui-backend-svc"
+      - "traefik.http.services.develancacheui-backend-svc.loadbalancer.server.port=80"
 networks:
   proxy:
     driver: bridge

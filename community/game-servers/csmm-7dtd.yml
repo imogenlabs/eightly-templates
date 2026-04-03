@@ -16,6 +16,16 @@ services:
       - proxy
     volumes:
       - /opt/appdata/csmm-7dtd/csmm-7dtd:/csmm-7dtd:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.csmm-7dtd-rtr.entrypoints=https"
+      - "traefik.http.routers.csmm-7dtd-rtr.rule=Host(`csmm-7dtd.${DOMAIN}`)"
+      - "traefik.http.routers.csmm-7dtd-rtr.tls=true"
+      - "traefik.http.routers.csmm-7dtd-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.csmm-7dtd-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.csmm-7dtd-rtr.service=csmm-7dtd-svc"
+      - "traefik.http.services.csmm-7dtd-svc.loadbalancer.server.port=1337"
 networks:
   proxy:
     driver: bridge

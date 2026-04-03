@@ -19,6 +19,16 @@ services:
     volumes:
       - /mnt/cache/photoview:/app/cache:rw
       - /mnt/photos/:/photos:ro
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.photoview-rtr.entrypoints=https"
+      - "traefik.http.routers.photoview-rtr.rule=Host(`photoview.${DOMAIN}`)"
+      - "traefik.http.routers.photoview-rtr.tls=true"
+      - "traefik.http.routers.photoview-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.photoview-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.photoview-rtr.service=photoview-svc"
+      - "traefik.http.services.photoview-svc.loadbalancer.server.port=80"
 networks:
   proxy:
     driver: bridge

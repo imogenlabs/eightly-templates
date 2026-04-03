@@ -22,6 +22,16 @@ services:
       - /opt/appdata/kcc-cloud/data/outputs:/data/outputs:rw
       - /opt/appdata/kcc-cloud/data/uploads:/data/uploads:rw
       - /opt/appdata/kcc-cloud/data/tmp:/data/tmp:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.kcc-cloud-rtr.entrypoints=https"
+      - "traefik.http.routers.kcc-cloud-rtr.rule=Host(`kcc-cloud.${DOMAIN}`)"
+      - "traefik.http.routers.kcc-cloud-rtr.tls=true"
+      - "traefik.http.routers.kcc-cloud-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.kcc-cloud-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.kcc-cloud-rtr.service=kcc-cloud-svc"
+      - "traefik.http.services.kcc-cloud-svc.loadbalancer.server.port=80"
 networks:
   proxy:
     driver: bridge

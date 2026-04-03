@@ -24,6 +24,16 @@ services:
       - /opt/appdata/youtarr/config:/app/config:rw
       - /opt/appdata/youtarr/images:/app/server/images:rw
       - /opt/appdata/youtarr/jobs:/app/jobs:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.youtarr-rtr.entrypoints=https"
+      - "traefik.http.routers.youtarr-rtr.rule=Host(`youtarr.${DOMAIN}`)"
+      - "traefik.http.routers.youtarr-rtr.tls=true"
+      - "traefik.http.routers.youtarr-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.youtarr-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.youtarr-rtr.service=youtarr-svc"
+      - "traefik.http.services.youtarr-svc.loadbalancer.server.port=3011"
 networks:
   proxy:
     driver: bridge

@@ -17,6 +17,16 @@ services:
       - /opt/appdata/fertilizer:/config:rw
       - /opt/appdata/fertilizer/data:/data:rw
       - /opt/appdata/fertilizer/torrents:/torrents:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.fertilizer-rtr.entrypoints=https"
+      - "traefik.http.routers.fertilizer-rtr.rule=Host(`fertilizer.${DOMAIN}`)"
+      - "traefik.http.routers.fertilizer-rtr.tls=true"
+      - "traefik.http.routers.fertilizer-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.fertilizer-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.fertilizer-rtr.service=fertilizer-svc"
+      - "traefik.http.services.fertilizer-svc.loadbalancer.server.port=9713"
 networks:
   proxy:
     driver: bridge

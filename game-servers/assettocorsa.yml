@@ -20,6 +20,16 @@ services:
     volumes:
       - /opt/appdata/assettocorsa/serverdata/steamcmd:/serverdata/steamcmd:rw
       - /opt/appdata/assettocorsa/serverdata/serverfiles:/serverdata/serverfiles:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.assettocorsa-rtr.entrypoints=https"
+      - "traefik.http.routers.assettocorsa-rtr.rule=Host(`assettocorsa.${DOMAIN}`)"
+      - "traefik.http.routers.assettocorsa-rtr.tls=true"
+      - "traefik.http.routers.assettocorsa-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.assettocorsa-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.assettocorsa-rtr.service=assettocorsa-svc"
+      - "traefik.http.services.assettocorsa-svc.loadbalancer.server.port=9600"
 networks:
   proxy:
     driver: bridge

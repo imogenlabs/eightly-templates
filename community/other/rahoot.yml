@@ -12,3 +12,19 @@ services:
       - TZ=${TZ}
     volumes:
       - ${APPFOLDER}/rahoot:/config
+    networks:
+      - proxy
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.rahoot-rtr.entrypoints=https"
+      - "traefik.http.routers.rahoot-rtr.rule=Host(`rahoot.${DOMAIN}`)"
+      - "traefik.http.routers.rahoot-rtr.tls=true"
+      - "traefik.http.routers.rahoot-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.rahoot-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.rahoot-rtr.service=rahoot-svc"
+      - "traefik.http.services.rahoot-svc.loadbalancer.server.port=3000"
+networks:
+  proxy:
+    driver: bridge
+    external: true

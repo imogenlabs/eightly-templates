@@ -16,6 +16,16 @@ services:
       - proxy
     volumes:
       - /opt/appdata/redis/bitnami/redis:/bitnami/redis:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.redis-rtr.entrypoints=https"
+      - "traefik.http.routers.redis-rtr.rule=Host(`redis.${DOMAIN}`)"
+      - "traefik.http.routers.redis-rtr.tls=true"
+      - "traefik.http.routers.redis-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.redis-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.redis-rtr.service=redis-svc"
+      - "traefik.http.services.redis-svc.loadbalancer.server.port=6379"
 networks:
   proxy:
     driver: bridge

@@ -16,6 +16,16 @@ services:
     volumes:
       - /opt/appdata/binner/app/db:/app/db:rw
       - /opt/appdata/binner/app/logs:/app/logs:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.binner-rtr.entrypoints=https"
+      - "traefik.http.routers.binner-rtr.rule=Host(`binner.${DOMAIN}`)"
+      - "traefik.http.routers.binner-rtr.tls=true"
+      - "traefik.http.routers.binner-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.binner-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.binner-rtr.service=binner-svc"
+      - "traefik.http.services.binner-svc.loadbalancer.server.port=8090"
 networks:
   proxy:
     driver: bridge

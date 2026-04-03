@@ -16,6 +16,16 @@ services:
     volumes:
       - /var/run/docker.sock:/var/run/docker.sock:ro
       - /opt/appdata/wud/store:/store:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.wud-rtr.entrypoints=https"
+      - "traefik.http.routers.wud-rtr.rule=Host(`wud.${DOMAIN}`)"
+      - "traefik.http.routers.wud-rtr.tls=true"
+      - "traefik.http.routers.wud-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.wud-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.wud-rtr.service=wud-svc"
+      - "traefik.http.services.wud-svc.loadbalancer.server.port=3000"
 networks:
   proxy:
     driver: bridge

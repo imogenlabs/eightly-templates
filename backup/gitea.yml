@@ -16,6 +16,16 @@ services:
       - proxy
     volumes:
       - /opt/appdata/gitea:/data:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.gitea-rtr.entrypoints=https"
+      - "traefik.http.routers.gitea-rtr.rule=Host(`gitea.${DOMAIN}`)"
+      - "traefik.http.routers.gitea-rtr.tls=true"
+      - "traefik.http.routers.gitea-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.gitea-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.gitea-rtr.service=gitea-svc"
+      - "traefik.http.services.gitea-svc.loadbalancer.server.port=22"
 networks:
   proxy:
     driver: bridge

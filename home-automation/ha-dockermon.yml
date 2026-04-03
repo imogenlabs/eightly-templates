@@ -16,6 +16,16 @@ services:
     volumes:
       - /var/run/docker.sock:/var/run/docker.sock:rw
       - /opt/appdata/ha-dockermon/:/config:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.ha-dockermon-rtr.entrypoints=https"
+      - "traefik.http.routers.ha-dockermon-rtr.rule=Host(`ha-dockermon.${DOMAIN}`)"
+      - "traefik.http.routers.ha-dockermon-rtr.tls=true"
+      - "traefik.http.routers.ha-dockermon-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.ha-dockermon-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.ha-dockermon-rtr.service=ha-dockermon-svc"
+      - "traefik.http.services.ha-dockermon-svc.loadbalancer.server.port=8126"
 networks:
   proxy:
     driver: bridge

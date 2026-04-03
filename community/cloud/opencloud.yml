@@ -18,6 +18,16 @@ services:
     volumes:
       - /opt/appdata/opencloud/config:/etc/opencloud:rw
       - /opt/appdata/opencloud/var/lib/opencloud:/var/lib/opencloud:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.opencloud-rtr.entrypoints=https"
+      - "traefik.http.routers.opencloud-rtr.rule=Host(`opencloud.${DOMAIN}`)"
+      - "traefik.http.routers.opencloud-rtr.tls=true"
+      - "traefik.http.routers.opencloud-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.opencloud-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.opencloud-rtr.service=opencloud-svc"
+      - "traefik.http.services.opencloud-svc.loadbalancer.server.port=9200"
 networks:
   proxy:
     driver: bridge

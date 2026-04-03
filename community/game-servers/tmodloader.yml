@@ -21,6 +21,16 @@ services:
     volumes:
       - /opt/appdata/tmodloader/data:/data:rw
       - /opt/appdata/tmodloader/terraria/terraria-server/serverconfig.txt:/terraria/terraria-server/serverconfig.txt:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.tmodloader-rtr.entrypoints=https"
+      - "traefik.http.routers.tmodloader-rtr.rule=Host(`tmodloader.${DOMAIN}`)"
+      - "traefik.http.routers.tmodloader-rtr.tls=true"
+      - "traefik.http.routers.tmodloader-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.tmodloader-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.tmodloader-rtr.service=tmodloader-svc"
+      - "traefik.http.services.tmodloader-svc.loadbalancer.server.port=7777"
 networks:
   proxy:
     driver: bridge

@@ -18,6 +18,16 @@ services:
     volumes:
       - /opt/appdata/theforest/serverdata/steamcmd:/serverdata/steamcmd:rw
       - /opt/appdata/theforest/serverdata/serverfiles:/serverdata/serverfiles:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.theforest-rtr.entrypoints=https"
+      - "traefik.http.routers.theforest-rtr.rule=Host(`theforest.${DOMAIN}`)"
+      - "traefik.http.routers.theforest-rtr.tls=true"
+      - "traefik.http.routers.theforest-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.theforest-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.theforest-rtr.service=theforest-svc"
+      - "traefik.http.services.theforest-svc.loadbalancer.server.port=8766"
 networks:
   proxy:
     driver: bridge

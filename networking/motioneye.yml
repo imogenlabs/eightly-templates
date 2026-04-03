@@ -16,6 +16,16 @@ services:
     volumes:
       - /mnt/cache/appdata/MotionEye/config:/etc/motioneye:rw
       - /opt/appdata/MotionEye/media:/var/lib/motioneye:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.motioneye-rtr.entrypoints=https"
+      - "traefik.http.routers.motioneye-rtr.rule=Host(`motioneye.${DOMAIN}`)"
+      - "traefik.http.routers.motioneye-rtr.tls=true"
+      - "traefik.http.routers.motioneye-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.motioneye-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.motioneye-rtr.service=motioneye-svc"
+      - "traefik.http.services.motioneye-svc.loadbalancer.server.port=8765"
 networks:
   proxy:
     driver: bridge

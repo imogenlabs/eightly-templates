@@ -16,6 +16,16 @@ services:
     volumes:
       - /opt/appdata/sftp/config:/config:rw
     privileged: true
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.sftp-rtr.entrypoints=https"
+      - "traefik.http.routers.sftp-rtr.rule=Host(`sftp.${DOMAIN}`)"
+      - "traefik.http.routers.sftp-rtr.tls=true"
+      - "traefik.http.routers.sftp-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.sftp-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.sftp-rtr.service=sftp-svc"
+      - "traefik.http.services.sftp-svc.loadbalancer.server.port=22"
 networks:
   proxy:
     driver: bridge

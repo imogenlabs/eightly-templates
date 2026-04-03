@@ -39,6 +39,16 @@ services:
     volumes:
       - /opt/appdata/cloudberry-backup:/config:rw
       - /mnt/user:/storage:ro
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.cloudberrybackup-rtr.entrypoints=https"
+      - "traefik.http.routers.cloudberrybackup-rtr.rule=Host(`cloudberrybackup.${DOMAIN}`)"
+      - "traefik.http.routers.cloudberrybackup-rtr.tls=true"
+      - "traefik.http.routers.cloudberrybackup-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.cloudberrybackup-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.cloudberrybackup-rtr.service=cloudberrybackup-svc"
+      - "traefik.http.services.cloudberrybackup-svc.loadbalancer.server.port=5800"
 networks:
   proxy:
     driver: bridge

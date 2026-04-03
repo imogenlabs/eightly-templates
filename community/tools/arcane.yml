@@ -18,6 +18,16 @@ services:
       - /opt/appdata/arcane:/app/data:rw
       - /var/run/docker.sock:/var/run/docker.sock:rw
       - /mnt/projects:/app/data/projects:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.arcane-rtr.entrypoints=https"
+      - "traefik.http.routers.arcane-rtr.rule=Host(`arcane.${DOMAIN}`)"
+      - "traefik.http.routers.arcane-rtr.tls=true"
+      - "traefik.http.routers.arcane-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.arcane-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.arcane-rtr.service=arcane-svc"
+      - "traefik.http.services.arcane-svc.loadbalancer.server.port=3552"
 networks:
   proxy:
     driver: bridge

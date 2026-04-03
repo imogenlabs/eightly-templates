@@ -20,6 +20,16 @@ services:
       - proxy
     volumes:
       - /opt/appdata/faridoon/config:/config:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.faridoon-rtr.entrypoints=https"
+      - "traefik.http.routers.faridoon-rtr.rule=Host(`faridoon.${DOMAIN}`)"
+      - "traefik.http.routers.faridoon-rtr.tls=true"
+      - "traefik.http.routers.faridoon-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.faridoon-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.faridoon-rtr.service=faridoon-svc"
+      - "traefik.http.services.faridoon-svc.loadbalancer.server.port=8080"
 networks:
   proxy:
     driver: bridge

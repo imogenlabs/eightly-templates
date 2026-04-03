@@ -17,6 +17,16 @@ services:
       - proxy
     volumes:
       - /opt/appdata/onlyoffice/config:/config:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.onlyoffice-rtr.entrypoints=https"
+      - "traefik.http.routers.onlyoffice-rtr.rule=Host(`onlyoffice.${DOMAIN}`)"
+      - "traefik.http.routers.onlyoffice-rtr.tls=true"
+      - "traefik.http.routers.onlyoffice-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.onlyoffice-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.onlyoffice-rtr.service=onlyoffice-svc"
+      - "traefik.http.services.onlyoffice-svc.loadbalancer.server.port=3000"
 networks:
   proxy:
     driver: bridge

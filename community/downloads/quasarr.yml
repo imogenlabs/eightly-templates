@@ -17,6 +17,16 @@ services:
       - proxy
     volumes:
       - /opt/appdata/quasarr:/config:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.quasarr-rtr.entrypoints=https"
+      - "traefik.http.routers.quasarr-rtr.rule=Host(`quasarr.${DOMAIN}`)"
+      - "traefik.http.routers.quasarr-rtr.tls=true"
+      - "traefik.http.routers.quasarr-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.quasarr-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.quasarr-rtr.service=quasarr-svc"
+      - "traefik.http.services.quasarr-svc.loadbalancer.server.port=8080"
 networks:
   proxy:
     driver: bridge

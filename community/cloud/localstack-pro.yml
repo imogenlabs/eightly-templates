@@ -20,6 +20,16 @@ services:
     volumes:
       - /opt/appdata/localstack/data:/var/lib/localstack:rw
       - /var/run/docker.sock:/var/run/docker.sock:ro
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.localstack-pro-rtr.entrypoints=https"
+      - "traefik.http.routers.localstack-pro-rtr.rule=Host(`localstack-pro.${DOMAIN}`)"
+      - "traefik.http.routers.localstack-pro-rtr.tls=true"
+      - "traefik.http.routers.localstack-pro-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.localstack-pro-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.localstack-pro-rtr.service=localstack-pro-svc"
+      - "traefik.http.services.localstack-pro-svc.loadbalancer.server.port=4566"
 networks:
   proxy:
     driver: bridge

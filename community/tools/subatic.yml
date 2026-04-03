@@ -14,3 +14,19 @@ services:
       - TZ=${TZ}
     volumes:
       - ${APPFOLDER}/subatic:/config
+    networks:
+      - proxy
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.subatic-rtr.entrypoints=https"
+      - "traefik.http.routers.subatic-rtr.rule=Host(`subatic.${DOMAIN}`)"
+      - "traefik.http.routers.subatic-rtr.tls=true"
+      - "traefik.http.routers.subatic-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.subatic-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.subatic-rtr.service=subatic-svc"
+      - "traefik.http.services.subatic-svc.loadbalancer.server.port=5432"
+networks:
+  proxy:
+    driver: bridge
+    external: true

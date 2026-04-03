@@ -13,6 +13,16 @@ services:
       - 8080:8080/tcp
     networks:
       - proxy
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.fast-music-remover-rtr.entrypoints=https"
+      - "traefik.http.routers.fast-music-remover-rtr.rule=Host(`fast-music-remover.${DOMAIN}`)"
+      - "traefik.http.routers.fast-music-remover-rtr.tls=true"
+      - "traefik.http.routers.fast-music-remover-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.fast-music-remover-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.fast-music-remover-rtr.service=fast-music-remover-svc"
+      - "traefik.http.services.fast-music-remover-svc.loadbalancer.server.port=8080"
 networks:
   proxy:
     driver: bridge

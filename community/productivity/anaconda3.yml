@@ -15,6 +15,16 @@ services:
       - proxy
     volumes:
       - /opt/appdata/anaconda3/notebooks:/opt/notebooks:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.anaconda3-rtr.entrypoints=https"
+      - "traefik.http.routers.anaconda3-rtr.rule=Host(`anaconda3.${DOMAIN}`)"
+      - "traefik.http.routers.anaconda3-rtr.tls=true"
+      - "traefik.http.routers.anaconda3-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.anaconda3-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.anaconda3-rtr.service=anaconda3-svc"
+      - "traefik.http.services.anaconda3-svc.loadbalancer.server.port=8888"
 networks:
   proxy:
     driver: bridge

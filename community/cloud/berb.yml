@@ -15,6 +15,16 @@ services:
       - proxy
     volumes:
       - /opt/appdata/berb/app:/app:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.berb-rtr.entrypoints=https"
+      - "traefik.http.routers.berb-rtr.rule=Host(`berb.${DOMAIN}`)"
+      - "traefik.http.routers.berb-rtr.tls=true"
+      - "traefik.http.routers.berb-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.berb-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.berb-rtr.service=berb-svc"
+      - "traefik.http.services.berb-svc.loadbalancer.server.port=3000"
 networks:
   proxy:
     driver: bridge

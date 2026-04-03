@@ -16,6 +16,16 @@ services:
       - proxy
     volumes:
       - /opt/appdata/protonmail-bridge/:/root:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.protonmail-bridge-rtr.entrypoints=https"
+      - "traefik.http.routers.protonmail-bridge-rtr.rule=Host(`protonmail-bridge.${DOMAIN}`)"
+      - "traefik.http.routers.protonmail-bridge-rtr.tls=true"
+      - "traefik.http.routers.protonmail-bridge-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.protonmail-bridge-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.protonmail-bridge-rtr.service=protonmail-bridge-svc"
+      - "traefik.http.services.protonmail-bridge-svc.loadbalancer.server.port=25"
 networks:
   proxy:
     driver: bridge

@@ -16,6 +16,16 @@ services:
       - proxy
     volumes:
       - /opt/appdata/neko/config.yaml:/etc/neko/neko.yaml:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.neko-ungoogled-chromium-rtr.entrypoints=https"
+      - "traefik.http.routers.neko-ungoogled-chromium-rtr.rule=Host(`neko-ungoogled-chromium.${DOMAIN}`)"
+      - "traefik.http.routers.neko-ungoogled-chromium-rtr.tls=true"
+      - "traefik.http.routers.neko-ungoogled-chromium-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.neko-ungoogled-chromium-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.neko-ungoogled-chromium-rtr.service=neko-ungoogled-chromium-svc"
+      - "traefik.http.services.neko-ungoogled-chromium-svc.loadbalancer.server.port=8080"
 networks:
   proxy:
     driver: bridge

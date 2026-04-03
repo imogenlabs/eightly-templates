@@ -21,6 +21,16 @@ services:
     volumes:
       - /opt/appdata/webtrees:/var/www/html/data:rw
       - /etc/localtime:/etc/localtime:ro
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.webtrees-rtr.entrypoints=https"
+      - "traefik.http.routers.webtrees-rtr.rule=Host(`webtrees.${DOMAIN}`)"
+      - "traefik.http.routers.webtrees-rtr.tls=true"
+      - "traefik.http.routers.webtrees-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.webtrees-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.webtrees-rtr.service=webtrees-svc"
+      - "traefik.http.services.webtrees-svc.loadbalancer.server.port=80"
 networks:
   proxy:
     driver: bridge

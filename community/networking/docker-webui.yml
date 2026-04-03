@@ -19,6 +19,16 @@ services:
       - /mnt/docker/Docker-WebUI/config:/config:rw
       - /var/local/emhttp/plugins/dynamix.docker.manager:/data:ro
     privileged: true
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.docker-webui-rtr.entrypoints=https"
+      - "traefik.http.routers.docker-webui-rtr.rule=Host(`docker-webui.${DOMAIN}`)"
+      - "traefik.http.routers.docker-webui-rtr.tls=true"
+      - "traefik.http.routers.docker-webui-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.docker-webui-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.docker-webui-rtr.service=docker-webui-svc"
+      - "traefik.http.services.docker-webui-svc.loadbalancer.server.port=8080"
 networks:
   proxy:
     driver: bridge

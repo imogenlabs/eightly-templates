@@ -18,6 +18,16 @@ services:
     volumes:
       - /opt/appdata/eco/serverdata/steamcmd:/serverdata/steamcmd:rw
       - /opt/appdata/eco/serverdata/serverfiles:/serverdata/serverfiles:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.eco-rtr.entrypoints=https"
+      - "traefik.http.routers.eco-rtr.rule=Host(`eco.${DOMAIN}`)"
+      - "traefik.http.routers.eco-rtr.tls=true"
+      - "traefik.http.routers.eco-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.eco-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.eco-rtr.service=eco-svc"
+      - "traefik.http.services.eco-svc.loadbalancer.server.port=3000"
 networks:
   proxy:
     driver: bridge

@@ -32,6 +32,16 @@ services:
       - proxy
     volumes:
       - /opt/appdata/paperless-gpt/prompts:/app/prompts:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.paperless-gpt-rtr.entrypoints=https"
+      - "traefik.http.routers.paperless-gpt-rtr.rule=Host(`paperless-gpt.${DOMAIN}`)"
+      - "traefik.http.routers.paperless-gpt-rtr.tls=true"
+      - "traefik.http.routers.paperless-gpt-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.paperless-gpt-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.paperless-gpt-rtr.service=paperless-gpt-svc"
+      - "traefik.http.services.paperless-gpt-svc.loadbalancer.server.port=8080"
 networks:
   proxy:
     driver: bridge

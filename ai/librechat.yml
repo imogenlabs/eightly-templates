@@ -23,6 +23,16 @@ services:
     volumes:
       - /opt/appdata/librechat/images:/app/client/public/images:rw
       - /opt/appdata/librechat/logs:/app/logs:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.librechat-rtr.entrypoints=https"
+      - "traefik.http.routers.librechat-rtr.rule=Host(`librechat.${DOMAIN}`)"
+      - "traefik.http.routers.librechat-rtr.tls=true"
+      - "traefik.http.routers.librechat-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.librechat-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.librechat-rtr.service=librechat-svc"
+      - "traefik.http.services.librechat-svc.loadbalancer.server.port=3080"
 networks:
   proxy:
     driver: bridge

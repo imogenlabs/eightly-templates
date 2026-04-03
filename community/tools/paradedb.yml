@@ -15,6 +15,16 @@ services:
       - proxy
     volumes:
       - /opt/appdata/paradedb/data:/var/lib/postgresql:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.paradedb-rtr.entrypoints=https"
+      - "traefik.http.routers.paradedb-rtr.rule=Host(`paradedb.${DOMAIN}`)"
+      - "traefik.http.routers.paradedb-rtr.tls=true"
+      - "traefik.http.routers.paradedb-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.paradedb-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.paradedb-rtr.service=paradedb-svc"
+      - "traefik.http.services.paradedb-svc.loadbalancer.server.port=5432"
 networks:
   proxy:
     driver: bridge

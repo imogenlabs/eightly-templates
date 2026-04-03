@@ -18,6 +18,16 @@ services:
       - /opt/appdata/shelfmark/books:/books:rw
       - /opt/appdata/shelfmark/client/path:/client/path:rw
       - /opt/appdata/shelfmark/log/:/var/log/shelfmark/:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.shelfmark-rtr.entrypoints=https"
+      - "traefik.http.routers.shelfmark-rtr.rule=Host(`shelfmark.${DOMAIN}`)"
+      - "traefik.http.routers.shelfmark-rtr.tls=true"
+      - "traefik.http.routers.shelfmark-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.shelfmark-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.shelfmark-rtr.service=shelfmark-svc"
+      - "traefik.http.services.shelfmark-svc.loadbalancer.server.port=8084"
 networks:
   proxy:
     driver: bridge

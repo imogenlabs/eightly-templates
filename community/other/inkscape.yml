@@ -17,6 +17,16 @@ services:
       - proxy
     volumes:
       - /opt/appdata/inkscape/config:/config:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.inkscape-rtr.entrypoints=https"
+      - "traefik.http.routers.inkscape-rtr.rule=Host(`inkscape.${DOMAIN}`)"
+      - "traefik.http.routers.inkscape-rtr.tls=true"
+      - "traefik.http.routers.inkscape-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.inkscape-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.inkscape-rtr.service=inkscape-svc"
+      - "traefik.http.services.inkscape-svc.loadbalancer.server.port=3000"
 networks:
   proxy:
     driver: bridge

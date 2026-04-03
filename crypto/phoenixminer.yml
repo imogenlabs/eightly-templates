@@ -20,6 +20,16 @@ services:
     networks:
       - proxy
     privileged: true
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.phoenixminer-rtr.entrypoints=https"
+      - "traefik.http.routers.phoenixminer-rtr.rule=Host(`phoenixminer.${DOMAIN}`)"
+      - "traefik.http.routers.phoenixminer-rtr.tls=true"
+      - "traefik.http.routers.phoenixminer-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.phoenixminer-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.phoenixminer-rtr.service=phoenixminer-svc"
+      - "traefik.http.services.phoenixminer-svc.loadbalancer.server.port=5450"
 networks:
   proxy:
     driver: bridge

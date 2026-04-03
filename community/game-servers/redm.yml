@@ -19,6 +19,16 @@ services:
       - proxy
     volumes:
       - /opt/appdata/redm/serverdata/serverfiles:/serverdata/serverfiles:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.redm-rtr.entrypoints=https"
+      - "traefik.http.routers.redm-rtr.rule=Host(`redm.${DOMAIN}`)"
+      - "traefik.http.routers.redm-rtr.tls=true"
+      - "traefik.http.routers.redm-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.redm-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.redm-rtr.service=redm-svc"
+      - "traefik.http.services.redm-svc.loadbalancer.server.port=30110"
 networks:
   proxy:
     driver: bridge

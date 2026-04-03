@@ -28,6 +28,16 @@ services:
       - proxy
     volumes:
       - /opt/appdata/librenms/:/data:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.librenms-rtr.entrypoints=https"
+      - "traefik.http.routers.librenms-rtr.rule=Host(`librenms.${DOMAIN}`)"
+      - "traefik.http.routers.librenms-rtr.tls=true"
+      - "traefik.http.routers.librenms-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.librenms-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.librenms-rtr.service=librenms-svc"
+      - "traefik.http.services.librenms-svc.loadbalancer.server.port=8000"
 networks:
   proxy:
     driver: bridge

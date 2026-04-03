@@ -19,6 +19,16 @@ services:
       - proxy
     volumes:
       - /opt/appdata/pod_people_db/data:/app/podpeople-data:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.podpeopledb-rtr.entrypoints=https"
+      - "traefik.http.routers.podpeopledb-rtr.rule=Host(`podpeopledb.${DOMAIN}`)"
+      - "traefik.http.routers.podpeopledb-rtr.tls=true"
+      - "traefik.http.routers.podpeopledb-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.podpeopledb-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.podpeopledb-rtr.service=podpeopledb-svc"
+      - "traefik.http.services.podpeopledb-svc.loadbalancer.server.port=8085"
 networks:
   proxy:
     driver: bridge

@@ -14,6 +14,16 @@ services:
       - 12345:12345/udp
     networks:
       - proxy
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.nmcontroller-web-rtr.entrypoints=https"
+      - "traefik.http.routers.nmcontroller-web-rtr.rule=Host(`nmcontroller-web.${DOMAIN}`)"
+      - "traefik.http.routers.nmcontroller-web-rtr.tls=true"
+      - "traefik.http.routers.nmcontroller-web-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.nmcontroller-web-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.nmcontroller-web-rtr.service=nmcontroller-web-svc"
+      - "traefik.http.services.nmcontroller-web-svc.loadbalancer.server.port=7877"
 networks:
   proxy:
     driver: bridge

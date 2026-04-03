@@ -17,6 +17,16 @@ services:
       - /opt/appdata/jellylooter:/config:rw
       - /opt/appdata/jellylooter/storage:/storage:rw
       - /opt/appdata/jellylooter/cache:/cache:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.jellylooter-rtr.entrypoints=https"
+      - "traefik.http.routers.jellylooter-rtr.rule=Host(`jellylooter.${DOMAIN}`)"
+      - "traefik.http.routers.jellylooter-rtr.tls=true"
+      - "traefik.http.routers.jellylooter-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.jellylooter-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.jellylooter-rtr.service=jellylooter-svc"
+      - "traefik.http.services.jellylooter-svc.loadbalancer.server.port=5000"
 networks:
   proxy:
     driver: bridge

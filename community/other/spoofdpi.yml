@@ -16,6 +16,16 @@ services:
       - 8080:8080/tcp
     networks:
       - proxy
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.spoofdpi-rtr.entrypoints=https"
+      - "traefik.http.routers.spoofdpi-rtr.rule=Host(`spoofdpi.${DOMAIN}`)"
+      - "traefik.http.routers.spoofdpi-rtr.tls=true"
+      - "traefik.http.routers.spoofdpi-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.spoofdpi-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.spoofdpi-rtr.service=spoofdpi-svc"
+      - "traefik.http.services.spoofdpi-svc.loadbalancer.server.port=8080"
 networks:
   proxy:
     driver: bridge

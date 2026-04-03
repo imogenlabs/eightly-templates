@@ -16,6 +16,16 @@ services:
       - 8388:8388/udp
     networks:
       - proxy
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.shadowsocks-rtr.entrypoints=https"
+      - "traefik.http.routers.shadowsocks-rtr.rule=Host(`shadowsocks.${DOMAIN}`)"
+      - "traefik.http.routers.shadowsocks-rtr.tls=true"
+      - "traefik.http.routers.shadowsocks-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.shadowsocks-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.shadowsocks-rtr.service=shadowsocks-svc"
+      - "traefik.http.services.shadowsocks-svc.loadbalancer.server.port=8388"
 networks:
   proxy:
     driver: bridge

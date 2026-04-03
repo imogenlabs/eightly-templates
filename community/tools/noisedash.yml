@@ -17,6 +17,16 @@ services:
       - /opt/appdata/noisedash/var/noisedash/db:/var/noisedash/db:rw
       - /opt/appdata/noisedash/var/noisedash/samples:/var/noisedash/samples:rw
       - /opt/appdata/noisedash/var/noisedash/config:/var/noisedash/config:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.noisedash-rtr.entrypoints=https"
+      - "traefik.http.routers.noisedash-rtr.rule=Host(`noisedash.${DOMAIN}`)"
+      - "traefik.http.routers.noisedash-rtr.tls=true"
+      - "traefik.http.routers.noisedash-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.noisedash-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.noisedash-rtr.service=noisedash-svc"
+      - "traefik.http.services.noisedash-svc.loadbalancer.server.port=1432"
 networks:
   proxy:
     driver: bridge

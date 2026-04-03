@@ -18,6 +18,16 @@ services:
       - 3333:3333/tcp
     networks:
       - proxy
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.ghostfolio-rtr.entrypoints=https"
+      - "traefik.http.routers.ghostfolio-rtr.rule=Host(`ghostfolio.${DOMAIN}`)"
+      - "traefik.http.routers.ghostfolio-rtr.tls=true"
+      - "traefik.http.routers.ghostfolio-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.ghostfolio-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.ghostfolio-rtr.service=ghostfolio-svc"
+      - "traefik.http.services.ghostfolio-svc.loadbalancer.server.port=3333"
 networks:
   proxy:
     driver: bridge

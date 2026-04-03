@@ -40,6 +40,16 @@ services:
       - proxy
     volumes:
       - /opt/appdata/mastodon/config:/config:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.mastodon-rtr.entrypoints=https"
+      - "traefik.http.routers.mastodon-rtr.rule=Host(`mastodon.${DOMAIN}`)"
+      - "traefik.http.routers.mastodon-rtr.tls=true"
+      - "traefik.http.routers.mastodon-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.mastodon-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.mastodon-rtr.service=mastodon-svc"
+      - "traefik.http.services.mastodon-svc.loadbalancer.server.port=80"
 networks:
   proxy:
     driver: bridge

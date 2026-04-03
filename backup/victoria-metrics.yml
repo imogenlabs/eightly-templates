@@ -17,6 +17,16 @@ services:
       - proxy
     volumes:
       - /opt/appdata/victoria-metrics:/victoria-metrics-data:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.victoria-metrics-rtr.entrypoints=https"
+      - "traefik.http.routers.victoria-metrics-rtr.rule=Host(`victoria-metrics.${DOMAIN}`)"
+      - "traefik.http.routers.victoria-metrics-rtr.tls=true"
+      - "traefik.http.routers.victoria-metrics-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.victoria-metrics-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.victoria-metrics-rtr.service=victoria-metrics-svc"
+      - "traefik.http.services.victoria-metrics-svc.loadbalancer.server.port=8428"
 networks:
   proxy:
     driver: bridge

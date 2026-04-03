@@ -13,3 +13,19 @@ services:
       - TZ=${TZ}
     volumes:
       - ${APPFOLDER}/booklogr:/config
+    networks:
+      - proxy
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.booklogr-rtr.entrypoints=https"
+      - "traefik.http.routers.booklogr-rtr.rule=Host(`booklogr.${DOMAIN}`)"
+      - "traefik.http.routers.booklogr-rtr.tls=true"
+      - "traefik.http.routers.booklogr-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.booklogr-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.booklogr-rtr.service=booklogr-svc"
+      - "traefik.http.services.booklogr-svc.loadbalancer.server.port=5000"
+networks:
+  proxy:
+    driver: bridge
+    external: true

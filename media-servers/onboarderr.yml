@@ -16,6 +16,16 @@ services:
     volumes:
       - /opt/appdata/onboarderr:/app:rw
       - /opt/appdata/onboarderr/mnt/disk1:/mnt/disk1:ro
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.onboarderr-rtr.entrypoints=https"
+      - "traefik.http.routers.onboarderr-rtr.rule=Host(`onboarderr.${DOMAIN}`)"
+      - "traefik.http.routers.onboarderr-rtr.tls=true"
+      - "traefik.http.routers.onboarderr-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.onboarderr-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.onboarderr-rtr.service=onboarderr-svc"
+      - "traefik.http.services.onboarderr-svc.loadbalancer.server.port=10000"
 networks:
   proxy:
     driver: bridge

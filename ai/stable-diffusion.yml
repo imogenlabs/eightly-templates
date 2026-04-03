@@ -16,6 +16,16 @@ services:
       - proxy
     volumes:
       - /opt/appdata/stable-diffusion/:/config:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.stable-diffusion-rtr.entrypoints=https"
+      - "traefik.http.routers.stable-diffusion-rtr.rule=Host(`stable-diffusion.${DOMAIN}`)"
+      - "traefik.http.routers.stable-diffusion-rtr.tls=true"
+      - "traefik.http.routers.stable-diffusion-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.stable-diffusion-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.stable-diffusion-rtr.service=stable-diffusion-svc"
+      - "traefik.http.services.stable-diffusion-svc.loadbalancer.server.port=9000"
 networks:
   proxy:
     driver: bridge

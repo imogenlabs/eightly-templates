@@ -18,6 +18,16 @@ services:
     volumes:
       - /opt/appdata/creativerse/serverdata/steamcmd:/serverdata/steamcmd:rw
       - /opt/appdata/creativerse/serverdata/serverfiles:/serverdata/serverfiles:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.creativerse-rtr.entrypoints=https"
+      - "traefik.http.routers.creativerse-rtr.rule=Host(`creativerse.${DOMAIN}`)"
+      - "traefik.http.routers.creativerse-rtr.tls=true"
+      - "traefik.http.routers.creativerse-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.creativerse-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.creativerse-rtr.service=creativerse-svc"
+      - "traefik.http.services.creativerse-svc.loadbalancer.server.port=26900"
 networks:
   proxy:
     driver: bridge

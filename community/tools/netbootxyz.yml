@@ -21,6 +21,16 @@ services:
     volumes:
       - /opt/appdata/netbootxyz:/config:rw
       - /opt/appdata/netbootxyz/assets:/assets:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.netbootxyz-rtr.entrypoints=https"
+      - "traefik.http.routers.netbootxyz-rtr.rule=Host(`netbootxyz.${DOMAIN}`)"
+      - "traefik.http.routers.netbootxyz-rtr.tls=true"
+      - "traefik.http.routers.netbootxyz-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.netbootxyz-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.netbootxyz-rtr.service=netbootxyz-svc"
+      - "traefik.http.services.netbootxyz-svc.loadbalancer.server.port=3000"
 networks:
   proxy:
     driver: bridge

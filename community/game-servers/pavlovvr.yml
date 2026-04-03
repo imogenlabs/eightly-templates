@@ -19,6 +19,16 @@ services:
     volumes:
       - /opt/appdata/pavlovvr/serverdata/steamcmd:/serverdata/steamcmd:rw
       - /opt/appdata/pavlovvr/serverdata/serverfiles:/serverdata/serverfiles:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.pavlovvr-rtr.entrypoints=https"
+      - "traefik.http.routers.pavlovvr-rtr.rule=Host(`pavlovvr.${DOMAIN}`)"
+      - "traefik.http.routers.pavlovvr-rtr.tls=true"
+      - "traefik.http.routers.pavlovvr-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.pavlovvr-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.pavlovvr-rtr.service=pavlovvr-svc"
+      - "traefik.http.services.pavlovvr-svc.loadbalancer.server.port=7777"
 networks:
   proxy:
     driver: bridge

@@ -16,6 +16,16 @@ services:
       - proxy
     volumes:
       - /opt/appdata/intel-ipex-llm-ollama/root/.ollama:/root/.ollama:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.intel-ipex-llm-ollama-rtr.entrypoints=https"
+      - "traefik.http.routers.intel-ipex-llm-ollama-rtr.rule=Host(`intel-ipex-llm-ollama.${DOMAIN}`)"
+      - "traefik.http.routers.intel-ipex-llm-ollama-rtr.tls=true"
+      - "traefik.http.routers.intel-ipex-llm-ollama-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.intel-ipex-llm-ollama-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.intel-ipex-llm-ollama-rtr.service=intel-ipex-llm-ollama-svc"
+      - "traefik.http.services.intel-ipex-llm-ollama-svc.loadbalancer.server.port=11434"
 networks:
   proxy:
     driver: bridge

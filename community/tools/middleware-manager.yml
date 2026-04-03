@@ -13,3 +13,19 @@ services:
       - TZ=${TZ}
     volumes:
       - ${APPFOLDER}/middleware-manager:/config
+    networks:
+      - proxy
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.middleware-manager-rtr.entrypoints=https"
+      - "traefik.http.routers.middleware-manager-rtr.rule=Host(`middleware-manager.${DOMAIN}`)"
+      - "traefik.http.routers.middleware-manager-rtr.tls=true"
+      - "traefik.http.routers.middleware-manager-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.middleware-manager-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.middleware-manager-rtr.service=middleware-manager-svc"
+      - "traefik.http.services.middleware-manager-svc.loadbalancer.server.port=3456"
+networks:
+  proxy:
+    driver: bridge
+    external: true

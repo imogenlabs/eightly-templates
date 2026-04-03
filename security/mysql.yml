@@ -22,6 +22,16 @@ services:
       - /mnt/cache/appdata/mysql/logs:/var/log/mysql:rw
       - /mnt/cache/appdata/mysql/conf.d:/etc/mysql/conf.d:rw
       - /mnt/cache/appdata/mysql/initdb:/docker-entrypoint-initdb.d:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.mysql-rtr.entrypoints=https"
+      - "traefik.http.routers.mysql-rtr.rule=Host(`mysql.${DOMAIN}`)"
+      - "traefik.http.routers.mysql-rtr.tls=true"
+      - "traefik.http.routers.mysql-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.mysql-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.mysql-rtr.service=mysql-svc"
+      - "traefik.http.services.mysql-svc.loadbalancer.server.port=3306"
 networks:
   proxy:
     driver: bridge

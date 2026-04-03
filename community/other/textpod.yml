@@ -15,6 +15,16 @@ services:
       - proxy
     volumes:
       - /opt/appdata/textpod/data:/app:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.textpod-rtr.entrypoints=https"
+      - "traefik.http.routers.textpod-rtr.rule=Host(`textpod.${DOMAIN}`)"
+      - "traefik.http.routers.textpod-rtr.tls=true"
+      - "traefik.http.routers.textpod-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.textpod-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.textpod-rtr.service=textpod-svc"
+      - "traefik.http.services.textpod-svc.loadbalancer.server.port=3000"
 networks:
   proxy:
     driver: bridge

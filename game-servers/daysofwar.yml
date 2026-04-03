@@ -17,6 +17,16 @@ services:
     volumes:
       - /opt/appdata/daysofwar/serverdata/steamcmd:/serverdata/steamcmd:rw
       - /opt/appdata/daysofwar/serverdata/serverfiles:/serverdata/serverfiles:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.daysofwar-rtr.entrypoints=https"
+      - "traefik.http.routers.daysofwar-rtr.rule=Host(`daysofwar.${DOMAIN}`)"
+      - "traefik.http.routers.daysofwar-rtr.tls=true"
+      - "traefik.http.routers.daysofwar-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.daysofwar-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.daysofwar-rtr.service=daysofwar-svc"
+      - "traefik.http.services.daysofwar-svc.loadbalancer.server.port=7777"
 networks:
   proxy:
     driver: bridge

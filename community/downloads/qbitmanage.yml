@@ -26,6 +26,16 @@ services:
     volumes:
       - /opt/appdata/qbitmanage/config:/config:rw
       - /opt/appdata/qbitmanage/data:/data:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.qbitmanage-rtr.entrypoints=https"
+      - "traefik.http.routers.qbitmanage-rtr.rule=Host(`qbitmanage.${DOMAIN}`)"
+      - "traefik.http.routers.qbitmanage-rtr.tls=true"
+      - "traefik.http.routers.qbitmanage-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.qbitmanage-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.qbitmanage-rtr.service=qbitmanage-svc"
+      - "traefik.http.services.qbitmanage-svc.loadbalancer.server.port=8080"
 networks:
   proxy:
     driver: bridge

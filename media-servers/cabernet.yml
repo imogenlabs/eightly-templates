@@ -18,6 +18,16 @@ services:
       - /opt/appdata/cabernet/app/data:/app/data:rw
       - /opt/appdata/cabernet/app/plugins_ext:/app/plugins_ext:rw
       - /opt/appdata/cabernet/app/.cabernet:/app/.cabernet:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.cabernet-rtr.entrypoints=https"
+      - "traefik.http.routers.cabernet-rtr.rule=Host(`cabernet.${DOMAIN}`)"
+      - "traefik.http.routers.cabernet-rtr.tls=true"
+      - "traefik.http.routers.cabernet-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.cabernet-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.cabernet-rtr.service=cabernet-svc"
+      - "traefik.http.services.cabernet-svc.loadbalancer.server.port=6077"
 networks:
   proxy:
     driver: bridge

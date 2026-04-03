@@ -16,6 +16,16 @@ services:
     volumes:
       - /opt/appdata/cncjs/cncjs/:/cncjs/:rw
     privileged: true
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.cncjs-rtr.entrypoints=https"
+      - "traefik.http.routers.cncjs-rtr.rule=Host(`cncjs.${DOMAIN}`)"
+      - "traefik.http.routers.cncjs-rtr.tls=true"
+      - "traefik.http.routers.cncjs-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.cncjs-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.cncjs-rtr.service=cncjs-svc"
+      - "traefik.http.services.cncjs-svc.loadbalancer.server.port=8000"
 networks:
   proxy:
     driver: bridge

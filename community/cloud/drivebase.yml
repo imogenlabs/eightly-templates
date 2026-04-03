@@ -14,3 +14,19 @@ services:
       - TZ=${TZ}
     volumes:
       - ${APPFOLDER}/drivebase:/config
+    networks:
+      - proxy
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.drivebase-rtr.entrypoints=https"
+      - "traefik.http.routers.drivebase-rtr.rule=Host(`drivebase.${DOMAIN}`)"
+      - "traefik.http.routers.drivebase-rtr.tls=true"
+      - "traefik.http.routers.drivebase-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.drivebase-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.drivebase-rtr.service=drivebase-svc"
+      - "traefik.http.services.drivebase-svc.loadbalancer.server.port=8900"
+networks:
+  proxy:
+    driver: bridge
+    external: true

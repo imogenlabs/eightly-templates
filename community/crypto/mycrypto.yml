@@ -15,6 +15,16 @@ services:
       - proxy
     volumes:
       - /opt/appdata/mycrypto/mycrypto:/mycrypto:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.mycrypto-rtr.entrypoints=https"
+      - "traefik.http.routers.mycrypto-rtr.rule=Host(`mycrypto.${DOMAIN}`)"
+      - "traefik.http.routers.mycrypto-rtr.tls=true"
+      - "traefik.http.routers.mycrypto-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.mycrypto-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.mycrypto-rtr.service=mycrypto-svc"
+      - "traefik.http.services.mycrypto-svc.loadbalancer.server.port=8080"
 networks:
   proxy:
     driver: bridge

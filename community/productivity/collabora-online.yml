@@ -18,6 +18,16 @@ services:
       - /opt/appdata/collabora-online/logs:/var/log/loolwsd:rw
     networks:
       - proxy
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.collabora-online-rtr.entrypoints=https"
+      - "traefik.http.routers.collabora-online-rtr.rule=Host(`collabora-online.${DOMAIN}`)"
+      - "traefik.http.routers.collabora-online-rtr.tls=true"
+      - "traefik.http.routers.collabora-online-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.collabora-online-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.collabora-online-rtr.service=collabora-online-svc"
+      - "traefik.http.services.collabora-online-svc.loadbalancer.server.port=9980"
 networks:
   proxy:
     driver: bridge

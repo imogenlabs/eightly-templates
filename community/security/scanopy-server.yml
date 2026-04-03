@@ -15,6 +15,16 @@ services:
       - proxy
     volumes:
       - /opt/appdata/scanopy-server/data:/data:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.scanopy-server-rtr.entrypoints=https"
+      - "traefik.http.routers.scanopy-server-rtr.rule=Host(`scanopy-server.${DOMAIN}`)"
+      - "traefik.http.routers.scanopy-server-rtr.tls=true"
+      - "traefik.http.routers.scanopy-server-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.scanopy-server-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.scanopy-server-rtr.service=scanopy-server-svc"
+      - "traefik.http.services.scanopy-server-svc.loadbalancer.server.port=60072"
 networks:
   proxy:
     driver: bridge

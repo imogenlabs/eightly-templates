@@ -24,6 +24,16 @@ services:
       - /opt/appdata/machinaris/mnemonic.txt:/root/.chia/mnemonic.txt:ro
       - /opt/appdata/machinaris-stor/plots1:/plots1:rw
       - /opt/appdata/machinaris-stor/plotting:/plotting:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.machinaris-stor-rtr.entrypoints=https"
+      - "traefik.http.routers.machinaris-stor-rtr.rule=Host(`machinaris-stor.${DOMAIN}`)"
+      - "traefik.http.routers.machinaris-stor-rtr.tls=true"
+      - "traefik.http.routers.machinaris-stor-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.machinaris-stor-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.machinaris-stor-rtr.service=machinaris-stor-svc"
+      - "traefik.http.services.machinaris-stor-svc.loadbalancer.server.port=8935"
 networks:
   proxy:
     driver: bridge

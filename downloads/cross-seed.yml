@@ -18,6 +18,16 @@ services:
       - /opt/appdata/cross-seed/data:/data:rw
       - /opt/appdata/cross-seed/torrents:/torrents:ro
       - /opt/appdata/cross-seed/cross-seeds:/cross-seeds:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.cross-seed-rtr.entrypoints=https"
+      - "traefik.http.routers.cross-seed-rtr.rule=Host(`cross-seed.${DOMAIN}`)"
+      - "traefik.http.routers.cross-seed-rtr.tls=true"
+      - "traefik.http.routers.cross-seed-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.cross-seed-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.cross-seed-rtr.service=cross-seed-svc"
+      - "traefik.http.services.cross-seed-svc.loadbalancer.server.port=2468"
 networks:
   proxy:
     driver: bridge

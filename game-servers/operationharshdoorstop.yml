@@ -18,6 +18,16 @@ services:
     volumes:
       - /opt/appdata/operationharshdoorstop/serverdata/steamcmd:/serverdata/steamcmd:rw
       - /opt/appdata/operationharshdoorstop/serverdata/serverfiles:/serverdata/serverfiles:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.operationharshdoorstop-rtr.entrypoints=https"
+      - "traefik.http.routers.operationharshdoorstop-rtr.rule=Host(`operationharshdoorstop.${DOMAIN}`)"
+      - "traefik.http.routers.operationharshdoorstop-rtr.tls=true"
+      - "traefik.http.routers.operationharshdoorstop-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.operationharshdoorstop-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.operationharshdoorstop-rtr.service=operationharshdoorstop-svc"
+      - "traefik.http.services.operationharshdoorstop-svc.loadbalancer.server.port=7777"
 networks:
   proxy:
     driver: bridge

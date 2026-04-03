@@ -17,6 +17,16 @@ services:
       - proxy
     volumes:
       - /opt/appdata/intellij-idea/config:/config:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.intellij-idea-rtr.entrypoints=https"
+      - "traefik.http.routers.intellij-idea-rtr.rule=Host(`intellij-idea.${DOMAIN}`)"
+      - "traefik.http.routers.intellij-idea-rtr.tls=true"
+      - "traefik.http.routers.intellij-idea-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.intellij-idea-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.intellij-idea-rtr.service=intellij-idea-svc"
+      - "traefik.http.services.intellij-idea-svc.loadbalancer.server.port=3000"
 networks:
   proxy:
     driver: bridge

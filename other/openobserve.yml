@@ -15,6 +15,16 @@ services:
       - proxy
     volumes:
       - /opt/appdata/openobserve/data:/data:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.openobserve-rtr.entrypoints=https"
+      - "traefik.http.routers.openobserve-rtr.rule=Host(`openobserve.${DOMAIN}`)"
+      - "traefik.http.routers.openobserve-rtr.tls=true"
+      - "traefik.http.routers.openobserve-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.openobserve-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.openobserve-rtr.service=openobserve-svc"
+      - "traefik.http.services.openobserve-svc.loadbalancer.server.port=5080"
 networks:
   proxy:
     driver: bridge

@@ -19,6 +19,16 @@ services:
     volumes:
       - /opt/appdata/linotp/data:/data:rw
       - /opt/appdata/linotp/cache:/cache:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.linotp-rtr.entrypoints=https"
+      - "traefik.http.routers.linotp-rtr.rule=Host(`linotp.${DOMAIN}`)"
+      - "traefik.http.routers.linotp-rtr.tls=true"
+      - "traefik.http.routers.linotp-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.linotp-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.linotp-rtr.service=linotp-svc"
+      - "traefik.http.services.linotp-svc.loadbalancer.server.port=5000"
 networks:
   proxy:
     driver: bridge

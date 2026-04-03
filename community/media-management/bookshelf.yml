@@ -17,6 +17,16 @@ services:
       - /opt/appdata/bookshelf/:/config:rw
       - /opt/appdata/bookshelf/downloads:/downloads:rw
       - /opt/appdata/bookshelf/media:/media:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.bookshelf-rtr.entrypoints=https"
+      - "traefik.http.routers.bookshelf-rtr.rule=Host(`bookshelf.${DOMAIN}`)"
+      - "traefik.http.routers.bookshelf-rtr.tls=true"
+      - "traefik.http.routers.bookshelf-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.bookshelf-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.bookshelf-rtr.service=bookshelf-svc"
+      - "traefik.http.services.bookshelf-svc.loadbalancer.server.port=8787"
 networks:
   proxy:
     driver: bridge

@@ -79,6 +79,16 @@ services:
       - /opt/appdata/brick_tracker/minifigs:/app/static/minifigures:rw
       - /opt/appdata/brick_tracker/app.db:/data/app.db:rw
       - /opt/appdata/brick_tracker/data:/data:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.bricktracker-rtr.entrypoints=https"
+      - "traefik.http.routers.bricktracker-rtr.rule=Host(`bricktracker.${DOMAIN}`)"
+      - "traefik.http.routers.bricktracker-rtr.tls=true"
+      - "traefik.http.routers.bricktracker-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.bricktracker-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.bricktracker-rtr.service=bricktracker-svc"
+      - "traefik.http.services.bricktracker-svc.loadbalancer.server.port=3333"
 networks:
   proxy:
     driver: bridge

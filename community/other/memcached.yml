@@ -13,6 +13,16 @@ services:
       - 11211:11211/tcp
     networks:
       - proxy
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.memcached-rtr.entrypoints=https"
+      - "traefik.http.routers.memcached-rtr.rule=Host(`memcached.${DOMAIN}`)"
+      - "traefik.http.routers.memcached-rtr.tls=true"
+      - "traefik.http.routers.memcached-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.memcached-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.memcached-rtr.service=memcached-svc"
+      - "traefik.http.services.memcached-svc.loadbalancer.server.port=11211"
 networks:
   proxy:
     driver: bridge

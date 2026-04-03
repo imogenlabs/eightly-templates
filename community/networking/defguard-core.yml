@@ -28,6 +28,16 @@ services:
       - 50055:50055/tcp
     networks:
       - proxy
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.defguard-core-rtr.entrypoints=https"
+      - "traefik.http.routers.defguard-core-rtr.rule=Host(`defguard-core.${DOMAIN}`)"
+      - "traefik.http.routers.defguard-core-rtr.tls=true"
+      - "traefik.http.routers.defguard-core-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.defguard-core-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.defguard-core-rtr.service=defguard-core-svc"
+      - "traefik.http.services.defguard-core-svc.loadbalancer.server.port=8000"
 networks:
   proxy:
     driver: bridge

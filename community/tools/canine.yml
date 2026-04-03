@@ -14,3 +14,19 @@ services:
       - TZ=${TZ}
     volumes:
       - ${APPFOLDER}/canine:/config
+    networks:
+      - proxy
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.canine-rtr.entrypoints=https"
+      - "traefik.http.routers.canine-rtr.rule=Host(`canine.${DOMAIN}`)"
+      - "traefik.http.routers.canine-rtr.tls=true"
+      - "traefik.http.routers.canine-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.canine-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.canine-rtr.service=canine-svc"
+      - "traefik.http.services.canine-svc.loadbalancer.server.port=878977"
+networks:
+  proxy:
+    driver: bridge
+    external: true

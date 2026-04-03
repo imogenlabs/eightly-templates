@@ -17,6 +17,16 @@ services:
       - 8078:80/tcp
     networks:
       - proxy
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.tar1090-rtr.entrypoints=https"
+      - "traefik.http.routers.tar1090-rtr.rule=Host(`tar1090.${DOMAIN}`)"
+      - "traefik.http.routers.tar1090-rtr.tls=true"
+      - "traefik.http.routers.tar1090-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.tar1090-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.tar1090-rtr.service=tar1090-svc"
+      - "traefik.http.services.tar1090-svc.loadbalancer.server.port=80"
 networks:
   proxy:
     driver: bridge

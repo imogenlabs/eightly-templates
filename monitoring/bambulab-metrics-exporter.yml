@@ -28,6 +28,16 @@ services:
       - proxy
     volumes:
       - /opt/appdata/bambulab-metrics-exporter:/config/bambulab-metrics-exporter:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.bambulab-metrics-exporter-rtr.entrypoints=https"
+      - "traefik.http.routers.bambulab-metrics-exporter-rtr.rule=Host(`bambulab-metrics-exporter.${DOMAIN}`)"
+      - "traefik.http.routers.bambulab-metrics-exporter-rtr.tls=true"
+      - "traefik.http.routers.bambulab-metrics-exporter-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.bambulab-metrics-exporter-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.bambulab-metrics-exporter-rtr.service=bambulab-metrics-exporter-svc"
+      - "traefik.http.services.bambulab-metrics-exporter-svc.loadbalancer.server.port=9109"
 networks:
   proxy:
     driver: bridge

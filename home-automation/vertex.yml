@@ -16,6 +16,16 @@ services:
       - proxy
     volumes:
       - /opt/appdata/vertex/vertex:/vertex:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.vertex-rtr.entrypoints=https"
+      - "traefik.http.routers.vertex-rtr.rule=Host(`vertex.${DOMAIN}`)"
+      - "traefik.http.routers.vertex-rtr.tls=true"
+      - "traefik.http.routers.vertex-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.vertex-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.vertex-rtr.service=vertex-svc"
+      - "traefik.http.services.vertex-svc.loadbalancer.server.port=3000"
 networks:
   proxy:
     driver: bridge

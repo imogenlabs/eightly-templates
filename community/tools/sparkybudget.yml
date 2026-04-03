@@ -12,3 +12,19 @@ services:
       - TZ=${TZ}
     volumes:
       - ${APPFOLDER}/sparkybudget:/config
+    networks:
+      - proxy
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.sparkybudget-rtr.entrypoints=https"
+      - "traefik.http.routers.sparkybudget-rtr.rule=Host(`sparkybudget.${DOMAIN}`)"
+      - "traefik.http.routers.sparkybudget-rtr.tls=true"
+      - "traefik.http.routers.sparkybudget-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.sparkybudget-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.sparkybudget-rtr.service=sparkybudget-svc"
+      - "traefik.http.services.sparkybudget-svc.loadbalancer.server.port=5000"
+networks:
+  proxy:
+    driver: bridge
+    external: true

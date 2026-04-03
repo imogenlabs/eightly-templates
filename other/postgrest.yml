@@ -15,6 +15,16 @@ services:
       - 3000:3000/tcp
     networks:
       - proxy
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.postgrest-rtr.entrypoints=https"
+      - "traefik.http.routers.postgrest-rtr.rule=Host(`postgrest.${DOMAIN}`)"
+      - "traefik.http.routers.postgrest-rtr.tls=true"
+      - "traefik.http.routers.postgrest-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.postgrest-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.postgrest-rtr.service=postgrest-svc"
+      - "traefik.http.services.postgrest-svc.loadbalancer.server.port=3000"
 networks:
   proxy:
     driver: bridge

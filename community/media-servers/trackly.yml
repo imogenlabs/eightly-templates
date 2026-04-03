@@ -19,6 +19,16 @@ services:
     volumes:
       - /opt/appdata/trackly/:/data:rw
       - /opt/appdata/trackly/music:/music:ro
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.trackly-rtr.entrypoints=https"
+      - "traefik.http.routers.trackly-rtr.rule=Host(`trackly.${DOMAIN}`)"
+      - "traefik.http.routers.trackly-rtr.tls=true"
+      - "traefik.http.routers.trackly-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.trackly-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.trackly-rtr.service=trackly-svc"
+      - "traefik.http.services.trackly-svc.loadbalancer.server.port=11888"
 networks:
   proxy:
     driver: bridge

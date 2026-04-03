@@ -20,6 +20,16 @@ services:
       - proxy
     volumes:
       - /opt/appdata/hytale-server/server-files:/home/hytale/server-files:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.hytale-server-rtr.entrypoints=https"
+      - "traefik.http.routers.hytale-server-rtr.rule=Host(`hytale-server.${DOMAIN}`)"
+      - "traefik.http.routers.hytale-server-rtr.tls=true"
+      - "traefik.http.routers.hytale-server-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.hytale-server-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.hytale-server-rtr.service=hytale-server-svc"
+      - "traefik.http.services.hytale-server-svc.loadbalancer.server.port=5520"
 networks:
   proxy:
     driver: bridge

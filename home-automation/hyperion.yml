@@ -19,6 +19,16 @@ services:
       - proxy
     volumes:
       - /mnt/cache/appdata/hyperion:/root/.hyperion:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.hyperion-rtr.entrypoints=https"
+      - "traefik.http.routers.hyperion-rtr.rule=Host(`hyperion.${DOMAIN}`)"
+      - "traefik.http.routers.hyperion-rtr.tls=true"
+      - "traefik.http.routers.hyperion-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.hyperion-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.hyperion-rtr.service=hyperion-svc"
+      - "traefik.http.services.hyperion-svc.loadbalancer.server.port=19445"
 networks:
   proxy:
     driver: bridge

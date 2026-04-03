@@ -25,6 +25,16 @@ services:
       - proxy
     volumes:
       - /opt/appdata/nzbhydra2/config:/config:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.nzbhydra2-rtr.entrypoints=https"
+      - "traefik.http.routers.nzbhydra2-rtr.rule=Host(`nzbhydra2.${DOMAIN}`)"
+      - "traefik.http.routers.nzbhydra2-rtr.tls=true"
+      - "traefik.http.routers.nzbhydra2-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.nzbhydra2-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.nzbhydra2-rtr.service=nzbhydra2-svc"
+      - "traefik.http.services.nzbhydra2-svc.loadbalancer.server.port=5076"
 networks:
   proxy:
     driver: bridge

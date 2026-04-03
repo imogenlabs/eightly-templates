@@ -15,6 +15,16 @@ services:
       - proxy
     volumes:
       - /opt/appdata/hugo/site:/src:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.hugo-rtr.entrypoints=https"
+      - "traefik.http.routers.hugo-rtr.rule=Host(`hugo.${DOMAIN}`)"
+      - "traefik.http.routers.hugo-rtr.tls=true"
+      - "traefik.http.routers.hugo-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.hugo-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.hugo-rtr.service=hugo-svc"
+      - "traefik.http.services.hugo-svc.loadbalancer.server.port=1313"
 networks:
   proxy:
     driver: bridge

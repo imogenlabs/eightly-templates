@@ -15,6 +15,16 @@ services:
       - proxy
     volumes:
       - /opt/appdata/starr_proxy/config:/config:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.starr-proxy-rtr.entrypoints=https"
+      - "traefik.http.routers.starr-proxy-rtr.rule=Host(`starr-proxy.${DOMAIN}`)"
+      - "traefik.http.routers.starr-proxy-rtr.tls=true"
+      - "traefik.http.routers.starr-proxy-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.starr-proxy-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.starr-proxy-rtr.service=starr-proxy-svc"
+      - "traefik.http.services.starr-proxy-svc.loadbalancer.server.port=80"
 networks:
   proxy:
     driver: bridge

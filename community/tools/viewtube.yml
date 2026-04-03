@@ -17,6 +17,16 @@ services:
     volumes:
       - /opt/appdata/viewtube/data:/data:rw
       - /opt/appdata/viewtube/etc/localtime:/etc/localtime:ro
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.viewtube-rtr.entrypoints=https"
+      - "traefik.http.routers.viewtube-rtr.rule=Host(`viewtube.${DOMAIN}`)"
+      - "traefik.http.routers.viewtube-rtr.tls=true"
+      - "traefik.http.routers.viewtube-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.viewtube-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.viewtube-rtr.service=viewtube-svc"
+      - "traefik.http.services.viewtube-svc.loadbalancer.server.port=8066"
 networks:
   proxy:
     driver: bridge

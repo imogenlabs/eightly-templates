@@ -16,6 +16,16 @@ services:
       - proxy
     volumes:
       - /opt/appdata/hoobs/:/hoobs:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.hoobs-rtr.entrypoints=https"
+      - "traefik.http.routers.hoobs-rtr.rule=Host(`hoobs.${DOMAIN}`)"
+      - "traefik.http.routers.hoobs-rtr.tls=true"
+      - "traefik.http.routers.hoobs-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.hoobs-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.hoobs-rtr.service=hoobs-svc"
+      - "traefik.http.services.hoobs-svc.loadbalancer.server.port=51826"
 networks:
   proxy:
     driver: bridge

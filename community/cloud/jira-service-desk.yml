@@ -15,6 +15,16 @@ services:
       - proxy
     volumes:
       - /opt/appdata/jira-service-desk/var/atlassian/application-data/jira:/var/atlassian/application-data/jira:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.jira-service-desk-rtr.entrypoints=https"
+      - "traefik.http.routers.jira-service-desk-rtr.rule=Host(`jira-service-desk.${DOMAIN}`)"
+      - "traefik.http.routers.jira-service-desk-rtr.tls=true"
+      - "traefik.http.routers.jira-service-desk-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.jira-service-desk-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.jira-service-desk-rtr.service=jira-service-desk-svc"
+      - "traefik.http.services.jira-service-desk-svc.loadbalancer.server.port=8080"
 networks:
   proxy:
     driver: bridge

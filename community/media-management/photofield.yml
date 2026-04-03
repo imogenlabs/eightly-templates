@@ -14,3 +14,19 @@ services:
       - TZ=${TZ}
     volumes:
       - ${APPFOLDER}/photofield:/config
+    networks:
+      - proxy
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.photofield-rtr.entrypoints=https"
+      - "traefik.http.routers.photofield-rtr.rule=Host(`photofield.${DOMAIN}`)"
+      - "traefik.http.routers.photofield-rtr.tls=true"
+      - "traefik.http.routers.photofield-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.photofield-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.photofield-rtr.service=photofield-svc"
+      - "traefik.http.services.photofield-svc.loadbalancer.server.port=8080"
+networks:
+  proxy:
+    driver: bridge
+    external: true
