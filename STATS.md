@@ -1,46 +1,46 @@
 # HomelabARR Templates -- Catalog Statistics
 
-Generated: 2026-04-04T08:27:47.489895+00:00
+Generated: 2026-04-04T22:54:43.734304+00:00
 
 ## Overview
 
 | Metric            | Count |
 |-------------------|-------|
-| Total templates   | 6,133 |
-| Unique apps       | 3,476 |
-| Curated templates | 2,614 |
-| Community templates | 3,519 |
+| Total templates   | 5,985 |
+| Unique apps       | 3,400 |
+| Curated templates | 2,542 |
+| Community templates | 3,443 |
 
 ## Quality Distribution
 
 | Tier   | Count | Pct    | Bar                            |
 |--------|-------|--------|--------------------------------|
-| Gold   | 4,315 |  70.4% | `#####################.........` |
-| Silver |   334 |   5.4% | `##............................` |
-| Bronze | 1,484 |  24.2% | `#######.......................` |
+| Gold   | 4,173 |  69.7% | `#####################.........` |
+| Silver |   333 |   5.6% | `##............................` |
+| Bronze | 1,479 |  24.7% | `#######.......................` |
 
 ## Categories
 
 | Category | Total | Curated | Community | Gold | Silver | Bronze |
 |----------|-------|---------|-----------|------|--------|--------|
 | ai | 229 | 109 | 120 | 198 | 0 | 31 |
-| backup | 259 | 120 | 139 | 175 | 14 | 70 |
+| backup | 257 | 119 | 138 | 175 | 14 | 68 |
 | cloud | 300 | 132 | 168 | 216 | 10 | 74 |
-| crypto | 203 | 101 | 102 | 194 | 0 | 9 |
-| downloads | 359 | 175 | 184 | 257 | 9 | 93 |
+| crypto | 75 | 37 | 38 | 66 | 0 | 9 |
+| downloads | 355 | 173 | 182 | 253 | 9 | 93 |
 | drivers | 12 | 6 | 6 | 8 | 0 | 4 |
 | game-servers | 518 | 257 | 261 | 346 | 120 | 52 |
-| home-automation | 298 | 147 | 151 | 175 | 10 | 113 |
+| home-automation | 296 | 146 | 150 | 173 | 10 | 113 |
 | media-management | 148 | 73 | 75 | 95 | 13 | 40 |
 | media-servers | 348 | 166 | 182 | 231 | 7 | 110 |
 | monitoring | 157 | 62 | 95 | 89 | 7 | 61 |
-| networking | 334 | 157 | 177 | 203 | 23 | 108 |
+| networking | 328 | 154 | 174 | 197 | 23 | 108 |
 | other | 1,284 | 554 | 730 | 957 | 13 | 314 |
-| productivity | 932 | 396 | 536 | 748 | 27 | 157 |
+| productivity | 930 | 395 | 535 | 748 | 27 | 155 |
 | security | 229 | 99 | 130 | 144 | 25 | 60 |
 | self-hosted | 59 | 34 | 25 | 18 | 21 | 20 |
 | system | 12 | 12 | 0 | 5 | 5 | 2 |
-| tools | 437 | 0 | 437 | 255 | 17 | 165 |
+| tools | 433 | 0 | 433 | 253 | 16 | 164 |
 | transcoding | 4 | 4 | 0 | 1 | 3 | 0 |
 | virtual-desktops | 11 | 10 | 1 | 0 | 10 | 1 |
 
@@ -48,10 +48,10 @@ Generated: 2026-04-04T08:27:47.489895+00:00
 
 | Feature          | Count | Coverage |
 |------------------|-------|----------|
-| Traefik support | 4,593 | 74.9% |
-| Authelia support | 4,590 | 74.8% |
-| Health checks | 4,369 | 71.2% |
-| Resource limits | 9 | 0.1% |
+| Traefik support | 4,451 | 74.4% |
+| Authelia support | 4,448 | 74.3% |
+| Health checks | 4,226 | 70.6% |
+| Resource limits | 9 | 0.2% |
 | Named volumes | 32 | 0.5% |
 
 ## Top Docker Images
@@ -69,23 +69,23 @@ Generated: 2026-04-04T08:27:47.489895+00:00
 | 9 | `ghcr.io/modsetter/surfsense_backend:latest` | 4 |
 | 10 | `calcom/cal.com:latest` | 4 |
 | 11 | `hardcoreeng/front:latest` | 4 |
-| 12 | `ghcr.io/guydavis/machinaris-apple` | 4 |
-| 13 | `ghcr.io/guydavis/machinaris-ballcoin` | 4 |
-| 14 | `ghcr.io/guydavis/machinaris-bpx` | 4 |
-| 15 | `ghcr.io/guydavis/machinaris-btcgreen` | 4 |
-| 16 | `ghcr.io/guydavis/machinaris-cactus` | 4 |
-| 17 | `ghcr.io/guydavis/machinaris` | 4 |
-| 18 | `ghcr.io/guydavis/machinaris-chinilla` | 4 |
-| 19 | `ghcr.io/guydavis/machinaris-chives` | 4 |
-| 20 | `ghcr.io/guydavis/machinaris-coffee` | 4 |
+| 12 | `ghcr.io/guydavis/machinaris` | 4 |
+| 13 | `ghcr.io/gengines/qbit-guard` | 4 |
+| 14 | `josh5/steam-headless:latest` | 4 |
+| 15 | `ghcr.io/zenitram/malla:latest` | 4 |
+| 16 | `boulderbadgedad/soulsync:latest` | 4 |
+| 17 | `qmcgaw/gluetun` | 4 |
+| 18 | `codeberg.org/keyoxide/keyoxide-web:latest` | 4 |
+| 19 | `tailscale/tailscale:stable` | 4 |
+| 20 | `automatischio/automatisch:latest` | 4 |
 
 ## Image Registries
 
 | Registry | Count | Share |
 |----------|-------|-------|
-| Docker Hub | 3,662 | 59.7% |
-| ghcr.io | 2,078 | 33.9% |
-| lscr.io | 360 | 5.9% |
+| Docker Hub | 3,644 | 60.9% |
+| ghcr.io | 1,948 | 32.5% |
+| lscr.io | 360 | 6.0% |
 | quay.io | 17 | 0.3% |
 | registry.gitlab.com | 14 | 0.2% |
 | gcr.io | 2 | 0.0% |
@@ -94,7 +94,7 @@ Generated: 2026-04-04T08:27:47.489895+00:00
 
 | Network | Templates | Share |
 |---------|-----------|-------|
-| proxy | 5,424 | 88.4% |
-| none (default bridge) | 709 | 11.6% |
-| ${DOCKERNETWORK} | 76 | 1.2% |
+| proxy | 5,276 | 88.2% |
+| none (default bridge) | 709 | 11.8% |
+| ${DOCKERNETWORK} | 76 | 1.3% |
 | default | 5 | 0.1% |

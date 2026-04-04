@@ -1,29 +1,29 @@
 # HomelabARR Templates -- Full Catalog
 
-Generated: 2026-04-04T08:27:47.489895+00:00  
-Total unique apps: **3,606**  
+Generated: 2026-04-04T22:54:43.734304+00:00  
+Total unique apps: **3,530**  
 Categories: **20**
 
 ## Table of Contents
 
 - [ai](#ai) (127)
-- [backup](#backup) (139)
+- [backup](#backup) (138)
 - [cloud](#cloud) (168)
-- [crypto](#crypto) (102)
-- [downloads](#downloads) (189)
+- [crypto](#crypto) (38)
+- [downloads](#downloads) (187)
 - [drivers](#drivers) (6)
 - [game-servers](#game-servers) (261)
-- [home-automation](#home-automation) (151)
+- [home-automation](#home-automation) (150)
 - [media-management](#media-management) (86)
 - [media-servers](#media-servers) (183)
 - [monitoring](#monitoring) (98)
-- [networking](#networking) (177)
+- [networking](#networking) (174)
 - [other](#other) (730)
-- [productivity](#productivity) (536)
+- [productivity](#productivity) (535)
 - [security](#security) (130)
 - [self-hosted](#self-hosted) (59)
 - [system](#system) (12)
-- [tools](#tools) (437)
+- [tools](#tools) (433)
 - [transcoding](#transcoding) (4)
 - [virtual-desktops](#virtual-desktops) (11)
 
@@ -163,11 +163,10 @@ Categories: **20**
 
 ## backup
 
-139 apps
+138 apps
 
 | App Name | Image | Quality | Traefik | Health Check | Source |
 |----------|-------|---------|---------|--------------|--------|
-| Acronis | `acronisdocker/backup_agent:12960` | Bronze | No | No | Both |
 | Ankidock | `lawryder/ankidock:latest_stable` | Gold | Yes | Yes | Both |
 | Archivebox | `ghcr.io/archivebox/archivebox:latest` | Gold | Yes | Yes | Both |
 | Archiveteam Warrior | `atdr.meo.ws/archiveteam/warrior-dockerfile:latest` | Gold | Yes | Yes | Both |
@@ -484,7 +483,7 @@ Categories: **20**
 
 ## crypto
 
-102 apps
+38 apps
 
 | App Name | Image | Quality | Traefik | Health Check | Source |
 |----------|-------|---------|---------|--------------|--------|
@@ -507,71 +506,7 @@ Categories: **20**
 | Idle Miner Dashboard | `electricbrainuk/idleminerdashboard` | Bronze | No | No | Both |
 | Lido Csm Dashboard | `0xdespot/lido-csm-dashboard:latest` | Gold | Yes | Yes | Both |
 | Machinaris | `ghcr.io/guydavis/machinaris` | Bronze | No | No | Both |
-| Machinaris Apple | `ghcr.io/guydavis/machinaris-apple` | Gold | Yes | Yes | Both |
-| Machinaris Apple Harvester | `ghcr.io/guydavis/machinaris-apple` | Gold | Yes | Yes | Both |
-| Machinaris Ballcoin | `ghcr.io/guydavis/machinaris-ballcoin` | Gold | Yes | Yes | Both |
-| Machinaris Ballcoin Harvester | `ghcr.io/guydavis/machinaris-ballcoin` | Gold | Yes | Yes | Both |
-| Machinaris Bpx | `ghcr.io/guydavis/machinaris-bpx` | Gold | Yes | Yes | Both |
-| Machinaris Bpx Harvester | `ghcr.io/guydavis/machinaris-bpx` | Gold | Yes | Yes | Both |
-| Machinaris Btcgreen | `ghcr.io/guydavis/machinaris-btcgreen` | Gold | Yes | Yes | Both |
-| Machinaris Btcgreen Harvester | `ghcr.io/guydavis/machinaris-btcgreen` | Gold | Yes | Yes | Both |
-| Machinaris Cactus | `ghcr.io/guydavis/machinaris-cactus` | Gold | Yes | Yes | Both |
-| Machinaris Cactus Harvester | `ghcr.io/guydavis/machinaris-cactus` | Gold | Yes | Yes | Both |
 | Machinaris Chia Harvester | `ghcr.io/guydavis/machinaris` | Gold | Yes | Yes | Both |
-| Machinaris Chinilla | `ghcr.io/guydavis/machinaris-chinilla` | Gold | Yes | Yes | Both |
-| Machinaris Chinilla Harvester | `ghcr.io/guydavis/machinaris-chinilla` | Gold | Yes | Yes | Both |
-| Machinaris Chives | `ghcr.io/guydavis/machinaris-chives` | Gold | Yes | Yes | Both |
-| Machinaris Chives Harvester | `ghcr.io/guydavis/machinaris-chives` | Gold | Yes | Yes | Both |
-| Machinaris Coffee | `ghcr.io/guydavis/machinaris-coffee` | Gold | Yes | Yes | Both |
-| Machinaris Coffee Harvester | `ghcr.io/guydavis/machinaris-coffee` | Gold | Yes | Yes | Both |
-| Machinaris Cryptodoge | `ghcr.io/guydavis/machinaris-cryptodoge` | Gold | Yes | Yes | Both |
-| Machinaris Cryptodoge Harvester | `ghcr.io/guydavis/machinaris-cryptodoge` | Gold | Yes | Yes | Both |
-| Machinaris Ecostake | `ghcr.io/guydavis/machinaris-ecostake` | Gold | Yes | Yes | Both |
-| Machinaris Ecostake Harvester | `ghcr.io/guydavis/machinaris-ecostake` | Gold | Yes | Yes | Both |
-| Machinaris Flax | `ghcr.io/guydavis/machinaris-flax` | Gold | Yes | Yes | Both |
-| Machinaris Flax Harvester | `ghcr.io/guydavis/machinaris-flax` | Gold | Yes | Yes | Both |
-| Machinaris Flora | `ghcr.io/guydavis/machinaris-flora` | Gold | Yes | Yes | Both |
-| Machinaris Flora Harvester | `ghcr.io/guydavis/machinaris-flora` | Gold | Yes | Yes | Both |
-| Machinaris Gigahorse | `ghcr.io/guydavis/machinaris-gigahorse` | Gold | Yes | Yes | Both |
-| Machinaris Gigahorse Harvester | `ghcr.io/guydavis/machinaris-gigahorse` | Gold | Yes | Yes | Both |
-| Machinaris Gold | `ghcr.io/guydavis/machinaris-gold` | Gold | Yes | Yes | Both |
-| Machinaris Gold Harvester | `ghcr.io/guydavis/machinaris-gold` | Gold | Yes | Yes | Both |
-| Machinaris Greenbtc | `ghcr.io/guydavis/machinaris-greenbtc` | Gold | Yes | Yes | Both |
-| Machinaris Greenbtc Harvester | `ghcr.io/guydavis/machinaris-greenbtc` | Gold | Yes | Yes | Both |
-| Machinaris Hddcoin | `ghcr.io/guydavis/machinaris-hddcoin` | Gold | Yes | Yes | Both |
-| Machinaris Hddcoin Harvester | `ghcr.io/guydavis/machinaris-hddcoin` | Gold | Yes | Yes | Both |
-| Machinaris Littlelambocoin | `ghcr.io/guydavis/machinaris-littlelambocoin` | Gold | Yes | Yes | Both |
-| Machinaris Littlelambocoin Harvester | `ghcr.io/guydavis/machinaris-littlelambocoin` | Gold | Yes | Yes | Both |
-| Machinaris Maize | `ghcr.io/guydavis/machinaris-maize` | Gold | Yes | Yes | Both |
-| Machinaris Maize Harvester | `ghcr.io/guydavis/machinaris-maize` | Gold | Yes | Yes | Both |
-| Machinaris Mint | `ghcr.io/guydavis/machinaris-mint` | Gold | Yes | Yes | Both |
-| Machinaris Mint Harvester | `ghcr.io/guydavis/machinaris-mint` | Gold | Yes | Yes | Both |
-| Machinaris Mmx | `ghcr.io/guydavis/machinaris-mmx` | Gold | Yes | Yes | Both |
-| Machinaris Mmx Harvester | `ghcr.io/guydavis/machinaris-mmx` | Gold | Yes | Yes | Both |
-| Machinaris Moon | `ghcr.io/guydavis/machinaris-moon` | Gold | Yes | Yes | Both |
-| Machinaris Moon Harvester | `ghcr.io/guydavis/machinaris-moon` | Gold | Yes | Yes | Both |
-| Machinaris Nchain | `ghcr.io/guydavis/machinaris-nchain` | Gold | Yes | Yes | Both |
-| Machinaris Nchain Harvester | `ghcr.io/guydavis/machinaris-nchain` | Gold | Yes | Yes | Both |
-| Machinaris One | `ghcr.io/guydavis/machinaris-one` | Gold | Yes | Yes | Both |
-| Machinaris One Harvester | `ghcr.io/guydavis/machinaris-one` | Gold | Yes | Yes | Both |
-| Machinaris Petroleum | `ghcr.io/guydavis/machinaris-petroleum` | Gold | Yes | Yes | Both |
-| Machinaris Petroleum Harvester | `ghcr.io/guydavis/machinaris-petroleum` | Gold | Yes | Yes | Both |
-| Machinaris Pipscoin | `ghcr.io/guydavis/machinaris-pipscoin` | Gold | Yes | Yes | Both |
-| Machinaris Pipscoin Harvester | `ghcr.io/guydavis/machinaris-pipscoin` | Gold | Yes | Yes | Both |
-| Machinaris Profit | `ghcr.io/guydavis/machinaris-profit` | Gold | Yes | Yes | Both |
-| Machinaris Profit Harvester | `ghcr.io/guydavis/machinaris-profit` | Gold | Yes | Yes | Both |
-| Machinaris Shibgreen | `ghcr.io/guydavis/machinaris-shibgreen` | Gold | Yes | Yes | Both |
-| Machinaris Shibgreen Harvester | `ghcr.io/guydavis/machinaris-shibgreen` | Gold | Yes | Yes | Both |
-| Machinaris Silicoin | `ghcr.io/guydavis/machinaris-silicoin` | Gold | Yes | Yes | Both |
-| Machinaris Silicoin Harvester | `ghcr.io/guydavis/machinaris-silicoin` | Gold | Yes | Yes | Both |
-| Machinaris Staicoin | `ghcr.io/guydavis/machinaris-staicoin` | Gold | Yes | Yes | Both |
-| Machinaris Staicoin Harvester | `ghcr.io/guydavis/machinaris-staicoin` | Gold | Yes | Yes | Both |
-| Machinaris Stor | `ghcr.io/guydavis/machinaris-stor` | Gold | Yes | Yes | Both |
-| Machinaris Stor Harvester | `ghcr.io/guydavis/machinaris-stor` | Gold | Yes | Yes | Both |
-| Machinaris Tad | `ghcr.io/guydavis/machinaris-tad` | Gold | Yes | Yes | Both |
-| Machinaris Tad Harvester | `ghcr.io/guydavis/machinaris-tad` | Gold | Yes | Yes | Both |
-| Machinaris Wheat | `ghcr.io/guydavis/machinaris-wheat` | Gold | Yes | Yes | Both |
-| Machinaris Wheat Harvester | `ghcr.io/guydavis/machinaris-wheat` | Gold | Yes | Yes | Both |
 | Monero Gui | `ghcr.io/ich777/monero-gui` | Gold | Yes | Yes | Both |
 | Monero Nodeboard | `jnbarlow/monero-nodeboard:main` | Gold | Yes | Yes | Both |
 | Mycrypto | `ghcr.io/ich777/mycrypto` | Gold | Yes | Yes | Both |
@@ -593,7 +528,7 @@ Categories: **20**
 
 ## downloads
 
-189 apps
+187 apps
 
 | App Name | Image | Quality | Traefik | Health Check | Source |
 |----------|-------|---------|---------|--------------|--------|
@@ -624,7 +559,6 @@ Categories: **20**
 | Binhex Qbittorrent | `ghcr.io/binhex/arch-qbittorrent` | Gold | Yes | Yes | Both |
 | Binhex Qbittorrentvpn | `ghcr.io/binhex/arch-qbittorrentvpn` | Gold | Yes | Yes | Both |
 | Binhex Radarr | `ghcr.io/binhex/arch-radarr` | Gold | Yes | Yes | Both |
-| Binhex Readarr | `ghcr.io/binhex/arch-readarr` | Gold | Yes | Yes | Both |
 | Binhex Sabnzbd | `ghcr.io/binhex/arch-sabnzbd` | Gold | Yes | Yes | Both |
 | Binhex Sabnzbdvpn | `ghcr.io/binhex/arch-sabnzbdvpn` | Gold | Yes | Yes | Both |
 | Binhex Seerr | `ghcr.io/binhex/arch-seerr` | Gold | Yes | Yes | Both |
@@ -767,7 +701,6 @@ Categories: **20**
 | Transmission | `lscr.io/linuxserver/transmission` | Gold | Yes | Yes | Both |
 | Transmission Nzbtomedia | `thraxis/transmission-nzbtomedia` | Bronze | No | No | Both |
 | Transmission Tracker Add | `andrewmhub/transmission-tracker-add` | Bronze | No | No | Both |
-| Transmission VPN | `haugene/transmission-openvpn:dev` | Gold | Yes | Yes | Both |
 | Tubesync | `ghcr.io/meeb/tubesync:latest` | Gold | Yes | Yes | Both |
 | Umlautadaptarr | `pcjones/umlautadaptarr` | Gold | Yes | Yes | Both |
 | Unpackerr | `ghcr.io/hotio/unpackerr:latest` | Bronze | No | No | Both |
@@ -1070,7 +1003,7 @@ Categories: **20**
 
 ## home-automation
 
-151 apps
+150 apps
 
 | App Name | Image | Quality | Traefik | Health Check | Source |
 |----------|-------|---------|---------|--------------|--------|
@@ -1208,7 +1141,6 @@ Categories: **20**
 | Unifi Os Server | `ghcr.io/lemker/unifi-os-server:latest` | Silver | Yes | No | Both |
 | Unifi To Discord Webhook | `redzguilt/unifi-webhook-to-discord:latest` | Gold | Yes | Yes | Both |
 | Unifi Video | `pducharme/unifi-video-controller` | Bronze | No | No | Both |
-| Unraid API Re | `bokker/unraidapi-re` | Gold | Yes | Yes | Both |
 | Upsnap | `ghcr.io/seriousm4x/upsnap:4` | Bronze | No | No | Both |
 | Venstar2mqtt | `terafin/mqtt-venstar-bridge` | Bronze | No | No | Both |
 | Vernemq | `postgres` | Gold | Yes | Yes | Community |
@@ -1616,7 +1548,7 @@ Categories: **20**
 
 ## networking
 
-177 apps
+174 apps
 
 | App Name | Image | Quality | Traefik | Health Check | Source |
 |----------|-------|---------|---------|--------------|--------|
@@ -1663,7 +1595,6 @@ Categories: **20**
 | Develancacheui Backend | `devedse/develancacheui_backend:latest` | Gold | Yes | Yes | Both |
 | DNS Doh Companion | `testdasi/simple-dns-doh:latest` | Silver | Yes | No | Both |
 | DNS Server | `technitium/dns-server` | Gold | Yes | Yes | Both |
-| Docker In Docker Dind | `docker:dind` | Gold | Yes | Yes | Both |
 | Docker Mailserver | `mailserver/docker-mailserver:latest` | Silver | Yes | No | Both |
 | Docker Socket Proxy | `lscr.io/linuxserver/socket-proxy:latest` | Bronze | No | No | Both |
 | Docker WebUI | `olprog/unraid-docker-webui` | Gold | Yes | Yes | Both |
@@ -1679,7 +1610,6 @@ Categories: **20**
 | Geoip2influx | `ghcr.io/gilbn/geoip2influx` | Bronze | No | No | Both |
 | Gerbil | `fosrl/gerbil` | Gold | Yes | Yes | Both |
 | Gluetun | `qmcgaw/gluetun:latest` | Gold | Yes | Yes | Both |
-| Goaccess Npmlogs | `xavierh/goaccess-for-nginxproxymanager` | Gold | Yes | Yes | Both |
 | Goaway | `pommee/goaway:latest` | Bronze | No | No | Community |
 | Godaddy Ddns | `jwater7/godaddy-publicip-updater` | Bronze | No | No | Both |
 | Godoxy | `ghcr.io/yusing/godoxy:latest` | Bronze | No | No | Both |
@@ -1791,7 +1721,6 @@ Categories: **20**
 | Wireguard Docker | `lscr.io/linuxserver/wireguard:latest` | Gold | Yes | Yes | Both |
 | Woli Webgui | `remyfv/woli-webgui:latest` | Gold | Yes | Yes | Both |
 | Ws Ephemeral | `dhruvinsh/ws-ephemeral:latest` | Bronze | No | No | Both |
-| Xteve VPN | `brycelarge/xteve-vpn` | Gold | Yes | Yes | Both |
 | Zabbix Agent | `zabbix/zabbix-agent:latest` | Bronze | No | No | Both |
 | Zabbix Agent2 | `zabbix/zabbix-agent2:latest` | Bronze | No | No | Both |
 | Zerotier | `spikhalskiy/zerotier` | Bronze | No | No | Both |
@@ -2537,7 +2466,7 @@ Categories: **20**
 
 ## productivity
 
-536 apps
+535 apps
 
 | App Name | Image | Quality | Traefik | Health Check | Source |
 |----------|-------|---------|---------|--------------|--------|
@@ -2931,7 +2860,6 @@ Categories: **20**
 | Prometheus | `prom/prometheus` | Gold | Yes | Yes | Both |
 | Prowlarr | `bitlessbyte/prowlarr` | Gold | Yes | Yes | Both |
 | Proxmox Datacenter Manager | `devzwf/proxmox-datacenter-manager:latest` | Gold | Yes | Yes | Both |
-| Prpdf | `knex666/prpdf` | Bronze | No | No | Both |
 | Purgebot | `ghcr.io/prophetse7en/purgebot:latest` | Gold | Yes | Yes | Both |
 | Pushbits | `ghcr.io/pushbits/server` | Gold | Yes | Yes | Both |
 | Pushnote | `waffle22/pushnote` | Gold | Yes | Yes | Both |
@@ -3302,7 +3230,7 @@ Categories: **20**
 
 ## tools
 
-437 apps
+433 apps
 
 | App Name | Image | Quality | Traefik | Health Check | Source |
 |----------|-------|---------|---------|--------------|--------|
@@ -3396,7 +3324,6 @@ Categories: **20**
 | Dind | `ghcr.io/josh5/ubuntu-dind:latest` | Bronze | No | No | Community |
 | Dind Swarm Worker | `ghcr.io/josh5/ubuntu-dind:latest` | Bronze | No | No | Community |
 | Diun | `crazymax/diun:latest` | Bronze | No | No | Community |
-| Dmb | `iampuid0/dmb:latest` | Gold | Yes | Yes | Community |
 | Dockcheck | `ghcr.io/mag37/dockcheck:latest` | Bronze | No | No | Community |
 | Docker Compose Maker | `ghcr.io/ajnart/dcm:latest` | Gold | Yes | Yes | Community |
 | Docker Controller Bot | `dgongut/docker-controller-bot` | Bronze | No | No | Community |
@@ -3539,7 +3466,6 @@ Categories: **20**
 | Munkireport | `ghcr.io/munkireport/munkireport-php:latest` | Gold | Yes | Yes | Community |
 | Musicbrainzpicard | `jlesage/musicbrainz-picard` | Gold | Yes | Yes | Community |
 | Nadekobot | `ghcr.io/d3lta/unraid-container-nadekobot:latest` | Bronze | No | No | Community |
-| Nadekobotv5 39 | `disbedan015/nadekobotv4` | Bronze | No | No | Community |
 | Neko Brave | `ghcr.io/m1k1o/neko/brave:latest` | Gold | Yes | Yes | Community |
 | Neko Chromium | `ghcr.io/m1k1o/neko/chromium:latest` | Gold | Yes | Yes | Community |
 | Neko Firefox | `ghcr.io/m1k1o/neko/firefox:latest` | Gold | Yes | Yes | Community |
@@ -3558,7 +3484,6 @@ Categories: **20**
 | Nominatim | `mediagis/nominatim:4.5` | Gold | Yes | Yes | Community |
 | Ntfy On Start | `nwithan8/ntfy-on-start:latest` | Bronze | No | No | Community |
 | Ntp | `cturra/ntp` | Bronze | No | No | Community |
-| Nut Influxdb Exporter | `maihai/nut-influxdb-exporter` | Silver | No | Yes | Community |
 | Nut Influxdbv2 Exporter | `jwillmer/nut-influxdbv2` | Silver | No | Yes | Community |
 | Nutify | `dartsteven/nutify:amd64-latest` | Silver | Yes | No | Community |
 | Obfs4 Bridge | `thetorproject/obfs4-bridge` | Gold | Yes | Yes | Community |
@@ -3736,7 +3661,6 @@ Categories: **20**
 | Xnviewmp | `jlesage/xnview-mp` | Gold | Yes | Yes | Community |
 | Xpipe Webtop | `ghcr.io/xpipe-io/xpipe-webtop:latest` | Gold | Yes | Yes | Community |
 | Xteve | `alturismo/xteve` | Bronze | No | No | Community |
-| Xteve VPN | `alturismo/xteve_vpn` | Gold | Yes | Yes | Community |
 | Yt Dlp Web Player | `matszwe02/ytdlp_web_player` | Gold | Yes | Yes | Community |
 | Ytptube | `ghcr.io/arabcoders/ytptube` | Gold | Yes | Yes | Community |
 | Yunohost | `ghcr.io/yunohost/yunohost:latest` | Bronze | No | No | Community |
@@ -3775,6 +3699,6 @@ Categories: **20**
 
 ---
 
-**Total unique apps:** 3,606  
+**Total unique apps:** 3,530  
 **Categories:** 20  
-**Generated:** 2026-04-04T08:27:47.489895+00:00
+**Generated:** 2026-04-04T22:54:43.734304+00:00
