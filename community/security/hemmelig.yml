@@ -7,8 +7,8 @@ services:
     ports:
       - 3000:3000
     environment:
-      - PUID=${PUID}
-      - PGID=${PGID}
+      - PUID=${PUID:-1000}
+      - PGID=${PGID:-1000}
       - TZ=${TZ}
     volumes:
       - ${APPFOLDER}/hemmelig:/config

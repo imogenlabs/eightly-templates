@@ -9,8 +9,8 @@ services:
       - 0:7080
       - 5432:5432
     environment:
-      - PUID=${PUID}
-      - PGID=${PGID}
+      - PUID=${PUID:-1000}
+      - PGID=${PGID:-1000}
       - TZ=${TZ}
     volumes:
       - ${APPFOLDER}/coder:/config

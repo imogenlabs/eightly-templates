@@ -8,8 +8,8 @@ services:
       - 11025:25
       - 11587:587
     environment:
-      - PUID=${PUID}
-      - PGID=${PGID}
+      - PUID=${PUID:-1000}
+      - PGID=${PGID:-1000}
       - TZ=${TZ}
     volumes:
       - ${APPFOLDER}/hyvor-relay:/config

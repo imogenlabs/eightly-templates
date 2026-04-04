@@ -9,8 +9,8 @@ services:
       - 8025:8025
       - 1025:1025
     environment:
-      - PUID=${PUID}
-      - PGID=${PGID}
+      - PUID=${PUID:-1000}
+      - PGID=${PGID:-1000}
       - TZ=${TZ}
     volumes:
       - ${APPFOLDER}/hook0:/config

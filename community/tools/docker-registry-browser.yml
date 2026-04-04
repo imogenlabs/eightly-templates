@@ -9,8 +9,8 @@ services:
       - 0:5555
       - 5555:5555
     environment:
-      - PUID=${PUID}
-      - PGID=${PGID}
+      - PUID=${PUID:-1000}
+      - PGID=${PGID:-1000}
       - TZ=${TZ}
     volumes:
       - ${APPFOLDER}/docker-registry-browser:/config

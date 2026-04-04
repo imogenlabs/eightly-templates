@@ -9,8 +9,8 @@ services:
       - 3:9000
       - 8264:8264
     environment:
-      - PUID=${PUID}
-      - PGID=${PGID}
+      - PUID=${PUID:-1000}
+      - PGID=${PGID:-1000}
       - TZ=${TZ}
     volumes:
       - ${APPFOLDER}/notesnook:/config

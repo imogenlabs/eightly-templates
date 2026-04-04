@@ -8,8 +8,8 @@ services:
       - 5432:5432
       - 8086:8086
     environment:
-      - PUID=${PUID}
-      - PGID=${PGID}
+      - PUID=${PUID:-1000}
+      - PGID=${PGID:-1000}
       - TZ=${TZ}
     volumes:
       - ${APPFOLDER}/oxicloud:/config

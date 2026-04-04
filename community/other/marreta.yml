@@ -9,8 +9,8 @@ services:
       - 4442:4442
       - 4443:4443
     environment:
-      - PUID=${PUID}
-      - PGID=${PGID}
+      - PUID=${PUID:-1000}
+      - PGID=${PGID:-1000}
       - TZ=${TZ}
     volumes:
       - ${APPFOLDER}/marreta:/config

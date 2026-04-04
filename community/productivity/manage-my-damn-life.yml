@@ -5,8 +5,8 @@ services:
     container_name: manage-my-damn-life
     restart: unless-stopped
     environment:
-      - PUID=${PUID}
-      - PGID=${PGID}
+      - PUID=${PUID:-1000}
+      - PGID=${PGID:-1000}
       - TZ=${TZ}
     volumes:
       - ${APPFOLDER}/manage-my-damn-life:/config

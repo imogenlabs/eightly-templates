@@ -9,8 +9,8 @@ services:
       - 9000:9000
       - 9001:9001
     environment:
-      - PUID=${PUID}
-      - PGID=${PGID}
+      - PUID=${PUID:-1000}
+      - PGID=${PGID:-1000}
       - TZ=${TZ}
     volumes:
       - ${APPFOLDER}/subatic:/config

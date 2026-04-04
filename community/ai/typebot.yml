@@ -8,8 +8,8 @@ services:
       - 8080:3000
       - 8081:3000
     environment:
-      - PUID=${PUID}
-      - PGID=${PGID}
+      - PUID=${PUID:-1000}
+      - PGID=${PGID:-1000}
       - TZ=${TZ}
     volumes:
       - ${APPFOLDER}/typebot:/config

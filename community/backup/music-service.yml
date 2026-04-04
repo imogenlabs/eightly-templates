@@ -8,8 +8,8 @@ services:
       - 5678:5678
       - 6379:6379
     environment:
-      - PUID=${PUID}
-      - PGID=${PGID}
+      - PUID=${PUID:-1000}
+      - PGID=${PGID:-1000}
       - TZ=${TZ}
     volumes:
       - ${APPFOLDER}/music-service:/config

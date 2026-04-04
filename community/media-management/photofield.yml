@@ -9,8 +9,8 @@ services:
       - 9090:9090
       - 4040:4040
     environment:
-      - PUID=${PUID}
-      - PGID=${PGID}
+      - PUID=${PUID:-1000}
+      - PGID=${PGID:-1000}
       - TZ=${TZ}
     volumes:
       - ${APPFOLDER}/photofield:/config

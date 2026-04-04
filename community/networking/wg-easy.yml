@@ -8,8 +8,8 @@ services:
       - 51820:51820
       - 51821:51821
     environment:
-      - PUID=${PUID}
-      - PGID=${PGID}
+      - PUID=${PUID:-1000}
+      - PGID=${PGID:-1000}
       - TZ=${TZ}
     volumes:
       - ${APPFOLDER}/wg-easy:/config

@@ -8,8 +8,8 @@ services:
       - 6001:6001
       - 6379:6379
     environment:
-      - PUID=${PUID}
-      - PGID=${PGID}
+      - PUID=${PUID:-1000}
+      - PGID=${PGID:-1000}
       - TZ=${TZ}
     volumes:
       - ${APPFOLDER}/linguacafe:/config

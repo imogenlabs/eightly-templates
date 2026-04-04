@@ -9,8 +9,8 @@ services:
       - 3777:3777
       - 8777:8777
     environment:
-      - PUID=${PUID}
-      - PGID=${PGID}
+      - PUID=${PUID:-1000}
+      - PGID=${PGID:-1000}
       - TZ=${TZ}
     volumes:
       - ${APPFOLDER}/seerrbridge:/config

@@ -9,8 +9,8 @@ services:
       - 5432:5432
       - 6379:6379
     environment:
-      - PUID=${PUID}
-      - PGID=${PGID}
+      - PUID=${PUID:-1000}
+      - PGID=${PGID:-1000}
       - TZ=${TZ}
     volumes:
       - ${APPFOLDER}/authgear:/config

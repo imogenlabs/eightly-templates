@@ -9,8 +9,8 @@ services:
       - 1:5432
       - 1:5232
     environment:
-      - PUID=${PUID}
-      - PGID=${PGID}
+      - PUID=${PUID:-1000}
+      - PGID=${PGID:-1000}
       - TZ=${TZ}
     volumes:
       - ${APPFOLDER}/bewcloud:/config

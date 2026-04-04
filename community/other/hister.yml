@@ -8,8 +8,8 @@ services:
       - 4433:4433
       - 0:4433
     environment:
-      - PUID=${PUID}
-      - PGID=${PGID}
+      - PUID=${PUID:-1000}
+      - PGID=${PGID:-1000}
       - TZ=${TZ}
     volumes:
       - ${APPFOLDER}/hister:/config

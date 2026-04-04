@@ -9,8 +9,8 @@ services:
       - 1337:1337
       - 5173:5173
     environment:
-      - PUID=${PUID}
-      - PGID=${PGID}
+      - PUID=${PUID:-1000}
+      - PGID=${PGID:-1000}
       - TZ=${TZ}
     volumes:
       - ${APPFOLDER}/kaneo:/config

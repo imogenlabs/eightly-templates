@@ -9,8 +9,8 @@ services:
       - 7700:7700
       - 9090:9090
     environment:
-      - PUID=${PUID}
-      - PGID=${PGID}
+      - PUID=${PUID:-1000}
+      - PGID=${PGID:-1000}
       - TZ=${TZ}
     volumes:
       - ${APPFOLDER}/bar-assistant:/config

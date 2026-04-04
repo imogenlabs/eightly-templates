@@ -8,8 +8,8 @@ services:
       - 1000:1000
       - 1:8000
     environment:
-      - PUID=${PUID}
-      - PGID=${PGID}
+      - PUID=${PUID:-1000}
+      - PGID=${PGID:-1000}
       - TZ=${TZ}
     volumes:
       - ${APPFOLDER}/chiyogami:/config

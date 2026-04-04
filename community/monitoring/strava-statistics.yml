@@ -8,8 +8,8 @@ services:
       - 8081:8080
       - 11434:11434
     environment:
-      - PUID=${PUID}
-      - PGID=${PGID}
+      - PUID=${PUID:-1000}
+      - PGID=${PGID:-1000}
       - TZ=${TZ}
     volumes:
       - ${APPFOLDER}/statistics-for-strava:/config

@@ -6,8 +6,8 @@ services:
     image: ollama/ollama
     restart: unless-stopped
     environment:
-      - PGID=${PGID}
-      - PUID=${PUID}
+      - PGID=${PGID:-1000}
+      - PUID=${PUID:-1000}
       - TZ=${TZ}
       - OLLAMA_HOST=0.0.0.0:11434
       - OLLAMA_KEEP_ALIVE=5m

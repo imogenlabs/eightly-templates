@@ -9,8 +9,8 @@ services:
       - 8081:8080
       - 8082:8025
     environment:
-      - PUID=${PUID}
-      - PGID=${PGID}
+      - PUID=${PUID:-1000}
+      - PGID=${PGID:-1000}
       - TZ=${TZ}
     volumes:
       - ${APPFOLDER}/personal-management-system:/config

@@ -9,8 +9,8 @@ services:
       - 1:5173
       - 5173:5173
     environment:
-      - PUID=${PUID}
-      - PGID=${PGID}
+      - PUID=${PUID:-1000}
+      - PGID=${PGID:-1000}
       - TZ=${TZ}
     volumes:
       - ${APPFOLDER}/gocron:/config

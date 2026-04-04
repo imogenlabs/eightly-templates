@@ -8,8 +8,8 @@ services:
       - 8000:8000
       - 8080:4567
     environment:
-      - PUID=${PUID}
-      - PGID=${PGID}
+      - PUID=${PUID:-1000}
+      - PGID=${PGID:-1000}
       - TZ=${TZ}
     volumes:
       - ${APPFOLDER}/dynamodb-dashboard:/config

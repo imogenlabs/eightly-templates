@@ -8,8 +8,8 @@ services:
       - 3000:3000
       - 80:80
     environment:
-      - PUID=${PUID}
-      - PGID=${PGID}
+      - PUID=${PUID:-1000}
+      - PGID=${PGID:-1000}
       - TZ=${TZ}
     volumes:
       - ${APPFOLDER}/wetty:/config
