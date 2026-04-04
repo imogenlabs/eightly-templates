@@ -6,8 +6,8 @@ services:
     image: bitlessbyte/prowlarr
     restart: unless-stopped
     environment:
-      - PGID=100
-      - PUID=99
+      - PGID=${PGID:-1000}
+      - PUID=${PUID:-1000}
       - TZ=Etc/UTC
     ports:
       - 9696:9696/tcp

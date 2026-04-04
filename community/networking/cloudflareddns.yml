@@ -6,8 +6,8 @@ services:
     image: ghcr.io/hotio/cloudflareddns:latest
     restart: unless-stopped
     environment:
-      - PGID=100
-      - PUID=99
+      - PGID=${PGID:-1000}
+      - PUID=${PUID:-1000}
       - TZ=${TZ:-UTC}
       - INTERVAL=300
       - DETECTION_MODE=dig-whoami.cloudflare|dig-google.com|dig-opendns.com|curl-icanhazip.com|curl-wtfismyip.com|curl-showmyip.ca|curl-da.gd|curl-seeip.org|curl-ifconfig.co|curl-ipw.cn|local

@@ -6,8 +6,8 @@ services:
     image: iampuid0/dmb:FastAPI
     restart: unless-stopped
     environment:
-      - PGID=100
-      - PUID=99
+      - PGID=${PGID:-1000}
+      - PUID=${PUID:-1000}
       - TZ=${TZ:-UTC}
       - DMB_LOG_LEVEL=DEBUG
       - ZURG_INSTANCES_REALDEBRID_API_KEY=YOUR-REALDEBRID-API-KEY-HERE

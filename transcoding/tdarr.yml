@@ -13,8 +13,8 @@ services:
       - "${PORTBLOCK}:8267:8267"
     environment:
       - "TZ=${TZ}"
-      - "PUID=${ID}"
-      - "PGID=${ID}"
+      - "PUID=${PUID:-1000}"
+      - "PGID=${PGID:-1000}"
       - "UMASK_SET=002"
       - "serverIP=${PORTBLOCK}"
       - "serverPort=8266"
@@ -52,8 +52,8 @@ services:
       - "proxy"
     environment:
       - "TZ=${TZ}"
-      - "PUID=${ID}"
-      - "PGID=${ID}"
+      - "PUID=${PUID:-1000}"
+      - "PGID=${PGID:-1000}"
       - "UMASK_SET=002"
       - "nodeID=MainNode"
       - "nodeIP=127.0.0.1"

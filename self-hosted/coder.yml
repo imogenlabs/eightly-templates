@@ -4,8 +4,8 @@ services:
     hostname: "coder-db"
     container_name: "coder-db"
     environment:
-      - "PGID=${ID}"
-      - "PUID=${ID}"
+      - "PGID=${PGID:-1000}"
+      - "PUID=${PUID:-1000}"
       - "TZ=${TZ}"
       - "POSTGRES_USER=coder"
       - "POSTGRES_PASSWORD=${CODER_DB_PASSWORD}"
@@ -43,8 +43,8 @@ services:
       coder-db:
         condition: service_healthy
     environment:
-      - "PGID=${ID}"
-      - "PUID=${ID}"
+      - "PGID=${PGID:-1000}"
+      - "PUID=${PUID:-1000}"
       - "TZ=${TZ}"
       - "UMASK=${UMASK}"
       - "CODER_PG_CONNECTION_URL=postgresql://coder:${CODER_DB_PASSWORD}@coder-db:5432/coder?sslmode=disable"

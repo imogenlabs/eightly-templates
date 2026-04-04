@@ -4,8 +4,8 @@ services:
     hostname: "uptime-kuma"
     container_name: "uptime-kuma"
     environment:
-      - "PGID=${ID}"
-      - "PUID=${ID}"
+      - "PGID=${PGID:-1000}"
+      - "PUID=${PUID:-1000}"
       - "TZ=${TZ}"
       - "UMASK=${UMASK}"
     image: "louislam/uptime-kuma:1.23.16"

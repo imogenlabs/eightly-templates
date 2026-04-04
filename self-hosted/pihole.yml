@@ -20,8 +20,8 @@ services:
       - ${NS1}
       - ${NS2}
     environment:
-      - "PGID=${ID}"
-      - "PUID=${ID}"
+      - "PGID=${PGID:-1000}"
+      - "PUID=${PUID:-1000}"
       - "PIHOLE_DNS_=${NS1};${NS2}" #Unbound DNS, Set this to Cloudflare or Google etc if not using Unbound.
       - "ServerIP=${PORTBLOCK}"
       - "TZ=${TZ}"

@@ -4,8 +4,8 @@ services:
     hostname: "notifiarr"
     container_name: "notifiarr"
     environment:
-      - "PGID=${ID}"
-      - "PUID=${ID}"
+      - "PGID=${PGID:-1000}"
+      - "PUID=${PUID:-1000}"
       - "TZ=${TZ}"
       - "UMASK=${UMASK}"
     image: "golift/notifiarr:latest"

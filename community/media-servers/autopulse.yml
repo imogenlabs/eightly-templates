@@ -6,7 +6,7 @@ services:
     image: ghcr.io/dan-online/autopulse:latest
     restart: unless-stopped
     environment:
-      - PGID=100
+      - PGID=${PGID:-1000}
       - PUID=099
       - TZ=${TZ:-UTC}
       - AUTOPULSE__APP__DATABASE_URL=sqlite://data/autopulse.db

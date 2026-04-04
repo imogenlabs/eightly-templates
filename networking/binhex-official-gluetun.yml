@@ -6,8 +6,8 @@ services:
     image: qmcgaw/gluetun
     restart: unless-stopped
     environment:
-      - PGID=100
-      - PUID=99
+      - PGID=${PGID:-1000}
+      - PUID=${PUID:-1000}
       - TZ=${TZ:-UTC}
       - VPN_SERVICE_PROVIDER=private internet access|airvpn|cyberghost|expressvpn|fastestvpn|hidemyass|ipvanish|ivpn|mullvad|nordvpn|perfect privacy|privado|privatevpn|protonvpn|purevpn|slickvpn|surfshark|torguard|vpnsecure|vpn unlimited|vyprvpn|wevpn|windscribe|custom
       - VPN_TYPE=openvpn|wireguard

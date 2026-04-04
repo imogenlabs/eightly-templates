@@ -6,8 +6,8 @@ services:
     image: fanningert/aria2-with-ariang
     restart: unless-stopped
     environment:
-      - PGID=100
-      - PUID=99
+      - PGID=${PGID:-1000}
+      - PUID=${PUID:-1000}
       - TZ=${TZ:-UTC}
       - aria2Secret=YOUR_SECRET_CODE
       - aria2MaxConcurrentDownloads=5

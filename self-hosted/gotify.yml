@@ -4,8 +4,8 @@ services:
     hostname: "gotify"
     container_name: "gotify"
     environment:
-      - "PGID=${ID}"
-      - "PUID=${ID}"
+      - "PGID=${PGID:-1000}"
+      - "PUID=${PUID:-1000}"
       - "TZ=${TZ}"
       - "UMASK=${UMASK}"
     image: "gotify/server:2.5.0"

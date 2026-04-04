@@ -5,8 +5,8 @@ services:
     hostname: "nabarr"
     container_name: "nabarr"
     environment:
-      - "PGID=${ID}"
-      - "PUID=${ID}"
+      - "PGID=${PGID:-1000}"
+      - "PUID=${PUID:-1000}"
       - "TZ=${TZ}"
       - "UMASK=022"
     image: "cloudb0x/nabarr:latest"

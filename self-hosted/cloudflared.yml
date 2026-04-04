@@ -10,8 +10,8 @@ services:
     networks:
       - ${DOCKERNETWORK}
     environment:
-      - "PGID=${ID}"
-      - "PUID=${ID}"
+      - "PGID=${PGID:-1000}"
+      - "PUID=${PUID:-1000}"
       - "TZ=${TZ}"
       - "TUNNEL_DNS_UPSTREAM=https://1.1.1.1/dns-query,https://1.0.0.1/dns-query"
       - "TUNNEL_DNS_ADDRESS=0.0.0.0" #This should not be changed unless you know what you are doing

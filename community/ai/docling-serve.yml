@@ -6,8 +6,8 @@ services:
     image: quay.io/docling-project/docling-serve
     restart: unless-stopped
     environment:
-      - PGID=100
-      - PUID=99
+      - PGID=${PGID:-1000}
+      - PUID=${PUID:-1000}
       - TZ=${TZ:-UTC}
       - DOCLING_SERVE_ENABLE_UI=1
       - DOCLING_SERVE_ARTIFACTS_PATH=/opt/app-root/src/.cache/docling/models

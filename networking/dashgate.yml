@@ -6,8 +6,8 @@ services:
     image: khak1s/dashgate:latest
     restart: unless-stopped
     environment:
-      - PGID=100
-      - PUID=99
+      - PGID=${PGID:-1000}
+      - PUID=${PUID:-1000}
       - TZ=${TZ:-UTC}
       - PORT=1738
       - AUTH_MODE=local|hybrid|authelia

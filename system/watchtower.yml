@@ -5,8 +5,8 @@ services:
     container_name: "watchtower"
     image: "ghcr.io/containrrr/watchtower:1.7.1"
     environment:
-      - "PUID=${ID}"
-      - "PGID=${ID}"
+      - "PUID=${PUID:-1000}"
+      - "PGID=${PGID:-1000}"
       - "TZ=${TZ}"
       - "WATCHTOWER_CLEANUP=${WATCHTOWER_CLEANUP}"
       - "WATCHTOWER_REMOVE_VOLUMES=${WATCHTOWER_REMOVE_VOLUMES}"

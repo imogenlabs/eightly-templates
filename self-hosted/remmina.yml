@@ -4,8 +4,8 @@ services:
     hostname: "remmina"
     container_name: "remmina"
     environment:
-      - "PGID=${ID}"
-      - "PUID=${ID}"
+      - "PGID=${PGID:-1000}"
+      - "PUID=${PUID:-1000}"
       - "TZ=${TZ}"
       - "UMASK=${UMASK}"
     image: "lscr.io/linuxserver/remmina:version-1.4.35"

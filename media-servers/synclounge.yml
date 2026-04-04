@@ -6,8 +6,8 @@ services:
     image: lscr.io/linuxserver/synclounge
     restart: unless-stopped
     environment:
-      - PGID=100
-      - PUID=99
+      - PGID=${PGID:-1000}
+      - PUID=${PUID:-1000}
       - TZ=${TZ:-UTC}
       - AUTH_LIST=plexuser1,plexuser2,email1,machineid1
       - UMASK=022

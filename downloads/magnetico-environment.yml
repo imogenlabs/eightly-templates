@@ -6,8 +6,8 @@ services:
     image: dyonr/magnetico-environment
     restart: unless-stopped
     environment:
-      - PGID=100
-      - PUID=99
+      - PGID=${PGID:-1000}
+      - PUID=${PUID:-1000}
       - TZ=${TZ:-UTC}
       - MAGNETICOW_USERNAME=magnetico
       - MAGNETICOW_PASSWORD=magnetico

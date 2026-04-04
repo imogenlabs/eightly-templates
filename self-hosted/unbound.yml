@@ -11,8 +11,8 @@ services:
     networks:
       - ${DOCKERNETWORK}
     environment:
-      - "PGID=${ID}"
-      - "PUID=${ID}"
+      - "PGID=${PGID:-1000}"
+      - "PUID=${PUID:-1000}"
       - "TZ=${TZ}"
     restart: unless-stopped
     volumes:

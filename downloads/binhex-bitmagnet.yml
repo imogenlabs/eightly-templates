@@ -6,8 +6,8 @@ services:
     image: ghcr.io/binhex/arch-bitmagnet
     restart: unless-stopped
     environment:
-      - PGID=100
-      - PUID=99
+      - PGID=${PGID:-1000}
+      - PUID=${PUID:-1000}
       - TZ=${TZ:-UTC}
       - POSTGRES_BACKUP_DB=false
       - POSTGRES_BACKUP_RETENTION_DAYS=7

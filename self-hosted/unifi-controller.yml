@@ -4,8 +4,8 @@ services:
     hostname: "unifi-controller"
     container_name: "unifi-controller"
     environment:
-      - "PGID=${ID}"
-      - "PUID=${ID}"
+      - "PGID=${PGID:-1000}"
+      - "PUID=${PUID:-1000}"
       - "TZ=${TZ}"
       - "UMASK=${UMASK}"
     image: "lscr.io/linuxserver/unifi-controller:version-8.6.9"

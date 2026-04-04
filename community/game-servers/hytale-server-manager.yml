@@ -6,8 +6,8 @@ services:
     image: ghcr.io/nebula-codes/hytale-server-manager:latest
     restart: unless-stopped
     environment:
-      - PGID=100
-      - PUID=99
+      - PGID=${PGID:-1000}
+      - PUID=${PUID:-1000}
       - TZ=Etc/UTC
       - DISCORD_ENABLED=false
       - CORS_ORIGIN=http://localhost:3001

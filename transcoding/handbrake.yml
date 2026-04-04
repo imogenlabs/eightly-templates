@@ -4,8 +4,8 @@ services:
     hostname: "handbrake"
     container_name: "handbrake"
     environment:
-      - "PUID=${ID}"
-      - "PGID=${ID}"
+      - "PUID=${PUID:-1000}"
+      - "PGID=${PGID:-1000}"
       - "TZ=${TZ}"
       - "UMASK=${UMASK}"
     image: "lscr.io/linuxserver/handbrake:latest"

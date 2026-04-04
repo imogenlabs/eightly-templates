@@ -6,8 +6,8 @@ services:
     image: ghcr.io/binhex/arch-crafty-4
     restart: unless-stopped
     environment:
-      - PGID=100
-      - PUID=99
+      - PGID=${PGID:-1000}
+      - PUID=${PUID:-1000}
       - TZ=Etc/UTC
       - JAVA_VERSION=latest|21|17|11|8
       - ENABLE_HEALTHCHECK=yes|no

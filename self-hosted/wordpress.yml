@@ -4,8 +4,8 @@ services:
     hostname: "db_wordpress"
     container_name: "db_wordpress"
     environment:
-      - "PGID=${ID}"
-      - "PUID=${ID}"
+      - "PGID=${PGID:-1000}"
+      - "PUID=${PUID:-1000}"
       - "MARIADB_ROOT_PASSWORD=${WORDPRESS_MARIADB_ROOT_PASSWORD}"
       - "MARIADB_USER=${WORDPRESS_MARIADB_USER}"
       - "MYSQL_MARIADB_PASSWORD=${WORDPRESS_MARIADB_PASSWORD}"
@@ -23,8 +23,8 @@ services:
     depends_on:
       - db_wordpress
     environment:
-      - "PGID=${ID}"
-      - "PUID=${ID}"
+      - "PGID=${PGID:-1000}"
+      - "PUID=${PUID:-1000}"
       - "TZ=${TZ}"
       - "UMASK=${UMASK}"
       - "WORDPRESS_DB_NAME=${WORDPRESS_MARIADB_DATABASE}"

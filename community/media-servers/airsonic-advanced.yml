@@ -6,8 +6,8 @@ services:
     image: airsonicadvanced/airsonic-advanced:latest
     restart: unless-stopped
     environment:
-      - PGID=100
-      - PUID=99
+      - PGID=${PGID:-1000}
+      - PUID=${PUID:-1000}
       - TZ=${TZ:-UTC}
       - CONTEXT_PATH=/
       - JAVA_OPTS=-Xms256m -Xmx512m

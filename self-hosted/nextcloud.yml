@@ -4,8 +4,8 @@ services:
     container_name: "mariadb"
     hostname: "mariadb"
     environment:
-      - "PGID=${ID}"
-      - "PUID=${ID}"
+      - "PGID=${PGID:-1000}"
+      - "PUID=${PUID:-1000}"
       - "TZ=${TZ}"
       - "UMASK=${UMASK}"
       - "MYSQL_ROOT_PASSWORD=${MARIADB_ROOT_PASSWORD}"
@@ -31,8 +31,8 @@ services:
     depends_on:
       - mariadb
     environment:
-      - "PGID=${ID}"
-      - "PUID=${ID}"
+      - "PGID=${PGID:-1000}"
+      - "PUID=${PUID:-1000}"
       - "TZ=${TZ}"
       - "UMASK=${UMASK}"
     image: "lscr.io/linuxserver/nextcloud:version-30.0.1"

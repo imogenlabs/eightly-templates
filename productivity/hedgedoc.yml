@@ -6,8 +6,8 @@ services:
     image: lscr.io/linuxserver/hedgedoc
     restart: unless-stopped
     environment:
-      - PGID=100
-      - PUID=99
+      - PGID=${PGID:-1000}
+      - PUID=${PUID:-1000}
       - TZ=${TZ:-UTC}
       - DB_HOST=hostname or ip
       - DB_PORT=3306

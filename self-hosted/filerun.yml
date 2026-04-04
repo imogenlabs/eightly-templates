@@ -4,8 +4,8 @@ services:
     hostname: "db_filerun"
     container_name: "db_filerun"
     environment:
-      - "PGID=${ID}"
-      - "PUID=${ID}"
+      - "PGID=${PGID:-1000}"
+      - "PUID=${PUID:-1000}"
       - "MYSQL_ROOT_PASSWORD=rootpw"
       - "MYSQL_PASSWORD=filerunpw"
       - "MYSQL_USER=filerun"
@@ -23,8 +23,8 @@ services:
     depends_on:
       - db_filerun
     environment:
-      - "PGID=${ID}"
-      - "PUID=${ID}"
+      - "PGID=${PGID:-1000}"
+      - "PUID=${PUID:-1000}"
       - "TZ=${TZ}"
       - "UMASK=${UMASK}"
       - "FR_DB_PASS=filerunpw"

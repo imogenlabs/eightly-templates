@@ -6,7 +6,7 @@ services:
     image: registry.gitlab.com/fmd-foss/fmd-server:latest
     restart: unless-stopped
     environment:
-      - PGID=100
+      - PGID=${PGID:-1000}
       - PUID=099
       - TZ=${TZ:-UTC}
     ports:

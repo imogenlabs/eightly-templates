@@ -6,8 +6,8 @@ services:
     image: ghcr.io/cleanuparr/cleanuparr:latest
     restart: unless-stopped
     environment:
-      - PGID=100
-      - PUID=99
+      - PGID=${PGID:-1000}
+      - PUID=${PUID:-1000}
       - TZ=America/New_York
       - UMASK=022
       - PORT=11011

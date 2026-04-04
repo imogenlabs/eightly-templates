@@ -6,8 +6,8 @@ services:
     image: soultaco83/jellyfin_with_request
     restart: unless-stopped
     environment:
-      - PGID=100
-      - PUID=99
+      - PGID=${PGID:-1000}
+      - PUID=${PUID:-1000}
       - TZ=${TZ:-UTC}
       - JELLYFIN_PublishedServerUrl=IP OF SERVER
       - UMASK=022

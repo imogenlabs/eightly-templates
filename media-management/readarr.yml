@@ -4,8 +4,8 @@ services:
     hostname: "readarr"
     container_name: "readarr"
     environment:
-      - "PGID=${ID}"
-      - "PUID=${ID}"
+      - "PGID=${PGID:-1000}"
+      - "PUID=${PUID:-1000}"
       - "TZ=${TZ}"
       - "UMASK=${UMASK}"
       - "DOCKER_MODS=ghcr.io/themepark-dev/theme.park:readarr|ghcr.io/smashingtags/homelabarr-mod-healthcheck:v1.0.0"

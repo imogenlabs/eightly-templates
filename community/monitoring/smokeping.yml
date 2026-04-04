@@ -6,8 +6,8 @@ services:
     image: lscr.io/linuxserver/smokeping
     restart: unless-stopped
     environment:
-      - PGID=100
-      - PUID=99
+      - PGID=${PGID:-1000}
+      - PUID=${PUID:-1000}
       - TZ=${TZ:-UTC}
       - MASTER_URL=http://master-host-ip:80/smokeping/
       - SHARED_SECRET=password
