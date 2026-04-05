@@ -1,7 +1,7 @@
 # HomelabARR Templates -- Full Catalog
 
-Generated: 2026-04-04T22:54:43.734304+00:00  
-Total unique apps: **3,530**  
+Generated: 2026-04-05T00:39:09.303535+00:00  
+Total unique apps: **3,519**  
 Categories: **20**
 
 ## Table of Contents
@@ -12,7 +12,7 @@ Categories: **20**
 - [crypto](#crypto) (38)
 - [downloads](#downloads) (187)
 - [drivers](#drivers) (6)
-- [game-servers](#game-servers) (261)
+- [game-servers](#game-servers) (250)
 - [home-automation](#home-automation) (150)
 - [media-management](#media-management) (86)
 - [media-servers](#media-servers) (183)
@@ -735,7 +735,7 @@ Categories: **20**
 
 ## game-servers
 
-261 apps
+250 apps
 
 | App Name | Image | Quality | Traefik | Health Check | Source |
 |----------|-------|---------|---------|--------------|--------|
@@ -744,8 +744,6 @@ Categories: **20**
 | Agate | `ghcr.io/mbrubeck/agate:latest` | Gold | Yes | Yes | Both |
 | Alienswarm | `ghcr.io/ich777/steamcmd:alienswarm` | Gold | Yes | Yes | Both |
 | Alienswarm Reactivedrop | `ghcr.io/ich777/steamcmd:alienswarmreactivedrop` | Gold | Yes | Yes | Both |
-| All The Mods 7 | `ratomas/all_the_mods_7` | Bronze | No | No | Both |
-| All The Mods 7 To The Sky | `ratomas/all-the-mods-7-to-the-sky` | Bronze | No | No | Both |
 | All The Mods 9 | `goobaroo/allthemods9:latest` | Silver | Yes | No | Both |
 | All The Mods 9 Mohistmc | `cobbert/docker-allthemods9` | Silver | Yes | No | Both |
 | All The Mods 9 To The Sky | `goobaroo/atm9sky:latest` | Silver | Yes | No | Both |
@@ -756,7 +754,6 @@ Categories: **20**
 | Altitude | `ghcr.io/ich777/altitude` | Gold | Yes | Yes | Both |
 | Americantrucksimulator | `ghcr.io/ich777/steamcmd:ats` | Gold | Yes | Yes | Both |
 | Americasarmy Pg | `ghcr.io/ich777/steamcmd:aaprovinggrounds` | Gold | Yes | Yes | Both |
-| Amongusdiscord | `denverquane/amongusdiscord` | Gold | Yes | Yes | Both |
 | Amp | `mitchtalmadge/amp-dockerized` | Gold | Yes | Yes | Both |
 | Aqtion Server 3 Team | `aqtiongame/server:v51-bot27` | Gold | Yes | Yes | Both |
 | Aqtion Server Deathmatch | `aqtiongame/server:v51-bot27` | Gold | Yes | Yes | Both |
@@ -766,7 +763,6 @@ Categories: **20**
 | Arksurvivalascended | `acekorneya/asa_server:latest` | Gold | Yes | Yes | Both |
 | Arksurvivalevolved | `ghcr.io/mainfrezzer/ase-docker` | Gold | Yes | Yes | Both |
 | Armareforger | `jcoker85/armareforger` | Gold | Yes | Yes | Both |
-| Askadedicatedserver | `jimbit0/aska-dedicated-server:experimental` | Gold | Yes | Yes | Both |
 | Assettocorsa | `ghcr.io/ich777/steamcmd:assettocorsa` | Gold | Yes | Yes | Both |
 | Assettocorsacompetizione | `ghcr.io/ich777/accompetizione-server` | Gold | Yes | Yes | Both |
 | Astroneer | `ghcr.io/ich777/steamcmd:astroneer` | Gold | Yes | Yes | Both |
@@ -781,14 +777,12 @@ Categories: **20**
 | Binhex Crafty 4 | `ghcr.io/binhex/arch-crafty-4` | Gold | Yes | Yes | Both |
 | Binhex Minecraftbedrockserver | `ghcr.io/binhex/arch-minecraftbedrockserver` | Gold | Yes | Yes | Both |
 | Binhex Minecraftserver | `ghcr.io/binhex/arch-minecraftserver` | Gold | Yes | Yes | Both |
-| Cave Factory | `ratomas/cave-factory` | Silver | Yes | No | Both |
 | Chivalry Medievalwarfare | `ghcr.io/ich777/steamcmd:chivalrymw` | Gold | Yes | Yes | Both |
 | Cicdodo | `ghcr.io/jordan-dalby/cicdodo:latest` | Bronze | No | No | Both |
 | Citadel Forgedwithfire | `ghcr.io/ich777/steamcmd:citadelfwf` | Gold | Yes | Yes | Both |
 | Clonehero | `ghcr.io/funkecoder23/clonehero-server-docker` | Gold | Yes | Yes | Both |
 | Colonysurvival | `ghcr.io/ich777/steamcmd:colonysurvival` | Gold | Yes | Yes | Both |
 | Conanexiles | `ghcr.io/ich777/steamcmd:conanexiles` | Gold | Yes | Yes | Both |
-| Conduwuit | `girlbossceo/conduwuit:latest` | Gold | Yes | Yes | Both |
 | Core Keeper Dedicated Server | `escaping/core-keeper-dedicated` | Bronze | No | No | Both |
 | Corekeeper | `ghcr.io/ich777/steamcmd:corekeeper` | Bronze | No | No | Both |
 | Counterstrike2d | `ghcr.io/ich777/cs2dserver` | Gold | Yes | Yes | Both |
@@ -811,20 +805,17 @@ Categories: **20**
 | Dayofinfamy | `ghcr.io/ich777/steamcmd:dayofinfamy` | Gold | Yes | Yes | Both |
 | Daysofwar | `ghcr.io/ich777/steamcmd:daysofwar` | Gold | Yes | Yes | Both |
 | Ddnet | `ghcr.io/ich777/ddnetserver` | Gold | Yes | Yes | Both |
-| Direwolf20 | `ratomas/direwolf20` | Silver | Yes | No | Both |
 | Dmclassic | `ghcr.io/ich777/steamcmd:dmclassic` | Gold | Yes | Yes | Both |
 | Dontstarvetogether | `ghcr.io/ich777/steamcmd:dontstarve` | Gold | Yes | Yes | Both |
 | Eco | `ghcr.io/ich777/steamcmd:eco` | Gold | Yes | Yes | Both |
 | Electrs | `ghcr.io/anym001/docker-electrs:latest` | Gold | Yes | Yes | Both |
 | Enigmatica6 | `goobaroo/enigmatica6:latest` | Silver | Yes | No | Both |
-| Enshrouded | `nodiaque/steamcmd:enshrouded` | Gold | Yes | Yes | Both |
-| Enshrouded Proton | `nodiaque/steamcmd:enshrouded_proton` | Gold | Yes | Yes | Both |
 | Eurotrucksimulator2 | `ghcr.io/ich777/steamcmd:ets2` | Gold | Yes | Yes | Both |
 | Factorioservermanager | `ofsm/ofsm` | Gold | Yes | Yes | Both |
 | Fistfuloffrags | `ghcr.io/ich777/steamcmd:fistfuloffrags` | Gold | Yes | Yes | Both |
 | Fivem | `ghcr.io/ich777/fivemserver` | Gold | Yes | Yes | Both |
 | Foundry | `felddy/foundryvtt:release` | Gold | Yes | Yes | Both |
-| Foundryvtt | `gitea.fithwum.tech/fithwum/foundry_vtt:alpine` | Bronze | No | No | Both |
+| Foundryvtt | `felddy/foundryvtt:release` | Bronze | No | No | Both |
 | Fredbet | `fred4jupiter/fredbet:latest` | Bronze | No | No | Both |
 | Frozenflame | `ghcr.io/ich777/steamcmd:frozenflame` | Gold | Yes | Yes | Both |
 | Ftb Direwolf20 1 19 | `goobaroo/ftbdirewolf20_119:latest` | Silver | Yes | No | Both |
@@ -879,12 +870,12 @@ Categories: **20**
 | Mechanical Mastery | `goobaroo/mechanicalmastery:latest` | Silver | Yes | No | Both |
 | Memories Of Mars | `ghcr.io/ich777/steamcmd:memoriesofmars` | Gold | Yes | Yes | Both |
 | Mindustry | `ghcr.io/ich777/mindustry-server` | Gold | Yes | Yes | Both |
-| Minecraft | `gitea.fithwum.tech/fithwum/minecraft:vanilla` | Bronze | No | No | Both |
-| Minecraft Bukkit | `gitea.fithwum.tech/fithwum/minecraft:bukkit` | Bronze | No | No | Both |
-| Minecraft Fabric | `gitea.fithwum.tech/fithwum/minecraft:fabric` | Bronze | No | No | Both |
-| Minecraft Forge | `gitea.fithwum.tech/fithwum/minecraft:forge` | Bronze | No | No | Both |
-| Minecraft Neoforged | `gitea.fithwum.tech/fithwum/minecraft:neoforged` | Bronze | No | No | Both |
-| Minecraft Quilt | `gitea.fithwum.tech/fithwum/minecraft:quilt` | Bronze | No | No | Both |
+| Minecraft | `itzg/minecraft-server:latest` | Bronze | No | No | Both |
+| Minecraft Bukkit | `itzg/minecraft-server:latest` | Bronze | No | No | Both |
+| Minecraft Fabric | `itzg/minecraft-server:latest` | Bronze | No | No | Both |
+| Minecraft Forge | `itzg/minecraft-server:latest` | Bronze | No | No | Both |
+| Minecraft Neoforged | `itzg/minecraft-server:latest` | Bronze | No | No | Both |
+| Minecraft Quilt | `itzg/minecraft-server:latest` | Bronze | No | No | Both |
 | Minecraftbasicserver | `ghcr.io/ich777/minecraftbasicserver` | Silver | Yes | No | Both |
 | Minecraftpe | `ixilon/nukkit` | Gold | Yes | Yes | Both |
 | Mineos Node | `hexparrot/mineos` | Silver | Yes | No | Both |
@@ -895,7 +886,6 @@ Categories: **20**
 | Netiso | `ghcr.io/tuxuser/netiso-srv-rs:latest` | Gold | Yes | Yes | Both |
 | Nomifactory Ceu | `goobaroo/nomifactoryceu:latest` | Silver | Yes | No | Both |
 | Nomoreroominhell | `ghcr.io/ich777/steamcmd:nomoreroominhell` | Gold | Yes | Yes | Both |
-| Obs Ndi | `asparon/obs-ndi` | Gold | Yes | Yes | Both |
 | Openmw Tes3mp | `ghcr.io/ich777/docker-openmw-tes3mp` | Silver | Yes | No | Both |
 | Openra | `m0ngr31/openra:release` | Gold | Yes | Yes | Both |
 | Openrct2 | `ghcr.io/ich777/openrct2server` | Gold | Yes | Yes | Both |
@@ -919,7 +909,7 @@ Categories: **20**
 | Projectzomboidreporter Web | `chrisashtear/zomboid-reporter-nginx` | Gold | Yes | Yes | Both |
 | Pterodactyl | `ghcr.io/pterodactyl/panel:latest` | Bronze | No | No | Community |
 | Pterodactyl Daemon | `ccarney16/pterodactyl-daemon:latest` | Gold | Yes | Yes | Both |
-| Pterodactyl Deamons | `ghcr.io/pterodactyl/wings:latest` | Gold | Yes | Yes | Both |
+| Pterodactyl Daemons | `ghcr.io/pterodactyl/wings:latest` | Gold | Yes | Yes | Both |
 | Pterodactyl Panel | `ghcr.io/pterodactyl/panel` | Gold | Yes | Yes | Both |
 | Puck | `bgubs/puck-steamcmd:latest` | Bronze | No | No | Both |
 | Pvk Ii | `ghcr.io/ich777/steamcmd:pvkii` | Gold | Yes | Yes | Both |
@@ -936,7 +926,6 @@ Categories: **20**
 | Rtcwcoop | `ivaxor/rtcwcoop:1.0.2` | Gold | Yes | Yes | Both |
 | Rtmpserver | `alqutami/rtmp-hls` | Bronze | No | No | Both |
 | Rust | `ghcr.io/ich777/steamcmd:rust` | Gold | Yes | Yes | Both |
-| Rust Server | `mdarkness1988/rust-server` | Bronze | No | No | Both |
 | Rustic Waters Ii | `ratomas/rustic-waters-ii` | Silver | Yes | No | Both |
 | Satisfactory | `ghcr.io/ich777/steamcmd:satisfactory` | Gold | Yes | Yes | Both |
 | Satisfactory Server | `wolveix/satisfactory-server` | Gold | Yes | Yes | Both |
@@ -3699,6 +3688,6 @@ Categories: **20**
 
 ---
 
-**Total unique apps:** 3,530  
+**Total unique apps:** 3,519  
 **Categories:** 20  
-**Generated:** 2026-04-04T22:54:43.734304+00:00
+**Generated:** 2026-04-05T00:39:09.303535+00:00
