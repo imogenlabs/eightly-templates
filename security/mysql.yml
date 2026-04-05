@@ -18,10 +18,10 @@ services:
     networks:
       - proxy
     volumes:
-      - /mnt/cache/appdata/mysql/data:/var/lib/mysql:rw
-      - /mnt/cache/appdata/mysql/logs:/var/log/mysql:rw
-      - /mnt/cache/appdata/mysql/conf.d:/etc/mysql/conf.d:rw
-      - /mnt/cache/appdata/mysql/initdb:/docker-entrypoint-initdb.d:rw
+      - /opt/appdata/appdata/mysql/data:/var/lib/mysql:rw
+      - /opt/appdata/appdata/mysql/logs:/var/log/mysql:rw
+      - /opt/appdata/appdata/mysql/conf.d:/etc/mysql/conf.d:rw
+      - /opt/appdata/appdata/mysql/initdb:/docker-entrypoint-initdb.d:rw
     healthcheck:
       test: ["CMD", "mysqladmin", "ping", "-h", "localhost"]
       interval: 10s
