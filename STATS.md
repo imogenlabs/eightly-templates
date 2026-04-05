@@ -1,23 +1,23 @@
 # HomelabARR Templates -- Catalog Statistics
 
-Generated: 2026-04-05T00:39:09.303535+00:00
+Generated: 2026-04-05T00:42:45.059388+00:00
 
 ## Overview
 
 | Metric            | Count |
 |-------------------|-------|
-| Total templates   | 5,963 |
-| Unique apps       | 3,389 |
-| Curated templates | 2,531 |
-| Community templates | 3,432 |
+| Total templates   | 5,945 |
+| Unique apps       | 3,379 |
+| Curated templates | 2,523 |
+| Community templates | 3,422 |
 
 ## Quality Distribution
 
 | Tier   | Count | Pct    | Bar                            |
 |--------|-------|--------|--------------------------------|
-| Gold   | 4,161 |  69.8% | `#####################.........` |
+| Gold   | 4,148 |  69.8% | `#####################.........` |
 | Silver |   329 |   5.5% | `##............................` |
-| Bronze | 1,473 |  24.7% | `#######.......................` |
+| Bronze | 1,468 |  24.7% | `#######.......................` |
 
 ## Categories
 
@@ -29,18 +29,18 @@ Generated: 2026-04-05T00:39:09.303535+00:00
 | crypto | 75 | 37 | 38 | 66 | 0 | 9 |
 | downloads | 355 | 173 | 182 | 253 | 9 | 93 |
 | drivers | 12 | 6 | 6 | 8 | 0 | 4 |
-| game-servers | 496 | 246 | 250 | 334 | 116 | 46 |
+| game-servers | 494 | 245 | 249 | 334 | 116 | 44 |
 | home-automation | 296 | 146 | 150 | 173 | 10 | 113 |
 | media-management | 148 | 73 | 75 | 95 | 13 | 40 |
 | media-servers | 348 | 166 | 182 | 231 | 7 | 110 |
-| monitoring | 157 | 62 | 95 | 89 | 7 | 61 |
-| networking | 328 | 154 | 174 | 197 | 23 | 108 |
-| other | 1,284 | 554 | 730 | 957 | 13 | 314 |
-| productivity | 930 | 395 | 535 | 748 | 27 | 155 |
+| monitoring | 153 | 60 | 93 | 87 | 7 | 59 |
+| networking | 326 | 153 | 173 | 195 | 23 | 108 |
+| other | 1,278 | 551 | 727 | 951 | 13 | 314 |
+| productivity | 928 | 394 | 534 | 746 | 27 | 155 |
 | security | 229 | 99 | 130 | 144 | 25 | 60 |
 | self-hosted | 59 | 34 | 25 | 18 | 21 | 20 |
 | system | 12 | 12 | 0 | 5 | 5 | 2 |
-| tools | 433 | 0 | 433 | 253 | 16 | 164 |
+| tools | 431 | 0 | 431 | 252 | 16 | 163 |
 | transcoding | 4 | 4 | 0 | 1 | 3 | 0 |
 | virtual-desktops | 11 | 10 | 1 | 0 | 10 | 1 |
 
@@ -48,9 +48,9 @@ Generated: 2026-04-05T00:39:09.303535+00:00
 
 | Feature          | Count | Coverage |
 |------------------|-------|----------|
-| Traefik support | 4,435 | 74.4% |
-| Authelia support | 4,432 | 74.3% |
-| Health checks | 4,214 | 70.7% |
+| Traefik support | 4,422 | 74.4% |
+| Authelia support | 4,419 | 74.3% |
+| Health checks | 4,201 | 70.7% |
 | Resource limits | 9 | 0.2% |
 | Named volumes | 32 | 0.5% |
 
@@ -83,9 +83,9 @@ Generated: 2026-04-05T00:39:09.303535+00:00
 
 | Registry | Count | Share |
 |----------|-------|-------|
-| Docker Hub | 3,622 | 60.7% |
-| ghcr.io | 1,948 | 32.7% |
-| lscr.io | 360 | 6.0% |
+| Docker Hub | 3,608 | 60.7% |
+| ghcr.io | 1,944 | 32.7% |
+| lscr.io | 360 | 6.1% |
 | quay.io | 17 | 0.3% |
 | registry.gitlab.com | 14 | 0.2% |
 | gcr.io | 2 | 0.0% |
@@ -94,7 +94,7 @@ Generated: 2026-04-05T00:39:09.303535+00:00
 
 | Network | Templates | Share |
 |---------|-----------|-------|
-| proxy | 5,260 | 88.2% |
+| proxy | 5,242 | 88.2% |
 | none (default bridge) | 703 | 11.8% |
 | ${DOCKERNETWORK} | 76 | 1.3% |
 | default | 5 | 0.1% |

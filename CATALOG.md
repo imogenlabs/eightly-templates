@@ -1,7 +1,7 @@
 # HomelabARR Templates -- Full Catalog
 
-Generated: 2026-04-05T00:39:09.303535+00:00  
-Total unique apps: **3,519**  
+Generated: 2026-04-05T00:42:45.059388+00:00  
+Total unique apps: **3,509**  
 Categories: **20**
 
 ## Table of Contents
@@ -12,18 +12,18 @@ Categories: **20**
 - [crypto](#crypto) (38)
 - [downloads](#downloads) (187)
 - [drivers](#drivers) (6)
-- [game-servers](#game-servers) (250)
+- [game-servers](#game-servers) (249)
 - [home-automation](#home-automation) (150)
 - [media-management](#media-management) (86)
 - [media-servers](#media-servers) (183)
-- [monitoring](#monitoring) (98)
-- [networking](#networking) (174)
-- [other](#other) (730)
-- [productivity](#productivity) (535)
+- [monitoring](#monitoring) (96)
+- [networking](#networking) (173)
+- [other](#other) (727)
+- [productivity](#productivity) (534)
 - [security](#security) (130)
 - [self-hosted](#self-hosted) (59)
 - [system](#system) (12)
-- [tools](#tools) (433)
+- [tools](#tools) (431)
 - [transcoding](#transcoding) (4)
 - [virtual-desktops](#virtual-desktops) (11)
 
@@ -735,7 +735,7 @@ Categories: **20**
 
 ## game-servers
 
-250 apps
+249 apps
 
 | App Name | Image | Quality | Traefik | Health Check | Source |
 |----------|-------|---------|---------|--------------|--------|
@@ -920,7 +920,6 @@ Categories: **20**
 | Rcon Webadmin | `itzg/rcon` | Gold | Yes | Yes | Both |
 | Redm | `ghcr.io/ich777/redmserver` | Gold | Yes | Yes | Both |
 | Retroassembly | `arianrhodsandlot/retroassembly` | Gold | Yes | Yes | Both |
-| Retronas Inabox | `spaceinvaderone/retronas_inabox:latest` | Bronze | No | No | Both |
 | Rlcraft | `goobaroo/rlcraft:latest` | Silver | Yes | No | Both |
 | Roguelike Adventures And Dungeons 2 | `goobaroo/roguelikead2:latest` | Silver | Yes | No | Both |
 | Rtcwcoop | `ivaxor/rtcwcoop:1.0.2` | Gold | Yes | Yes | Both |
@@ -1432,7 +1431,7 @@ Categories: **20**
 
 ## monitoring
 
-98 apps
+96 apps
 
 | App Name | Image | Quality | Traefik | Health Check | Source |
 |----------|-------|---------|---------|--------------|--------|
@@ -1466,7 +1465,6 @@ Categories: **20**
 | Grafanapromtail | `grafana/promtail` | Gold | Yes | Yes | Both |
 | Hdhomerun Signal Web | `petelombardo/hdhomerun-signal-web` | Gold | Yes | Yes | Both |
 | Homarr Iframes | `ghcr.io/diogovalentte/homarr-iframes:latest` | Gold | Yes | Yes | Community |
-| Homeassistant Inabox | `spaceinvaderone/ha_inabox:latest` | Gold | Yes | Yes | Both |
 | Iso | `ghcr.io/coyenn/iso:latest` | Bronze | No | No | Community |
 | Jdownloader Discord Monitor | `kroeberd/jdownloader-docker-monitor` | Bronze | No | No | Both |
 | Karakeep Homedash | `ghcr.io/codejawn/karakeep-homedash:latest` | Gold | Yes | Yes | Community |
@@ -1530,14 +1528,13 @@ Categories: **20**
 | Unraid Simple Monitoring API | `ghcr.io/nebn/unraid-simple-monitoring-api:latest` | Bronze | No | No | Both |
 | Vnstat | `vergoh/vnstat` | Bronze | No | No | Both |
 | Weight Tracker | `yusseiin/weighttracker:latest` | Gold | Yes | Yes | Both |
-| Win98 Inabox | `spaceinvaderone/win98_inabox:latest` | Bronze | No | No | Both |
 | World Monitor | `worldmonitor:latest` | Gold | Yes | Yes | Community |
 | Xyops | `ghcr.io/pixlcore/xyops:latest` | Gold | Yes | Yes | Both |
 | Zabbix | `ghcr.io/zabbix/zabbix:latest` | Bronze | No | No | Community |
 
 ## networking
 
-174 apps
+173 apps
 
 | App Name | Image | Quality | Traefik | Health Check | Source |
 |----------|-------|---------|---------|--------------|--------|
@@ -1586,7 +1583,6 @@ Categories: **20**
 | DNS Server | `technitium/dns-server` | Gold | Yes | Yes | Both |
 | Docker Mailserver | `mailserver/docker-mailserver:latest` | Silver | Yes | No | Both |
 | Docker Socket Proxy | `lscr.io/linuxserver/socket-proxy:latest` | Bronze | No | No | Both |
-| Docker WebUI | `olprog/unraid-docker-webui` | Gold | Yes | Yes | Both |
 | Dockflare | `tecnativa/docker-socket-proxy:v0.4.1` | Gold | Yes | Yes | Community |
 | Dockpeek | `ghcr.io/dockpeek/dockpeek:latest` | Gold | Yes | Yes | Both |
 | Documenso | `ghcr.io/documenso/documenso:latest` | Gold | Yes | Yes | Both |
@@ -1718,7 +1714,7 @@ Categories: **20**
 
 ## other
 
-730 apps
+727 apps
 
 | App Name | Image | Quality | Traefik | Health Check | Source |
 |----------|-------|---------|---------|--------------|--------|
@@ -1877,7 +1873,6 @@ Categories: **20**
 | Discordsoundboard | `davefurrer/discordsoundboard` | Gold | Yes | Yes | Both |
 | Discourse | `ghcr.io/discourse/discourse:latest` | Bronze | No | No | Community |
 | Diskover | `lscr.io/linuxserver/diskover` | Gold | Yes | Yes | Both |
-| Diskspeed | `jbartlett777/diskspeed` | Gold | Yes | Yes | Both |
 | Dobby | `zggis/dobby` | Bronze | No | No | Both |
 | Docusaurus | `ghcr.io/facebook/docusaurus:latest` | Bronze | No | No | Community |
 | Docuseal | `docuseal/docuseal` | Gold | Yes | Yes | Both |
@@ -1914,7 +1909,6 @@ Categories: **20**
 | Expenseowl | `ghcr.io/tanq16/expenseowl:latest` | Bronze | No | No | Community |
 | Explainshell | `spaceinvaderone/explainshell` | Gold | Yes | Yes | Both |
 | External IP | `xavierh/external-ip` | Bronze | No | No | Both |
-| Fanbridge | `ghcr.io/robro92/fanbridge:latest` | Gold | Yes | Yes | Both |
 | Faridoon | `ghcr.io/jamesread/faridoon:latest` | Gold | Yes | Yes | Both |
 | Fass | `zerealfu/fass` | Gold | Yes | Yes | Both |
 | Fast Music Remover | `ghcr.io/omeryusufyagci/fast-music-remover:latest` | Gold | Yes | Yes | Both |
@@ -2383,7 +2377,6 @@ Categories: **20**
 | Unmove | `yusseiin/unmove:latest` | Gold | Yes | Yes | Both |
 | Unraid Duplicate File Handler | `ghcr.io/bovive/unraid-duplicate-file-handler:latest` | Gold | Yes | Yes | Both |
 | Unraid Guardian | `tecnativa/docker-socket-proxy:latest` | Gold | Yes | Yes | Community |
-| Unraid Stats | `ghcr.io/xexsolutions/unraid-stats:latest` | Gold | Yes | Yes | Both |
 | Unstructuredapi | `downloads.unstructured.io/unstructured-io/unstructured-api:latest` | Gold | Yes | Yes | Both |
 | Url To Png | `jasonraimondi/url-to-png` | Gold | Yes | Yes | Community |
 | Usertour | `postgres:15-alpine` | Gold | Yes | Yes | Community |
@@ -2455,7 +2448,7 @@ Categories: **20**
 
 ## productivity
 
-535 apps
+534 apps
 
 | App Name | Image | Quality | Traefik | Health Check | Source |
 |----------|-------|---------|---------|--------------|--------|
@@ -2841,7 +2834,6 @@ Categories: **20**
 | Postmarks | `ghcr.io/ckolderup/postmarks:latest` | Bronze | No | No | Community |
 | Powershelluniversal | `ironmansoftware/universal` | Gold | Yes | Yes | Both |
 | Poznote | `ghcr.io/timothepoznanski/poznote:5` | Gold | Yes | Yes | Community |
-| Print Blockage Stopper | `abadrdh/print-blockage-stopper` | Gold | Yes | Yes | Both |
 | Profilarr | `santiagosayshey/profilarr:latest` | Gold | Yes | Yes | Both |
 | Project Nomad | `ghcr.io/crosstalk-solutions/project-nomad:latest` | Bronze | No | No | Community |
 | Projectsend | `lscr.io/linuxserver/projectsend` | Gold | Yes | Yes | Both |
@@ -3219,7 +3211,7 @@ Categories: **20**
 
 ## tools
 
-433 apps
+431 apps
 
 | App Name | Image | Quality | Traefik | Health Check | Source |
 |----------|-------|---------|---------|--------------|--------|
@@ -3423,7 +3415,6 @@ Categories: **20**
 | Liquidctl | `avpnusr/liquidctl` | Bronze | No | No | Community |
 | Localess | `ghcr.io/lessify/localess:latest` | Bronze | No | No | Community |
 | Loops | `mysql:9` | Gold | Yes | Yes | Community |
-| Macinabox | `spaceinvaderone/macinabox:latest` | Bronze | No | No | Community |
 | Macos | `dockurr/macos:latest` | Gold | Yes | Yes | Community |
 | Mailhog | `tiredofit/mailhog:latest` | Gold | Yes | Yes | Community |
 | Mainsail | `ghcr.io/mainsail-crew/mainsail` | Gold | Yes | Yes | Community |
@@ -3629,7 +3620,6 @@ Categories: **20**
 | Viewtube | `mauriceo/viewtube` | Gold | Yes | Yes | Community |
 | Vito | `vito/app` | Bronze | No | No | Community |
 | Vlc | `jlesage/vlc` | Gold | Yes | Yes | Community |
-| Vm Custom Icons | `spaceinvaderone/vm_custom_icons` | Gold | Yes | Yes | Community |
 | Vscode | `lscr.io/linuxserver/vscode` | Gold | Yes | Yes | Community |
 | Wagmios | `itzmizzle/wagmi:frontend-latest` | Gold | Yes | Yes | Community |
 | Wapy Dev | `postgres:17.5` | Gold | Yes | Yes | Community |
@@ -3688,6 +3678,6 @@ Categories: **20**
 
 ---
 
-**Total unique apps:** 3,519  
+**Total unique apps:** 3,509  
 **Categories:** 20  
-**Generated:** 2026-04-05T00:39:09.303535+00:00
+**Generated:** 2026-04-05T00:42:45.059388+00:00
