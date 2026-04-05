@@ -1,0 +1,39 @@
+name: Rebuild Index
+
+on:
+  push:
+    branches: [main]
+    paths: ["**/*.yml"]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  rebuild:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - run: pip install pyyaml
+
+      - run: python3 scripts/build-index.py
+
+      - run: python3 scripts/build-stats.py
+
+      - run: python3 scripts/build-catalog.py
+
+      - run: python3 scripts/build-readme.py
+
+      - name: Commit changes
+        run: |
+          git diff --quiet index.json STATS.md CATALOG.md README.md && exit 0
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add index.json STATS.md CATALOG.md README.md
+          git commit -m "chore: rebuild index and stats [skip ci]"
+          git push
