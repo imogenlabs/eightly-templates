@@ -1,14 +1,14 @@
 # HomelabARR Templates -- Full Catalog
 
-Generated: 2026-04-05T00:42:45.059388+00:00  
-Total unique apps: **3,509**  
+Generated: 2026-04-05T01:02:10.448014+00:00  
+Total unique apps: **3,502**  
 Categories: **20**
 
 ## Table of Contents
 
 - [ai](#ai) (127)
 - [backup](#backup) (138)
-- [cloud](#cloud) (168)
+- [cloud](#cloud) (161)
 - [crypto](#crypto) (38)
 - [downloads](#downloads) (187)
 - [drivers](#drivers) (6)
@@ -308,7 +308,7 @@ Categories: **20**
 
 ## cloud
 
-168 apps
+161 apps
 
 | App Name | Image | Quality | Traefik | Health Check | Source |
 |----------|-------|---------|---------|--------------|--------|
@@ -345,7 +345,6 @@ Categories: **20**
 | Drivebase | `pgvector/pgvector:pg17` | Gold | Yes | Yes | Community |
 | Dropbox | `roninkenji/dropbox-docker` | Gold | Yes | Yes | Both |
 | Dropbox By Otherguy | `otherguy/dropbox` | Bronze | No | No | Both |
-| Droppy | `silverwind/droppy` | Gold | Yes | Yes | Both |
 | Ecodms | `ecodms/allinone-18.09` | Gold | Yes | Yes | Both |
 | Elasticsearch | `d8sychain/elasticsearch` | Gold | Yes | Yes | Both |
 | Element Web | `vectorim/element-web:latest` | Gold | Yes | Yes | Both |
@@ -355,7 +354,6 @@ Categories: **20**
 | Filebrowser Pnp | `filebrowser/filebrowser` | Gold | Yes | Yes | Both |
 | Filebrowserquantum | `gtstef/filebrowser:stable` | Gold | Yes | Yes | Both |
 | Filestash | `machines/filestash:latest` | Gold | Yes | Yes | Both |
-| Firefoxsyncserver | `mozilla/syncserver:latest` | Gold | Yes | Yes | Both |
 | Fitbit Health Dashboard | `thisisarpanghosh/fitbit-fetch-data:latest` | Gold | Yes | Yes | Community |
 | Fivefilters Full Text Rss | `heussd/fivefilters-full-text-rss` | Gold | Yes | Yes | Both |
 | Garage | `ghcr.io/deuxfleurs-org/garage:latest` | Bronze | No | No | Community |
@@ -366,7 +364,6 @@ Categories: **20**
 | Gogs | `gogs/gogs` | Bronze | No | No | Both |
 | Gollum | `gollumwiki/gollum:master` | Gold | Yes | Yes | Both |
 | Gossa | `pldubouilh/gossa:latest` | Gold | Yes | Yes | Both |
-| Hastebin | `flippinturt/hastebin` | Gold | Yes | Yes | Both |
 | Hearchco Agent | `ghcr.io/hearchco/agent:latest` | Gold | Yes | Yes | Both |
 | Hearchco Frontend | `ghcr.io/hearchco/frontend:latest` | Gold | Yes | Yes | Both |
 | Huly Account | `hardcoreeng/account:latest` | Gold | Yes | Yes | Both |
@@ -392,7 +389,6 @@ Categories: **20**
 | Localsend | `ghcr.io/localsend/localsend:latest` | Bronze | No | No | Community |
 | Localstack | `localstack/localstack:latest` | Gold | Yes | Yes | Both |
 | Localstack Pro | `localstack/localstack-pro:latest` | Gold | Yes | Yes | Both |
-| Localtunnel | `defunctzombie/localtunnel-server:latest` | Gold | Yes | Yes | Both |
 | Lufin | `ghcr.io/vityaschel/lufin:latest` | Bronze | No | No | Community |
 | Mail2slack | `stefanknaak/mail2slack:latest` | Bronze | No | No | Both |
 | Mailrise | `yoryan/mailrise` | Gold | Yes | Yes | Both |
@@ -430,7 +426,6 @@ Categories: **20**
 | Oxicloud | `postgres:18.2-alpine3.23` | Gold | Yes | Yes | Community |
 | Pigallery2 | `bpatrik/pigallery2` | Gold | Yes | Yes | Both |
 | Pingvin Share | `stonith404/pingvin-share` | Gold | Yes | Yes | Both |
-| Pinry | `getpinry/pinry` | Gold | Yes | Yes | Both |
 | Plikshare | `ghcr.io/damian-krychowski/plikshare:latest` | Bronze | No | No | Community |
 | Poste | `analogic/poste.io` | Silver | Yes | No | Both |
 | Postfix Relay | `mwader/postfix-relay:latest` | Silver | Yes | No | Both |
@@ -457,7 +452,6 @@ Categories: **20**
 | Snapdrop | `node:lts-alpine` | Gold | Yes | Yes | Community |
 | Speedtestforinfluxdb | `barrycarey/speedtest-for-influxdb-and-grafana` | Silver | No | Yes | Both |
 | Storagenode V3 | `storjlabs/storagenode:latest` | Gold | Yes | Yes | Both |
-| Storjmonitor | `zugz/r8mystorj:latest` | Bronze | No | No | Both |
 | Sunshine | `lizardbyte/sunshine:latest-debian-bookworm` | Bronze | No | No | Both |
 | Sup3rs3cretmes5age | `ghcr.io/algolia/sup3rs3cretmes5age:latest` | Bronze | No | No | Community |
 | Superstreamer API | `superstreamerapp/api:latest` | Gold | Yes | Yes | Both |
@@ -469,7 +463,6 @@ Categories: **20**
 | Tileserver Gl | `maptiler/tileserver-gl` | Gold | Yes | Yes | Both |
 | Transfer Zip | `mongo:8.0-noble` | Bronze | No | No | Community |
 | Uncloud | `ghcr.io/psviderski/uncloud:latest` | Bronze | No | No | Community |
-| Unraid Cloudflared Tunnel | `figro/unraid-cloudflared-tunnel` | Gold | Yes | Yes | Both |
 | Uptime Kuma API | `medaziz11/uptimekuma_restapi` | Gold | Yes | Yes | Both |
 | Vector | `timberio/vector:latest-alpine` | Bronze | No | No | Both |
 | Versitygw | `ghcr.io/versity/versitygw:latest` | Bronze | No | No | Community |
@@ -3678,6 +3671,6 @@ Categories: **20**
 
 ---
 
-**Total unique apps:** 3,509  
+**Total unique apps:** 3,502  
 **Categories:** 20  
-**Generated:** 2026-04-05T00:42:45.059388+00:00
+**Generated:** 2026-04-05T01:02:10.448014+00:00
