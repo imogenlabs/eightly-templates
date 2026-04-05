@@ -56,9 +56,9 @@ services:
     networks:
       - proxy
     volumes:
-      - /mnt/makerworks/storage:/app/storage:rw
-      - /mnt/makerworks/backups:/app/backups:rw
-      - /mnt/makerworks/imports:/app/imports:rw
+      - /opt/appdata/makerworks/storage:/app/storage:rw
+      - /opt/appdata/makerworks/backups:/app/backups:rw
+      - /opt/appdata/makerworks/imports:/app/imports:rw
     healthcheck:
       test: ["CMD-SHELL", "wget --no-verbose --tries=1 --spider http://localhost:3000/ || exit 1"]
       interval: 30s

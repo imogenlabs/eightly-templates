@@ -18,7 +18,7 @@ services:
       - proxy
     volumes:
       - /opt/appdata/photoview:/app/cache:rw
-      - /mnt/photos/:/photos:ro
+      - /opt/photos/:/photos:ro
     healthcheck:
       test: ["CMD-SHELL", "wget --no-verbose --tries=1 --spider http://localhost:80/ || exit 1"]
       interval: 30s

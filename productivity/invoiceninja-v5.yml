@@ -11,12 +11,12 @@ services:
       - TZ=${TZ:-UTC}
       - APP_ENV=production
       - APP_DEBUG=0
-      - DB_HOST=unraidIP
+      - DB_HOST=${HOST_IP:-localhost}
       - DB_PORT=3306
       - DB_DATABASE=ninjav5
       - DB_USERNAME=ninjav5
       - DB_PASSWORD=ninja
-      - APP_URL=https://unraidIP:port
+      - APP_URL=https://${HOST_IP:-localhost}:port
       - SNAPPDF_EXECUTABLE_PATH=/usr/bin/chromium-browser
       - PHANTOMJS_PDF_GENERATION=false
       - QUEUE_CONNECTION=database

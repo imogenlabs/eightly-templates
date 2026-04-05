@@ -9,7 +9,7 @@ services:
       - PGID=${PGID:-1000}
       - PUID=${PUID:-1000}
       - TZ=${TZ:-UTC}
-      - BASE_PATH=/mnt/user
+      - BASE_PATH=/opt/data
       - UMASK=022
       - DEBUG=false
       - CORS_ORIGINS=["http://localhost","http://localhost:8080","http://localhost:3000","http://localhost:8764"]
@@ -22,7 +22,7 @@ services:
     networks:
       - proxy
     volumes:
-      - /mnt/user:/mnt/user:rw
+      - /opt/data:/opt/data:rw
     healthcheck:
       test: ["CMD-SHELL", "wget --no-verbose --tries=1 --spider http://localhost:8000/ || exit 1"]
       interval: 30s

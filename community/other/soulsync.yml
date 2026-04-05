@@ -19,8 +19,8 @@ services:
       - /opt/appdata/soulsync/config:/app/config:rw
       - /opt/appdata/soulsync/logs:/app/logs:rw
       - /opt/appdata/soulsync/data:/app/data:rw
-      - /mnt/downloads/:/app/downloads:rw
-      - /mnt/library/:/app/Transfer:rw
+      - /opt/downloads/:/app/downloads:rw
+      - /opt/library/:/app/Transfer:rw
     healthcheck:
       test: ["CMD-SHELL", "wget --no-verbose --tries=1 --spider http://localhost:8008/ || exit 1"]
       interval: 30s

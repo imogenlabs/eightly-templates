@@ -25,9 +25,9 @@ services:
       - LOGROTATE_SETTINGS=compress\n  copytruncate\n  daily\n  dateext\n  dateformat .%Y-%m-%d.%H:%M:%S\n  missingok\n  notifempty\n  rotate 30
     network_mode: host
     volumes:
-      - /mnt/backups/domains:/backups:rw
+      - /opt/backups/domains:/backups:rw
       - /opt/appdata/vm-babysitter/hostname.key:/private/hostname.key:ro
-      - /mnt/domains:/opt/domains:rw
+      - /opt/domains:/opt/domains:rw
       - /opt/appdata/vm-babysitter/logs:/logs:rw
       - /var/tmp:/var/tmp:rw
       - /run/libvirt:/run/libvirt:rw

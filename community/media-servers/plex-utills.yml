@@ -14,9 +14,9 @@ services:
     networks:
       - proxy
     volumes:
-      - /mnt/plex-media:/films:ro
+      - /opt/plex-media:/films:ro
       - /opt/appdata/plex-utills:/config:rw
-      - /mnt/appdata/plex-utills/logs:/logs:rw
+      - /opt/appdata/plex-utills/logs:/logs:rw
     healthcheck:
       test: ["CMD-SHELL", "curl -f http://localhost:80/identity || exit 1"]
       interval: 30s

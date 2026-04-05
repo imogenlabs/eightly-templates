@@ -25,7 +25,7 @@ services:
       - proxy
     volumes:
       - /opt/appdata/bookbounty:/bookbounty/config:rw
-      - /mnt/bookbounty:/bookbounty/downloads:rw
+      - /opt/bookbounty:/bookbounty/downloads:rw
       - /opt/appdata/bookbounty/etc/localtime:/etc/localtime:ro
     healthcheck:
       test: ["CMD-SHELL", "wget --no-verbose --tries=1 --spider http://localhost:5000/ || exit 1"]

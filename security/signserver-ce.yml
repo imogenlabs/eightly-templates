@@ -25,7 +25,7 @@ services:
       - ADMINWEB_ACCESS=1
       - OBSERVABLE_BIND=127.0.0.1
       - TLS_SETUP_ENABLED=1
-      - DATABASE_JDBC_URL=jdbc:h2:/mnt/persistent/signserverdb
+      - DATABASE_JDBC_URL=jdbc:h2:/opt/persistent/signserverdb
       - DATABASE_USER=signserver
       - DATABASE_PASSWORD=signserver
       - APPSRV_HOME=/opt/keyfactor/appserver
@@ -38,7 +38,7 @@ services:
     networks:
       - proxy
     volumes:
-      - /opt/appdata/signserver-ce/mnt/persistent:/mnt/persistent:rw
+      - /opt/appdata/signserver-ce/opt/persistent:/opt/persistent:rw
     healthcheck:
       test: ["CMD-SHELL", "wget --no-verbose --tries=1 --spider http://localhost:8009/ || exit 1"]
       interval: 30s

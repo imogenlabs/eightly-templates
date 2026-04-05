@@ -15,8 +15,8 @@ services:
       - proxy
     volumes:
       - /opt/appdata/compressarr/config:/config:rw
-      - /mnt/Media:/media:rw
-      - /mnt/Media/Compressarr:/output:rw
+      - /opt/Media:/media:rw
+      - /opt/media/Compressarr:/output:rw
     healthcheck:
       test: ["CMD-SHELL", "wget --no-verbose --tries=1 --spider http://localhost:80/ || exit 1"]
       interval: 30s

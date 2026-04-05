@@ -26,11 +26,11 @@ services:
       - /opt/appdata/dmb-fastapi/log:/log:rw
       - /opt/appdata/dmb-fastapi/zurg/RD:/zurg/RD:rw
       - /opt/appdata/dmb-fastapi/riven/data:/riven/backend/data:rw
-      - /mnt/DMB/dmb-fastapi/zurg/mnt:/data:rw,shared
-      - /mnt/DMB/dmb-fastapi/riven/mnt:/mnt:rw
+      - /opt/DMB/dmb-fastapi/zurg/mnt:/data:rw,shared
+      - /opt/DMB/dmb-fastapi/riven/mnt:/mnt:rw
       - /opt/appdata/dmb-fastapi/postgres/data:/postgres_data:rw
       - /opt/appdata/dmb-fastapi/pgadmin/data:/pgadmin/data:rw
-      - /mnt/DMB/zilean/data:/zilean/app/data:rw
+      - /opt/DMB/zilean/data:/zilean/app/data:rw
     healthcheck:
       test: ["CMD-SHELL", "wget --no-verbose --tries=1 --spider http://localhost:3000/ || exit 1"]
       interval: 30s
