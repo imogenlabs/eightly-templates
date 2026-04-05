@@ -1,15 +1,15 @@
 # HomelabARR Templates -- Full Catalog
 
-Generated: 2026-04-05T01:02:10.448014+00:00  
-Total unique apps: **3,502**  
+Generated: 2026-04-05T01:17:56.131605+00:00  
+Total unique apps: **3,498**  
 Categories: **20**
 
 ## Table of Contents
 
 - [ai](#ai) (127)
-- [backup](#backup) (138)
+- [backup](#backup) (136)
 - [cloud](#cloud) (161)
-- [crypto](#crypto) (38)
+- [crypto](#crypto) (36)
 - [downloads](#downloads) (187)
 - [drivers](#drivers) (6)
 - [game-servers](#game-servers) (249)
@@ -163,7 +163,7 @@ Categories: **20**
 
 ## backup
 
-138 apps
+136 apps
 
 | App Name | Image | Quality | Traefik | Health Check | Source |
 |----------|-------|---------|---------|--------------|--------|
@@ -225,7 +225,6 @@ Categories: **20**
 | Gitlab Ce | `gitlab/gitlab-ce` | Gold | Yes | Yes | Both |
 | Google Cloud Storage Backup | `vinid223/gcloud-storage-backup` | Bronze | No | No | Both |
 | Grive2 | `agusalex/grive2` | Bronze | No | No | Both |
-| Gsdock | `shrmn/gsdock` | Bronze | No | No | Both |
 | Habitsync | `ghcr.io/jofoerster/habitsync:latest` | Gold | Yes | Yes | Community |
 | Hoodik | `hudik/hoodik:latest` | Gold | Yes | Yes | Both |
 | Httrack | `ghcr.io/corneliousjd/httrack` | Gold | Yes | Yes | Both |
@@ -295,7 +294,6 @@ Categories: **20**
 | Unifi Protect Backup | `ghcr.io/ep1cman/unifi-protect-backup:latest` | Bronze | No | No | Both |
 | Unimus | `croc/unimus` | Gold | Yes | Yes | Both |
 | Unmined Gui | `ghcr.io/ich777/unmined` | Gold | Yes | Yes | Both |
-| Unraidconfigguardian | `stephondoestech/unraid-config-guardian:latest` | Gold | Yes | Yes | Both |
 | Urbackup | `uroni/urbackup-server` | Bronze | No | No | Both |
 | Vhs Server | `ghcr.io/charmbracelet/vhs:latest` | Gold | Yes | Yes | Both |
 | Victoria Metrics | `victoriametrics/victoria-metrics:v1.118.0` | Gold | Yes | Yes | Both |
@@ -476,7 +474,7 @@ Categories: **20**
 
 ## crypto
 
-38 apps
+36 apps
 
 | App Name | Image | Quality | Traefik | Health Check | Source |
 |----------|-------|---------|---------|--------------|--------|
@@ -496,7 +494,6 @@ Categories: **20**
 | Graph Node | `graphprotocol/graph-node` | Gold | Yes | Yes | Both |
 | Gridcoinwalletgui | `sublivion/gridcoinwalletgui:latest` | Gold | Yes | Yes | Both |
 | Groestlcoind | `groestlcoin/unraid-docker-groestlcoind` | Gold | Yes | Yes | Both |
-| Idle Miner Dashboard | `electricbrainuk/idleminerdashboard` | Bronze | No | No | Both |
 | Lido Csm Dashboard | `0xdespot/lido-csm-dashboard:latest` | Gold | Yes | Yes | Both |
 | Machinaris | `ghcr.io/guydavis/machinaris` | Bronze | No | No | Both |
 | Machinaris Chia Harvester | `ghcr.io/guydavis/machinaris` | Gold | Yes | Yes | Both |
@@ -507,7 +504,6 @@ Categories: **20**
 | Nethermind Ethereum | `nethermind/nethermind` | Gold | Yes | Yes | Both |
 | Nmcontroller Web | `fgrfn/nmcontroller_web` | Gold | Yes | Yes | Both |
 | Open Ethereum | `openethereum/openethereum` | Gold | Yes | Yes | Both |
-| Phoenixminer | `lnxd/phoenixminer` | Gold | Yes | Yes | Both |
 | Prysm Beacon Ethereum | `prysmaticlabs/prysm-beacon-chain` | Gold | Yes | Yes | Both |
 | Public Pool | `animai/public-pool` | Gold | Yes | Yes | Both |
 | Rotki | `rotki/rotki` | Gold | Yes | Yes | Both |
@@ -3671,6 +3667,6 @@ Categories: **20**
 
 ---
 
-**Total unique apps:** 3,502  
+**Total unique apps:** 3,498  
 **Categories:** 20  
-**Generated:** 2026-04-05T01:02:10.448014+00:00
+**Generated:** 2026-04-05T01:17:56.131605+00:00

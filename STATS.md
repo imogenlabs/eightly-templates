@@ -1,32 +1,32 @@
 # HomelabARR Templates -- Catalog Statistics
 
-Generated: 2026-04-05T01:02:10.448014+00:00
+Generated: 2026-04-05T01:17:56.131605+00:00
 
 ## Overview
 
 | Metric            | Count |
 |-------------------|-------|
-| Total templates   | 5,931 |
-| Unique apps       | 3,372 |
-| Curated templates | 2,516 |
-| Community templates | 3,415 |
+| Total templates   | 5,923 |
+| Unique apps       | 3,368 |
+| Curated templates | 2,512 |
+| Community templates | 3,411 |
 
 ## Quality Distribution
 
 | Tier   | Count | Pct    | Bar                            |
 |--------|-------|--------|--------------------------------|
-| Gold   | 4,136 |  69.7% | `#####################.........` |
-| Silver |   329 |   5.5% | `##............................` |
-| Bronze | 1,466 |  24.7% | `#######.......................` |
+| Gold   | 4,132 |  69.8% | `#####################.........` |
+| Silver |   329 |   5.6% | `##............................` |
+| Bronze | 1,462 |  24.7% | `#######.......................` |
 
 ## Categories
 
 | Category | Total | Curated | Community | Gold | Silver | Bronze |
 |----------|-------|---------|-----------|------|--------|--------|
 | ai | 229 | 109 | 120 | 198 | 0 | 31 |
-| backup | 257 | 119 | 138 | 175 | 14 | 68 |
+| backup | 253 | 117 | 136 | 173 | 14 | 66 |
 | cloud | 286 | 125 | 161 | 204 | 10 | 72 |
-| crypto | 75 | 37 | 38 | 66 | 0 | 9 |
+| crypto | 71 | 35 | 36 | 64 | 0 | 7 |
 | downloads | 355 | 173 | 182 | 253 | 9 | 93 |
 | drivers | 12 | 6 | 6 | 8 | 0 | 4 |
 | game-servers | 494 | 245 | 249 | 334 | 116 | 44 |
@@ -48,9 +48,9 @@ Generated: 2026-04-05T01:02:10.448014+00:00
 
 | Feature          | Count | Coverage |
 |------------------|-------|----------|
-| Traefik support | 4,410 | 74.4% |
-| Authelia support | 4,407 | 74.3% |
-| Health checks | 4,189 | 70.6% |
+| Traefik support | 4,406 | 74.4% |
+| Authelia support | 4,403 | 74.3% |
+| Health checks | 4,185 | 70.7% |
 | Resource limits | 9 | 0.2% |
 | Named volumes | 32 | 0.5% |
 
@@ -83,7 +83,7 @@ Generated: 2026-04-05T01:02:10.448014+00:00
 
 | Registry | Count | Share |
 |----------|-------|-------|
-| Docker Hub | 3,594 | 60.6% |
+| Docker Hub | 3,586 | 60.5% |
 | ghcr.io | 1,944 | 32.8% |
 | lscr.io | 360 | 6.1% |
 | quay.io | 17 | 0.3% |
@@ -94,7 +94,7 @@ Generated: 2026-04-05T01:02:10.448014+00:00
 
 | Network | Templates | Share |
 |---------|-----------|-------|
-| proxy | 5,228 | 88.1% |
-| none (default bridge) | 703 | 11.9% |
+| proxy | 5,222 | 88.2% |
+| none (default bridge) | 701 | 11.8% |
 | ${DOCKERNETWORK} | 76 | 1.3% |
 | default | 5 | 0.1% |
