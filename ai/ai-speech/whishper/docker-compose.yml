@@ -21,8 +21,8 @@ services:
     networks:
       - proxy
     volumes:
-      - /opt/appdata/whishper/uploads:/app/uploads:rw
-      - /opt/appdata/whishper/logs:/var/log/whishper:rw
+      - ${APPFOLDER}/whishper/uploads:/app/uploads:rw
+      - ${APPFOLDER}/whishper/logs:/var/log/whishper:rw
     healthcheck:
       test: ["CMD-SHELL", "wget --no-verbose --tries=1 --spider http://localhost:8082/ || exit 1"]
       interval: 30s

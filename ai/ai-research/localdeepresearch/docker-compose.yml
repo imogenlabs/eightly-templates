@@ -19,11 +19,11 @@ services:
     networks:
       - proxy
     volumes:
-      - /opt/appdata/local-deep-research/data:/data:rw
-      - /opt/appdata/local-deep-research/scripts:/scripts:rw
-      - /opt/appdata/localdeepresearch/local_collections/personal_notes:/local_collections/personal_notes:ro
-      - /opt/appdata/localdeepresearch/local_collections/project_docs:/local_collections/project_docs:ro
-      - /opt/appdata/localdeepresearch/local_collections/research_papers:/local_collections/research_papers:ro
+      - ${APPFOLDER}/local-deep-research/data:/data:rw
+      - ${APPFOLDER}/local-deep-research/scripts:/scripts:rw
+      - ${APPFOLDER}/localdeepresearch/local_collections/personal_notes:/local_collections/personal_notes:ro
+      - ${APPFOLDER}/localdeepresearch/local_collections/project_docs:/local_collections/project_docs:ro
+      - ${APPFOLDER}/localdeepresearch/local_collections/research_papers:/local_collections/research_papers:ro
     healthcheck:
       test: ["CMD-SHELL", "wget --no-verbose --tries=1 --spider http://localhost:5000/ || exit 1"]
       interval: 30s
