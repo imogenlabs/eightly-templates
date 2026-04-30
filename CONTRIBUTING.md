@@ -1,6 +1,6 @@
 # Contributing a Community App Template
 
-Want your Docker app in the HomelabARR Community App Store? Submit a pull request.
+Want your Docker app in the Eight.ly App Store? Submit a pull request.
 
 ## What You Need
 
@@ -73,7 +73,7 @@ networks:
 - **Ports** use the format `"hostPort:containerPort/protocol"`
 - **Volumes** use `/opt/appdata/<app-name>/` as the host base path
 - **Always include** `PUID`, `PGID`, and `TZ` in environment
-- **Always include** the `proxy` network (HomelabARR uses it for routing)
+- **Always include** the `proxy` network (Eight.ly uses it for routing)
 - **No hardcoded secrets** — use environment variables for passwords, API keys, etc.
 
 ### 4. Add your app to community-apps.json
@@ -106,7 +106,7 @@ If that prints valid YAML with no errors, you're good.
 
 Title: `Add <app-name> to community/<category>`
 
-We'll review and merge. Once merged, your app appears in every HomelabARR CE dashboard on the next refresh.
+We'll review and merge. Once merged, your app appears in every Eight.ly CE dashboard on the next refresh.
 
 ## Updating an Existing App
 
