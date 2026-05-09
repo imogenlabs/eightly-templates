@@ -5,14 +5,14 @@
 </p>
 
 <p align="center">
-  <img src="https://img.shields.io/badge/apps-3%2C369-blue?style=flat-square" alt="Apps" />
+  <img src="https://img.shields.io/badge/apps-3%2C400%2B-blue?style=flat-square" alt="Apps" />
   <img src="https://img.shields.io/badge/groups-14-green?style=flat-square" alt="Groups" />
   <img src="https://img.shields.io/badge/subcategories-120-orange?style=flat-square" alt="Subcategories" />
 </p>
 
 Curated Docker Compose templates for the Eight.ly platform.
 
-**3,369 apps** across 14 groups and 120 subcategories, each with a `docker-compose.yml` and `metadata.json`.
+**3,400+ apps** across 14 groups and 120 subcategories, each with a `docker-compose.yml` and `metadata.json`.
 
 ## Structure
 
