@@ -115,4 +115,4 @@ Same process — edit the YAML, update the `community-apps.json` entry if needed
 ## Questions?
 
 - [Discord](https://discord.gg/Pc7mXX786x)
-- [GitHub Issues](https://github.com/smashingtags/homelabarr-templates/issues)
+- [GitHub Issues](https://github.com/imogenlabs/homelabarr-templates/issues)

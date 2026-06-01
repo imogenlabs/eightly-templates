@@ -12,7 +12,7 @@
 If you discover a security issue in a template (e.g., exposed credentials, insecure defaults, privilege escalation), please report it privately:
 
 1. **Do not open a public issue.**
-2. Email **security@homelabarr.com** or use [GitHub Security Advisories](https://github.com/smashingtags/homelabarr-templates/security/advisories/new).
+2. Email **security@homelabarr.com** or use [GitHub Security Advisories](https://github.com/imogenlabs/homelabarr-templates/security/advisories/new).
 3. Include the template file path, a description of the issue, and steps to reproduce if applicable.
 
 We aim to acknowledge reports within 48 hours and publish a fix within 7 days.
@@ -31,7 +31,7 @@ This repository contains Docker Compose YAML templates. Security concerns includ
 ## Out of Scope
 
 - Vulnerabilities in upstream Docker images themselves — report those to the image maintainer
-- The HomelabARR CE application — report those at [homelabarr-ce](https://github.com/smashingtags/homelabarr-ce/security)
+- The HomelabARR CE application — report those at [homelabarr-ce](https://github.com/imogenlabs/homelabarr-ce/security)
 
 ## Template Security Standards
 
