@@ -5,14 +5,14 @@
 </p>
 
 <p align="center">
-  <img src="https://img.shields.io/badge/apps-3%2C400%2B-blue?style=flat-square" alt="Apps" />
+  <img src="https://img.shields.io/badge/apps-3%2C368-blue?style=flat-square" alt="Apps" />
   <img src="https://img.shields.io/badge/groups-14-green?style=flat-square" alt="Groups" />
-  <img src="https://img.shields.io/badge/subcategories-120-orange?style=flat-square" alt="Subcategories" />
+  <img src="https://img.shields.io/badge/subcategories-115-orange?style=flat-square" alt="Subcategories" />
 </p>
 
 Curated Docker Compose templates for the Eight.ly platform.
 
-**3,400+ apps** across 14 groups and 120 subcategories, each with a `docker-compose.yml` and `metadata.json`.
+**3,368 apps** across 14 groups and 115 subcategories, each with a `docker-compose.yml` and `metadata.json`.
 
 ## Structure
 
@@ -29,8 +29,8 @@ templates/
 
 | Group | Apps | Subcategories |
 |-------|------|---------------|
-| AI & Machine Learning | 99 | LLMs, Image Gen, Speech, Vision, Research, Tools |
-| Media | 284 | Music, Photos, Books, Podcasts, Comics, Companions, Arr Tools |
+| AI & Machine Learning | 116 | LLMs, Image Gen, Speech, Vision, Research, Tools |
+| Media | 374 | Music, Photos, Books, Podcasts, Comics, Companions, Arr Tools |
 | Video & TV | 175 | Streaming, PVR, Transcoding, Subtitles, Requests |
 | Downloaders | 129 | Torrent, Usenet, Indexers, Download Managers |
 | Network & Web | 410 | Web Servers, DNS, VPN, Messaging, File Transfer |
@@ -39,7 +39,7 @@ templates/
 | Security & Identity | 108 | Auth/SSO, Passwords, Firewall, Scanning, Certs, VPN |
 | Home Automation | 116 | Hubs, MQTT, Cameras, Energy, Voice, Sensors |
 | Productivity | 527 | Office, Notes, Tasks, Email, Finance, Communication, Automation |
-| Tools & System | 649 | System Admin, Databases, Dev Tools, Dashboards, Search |
+| Tools & System | 650 | System Admin, Databases, Dev Tools, Dashboards, Search |
 | Game Servers | 270 | Minecraft, Survival, FPS, Strategy, Emulation, Management |
 | Crypto & Blockchain | 39 | Mining, Nodes, Wallets, Trading |
 | Other | 281 | Recipes, Inventory, 3D Printing, Maps, Health, Analytics |
