@@ -1,17 +1,22 @@
 version: "3"
 services:
   ztnet:
-    image: postgres:15.2-alpine
+    image: sinamics/ztnet:0.8.3
     container_name: ztnet
     restart: unless-stopped
     ports:
-      - 9993:9993
       - 3000:3000
-      - 1:3000
     environment:
       - PUID=${PUID:-1000}
       - PGID=${PGID:-1000}
       - TZ=${TZ}
+      - POSTGRES_HOST=${POSTGRES_HOST:-postgres}
+      - POSTGRES_PORT=${POSTGRES_PORT:-5432}
+      - POSTGRES_PASSWORD=${POSTGRES_PASSWORD:-postgres}
+      - POSTGRES_DB=${POSTGRES_DB:-ztnet}
+      - NEXTAUTH_URL=${NEXTAUTH_URL:-http://localhost:3000}
+      - NEXTAUTH_URL_INTERNAL=${NEXTAUTH_URL_INTERNAL:-http://ztnet:3000}
+      - NEXTAUTH_SECRET=${NEXTAUTH_SECRET:-changeme-generate-a-long-random-string}
     volumes:
       - ${APPFOLDER}/ztnet:/config
     networks:
@@ -31,7 +36,7 @@ services:
       - "traefik.http.routers.ztnet-rtr.tls.certresolver=dns-cloudflare"
       - "traefik.http.routers.ztnet-rtr.middlewares=chain-authelia@file"
       - "traefik.http.routers.ztnet-rtr.service=ztnet-svc"
-      - "traefik.http.services.ztnet-svc.loadbalancer.server.port=9993"
+      - "traefik.http.services.ztnet-svc.loadbalancer.server.port=3000"
 networks:
   proxy:
     driver: bridge

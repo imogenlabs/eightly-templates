@@ -1,16 +1,20 @@
 version: "3"
 services:
   wapy-dev:
-    image: postgres:17.5
+    image: ghcr.io/meceware/wapy.dev:2.2.0
     container_name: wapy-dev
     restart: unless-stopped
     ports:
-      - 5432:5432
       - 3000:3000
     environment:
       - PUID=${PUID:-1000}
       - PGID=${PGID:-1000}
       - TZ=${TZ}
+      - SITE_URL=${SITE_URL:-http://localhost:3000}
+      - DATABASE_URL=${DATABASE_URL:-postgresql://wapy:wapy@wapy-dev-db:5432/wapy}
+      - AUTH_SECRET=${AUTH_SECRET:-changeme_generate_a_long_random_secret}
+      - EMAIL_FROM=${EMAIL_FROM:-noreply@example.com}
+      - EMAIL_CONTACT_EMAIL=${EMAIL_CONTACT_EMAIL:-admin@example.com}
     volumes:
       - ${APPFOLDER}/wapy-dev:/config
     networks:
@@ -30,7 +34,7 @@ services:
       - "traefik.http.routers.wapy-dev-rtr.tls.certresolver=dns-cloudflare"
       - "traefik.http.routers.wapy-dev-rtr.middlewares=chain-authelia@file"
       - "traefik.http.routers.wapy-dev-rtr.service=wapy-dev-svc"
-      - "traefik.http.services.wapy-dev-svc.loadbalancer.server.port=5432"
+      - "traefik.http.services.wapy-dev-svc.loadbalancer.server.port=3000"
 networks:
   proxy:
     driver: bridge

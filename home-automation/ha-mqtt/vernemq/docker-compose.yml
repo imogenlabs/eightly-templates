@@ -1,17 +1,18 @@
 version: "3"
 services:
   vernemq:
-    image: postgres
+    image: vernemq/vernemq:2.1.2
     container_name: vernemq
     restart: unless-stopped
     ports:
-      - 5432:5432
-      - 3306:3306
-      - 11211:11211
+      - 8888:8888
     environment:
       - PUID=${PUID:-1000}
       - PGID=${PGID:-1000}
       - TZ=${TZ}
+      - DOCKER_VERNEMQ_ACCEPT_EULA=${DOCKER_VERNEMQ_ACCEPT_EULA:-yes}
+      - DOCKER_VERNEMQ_ALLOW_ANONYMOUS=${DOCKER_VERNEMQ_ALLOW_ANONYMOUS:-on}
+      - DOCKER_VERNEMQ_LISTENER__HTTP__DEFAULT=${DOCKER_VERNEMQ_HTTP_LISTENER:-0.0.0.0:8888}
     volumes:
       - ${APPFOLDER}/vernemq:/config
     networks:
@@ -31,7 +32,7 @@ services:
       - "traefik.http.routers.vernemq-rtr.tls.certresolver=dns-cloudflare"
       - "traefik.http.routers.vernemq-rtr.middlewares=chain-authelia@file"
       - "traefik.http.routers.vernemq-rtr.service=vernemq-svc"
-      - "traefik.http.services.vernemq-svc.loadbalancer.server.port=5432"
+      - "traefik.http.services.vernemq-svc.loadbalancer.server.port=8888"
 networks:
   proxy:
     driver: bridge

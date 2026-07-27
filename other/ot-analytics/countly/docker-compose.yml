@@ -1,15 +1,20 @@
 version: "3"
 services:
   countly:
-    image: bitnami/mongodb:latest
+    image: countly/countly-server:25.03.50
     container_name: countly
     restart: unless-stopped
     ports:
-      - 80:8080
+      - 8083:80
     environment:
       - PUID=${PUID:-1000}
       - PGID=${PGID:-1000}
       - TZ=${TZ}
+      - COUNTLY_CONFIG__MONGODB_HOST=${COUNTLY_CONFIG__MONGODB_HOST:-mongodb}
+      - COUNTLY_CONFIG__FILESTORAGE=${COUNTLY_CONFIG__FILESTORAGE:-gridfs}
+      - COUNTLY_CONFIG_API_API_WORKERS=${COUNTLY_CONFIG_API_API_WORKERS:-4}
+      - COUNTLY_PLUGINS=${COUNTLY_PLUGINS:-mobile,web,desktop,plugins,density,locale,browser,sources,views,logger,systemlogs,populator,reports,crashes,push,star-rating,slipping-away-users,compare,server-stats,dbviewer,times-of-day,compliance-hub,alerts,onboarding,consolidate,remote-config,hooks,dashboards,sdk,data-manager}
+      - NODE_OPTIONS=${NODE_OPTIONS:---max-old-space-size=2048}
     volumes:
       - ${APPFOLDER}/countly:/config
     networks:
@@ -29,7 +34,7 @@ services:
       - "traefik.http.routers.countly-rtr.tls.certresolver=dns-cloudflare"
       - "traefik.http.routers.countly-rtr.middlewares=chain-authelia@file"
       - "traefik.http.routers.countly-rtr.service=countly-svc"
-      - "traefik.http.services.countly-svc.loadbalancer.server.port=8080"
+      - "traefik.http.services.countly-svc.loadbalancer.server.port=80"
 networks:
   proxy:
     driver: bridge

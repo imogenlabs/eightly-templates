@@ -1,17 +1,17 @@
 version: "3"
 services:
   panora:
-    image: postgres:16.1
+    image: panoradotdev/frontend-webapp:selfhosted
     container_name: panora
     restart: unless-stopped
     ports:
-      - 5432:5432
-      - 3000:3000
-      - 80:8090
+      - 8090:8090
     environment:
       - PUID=${PUID:-1000}
       - PGID=${PGID:-1000}
       - TZ=${TZ}
+      - NEXT_PUBLIC_BACKEND_DOMAIN=${NEXT_PUBLIC_BACKEND_DOMAIN:-http://localhost:8090}
+      - NEXT_PUBLIC_WEBAPP_DOMAIN=${NEXT_PUBLIC_WEBAPP_DOMAIN:-http://localhost:8090}
     volumes:
       - ${APPFOLDER}/panora:/config
     networks:
@@ -31,7 +31,7 @@ services:
       - "traefik.http.routers.panora-rtr.tls.certresolver=dns-cloudflare"
       - "traefik.http.routers.panora-rtr.middlewares=chain-authelia@file"
       - "traefik.http.routers.panora-rtr.service=panora-svc"
-      - "traefik.http.services.panora-svc.loadbalancer.server.port=5432"
+      - "traefik.http.services.panora-svc.loadbalancer.server.port=8090"
 networks:
   proxy:
     driver: bridge

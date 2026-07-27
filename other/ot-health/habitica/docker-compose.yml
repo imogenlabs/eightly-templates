@@ -1,17 +1,18 @@
 version: "3"
 services:
   habitica:
-    image: mongo:7.0
+    image: awinterstein/habitica-server:5.48.7
     container_name: habitica
     restart: unless-stopped
     ports:
-      - 5173:5173
-      - 3000:3000
-      - 27017:27017
+      - 3001:3000
     environment:
       - PUID=${PUID:-1000}
       - PGID=${PGID:-1000}
       - TZ=${TZ}
+      - NODE_DB_URI=${NODE_DB_URI:-mongodb://mongo/habitica}
+      - BASE_URL=${BASE_URL:-http://127.0.0.1:3001}
+      - INVITE_ONLY=${INVITE_ONLY:-false}
     volumes:
       - ${APPFOLDER}/habitica:/config
     networks:
@@ -31,7 +32,7 @@ services:
       - "traefik.http.routers.habitica-rtr.tls.certresolver=dns-cloudflare"
       - "traefik.http.routers.habitica-rtr.middlewares=chain-authelia@file"
       - "traefik.http.routers.habitica-rtr.service=habitica-svc"
-      - "traefik.http.services.habitica-svc.loadbalancer.server.port=5173"
+      - "traefik.http.services.habitica-svc.loadbalancer.server.port=3000"
 networks:
   proxy:
     driver: bridge

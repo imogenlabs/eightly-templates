@@ -1,13 +1,9 @@
 version: "3"
 services:
   vocard:
-    image: ghcr.io/lavalink-devs/lavalink:latest
+    image: ghcr.io/chocomeow/vocard:v2.7.3
     container_name: vocard
     restart: unless-stopped
-    ports:
-      - 0:49152
-      - 49152:49152
-      - 8000:8000
     environment:
       - PUID=${PUID:-1000}
       - PGID=${PGID:-1000}
@@ -16,22 +12,6 @@ services:
       - ${APPFOLDER}/vocard:/config
     networks:
       - proxy
-    healthcheck:
-      test: ["CMD-SHELL", "wget --no-verbose --tries=1 --spider http://localhost:49152/ || exit 1"]
-      interval: 30s
-      timeout: 10s
-      retries: 3
-      start_period: 30s
-    labels:
-      - "traefik.enable=true"
-      - "traefik.docker.network=proxy"
-      - "traefik.http.routers.vocard-rtr.entrypoints=https"
-      - "traefik.http.routers.vocard-rtr.rule=Host(`vocard.${DOMAIN}`)"
-      - "traefik.http.routers.vocard-rtr.tls=true"
-      - "traefik.http.routers.vocard-rtr.tls.certresolver=dns-cloudflare"
-      - "traefik.http.routers.vocard-rtr.middlewares=chain-authelia@file"
-      - "traefik.http.routers.vocard-rtr.service=vocard-svc"
-      - "traefik.http.services.vocard-svc.loadbalancer.server.port=49152"
 networks:
   proxy:
     driver: bridge

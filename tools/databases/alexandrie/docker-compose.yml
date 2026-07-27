@@ -1,12 +1,17 @@
 version: "3"
 services:
   alexandrie:
-    image: mysql:8.0
+    image: ghcr.io/smaug6739/alexandrie-frontend:v8.11.0
     container_name: alexandrie
     restart: unless-stopped
+    ports:
+      - 8200:8200
     environment:
       - PUID=${PUID:-1000}
       - PGID=${PGID:-1000}
       - TZ=${TZ}
+      - NUXT_PUBLIC_BASE_URL=${FRONTEND_URL:-http://localhost:8200}
+      - NUXT_PUBLIC_BASE_API=${API_URL:-http://localhost:8200}
+      - NUXT_PUBLIC_BASE_CDN=${CDN_URL:-http://localhost:8200}
     volumes:
       - ${APPFOLDER}/alexandrie:/config

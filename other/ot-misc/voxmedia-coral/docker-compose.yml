@@ -1,16 +1,18 @@
 version: "3"
 services:
   coral:
-    image: redis:7.2.5
+    image: coralproject/talk:9.11.8
     container_name: coral
     restart: unless-stopped
     ports:
-      - 6379:6379
-      - 27017:27017
+      - 5000:5000
     environment:
       - PUID=${PUID:-1000}
       - PGID=${PGID:-1000}
       - TZ=${TZ}
+      - MONGODB_URI=${MONGODB_URI:-mongodb://coral-mongo:27017/coral}
+      - REDIS_URI=${REDIS_URI:-redis://coral-redis:6379}
+      - SIGNING_SECRET=${SIGNING_SECRET:-changeme-coral-signing-secret}
     volumes:
       - ${APPFOLDER}/coral:/config
     networks:
@@ -30,7 +32,7 @@ services:
       - "traefik.http.routers.voxmedia-coral-rtr.tls.certresolver=dns-cloudflare"
       - "traefik.http.routers.voxmedia-coral-rtr.middlewares=chain-authelia@file"
       - "traefik.http.routers.voxmedia-coral-rtr.service=voxmedia-coral-svc"
-      - "traefik.http.services.voxmedia-coral-svc.loadbalancer.server.port=6379"
+      - "traefik.http.services.voxmedia-coral-svc.loadbalancer.server.port=5000"
 networks:
   proxy:
     driver: bridge

@@ -1,12 +1,17 @@
 version: "3"
 services:
   workout-cool:
-    image: postgres:15
+    image: ghcr.io/snouzy/workout-cool:1.3.2
     container_name: workout-cool
     restart: unless-stopped
+    ports:
+      - 3000:3000
     environment:
       - PUID=${PUID:-1000}
       - PGID=${PGID:-1000}
       - TZ=${TZ}
+      - BETTER_AUTH_SECRET=${BETTER_AUTH_SECRET:-changeme-better-auth-secret}
+      - BETTER_AUTH_URL=${BETTER_AUTH_URL:-http://localhost:3000}
+      - DATABASE_URL=${DATABASE_URL:-postgresql://workout:workout@postgres:5432/workout-cool}
     volumes:
       - ${APPFOLDER}/workout-cool:/config

@@ -1,16 +1,31 @@
 version: "3"
 services:
   pad-ws:
-    image: postgres:16
+    image: ghcr.io/pad-ws/pad.ws:sha-eac61edab04e56567fd454e47f71ee0603e3e141
     container_name: pad-ws
     restart: unless-stopped
     ports:
-      - 6379:6379
-      - 0:7080
+      - 8000:8000
     environment:
       - PUID=${PUID:-1000}
       - PGID=${PGID:-1000}
       - TZ=${TZ}
+      - STATIC_DIR=${STATIC_DIR:-/app/frontend/dist}
+      - ASSETS_DIR=${ASSETS_DIR:-/app/frontend/dist/assets}
+      - API_WORKERS=${API_WORKERS:-1}
+      - POSTGRES_PASSWORD=${POSTGRES_PASSWORD:-admin123}
+      - POSTGRES_DB=${POSTGRES_DB:-pad}
+      - POSTGRES_HOST=${POSTGRES_HOST:-postgres}
+      - POSTGRES_PORT=${POSTGRES_PORT:-5432}
+      - REDIS_HOST=${REDIS_HOST:-redis}
+      - REDIS_PORT=${REDIS_PORT:-6379}
+      - REDIS_PASSWORD=${REDIS_PASSWORD:-redis123}
+      - OIDC_REALM=${OIDC_REALM:-pad}
+      - OIDC_CLIENT_ID=${OIDC_CLIENT_ID:-pad}
+      - OIDC_CLIENT_SECRET=${OIDC_CLIENT_SECRET:-changeme}
+      - OIDC_SERVER_URL=${OIDC_SERVER_URL:-http://localhost:8000}
+      - REDIRECT_URI=${REDIRECT_URI:-http://localhost:8000/api/auth/callback}
+      - FRONTEND_URL=${FRONTEND_URL:-http://localhost:8000}
     volumes:
       - ${APPFOLDER}/pad-ws:/config
     networks:
@@ -30,7 +45,7 @@ services:
       - "traefik.http.routers.pad-ws-rtr.tls.certresolver=dns-cloudflare"
       - "traefik.http.routers.pad-ws-rtr.middlewares=chain-authelia@file"
       - "traefik.http.routers.pad-ws-rtr.service=pad-ws-svc"
-      - "traefik.http.services.pad-ws-svc.loadbalancer.server.port=6379"
+      - "traefik.http.services.pad-ws-svc.loadbalancer.server.port=8000"
 networks:
   proxy:
     driver: bridge

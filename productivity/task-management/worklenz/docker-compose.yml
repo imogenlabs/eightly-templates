@@ -1,12 +1,17 @@
 version: "3"
 services:
   worklenz:
-    image: postgres:15.10-alpine
+    image: chamikajaycey/worklenz-frontend:2.2
     container_name: worklenz
     restart: unless-stopped
+    ports:
+      - 5000:5000
     environment:
       - PUID=${PUID:-1000}
       - PGID=${PGID:-1000}
       - TZ=${TZ}
+      - VITE_API_URL=${VITE_API_URL:-http://localhost:5000}
+      - VITE_SOCKET_URL=${VITE_SOCKET_URL:-ws://localhost:5000}
+      - NODE_ENV=${NODE_ENV:-production}
     volumes:
       - ${APPFOLDER}/worklenz:/config

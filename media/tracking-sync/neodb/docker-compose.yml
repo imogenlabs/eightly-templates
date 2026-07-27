@@ -1,23 +1,26 @@
 version: "3"
 services:
   neodb:
-    image: ${NEODB_IMAGE:-neodb/neodb:latest}
+    image: neodb/neodb:0.17.4
     container_name: neodb
     restart: unless-stopped
     ports:
-      - 1:8108
-      - 18108:8108
-      - 0:8000
+      - 8000:8000
     environment:
       - PUID=${PUID:-1000}
       - PGID=${PGID:-1000}
       - TZ=${TZ}
+      - NEODB_SITE_NAME=${NEODB_SITE_NAME:-NeoDB}
+      - NEODB_SITE_DOMAIN=${NEODB_SITE_DOMAIN:-neodb.localhost}
+      - NEODB_SECRET_KEY=${NEODB_SECRET_KEY:-changeme-generate-a-long-random-string}
+      - NEODB_DEBUG=${NEODB_DEBUG:-False}
+      - NEODB_DATA=${NEODB_DATA:-/data}
     volumes:
       - ${APPFOLDER}/neodb:/config
     networks:
       - proxy
     healthcheck:
-      test: ["CMD-SHELL", "wget --no-verbose --tries=1 --spider http://localhost:8108/ || exit 1"]
+      test: ["CMD-SHELL", "wget --no-verbose --tries=1 --spider http://localhost:8000/ || exit 1"]
       interval: 30s
       timeout: 10s
       retries: 3
@@ -31,7 +34,7 @@ services:
       - "traefik.http.routers.neodb-rtr.tls.certresolver=dns-cloudflare"
       - "traefik.http.routers.neodb-rtr.middlewares=chain-authelia@file"
       - "traefik.http.routers.neodb-rtr.service=neodb-svc"
-      - "traefik.http.services.neodb-svc.loadbalancer.server.port=8108"
+      - "traefik.http.services.neodb-svc.loadbalancer.server.port=8000"
 networks:
   proxy:
     driver: bridge

@@ -1,17 +1,18 @@
 version: "3"
 services:
   workout-challenge:
-    image: postgres:15
+    image: vanalmsick/workout_challenge:0.4.0
     container_name: workout-challenge
     restart: unless-stopped
     ports:
-      - 80:80
-      - 5555:5555
-      - 9001:9001
+      - 8090:80
     environment:
       - PUID=${PUID:-1000}
       - PGID=${PGID:-1000}
       - TZ=${TZ}
+      - ALLOW_ALL_HOSTS=${ALLOW_ALL_HOSTS:-true}
+      - SECRET_KEY=${SECRET_KEY:-changeme-django-secret-key}
+      - TIME_ZONE=${TIME_ZONE:-UTC}
     volumes:
       - ${APPFOLDER}/workout-challenge:/config
     networks:

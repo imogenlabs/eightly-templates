@@ -1,12 +1,23 @@
 version: "3"
 services:
   plane:
-    image: postgres:15.7-alpine
+    image: makeplane/plane-aio-community:v1.3.1
     container_name: plane
     restart: unless-stopped
+    ports:
+      - 8100:80
     environment:
       - PUID=${PUID:-1000}
       - PGID=${PGID:-1000}
       - TZ=${TZ}
+      - DOMAIN_NAME=${DOMAIN_NAME:-localhost}
+      - DATABASE_URL=${DATABASE_URL:-postgresql://plane:plane@plane-db:5432/plane}
+      - REDIS_URL=${REDIS_URL:-redis://plane-redis:6379}
+      - AMQP_URL=${AMQP_URL:-amqp://plane:plane@plane-mq:5672/plane}
+      - AWS_REGION=${AWS_REGION:-us-east-1}
+      - AWS_ACCESS_KEY_ID=${AWS_ACCESS_KEY_ID:-access-key}
+      - AWS_SECRET_ACCESS_KEY=${AWS_SECRET_ACCESS_KEY:-secret-key}
+      - AWS_S3_BUCKET_NAME=${AWS_S3_BUCKET_NAME:-uploads}
+      - AWS_S3_ENDPOINT_URL=${AWS_S3_ENDPOINT_URL:-http://plane-minio:9000}
     volumes:
       - ${APPFOLDER}/plane:/config

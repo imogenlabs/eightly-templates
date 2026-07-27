@@ -1,17 +1,28 @@
 version: "3"
 services:
   chartbrew:
-    image: mysql:8.4
+    image: razvanilin/chartbrew:5.3.0
     container_name: chartbrew
     restart: unless-stopped
     ports:
-      - 6379:6379
       - 4018:4018
-      - 4019:4019
     environment:
       - PUID=${PUID:-1000}
       - PGID=${PGID:-1000}
       - TZ=${TZ}
+      - CB_ENCRYPTION_KEY=${CB_ENCRYPTION_KEY:-changeme-32-byte-random-string!!}
+      - CB_API_HOST=${CB_API_HOST:-0.0.0.0}
+      - CB_API_PORT=${CB_API_PORT:-4019}
+      - CB_DB_HOST=${CB_DB_HOST:-db}
+      - CB_DB_PORT=${CB_DB_PORT:-3306}
+      - CB_DB_NAME=${CB_DB_NAME:-chartbrew}
+      - CB_DB_USERNAME=${CB_DB_USERNAME:-chartbrew}
+      - CB_DB_PASSWORD=${CB_DB_PASSWORD:-chartbrew}
+      - CB_REDIS_HOST=${CB_REDIS_HOST:-redis}
+      - CB_REDIS_PORT=${CB_REDIS_PORT:-6379}
+      - VITE_APP_CLIENT_HOST=${VITE_APP_CLIENT_HOST:-http://localhost:4018}
+      - VITE_APP_CLIENT_PORT=${VITE_APP_CLIENT_PORT:-4018}
+      - VITE_APP_API_HOST=${VITE_APP_API_HOST:-http://localhost:4018}
     volumes:
       - ${APPFOLDER}/chartbrew:/config
     networks:
@@ -31,7 +42,7 @@ services:
       - "traefik.http.routers.chartbrew-rtr.tls.certresolver=dns-cloudflare"
       - "traefik.http.routers.chartbrew-rtr.middlewares=chain-authelia@file"
       - "traefik.http.routers.chartbrew-rtr.service=chartbrew-svc"
-      - "traefik.http.services.chartbrew-svc.loadbalancer.server.port=6379"
+      - "traefik.http.services.chartbrew-svc.loadbalancer.server.port=4018"
 networks:
   proxy:
     driver: bridge

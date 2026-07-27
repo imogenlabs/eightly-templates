@@ -1,7 +1,7 @@
 version: "3"
 services:
   usertour:
-    image: postgres:15-alpine
+    image: usertour/usertour:0.9.0
     container_name: usertour
     restart: unless-stopped
     ports:
@@ -10,6 +10,11 @@ services:
       - PUID=${PUID:-1000}
       - PGID=${PGID:-1000}
       - TZ=${TZ}
+      - DATABASE_URL=${DATABASE_URL:-postgresql://postgres:postgres@usertour-postgres:5432/usertour?schema=usertour&sslmode=prefer}
+      - Redis_HOST=${Redis_HOST:-usertour-redis}
+      - Redis_PORT=${Redis_PORT:-6379}
+      - JWT_SECRET=${JWT_SECRET:-changeme-usertour-jwt-secret}
+      - APP_HOMEPAGE_URL=${APP_HOMEPAGE_URL:-http://localhost:80}
     volumes:
       - ${APPFOLDER}/usertour:/config
     networks:

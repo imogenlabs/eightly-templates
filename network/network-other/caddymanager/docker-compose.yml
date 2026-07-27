@@ -1,16 +1,18 @@
 version: "3"
 services:
   caddymanager:
-    image: mongo:8.0
+    image: caddymanager/caddymanager-frontend:0.0.2
     container_name: caddymanager
     restart: unless-stopped
     ports:
-      - 27017:27017
-      - 80:80
+      - 8092:80
     environment:
       - PUID=${PUID:-1000}
       - PGID=${PGID:-1000}
       - TZ=${TZ}
+      - BACKEND_HOST=${BACKEND_HOST:-backend:3000}
+      - APP_NAME=${APP_NAME:-Caddy Manager}
+      - DARK_MODE=${DARK_MODE:-true}
     volumes:
       - ${APPFOLDER}/caddymanager:/config
     networks:
@@ -30,7 +32,7 @@ services:
       - "traefik.http.routers.caddymanager-rtr.tls.certresolver=dns-cloudflare"
       - "traefik.http.routers.caddymanager-rtr.middlewares=chain-authelia@file"
       - "traefik.http.routers.caddymanager-rtr.service=caddymanager-svc"
-      - "traefik.http.services.caddymanager-svc.loadbalancer.server.port=27017"
+      - "traefik.http.services.caddymanager-svc.loadbalancer.server.port=80"
 networks:
   proxy:
     driver: bridge

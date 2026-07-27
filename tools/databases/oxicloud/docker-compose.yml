@@ -1,16 +1,19 @@
 version: "3"
 services:
   oxicloud:
-    image: postgres:18.2-alpine3.23
+    image: diocrafts/oxicloud:0.8.6
     container_name: oxicloud
     restart: unless-stopped
     ports:
-      - 5432:5432
       - 8086:8086
     environment:
       - PUID=${PUID:-1000}
       - PGID=${PGID:-1000}
       - TZ=${TZ}
+      - OXICLOUD_SERVER_HOST=${OXICLOUD_SERVER_HOST:-0.0.0.0}
+      - OXICLOUD_SERVER_PORT=${OXICLOUD_SERVER_PORT:-8086}
+      - OXICLOUD_STORAGE_PATH=${OXICLOUD_STORAGE_PATH:-/app/storage}
+      - OXICLOUD_DB_CONNECTION_STRING=${OXICLOUD_DB_CONNECTION_STRING:-postgres://postgres:postgres@postgres/oxicloud}
     volumes:
       - ${APPFOLDER}/oxicloud:/config
     networks:
@@ -30,7 +33,7 @@ services:
       - "traefik.http.routers.oxicloud-rtr.tls.certresolver=dns-cloudflare"
       - "traefik.http.routers.oxicloud-rtr.middlewares=chain-authelia@file"
       - "traefik.http.routers.oxicloud-rtr.service=oxicloud-svc"
-      - "traefik.http.services.oxicloud-svc.loadbalancer.server.port=5432"
+      - "traefik.http.services.oxicloud-svc.loadbalancer.server.port=8086"
 networks:
   proxy:
     driver: bridge

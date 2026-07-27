@@ -1,16 +1,24 @@
 version: "3"
 services:
   warracker:
-    image: postgres:15-alpine
+    image: ghcr.io/sassanix/warracker/main:1.0.2
     container_name: warracker
     restart: unless-stopped
     ports:
       - 8005:80
-      - 09:00
     environment:
       - PUID=${PUID:-1000}
       - PGID=${PGID:-1000}
       - TZ=${TZ}
+      - DB_HOST=${DB_HOST:-warracker-db}
+      - DB_PORT=${DB_PORT:-5432}
+      - DB_NAME=${DB_NAME:-warranty_db}
+      - DB_USER=${DB_USER:-warranty_user}
+      - DB_PASSWORD=${DB_PASSWORD:-warranty_password}
+      - SECRET_KEY=${APP_SECRET_KEY:-change_me_to_a_long_random_secret}
+      - APP_BASE_URL=${APP_BASE_URL:-http://localhost:80}
+      - FRONTEND_URL=${FRONTEND_URL:-http://localhost:80}
+      - WARRACKER_MEMORY_MODE=${WARRACKER_MEMORY_MODE:-optimized}
     volumes:
       - ${APPFOLDER}/warracker:/config
     networks:

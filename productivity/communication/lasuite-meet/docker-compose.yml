@@ -1,13 +1,11 @@
 version: "3"
 services:
   meet:
-    image: postgres:16
+    image: lasuite/meet-frontend:v1.24.0
     container_name: meet
     restart: unless-stopped
     ports:
-      - 15432:5432
-      - 1081:1080
-      - 9000:9000
+      - 8087:8080
     environment:
       - PUID=${PUID:-1000}
       - PGID=${PGID:-1000}
@@ -31,7 +29,7 @@ services:
       - "traefik.http.routers.lasuite-meet-rtr.tls.certresolver=dns-cloudflare"
       - "traefik.http.routers.lasuite-meet-rtr.middlewares=chain-authelia@file"
       - "traefik.http.routers.lasuite-meet-rtr.service=lasuite-meet-svc"
-      - "traefik.http.services.lasuite-meet-svc.loadbalancer.server.port=5432"
+      - "traefik.http.services.lasuite-meet-svc.loadbalancer.server.port=8080"
 networks:
   proxy:
     driver: bridge

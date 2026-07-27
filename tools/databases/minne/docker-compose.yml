@@ -1,16 +1,23 @@
 version: "3"
 services:
   minne:
-    image: surrealdb/surrealdb:latest
+    image: ghcr.io/perstarkse/minne:v1.0.5
     container_name: minne
     restart: unless-stopped
     ports:
       - 3000:3000
-      - 8000:8000
     environment:
       - PUID=${PUID:-1000}
       - PGID=${PGID:-1000}
       - TZ=${TZ}
+      - SURREALDB_ADDRESS=${SURREALDB_ADDRESS:-ws://surrealdb:8000}
+      - SURREALDB_USERNAME=${SURREALDB_USERNAME:-root_user}
+      - SURREALDB_PASSWORD=${SURREALDB_PASSWORD:-root_password}
+      - SURREALDB_DATABASE=${SURREALDB_DATABASE:-minne}
+      - SURREALDB_NAMESPACE=${SURREALDB_NAMESPACE:-minne}
+      - DATA_DIR=${DATA_DIR:-/data}
+      - HTTP_PORT=${HTTP_PORT:-3000}
+      - OPENAI_API_KEY=${OPENAI_API_KEY:-sk-add-your-key}
     volumes:
       - ${APPFOLDER}/minne:/config
     networks:
