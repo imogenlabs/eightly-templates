@@ -1,16 +1,19 @@
 version: "3"
 services:
   peppermint:
-    image: postgres:latest
+    image: pepperlabs/peppermint:nightly
     container_name: peppermint
     restart: unless-stopped
     ports:
       - 1000:3000
-      - 1001:5003
     environment:
       - PUID=${PUID:-1000}
       - PGID=${PGID:-1000}
       - TZ=${TZ}
+      - DB_USERNAME=${DB_USERNAME:-peppermint}
+      - DB_PASSWORD=${DB_PASSWORD:-peppermint}
+      - DB_HOST=${DB_HOST:-peppermint_postgres}
+      - SECRET=${SECRET:-peppermint4life}
     volumes:
       - ${APPFOLDER}/peppermint:/config
     networks:

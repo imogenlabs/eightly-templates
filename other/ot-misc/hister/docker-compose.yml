@@ -1,16 +1,17 @@
 version: "3"
 services:
   hister:
-    image: ghcr.io/asciimoo/hister:latest
+    image: ghcr.io/asciimoo/hister:v0.16.0
     container_name: hister
     restart: unless-stopped
     ports:
       - 4433:4433
-      - 0:4433
     environment:
       - PUID=${PUID:-1000}
       - PGID=${PGID:-1000}
       - TZ=${TZ}
+      - HISTER__SERVER__ADDRESS=${HISTER__SERVER__ADDRESS:-0.0.0.0:4433}
+      - HISTER__SERVER__BASE_URL=${HISTER__SERVER__BASE_URL:-http://localhost:4433}
     volumes:
       - ${APPFOLDER}/hister:/config
     networks:

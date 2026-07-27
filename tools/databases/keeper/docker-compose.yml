@@ -1,17 +1,19 @@
 version: "3"
 services:
   keeper:
-    image: postgres:17
+    image: ghcr.io/ridafkih/keeper-standalone:2.13.5
     container_name: keeper
     restart: unless-stopped
     ports:
-      - 5432:5432
-      - 6379:6379
-      - 443:443
+      - 8090:80
     environment:
       - PUID=${PUID:-1000}
       - PGID=${PGID:-1000}
       - TZ=${TZ}
+      - BETTER_AUTH_SECRET=${BETTER_AUTH_SECRET:-changeme-openssl-rand-base64-32}
+      - ENCRYPTION_KEY=${ENCRYPTION_KEY:-changeme-openssl-rand-base64-32}
+      - TRUSTED_ORIGINS=${TRUSTED_ORIGINS:-http://localhost:80}
+      - POSTGRES_PASSWORD=${POSTGRES_PASSWORD:-keeper}
     volumes:
       - ${APPFOLDER}/keeper:/config
     networks:
@@ -31,7 +33,7 @@ services:
       - "traefik.http.routers.keeper-rtr.tls.certresolver=dns-cloudflare"
       - "traefik.http.routers.keeper-rtr.middlewares=chain-authelia@file"
       - "traefik.http.routers.keeper-rtr.service=keeper-svc"
-      - "traefik.http.services.keeper-svc.loadbalancer.server.port=5432"
+      - "traefik.http.services.keeper-svc.loadbalancer.server.port=80"
 networks:
   proxy:
     driver: bridge

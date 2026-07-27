@@ -1,12 +1,20 @@
 version: "3"
 services:
   tiny-tiny-rss:
-    image: postgres:15-alpine
+    image: wangqiru/ttrss:latest-2026-06-15
     container_name: tiny-tiny-rss
     restart: unless-stopped
+    ports:
+      - 181:80
     environment:
       - PUID=${PUID:-1000}
       - PGID=${PGID:-1000}
       - TZ=${TZ}
+      - SELF_URL_PATH=${SELF_URL_PATH:-http://localhost:80}
+      - DB_HOST=${DB_HOST:-ttrss-db}
+      - DB_PORT=${DB_PORT:-5432}
+      - DB_NAME=${DB_NAME:-ttrss}
+      - DB_USER=${DB_USER:-postgres}
+      - DB_PASS=${DB_PASS:-ttrss}
     volumes:
       - ${APPFOLDER}/tiny-tiny-rss:/config

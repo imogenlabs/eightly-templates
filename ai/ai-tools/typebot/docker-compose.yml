@@ -1,15 +1,20 @@
 services:
   typebot:
-    image: postgres:16
+    image: baptistearno/typebot-builder:3.17.2
     container_name: typebot
     restart: unless-stopped
     ports:
-      - 8080:3000
       - 8081:3000
     environment:
       - PUID=${PUID:-1000}
       - PGID=${PGID:-1000}
       - TZ=${TZ}
+      - DATABASE_URL=${DATABASE_URL:-postgresql://postgres:typebot@typebot-db:5432/typebot}
+      - ENCRYPTION_SECRET=${ENCRYPTION_SECRET:-changemechangemechangemechangeme}
+      - NEXTAUTH_URL=${NEXTAUTH_URL:-http://localhost:3000}
+      - NEXT_PUBLIC_VIEWER_URL=${NEXT_PUBLIC_VIEWER_URL:-http://localhost:3000}
+      - NODE_OPTIONS=${NODE_OPTIONS:---no-node-snapshot}
+      - ADMIN_EMAIL=${ADMIN_EMAIL:-admin@example.com}
     volumes:
       - ${APPFOLDER}/typebot:/config
     networks:

@@ -1,17 +1,18 @@
 version: "3"
 services:
   portabase:
-    image: postgres:17-alpine
+    image: portabase/portabase:1.26.0
     container_name: portabase
     restart: unless-stopped
     ports:
-      - 5433:5432
-      - 1080:8080
-      - 1000:1000
+      - 8887:80
     environment:
       - PUID=${PUID:-1000}
       - PGID=${PGID:-1000}
       - TZ=${TZ}
+      - PROJECT_URL=${PROJECT_URL:-http://localhost:80}
+      - PROJECT_SECRET=${PROJECT_SECRET:-changeme-openssl-rand-hex-32}
+      - DATABASE_URL=${DATABASE_URL:-postgres://portabase:portabase@postgres:5432/portabase}
     volumes:
       - ${APPFOLDER}/portabase:/config
     networks:
@@ -31,7 +32,7 @@ services:
       - "traefik.http.routers.portabase-rtr.tls.certresolver=dns-cloudflare"
       - "traefik.http.routers.portabase-rtr.middlewares=chain-authelia@file"
       - "traefik.http.routers.portabase-rtr.service=portabase-svc"
-      - "traefik.http.services.portabase-svc.loadbalancer.server.port=5432"
+      - "traefik.http.services.portabase-svc.loadbalancer.server.port=80"
 networks:
   proxy:
     driver: bridge

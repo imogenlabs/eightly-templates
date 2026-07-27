@@ -1,17 +1,21 @@
 version: "3"
 services:
   atlas-cmms:
-    image: postgres:16-alpine
+    image: intelloop/atlas-cmms-frontend:v1.7.0
     container_name: atlas-cmms
     restart: unless-stopped
     ports:
-      - 5432:5432
-      - 8080:8080
       - 3000:3000
     environment:
       - PUID=${PUID:-1000}
       - PGID=${PGID:-1000}
       - TZ=${TZ}
+      - API_URL=${API_URL:-/api}
+      - NODE_ENV=${NODE_ENV:-production}
+      - ENABLE_SSO=${ENABLE_SSO:-false}
+      - INVITATION_VIA_EMAIL=${INVITATION_VIA_EMAIL:-false}
+      - CLOUD_VERSION=${CLOUD_VERSION:-false}
+      - LDAP_ENABLED=${LDAP_ENABLED:-false}
     volumes:
       - ${APPFOLDER}/atlas-cmms:/config
     networks:
@@ -31,7 +35,7 @@ services:
       - "traefik.http.routers.atlas-cmms-rtr.tls.certresolver=dns-cloudflare"
       - "traefik.http.routers.atlas-cmms-rtr.middlewares=chain-authelia@file"
       - "traefik.http.routers.atlas-cmms-rtr.service=atlas-cmms-svc"
-      - "traefik.http.services.atlas-cmms-svc.loadbalancer.server.port=5432"
+      - "traefik.http.services.atlas-cmms-svc.loadbalancer.server.port=3000"
 networks:
   proxy:
     driver: bridge

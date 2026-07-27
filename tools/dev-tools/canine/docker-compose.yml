@@ -1,13 +1,11 @@
 version: "3"
 services:
   canine:
-    image: postgres:16-bookworm@sha256:878977a5fe8d75ba7eab7610e4cf7e0c8626a683d89b3f9da965b8ceba952a09
+    image: ghcr.io/caninehq/canine@sha256:d5b42dba9f763daaec3ac22b61a90f7dae0c362610a4e31810f1f47a57f7f025
     container_name: canine
     restart: unless-stopped
     ports:
-      - 256:878977
-      - 5432:5432
-      - 3200:3200
+      - 3000:3000
     environment:
       - PUID=${PUID:-1000}
       - PGID=${PGID:-1000}
@@ -31,7 +29,7 @@ services:
       - "traefik.http.routers.canine-rtr.tls.certresolver=dns-cloudflare"
       - "traefik.http.routers.canine-rtr.middlewares=chain-authelia@file"
       - "traefik.http.routers.canine-rtr.service=canine-svc"
-      - "traefik.http.services.canine-svc.loadbalancer.server.port=878977"
+      - "traefik.http.services.canine-svc.loadbalancer.server.port=3000"
 networks:
   proxy:
     driver: bridge

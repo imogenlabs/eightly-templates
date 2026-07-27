@@ -1,21 +1,27 @@
 version: "3"
 services:
   meelo:
-    image: ghcr.io/zoriya/kyoo_transcoder:master
+    image: ghcr.io/arthi-chaud/meelo-front:v3.11.1
     container_name: meelo
     restart: unless-stopped
     ports:
-      - 0:7700
+      - 3000:3000
     environment:
       - PUID=${PUID:-1000}
       - PGID=${PGID:-1000}
       - TZ=${TZ}
+      - PUBLIC_SERVER_URL=${PUBLIC_SERVER_URL:-http://localhost:3000/api}
+      - SSR_SERVER_URL=${SSR_SERVER_URL:-http://server:4000}
+      - PUBLIC_SCANNER_URL=${PUBLIC_SCANNER_URL:-http://localhost:3000/scanner}
+      - SSR_SCANNER_URL=${SSR_SCANNER_URL:-http://scanner:8133}
+      - PUBLIC_MATCHER_URL=${PUBLIC_MATCHER_URL:-http://localhost:3000/matcher}
+      - SSR_MATCHER_URL=${SSR_MATCHER_URL:-http://matcher:6789}
     volumes:
       - ${APPFOLDER}/meelo:/config
     networks:
       - proxy
     healthcheck:
-      test: ["CMD-SHELL", "wget --no-verbose --tries=1 --spider http://localhost:7700/ || exit 1"]
+      test: ["CMD-SHELL", "wget --no-verbose --tries=1 --spider http://localhost:3000/ || exit 1"]
       interval: 30s
       timeout: 10s
       retries: 3
@@ -29,7 +35,7 @@ services:
       - "traefik.http.routers.meelo-rtr.tls.certresolver=dns-cloudflare"
       - "traefik.http.routers.meelo-rtr.middlewares=chain-authelia@file"
       - "traefik.http.routers.meelo-rtr.service=meelo-svc"
-      - "traefik.http.services.meelo-svc.loadbalancer.server.port=7700"
+      - "traefik.http.services.meelo-svc.loadbalancer.server.port=3000"
 networks:
   proxy:
     driver: bridge

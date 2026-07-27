@@ -1,17 +1,24 @@
 version: "3"
 services:
   notifuse:
-    image: postgres:17-alpine
+    image: notifuse/notifuse:v36.0
     container_name: notifuse
     restart: unless-stopped
     ports:
       - 8081:8080
-      - 587:587
-      - 5433:5432
     environment:
       - PUID=${PUID:-1000}
       - PGID=${PGID:-1000}
       - TZ=${TZ}
+      - SERVER_HOST=${SERVER_HOST:-0.0.0.0}
+      - SERVER_PORT=${SERVER_PORT:-8080}
+      - DB_HOST=${DB_HOST:-postgres}
+      - DB_PORT=${DB_PORT:-5432}
+      - DB_USER=${DB_USER:-postgres}
+      - DB_PASSWORD=${DB_PASSWORD:-postgres}
+      - SECRET_KEY=${SECRET_KEY:-changeme-openssl-rand-base64-32}
+      - ROOT_EMAIL=${ROOT_EMAIL:-admin@example.com}
+      - API_ENDPOINT=${API_ENDPOINT:-http://localhost:8080}
     volumes:
       - ${APPFOLDER}/notifuse:/config
     networks:

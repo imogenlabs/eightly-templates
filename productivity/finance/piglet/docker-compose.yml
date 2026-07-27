@@ -1,16 +1,21 @@
 version: "3"
 services:
   piglet:
-    image: k3nd0x/piglet:latest
+    image: k3nd0x/piglet:1.4
     container_name: piglet
     restart: unless-stopped
     ports:
-      - 0:80
-      - 0:8080
+      - 8085:80
     environment:
       - PUID=${PUID:-1000}
       - PGID=${PGID:-1000}
       - TZ=${TZ}
+      - MYSQL_HOST=${MYSQL_HOST:-piglet-db}
+      - MYSQL_DATABASE=${MYSQL_DATABASE:-piglet}
+      - MYSQL_USER=${MYSQL_USER:-piglet}
+      - MYSQL_PASSWORD=${MYSQL_PASSWORD:-piglet}
+      - DB_ROOT_PASSWORD=${DB_ROOT_PASSWORD:-piglet}
+      - SECURE_COOKIE=${SECURE_COOKIE:-false}
     volumes:
       - ${APPFOLDER}/piglet:/config
     networks:

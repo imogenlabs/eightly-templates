@@ -1,17 +1,16 @@
 version: "3"
 services:
   gocron:
-    image: node:25-alpine
+    image: ghcr.io/flohoss/gocron:v0.9.14
     container_name: gocron
     restart: unless-stopped
     ports:
       - 8156:8156
-      - 1:5173
-      - 5173:5173
     environment:
       - PUID=${PUID:-1000}
       - PGID=${PGID:-1000}
       - TZ=${TZ}
+      - GC_LOG_LEVEL=${GC_LOG_LEVEL:-info}
     volumes:
       - ${APPFOLDER}/gocron:/config
     networks:

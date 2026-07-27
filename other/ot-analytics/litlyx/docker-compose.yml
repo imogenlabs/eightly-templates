@@ -1,13 +1,11 @@
 version: "3"
 services:
   litlyx:
-    image: mongo
+    image: litlyx/litlyx-dashboard@sha256:e64ff2d52385f167f87da3c9e3291707a3fb44d2c171d35471c65fc1ced3ab7f
     container_name: litlyx
     restart: unless-stopped
     ports:
-      - 27017:27017
-      - 6379:6379
-      - 3001:3001
+      - 3000:3000
     environment:
       - PUID=${PUID:-1000}
       - PGID=${PGID:-1000}
@@ -31,7 +29,7 @@ services:
       - "traefik.http.routers.litlyx-rtr.tls.certresolver=dns-cloudflare"
       - "traefik.http.routers.litlyx-rtr.middlewares=chain-authelia@file"
       - "traefik.http.routers.litlyx-rtr.service=litlyx-svc"
-      - "traefik.http.services.litlyx-svc.loadbalancer.server.port=27017"
+      - "traefik.http.services.litlyx-svc.loadbalancer.server.port=3000"
 networks:
   proxy:
     driver: bridge

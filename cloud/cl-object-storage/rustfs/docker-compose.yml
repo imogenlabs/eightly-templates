@@ -1,23 +1,27 @@
 version: "3"
 services:
   rustfs:
-    image: rustfs/rustfs:latest
+    image: rustfs/rustfs:1.0.0-beta.11
     container_name: rustfs
     restart: unless-stopped
     ports:
-      - 9000:9000
       - 9001:9001
-      - 0:9000
     environment:
       - PUID=${PUID:-1000}
       - PGID=${PGID:-1000}
       - TZ=${TZ}
+      - RUSTFS_VOLUMES=${RUSTFS_VOLUMES:-/data/rustfs0}
+      - RUSTFS_ADDRESS=${RUSTFS_ADDRESS:-0.0.0.0:9000}
+      - RUSTFS_CONSOLE_ADDRESS=${RUSTFS_CONSOLE_ADDRESS:-0.0.0.0:9001}
+      - RUSTFS_CONSOLE_ENABLE=${RUSTFS_CONSOLE_ENABLE:-true}
+      - RUSTFS_ACCESS_KEY=${RUSTFS_ACCESS_KEY:-rustfsadmin}
+      - RUSTFS_SECRET_KEY=${RUSTFS_SECRET_KEY:-rustfsadmin}
     volumes:
       - ${APPFOLDER}/rustfs:/config
     networks:
       - proxy
     healthcheck:
-      test: ["CMD-SHELL", "wget --no-verbose --tries=1 --spider http://localhost:9000/ || exit 1"]
+      test: ["CMD-SHELL", "wget --no-verbose --tries=1 --spider http://localhost:9001/ || exit 1"]
       interval: 30s
       timeout: 10s
       retries: 3
@@ -31,7 +35,7 @@ services:
       - "traefik.http.routers.rustfs-rtr.tls.certresolver=dns-cloudflare"
       - "traefik.http.routers.rustfs-rtr.middlewares=chain-authelia@file"
       - "traefik.http.routers.rustfs-rtr.service=rustfs-svc"
-      - "traefik.http.services.rustfs-svc.loadbalancer.server.port=9000"
+      - "traefik.http.services.rustfs-svc.loadbalancer.server.port=9001"
 networks:
   proxy:
     driver: bridge

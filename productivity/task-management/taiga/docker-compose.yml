@@ -1,7 +1,7 @@
 version: "3"
 services:
   taiga:
-    image: postgres:12.3
+    image: taigaio/taiga-front:6.10.3
     container_name: taiga
     restart: unless-stopped
     ports:
@@ -10,6 +10,9 @@ services:
       - PUID=${PUID:-1000}
       - PGID=${PGID:-1000}
       - TZ=${TZ}
+      - TAIGA_URL=${TAIGA_URL:-http://localhost:80}
+      - TAIGA_WEBSOCKETS_URL=${TAIGA_WEBSOCKETS_URL:-ws://localhost:80}
+      - TAIGA_SUBPATH=${TAIGA_SUBPATH:-}
     volumes:
       - ${APPFOLDER}/taiga:/config
     networks:

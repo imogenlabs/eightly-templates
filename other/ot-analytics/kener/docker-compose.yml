@@ -1,7 +1,7 @@
 version: "3"
 services:
   kener:
-    image: redis:7-alpine
+    image: rajnandan1/kener:4.1.2
     container_name: kener
     restart: unless-stopped
     ports:
@@ -10,6 +10,10 @@ services:
       - PUID=${PUID:-1000}
       - PGID=${PGID:-1000}
       - TZ=${TZ}
+      - KENER_SECRET_KEY=${KENER_SECRET_KEY:-change-me-please-generate-with-openssl-rand-base64-32}
+      - ORIGIN=${ORIGIN:-http://localhost:3000}
+      - REDIS_URL=${REDIS_URL:-redis://redis:6379}
+      - DATABASE_URL=${DATABASE_URL:-sqlite://./database/kener.sqlite.db}
     volumes:
       - ${APPFOLDER}/kener:/config
     networks:

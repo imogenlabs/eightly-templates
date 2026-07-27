@@ -1,7 +1,7 @@
 version: "3"
 services:
   astuto:
-    image: postgres:14.5
+    image: riggraz/astuto:v1.1.2
     container_name: astuto
     restart: unless-stopped
     ports:
@@ -10,6 +10,9 @@ services:
       - PUID=${PUID:-1000}
       - PGID=${PGID:-1000}
       - TZ=${TZ}
+      - BASE_URL=${BASE_URL:-http://localhost:3000}
+      - SECRET_KEY_BASE=${SECRET_KEY_BASE:-changeme-astuto-secret-key-base}
+      - POSTGRES_PASSWORD=${POSTGRES_PASSWORD:-astuto}
     volumes:
       - ${APPFOLDER}/astuto:/config
     networks:

@@ -1,12 +1,16 @@
 version: "3"
 services:
   maxun:
-    image: postgres:13
+    image: getmaxun/maxun-frontend:v0.0.55
     container_name: maxun
     restart: unless-stopped
+    ports:
+      - 5173:5173
     environment:
       - PUID=${PUID:-1000}
       - PGID=${PGID:-1000}
       - TZ=${TZ}
+      - PUBLIC_URL=${PUBLIC_URL:-http://localhost:5173}
+      - BACKEND_URL=${BACKEND_URL:-http://localhost:5173}
     volumes:
       - ${APPFOLDER}/maxun:/config

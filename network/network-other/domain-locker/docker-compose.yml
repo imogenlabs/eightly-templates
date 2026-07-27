@@ -1,12 +1,20 @@
 version: "3"
 services:
   domain-locker:
-    image: postgres:15-alpine
+    image: lissy93/domain-locker:0.2.1
     container_name: domain-locker
     restart: unless-stopped
+    ports:
+      - 3000:3000
     environment:
       - PUID=${PUID:-1000}
       - PGID=${PGID:-1000}
       - TZ=${TZ}
+      - DL_ENV_TYPE=${DL_ENV_TYPE:-selfHosted}
+      - DL_PG_HOST=${DL_PG_HOST:-postgres}
+      - DL_PG_PORT=${DL_PG_PORT:-5432}
+      - DL_PG_USER=${DL_PG_USER:-postgres}
+      - DL_PG_PASSWORD=${DL_PG_PASSWORD:-changeme2420}
+      - DL_PG_NAME=${DL_PG_NAME:-domain_locker}
     volumes:
       - ${APPFOLDER}/domain-locker:/config

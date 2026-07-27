@@ -1,16 +1,16 @@
 version: "3"
 services:
   mantium:
-    image: postgres:16-alpine
+    image: ghcr.io/diogovalentte/mantium-dashboard:v6.3.1
     container_name: mantium
     restart: unless-stopped
     ports:
-      - 8080:8080
       - 8501:8501
     environment:
       - PUID=${PUID:-1000}
       - PGID=${PGID:-1000}
       - TZ=${TZ}
+      - API_ADDRESS=${API_ADDRESS:-http://mantium-api:8080}
     volumes:
       - ${APPFOLDER}/mantium:/config
     networks:
@@ -30,7 +30,7 @@ services:
       - "traefik.http.routers.mantium-rtr.tls.certresolver=dns-cloudflare"
       - "traefik.http.routers.mantium-rtr.middlewares=chain-authelia@file"
       - "traefik.http.routers.mantium-rtr.service=mantium-svc"
-      - "traefik.http.services.mantium-svc.loadbalancer.server.port=8080"
+      - "traefik.http.services.mantium-svc.loadbalancer.server.port=8501"
 networks:
   proxy:
     driver: bridge

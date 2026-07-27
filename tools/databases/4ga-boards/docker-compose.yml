@@ -1,7 +1,7 @@
 version: "3"
 services:
   4ga-boards:
-    image: postgres:16-alpine
+    image: ghcr.io/rargames/4gaboards:3.2.16
     container_name: 4ga-boards
     restart: unless-stopped
     ports:
@@ -10,6 +10,10 @@ services:
       - PUID=${PUID:-1000}
       - PGID=${PGID:-1000}
       - TZ=${TZ}
+      - BASE_URL=${BASE_URL:-http://localhost:1337}
+      - SECRET_KEY=${SECRET_KEY:-changeme-4gaboards-secret-key}
+      - DATABASE_URL=${DATABASE_URL:-postgresql://postgres:notpassword@db:5432/4gaBoards}
+      - NODE_ENV=${NODE_ENV:-production}
     volumes:
       - ${APPFOLDER}/4ga-boards:/config
     networks:

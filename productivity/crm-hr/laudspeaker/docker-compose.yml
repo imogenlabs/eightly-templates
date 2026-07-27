@@ -1,17 +1,33 @@
 version: "3"
 services:
   laudspeaker:
-    image: redis:alpine
+    image: laudspeaker/laudspeaker:72f3c34f397fae07402a
     container_name: laudspeaker
     restart: unless-stopped
     ports:
-      - 6379:6379
-      - 5432:5432
-      - 27017:27017
+      - 8082:8080
     environment:
       - PUID=${PUID:-1000}
       - PGID=${PGID:-1000}
       - TZ=${TZ}
+      - PORT=${PORT:-8080}
+      - NODE_ENV=${NODE_ENV:-production}
+      - FRONTEND_URL=${FRONTEND_URL:-http://localhost:8080}
+      - API_BASE_URL=${API_BASE_URL:-http://localhost:8080/api}
+      - DATABASE_HOST=${DATABASE_HOST:-postgres}
+      - DATABASE_PORT=${DATABASE_PORT:-5432}
+      - DATABASE_NAME=${DATABASE_NAME:-laudspeaker}
+      - DATABASE_USER=${DATABASE_USER:-postgres}
+      - DATABASE_PASSWORD=${DATABASE_PASSWORD:-password}
+      - MONGOOSE_URL=${MONGOOSE_URL:-mongodb://mongo:27017/nest?directConnection=true}
+      - MONGO_DB_NAME=${MONGO_DB_NAME:-nest}
+      - REDIS_HOST=${REDIS_HOST:-redis}
+      - REDIS_PORT=${REDIS_PORT:-6379}
+      - CLICKHOUSE_HOST=${CLICKHOUSE_HOST:-clickhouse:8123}
+      - CLICKHOUSE_USER=${CLICKHOUSE_USER:-default}
+      - KAFKA_BROKERS=${KAFKA_BROKERS:-kafka1:19092}
+      - JWT_KEY=${JWT_KEY:-changeme}
+      - JWT_EXPIRES=${JWT_EXPIRES:-365d}
     volumes:
       - ${APPFOLDER}/laudspeaker:/config
     networks:
@@ -31,7 +47,7 @@ services:
       - "traefik.http.routers.laudspeaker-rtr.tls.certresolver=dns-cloudflare"
       - "traefik.http.routers.laudspeaker-rtr.middlewares=chain-authelia@file"
       - "traefik.http.routers.laudspeaker-rtr.service=laudspeaker-svc"
-      - "traefik.http.services.laudspeaker-svc.loadbalancer.server.port=6379"
+      - "traefik.http.services.laudspeaker-svc.loadbalancer.server.port=8080"
 networks:
   proxy:
     driver: bridge

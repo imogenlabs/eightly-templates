@@ -1,17 +1,16 @@
 version: "3"
 services:
   filepizza:
-    image: redis:latest
+    image: kern/filepizza:3258673
     container_name: filepizza
     restart: unless-stopped
     ports:
-      - 6379:6379
-      - 3478:3478
-      - 3478:3478
+      - 3000:3000
     environment:
       - PUID=${PUID:-1000}
       - PGID=${PGID:-1000}
       - TZ=${TZ}
+      - PORT=${PORT:-3000}
     volumes:
       - ${APPFOLDER}/filepizza:/config
     networks:
@@ -31,7 +30,7 @@ services:
       - "traefik.http.routers.filepizza-rtr.tls.certresolver=dns-cloudflare"
       - "traefik.http.routers.filepizza-rtr.middlewares=chain-authelia@file"
       - "traefik.http.routers.filepizza-rtr.service=filepizza-svc"
-      - "traefik.http.services.filepizza-svc.loadbalancer.server.port=6379"
+      - "traefik.http.services.filepizza-svc.loadbalancer.server.port=3000"
 networks:
   proxy:
     driver: bridge
