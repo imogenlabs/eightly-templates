@@ -1,0 +1,25 @@
+---
+services:
+  scrob-omnibus:
+    hostname: scrob-omnibus
+    container_name: scrob-omnibus
+    image: bellamy/scrob:latest-omnibus
+    restart: unless-stopped
+    environment:
+      - PGID=100
+      - PUID=99
+      - TZ=UTC
+      - ENABLE_REGISTRATIONS=true
+      - REGISTRATION_MAX_ALLOWED_USERS=0
+      - SECRET_KEY=${SECRET_KEY}
+    ports:
+      - 7330:7330/tcp
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/scrob/data:/app/backend/data:rw
+      - ${APPFOLDER}/scrob/postgres:/app/postgres/data:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

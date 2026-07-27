@@ -1,0 +1,27 @@
+---
+services:
+  posterflow:
+    hostname: posterflow
+    container_name: posterflow
+    image: dweagle/posterflow:develop
+    restart: unless-stopped
+    environment:
+      - PGID=100
+      - PUID=99
+      - TZ=UTC
+      - DEBUG=false
+      - LOG_LEVEL=INFO
+    ports:
+      - 8357:8000/tcp
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/posterflow:/config:rw
+      - ${APPFOLDER}/posterflow/assets:/assets:rw
+      - ${APPFOLDER}/posterflow/posters:/posters:rw
+      - ${APPFOLDER}/posterflow/idarr:/idarr:rw
+      - ${APPFOLDER}/posterflow/posterPSDs:/posterPSDs:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

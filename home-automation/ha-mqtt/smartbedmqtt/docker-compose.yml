@@ -1,0 +1,20 @@
+---
+services:
+  smartbedmqtt:
+    hostname: smartbedmqtt
+    container_name: smartbedmqtt
+    image: ghcr.io/richardhopton/smartbed-mqtt:main
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - /data/options.json=/data/options.json
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/smartbedmqtt/data/options.json:/data/options.json:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

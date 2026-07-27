@@ -1,0 +1,39 @@
+---
+services:
+  translarr:
+    hostname: translarr
+    container_name: translarr
+    image: ghcr.io/jesposito/translarr:main
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - LLM_PROVIDER=anthropic
+      - LLM_MODEL=claude-sonnet-4-6
+      - TARGET_LANG=en
+      - MAX_COST_CENTS_PER_DAY=1000
+      - MAX_COST_CENTS_PER_JOB=500
+      - MAX_CONCURRENT=2
+      - OLLAMA_HOST=http://ollama:11434
+      - ANTHROPIC_API_KEY=${ANTHROPIC_API_KEY}
+      - OPENAI_API_KEY=${OPENAI_API_KEY}
+      - DEEPSEEK_API_KEY=${DEEPSEEK_API_KEY}
+      - GEMINI_API_KEY=${GEMINI_API_KEY}
+      - WEBHOOK_SECRET=${WEBHOOK_SECRET}
+      - EMBY_URL=${EMBY_URL}
+      - EMBY_API_KEY=${EMBY_API_KEY}
+      - JELLYFIN_URL=${JELLYFIN_URL}
+      - JELLYFIN_API_KEY=${JELLYFIN_API_KEY}
+      - NTFY_URL=${NTFY_URL}
+    ports:
+      - 9100:9000/tcp
+    networks:
+      - proxy
+    volumes:
+      - ${POOL_ROOT:-/mnt}/media:/media:rw
+      - ${APPFOLDER}/translarr:/data:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true
