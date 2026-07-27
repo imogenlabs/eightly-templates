@@ -5,8 +5,15 @@ services:
     container_name: cloudflaredtunnel
     image: cloudflare/cloudflared:latest
     restart: unless-stopped
+    # Without a command the cloudflared image does nothing. A dashboard-managed
+    # (token) tunnel needs "tunnel run" plus the token; ingress is configured in
+    # the Cloudflare Zero Trust dashboard, not here.
+    command: tunnel --no-autoupdate run
     environment:
       - PGID=${PGID:-1000}
       - PUID=${PUID:-1000}
       - TZ=${TZ:-UTC}
+      # Required: paste the tunnel token from the Cloudflare dashboard
+      # (Zero Trust > Networks > Tunnels > your tunnel > Install connector).
+      - TUNNEL_TOKEN=${TUNNEL_TOKEN}
     network_mode: host
