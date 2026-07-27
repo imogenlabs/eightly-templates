@@ -1,0 +1,20 @@
+---
+services:
+  botmem:
+    hostname: botmem
+    container_name: botmem
+    image: ghcr.io/botmem/botmem:app-latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - API_UPSTREAM=http://host.docker.internal:12413
+    ports:
+      - 12412:8080/tcp
+    networks:
+      - proxy
+networks:
+  proxy:
+    driver: bridge
+    external: true

@@ -1,0 +1,23 @@
+---
+services:
+  ralph-agy:
+    hostname: ralph-agy
+    container_name: ralph-agy
+    image: ghcr.io/zeyso/ralph-agy:main
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=Europe/Berlin
+      - GOOGLE_API_KEY=${GOOGLE_API_KEY}
+      - ANTIGRAVITY_API_KEY=${ANTIGRAVITY_API_KEY}
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/ralph-agy/project:/workspace/project:rw
+      - ${APPFOLDER}/ralph-agy/agy-config:/root/.config/agy:rw
+      - ${APPFOLDER}/ralph-agy/logs:/workspace/logs:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

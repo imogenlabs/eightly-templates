@@ -1,0 +1,22 @@
+---
+services:
+  fluxdown:
+    hostname: fluxdown
+    container_name: fluxdown
+    image: ghcr.io/zerx-lab/fluxdown-server:0.1.54
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=Etc/UTC
+    ports:
+      - 17800:17800/tcp
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/fluxdown/data:/data:rw
+      - ${POOL_ROOT:-/mnt}/downloads:/root/Downloads:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

@@ -1,0 +1,23 @@
+---
+services:
+  qui-sync:
+    hostname: qui-sync
+    container_name: qui-sync
+    image: ghcr.io/prophetse7en/qui-sync:dev
+    restart: unless-stopped
+    environment:
+      - PGID=100
+      - PUID=99
+      - TZ=UTC
+      - UMASK=002
+    ports:
+      - 6070:6070/tcp
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/qui-sync:/config:rw
+      - ${APPFOLDER}/qui-sync/data:/data:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true
