@@ -12,7 +12,7 @@
 
 Curated Docker Compose templates for the Eight.ly platform.
 
-**3,368 apps** across 14 groups and 115 subcategories, each with a `docker-compose.yml` and `metadata.json`.
+**Over 3,000 apps** across 14 groups and 115 subcategories, each with a `docker-compose.yml` and `metadata.json`.
 
 ## Structure
 
