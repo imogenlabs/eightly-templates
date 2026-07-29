@@ -94,15 +94,68 @@ Add an entry to `community-apps.json` in the repo root:
 }
 ```
 
-### 5. Test it
+### 5. If your app cannot start without a config file, say so
 
-```bash
-docker compose -f community/your-category/your-app-name.yml config
+Docker creates a **directory** at a bind mount's host path when that path does
+not exist. So a template that binds a config *file* hands the app a directory
+where it expects a file, and the app crash-loops — and a template that binds an
+empty config *directory* for an app that ships no defaults does the same thing by
+another route. Neither failure is visible in the compose alone, so declare it in
+`metadata.json`:
+
+```json
+{
+  "name": "gatus",
+  "displayName": "Gatus",
+  "configFiles": [
+    {
+      "path": "/config/config.yaml",
+      "seed": "seed/config.yaml",
+      "reason": "gatus exits with \"configuration file not found\" and never starts",
+      "docs": "https://github.com/TwiN/gatus"
+    }
+  ]
+}
 ```
 
-If that prints valid YAML with no errors, you're good.
+| Field | |
+|---|---|
+| `path` | **Required.** Container-side path of the file the app opens. Some bind mount in your compose must cover it — the file itself, or a directory above it. |
+| `seed` | Optional. A default config you ship in the template, under `seed/`. It is copied to the host side of that bind before the container starts. |
+| `reason` | **Required.** What the app does without the file, in the app's own words. It is quoted verbatim when the install refuses. |
+| `docs` | Optional. Upstream documentation for writing the file. |
 
-### 6. Submit your PR
+Ship a `seed` whenever a default exists that genuinely runs — the smallest file
+the app *accepts*, not the smallest that parses. An existing file on the host is
+never overwritten, so an operator's own config and a re-install both survive.
+
+Leave `seed` out when only the operator can supply the file: cookie jars, API
+credentials, licence keys, a boot ISO. The install then refuses and names the
+file, which is honest, instead of deploying a container that cannot run.
+
+And if the file is one the **app itself creates** — a database, a log, a
+generated certificate — do not declare it at all. Bind its parent **directory**
+instead and let the app create it:
+
+```yaml
+    volumes:
+      - /opt/appdata/your-app/data:/data          # good
+    # - /opt/appdata/your-app/app.db:/data/app.db  # becomes a directory
+```
+
+### 6. Test it
+
+```bash
+docker compose -f your-category/your-subcategory/your-app-name/docker-compose.yml config
+python3 scripts/check-config-seeds.py
+python3 scripts/audit-catalog.py --skip-lxc
+```
+
+If the compose prints valid YAML and both scripts exit 0, you're good. The audit
+is a ratchet: it fails only if your template makes a defect type *worse* than
+`scripts/catalog-audit-baseline.json` records.
+
+### 7. Submit your PR
 
 Title: `Add <app-name> to community/<category>`
 

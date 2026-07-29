@@ -1,0 +1,18 @@
+# Installed by Eight.ly OS on first install, and never overwritten afterwards.
+#
+# gatus refuses to start without a configuration file ("configuration file not
+# found"), and also rejects one that declares no endpoints, so this is the
+# smallest file that actually runs — an empty or fully commented-out file is not
+# a fix. The endpoint below watches gatus's own listener over TCP: true on any
+# box, needs no credentials and no knowledge of what you run, so the dashboard
+# comes up green on a fresh install.
+#
+# Replace it with the services you want monitored and restart the container.
+# Syntax: https://github.com/TwiN/gatus
+endpoints:
+  - name: gatus
+    group: eight.ly
+    url: "tcp://127.0.0.1:8080"
+    interval: 60s
+    conditions:
+      - "[CONNECTED] == true"
