@@ -5,5 +5,13 @@
   "projectUrl": "https://github.com/munkireport/munkireport-php?tab=readme-ov-file#munkireport",
   "supportUrl": "https://github.com/munkireport/munkireport-php/issues",
   "iconUrl": "https://raw.githubusercontent.com/mak-cs/unraid/master/icons/munkireport.png",
-  "author": "mak-cs"
+  "author": "mak-cs",
+  "configFiles": [
+    {
+      "path": "/usr/local/etc/php/conf.d/php_custom.ini",
+      "seed": "seed/php_custom.ini",
+      "reason": "MunkiReport itself runs on PHP's stock settings, so this file is an override rather than a requirement - but PHP expects a file at /usr/local/etc/php/conf.d/php_custom.ini and this mount puts a directory where an ini file belongs. Upstream recommends this exact file for raising the upload size and other PHP limits.",
+      "docs": "https://github.com/munkireport/munkireport-php/wiki/Further-customizing-Docker"
+    }
+  ]
 }

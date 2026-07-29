@@ -5,5 +5,13 @@
   "projectUrl": "https://github.com/traccar/traccar",
   "supportUrl": "https://github.com/traccar/traccar/issues",
   "iconUrl": "https://raw.githubusercontent.com/selfhosters/unRAID-CA-templates/master/templates/img/traccar.png",
-  "author": "selfhosters-discord"
+  "author": "selfhosters-discord",
+  "configFiles": [
+    {
+      "path": "/opt/traccar/conf/traccar.xml",
+      "seed": "seed/traccar.xml",
+      "reason": "Traccar reads /opt/traccar/conf/traccar.xml for its database settings on startup; with a directory at that path it cannot load a configuration and the service never comes up. Its shipped default is an embedded H2 database, which is everything Traccar needs to start and accept its first login.",
+      "docs": "https://www.traccar.org/configuration-file/"
+    }
+  ]
 }

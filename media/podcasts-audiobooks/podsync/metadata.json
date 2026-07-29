@@ -1,5 +1,12 @@
 {
   "name": "podsync",
   "displayName": "Podsync",
-  "description": "Turn YouTube or Vimeo channels, users, or playlists into podcast feeds. This container expects a `config.toml` file in the \"Config Location\" path for settings. Refer to the Podsync documentation at..."
+  "description": "Turn YouTube or Vimeo channels, users, or playlists into podcast feeds. This container expects a `config.toml` file in the \"Config Location\" path for settings. Refer to the Podsync documentation at...",
+  "configFiles": [
+    {
+      "path": "/app/config.toml",
+      "reason": "Podsync has nothing to sync until the operator supplies their own YouTube or Vimeo API token and at least one [feeds] entry naming the channel or playlist URL to turn into a podcast; a config with no token and no feeds produces no feeds at all.",
+      "docs": "https://github.com/mxpv/podsync#configuration"
+    }
+  ]
 }

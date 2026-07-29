@@ -1,5 +1,23 @@
 {
   "name": "addarr",
   "displayName": "Addarr",
-  "description": "TelegramBot for Sonarr and Radarr"
+  "description": "TelegramBot for Sonarr and Radarr",
+  "configFiles": [
+    {
+      "path": "/app/admin.txt",
+      "reason": "Addarr limits its admin commands to the Telegram usernames or chat IDs listed one per line in admin.txt; only you know your own Telegram identity, and an empty list leaves the bot with no administrator at all.",
+      "docs": "https://github.com/waterboy1602/Addarr/blob/master/README.md"
+    },
+    {
+      "path": "/app/chatid.txt",
+      "seed": "seed/chatid.txt",
+      "reason": "Addarr appends a chatid - username line to chatid.txt each time a user passes the password prompt and reads it back to decide who is allowed to use the bot, so the file only has to exist and start empty.",
+      "docs": "https://github.com/waterboy1602/Addarr/blob/master/README.md"
+    },
+    {
+      "path": "/app/config.yaml",
+      "reason": "Addarr cannot log in to Telegram or reach your library until config.yaml holds your Telegram bot token and the address and API key of your Sonarr or Radarr; upstream ships those fields blank.",
+      "docs": "https://github.com/waterboy1602/Addarr/blob/master/README.md"
+    }
+  ]
 }

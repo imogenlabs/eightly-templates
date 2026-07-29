@@ -1,0 +1,26 @@
+# ---------------------------------------------------------------------------
+# Plate-Minder config.yaml - installed by Eight.ly OS
+#
+# Eight.ly OS writes this file once and never overwrites it. Docker turns a
+# missing bind-mount path into a directory, and Plate-Minder reads
+# /app/config.yaml as a file at startup, so it has to exist before first run.
+#
+# The values below are Plate-Minder's own built-in defaults (DEFAULT_CONFIG in
+# lib/constants.js). The container starts with them and detects nothing until
+# you add a camera source. Configure it either by editing this file on the host
+# at /opt/appdata/plateminder/config.yaml and restarting, or from the
+# plate-minder-web UI, which writes your settings back into this file.
+#
+# You also need an open-alpr-http-wrapper container reachable at the openALPR
+# url below - Plate-Minder cannot read plates without it.
+#
+# Docs: https://github.com/sclaflin/Plate-Minder#configyaml
+# ---------------------------------------------------------------------------
+sources: []
+filters: []
+openALPR:
+  url: http://open-alpr-http-wrapper:3000/detect
+recorders: []
+restService:
+  enable: true
+  port: 4000

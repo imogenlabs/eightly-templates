@@ -1,0 +1,21 @@
+# Installed by Eight.ly OS. This file is never overwritten by an update or a reinstall.
+# It is the bot policy Anubis uses to decide who gets a proof-of-work challenge.
+# Rules are evaluated top to bottom and the first match wins. Edit the rules below
+# and restart the container to apply them.
+# Reference: https://anubis.techaro.lol/docs/
+bots:
+  - name: allow-well-known
+    path_regex: ^/\.well-known/.*$
+    action: ALLOW
+
+  - name: allow-robots-txt
+    path_regex: ^/robots\.txt$
+    action: ALLOW
+
+  - name: challenge-browsers
+    user_agent_regex: Mozilla
+    action: CHALLENGE
+
+  - name: allow-everything-else
+    user_agent_regex: .
+    action: ALLOW

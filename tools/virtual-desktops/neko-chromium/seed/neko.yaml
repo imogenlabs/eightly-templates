@@ -1,0 +1,19 @@
+# Installed by Eight.ly OS. Neko starts on its built-in defaults, but its WebRTC
+# ephemeral port range has to match the UDP ports this template publishes
+# (52000-52100), so that range is pinned here.
+# Eight.ly OS never overwrites this file once it exists - change the room
+# passwords below and restart the container. If you reach this container across
+# NAT, also add webrtc.nat1to1 with the address clients connect to.
+# Reference: https://neko.m1k1o.net/docs/v3/configuration
+
+server:
+  bind: "0.0.0.0:8080"
+
+member:
+  provider: multiuser
+  multiuser:
+    user_password: "neko"
+    admin_password: "admin"
+
+webrtc:
+  epr: "52000-52100"

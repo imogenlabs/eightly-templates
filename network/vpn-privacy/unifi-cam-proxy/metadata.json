@@ -4,5 +4,12 @@
   "description": "SSH to your config folder (/mnt/user/appdata/unifi-cam-proxy) Run: openssl ecparam -out /tmp/private.key -name prime256v1 -genkey -noout openssl req -new -sha256 -key /tmp/private.key -out /tmp/ser...",
   "projectUrl": "https://unifi-cam-proxy.com/",
   "supportUrl": "https://github.com/keshavdv/unifi-cam-proxy/issues",
-  "author": "patrickstigler"
+  "author": "patrickstigler",
+  "configFiles": [
+    {
+      "path": "/client.pem",
+      "reason": "unifi-cam-proxy cannot adopt a camera into UniFi Protect without the client certificate, so it never completes adoption and no stream appears; the certificate is one you generate with openssl and register against your own NVR.",
+      "docs": "https://unifi-cam-proxy.com/"
+    }
+  ]
 }

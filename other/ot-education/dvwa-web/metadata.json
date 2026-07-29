@@ -5,5 +5,13 @@
   "projectUrl": "https://dvwa.co.uk/",
   "supportUrl": "https://hub.docker.com/r/vulnerables/web-dvwa/",
   "iconUrl": "https://github.com/natcoso9955/unRAID-docker/raw/master/icons/dvwa-logo-2.png",
-  "author": "natcoso9955"
+  "author": "natcoso9955",
+  "configFiles": [
+    {
+      "path": "/var/www/html/php.ini",
+      "seed": "seed/php.ini",
+      "reason": "DVWA ships this php.ini in its own web root to switch on allow_url_fopen and allow_url_include, which the Remote File Inclusion exercises need; nothing in it is specific to your machine.",
+      "docs": "https://github.com/digininja/DVWA#php-configuration"
+    }
+  ]
 }

@@ -5,5 +5,22 @@
   "projectUrl": "https://github.com/Thom-x/docker-fr24feed-piaware-dump1090-mutability",
   "supportUrl": "https://github.com/Thom-x/docker-fr24feed-piaware-dump1090-mutability/issues",
   "iconUrl": "https://github.com/FoxxMD/unraid-docker-templates/raw/master/icons/flightaware.jpg",
-  "author": "foxxmd"
+  "author": "foxxmd",
+  "configFiles": [
+    {
+      "path": "/etc/fr24feed.ini",
+      "reason": "fr24feed uploads nothing until fr24feed.ini carries the sharing key FlightRadar24 issued to your account, together with your receiver's latitude, longitude and altitude. The key comes out of FlightRadar24's signup wizard and is personal to you, so it cannot be shipped.",
+      "docs": "https://github.com/Thom-x/docker-fr24feed-piaware-dump1090-mutability"
+    },
+    {
+      "path": "/etc/piaware.conf",
+      "reason": "piaware.conf holds the FlightAware feeder ID - or your FlightAware username and password - that claims this receiver against your account, plus the receiver's location. Without it PiAware has no identity to feed under and FlightAware discards the data.",
+      "docs": "https://github.com/Thom-x/docker-fr24feed-piaware-dump1090-mutability"
+    },
+    {
+      "path": "/usr/lib/fr24/public_html/config.js",
+      "reason": "config.js is the settings file for the FlightRadar24 map page: it sets the centre latitude and longitude, default zoom and range rings for your receiver's site. The image ships its own copy, so anything in the way blanks the map, and only you know where your antenna stands.",
+      "docs": "https://github.com/Thom-x/docker-fr24feed-piaware-dump1090-mutability"
+    }
+  ]
 }

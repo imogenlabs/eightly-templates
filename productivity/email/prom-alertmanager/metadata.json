@@ -5,5 +5,13 @@
   "projectUrl": "https://github.com/prometheus/alertmanager",
   "supportUrl": "https://github.com/prometheus/alertmanager/issues",
   "iconUrl": "https://raw.githubusercontent.com/selfhosters/unRAID-CA-templates/master/templates/img/prometheus.png",
-  "author": "selfhosters-discord"
+  "author": "selfhosters-discord",
+  "configFiles": [
+    {
+      "path": "/etc/alertmanager/alertmanager.yaml",
+      "seed": "seed/alertmanager.yaml",
+      "reason": "Alertmanager refuses to start without a config file and needs at least a route plus a matching receiver; it exits on a load error rather than running unconfigured. This default accepts every alert and sends it to a receiver with no integrations, so the service and its web UI come up while you add a real receiver.",
+      "docs": "https://prometheus.io/docs/alerting/latest/configuration/"
+    }
+  ]
 }

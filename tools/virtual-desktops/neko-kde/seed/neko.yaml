@@ -1,0 +1,30 @@
+# ---------------------------------------------------------------------------
+# neko.yaml - installed by Eight.ly OS when this app was deployed.
+#
+# Neko's config file is optional (it has built-in defaults), but this template
+# mounts one, so a file has to exist here. These are neko's own defaults, with
+# the WebRTC ephemeral port range set to match the 52000-52100/udp range this
+# template publishes - without that, neko would listen on 59000-59100 and no
+# client could ever connect.
+#
+# Eight.ly OS installed this file once and will never overwrite it. CHANGE THE
+# PASSWORDS below, then restart the container. Edit on the host at:
+#     /opt/appdata/neko/config.yaml
+#
+# Reference: https://neko.m1k1o.net/docs/v3/configuration
+# ---------------------------------------------------------------------------
+server:
+  bind: "0.0.0.0:8080"
+
+member:
+  provider: "multiuser"
+  multiuser:
+    user_password: "neko"
+    admin_password: "admin"
+
+desktop:
+  screen: "1280x720@30"
+
+webrtc:
+  epr: "52000-52100"
+  icelite: false

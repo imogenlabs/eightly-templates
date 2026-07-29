@@ -1,0 +1,22 @@
+# ---------------------------------------------------------------------------
+# dynamic-whitelist.yml - installed by Eight.ly OS when this app was deployed.
+#
+# TraefikShaper needs this file to already exist: it opens it for reading on
+# every request. This seed is the same empty allow-list (loopback only) that
+# TraefikShaper writes for itself, so it is safe for Traefik to load on day one.
+#
+# Eight.ly OS installed this file once and will never overwrite it. TraefikShaper
+# itself rewrites the whole file at startup and on every approved knock, so these
+# comments disappear the first time the container runs - that is expected.
+#
+# Point Traefik's file provider at this path, and edit it on the host at:
+#     /opt/appdata/traefikshaper/app/dynamic-whitelist.yml
+#
+# Reference: https://github.com/l4rm4nd/TraefikShaper
+# ---------------------------------------------------------------------------
+http:
+  middlewares:
+    dynamic-ipwhitelist:
+      IPAllowList:
+        sourceRange:
+        - 127.0.0.1/32

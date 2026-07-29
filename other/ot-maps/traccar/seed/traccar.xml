@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE properties SYSTEM 'http://java.sun.com/dtd/properties.dtd'>
+<!--
+  traccar.xml - installed by Eight.ly OS
+
+  Eight.ly OS writes this file once and never overwrites it. Docker turns a
+  missing bind-mount path into a directory, and Traccar reads
+  /opt/traccar/conf/traccar.xml as a file at startup, so it has to exist
+  before the container first starts.
+
+  These are Traccar's own shipped defaults: an embedded H2 database under
+  /opt/traccar/data, which this template already keeps on a persistent
+  volume. Traccar starts as-is - open the web UI on port 8082 and register
+  the first account, which becomes the administrator.
+
+  Add entries below to switch to MySQL or PostgreSQL, configure mail, or
+  enable extra device protocols. Edit on the host at
+  /opt/appdata/traccar/traccar.xml, then restart the container.
+
+  Docs: https://www.traccar.org/configuration-file/
+-->
+<properties>
+
+    <entry key='database.driver'>org.h2.Driver</entry>
+    <entry key='database.url'>jdbc:h2:./data/database</entry>
+    <entry key='database.user'>sa</entry>
+    <entry key='database.password'></entry>
+
+</properties>

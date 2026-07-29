@@ -5,5 +5,12 @@
   "projectUrl": "https://github.com/filebrowser/filebrowser",
   "supportUrl": "https://github.com/filebrowser/filebrowser/issues",
   "iconUrl": "https://raw.githubusercontent.com/logandwaters/Plug-and-Play-Docker/refs/heads/main/file_browser_pnp/logo.png",
-  "author": "lwater"
+  "author": "lwater",
+  "configFiles": [
+    {
+      "path": "/database.db",
+      "reason": "File Browser initialises its own database on first run, but only if the path FB_DATABASE points at is already an empty file. With a directory there it cannot open its database and exits. Create an empty file and leave it empty; File Browser fills it in.",
+      "docs": "https://filebrowser.org/installation"
+    }
+  ]
 }

@@ -5,5 +5,12 @@
   "projectUrl": "https://nitter.net",
   "supportUrl": "https://github.com/zedeus/nitter/issues",
   "iconUrl": "https://raw.githubusercontent.com/nwithan8/unraid_templates/master/images/nitter-icon.png",
-  "author": "grtgbln"
+  "author": "grtgbln",
+  "configFiles": [
+    {
+      "path": "/src/nitter.conf",
+      "reason": "nitter.conf carries the hostname Nitter builds every link from, the address of the Redis/Valkey instance it caches in, and an hmacKey that signs media URLs - upstream's example marks it 'CHANGE THIS to a unique random value'. None of those can be guessed for your host, and Nitter will not serve pages without a reachable Redis.",
+      "docs": "https://github.com/zedeus/nitter#configuration"
+    }
+  ]
 }
