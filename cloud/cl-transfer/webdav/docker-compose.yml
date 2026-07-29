@@ -9,7 +9,16 @@ services:
       - PGID=${PGID:-1000}
       - PUID=${PUID:-1000}
       - TZ=${TZ:-UTC}
-      - AUTH_TYPE=Basic|Digest
+      # The image's entrypoint refuses anything that is not exactly "Basic" or
+      # "Digest" and exits 1 on its first line, before it ever touches
+      # /var/lib/dav. This template shipped the DOCUMENTATION string - "Basic|
+      # Digest" meaning "one of these" - as the literal value, so the container
+      # died with `Basic|Digest: Unknown AuthType` every start (EOS-1088).
+      - AUTH_TYPE=${WEBDAV_AUTH_TYPE:-Basic}
+      # Bare ${...} with no default, so the required-setting guard asks for them
+      # rather than publishing a writable WebDAV share with no credentials.
+      - USERNAME=${WEBDAV_USERNAME}
+      - PASSWORD=${WEBDAV_PASSWORD}
     ports:
       - 5000:80/tcp
     networks:
@@ -17,7 +26,8 @@ services:
     volumes:
       - /opt/appdata/webdav/data:/var/lib/dav:rw
     healthcheck:
-      test: ["CMD-SHELL", "wget --no-verbose --tries=1 --spider http://localhost:80/ || exit 1"]
+      # An authenticated share answers 401 at /, which is health, not failure.
+      test: ["CMD-SHELL", "wget -q -S -O /dev/null http://localhost:80/ 2>&1 | grep -qE 'HTTP/[0-9.]+ (200|401)' || exit 1"]
       interval: 30s
       timeout: 10s
       retries: 3

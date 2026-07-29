@@ -5,6 +5,17 @@ services:
     container_name: rclone
     image: rclone/rclone:latest
     restart: unless-stopped
+    # The image's entrypoint IS `rclone`, and it ships no default command, so a
+    # template without one runs the CLI with no subcommand: it prints its usage
+    # and exits 2. Measured on os-dev before this line existed - install
+    # reported success, container restarted until it was reaped (EOS-1088).
+    #
+    # `rcd` is the remote-control daemon, which is the thing the published port
+    # and the Traefik labels below were always for. Credentials are deliberately
+    # bare ${...} with no default: that routes them through the required-setting
+    # guard so the operator is asked, rather than shipping an unauthenticated
+    # file-operations API on the LAN.
+    command: rcd --rc-addr=:5572 --rc-user=${RCLONE_USER} --rc-pass=${RCLONE_PASS}
     environment:
       - PGID=${PGID:-1000}
       - PUID=${PUID:-1000}
@@ -17,7 +28,10 @@ services:
       - /opt/appdata/rclone/config/rclone:/config/rclone:rw
       - /opt/appdata/rclone/data:/data:rw
     healthcheck:
-      test: ["CMD-SHELL", "wget --no-verbose --tries=1 --spider http://localhost:5572/ || exit 1"]
+      # 401 means the daemon is up and authenticating, which is health. Plain
+      # --spider treats any non-2xx as dead, so it would report a correctly
+      # secured rclone as failed.
+      test: ["CMD-SHELL", "wget -q -S -O /dev/null http://localhost:5572/ 2>&1 | grep -qE 'HTTP/[0-9.]+ (200|401)' || exit 1"]
       interval: 30s
       timeout: 10s
       retries: 3
