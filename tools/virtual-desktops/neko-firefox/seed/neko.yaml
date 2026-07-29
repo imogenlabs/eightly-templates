@@ -1,0 +1,34 @@
+# ---------------------------------------------------------------------------
+# neko.yaml - installed by Eight.ly OS
+#
+# Eight.ly OS writes this file once and never overwrites it. The neko image
+# already ships its own neko.yaml at /etc/neko/neko.yaml and this mount lands
+# on top of it, so when Docker turns a missing bind-mount path into a
+# directory neko starts with no member provider and nobody can log in.
+#
+# The values below are neko's own shipped defaults, with the WebRTC ephemeral
+# port range set to the 52000-52100/udp this template publishes (neko's stock
+# range is 59000-59100 and would not match the published ports).
+#
+# CHANGE THE TWO PASSWORDS BELOW before letting anyone reach this container.
+#
+# Edit on the host at /opt/appdata/neko/config.yaml, then restart.
+# Docs: https://neko.m1k1o.net/docs/v3/configuration
+# ---------------------------------------------------------------------------
+desktop:
+  screen: "1920x1080@60"
+
+member:
+  provider: "multiuser"
+  multiuser:
+    admin_password: "admin"
+    user_password: "neko"
+
+session:
+  merciful_reconnect: true
+  implicit_hosting: false
+  cookie:
+    enabled: false
+
+webrtc:
+  epr: "52000-52100"

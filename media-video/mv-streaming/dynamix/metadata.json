@@ -5,5 +5,25 @@
   "projectUrl": "https://github.com/TheImaginear/dynamiX",
   "supportUrl": "https://github.com/TheImaginear/dynamiX/issues",
   "iconUrl": "https://raw.githubusercontent.com/nwithan8/unraid_templates/master/images/dynamix-icon.png",
-  "author": "grtgbln"
+  "author": "grtgbln",
+  "configFiles": [
+    {
+      "path": "/app/config.json",
+      "seed": "seed/config.json",
+      "reason": "DynamiX boots its web UI on port 1166 with the default config and logs \"Configuration file 'config.json' not found. Creating a default configuration.\" if it is missing; the Plex URL and token are then entered in the app's own Settings page rather than by hand.",
+      "docs": "https://github.com/TheImaginear/dynamiX"
+    },
+    {
+      "path": "/app/run_state.json",
+      "seed": "seed/run_state.json",
+      "reason": "run_state.json is DynamiX's own scheduler bookmark (last run, next run, how many collections were pinned today); the app writes it after every cycle, and this seed is byte-for-byte the idle state DynamiX generates for itself when the file is absent.",
+      "docs": "https://github.com/TheImaginear/dynamiX"
+    },
+    {
+      "path": "/app/used_collections.json",
+      "seed": "seed/used_collections.json",
+      "reason": "used_collections.json is DynamiX's own exclusion ledger of collections it has already pinned and when they expire; the app creates and rewrites it, and an empty object is exactly the fresh-install state, so nothing is excluded on the first run.",
+      "docs": "https://github.com/TheImaginear/dynamiX"
+    }
+  ]
 }

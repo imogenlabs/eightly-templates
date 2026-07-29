@@ -1,0 +1,34 @@
+# serverconfig.txt -- installed by Eight.ly OS.
+#
+# Eight.ly OS creates this file for you on first install. Docker creates a
+# DIRECTORY at any bind-mount path that does not exist, which leaves the
+# server with no readable configuration at all. This file is written once and
+# is NEVER overwritten by an update, a redeploy or a container restart --
+# anything you change here is kept.
+#
+# To edit it: change
+# /opt/appdata/tmodloader/terraria/terraria-server/serverconfig.txt on the host
+# and restart the container.
+#
+# NOTE: this image normally builds its own config from the TMOD_ environment
+# variables in the compose file, and only reads this file when you set
+# TMOD_USECONFIGFILE=Yes. The values below match the TMOD_ defaults in the
+# template, so the two agree either way.
+#
+# Reference: https://github.com/JACOBSMILE/tmodloader1.4
+
+world=/data/tModLoader/Worlds/World.wld
+worldpath=/data/tModLoader/Worlds
+worldname=World
+autocreate=2
+difficulty=0
+seed=
+maxplayers=8
+port=7777
+password=docker
+motd=Welcome to tModLoader
+secure=1
+language=en-US
+npcstream=60
+priority=1
+upnp=0

@@ -4,5 +4,12 @@
   "description": "Collaborative office suite, end-to-end encrypted and open-source.",
   "projectUrl": "https://cryptpad.fr/",
   "iconUrl": "https://raw.githubusercontent.com/A75G/docker-templates/master/templates/icons/cryptpad.png",
-  "author": "a75g"
+  "author": "a75g",
+  "configFiles": [
+    {
+      "path": "/cryptpad/config/config.js",
+      "reason": "CryptPad will not serve pads until config.js sets httpUnsafeOrigin to the exact URL your users browse to, and httpSafeOrigin to a second, different sandbox domain. No default can guess either, and getting them wrong breaks the editor rather than failing loudly.",
+      "docs": "https://docs.cryptpad.org/en/admin_guide/installation.html"
+    }
+  ]
 }

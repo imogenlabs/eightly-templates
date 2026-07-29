@@ -5,5 +5,13 @@
   "projectUrl": "https://github.com/maschhoff/docker/tree/master/icecast",
   "supportUrl": "https://github.com/maschhoff/docker/issues",
   "iconUrl": "https://rockhost.com/wp-content/uploads/2018/11/icecast-server-hosting-cdn.jpg",
-  "author": "knex666"
+  "author": "knex666",
+  "configFiles": [
+    {
+      "path": "/etc/icecast.xml",
+      "seed": "seed/icecast.xml",
+      "reason": "Icecast is started as 'icecast -c /etc/icecast.xml' and exits immediately with a config parse error when that path is not a readable XML file, so the container sits in a restart loop.",
+      "docs": "https://icecast.org/docs/icecast-latest/config-file.html"
+    }
+  ]
 }

@@ -1,0 +1,51 @@
+# config.yaml -- installed by Eight.ly OS.
+#
+# Eight.ly OS creates this file for you on first install. Docker creates a
+# DIRECTORY at any bind-mount path that does not exist, and Malla then fails to
+# read its configuration. This file is written once and is NEVER overwritten by
+# an update, a redeploy or a container restart -- anything you change here is
+# kept.
+#
+# To edit it: change /opt/appdata/malla/config.yaml on the host and restart the
+# container.
+#
+# Every setting here is optional and shown at its upstream default, so Malla
+# boots on port 5008 with no further input. Each one can also be overridden
+# with a MALLA_ environment variable, and the environment wins.
+#
+# Reference: https://github.com/zenitraM/malla
+
+name: "Malla"
+
+# Flask session signing key. CHANGE THIS to any long random string.
+secret_key: "change-me-eightly-os-default"
+
+database_file: "/app/data/meshtastic_history.db"
+host: "0.0.0.0"
+port: 5008
+debug: false
+log_level: "INFO"
+
+home_markdown: |
+  # Welcome to Malla
+  This content is written in **Markdown** and will appear at the top of the
+  dashboard.
+
+# ---------------------------------------------------------------------------
+# MQTT capture settings (used by malla-capture)
+# ---------------------------------------------------------------------------
+# The web dashboard runs without these. Point them at your own Meshtastic MQTT
+# broker if you also run the capture component.
+#
+# mqtt_broker_address: "127.0.0.1"
+# mqtt_port: 1883
+# mqtt_username: ""
+# mqtt_password: ""
+# mqtt_topic_prefix: "msh"
+# mqtt_topic_suffix: "/+/+/+/#"
+
+# Base64 key(s) used to decrypt secondary channels, comma separated.
+# default_channel_key: "1PG7OiApB1nwvP+rz05pAQ=="
+
+# Hours after which old data is deleted (0 = never).
+# data_retention_hours: 0

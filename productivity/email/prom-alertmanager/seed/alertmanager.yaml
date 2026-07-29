@@ -1,0 +1,30 @@
+# ---------------------------------------------------------------------------
+# Alertmanager configuration - installed by Eight.ly OS
+#
+# Eight.ly OS writes this file once and never overwrites it. Docker turns a
+# missing bind-mount path into a directory, and Alertmanager reads its config
+# as a file, so it has to exist before the container first starts.
+#
+# This is a valid minimal routing tree: every alert is grouped and routed to a
+# receiver that has no integrations, which Alertmanager accepts and treats as
+# "drop it". The service starts and the web UI on :9093 works. Add your own
+# receiver (email_configs, slack_configs, pagerduty_configs, webhook_configs)
+# and point route.receiver at it to actually be notified.
+#
+# NOTE: the stock prom/alertmanager image starts with
+# --config.file=/etc/alertmanager/alertmanager.yml - note .yml, not .yaml. For
+# Alertmanager to read THIS file, either mount it as alertmanager.yml or pass a
+# matching --config.file argument to the container.
+#
+# Edit on the host at /opt/appdata/alertmanager/alertmanager.yaml, then restart.
+# Docs: https://prometheus.io/docs/alerting/latest/configuration/
+# ---------------------------------------------------------------------------
+route:
+  group_by: ['alertname']
+  group_wait: 30s
+  group_interval: 5m
+  repeat_interval: 1h
+  receiver: 'null'
+
+receivers:
+  - name: 'null'

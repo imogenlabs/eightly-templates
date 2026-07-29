@@ -3,5 +3,17 @@
   "displayName": "Cryptomator Webdav",
   "description": "Docker image built from https://github.com/greycubesgav/cryptomator-webdav",
   "iconUrl": "https://github.com/greycubesgav/unraid-templates/raw/main/cryptomator-webdav/images/cryptomator_logo.png",
-  "author": "beastieg"
+  "author": "beastieg",
+  "configFiles": [
+    {
+      "path": "/etc/stunnel/stunnel.pem",
+      "reason": "stunnel needs a real certificate file here: this PEM must hold your own TLS certificate and its matching private key, and it replaces the self-signed certificate the image already carries for the WebDAV endpoint on port 8443. Only you can supply a certificate issued for your own hostname.",
+      "docs": "https://github.com/greycubesgav/cryptomator-webdav#using-a-signed-cert"
+    },
+    {
+      "path": "/vault.pass",
+      "reason": "This file holds the password to your encrypted Cryptomator vault. The entrypoint reads /vault.pass and hands it to cryptomator-cli to unlock the vault mounted at /vault; without your password the vault stays locked and the WebDAV share exposes nothing.",
+      "docs": "https://github.com/greycubesgav/cryptomator-webdav#usage-instructions"
+    }
+  ]
 }

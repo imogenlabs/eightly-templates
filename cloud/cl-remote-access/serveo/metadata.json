@@ -5,5 +5,17 @@
   "projectUrl": "https://serveo.net/",
   "supportUrl": "https://github.com/taichunmin/docker-serveo-server/issues",
   "iconUrl": "https://raw.githubusercontent.com/nwithan8/unraid_templates/master/images/serveo-server-icon.png",
-  "author": "grtgbln"
+  "author": "grtgbln",
+  "configFiles": [
+    {
+      "path": "/certs/letsencrypt.crt",
+      "reason": "serveo-server terminates HTTPS with this certificate and has no way to issue one for itself, so until you place a certificate for the hostname you are tunnelling the HTTPS listener has nothing to present.",
+      "docs": "https://github.com/taichunmin/docker-serveo-server"
+    },
+    {
+      "path": "/certs/letsencrypt.key",
+      "reason": "This is the private key that goes with the Serveo TLS certificate. It is issued to you along with the certificate and only you can supply it; serveo-server never writes one.",
+      "docs": "https://github.com/taichunmin/docker-serveo-server"
+    }
+  ]
 }

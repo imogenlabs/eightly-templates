@@ -4,5 +4,12 @@
   "description": "Pomerium - Secure, identity-aware access from anywhere.",
   "projectUrl": "https://www.pomerium.com/",
   "iconUrl": "https://raw.githubusercontent.com/Lowess/docker-templates-unraid/main/Lowess/images/pomerium.png",
-  "author": "florian-dambrine"
+  "author": "florian-dambrine",
+  "configFiles": [
+    {
+      "path": "/pomerium/config.yaml",
+      "reason": "Pomerium proxies nothing until config.yaml lists the routes to protect and the identity provider client id and secret used to log people in; those routes are your own hostnames and the IdP credentials come from your Google, Okta or Azure tenant.",
+      "docs": "https://www.pomerium.com/docs/internals/configuration"
+    }
+  ]
 }

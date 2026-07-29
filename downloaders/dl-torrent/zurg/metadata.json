@@ -5,5 +5,17 @@
   "projectUrl": "https://github.com/debridmediamanager/zurg-testing",
   "supportUrl": "https://github.com/debridmediamanager/zurg-testing/issues",
   "iconUrl": "https://raw.githubusercontent.com/nwithan8/unraid_templates/master/images/zurg-icon.png",
-  "author": "grtgbln"
+  "author": "grtgbln",
+  "configFiles": [
+    {
+      "path": "/app/config.yml",
+      "reason": "zurg is a WebDAV front end for a Real-Debrid account, so without a config.yml carrying the operator's Real-Debrid API token it has no library to serve and cannot start.",
+      "docs": "https://github.com/debridmediamanager/zurg-testing#readme"
+    },
+    {
+      "path": "/app/plex_update.sh",
+      "reason": "zurg runs this script as its on_library_update hook to tell Plex to rescan, and the script has to contain the operator's own Plex server URL and X-Plex-Token, which nobody else can supply.",
+      "docs": "https://github.com/debridmediamanager/zurg-testing/blob/main/plex_update.sh"
+    }
+  ]
 }

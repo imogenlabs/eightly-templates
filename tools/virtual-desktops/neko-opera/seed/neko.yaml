@@ -1,0 +1,31 @@
+# neko.yaml -- installed by Eight.ly OS.
+#
+# Eight.ly OS creates this file for you on first install. Docker creates a
+# DIRECTORY at any bind-mount path that does not exist, and neko then fails to
+# read its configuration on startup. This file is written once and is NEVER
+# overwritten by an update, a redeploy or a container restart -- anything you
+# change here is kept.
+#
+# To edit it: change /opt/appdata/neko/config.yaml on the host and restart the
+# container.
+#
+# CHANGE BOTH PASSWORDS BELOW. They are the upstream defaults and are public
+# knowledge; anyone who reaches this container with them gets a real browser
+# inside your network.
+#
+# Reference: https://neko.m1k1o.net/docs/v3/configuration
+
+member:
+  provider: multiuser
+  multiuser:
+    user_password: "neko"
+    admin_password: "admin"
+
+webrtc:
+  # Must match the UDP port range published in the compose file.
+  epr: "52000-52100"
+  icelite: false
+  icetrickle: true
+  # If this host is behind NAT and you connect from outside it, set the public
+  # address here, e.g.
+  # nat1to1: "203.0.113.10"

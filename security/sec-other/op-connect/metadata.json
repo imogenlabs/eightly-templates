@@ -4,5 +4,12 @@
   "description": "The 1Password Connect server serves the Connect server REST API.",
   "projectUrl": "https://github.com/1Password/connect",
   "iconUrl": "https://github.com/undead-reaper/unraid-templates/blob/master/op-connect/op-connect.png?raw=true",
-  "author": "undead-reaper"
+  "author": "undead-reaper",
+  "configFiles": [
+    {
+      "path": "/home/opuser/.op/1password-credentials.json",
+      "reason": "1password-credentials.json is the Connect server's own identity, issued once by 1Password when the operator creates a Connect server in their account; without it the Connect API has no vault to serve and cannot decrypt anything.",
+      "docs": "https://developer.1password.com/docs/connect/get-started/#step-1-set-up-a-secrets-automation-workflow"
+    }
+  ]
 }

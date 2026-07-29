@@ -4,5 +4,17 @@
   "description": "Belabox receiver-side (srtla, srt-live-transmit, srt-live-server and noalbs) in a single container.",
   "projectUrl": "https://github.com/kezzkezzkezz/belabox-receiver",
   "iconUrl": "https://github.com/715209/nginx-obs-automatic-low-bitrate-switching/raw/v2/noalbsicopre2.ico",
-  "author": "kezzkezzkezz"
+  "author": "kezzkezzkezz",
+  "configFiles": [
+    {
+      "path": "/app/config.json",
+      "reason": "the bundled NOALBS switcher reads this file for the operator's own OBS websocket address, stream service credentials and chat bot token, and it will not run against somebody else's stream.",
+      "docs": "https://github.com/715209/nginx-obs-automatic-low-bitrate-switching/wiki"
+    },
+    {
+      "path": "/etc/sls/sls.conf",
+      "reason": "srt-live-server takes the publish and play stream IDs from this file, and belabox-receiver has the operator generate a secret stream ID of their own before anything is allowed to publish to the receiver.",
+      "docs": "https://github.com/Edward-Wu/srt-live-server#configuration"
+    }
+  ]
 }

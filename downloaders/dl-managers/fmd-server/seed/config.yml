@@ -1,0 +1,36 @@
+# config.yml -- installed by Eight.ly OS.
+# Eight.ly OS writes this file only when it is missing and never overwrites it,
+# so your edits survive container updates and reinstalls.
+# Edit it on the host at /opt/appdata/fmd_server/config.yml and restart the
+# container to apply.
+# Every value below is FMD Server's own default; delete or comment out any line
+# to fall back to the built-in default.
+# Full reference:
+# https://gitlab.com/fmd-foss/fmd-server/-/blob/master/config.example.yml
+
+DatabaseDir: "/var/lib/fmd-server/db/"
+
+# Listening precedence: socket > HTTPS > HTTP.
+# This template puts FMD Server behind Traefik, which terminates TLS, so only
+# the plain HTTP port is enabled. Set ServerCrt/ServerKey and PortSecure if you
+# want FMD Server to terminate TLS itself.
+PortInsecure: "8080"
+PortSecure: ""
+ServerCrt: ""
+ServerKey: ""
+
+# Length of the generated user IDs.
+UserIdLength: 5
+
+# How many location points and pictures to keep per account.
+MaxSavedLoc: 500
+MaxSavedPic: 10
+
+# Empty means anyone who can reach the server can register a device.
+# Set a long random string (32+ characters) to keep your instance private.
+RegistrationToken: ""
+
+# Name of the header your reverse proxy uses to pass the real client IP.
+# Leave empty unless the proxy ALWAYS overwrites that header, otherwise a
+# client can spoof its own IP.
+RemoteIpHeader: ""

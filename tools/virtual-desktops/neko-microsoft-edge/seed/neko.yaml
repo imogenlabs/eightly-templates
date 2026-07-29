@@ -1,0 +1,27 @@
+# neko.yaml - installed by Eight.ly OS when this app was deployed.
+#
+# Neko runs entirely on built-in defaults, so this file sets only the
+# handful of values that have to agree with how this container is
+# published. The important one is the WebRTC ephemeral port range: neko
+# defaults to 59000-59100, which this template does not publish, so a
+# session would connect and then never receive any video. The range
+# below matches the 52000-52100/udp ports the compose file publishes.
+#
+# Eight.ly OS never overwrites this file on update. Edit it in this
+# app's appdata folder (/opt/appdata/neko/config.yaml) and restart the
+# container to apply your changes.
+#
+# CHANGE THE PASSWORDS BELOW BEFORE THIS SERVER IS REACHABLE BY ANYONE ELSE.
+# Reference: https://neko.m1k1o.net/docs/v3/configuration
+
+server:
+  bind: "0.0.0.0:8080"
+
+member:
+  provider: "multiuser"
+  multiuser:
+    admin_password: "admin"
+    user_password: "neko"
+
+webrtc:
+  epr: "52000-52100"

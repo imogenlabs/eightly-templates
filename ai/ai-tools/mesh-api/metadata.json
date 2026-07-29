@@ -5,5 +5,42 @@
   "projectUrl": "https://github.com/mr-tbot/mesh-api",
   "supportUrl": "https://github.com/mr-tbot/mesh-api/issues",
   "iconUrl": "https://raw.githubusercontent.com/nwithan8/unraid_templates/master/images/mesh-api-icon.png",
-  "author": "grtgbln"
+  "author": "grtgbln",
+  "configFiles": [
+    {
+      "path": "/app/commands_config.json",
+      "seed": "seed/commands_config.json",
+      "reason": "MESH-API loads commands_config.json at startup for its slash commands; the three commands shipped here (/ping, /weather, /funfact) are the upstream defaults and work with no user input.",
+      "docs": "https://github.com/mr-tbot/mesh-ai/blob/main/CONFIGURATION.md"
+    },
+    {
+      "path": "/app/config.json",
+      "reason": "config.json is where MESH-API is told which radio to talk to and which AI backend to use; without your serial port (for example /dev/ttyUSB0), your Meshtastic or MeshCore node's IP, and your LM Studio / Ollama / OpenAI endpoint and key, MESH-API starts with no mesh connection and cannot answer a single message.",
+      "docs": "https://github.com/mr-tbot/mesh-ai/blob/main/CONFIGURATION.md"
+    },
+    {
+      "path": "/app/messages.log",
+      "seed": "seed/messages.log",
+      "reason": "MESH-API appends every mesh message to messages.log and only ever opens it for append, so an empty file is all it needs; with a directory there instead it logs \"Could not write to messages.log\" for every message received.",
+      "docs": "https://github.com/mr-tbot/mesh-ai/blob/main/CONFIGURATION.md"
+    },
+    {
+      "path": "/app/messages_archive.json",
+      "seed": "seed/messages_archive.json",
+      "reason": "MESH-API keeps its message history in messages_archive.json, rewriting the whole file as a JSON array each time it saves; an empty array is exactly the state it starts from, and it prints \"No archive found; starting fresh.\" when the file is absent.",
+      "docs": "https://github.com/mr-tbot/mesh-ai/blob/main/CONFIGURATION.md"
+    },
+    {
+      "path": "/app/motd.json",
+      "seed": "seed/motd.json",
+      "reason": "motd.json holds the message of the day MESH-API sends to mesh users; the upstream default greeting works untouched, and with the file missing MESH-API logs \"motd.json not found\" and falls back to \"No MOTD available.\"",
+      "docs": "https://github.com/mr-tbot/mesh-ai/blob/main/CONFIGURATION.md"
+    },
+    {
+      "path": "/app/script.log",
+      "seed": "seed/script.log",
+      "reason": "script.log is MESH-API's own application log; it appends to it on every log line and truncates it itself once it passes 100 MB, so it only needs the file to exist.",
+      "docs": "https://github.com/mr-tbot/mesh-ai/blob/main/CONFIGURATION.md"
+    }
+  ]
 }

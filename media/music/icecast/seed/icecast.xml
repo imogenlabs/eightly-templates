@@ -1,0 +1,71 @@
+<!--
+  icecast.xml - installed by Eight.ly OS when this app was deployed.
+
+  This is the stock Icecast default configuration, the same one upstream
+  ships as icecast.xml.dist, with the paths this image actually uses. It
+  starts Icecast on port 8000 with the well-known default passwords.
+
+  Eight.ly OS never overwrites this file on update. Edit it in this app's
+  appdata folder (/opt/appdata/icecast/etc/icecast.xml) and restart the
+  container to apply your changes.
+
+  CHANGE THE PASSWORDS BELOW BEFORE THIS SERVER IS REACHABLE BY ANYONE ELSE.
+  Reference: https://icecast.org/docs/icecast-latest/config-file.html
+-->
+<icecast>
+    <location>Earth</location>
+    <admin>icemaster@localhost</admin>
+
+    <limits>
+        <clients>100</clients>
+        <sources>2</sources>
+        <queue-size>524288</queue-size>
+        <client-timeout>30</client-timeout>
+        <header-timeout>15</header-timeout>
+        <source-timeout>10</source-timeout>
+        <burst-on-connect>1</burst-on-connect>
+        <burst-size>65535</burst-size>
+    </limits>
+
+    <authentication>
+        <source-password>hackme</source-password>
+        <relay-user>relay</relay-user>
+        <relay-password>hackme</relay-password>
+        <admin-user>admin</admin-user>
+        <admin-password>hackme</admin-password>
+    </authentication>
+
+    <hostname>localhost</hostname>
+
+    <listen-socket>
+        <port>8000</port>
+    </listen-socket>
+
+    <fileserve>1</fileserve>
+
+    <paths>
+        <basedir>/usr/share/icecast</basedir>
+        <logdir>/var/log/icecast</logdir>
+        <webroot>/usr/share/icecast/web</webroot>
+        <adminroot>/usr/share/icecast/admin</adminroot>
+        <alias source="/" destination="/status.xsl"/>
+    </paths>
+
+    <logging>
+        <accesslog>access.log</accesslog>
+        <errorlog>error.log</errorlog>
+        <loglevel>3</loglevel>
+        <logsize>10000</logsize>
+    </logging>
+
+    <security>
+        <chroot>0</chroot>
+        <!-- Icecast refuses to keep running as root ("ERROR: You should not run
+             icecast2 as root"), so it has to be told which account to drop to.
+             icecast:nogroup is the account this image ships (uid 100, gid 65533). -->
+        <changeowner>
+            <user>icecast</user>
+            <group>nogroup</group>
+        </changeowner>
+    </security>
+</icecast>

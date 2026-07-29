@@ -4,5 +4,13 @@
   "description": "Manage access to secrets and protect sensitive data with identity-based security. config.hcl: ui = \"true\" listener \"tcp\" { address = \"0.0.0.0:8200\" tls_disable = \"true\" } storage \"file\" { path = \"/...",
   "projectUrl": "https://www.hashicorp.com/products/vault",
   "iconUrl": "https://www.gravatar.com/avatar/f7304a610df968cef5badc9e9dcd40e0?s=120&amp;r=g&amp;d=404",
-  "author": "d3vyce"
+  "author": "d3vyce",
+  "configFiles": [
+    {
+      "path": "/vault/config/config.hcl",
+      "seed": "seed/config.hcl",
+      "reason": "Vault exits at startup with no configuration to load, so the container restart-loops and port 8200 never answers.",
+      "docs": "https://developer.hashicorp.com/vault/docs/configuration"
+    }
+  ]
 }
