@@ -11,5 +11,14 @@ services:
       - TZ=${TZ:-UTC}
     network_mode: host
     volumes:
+      # /coturn is NOT a wrong path, despite looking like one. turnserver's own
+      # search list includes ./coturn/ (alongside ./etc/coturn/, /etc/coturn/,
+      # /usr/local/etc/coturn/ ...) and the process runs with / as its working
+      # directory, so this resolves and is read. Measured on the image: with the
+      # config here and nowhere else the log says
+      #   Config file found: //coturn/turnserver.conf
+      #   Default realm: <the realm from this file>
+      # EOS-1105 listed it as a config the image never reads; it does. Left as
+      # it is so the next sweep does not 'fix' a working mount.
       - /opt/appdata/appdata/coturn/turnserver.conf:/coturn/turnserver.conf:rw
       - /opt/appdata/appdata/coturn/keys:/etc/ssl/:rw

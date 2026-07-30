@@ -1,10 +1,30 @@
 ---
+# InfCloud is nginx + PHP-FPM, which is upstream's own shape
+# (ckulka/infcloud-docker, examples/docker-compose.yaml). The import flattened it
+# to one service and turned the shared named volume into an appdata bind, which
+# broke it twice over (EOS-1105):
+#
+#   * /opt/appdata/infcloud/php was mounted over /usr/share/nginx/infcloud - the
+#     image's ENTIRE web root, index.html and all - so nginx served an empty
+#     directory. Nothing in that path is app data; it is the application.
+#   * dropping the php service left `fastcgi_pass php:9000` in the image's own
+#     nginx.conf aimed at a host that does not exist, and nginx refuses to START
+#     on an unresolvable upstream:
+#       [emerg] host not found in upstream "php" in /etc/nginx/conf.d/default.conf:11
+#     so the container restart-looped. That one is not silent - but it is only
+#     reachable by running the thing.
+#
+# The named volume is what makes this work: docker seeds it from the image on
+# first use, so both containers see the real web root at the same path, which is
+# what $document_root in the image's fastcgi params resolves against.
 services:
   infcloud:
     hostname: infcloud
     container_name: infcloud
     image: ckulka/infcloud:latest
     restart: unless-stopped
+    depends_on:
+      - infcloud-php
     environment:
       - PGID=${PGID:-1000}
       - PUID=${PUID:-1000}
@@ -14,10 +34,15 @@ services:
     networks:
       - proxy
     volumes:
+      - infcloud-web:/usr/share/nginx/infcloud
       - /opt/appdata/infcloud/config.js:/usr/share/nginx/infcloud/config.js:ro
-      - /opt/appdata/infcloud/php:/usr/share/nginx/infcloud:rw
     healthcheck:
-      test: ["CMD-SHELL", "wget --no-verbose --tries=1 --spider http://localhost:80/ || exit 1"]
+      # 127.0.0.1, not localhost. This image ships its own default.conf, so the
+      # nginx entrypoint's 10-listen-on-ipv6-by-default.sh leaves it alone and
+      # nginx listens on IPv4 only - while busybox wget resolves localhost to
+      # [::1] first and gets connection refused. The container served every
+      # request correctly and still went unhealthy on a four-check streak.
+      test: ["CMD-SHELL", "wget --no-verbose --tries=1 --spider http://127.0.0.1:80/ || exit 1"]
       interval: 30s
       timeout: 10s
       retries: 3
@@ -32,6 +57,23 @@ services:
       - "traefik.http.routers.infcloud-rtr.middlewares=chain-authelia@file"
       - "traefik.http.routers.infcloud-rtr.service=infcloud-svc"
       - "traefik.http.services.infcloud-svc.loadbalancer.server.port=80"
+  # Renders InfCloud's auth/*.php bridge. The network alias must stay `php` -
+  # that is the upstream name baked into the image's fastcgi_pass.
+  infcloud-php:
+    hostname: php
+    container_name: infcloud-php
+    image: php:8.3-fpm-alpine
+    restart: unless-stopped
+    environment:
+      - TZ=${TZ:-UTC}
+    networks:
+      proxy:
+        aliases:
+          - php
+    volumes:
+      - infcloud-web:/usr/share/nginx/infcloud:ro
+volumes:
+  infcloud-web:
 networks:
   proxy:
     driver: bridge
