@@ -16,7 +16,11 @@ services:
       - MYSQL_ROOT_PASSWORD=yourmysqlrootpassword
       - ServerName=https://youripordomainname.here
       - APP_ENV=dev
-      - APP_SECRET=36d362127cb3e4d4982ce4cf6b716ddc53c5299c
+      # Symfony's APP_SECRET signs session cookies and CSRF tokens. Shipped as
+      # a literal, so every install could have its sessions forged by anyone
+      # holding the catalog (EOS-1104).
+      # Generate with: openssl rand -hex 20
+      - APP_SECRET=${UVDESK_APP_SECRET}
       - APP_CURRENCY=USD
     ports:
       - 6744:80/tcp

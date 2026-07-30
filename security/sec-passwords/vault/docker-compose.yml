@@ -5,6 +5,13 @@ services:
     container_name: vault
     image: hashicorp/vault
     restart: unless-stopped
+    # The image's default CMD is `server -dev`, and its entrypoint ALWAYS adds
+    # -config=/vault/config on top. So vault brought up the dev listener on
+    # 8200 and then tried to open the listener in the mounted config.hcl on the
+    # same port, dying with `bind: address already in use` on a restart loop
+    # (EOS-1106). Dropping -dev leaves exactly one listener: the configured one.
+    # Do not add -config here - the entrypoint already points at /vault/config.
+    command: server
     environment:
       - PGID=${PGID:-1000}
       - PUID=${PUID:-1000}
@@ -17,7 +24,12 @@ services:
       - /opt/appdata/vault/data/:/vault/file/:rw
       - /opt/appdata/vault/config.hcl:/vault/config/config.hcl:rw
     healthcheck:
-      test: ["CMD-SHELL", "wget --no-verbose --tries=1 --spider http://localhost:8200/ || exit 1"]
+      # 127.0.0.1, not localhost: vault listens on IPv4 only and busybox wget
+      # tries [::1] first, so the old check got connection refused on every run.
+      # sys/health rather than /, with the sealed and uninitialised states mapped
+      # to 200 - a fresh vault is BOTH of those by design until the operator runs
+      # the unseal flow, and it is up and answering the whole time.
+      test: ["CMD-SHELL", "wget --no-verbose --tries=1 --spider 'http://127.0.0.1:8200/v1/sys/health?standbyok=true&sealedcode=200&uninitcode=200' || exit 1"]
       interval: 30s
       timeout: 10s
       retries: 3

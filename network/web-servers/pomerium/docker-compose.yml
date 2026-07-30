@@ -14,8 +14,16 @@ services:
       - INSECURE_SERVER=true
       - FORWARD_AUTH_URL=http://fwdauth.domain.duckdns.org
       - AUTHENTICATE_SERVICE_URL=https://authenticate.domain.duckdns.org
-      - COOKIE_SECRET=OWTV2fONR7expoexvhzYBnkdVtrwTh0XhJsQqFMzJuk=
-      - SHARED_SECRET=wB/J+7Fgc+XdCufhjnn/LVZhxjGmgsTaBr7VcjMBHTA=
+      # Both of these were LITERAL base64 secrets in this template, so every
+      # Eight.ly box that installed pomerium shared one keypair published in a
+      # git repo: anyone could forge a Pomerium session cookie (COOKIE_SECRET)
+      # or impersonate a Pomerium service to the others (SHARED_SECRET).
+      # EOS-1104. Compose cannot generate a value, so these are bare ${...}
+      # with no default: the required-setting guard refuses the install and
+      # asks for each one, which makes them per-install by construction.
+      # Generate each with: head -c32 /dev/urandom | base64
+      - COOKIE_SECRET=${POMERIUM_COOKIE_SECRET}
+      - SHARED_SECRET=${POMERIUM_SHARED_SECRET}
       - IDP_PROVIDER=google
     ports:
       - 8801:80/tcp

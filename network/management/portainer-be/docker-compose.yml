@@ -15,7 +15,7 @@ services:
     networks:
       - proxy
     volumes:
-      - /opt/appdata/portainer-be/var/run/docker.sock:/var/run/docker.sock:rw
+      - /var/run/docker.sock:/var/run/docker.sock:rw
       - /opt/appdata/portainer-be/data:/data:rw
     healthcheck:
       test: ["CMD-SHELL", "wget -q --spider http://localhost:9000/api/system/status || exit 1"]

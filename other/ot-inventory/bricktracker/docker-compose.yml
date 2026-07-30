@@ -45,7 +45,13 @@ services:
       - BK_FILE_DATETIME_FORMAT=%d/%m/%Y, %H:%M:%S
       - BK_PURCHASE_DATE_FORMAT=%d/%m/%Y
       - BK_PURCHASE_CURRENCY=€
-      - BK_DEFAULT_TABLE_PER_PAGE=25|10|50|100|500|1000
+      # The upstream template shipped the DOCUMENTATION string here - the pipe
+      # list is bricktracker's set of allowed page sizes, not a value. It casts
+      # this to int at boot, so the app died on every start with
+      #   ValueError: invalid literal for int() with base 10: '25|10|50|100|500|1000'
+      # and gunicorn shut down (EOS-1106). Same shape as webdav's AUTH_TYPE in
+      # EOS-1088: take the first option as the default, leave the rest overridable.
+      - BK_DEFAULT_TABLE_PER_PAGE=${BK_DEFAULT_TABLE_PER_PAGE:-25}
       - BK_HOST=0.0.0.0
       - BK_PORT=3333
       - BK_NO_THREADED_SOCKET=false
@@ -79,7 +85,11 @@ services:
       - /opt/appdata/brick_tracker/minifigs:/app/static/minifigures:rw
       - /opt/appdata/brick_tracker/data:/data:rw
     healthcheck:
-      test: ["CMD-SHELL", "curl -f http://localhost:3333/api/healthz || exit 1"]
+      # Two things were wrong with the healthcheck this replaces, and both meant
+      # it could never pass: the image ships no curl (nor wget - it is a slim
+      # python image), and /api/healthz returns 404, so bricktracker sat
+      # permanently unhealthy while serving fine. python3 is what it has.
+      test: ["CMD", "python3", "-c", "import urllib.request,sys; sys.exit(0 if urllib.request.urlopen('http://127.0.0.1:3333/', timeout=5).status == 200 else 1)"]
       interval: 30s
       timeout: 10s
       retries: 3

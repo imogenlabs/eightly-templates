@@ -15,7 +15,11 @@ services:
       - action.auto_create_index=false
       - plugins.security.ssl.http.enabled=false
       - plugins.security.disabled=true
-      - OPENSEARCH_INITIAL_ADMIN_PASSWORD=SetPassw0rdL3ttersAndNumb3r5
+      # OpenSearch 2.12+ refuses to bootstrap without this, and the value the
+      # template shipped is the one printed in OpenSearch's own docs — a real
+      # password shared by every install (EOS-1104). It must contain upper,
+      # lower, digit and symbol or the bootstrap check rejects it.
+      - OPENSEARCH_INITIAL_ADMIN_PASSWORD=${OPENSEARCH_INITIAL_ADMIN_PASSWORD}
     ports:
       - 9200:9200/tcp
     networks:
