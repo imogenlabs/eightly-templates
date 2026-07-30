@@ -14,7 +14,11 @@ services:
       - DEBUG=false
       - UI_AUTH=false
       - UI_USER=admin
-      - UI_PASS=c7ad44cbad762a5da0a452f9e854fdc1e0e7a52a38015f23f3eab1d80b931dd472634dfac71cd34ebc35d16ab7fb8a90c81f975113d6c7538dc69dd8de9077ec
+      # The password guarding this browser's own UI, shipped as a literal hash
+      # that every install shared and nobody would think to change because it
+      # looks generated (EOS-1104). It is inert while UI_AUTH is false above,
+      # and is exactly the credential that matters the moment that is turned on.
+      - UI_PASS=${UNIFI_API_BROWSER_UI_PASS}
       - UI_THEME=darkly
       - UI_NAVBAR_CLASS=dark
       - UI_NAVBAR_BG_CLASS=dark
