@@ -22,7 +22,7 @@ services:
       - DEFGUARD_LDAP_GROUP_SEARCH_BASE=ou=groups,dc=example,dc=org
       - DEFGUARD_COOKIE_INSECURE=false
       - RUST_BACKTRACE=1
-      - DEFGUARD_LOG_LEVEL=info|debug
+      - DEFGUARD_LOG_LEVEL=${DEFGUARD_LOG_LEVEL:-info}
     ports:
       - 8000:8000/tcp
       - 50055:50055/tcp

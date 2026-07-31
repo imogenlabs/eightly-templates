@@ -11,12 +11,12 @@ services:
       - TZ=${TZ:-UTC}
       - DEFAULT_DOMAIN=doma.in
       - IS_HTTPS_ENABLED=true
-      - DB_DRIVER=maria|mysql|postgres|mssql
+      - DB_DRIVER=${DB_DRIVER:-maria}
       - DB_NAME=shlink
       - DB_USER=root
       - DB_PASSWORD=password
       - DB_HOST=192.168.0.100
-      - DB_PORT=3306|5432|1433
+      - DB_PORT=${DB_PORT:-3306}
     ports:
       - 8080:8080/tcp
     networks:

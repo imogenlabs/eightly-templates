@@ -11,11 +11,11 @@ services:
       - TZ=${TZ:-UTC}
       - CREATE_BACKUP_HOURS=12
       - PURGE_BACKUP_DAYS=14
-      - ENABLE_WEBUI_CONSOLE=yes|no
-      - ENABLE_WEBUI_AUTH=yes|no
+      - ENABLE_WEBUI_CONSOLE=${ENABLE_WEBUI_CONSOLE:-yes}
+      - ENABLE_WEBUI_AUTH=${ENABLE_WEBUI_AUTH:-yes}
       - WEBUI_USER=admin
       - WEBUI_CONSOLE_TITLE=Minecraft Bedrock
-      - ENABLE_HEALTHCHECK=yes|no
+      - ENABLE_HEALTHCHECK=${ENABLE_HEALTHCHECK:-yes}
       - HEALTHCHECK_HOSTNAME=google.com
       - UMASK=000
     ports:

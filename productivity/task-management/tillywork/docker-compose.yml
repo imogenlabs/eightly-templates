@@ -17,10 +17,10 @@ services:
       - TW_MAIL_ENABLE=false
       - TW_MAIL_PORT=587
       - TW_MAIL_SECURE=false
-      - TW_FILE_STORAGE_TYPE=local|s3|azure
+      - TW_FILE_STORAGE_TYPE=${TW_FILE_STORAGE_TYPE:-local}
       - TW_ENABLE_QUERY_LOGGING=false
       - TW_ENABLE_REQ_BODY_LOGGING=false
-      - NODE_ENV=development|production|test
+      - NODE_ENV=${NODE_ENV:-production}
       - PORT=3000
     ports:
       - 8080:80/tcp

@@ -11,7 +11,7 @@ services:
       - TZ=${TZ:-UTC}
       - DATABASE_URL=postgresql+asyncpg://USERNAME:PASSWORD@IP_ADDRESS:5432/surfsense
       - NEXT_FRONTEND_URL=http://MY_IP_ADDRESS:3000
-      - AUTH_TYPE=LOCAL|GOOGLE
+      - AUTH_TYPE=${AUTH_TYPE:-LOCAL}
       - GOOGLE_CALENDAR_REDIRECT_URI=http://MY_IP_ADDRESS:8000/api/v1/auth/google/calendar/connector/callback
       - GOOGLE_GMAIL_REDIRECT_URI=http://MY_IP_ADDRESS:8000/api/v1/auth/google/gmail/connector/callback
       - AIRTABLE_REDIRECT_URI=http://MY_IP_ADDRESS:8000/api/v1/auth/airtable/connector/callback
@@ -20,8 +20,8 @@ services:
       - RERANKERS_MODEL_TYPE=flashrank
       - TTS_SERVICE=openai/tts-1
       - STT_SERVICE=openai/whisper-1
-      - LOCAL_STT_MODEL=base|tiny|small|medium|large-v3
-      - ETL_SERVICE=UNSTRUCTURED|LLAMACLOUD|DOCLING
+      - LOCAL_STT_MODEL=${LOCAL_STT_MODEL:-base}
+      - ETL_SERVICE=${ETL_SERVICE:-UNSTRUCTURED}
       - CELERY_BROKER_URL=redis://MY_IP_ADDRESS:6379/0
       - CELERY_RESULT_BACKEND=redis://MY_IP_ADDRESS:6379/0
       - ELECTRIC_DB_USER=electric

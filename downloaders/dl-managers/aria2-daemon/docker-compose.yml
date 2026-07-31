@@ -13,11 +13,11 @@ services:
       - aria2ListenPort=6889
       - aria2DhtListenPort=6881
       - aria2Secret=YOUR_SECRET_CODE
-      - aria2LogLevel=debug|info|notice|warn|error
+      - aria2LogLevel=${aria2LogLevel:-notice}
       - aria2EnableDht=true
       - aria2SaveSessionInterval=10
       - aria2BtRequireCrypto=true
-      - aria2BtMinCryptoLevel=plain|arc4
+      - aria2BtMinCryptoLevel=${aria2BtMinCryptoLevel:-plain}
       - aria2BtSaveMetadata=true
       - aria2BtLoadSavedMetadata=true
       - aria2Continue=true

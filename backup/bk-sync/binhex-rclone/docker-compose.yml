@@ -12,13 +12,13 @@ services:
       - RCLONE_CONFIG_PATH=/config/rclone/config/rclone.conf
       - RCLONE_REMOTE_NAME=remote
       - RCLONE_SLEEP_PERIOD=24h
-      - RCLONE_OPERATION=copy|sync
-      - RCLONE_DIRECTION=localtoremote|remotetolocal|both
-      - ENABLE_WEBUI=yes|no
+      - RCLONE_OPERATION=${RCLONE_OPERATION:-copy}
+      - RCLONE_DIRECTION=${RCLONE_DIRECTION:-localtoremote}
+      - ENABLE_WEBUI=${ENABLE_WEBUI:-yes}
       - WEBUI_USER=admin
-      - RCLONE_POST_CHECK=yes|no
-      - RCLONE_POST_REPORT=combined|differ|error|match|missing-on-dst|missing-on-src
-      - ENABLE_HEALTHCHECK=yes|no
+      - RCLONE_POST_CHECK=${RCLONE_POST_CHECK:-yes}
+      - RCLONE_POST_REPORT=${RCLONE_POST_REPORT:-combined}
+      - ENABLE_HEALTHCHECK=${ENABLE_HEALTHCHECK:-yes}
       - HEALTHCHECK_HOSTNAME=google.com
       - UMASK=000
     ports:

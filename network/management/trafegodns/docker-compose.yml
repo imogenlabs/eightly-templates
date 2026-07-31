@@ -9,11 +9,11 @@ services:
       - PGID=${PGID:-1000}
       - PUID=${PUID:-1000}
       - TZ=${TZ:-UTC}
-      - OPERATION_MODE=traefik|direct
-      - DNS_PROVIDER=cloudflare|digitalocean|route53
+      - OPERATION_MODE=${OPERATION_MODE:-traefik}
+      - DNS_PROVIDER=${DNS_PROVIDER:-cloudflare}
       - TRAEFIK_API_URL=http://traefik:8080/api
       - CLEANUP_ORPHANED=true
-      - LOG_LEVEL=ERROR|WARN|INFO|DEBUG|TRACE
+      - LOG_LEVEL=${LOG_LEVEL:-ERROR}
       - ROUTE53_REGION=eu-west-2
     networks:
       - proxy

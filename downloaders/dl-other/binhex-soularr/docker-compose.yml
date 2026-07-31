@@ -12,13 +12,13 @@ services:
       - SCRIPT_INTERVAL=300
       - LIDARR_HOST_URL=http://lidarr:8686
       - LIDARR_DOWNLOAD_DIR=/data/lidarr_downloads
-      - LIDARR_DISABLE_SYNC=False|True
+      - LIDARR_DISABLE_SYNC=${LIDARR_DISABLE_SYNC:-False}
       - SLSKD_HOST_URL=http://slskd:5030
       - SLSKD_URL_BASE=/
       - SLSKD_DOWNLOAD_DIR=/data/slskd_downloads
-      - SLSKD_DELETE_SEARCHES=False|True
+      - SLSKD_DELETE_SEARCHES=${SLSKD_DELETE_SEARCHES:-False}
       - SLSKD_STALLED_TIMEOUT=3600
-      - ENABLE_HEALTHCHECK=yes|no
+      - ENABLE_HEALTHCHECK=${ENABLE_HEALTHCHECK:-yes}
       - HEALTHCHECK_HOSTNAME=google.com
       - UMASK=000
     networks:
