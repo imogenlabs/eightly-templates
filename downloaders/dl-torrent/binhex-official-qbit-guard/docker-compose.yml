@@ -11,7 +11,9 @@ services:
       - TZ=${TZ:-UTC}
       - QBIT_HOST=http://127.0.0.1:8080
       - QBIT_USER=admin
-      - QBIT_PASS=adminadmin
+      # Was the literal `adminadmin`: one credential shared by every install of
+      # this template, and the first guess on any wordlist (EOS-1137).
+      - QBIT_PASS=${BINHEX_OFFICIAL_QBIT_GUARD_QBIT_PASS}
       - QBIT_ALLOWED_CATEGORIES=radarr,tv-sonarr
       - QBIT_DELETE_FILES=true
       - QBIT_IGNORE_TLS=${QBIT_IGNORE_TLS:-0}

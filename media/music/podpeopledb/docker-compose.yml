@@ -10,7 +10,9 @@ services:
       - PUID=${PUID:-1000}
       - TZ=${TZ:-UTC}
       - ADMIN_USERNAME=admin
-      - ADMIN_PASSWORD=password
+      # Was the literal `password`: one credential shared by every install of
+      # this template, and the first guess on any wordlist (EOS-1137).
+      - ADMIN_PASSWORD=${PODPEOPLEDB_ADMIN_PASSWORD}
       - NTFY_URL=https://ntfy.sh
       - SEARCH_API_URL=https://search.pinepods.online
     ports:

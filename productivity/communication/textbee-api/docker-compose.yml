@@ -10,7 +10,9 @@ services:
       - PUID=${PUID:-1000}
       - TZ=${TZ:-UTC}
       - MONGO_URI=mongodb://localhost:27017/textbee
-      - JWT_SECRET=changeme
+      # Was the literal `changeme`, which nothing made anyone change,
+      # so every install of this template shared it (EOS-1137).
+      - JWT_SECRET=${TEXTBEE_API_JWT_SECRET}
       - FRONTEND_URL=http://localhost:3000
       - PORT=3005
       - JWT_EXPIRATION=60d

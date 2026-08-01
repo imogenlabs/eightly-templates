@@ -9,7 +9,9 @@ services:
       - PGID=${PGID:-1000}
       - PUID=${PUID:-1000}
       - TZ=${TZ:-UTC}
-      - ADMIN_PASSWORD=admin
+      # Was the literal `admin`: one credential shared by every install of
+      # this template, and the first guess on any wordlist (EOS-1137).
+      - ADMIN_PASSWORD=${CUPS_ADMIN_PASSWORD}
     ports:
       - 631:631/tcp
     networks:

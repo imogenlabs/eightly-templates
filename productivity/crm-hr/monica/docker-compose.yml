@@ -11,8 +11,12 @@ services:
       - TZ=${TZ:-UTC}
       - APP_ENV=production
       - APP_DEBUG=false
-      - APP_KEY=ChangeMeBy32KeyLengthOrGenerated
-      - HASH_SALT=ChangeMeBy20+KeyLength
+      # Was the literal `ChangeMeBy32KeyLengthOrGenerated`, which nothing made anyone change,
+      # so every install of this template shared it (EOS-1137).
+      - APP_KEY=${MONICA_APP_KEY}
+      # Was the literal `ChangeMeBy20+KeyLength`, which nothing made anyone change,
+      # so every install of this template shared it (EOS-1137).
+      - HASH_SALT=${MONICA_HASH_SALT}
       - HASH_LENGTH=18
       - APP_URL=https://FQDM.tld
       - DB_CONNECTION=mysql
@@ -27,7 +31,9 @@ services:
       - MAIL_PORT=587
       - MAIL_ENCRYPTION=TLS
       - MAIL_USERNAME=user@example.com
-      - MAIL_PASSWORD=secretpassword
+      # Was the literal `secretpassword`: one credential shared by every install of
+      # this template, and the first guess on any wordlist (EOS-1137).
+      - MAIL_PASSWORD=${MONICA_MAIL_PASSWORD}
       - MAIL_FROM_ADDRESS=user@example.com
       - MAIL_FROM_NAME=Monica instance
       - APP_DEFAULT_LOCALE=en

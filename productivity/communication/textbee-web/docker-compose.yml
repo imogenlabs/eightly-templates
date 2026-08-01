@@ -9,7 +9,9 @@ services:
       - PGID=${PGID:-1000}
       - PUID=${PUID:-1000}
       - TZ=${TZ:-UTC}
-      - AUTH_SECRET=changeme
+      # Was the literal `changeme`, which nothing made anyone change,
+      # so every install of this template shared it (EOS-1137).
+      - AUTH_SECRET=${TEXTBEE_WEB_AUTH_SECRET}
       - DATABASE_URL=mongodb://localhost:27017/textbee
       - NEXTAUTH_URL=http://localhost:3000
     ports:

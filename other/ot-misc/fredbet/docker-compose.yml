@@ -13,7 +13,9 @@ services:
       - SPRING_DATASOURCE_URL=jdbc:postgresql://postgres:5432/fredbetdb
       - SPRING_DATASOURCE_DRIVER_CLASS_NAME=org.postgresql.Driver
       - SPRING_DATASOURCE_USERNAME=sa
-      - SPRING_DATASOURCE_PASSWORD=password
+      # Was the literal `password`: one credential shared by every install of
+      # this template, and the first guess on any wordlist (EOS-1137).
+      - SPRING_DATASOURCE_PASSWORD=${FREDBET_SPRING_DATASOURCE_PASSWORD}
     network_mode: host
     volumes:
       - /opt/appdata/fredbet/logs:/logs:rw

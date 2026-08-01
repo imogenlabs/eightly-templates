@@ -10,7 +10,9 @@ services:
       - PUID=${PUID:-1000}
       - TZ=${TZ:-UTC}
       - DB_HOST=seafile-mariadb
-      - DB_ROOT_PASSWD=changeme
+      # Was the literal `changeme`, which nothing made anyone change,
+      # so every install of this template shared it (EOS-1137).
+      - DB_ROOT_PASSWD=${SEAFILE_10_DB_ROOT_PASSWD}
       - SEAFILE_SERVER_LETSENCRYPT=false
     ports:
       - 80:80/tcp

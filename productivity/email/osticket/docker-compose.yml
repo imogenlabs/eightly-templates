@@ -12,7 +12,9 @@ services:
       - MYSQL_HOST=mariadb
       - MYSQL_USER=osticket
       - MYSQL_DATABASE=osticket
-      - MYSQL_PASSWORD=secret
+      # Was the literal `secret`: one credential shared by every install of
+      # this template, and the first guess on any wordlist (EOS-1137).
+      - MYSQL_PASSWORD=${OSTICKET_MYSQL_PASSWORD}
       - INSTALL_NAME=My Helpdesk
       - ADMIN_FIRSTNAME=Admin
       - ADMIN_LASTNAME=User

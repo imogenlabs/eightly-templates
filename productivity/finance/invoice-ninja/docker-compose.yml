@@ -13,9 +13,13 @@ services:
       - APP_ENV=production
       - APP_DEBUG=0
       - IN_USER_EMAIL=CHANGE_ME_PLEASE
-      - IN_PASSWORD=CHANGE_ME_PLEASE
+      # Was the literal `CHANGE_ME_PLEASE`, which nothing made anyone change,
+      # so every install of this template shared it (EOS-1137).
+      - IN_PASSWORD=${INVOICE_NINJA_IN_PASSWORD}
       - APP_URL=http://CHANGE_ME_PLEASE/
-      - APP_KEY=CHANGE_ME_PLEASE
+      # Was the literal `CHANGE_ME_PLEASE`, which nothing made anyone change,
+      # so every install of this template shared it (EOS-1137).
+      - APP_KEY=${INVOICE_NINJA_APP_KEY}
       - DB_TYPE=mysql
       - DB_STRICT=false
       - DB_HOST=localhost

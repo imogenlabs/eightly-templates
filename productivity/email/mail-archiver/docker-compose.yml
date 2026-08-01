@@ -11,7 +11,9 @@ services:
       - TZ=${TZ:-UTC}
       - ConnectionStrings__DefaultConnection=Host=postgres-ip-address;Port=5432;Database=MailArchiver;Username=mailuser;Password=masterkey;
       - Authentication__Username=admin
-      - Authentication__Password=secure123!
+      # Was the literal `secure123!`: one credential shared by every install of
+      # this template, and the first guess on any wordlist (EOS-1137).
+      - Authentication__Password=${MAIL_ARCHIVER_AUTHENTICATION__PASSWORD}
       - TimeZone__DisplayTimeZoneId=Etc/UTC
       - OAuth__Enabled=false
       - OAuth__Authority=https://auth.example.com/

@@ -10,7 +10,9 @@ services:
       - PUID=${PUID:-1000}
       - TZ=${TZ:-UTC}
       - COUCHDB_USER=admin
-      - COUCHDB_PASSWORD=password
+      # Was the literal `password`: one credential shared by every install of
+      # this template, and the first guess on any wordlist (EOS-1137).
+      - COUCHDB_PASSWORD=${OBSIDIAN_LIVESYNC_COUCHDB_PASSWORD}
     ports:
       - 5984:5984/tcp
     networks:

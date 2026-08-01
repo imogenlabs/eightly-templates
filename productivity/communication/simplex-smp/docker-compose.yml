@@ -10,7 +10,9 @@ services:
       - PUID=${PUID:-1000}
       - TZ=${TZ:-UTC}
       - ADDR=your_ip_or_domain
-      - PASS=change_me
+      # Was the literal `change_me`, which nothing made anyone change,
+      # so every install of this template shared it (EOS-1137).
+      - PASS=${SIMPLEX_SMP_PASS}
     ports:
       - 5223:5223/tcp
       - 8181:8000/tcp

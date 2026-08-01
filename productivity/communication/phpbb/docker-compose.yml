@@ -13,7 +13,9 @@ services:
       - PHPBB_DATABASE_HOST=mariadb
       - PHPBB_DATABASE_PORT_NUMBER=3306
       - PHPBB_DATABASE_USER=bn_phpbb
-      - PHPBB_DATABASE_PASSWORD=password
+      # Was the literal `password`: one credential shared by every install of
+      # this template, and the first guess on any wordlist (EOS-1137).
+      - PHPBB_DATABASE_PASSWORD=${PHPBB_DATABASE_PASSWORD}
       - PHPBB_DATABASE_NAME=bitnami_phpbb
       - PHPBB_USERNAME=user
       - PHPBB_PASSWORD=bitnami

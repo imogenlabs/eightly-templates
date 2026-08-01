@@ -11,7 +11,9 @@ services:
       - TZ=${TZ:-UTC}
       - SEMAPHORE_DB_DIALECT=bolt
       - SEMAPHORE_ADMIN=admin
-      - SEMAPHORE_ADMIN_PASSWORD=password
+      # Was the literal `password`: one credential shared by every install of
+      # this template, and the first guess on any wordlist (EOS-1137).
+      - SEMAPHORE_ADMIN_PASSWORD=${SEMAPHORE_ADMIN_PASSWORD}
       - SEMAPHORE_ADMIN_NAME=John Doe
       - SEMAPHORE_ADMIN_EMAIL=example@me.com
       - SEMAPHORE_ACCESS_KEY_ENCRYPTION=admin

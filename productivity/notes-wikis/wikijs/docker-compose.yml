@@ -13,7 +13,9 @@ services:
       - DB_HOST=192.168.1.2
       - DB_PORT=3306
       - DB_USER=wikijs
-      - DB_PASS=secretpassword
+      # Was the literal `secretpassword`: one credential shared by every install of
+      # this template, and the first guess on any wordlist (EOS-1137).
+      - DB_PASS=${WIKIJS_DB_PASS}
       - DB_NAME=wikijs
       - DB_SSL=false
       - DB_FILEPATH=/opt/appdata/wikijs/db

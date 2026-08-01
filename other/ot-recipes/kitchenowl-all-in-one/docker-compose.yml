@@ -9,7 +9,9 @@ services:
       - PGID=${PGID:-1000}
       - PUID=${PUID:-1000}
       - TZ=${TZ:-UTC}
-      - JWT_SECRET_KEY=PLEASE_CHANGE_ME
+      # Was the literal `PLEASE_CHANGE_ME`, which nothing made anyone change,
+      # so every install of this template shared it (EOS-1137).
+      - JWT_SECRET_KEY=${KITCHENOWL_ALL_IN_ONE_JWT_SECRET_KEY}
     ports:
       - 8123:8080/tcp
     networks:

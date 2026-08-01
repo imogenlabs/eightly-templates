@@ -11,7 +11,9 @@ services:
       - TZ=${TZ:-UTC}
       - REDIS_PORT=6379
       - DATABASE_URL=postgresql://[USER]:[PASSWORD]@[HOST]:5432/ghostfolio-db?sslmode=prefer
-      - JWT_SECRET_KEY=123456
+      # Was the literal `123456`: one credential shared by every install of
+      # this template, and the first guess on any wordlist (EOS-1137).
+      - JWT_SECRET_KEY=${GHOSTFOLIO_JWT_SECRET_KEY}
       - ACCESS_TOKEN_SALT=GHOSTFOLIO
       - NODE_ENV=production
     ports:

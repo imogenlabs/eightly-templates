@@ -15,7 +15,9 @@ services:
       - YOURLS_HOURS_OFFSET=0
       - YOURLS_PRIVATE=true
       - YOURLS_USER=admin
-      - YOURLS_PASS=strongpass
+      # Was the literal `strongpass`: one credential shared by every install of
+      # this template, and the first guess on any wordlist (EOS-1137).
+      - YOURLS_PASS=${YOURLS_PASS}
     ports:
       - 8086:80/tcp
     networks:

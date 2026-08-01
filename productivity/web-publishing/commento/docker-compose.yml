@@ -14,7 +14,9 @@ services:
       - COMMENTO_SMTP_HOST=example.com
       - COMMENTO_SMTP_PORT=587
       - COMMENTO_SMTP_USERNAME=user@example.com
-      - COMMENTO_SMTP_PASSWORD=smtppassword
+      # Was the literal `smtppassword`: one credential shared by every install of
+      # this template, and the first guess on any wordlist (EOS-1137).
+      - COMMENTO_SMTP_PASSWORD=${COMMENTO_SMTP_PASSWORD}
       - COMMENTO_SMTP_FROM_ADDRESS=fromaddress@example.com
       - COMMENTO_PORT=8080
     ports:

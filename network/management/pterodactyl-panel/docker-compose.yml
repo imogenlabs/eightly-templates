@@ -12,7 +12,9 @@ services:
       - DB_PORT=3306
       - DB_DATABASE=pterodb
       - DB_USERNAME=PteroUser
-      - DB_PASSWORD=changeme
+      # Was the literal `changeme`, which nothing made anyone change,
+      # so every install of this template shared it (EOS-1137).
+      - DB_PASSWORD=${PTERODACTYL_PANEL_DB_PASSWORD}
       - APP_TIMEZONE=Europe/Paris
       - APP_URL=https://example.com
       - PTERODACTYL_TELEMETRY_ENABLED=true
