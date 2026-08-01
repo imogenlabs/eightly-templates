@@ -4,9 +4,30 @@ services:
     image: ghcr.io/twin/gatus:latest
     container_name: gatus
     restart: unless-stopped
+    ports:
+      # gatus listens on 8080, which is the Eight.ly management UI (EOS-886), so
+      # the host side is remapped. 8093 is published by no other template in this
+      # catalog, so it cannot collide with a second install.
+      - 8093:8080
     environment:
       - PUID=${PUID:-1000}
       - PGID=${PGID:-1000}
       - TZ=${TZ}
     volumes:
       - ${APPFOLDER}/gatus:/config
+    networks:
+      - proxy
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.gatus-rtr.entrypoints=https"
+      - "traefik.http.routers.gatus-rtr.rule=Host(`gatus.${DOMAIN}`)"
+      - "traefik.http.routers.gatus-rtr.tls=true"
+      - "traefik.http.routers.gatus-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.gatus-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.gatus-rtr.service=gatus-svc"
+      - "traefik.http.services.gatus-svc.loadbalancer.server.port=8080"
+networks:
+  proxy:
+    driver: bridge
+    external: true
