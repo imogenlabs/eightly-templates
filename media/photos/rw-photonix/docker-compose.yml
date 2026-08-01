@@ -13,11 +13,15 @@ services:
       - DEMO=0
       - SAMPLE_DATA=0
       - ADMIN_USERNAME=admin
-      - ADMIN_PASSWORD=admin
+      # Was the literal `admin`: one credential shared by every install of
+      # this template, and the first guess on any wordlist (EOS-1137).
+      - ADMIN_PASSWORD=${RW_PHOTONIX_ADMIN_PASSWORD}
       - POSTGRES_HOST=photonix_postgres11
       - POSTGRES_DB=photonix
       - POSTGRES_USER=postgres
-      - POSTGRES_PASSWORD=postgres
+      # Was the literal `postgres`: one credential shared by every install of
+      # this template, and the first guess on any wordlist (EOS-1137).
+      - POSTGRES_PASSWORD=${RW_PHOTONIX_POSTGRES_PASSWORD}
       - POSTGRES_PORT=5432
       - REDIS_HOST=photonix_redis
       - REDIS_PORT=6379

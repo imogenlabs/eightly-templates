@@ -10,7 +10,9 @@ services:
       - PUID=${PUID:-1000}
       - TZ=${TZ:-UTC}
       - BACK_URL=localhost:5000
-      - JWT_SECRET_KEY=PLEASE_CHANGE_ME
+      # Was the literal `PLEASE_CHANGE_ME`, which nothing made anyone change,
+      # so every install of this template shared it (EOS-1137).
+      - JWT_SECRET_KEY=${KITCHENOWL_WEB_JWT_SECRET_KEY}
     ports:
       - 8123:8080/tcp
     networks:

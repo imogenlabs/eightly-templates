@@ -9,7 +9,9 @@ services:
       - PGID=${PGID:-1000}
       - PUID=${PUID:-1000}
       - TZ=${TZ:-UTC}
-      - APP_PASSWORD=change-me
+      # Was the literal `change-me`, which nothing made anyone change,
+      # so every install of this template shared it (EOS-1137).
+      - APP_PASSWORD=${KOFFAN_APP_PASSWORD}
       - APP_ENV=development
       - DISABLE_AUTH=false
       - DB_PATH=/data/shopping.db

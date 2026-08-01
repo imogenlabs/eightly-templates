@@ -10,7 +10,9 @@ services:
       - PUID=${PUID:-1000}
       - TZ=${TZ:-UTC}
       - MINIO_ROOT_USER=minioadmin
-      - MINIO_ROOT_PASSWORD=minioadmin
+      # Was the literal `minioadmin`: one credential shared by every install of
+      # this template, and the first guess on any wordlist (EOS-1137).
+      - MINIO_ROOT_PASSWORD=${MINIO_ROOT_PASSWORD}
       - UMASK=022
     ports:
       - 9001:9001/tcp

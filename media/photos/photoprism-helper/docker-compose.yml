@@ -11,7 +11,9 @@ services:
       - TZ=${TZ:-UTC}
       - PHOTOPRISM_SITE_URL=http://localhost:2343
       - PHOTOPRISM_USERNAME=admin
-      - APIKEY=testkey
+      # Was the literal `testkey`: one credential shared by every install of
+      # this template, and the first guess on any wordlist (EOS-1137).
+      - APIKEY=${PHOTOPRISM_HELPER_APIKEY}
       - TIMEZONE=Australia/Melbourne
       - IMPORT_TIMEOUT=300000
       - AUTO_IMPORT=false

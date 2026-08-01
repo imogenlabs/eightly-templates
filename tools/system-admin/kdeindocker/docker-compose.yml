@@ -15,7 +15,9 @@ services:
       - VNC_RESIZE=scale
       - RECON_DELAY=20
       - PAGE_TITLE=KID
-      - ROOT_PASSWORD=admin
+      # Was the literal `admin`: one credential shared by every install of
+      # this template, and the first guess on any wordlist (EOS-1137).
+      - ROOT_PASSWORD=${KDEINDOCKER_ROOT_PASSWORD}
     ports:
       - 4686:8080/tcp
       - 4900:5900/tcp

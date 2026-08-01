@@ -11,7 +11,9 @@ services:
       - TZ=${TZ:-UTC}
       - TMOD_SHUTDOWN_MESSAGE=Server is shutting down NOW!
       - TMOD_AUTOSAVE_INTERVAL=10
-      - TMOD_PASS=docker
+      # Was the literal `docker`: one credential shared by every install of
+      # this template, and the first guess on any wordlist (EOS-1137).
+      - TMOD_PASS=${TMODLOADER_TMOD_PASS}
       - TMOD_MAXPLAYERS=8
       - TMOD_USECONFIGFILE=No
     ports:

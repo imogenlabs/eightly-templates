@@ -10,7 +10,9 @@ services:
       - PUID=${PUID:-1000}
       - TZ=${TZ:-UTC}
       - DB_USER=user
-      - DB_PASS=password
+      # Was the literal `password`: one credential shared by every install of
+      # this template, and the first guess on any wordlist (EOS-1137).
+      - DB_PASS=${GOLANG_KANBAN_DB_PASS}
       - DB_HOST=postgres
       - DB_PORT=5432
       - DB_NAME=kanban

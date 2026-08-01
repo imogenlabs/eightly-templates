@@ -20,7 +20,9 @@ services:
       - PROXY_PORT=8080
       - PROXY_USE_AUTH=false
       - PROXY_USER=USERNAME
-      - PROXY_PASS=PASSWORD
+      # Was the literal `PASSWORD`: one credential shared by every install of
+      # this template, and the first guess on any wordlist (EOS-1137).
+      - PROXY_PASS=${PHPIPAM_WWW_PROXY_PASS}
     ports:
       - 80:80/tcp
     networks:

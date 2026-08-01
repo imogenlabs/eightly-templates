@@ -11,7 +11,9 @@ services:
       - TZ=${TZ:-UTC}
       - KASM_PORT=6333
       - DOCKER_HUB_USERNAME=USER
-      - DOCKER_HUB_PASSWORD=PASS
+      # Was the literal `PASS`: one credential shared by every install of
+      # this template, and the first guess on any wordlist (EOS-1137).
+      - DOCKER_HUB_PASSWORD=${KASM_DOCKER_HUB_PASSWORD}
       - UMASK=022
     ports:
       - 3000:3000/tcp

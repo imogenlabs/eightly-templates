@@ -9,8 +9,10 @@ services:
       - PGID=${PGID:-1000}
       - PUID=${PUID:-1000}
       - TZ=${TZ:-UTC}
-      - PASSWORD=password
-      - SUDO_PASSWORD=password
+      # These were all the literal `password`: credentials shared by every
+      # install of this template, and the first guess on any wordlist (EOS-1137).
+      - PASSWORD=${CODE_SERVER_PASSWORD}
+      - SUDO_PASSWORD=${CODE_SERVER_SUDO_PASSWORD}
       - PROXY_DOMAIN=code-server.my.domain
       - DEFAULT_WORKSPACE=/config/workspace
       - PWA_APPNAME=code-server

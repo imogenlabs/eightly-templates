@@ -10,7 +10,9 @@ services:
       - PUID=${PUID:-1000}
       - TZ=${TZ:-UTC}
       - ROOT_ADMIN_EMAIL=admin@grimoire.localhost
-      - ROOT_ADMIN_PASSWORD=changeme
+      # Was the literal `changeme`, which nothing made anyone change,
+      # so every install of this template shared it (EOS-1137).
+      - ROOT_ADMIN_PASSWORD=${POCKETBASE_ROOT_ADMIN_PASSWORD}
     ports:
       - 80:80/tcp
     networks:

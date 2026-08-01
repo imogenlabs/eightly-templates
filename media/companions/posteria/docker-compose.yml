@@ -11,7 +11,9 @@ services:
       - TZ=${TZ:-UTC}
       - SITE_TITLE=Posteria
       - AUTH_USERNAME=changeme
-      - AUTH_PASSWORD=changeme
+      # Was the literal `changeme`, which nothing made anyone change,
+      # so every install of this template shared it (EOS-1137).
+      - AUTH_PASSWORD=${POSTERIA_AUTH_PASSWORD}
       - AUTH_BYPASS=true
       - PLEX_SERVER_URL=PLEXURL
       - PLEX_TOKEN=PLEXTOKEN

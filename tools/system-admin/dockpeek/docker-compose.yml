@@ -10,7 +10,9 @@ services:
       - PUID=${PUID:-1000}
       - TZ=${TZ:-UTC}
       - USERNAME=admin
-      - PASSWORD=admin
+      # Was the literal `admin`: one credential shared by every install of
+      # this template, and the first guess on any wordlist (EOS-1137).
+      - PASSWORD=${DOCKPEEK_PASSWORD}
     ports:
       - 8000:8000/tcp
     networks:

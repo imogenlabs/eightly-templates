@@ -12,7 +12,9 @@ services:
       - REDMINE_DB_PORT=3306
       - REDMINE_DB_DATABASE=RedMine
       - REDMINE_DB_USERNAME=RedmineUser
-      - REDMINE_DB_PASSWORD=changeme
+      # Was the literal `changeme`, which nothing made anyone change,
+      # so every install of this template shared it (EOS-1137).
+      - REDMINE_DB_PASSWORD=${REDMINE_DB_PASSWORD}
     ports:
       - 3000:3000/tcp
     networks:

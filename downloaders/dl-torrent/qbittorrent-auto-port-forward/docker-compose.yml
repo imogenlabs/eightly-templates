@@ -10,7 +10,9 @@ services:
       - PUID=${PUID:-1000}
       - TZ=${TZ:-UTC}
       - QBT_USERNAME=admin
-      - QBT_PASSWORD=adminadmin
+      # Was the literal `adminadmin`: one credential shared by every install of
+      # this template, and the first guess on any wordlist (EOS-1137).
+      - QBT_PASSWORD=${QBITTORRENT_AUTO_PORT_FORWARD_QBT_PASSWORD}
       - QBT_ADDR=http://localhost:8080
       - PORT_FILE=/config/forwarded_port.txt
     networks:

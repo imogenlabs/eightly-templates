@@ -10,7 +10,9 @@ services:
       - PUID=${PUID:-1000}
       - TZ=America/Detroit
       - USERNAME=admin
-      - PASSWORD=password
+      # Was the literal `password`: one credential shared by every install of
+      # this template, and the first guess on any wordlist (EOS-1137).
+      - PASSWORD=${AMP_PASSWORD}
     ports:
       - 8080:8080/tcp
     networks:

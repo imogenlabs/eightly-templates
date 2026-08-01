@@ -14,7 +14,9 @@ services:
       - DB_DRIVER=${DB_DRIVER:-maria}
       - DB_NAME=shlink
       - DB_USER=root
-      - DB_PASSWORD=password
+      # Was the literal `password`: one credential shared by every install of
+      # this template, and the first guess on any wordlist (EOS-1137).
+      - DB_PASSWORD=${SHLINK_DB_PASSWORD}
       - DB_HOST=192.168.0.100
       - DB_PORT=${DB_PORT:-3306}
     ports:

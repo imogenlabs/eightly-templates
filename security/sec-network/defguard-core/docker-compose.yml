@@ -12,12 +12,16 @@ services:
       - DEFGUARD_DB_PORT=5432
       - DEFGUARD_DB_NAME=defguard
       - DEFGUARD_URL=http://localhost:8000
-      - DEFGUARD_DEFAULT_ADMIN_PASSWORD=pass123
+      # Was the literal `pass123`: one credential shared by every install of
+      # this template, and the first guess on any wordlist (EOS-1137).
+      - DEFGUARD_DEFAULT_ADMIN_PASSWORD=${DEFGUARD_CORE_DEFGUARD_DEFAULT_ADMIN_PASSWORD}
       - DEFGUARD_PROXY_URL=http://IP_ADDRESS:50051
       - DEFGUARD_COOKIE_DOMAIN=localhost
       - DEFGUARD_LDAP_URL=ldap://IP_ADDRESS:1389
       - DEFGUARD_LDAP_BIND_USERNAME=cn=user,ou=users,dc=example,dc=org
-      - DEFGUARD_LDAP_BIND_PASSWORD=user
+      # Was the literal `user`: one credential shared by every install of
+      # this template, and the first guess on any wordlist (EOS-1137).
+      - DEFGUARD_LDAP_BIND_PASSWORD=${DEFGUARD_CORE_DEFGUARD_LDAP_BIND_PASSWORD}
       - DEFGUARD_LDAP_USER_SEARCH_BASE=ou=users,dc=example,dc=org
       - DEFGUARD_LDAP_GROUP_SEARCH_BASE=ou=groups,dc=example,dc=org
       - DEFGUARD_COOKIE_INSECURE=false

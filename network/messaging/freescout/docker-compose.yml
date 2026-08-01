@@ -15,14 +15,20 @@ services:
       - DB_DATABASE=freescout
       - DB_USER=root
       - DB_USERNAME=root
-      - DB_PASS=password
-      - DB_PASSWORD=password
+      # These were all the literal `password`: credentials shared by every
+      # install of this template, and the first guess on any wordlist (EOS-1137).
+      # One variable for both: they are the same database credential,
+      # duplicated the way DB_USER/DB_USERNAME above are.
+      - DB_PASS=${FREESCOUT_DB_PASSWORD}
+      - DB_PASSWORD=${FREESCOUT_DB_PASSWORD}
       - SITE_URL=http://IP:8000
       - DISPLAY_ERRORS=FALSE
       - ADMIN_EMAIL=admin@example.com
       - ADMIN_FIRST_NAME=Admin
       - ADMIN_LAST_NAME=User
-      - ADMIN_PASS=Passw0rd
+      # Was the literal `Passw0rd`: one credential shared by every install of
+      # this template, and the first guess on any wordlist (EOS-1137).
+      - ADMIN_PASS=${FREESCOUT_ADMIN_PASS}
     ports:
       - 8000:80/tcp
     networks:

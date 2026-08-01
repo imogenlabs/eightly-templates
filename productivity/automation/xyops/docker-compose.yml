@@ -11,7 +11,9 @@ services:
       - TZ=America/Los_Angeles
       - XYOPS_xysat_local=true
       - XYOPS_admin_user=admin
-      - XYOPS_admin_pass=admin
+      # Was the literal `admin`: one credential shared by every install of
+      # this template, and the first guess on any wordlist (EOS-1137).
+      - XYOPS_admin_pass=${XYOPS_ADMIN_PASS}
     ports:
       - 5522:5522/tcp
       - 5523:5523/tcp

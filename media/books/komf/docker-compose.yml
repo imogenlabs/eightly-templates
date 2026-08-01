@@ -9,7 +9,9 @@ services:
       - PGID=${PGID:-1000}
       - PUID=${PUID:-1000}
       - TZ=${TZ:-UTC}
-      - KOMF_KOMGA_PASSWORD=pw
+      # Was the literal `pw`: one credential shared by every install of
+      # this template, and the first guess on any wordlist (EOS-1137).
+      - KOMF_KOMGA_PASSWORD=${KOMF_KOMGA_PASSWORD}
       - KOMF_LOG_LEVEL=INFO
     ports:
       - 8085:8085/tcp

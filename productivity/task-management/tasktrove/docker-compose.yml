@@ -9,7 +9,9 @@ services:
       - PGID=${PGID:-1000}
       - PUID=${PUID:-1000}
       - TZ=${TZ:-UTC}
-      - AUTH_SECRET=Your secret key - change me!
+      # Was the literal `Your secret key - change me!`, which nothing made anyone change,
+      # so every install of this template shared it (EOS-1137).
+      - AUTH_SECRET=${TASKTROVE_AUTH_SECRET}
     ports:
       - 3000:3000/tcp
     networks:

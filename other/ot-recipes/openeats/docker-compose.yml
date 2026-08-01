@@ -12,7 +12,9 @@ services:
       - OPENEATS_VERSION=master
       - ALLOWED_HOST=*
       - SUPERUSER_NAME=openeats
-      - SUPERUSER_PASSWORD=password
+      # Was the literal `password`: one credential shared by every install of
+      # this template, and the first guess on any wordlist (EOS-1137).
+      - SUPERUSER_PASSWORD=${OPENEATS_SUPERUSER_PASSWORD}
       - MYSQL_PORT=3306
       - MYSQL_DATABASE=openeats
       - DJANGO_DEBUG=False

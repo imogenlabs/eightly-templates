@@ -9,7 +9,9 @@ services:
       - PGID=${PGID:-1000}
       - PUID=${PUID:-1000}
       - TZ=${TZ:-UTC}
-      - INITIAL_ADMIN_PASSWORD=admin123
+      # Was the literal `admin123`: one credential shared by every install of
+      # this template, and the first guess on any wordlist (EOS-1137).
+      - INITIAL_ADMIN_PASSWORD=${BORG_WEB_UI_INITIAL_ADMIN_PASSWORD}
       - REDIS_URL=redis://IP_ADDRESS:6379/0
       - LOCAL_MOUNT_POINTS=/local
       - LOG_LEVEL=${LOG_LEVEL:-INFO}

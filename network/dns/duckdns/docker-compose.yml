@@ -10,7 +10,9 @@ services:
       - PUID=${PUID:-1000}
       - TZ=${TZ:-UTC}
       - SUBDOMAINS=subdomain1,subdomain2
-      - TOKEN=token
+      # Was the literal `token`: one credential shared by every install of
+      # this template, and the first guess on any wordlist (EOS-1137).
+      - TOKEN=${DUCKDNS_TOKEN}
       - UPDATE_IP=ipv4
       - LOG_FILE=false
       - UMASK=022

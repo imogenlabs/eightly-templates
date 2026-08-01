@@ -26,7 +26,9 @@ services:
       - ES_HOST=es
       - ES_PORT=9200
       - ES_USER=elastic
-      - ES_PASS=elastic
+      # Was the literal `elastic`: one credential shared by every install of
+      # this template, and the first guess on any wordlist (EOS-1137).
+      - ES_PASS=${MASTODON_ES_PASS}
       - SIDEKIQ_ONLY=false
       - SIDEKIQ_DEFAULT=false
       - SIDEKIQ_THREADS=5

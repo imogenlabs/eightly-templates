@@ -16,7 +16,9 @@ services:
       - ZITADEL_DATABASE_POSTGRES_USER_PASSWORD=zitadel
       - ZITADEL_DATABASE_POSTGRES_USER_SSL_MODE=disable
       - ZITADEL_DATABASE_POSTGRES_ADMIN_USERNAME=postgres
-      - ZITADEL_DATABASE_POSTGRES_ADMIN_PASSWORD=postgres
+      # Was the literal `postgres`: one credential shared by every install of
+      # this template, and the first guess on any wordlist (EOS-1137).
+      - ZITADEL_DATABASE_POSTGRES_ADMIN_PASSWORD=${ZITADEL_DATABASE_POSTGRES_ADMIN_PASSWORD}
       - ZITADEL_DATABASE_POSTGRES_ADMIN_SSL_MODE=disable
       - ZITADEL_EXTERNALSECURE=false
       - ZITADEL_EXTERNALDOMAIN=localhost

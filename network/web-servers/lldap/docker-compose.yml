@@ -11,7 +11,9 @@ services:
       - TZ=${TZ:-UTC}
       - UID=1000
       - GID=1000
-      - LLDAP_LDAP_USER_PASS=password
+      # Was the literal `password`: one credential shared by every install of
+      # this template, and the first guess on any wordlist (EOS-1137).
+      - LLDAP_LDAP_USER_PASS=${LLDAP_LDAP_USER_PASS}
       - LLDAP_LDAP_BASE_DN=dc=example,dc=com
     ports:
       - 17170:17170/tcp

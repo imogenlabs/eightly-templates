@@ -11,7 +11,9 @@ services:
       - TZ=${TZ:-UTC}
       - DATABASE_URL=jdbc:mariadb://localhost:3306/grimmory
       - DATABASE_USERNAME=grimmory
-      - DATABASE_PASSWORD=password
+      # Was the literal `password`: one credential shared by every install of
+      # this template, and the first guess on any wordlist (EOS-1137).
+      - DATABASE_PASSWORD=${GRIMMORY_DATABASE_PASSWORD}
       - USER_ID=99
       - GROUP_ID=100
     ports:
