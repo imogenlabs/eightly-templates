@@ -11,8 +11,8 @@ services:
       - TZ=${TZ:-UTC}
       - APP_URL=http://IP_ADDRESS:8080/bar
       - MEILISEARCH_HOST=http://IP_ADDRESS:7700
-      - CACHE_DRIVER=file|redis
-      - SESSION_DRIVER=file|redis
+      - CACHE_DRIVER=${CACHE_DRIVER:-file}
+      - SESSION_DRIVER=${SESSION_DRIVER:-file}
       - REDIS_HOST=localhost
     ports:
       - 8080:8080/tcp

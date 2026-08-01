@@ -11,17 +11,17 @@ services:
       - TZ=${TZ:-UTC}
       - CREATE_BACKUP_HOURS=12
       - PURGE_BACKUP_DAYS=14
-      - ENABLE_WEBUI_CONSOLE=yes|no
-      - ENABLE_WEBUI_AUTH=yes|no
+      - ENABLE_WEBUI_CONSOLE=${ENABLE_WEBUI_CONSOLE:-yes}
+      - ENABLE_WEBUI_AUTH=${ENABLE_WEBUI_AUTH:-yes}
       - WEBUI_USER=admin
       - WEBUI_PASS=admin
       - WEBUI_CONSOLE_TITLE=Minecraft Java Server
       - CUSTOM_JAR_PATH=/config/minecraft/minecraft_server.jar
-      - JAVA_VERSION=latest|21|17|11|8
+      - JAVA_VERSION=${JAVA_VERSION:-latest}
       - JAVA_INITIAL_HEAP_SIZE=512M
       - JAVA_MAX_HEAP_SIZE=1024M
       - JAVA_MAX_THREADS=1
-      - ENABLE_HEALTHCHECK=yes|no
+      - ENABLE_HEALTHCHECK=${ENABLE_HEALTHCHECK:-yes}
       - HEALTHCHECK_HOSTNAME=google.com
       - UMASK=000
     ports:

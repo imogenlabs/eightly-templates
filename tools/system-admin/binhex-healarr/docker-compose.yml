@@ -12,9 +12,9 @@ services:
       - MONITOR_INTERVAL=60
       - RETRY_COUNT=3
       - RETRY_DELAY=10
-      - ACTION=restart|stop|pause|unpause|kill|none
+      - ACTION=${ACTION:-restart}
       - LOG_LEVEL=1
-      - ENABLE_HEALTHCHECK=yes|no
+      - ENABLE_HEALTHCHECK=${ENABLE_HEALTHCHECK:-yes}
       - HEALTHCHECK_HOSTNAME=google.com
       - UMASK=000
     networks:

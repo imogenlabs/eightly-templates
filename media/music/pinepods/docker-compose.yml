@@ -9,11 +9,11 @@ services:
       - PGID=${PGID:-1000}
       - PUID=${PUID:-1000}
       - TZ=${TZ:-UTC}
-      - DB_TYPE=mariadb|postgresql
+      - DB_TYPE=${DB_TYPE:-mariadb}
       - VALKEY_PORT=6379
       - SEARCH_API_URL=https://search.pinepods.online/api/search
       - PEOPLE_API_URL=https://people.pinepods.online
-      - DEBUG=False|True
+      - DEBUG=${DEBUG:-False}
     ports:
       - 8040:8040/tcp
     networks:

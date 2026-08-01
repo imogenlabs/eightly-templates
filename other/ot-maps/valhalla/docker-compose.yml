@@ -10,19 +10,19 @@ services:
       - PUID=${PUID:-1000}
       - TZ=${TZ:-UTC}
       - tile_urls=https://download.geofabrik.de/europe/andorra-latest.osm.pbf
-      - use_tiles_ignore_pbf=False|True
-      - build_tar=True|Force|False
-      - force_rebuild=False|True
-      - build_elevation=False|True|Force
-      - build_admins=False|True|Force
-      - build_time_zones=False|True|Force
-      - build_transit=False|True|Force
+      - use_tiles_ignore_pbf=${use_tiles_ignore_pbf:-False}
+      - build_tar=${build_tar:-True}
+      - force_rebuild=${force_rebuild:-False}
+      - build_elevation=${build_elevation:-False}
+      - build_admins=${build_admins:-False}
+      - build_time_zones=${build_time_zones:-False}
+      - build_transit=${build_transit:-False}
       - tileset_name=valhalla_tiles
       - traffic_name=traffic.tar
-      - update_existing_config=True|False
-      - use_default_speeds_config=False|True
+      - update_existing_config=${update_existing_config:-True}
+      - use_default_speeds_config=${use_default_speeds_config:-False}
       - default_speeds_config_url=https://raw.githubusercontent.com/OpenStreetMapSpeeds/schema/master/default_speeds.json
-      - serve_tiles=True|False
+      - serve_tiles=${serve_tiles:-True}
       - server_threads=2
     ports:
       - 8002:8002/tcp
