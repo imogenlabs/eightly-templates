@@ -1,142 +1,42 @@
-# Prometheus configuration for HomelabARR CLI
-global:
-  scrape_interval: 15s
-  evaluation_interval: 15s
-  external_labels:
-    cluster: 'homelabarr-cli'
-    environment: 'production'
-
-# Rule files for alerting
-rule_files:
-  - "alert_rules.yml"
-
-# Scrape configurations
-scrape_configs:
-  # Prometheus itself
-  - job_name: 'prometheus'
-    static_configs:
-      - targets: ['localhost:9090']
-    scrape_interval: 15s
-    metrics_path: '/metrics'
-
-  # Node Exporter - System metrics
-  - job_name: 'node-exporter'
-    static_configs:
-      - targets: ['node-exporter:9100']
-    scrape_interval: 15s
-    metrics_path: '/metrics'
-
-  # cAdvisor - Container metrics
-  - job_name: 'cadvisor'
-    static_configs:
-      - targets: ['cadvisor:8080']
-    scrape_interval: 15s
-    metrics_path: '/metrics'
-
-  # Traefik metrics
-  - job_name: 'traefik'
-    static_configs:
-      - targets: ['traefik:8080']
-    scrape_interval: 15s
-    metrics_path: '/metrics'
-
-  # Docker containers auto-discovery
-  - job_name: 'docker-containers'
-    docker_sd_configs:
-      - host: unix:///var/run/docker.sock
-        refresh_interval: 5s
-    relabel_configs:
-      # Only scrape containers with prometheus.enable=true label
-      - source_labels: [__meta_docker_container_label_prometheus_enable]
-        action: keep
-        regex: true
-      # Use container name as instance
-      - source_labels: [__meta_docker_container_name]
-        target_label: instance
-      # Use container image as job
-      - source_labels: [__meta_docker_container_label_com_docker_compose_service]
-        target_label: job
-      # Add container labels
-      - source_labels: [__meta_docker_container_label_monitoring_service]
-        target_label: service
-      - source_labels: [__meta_docker_container_label_monitoring_type]
-        target_label: type
-
-  # Plex Media Server metrics (if available)
-  - job_name: 'plex'
-    static_configs:
-      - targets: ['plex:32400']
-    scrape_interval: 30s
-    metrics_path: '/metrics'
-    scrape_timeout: 10s
-
-  # qBittorrent metrics (custom exporter)
-  - job_name: 'qbittorrent'
-    static_configs:
-      - targets: ['qbittorrent-exporter:8000']
-    scrape_interval: 30s
-    metrics_path: '/metrics'
-
-  # Sonarr metrics
-  - job_name: 'sonarr'
-    static_configs:
-      - targets: ['sonarr:8989']
-    scrape_interval: 30s
-    metrics_path: '/metrics'
-    params:
-      module: [sonarr]
-
-  # Radarr metrics
-  - job_name: 'radarr'
-    static_configs:
-      - targets: ['radarr:7878']
-    scrape_interval: 30s
-    metrics_path: '/metrics'
-    params:
-      module: [radarr]
-
-  # Grafana metrics
-  - job_name: 'grafana'
-    static_configs:
-      - targets: ['grafana:3000']
-    scrape_interval: 30s
-    metrics_path: '/metrics'
-
-  # Loki metrics
-  - job_name: 'loki'
-    static_configs:
-      - targets: ['loki:3100']
-    scrape_interval: 30s
-    metrics_path: '/metrics'
-
-  # Promtail metrics
-  - job_name: 'promtail'
-    static_configs:
-      - targets: ['promtail:9080']
-    scrape_interval: 30s
-    metrics_path: '/metrics'
-
-  # Portainer metrics
-  - job_name: 'portainer'
-    static_configs:
-      - targets: ['portainer:9000']
-    scrape_interval: 30s
-    metrics_path: '/metrics'
-
-  # Custom application exporters
-  - job_name: 'homelabarr-exporters'
-    file_sd_configs:
-      - files:
-        - 'exporters.json'
-    refresh_interval: 30s
-
-# Alertmanager configuration
-alerting:
-  alertmanagers:
-    - static_configs:
-        - targets:
-          - alertmanager:9093
-
-# Remote write (optional - for long-term storage)
-# remote_write:
-#   - url: "http://your-remote-prometheus:9090/api/v1/write"
+---
+services:
+  prometheus:
+    image: "prom/prometheus:v3"
+    container_name: "prometheus"
+    hostname: "prometheus"
+    command:
+      - "--config.file=/etc/prometheus/prometheus.yml"
+      - "--storage.tsdb.path=/prometheus"
+      - "--storage.tsdb.retention.time=90d"
+      - "--web.enable-lifecycle"
+    user: "${PUID:-1000}:${PGID:-1000}"
+    environment:
+      - "TZ=${TZ}"
+    ports:
+      - 9090:9090
+    volumes:
+      - "${APPFOLDER}/prometheus/prometheus.yml:/etc/prometheus/prometheus.yml:ro"
+      - "${APPFOLDER}/prometheus/alert_rules.yml:/etc/prometheus/alert_rules.yml:ro"
+      - "${APPFOLDER}/prometheus/exporters.json:/etc/prometheus/exporters.json:ro"
+      - "${APPFOLDER}/prometheus/data:/prometheus:rw"
+      # Docker service discovery: the shipped config keeps only containers
+      # labelled prometheus.enable=true, so this reads the container list, not
+      # their contents.
+      - "/var/run/docker.sock:/var/run/docker.sock:ro"
+    restart: "${RESTARTAPP}"
+    networks:
+      - proxy
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.prometheus-rtr.entrypoints=https"
+      - "traefik.http.routers.prometheus-rtr.rule=Host(`prometheus.${DOMAIN}`)"
+      - "traefik.http.routers.prometheus-rtr.tls=true"
+      - "traefik.http.routers.prometheus-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.prometheus-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.prometheus-rtr.service=prometheus-svc"
+      - "traefik.http.services.prometheus-svc.loadbalancer.server.port=9090"
+networks:
+  proxy:
+    driver: bridge
+    external: true

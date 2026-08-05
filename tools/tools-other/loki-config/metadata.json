@@ -1,4 +1,17 @@
 {
   "name": "loki-config",
-  "displayName": "Loki Config"
+  "displayName": "Loki",
+  "description": "Log aggregation for the whole appliance. Promtail ships container, Traefik and Authelia logs into it and Grafana queries them.",
+  "projectUrl": "https://grafana.com/oss/loki/",
+  "supportUrl": "https://github.com/grafana/loki",
+  "author": "grafana",
+  "image": "grafana/loki:3.5",
+  "configFiles": [
+    {
+      "path": "/etc/loki/loki-config.yml",
+      "seed": "seed/loki-config.yml",
+      "reason": "Loki is started with -config.file and exits immediately if that file is missing; the seeded config is a working single-node filesystem store with 90 day retention.",
+      "docs": "https://grafana.com/docs/loki/latest/configure/"
+    }
+  ]
 }

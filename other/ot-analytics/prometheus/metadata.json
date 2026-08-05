@@ -1,9 +1,29 @@
 {
   "name": "prometheus",
   "displayName": "Prometheus",
-  "description": "Prometheus is a systems and service monitoring system. It collects metrics from configured targets at given intervals, evaluates rule expressions, displays the results, and can trigger alerts if so...",
-  "projectUrl": "https://github.com/prometheus/prometheus",
-  "supportUrl": "https://github.com/prometheus/prometheus/issues",
-  "iconUrl": "https://raw.githubusercontent.com/selfhosters/unRAID-CA-templates/master/templates/img/prometheus.png",
-  "author": "selfhosters-discord"
+  "description": "Metrics collection and alerting. Scrapes the appliance, its containers and Traefik, and feeds Grafana and Alertmanager.",
+  "projectUrl": "https://prometheus.io/",
+  "supportUrl": "https://github.com/prometheus/prometheus",
+  "author": "prometheus",
+  "image": "prom/prometheus:v3",
+  "configFiles": [
+    {
+      "path": "/etc/prometheus/prometheus.yml",
+      "seed": "seed/prometheus.yml",
+      "reason": "Prometheus exits if --config.file names a file it cannot read; the seeded config scrapes itself, node-exporter, cAdvisor, Traefik and any container labelled prometheus.enable=true.",
+      "docs": "https://prometheus.io/docs/prometheus/latest/configuration/configuration/"
+    },
+    {
+      "path": "/etc/prometheus/alert_rules.yml",
+      "seed": "seed/alert_rules.yml",
+      "reason": "rule_files names this file, and Prometheus refuses to start when a named rule file is missing. Seeded as an empty but valid rule set.",
+      "docs": "https://prometheus.io/docs/prometheus/latest/configuration/alerting_rules/"
+    },
+    {
+      "path": "/etc/prometheus/exporters.json",
+      "seed": "seed/exporters.json",
+      "reason": "file_sd_configs reads this for extra exporter targets; a missing file is logged as a discovery error on every refresh. Seeded as an empty list.",
+      "docs": "https://prometheus.io/docs/prometheus/latest/configuration/configuration/#file_sd_config"
+    }
+  ]
 }

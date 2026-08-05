@@ -1,4 +1,17 @@
 {
   "name": "promtail-config",
-  "displayName": "Promtail Config"
+  "displayName": "Promtail",
+  "description": "Ships container, system, Traefik and Authelia logs into Loki. Install it alongside Loki; on its own it has nowhere to send anything.",
+  "projectUrl": "https://grafana.com/docs/loki/latest/send-data/promtail/",
+  "supportUrl": "https://github.com/grafana/loki",
+  "author": "grafana",
+  "image": "grafana/promtail:3.5",
+  "configFiles": [
+    {
+      "path": "/etc/promtail/promtail-config.yml",
+      "seed": "seed/promtail-config.yml",
+      "reason": "Promtail is started with -config.file and exits immediately if that file is missing; the seeded config scrapes container logs plus the Traefik and Authelia log files and pushes to http://loki:3100.",
+      "docs": "https://grafana.com/docs/loki/latest/send-data/promtail/configuration/"
+    }
+  ]
 }
