@@ -20,8 +20,15 @@ services:
     networks:
       - proxy
     volumes:
-      - /opt/data:/data:ro
+      - unionfs_data:/data:ro
 networks:
   proxy:
     driver: bridge
     external: true
+volumes:
+  unionfs_data:
+    driver: local
+    driver_opts:
+      type: none
+      o: bind
+      device: ${POOL_ROOT:-/mnt}/data

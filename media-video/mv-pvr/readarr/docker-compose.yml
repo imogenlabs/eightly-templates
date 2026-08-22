@@ -19,7 +19,7 @@ services:
       - "${SECURITYOPS}:${SECURITYOPSSET}"
     volumes:
       - "${APPFOLDER}/readarr:/config:rw"
-      - "unionfs:/mnt"
+      - "unionfs_data:/data"
       - "${APPFOLDER}/readarr/host/98-themepark:/etc/cont-init.d/99-themepark"
     labels:
       - "traefik.enable=true"
@@ -37,9 +37,9 @@ networks:
     driver: bridge
     external: true
 volumes:
-  unionfs:
+  unionfs_data:
     driver: local
     driver_opts:
       type: none
       o: bind
-      device: ${POOL_ROOT:-/mnt}
+      device: ${POOL_ROOT:-/mnt}/data

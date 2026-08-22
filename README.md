@@ -44,6 +44,42 @@ templates/
 | Crypto & Blockchain | 39 | Mining, Nodes, Wallets, Trading |
 | Other | 281 | Recipes, Inventory, 3D Printing, Maps, Health, Analytics |
 
+## Media-chain storage layout (EOS-1301)
+
+Every template in the media chain — download clients, the *arrs, and the tools
+between them — carries a single union-backed content mount:
+
+```yaml
+services:
+  app:
+    volumes:
+      - unionfs_data:/data
+volumes:
+  unionfs_data:
+    driver: local
+    driver_opts:
+      type: none
+      o: bind
+      device: ${POOL_ROOT:-/mnt}/data
+```
+
+`POOL_ROOT` resolves to the storage array's union mount, and Eight.ly OS seeds
+the [TRaSH-Guides layout](https://trash-guides.info/File-and-Folder-Structure/)
+there when the array is created: `data/{torrents,usenet/{complete,incomplete},media/{movies,tv,music}}`.
+Because every container in the chain sees the same filesystem at the same
+`/data` path, imports are hardlinks instead of copies, moves are atomic, and
+downloads land on the array instead of the OS disk. App *state* (`/config`,
+databases, session files) stays on appdata — never the other way around.
+
+`scripts/check-media-chain-mounts.py` enforces this in CI: a media or
+downloader template that binds appdata (or any boot-disk path) at a content
+path fails the build.
+
+Containers deployed from older versions of these templates keep the mounts
+they were created with — nothing rewrites an existing deployment or its
+in-app paths. To adopt the shared layout, redeploy the app from the App Store
+and move its content onto the array deliberately.
+
 ## metadata.json
 
 ```json

@@ -18,8 +18,7 @@ services:
       - proxy
     volumes:
       - /opt/appdata/transmission/config:/config:rw
-      - /opt/appdata/transmission/downloads:/downloads:rw
-      - /opt/appdata/transmission/watch:/watch:rw
+      - unionfs_data:/data
     healthcheck:
       test: ["CMD-SHELL", "curl -sf http://localhost:9091/transmission/web/ || curl -sf http://localhost:9091/ || exit 1"]
       interval: 30s
@@ -40,3 +39,10 @@ networks:
   proxy:
     driver: bridge
     external: true
+volumes:
+  unionfs_data:
+    driver: local
+    driver_opts:
+      type: none
+      o: bind
+      device: ${POOL_ROOT:-/mnt}/data
