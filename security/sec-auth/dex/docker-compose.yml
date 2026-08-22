@@ -27,7 +27,7 @@ services:
       - "traefik.http.routers.dex-rtr.entrypoints=https"
       - "traefik.http.routers.dex-rtr.rule=Host(`dex.${DOMAIN}`)"
       - "traefik.http.routers.dex-rtr.tls=true"
-      - "traefik.http.routers.dex-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.dex-rtr.tls.certresolver=cloudflare"
       - "traefik.http.routers.dex-rtr.middlewares=chain-authelia@file"
       - "traefik.http.routers.dex-rtr.service=dex-svc"
       - "traefik.http.services.dex-svc.loadbalancer.server.port=4190"

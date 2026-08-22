@@ -27,7 +27,7 @@ services:
       - "traefik.http.routers.tasmobackup-rtr.entrypoints=https"
       - "traefik.http.routers.tasmobackup-rtr.rule=Host(`tasmobackup.${DOMAIN}`)"
       - "traefik.http.routers.tasmobackup-rtr.tls=true"
-      - "traefik.http.routers.tasmobackup-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.tasmobackup-rtr.tls.certresolver=cloudflare"
       - "traefik.http.routers.tasmobackup-rtr.middlewares=chain-authelia@file"
       - "traefik.http.routers.tasmobackup-rtr.service=tasmobackup-svc"
       - "traefik.http.services.tasmobackup-svc.loadbalancer.server.port=80"

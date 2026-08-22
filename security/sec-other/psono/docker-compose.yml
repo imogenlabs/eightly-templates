@@ -27,7 +27,7 @@ services:
       - "traefik.http.routers.psono-rtr.entrypoints=https"
       - "traefik.http.routers.psono-rtr.rule=Host(`psono.${DOMAIN}`)"
       - "traefik.http.routers.psono-rtr.tls=true"
-      - "traefik.http.routers.psono-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.psono-rtr.tls.certresolver=cloudflare"
       - "traefik.http.routers.psono-rtr.middlewares=chain-authelia@file"
       - "traefik.http.routers.psono-rtr.service=psono-svc"
       - "traefik.http.services.psono-svc.loadbalancer.server.port=80"

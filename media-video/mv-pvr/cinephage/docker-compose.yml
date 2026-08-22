@@ -26,7 +26,7 @@ services:
       - "traefik.http.routers.cinephage-rtr.entrypoints=https"
       - "traefik.http.routers.cinephage-rtr.rule=Host(`cinephage.${DOMAIN}`)"
       - "traefik.http.routers.cinephage-rtr.tls=true"
-      - "traefik.http.routers.cinephage-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.cinephage-rtr.tls.certresolver=cloudflare"
       - "traefik.http.routers.cinephage-rtr.middlewares=chain-authelia@file"
       - "traefik.http.routers.cinephage-rtr.service=cinephage-svc"
       - "traefik.http.services.cinephage-svc.loadbalancer.server.port=3000"

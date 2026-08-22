@@ -26,7 +26,7 @@ services:
       - "traefik.http.routers.ackify-rtr.entrypoints=https"
       - "traefik.http.routers.ackify-rtr.rule=Host(`ackify.${DOMAIN}`)"
       - "traefik.http.routers.ackify-rtr.tls=true"
-      - "traefik.http.routers.ackify-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.ackify-rtr.tls.certresolver=cloudflare"
       - "traefik.http.routers.ackify-rtr.middlewares=chain-authelia@file"
       - "traefik.http.routers.ackify-rtr.service=ackify-svc"
       - "traefik.http.services.ackify-svc.loadbalancer.server.port=8080"

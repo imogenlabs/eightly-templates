@@ -26,7 +26,7 @@ services:
       - "traefik.http.routers.whodb-rtr.entrypoints=https"
       - "traefik.http.routers.whodb-rtr.rule=Host(`whodb.${DOMAIN}`)"
       - "traefik.http.routers.whodb-rtr.tls=true"
-      - "traefik.http.routers.whodb-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.whodb-rtr.tls.certresolver=cloudflare"
       - "traefik.http.routers.whodb-rtr.middlewares=chain-authelia@file"
       - "traefik.http.routers.whodb-rtr.service=whodb-svc"
       - "traefik.http.services.whodb-svc.loadbalancer.server.port=8080"

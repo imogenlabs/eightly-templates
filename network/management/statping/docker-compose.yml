@@ -27,7 +27,7 @@ services:
       - "traefik.http.routers.statping-rtr.entrypoints=https"
       - "traefik.http.routers.statping-rtr.rule=Host(`statping.${DOMAIN}`)"
       - "traefik.http.routers.statping-rtr.tls=true"
-      - "traefik.http.routers.statping-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.statping-rtr.tls.certresolver=cloudflare"
       - "traefik.http.routers.statping-rtr.middlewares=chain-authelia@file"
       - "traefik.http.routers.statping-rtr.service=statping-svc"
       - "traefik.http.services.statping-svc.loadbalancer.server.port=8080"

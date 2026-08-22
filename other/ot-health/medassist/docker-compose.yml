@@ -27,7 +27,7 @@ services:
       - "traefik.http.routers.medassist-rtr.entrypoints=https"
       - "traefik.http.routers.medassist-rtr.rule=Host(`medassist.${DOMAIN}`)"
       - "traefik.http.routers.medassist-rtr.tls=true"
-      - "traefik.http.routers.medassist-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.medassist-rtr.tls.certresolver=cloudflare"
       - "traefik.http.routers.medassist-rtr.middlewares=chain-authelia@file"
       - "traefik.http.routers.medassist-rtr.service=medassist-svc"
       - "traefik.http.services.medassist-svc.loadbalancer.server.port=3111"

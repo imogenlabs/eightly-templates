@@ -27,7 +27,7 @@ services:
       - "traefik.http.routers.midarr-rtr.entrypoints=https"
       - "traefik.http.routers.midarr-rtr.rule=Host(`midarr.${DOMAIN}`)"
       - "traefik.http.routers.midarr-rtr.tls=true"
-      - "traefik.http.routers.midarr-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.midarr-rtr.tls.certresolver=cloudflare"
       - "traefik.http.routers.midarr-rtr.middlewares=chain-authelia@file"
       - "traefik.http.routers.midarr-rtr.service=midarr-svc"
       - "traefik.http.services.midarr-svc.loadbalancer.server.port=4000"

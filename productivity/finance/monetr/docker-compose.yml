@@ -27,7 +27,7 @@ services:
       - "traefik.http.routers.monetr-rtr.entrypoints=https"
       - "traefik.http.routers.monetr-rtr.rule=Host(`monetr.${DOMAIN}`)"
       - "traefik.http.routers.monetr-rtr.tls=true"
-      - "traefik.http.routers.monetr-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.monetr-rtr.tls.certresolver=cloudflare"
       - "traefik.http.routers.monetr-rtr.middlewares=chain-authelia@file"
       - "traefik.http.routers.monetr-rtr.service=monetr-svc"
       - "traefik.http.services.monetr-svc.loadbalancer.server.port=4000"

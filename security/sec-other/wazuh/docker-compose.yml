@@ -30,7 +30,7 @@ services:
       - "traefik.http.routers.wazuh-rtr.entrypoints=https"
       - "traefik.http.routers.wazuh-rtr.rule=Host(`wazuh.${DOMAIN}`)"
       - "traefik.http.routers.wazuh-rtr.tls=true"
-      - "traefik.http.routers.wazuh-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.wazuh-rtr.tls.certresolver=cloudflare"
       - "traefik.http.routers.wazuh-rtr.middlewares=chain-authelia@file"
       - "traefik.http.routers.wazuh-rtr.service=wazuh-svc"
       - "traefik.http.services.wazuh-svc.loadbalancer.server.port=1514"

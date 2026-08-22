@@ -26,7 +26,7 @@ services:
       - "traefik.http.routers.openchangelog-rtr.entrypoints=https"
       - "traefik.http.routers.openchangelog-rtr.rule=Host(`openchangelog.${DOMAIN}`)"
       - "traefik.http.routers.openchangelog-rtr.tls=true"
-      - "traefik.http.routers.openchangelog-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.openchangelog-rtr.tls.certresolver=cloudflare"
       - "traefik.http.routers.openchangelog-rtr.middlewares=chain-authelia@file"
       - "traefik.http.routers.openchangelog-rtr.service=openchangelog-svc"
       - "traefik.http.services.openchangelog-svc.loadbalancer.server.port=6001"

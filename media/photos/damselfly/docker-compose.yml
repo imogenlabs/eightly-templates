@@ -29,7 +29,7 @@ services:
       - "traefik.http.routers.damselfly-rtr.entrypoints=https"
       - "traefik.http.routers.damselfly-rtr.rule=Host(`damselfly.${DOMAIN}`)"
       - "traefik.http.routers.damselfly-rtr.tls=true"
-      - "traefik.http.routers.damselfly-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.damselfly-rtr.tls.certresolver=cloudflare"
       - "traefik.http.routers.damselfly-rtr.middlewares=chain-authelia@file"
       - "traefik.http.routers.damselfly-rtr.service=damselfly-svc"
       - "traefik.http.services.damselfly-svc.loadbalancer.server.port=6363"

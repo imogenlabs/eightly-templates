@@ -30,7 +30,7 @@ services:
       - "traefik.http.routers.ngpost-rtr.entrypoints=https"
       - "traefik.http.routers.ngpost-rtr.rule=Host(`ngpost.${DOMAIN}`)"
       - "traefik.http.routers.ngpost-rtr.tls=true"
-      - "traefik.http.routers.ngpost-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.ngpost-rtr.tls.certresolver=cloudflare"
       - "traefik.http.routers.ngpost-rtr.middlewares=chain-authelia@file"
       - "traefik.http.routers.ngpost-rtr.service=ngpost-svc"
       - "traefik.http.services.ngpost-svc.loadbalancer.server.port=7070"

@@ -27,7 +27,7 @@ services:
       - "traefik.http.routers.oak-rtr.entrypoints=https"
       - "traefik.http.routers.oak-rtr.rule=Host(`oak.${DOMAIN}`)"
       - "traefik.http.routers.oak-rtr.tls=true"
-      - "traefik.http.routers.oak-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.oak-rtr.tls.certresolver=cloudflare"
       - "traefik.http.routers.oak-rtr.middlewares=chain-authelia@file"
       - "traefik.http.routers.oak-rtr.service=oak-svc"
       - "traefik.http.services.oak-svc.loadbalancer.server.port=80"

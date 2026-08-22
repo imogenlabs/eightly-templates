@@ -34,7 +34,7 @@ services:
       - "traefik.http.routers.redmine-rtr.entrypoints=https"
       - "traefik.http.routers.redmine-rtr.rule=Host(`redmine.${DOMAIN}`)"
       - "traefik.http.routers.redmine-rtr.tls=true"
-      - "traefik.http.routers.redmine-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.redmine-rtr.tls.certresolver=cloudflare"
       - "traefik.http.routers.redmine-rtr.middlewares=chain-authelia@file"
       - "traefik.http.routers.redmine-rtr.service=redmine-svc"
       - "traefik.http.services.redmine-svc.loadbalancer.server.port=3000"

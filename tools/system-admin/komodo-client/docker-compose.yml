@@ -35,7 +35,7 @@ services:
       - "traefik.http.routers.komodo-client-rtr.entrypoints=https"
       - "traefik.http.routers.komodo-client-rtr.rule=Host(`komodo-client.${DOMAIN}`)"
       - "traefik.http.routers.komodo-client-rtr.tls=true"
-      - "traefik.http.routers.komodo-client-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.komodo-client-rtr.tls.certresolver=cloudflare"
       - "traefik.http.routers.komodo-client-rtr.middlewares=chain-authelia@file"
       - "traefik.http.routers.komodo-client-rtr.service=komodo-client-svc"
       - "traefik.http.services.komodo-client-svc.loadbalancer.server.port=8120"

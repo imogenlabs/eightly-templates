@@ -27,7 +27,7 @@ services:
       - "traefik.http.routers.databag-rtr.entrypoints=https"
       - "traefik.http.routers.databag-rtr.rule=Host(`databag.${DOMAIN}`)"
       - "traefik.http.routers.databag-rtr.tls=true"
-      - "traefik.http.routers.databag-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.databag-rtr.tls.certresolver=cloudflare"
       - "traefik.http.routers.databag-rtr.middlewares=chain-authelia@file"
       - "traefik.http.routers.databag-rtr.service=databag-svc"
       - "traefik.http.services.databag-svc.loadbalancer.server.port=7000"

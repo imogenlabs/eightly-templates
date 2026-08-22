@@ -27,7 +27,7 @@ services:
       - "traefik.http.routers.rss-proxy-rtr.entrypoints=https"
       - "traefik.http.routers.rss-proxy-rtr.rule=Host(`rss-proxy.${DOMAIN}`)"
       - "traefik.http.routers.rss-proxy-rtr.tls=true"
-      - "traefik.http.routers.rss-proxy-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.rss-proxy-rtr.tls.certresolver=cloudflare"
       - "traefik.http.routers.rss-proxy-rtr.middlewares=chain-authelia@file"
       - "traefik.http.routers.rss-proxy-rtr.service=rss-proxy-svc"
       - "traefik.http.services.rss-proxy-svc.loadbalancer.server.port=8080"

@@ -39,7 +39,7 @@ services:
       - "traefik.http.routers.bookbounty-rtr.entrypoints=https"
       - "traefik.http.routers.bookbounty-rtr.rule=Host(`bookbounty.${DOMAIN}`)"
       - "traefik.http.routers.bookbounty-rtr.tls=true"
-      - "traefik.http.routers.bookbounty-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.bookbounty-rtr.tls.certresolver=cloudflare"
       - "traefik.http.routers.bookbounty-rtr.middlewares=chain-authelia@file"
       - "traefik.http.routers.bookbounty-rtr.service=bookbounty-svc"
       - "traefik.http.services.bookbounty-svc.loadbalancer.server.port=5000"

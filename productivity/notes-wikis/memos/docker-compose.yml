@@ -27,7 +27,7 @@ services:
       - "traefik.http.routers.memos-rtr.entrypoints=https"
       - "traefik.http.routers.memos-rtr.rule=Host(`memos.${DOMAIN}`)"
       - "traefik.http.routers.memos-rtr.tls=true"
-      - "traefik.http.routers.memos-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.memos-rtr.tls.certresolver=cloudflare"
       - "traefik.http.routers.memos-rtr.middlewares=chain-authelia@file"
       - "traefik.http.routers.memos-rtr.service=memos-svc"
       - "traefik.http.services.memos-svc.loadbalancer.server.port=5230"

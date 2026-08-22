@@ -31,7 +31,7 @@ services:
       - "traefik.http.routers.traccar-rtr.entrypoints=https"
       - "traefik.http.routers.traccar-rtr.rule=Host(`traccar.${DOMAIN}`)"
       - "traefik.http.routers.traccar-rtr.tls=true"
-      - "traefik.http.routers.traccar-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.traccar-rtr.tls.certresolver=cloudflare"
       - "traefik.http.routers.traccar-rtr.middlewares=chain-authelia@file"
       - "traefik.http.routers.traccar-rtr.service=traccar-svc"
       - "traefik.http.services.traccar-svc.loadbalancer.server.port=8082"

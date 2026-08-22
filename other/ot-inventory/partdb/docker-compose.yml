@@ -29,7 +29,7 @@ services:
       - "traefik.http.routers.partdb-rtr.entrypoints=https"
       - "traefik.http.routers.partdb-rtr.rule=Host(`partdb.${DOMAIN}`)"
       - "traefik.http.routers.partdb-rtr.tls=true"
-      - "traefik.http.routers.partdb-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.partdb-rtr.tls.certresolver=cloudflare"
       - "traefik.http.routers.partdb-rtr.middlewares=chain-authelia@file"
       - "traefik.http.routers.partdb-rtr.service=partdb-svc"
       - "traefik.http.services.partdb-svc.loadbalancer.server.port=80"

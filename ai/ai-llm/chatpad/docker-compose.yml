@@ -25,7 +25,7 @@ services:
       - "traefik.http.routers.chatpad-rtr.entrypoints=https"
       - "traefik.http.routers.chatpad-rtr.rule=Host(`chatpad.${DOMAIN}`)"
       - "traefik.http.routers.chatpad-rtr.tls=true"
-      - "traefik.http.routers.chatpad-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.chatpad-rtr.tls.certresolver=cloudflare"
       - "traefik.http.routers.chatpad-rtr.middlewares=chain-authelia@file"
       - "traefik.http.routers.chatpad-rtr.service=chatpad-svc"
       - "traefik.http.services.chatpad-svc.loadbalancer.server.port=80"

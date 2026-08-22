@@ -27,7 +27,7 @@ services:
       - "traefik.http.routers.dynamodb-dashboard-rtr.entrypoints=https"
       - "traefik.http.routers.dynamodb-dashboard-rtr.rule=Host(`dynamodb-dashboard.${DOMAIN}`)"
       - "traefik.http.routers.dynamodb-dashboard-rtr.tls=true"
-      - "traefik.http.routers.dynamodb-dashboard-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.dynamodb-dashboard-rtr.tls.certresolver=cloudflare"
       - "traefik.http.routers.dynamodb-dashboard-rtr.middlewares=chain-authelia@file"
       - "traefik.http.routers.dynamodb-dashboard-rtr.service=dynamodb-dashboard-svc"
       - "traefik.http.services.dynamodb-dashboard-svc.loadbalancer.server.port=8000"

@@ -25,7 +25,7 @@ services:
       - "traefik.http.routers.ankidock-rtr.entrypoints=https"
       - "traefik.http.routers.ankidock-rtr.rule=Host(`ankidock.${DOMAIN}`)"
       - "traefik.http.routers.ankidock-rtr.tls=true"
-      - "traefik.http.routers.ankidock-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.ankidock-rtr.tls.certresolver=cloudflare"
       - "traefik.http.routers.ankidock-rtr.middlewares=chain-authelia@file"
       - "traefik.http.routers.ankidock-rtr.service=ankidock-svc"
       - "traefik.http.services.ankidock-svc.loadbalancer.server.port=27701"

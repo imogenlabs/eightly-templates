@@ -28,7 +28,7 @@ services:
       - "traefik.http.routers.paaster-rtr.entrypoints=https"
       - "traefik.http.routers.paaster-rtr.rule=Host(`paaster.${DOMAIN}`)"
       - "traefik.http.routers.paaster-rtr.tls=true"
-      - "traefik.http.routers.paaster-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.paaster-rtr.tls.certresolver=cloudflare"
       - "traefik.http.routers.paaster-rtr.middlewares=chain-authelia@file"
       - "traefik.http.routers.paaster-rtr.service=paaster-svc"
       - "traefik.http.services.paaster-svc.loadbalancer.server.port=3000"

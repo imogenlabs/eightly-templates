@@ -28,7 +28,7 @@ services:
       - "traefik.http.routers.plate-minder-rtr.entrypoints=https"
       - "traefik.http.routers.plate-minder-rtr.rule=Host(`plate-minder.${DOMAIN}`)"
       - "traefik.http.routers.plate-minder-rtr.tls=true"
-      - "traefik.http.routers.plate-minder-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.plate-minder-rtr.tls.certresolver=cloudflare"
       - "traefik.http.routers.plate-minder-rtr.middlewares=chain-authelia@file"
       - "traefik.http.routers.plate-minder-rtr.service=plate-minder-svc"
       - "traefik.http.services.plate-minder-svc.loadbalancer.server.port=2576"

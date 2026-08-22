@@ -36,7 +36,7 @@ services:
       - "traefik.http.routers.borg-web-ui-rtr.entrypoints=https"
       - "traefik.http.routers.borg-web-ui-rtr.rule=Host(`borg-web-ui.${DOMAIN}`)"
       - "traefik.http.routers.borg-web-ui-rtr.tls=true"
-      - "traefik.http.routers.borg-web-ui-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.borg-web-ui-rtr.tls.certresolver=cloudflare"
       - "traefik.http.routers.borg-web-ui-rtr.middlewares=chain-authelia@file"
       - "traefik.http.routers.borg-web-ui-rtr.service=borg-web-ui-svc"
       - "traefik.http.services.borg-web-ui-svc.loadbalancer.server.port=8081"

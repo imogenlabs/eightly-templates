@@ -31,7 +31,7 @@ services:
       - "traefik.http.routers.cups-rtr.entrypoints=https"
       - "traefik.http.routers.cups-rtr.rule=Host(`cups.${DOMAIN}`)"
       - "traefik.http.routers.cups-rtr.tls=true"
-      - "traefik.http.routers.cups-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.cups-rtr.tls.certresolver=cloudflare"
       - "traefik.http.routers.cups-rtr.middlewares=chain-authelia@file"
       - "traefik.http.routers.cups-rtr.service=cups-svc"
       - "traefik.http.services.cups-svc.loadbalancer.server.port=631"

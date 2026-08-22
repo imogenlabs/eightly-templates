@@ -30,7 +30,7 @@ services:
       - "traefik.http.routers.opencloud-rtr.entrypoints=https"
       - "traefik.http.routers.opencloud-rtr.rule=Host(`opencloud.${DOMAIN}`)"
       - "traefik.http.routers.opencloud-rtr.tls=true"
-      - "traefik.http.routers.opencloud-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.opencloud-rtr.tls.certresolver=cloudflare"
       - "traefik.http.routers.opencloud-rtr.middlewares=chain-authelia@file"
       - "traefik.http.routers.opencloud-rtr.service=opencloud-svc"
       - "traefik.http.services.opencloud-svc.loadbalancer.server.port=9200"

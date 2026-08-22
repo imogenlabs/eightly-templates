@@ -29,7 +29,7 @@ services:
       - "traefik.http.routers.pomerium-proxy-rtr.entrypoints=https"
       - "traefik.http.routers.pomerium-proxy-rtr.rule=Host(`pomerium-proxy.${DOMAIN}`)"
       - "traefik.http.routers.pomerium-proxy-rtr.tls=true"
-      - "traefik.http.routers.pomerium-proxy-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.pomerium-proxy-rtr.tls.certresolver=cloudflare"
       - "traefik.http.routers.pomerium-proxy-rtr.middlewares=chain-authelia@file"
       - "traefik.http.routers.pomerium-proxy-rtr.service=pomerium-proxy-svc"
       - "traefik.http.services.pomerium-proxy-svc.loadbalancer.server.port=443"

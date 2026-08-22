@@ -29,7 +29,7 @@ services:
       - "traefik.http.routers.pulse-rtr.entrypoints=https"
       - "traefik.http.routers.pulse-rtr.rule=Host(`pulse.${DOMAIN}`)"
       - "traefik.http.routers.pulse-rtr.tls=true"
-      - "traefik.http.routers.pulse-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.pulse-rtr.tls.certresolver=cloudflare"
       - "traefik.http.routers.pulse-rtr.middlewares=chain-authelia@file"
       - "traefik.http.routers.pulse-rtr.service=pulse-svc"
       - "traefik.http.services.pulse-svc.loadbalancer.server.port=7655"

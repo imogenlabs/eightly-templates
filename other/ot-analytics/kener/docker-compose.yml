@@ -30,7 +30,7 @@ services:
       - "traefik.http.routers.kener-rtr.entrypoints=https"
       - "traefik.http.routers.kener-rtr.rule=Host(`kener.${DOMAIN}`)"
       - "traefik.http.routers.kener-rtr.tls=true"
-      - "traefik.http.routers.kener-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.kener-rtr.tls.certresolver=cloudflare"
       - "traefik.http.routers.kener-rtr.middlewares=chain-authelia@file"
       - "traefik.http.routers.kener-rtr.service=kener-svc"
       - "traefik.http.services.kener-svc.loadbalancer.server.port=3000"

@@ -25,7 +25,7 @@ services:
       - "traefik.http.routers.rallly-rtr.entrypoints=https"
       - "traefik.http.routers.rallly-rtr.rule=Host(`rallly.${DOMAIN}`)"
       - "traefik.http.routers.rallly-rtr.tls=true"
-      - "traefik.http.routers.rallly-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.rallly-rtr.tls.certresolver=cloudflare"
       - "traefik.http.routers.rallly-rtr.middlewares=chain-authelia@file"
       - "traefik.http.routers.rallly-rtr.service=rallly-svc"
       - "traefik.http.services.rallly-svc.loadbalancer.server.port=3000"

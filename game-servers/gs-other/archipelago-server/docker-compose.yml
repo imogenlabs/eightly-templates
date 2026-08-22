@@ -27,7 +27,7 @@ services:
       - "traefik.http.routers.archipelago-server-rtr.entrypoints=https"
       - "traefik.http.routers.archipelago-server-rtr.rule=Host(`archipelago-server.${DOMAIN}`)"
       - "traefik.http.routers.archipelago-server-rtr.tls=true"
-      - "traefik.http.routers.archipelago-server-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.archipelago-server-rtr.tls.certresolver=cloudflare"
       - "traefik.http.routers.archipelago-server-rtr.middlewares=chain-authelia@file"
       - "traefik.http.routers.archipelago-server-rtr.service=archipelago-server-svc"
       - "traefik.http.services.archipelago-server-svc.loadbalancer.server.port=38281"

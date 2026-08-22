@@ -26,7 +26,7 @@ services:
       - "traefik.http.routers.kyoo-rtr.entrypoints=https"
       - "traefik.http.routers.kyoo-rtr.rule=Host(`kyoo.${DOMAIN}`)"
       - "traefik.http.routers.kyoo-rtr.tls=true"
-      - "traefik.http.routers.kyoo-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.kyoo-rtr.tls.certresolver=cloudflare"
       - "traefik.http.routers.kyoo-rtr.middlewares=chain-authelia@file"
       - "traefik.http.routers.kyoo-rtr.service=kyoo-svc"
       - "traefik.http.services.kyoo-svc.loadbalancer.server.port=8901"

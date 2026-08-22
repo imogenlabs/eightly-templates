@@ -35,7 +35,7 @@ services:
       - "traefik.http.routers.commento-rtr.entrypoints=https"
       - "traefik.http.routers.commento-rtr.rule=Host(`commento.${DOMAIN}`)"
       - "traefik.http.routers.commento-rtr.tls=true"
-      - "traefik.http.routers.commento-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.commento-rtr.tls.certresolver=cloudflare"
       - "traefik.http.routers.commento-rtr.middlewares=chain-authelia@file"
       - "traefik.http.routers.commento-rtr.service=commento-svc"
       - "traefik.http.services.commento-svc.loadbalancer.server.port=8080"

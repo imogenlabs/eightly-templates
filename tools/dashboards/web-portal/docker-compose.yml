@@ -29,7 +29,7 @@ services:
       - "traefik.http.routers.web-portal-rtr.entrypoints=https"
       - "traefik.http.routers.web-portal-rtr.rule=Host(`web-portal.${DOMAIN}`)"
       - "traefik.http.routers.web-portal-rtr.tls=true"
-      - "traefik.http.routers.web-portal-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.web-portal-rtr.tls.certresolver=cloudflare"
       - "traefik.http.routers.web-portal-rtr.middlewares=chain-authelia@file"
       - "traefik.http.routers.web-portal-rtr.service=web-portal-svc"
       - "traefik.http.services.web-portal-svc.loadbalancer.server.port=8000"

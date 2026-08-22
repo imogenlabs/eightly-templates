@@ -30,7 +30,7 @@ services:
       - "traefik.http.routers.dockge-rtr.entrypoints=https"
       - "traefik.http.routers.dockge-rtr.rule=Host(`dockge.${DOMAIN}`)"
       - "traefik.http.routers.dockge-rtr.tls=true"
-      - "traefik.http.routers.dockge-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.dockge-rtr.tls.certresolver=cloudflare"
       - "traefik.http.routers.dockge-rtr.middlewares=chain-authelia@file"
       - "traefik.http.routers.dockge-rtr.service=dockge-svc"
       - "traefik.http.services.dockge-svc.loadbalancer.server.port=5001"

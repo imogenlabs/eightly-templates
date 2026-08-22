@@ -30,7 +30,7 @@ services:
       - "traefik.http.routers.dooropener-rtr.entrypoints=https"
       - "traefik.http.routers.dooropener-rtr.rule=Host(`dooropener.${DOMAIN}`)"
       - "traefik.http.routers.dooropener-rtr.tls=true"
-      - "traefik.http.routers.dooropener-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.dooropener-rtr.tls.certresolver=cloudflare"
       - "traefik.http.routers.dooropener-rtr.middlewares=chain-authelia@file"
       - "traefik.http.routers.dooropener-rtr.service=dooropener-svc"
       - "traefik.http.services.dooropener-svc.loadbalancer.server.port=6532"

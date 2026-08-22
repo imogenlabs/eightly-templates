@@ -32,7 +32,7 @@ services:
       - "traefik.http.routers.textbee-api-rtr.entrypoints=https"
       - "traefik.http.routers.textbee-api-rtr.rule=Host(`textbee-api.${DOMAIN}`)"
       - "traefik.http.routers.textbee-api-rtr.tls=true"
-      - "traefik.http.routers.textbee-api-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.textbee-api-rtr.tls.certresolver=cloudflare"
       - "traefik.http.routers.textbee-api-rtr.middlewares=chain-authelia@file"
       - "traefik.http.routers.textbee-api-rtr.service=textbee-api-svc"
       - "traefik.http.services.textbee-api-svc.loadbalancer.server.port=3005"

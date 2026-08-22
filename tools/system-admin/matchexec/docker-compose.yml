@@ -28,7 +28,7 @@ services:
       - "traefik.http.routers.matchexec-rtr.entrypoints=https"
       - "traefik.http.routers.matchexec-rtr.rule=Host(`matchexec.${DOMAIN}`)"
       - "traefik.http.routers.matchexec-rtr.tls=true"
-      - "traefik.http.routers.matchexec-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.matchexec-rtr.tls.certresolver=cloudflare"
       - "traefik.http.routers.matchexec-rtr.middlewares=chain-authelia@file"
       - "traefik.http.routers.matchexec-rtr.service=matchexec-svc"
       - "traefik.http.services.matchexec-svc.loadbalancer.server.port=3000"

@@ -35,7 +35,7 @@ services:
       - "traefik.http.routers.tartube-rtr.entrypoints=https"
       - "traefik.http.routers.tartube-rtr.rule=Host(`tartube.${DOMAIN}`)"
       - "traefik.http.routers.tartube-rtr.tls=true"
-      - "traefik.http.routers.tartube-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.tartube-rtr.tls.certresolver=cloudflare"
       - "traefik.http.routers.tartube-rtr.middlewares=chain-authelia@file"
       - "traefik.http.routers.tartube-rtr.service=tartube-svc"
       - "traefik.http.services.tartube-svc.loadbalancer.server.port=5800"

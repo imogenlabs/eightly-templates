@@ -29,7 +29,7 @@ services:
       - "traefik.http.routers.daps-rtr.entrypoints=https"
       - "traefik.http.routers.daps-rtr.rule=Host(`daps.${DOMAIN}`)"
       - "traefik.http.routers.daps-rtr.tls=true"
-      - "traefik.http.routers.daps-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.daps-rtr.tls.certresolver=cloudflare"
       - "traefik.http.routers.daps-rtr.middlewares=chain-authelia@file"
       - "traefik.http.routers.daps-rtr.service=daps-svc"
       - "traefik.http.services.daps-svc.loadbalancer.server.port=8000"

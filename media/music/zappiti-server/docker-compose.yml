@@ -29,7 +29,7 @@ services:
       - "traefik.http.routers.zappiti-server-rtr.entrypoints=https"
       - "traefik.http.routers.zappiti-server-rtr.rule=Host(`zappiti-server.${DOMAIN}`)"
       - "traefik.http.routers.zappiti-server-rtr.tls=true"
-      - "traefik.http.routers.zappiti-server-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.zappiti-server-rtr.tls.certresolver=cloudflare"
       - "traefik.http.routers.zappiti-server-rtr.middlewares=chain-authelia@file"
       - "traefik.http.routers.zappiti-server-rtr.service=zappiti-server-svc"
       - "traefik.http.services.zappiti-server-svc.loadbalancer.server.port=8777"

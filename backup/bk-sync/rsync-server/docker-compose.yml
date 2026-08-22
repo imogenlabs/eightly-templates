@@ -21,7 +21,7 @@ services:
       - "traefik.http.routers.rsync-server-rtr.entrypoints=https"
       - "traefik.http.routers.rsync-server-rtr.rule=Host(`rsync-server.${DOMAIN}`)"
       - "traefik.http.routers.rsync-server-rtr.tls=true"
-      - "traefik.http.routers.rsync-server-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.rsync-server-rtr.tls.certresolver=cloudflare"
       - "traefik.http.routers.rsync-server-rtr.middlewares=chain-authelia@file"
       - "traefik.http.routers.rsync-server-rtr.service=rsync-server-svc"
       - "traefik.http.services.rsync-server-svc.loadbalancer.server.port=22"

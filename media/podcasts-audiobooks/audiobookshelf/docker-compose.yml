@@ -29,7 +29,7 @@ services:
       - "traefik.http.routers.audiobookshelf-rtr.entrypoints=https"
       - "traefik.http.routers.audiobookshelf-rtr.rule=Host(`audiobookshelf.${DOMAIN}`)"
       - "traefik.http.routers.audiobookshelf-rtr.tls=true"
-      - "traefik.http.routers.audiobookshelf-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.audiobookshelf-rtr.tls.certresolver=cloudflare"
       - "traefik.http.routers.audiobookshelf-rtr.middlewares=chain-authelia@file"
       - "traefik.http.routers.audiobookshelf-rtr.service=audiobookshelf-svc"
       - "traefik.http.services.audiobookshelf-svc.loadbalancer.server.port=80"

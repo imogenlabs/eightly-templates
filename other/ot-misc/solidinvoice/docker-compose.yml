@@ -26,7 +26,7 @@ services:
       - "traefik.http.routers.solidinvoice-rtr.entrypoints=https"
       - "traefik.http.routers.solidinvoice-rtr.rule=Host(`solidinvoice.${DOMAIN}`)"
       - "traefik.http.routers.solidinvoice-rtr.tls=true"
-      - "traefik.http.routers.solidinvoice-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.solidinvoice-rtr.tls.certresolver=cloudflare"
       - "traefik.http.routers.solidinvoice-rtr.middlewares=chain-authelia@file"
       - "traefik.http.routers.solidinvoice-rtr.service=solidinvoice-svc"
       - "traefik.http.services.solidinvoice-svc.loadbalancer.server.port=8765"

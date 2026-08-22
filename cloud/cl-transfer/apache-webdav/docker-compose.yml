@@ -29,7 +29,7 @@ services:
       - "traefik.http.routers.apache-webdav-rtr.entrypoints=https"
       - "traefik.http.routers.apache-webdav-rtr.rule=Host(`apache-webdav.${DOMAIN}`)"
       - "traefik.http.routers.apache-webdav-rtr.tls=true"
-      - "traefik.http.routers.apache-webdav-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.apache-webdav-rtr.tls.certresolver=cloudflare"
       - "traefik.http.routers.apache-webdav-rtr.middlewares=chain-authelia@file"
       - "traefik.http.routers.apache-webdav-rtr.service=apache-webdav-svc"
       - "traefik.http.services.apache-webdav-svc.loadbalancer.server.port=80"

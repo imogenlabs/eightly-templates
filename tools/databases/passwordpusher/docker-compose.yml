@@ -26,7 +26,7 @@ services:
       - "traefik.http.routers.passwordpusher-rtr.entrypoints=https"
       - "traefik.http.routers.passwordpusher-rtr.rule=Host(`passwordpusher.${DOMAIN}`)"
       - "traefik.http.routers.passwordpusher-rtr.tls=true"
-      - "traefik.http.routers.passwordpusher-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.passwordpusher-rtr.tls.certresolver=cloudflare"
       - "traefik.http.routers.passwordpusher-rtr.middlewares=chain-authelia@file"
       - "traefik.http.routers.passwordpusher-rtr.service=passwordpusher-svc"
       - "traefik.http.services.passwordpusher-svc.loadbalancer.server.port=5100"

@@ -25,7 +25,7 @@ services:
       - "traefik.http.routers.mcp-openweathermap-rtr.entrypoints=https"
       - "traefik.http.routers.mcp-openweathermap-rtr.rule=Host(`mcp-openweathermap.${DOMAIN}`)"
       - "traefik.http.routers.mcp-openweathermap-rtr.tls=true"
-      - "traefik.http.routers.mcp-openweathermap-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.mcp-openweathermap-rtr.tls.certresolver=cloudflare"
       - "traefik.http.routers.mcp-openweathermap-rtr.middlewares=chain-authelia@file"
       - "traefik.http.routers.mcp-openweathermap-rtr.service=mcp-openweathermap-svc"
       - "traefik.http.services.mcp-openweathermap-svc.loadbalancer.server.port=8000"

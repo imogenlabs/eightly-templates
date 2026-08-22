@@ -30,7 +30,7 @@ services:
       - "traefik.http.routers.receipt-wrangler-rtr.entrypoints=https"
       - "traefik.http.routers.receipt-wrangler-rtr.rule=Host(`receipt-wrangler.${DOMAIN}`)"
       - "traefik.http.routers.receipt-wrangler-rtr.tls=true"
-      - "traefik.http.routers.receipt-wrangler-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.receipt-wrangler-rtr.tls.certresolver=cloudflare"
       - "traefik.http.routers.receipt-wrangler-rtr.middlewares=chain-authelia@file"
       - "traefik.http.routers.receipt-wrangler-rtr.service=receipt-wrangler-svc"
       - "traefik.http.services.receipt-wrangler-svc.loadbalancer.server.port=80"

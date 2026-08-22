@@ -31,7 +31,7 @@ services:
       - "traefik.http.routers.portall-rtr.entrypoints=https"
       - "traefik.http.routers.portall-rtr.rule=Host(`portall.${DOMAIN}`)"
       - "traefik.http.routers.portall-rtr.tls=true"
-      - "traefik.http.routers.portall-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.portall-rtr.tls.certresolver=cloudflare"
       - "traefik.http.routers.portall-rtr.middlewares=chain-authelia@file"
       - "traefik.http.routers.portall-rtr.service=portall-svc"
       - "traefik.http.services.portall-svc.loadbalancer.server.port=8080"

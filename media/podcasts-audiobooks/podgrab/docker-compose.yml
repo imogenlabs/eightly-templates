@@ -29,7 +29,7 @@ services:
       - "traefik.http.routers.podgrab-rtr.entrypoints=https"
       - "traefik.http.routers.podgrab-rtr.rule=Host(`podgrab.${DOMAIN}`)"
       - "traefik.http.routers.podgrab-rtr.tls=true"
-      - "traefik.http.routers.podgrab-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.podgrab-rtr.tls.certresolver=cloudflare"
       - "traefik.http.routers.podgrab-rtr.middlewares=chain-authelia@file"
       - "traefik.http.routers.podgrab-rtr.service=podgrab-svc"
       - "traefik.http.services.podgrab-svc.loadbalancer.server.port=8080"

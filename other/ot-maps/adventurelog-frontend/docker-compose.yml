@@ -28,7 +28,7 @@ services:
       - "traefik.http.routers.adventurelog-frontend-rtr.entrypoints=https"
       - "traefik.http.routers.adventurelog-frontend-rtr.rule=Host(`adventurelog-frontend.${DOMAIN}`)"
       - "traefik.http.routers.adventurelog-frontend-rtr.tls=true"
-      - "traefik.http.routers.adventurelog-frontend-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.adventurelog-frontend-rtr.tls.certresolver=cloudflare"
       - "traefik.http.routers.adventurelog-frontend-rtr.middlewares=chain-authelia@file"
       - "traefik.http.routers.adventurelog-frontend-rtr.service=adventurelog-frontend-svc"
       - "traefik.http.services.adventurelog-frontend-svc.loadbalancer.server.port=3000"

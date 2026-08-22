@@ -33,7 +33,7 @@ services:
       - "traefik.http.routers.frigate-rtr.entrypoints=https"
       - "traefik.http.routers.frigate-rtr.rule=Host(`frigate.${DOMAIN}`)"
       - "traefik.http.routers.frigate-rtr.tls=true"
-      - "traefik.http.routers.frigate-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.frigate-rtr.tls.certresolver=cloudflare"
       - "traefik.http.routers.frigate-rtr.middlewares=chain-authelia@file"
       - "traefik.http.routers.frigate-rtr.service=frigate-svc"
       - "traefik.http.services.frigate-svc.loadbalancer.server.port=8971"

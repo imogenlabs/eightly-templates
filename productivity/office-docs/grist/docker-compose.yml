@@ -29,7 +29,7 @@ services:
       - "traefik.http.routers.grist-rtr.entrypoints=https"
       - "traefik.http.routers.grist-rtr.rule=Host(`grist.${DOMAIN}`)"
       - "traefik.http.routers.grist-rtr.tls=true"
-      - "traefik.http.routers.grist-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.grist-rtr.tls.certresolver=cloudflare"
       - "traefik.http.routers.grist-rtr.middlewares=chain-authelia@file"
       - "traefik.http.routers.grist-rtr.service=grist-svc"
       - "traefik.http.services.grist-svc.loadbalancer.server.port=8484"

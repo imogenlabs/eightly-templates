@@ -28,7 +28,7 @@ services:
       - "traefik.http.routers.bitmagnet-rtr.entrypoints=https"
       - "traefik.http.routers.bitmagnet-rtr.rule=Host(`bitmagnet.${DOMAIN}`)"
       - "traefik.http.routers.bitmagnet-rtr.tls=true"
-      - "traefik.http.routers.bitmagnet-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.bitmagnet-rtr.tls.certresolver=cloudflare"
       - "traefik.http.routers.bitmagnet-rtr.middlewares=chain-authelia@file"
       - "traefik.http.routers.bitmagnet-rtr.service=bitmagnet-svc"
       - "traefik.http.services.bitmagnet-svc.loadbalancer.server.port=3333"

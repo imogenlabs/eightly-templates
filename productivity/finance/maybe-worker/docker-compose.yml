@@ -35,7 +35,7 @@ services:
       - "traefik.http.routers.maybe-worker-rtr.entrypoints=https"
       - "traefik.http.routers.maybe-worker-rtr.rule=Host(`maybe-worker.${DOMAIN}`)"
       - "traefik.http.routers.maybe-worker-rtr.tls=true"
-      - "traefik.http.routers.maybe-worker-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.maybe-worker-rtr.tls.certresolver=cloudflare"
       - "traefik.http.routers.maybe-worker-rtr.middlewares=chain-authelia@file"
       - "traefik.http.routers.maybe-worker-rtr.service=maybe-worker-svc"
       - "traefik.http.services.maybe-worker-svc.loadbalancer.server.port=3000"

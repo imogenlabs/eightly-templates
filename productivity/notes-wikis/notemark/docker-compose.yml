@@ -27,7 +27,7 @@ services:
       - "traefik.http.routers.notemark-rtr.entrypoints=https"
       - "traefik.http.routers.notemark-rtr.rule=Host(`notemark.${DOMAIN}`)"
       - "traefik.http.routers.notemark-rtr.tls=true"
-      - "traefik.http.routers.notemark-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.notemark-rtr.tls.certresolver=cloudflare"
       - "traefik.http.routers.notemark-rtr.middlewares=chain-authelia@file"
       - "traefik.http.routers.notemark-rtr.service=notemark-svc"
       - "traefik.http.services.notemark-svc.loadbalancer.server.port=8000"

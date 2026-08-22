@@ -26,7 +26,7 @@ services:
       - "traefik.http.routers.immichstat-rtr.entrypoints=https"
       - "traefik.http.routers.immichstat-rtr.rule=Host(`immichstat.${DOMAIN}`)"
       - "traefik.http.routers.immichstat-rtr.tls=true"
-      - "traefik.http.routers.immichstat-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.immichstat-rtr.tls.certresolver=cloudflare"
       - "traefik.http.routers.immichstat-rtr.middlewares=chain-authelia@file"
       - "traefik.http.routers.immichstat-rtr.service=immichstat-svc"
       - "traefik.http.services.immichstat-svc.loadbalancer.server.port=3000"

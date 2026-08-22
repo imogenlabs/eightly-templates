@@ -31,7 +31,7 @@ services:
       - "traefik.http.routers.peek-rtr.entrypoints=https"
       - "traefik.http.routers.peek-rtr.rule=Host(`peek.${DOMAIN}`)"
       - "traefik.http.routers.peek-rtr.tls=true"
-      - "traefik.http.routers.peek-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.peek-rtr.tls.certresolver=cloudflare"
       - "traefik.http.routers.peek-rtr.middlewares=chain-authelia@file"
       - "traefik.http.routers.peek-rtr.service=peek-svc"
       - "traefik.http.services.peek-svc.loadbalancer.server.port=80"

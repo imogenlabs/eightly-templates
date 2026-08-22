@@ -28,7 +28,7 @@ services:
       - "traefik.http.routers.chatwoot-rtr.entrypoints=https"
       - "traefik.http.routers.chatwoot-rtr.rule=Host(`chatwoot.${DOMAIN}`)"
       - "traefik.http.routers.chatwoot-rtr.tls=true"
-      - "traefik.http.routers.chatwoot-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.chatwoot-rtr.tls.certresolver=cloudflare"
       - "traefik.http.routers.chatwoot-rtr.middlewares=chain-authelia@file"
       - "traefik.http.routers.chatwoot-rtr.service=chatwoot-svc"
       - "traefik.http.services.chatwoot-svc.loadbalancer.server.port=3000"

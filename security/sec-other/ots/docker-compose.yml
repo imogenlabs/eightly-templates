@@ -28,7 +28,7 @@ services:
       - "traefik.http.routers.ots-rtr.entrypoints=https"
       - "traefik.http.routers.ots-rtr.rule=Host(`ots.${DOMAIN}`)"
       - "traefik.http.routers.ots-rtr.tls=true"
-      - "traefik.http.routers.ots-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.ots-rtr.tls.certresolver=cloudflare"
       - "traefik.http.routers.ots-rtr.middlewares=chain-authelia@file"
       - "traefik.http.routers.ots-rtr.service=ots-svc"
       - "traefik.http.services.ots-svc.loadbalancer.server.port=3000"

@@ -30,7 +30,7 @@ services:
       - "traefik.http.routers.minisatip-rtr.entrypoints=https"
       - "traefik.http.routers.minisatip-rtr.rule=Host(`minisatip.${DOMAIN}`)"
       - "traefik.http.routers.minisatip-rtr.tls=true"
-      - "traefik.http.routers.minisatip-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.minisatip-rtr.tls.certresolver=cloudflare"
       - "traefik.http.routers.minisatip-rtr.middlewares=chain-authelia@file"
       - "traefik.http.routers.minisatip-rtr.service=minisatip-svc"
       - "traefik.http.services.minisatip-svc.loadbalancer.server.port=8875"

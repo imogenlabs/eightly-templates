@@ -30,7 +30,7 @@ services:
       - "traefik.http.routers.peppermint-rtr.entrypoints=https"
       - "traefik.http.routers.peppermint-rtr.rule=Host(`peppermint.${DOMAIN}`)"
       - "traefik.http.routers.peppermint-rtr.tls=true"
-      - "traefik.http.routers.peppermint-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.peppermint-rtr.tls.certresolver=cloudflare"
       - "traefik.http.routers.peppermint-rtr.middlewares=chain-authelia@file"
       - "traefik.http.routers.peppermint-rtr.service=peppermint-svc"
       - "traefik.http.services.peppermint-svc.loadbalancer.server.port=3000"

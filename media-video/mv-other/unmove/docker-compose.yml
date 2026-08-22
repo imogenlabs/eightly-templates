@@ -31,7 +31,7 @@ services:
       - "traefik.http.routers.unmove-rtr.entrypoints=https"
       - "traefik.http.routers.unmove-rtr.rule=Host(`unmove.${DOMAIN}`)"
       - "traefik.http.routers.unmove-rtr.tls=true"
-      - "traefik.http.routers.unmove-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.unmove-rtr.tls.certresolver=cloudflare"
       - "traefik.http.routers.unmove-rtr.middlewares=chain-authelia@file"
       - "traefik.http.routers.unmove-rtr.service=unmove-svc"
       - "traefik.http.services.unmove-svc.loadbalancer.server.port=3000"

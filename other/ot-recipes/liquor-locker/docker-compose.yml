@@ -26,7 +26,7 @@ services:
       - "traefik.http.routers.liquor-locker-rtr.entrypoints=https"
       - "traefik.http.routers.liquor-locker-rtr.rule=Host(`liquor-locker.${DOMAIN}`)"
       - "traefik.http.routers.liquor-locker-rtr.tls=true"
-      - "traefik.http.routers.liquor-locker-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.liquor-locker-rtr.tls.certresolver=cloudflare"
       - "traefik.http.routers.liquor-locker-rtr.middlewares=chain-authelia@file"
       - "traefik.http.routers.liquor-locker-rtr.service=liquor-locker-svc"
       - "traefik.http.services.liquor-locker-svc.loadbalancer.server.port=8080"

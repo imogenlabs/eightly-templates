@@ -31,7 +31,7 @@ services:
       - "traefik.http.routers.usertour-rtr.entrypoints=https"
       - "traefik.http.routers.usertour-rtr.rule=Host(`usertour.${DOMAIN}`)"
       - "traefik.http.routers.usertour-rtr.tls=true"
-      - "traefik.http.routers.usertour-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.usertour-rtr.tls.certresolver=cloudflare"
       - "traefik.http.routers.usertour-rtr.middlewares=chain-authelia@file"
       - "traefik.http.routers.usertour-rtr.service=usertour-svc"
       - "traefik.http.services.usertour-svc.loadbalancer.server.port=80"

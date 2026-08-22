@@ -29,7 +29,7 @@ services:
       - "traefik.http.routers.portabase-rtr.entrypoints=https"
       - "traefik.http.routers.portabase-rtr.rule=Host(`portabase.${DOMAIN}`)"
       - "traefik.http.routers.portabase-rtr.tls=true"
-      - "traefik.http.routers.portabase-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.portabase-rtr.tls.certresolver=cloudflare"
       - "traefik.http.routers.portabase-rtr.middlewares=chain-authelia@file"
       - "traefik.http.routers.portabase-rtr.service=portabase-svc"
       - "traefik.http.services.portabase-svc.loadbalancer.server.port=80"

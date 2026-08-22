@@ -34,7 +34,7 @@ services:
       - "traefik.http.routers.smokeping-rtr.entrypoints=https"
       - "traefik.http.routers.smokeping-rtr.rule=Host(`smokeping.${DOMAIN}`)"
       - "traefik.http.routers.smokeping-rtr.tls=true"
-      - "traefik.http.routers.smokeping-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.smokeping-rtr.tls.certresolver=cloudflare"
       - "traefik.http.routers.smokeping-rtr.middlewares=chain-authelia@file"
       - "traefik.http.routers.smokeping-rtr.service=smokeping-svc"
       - "traefik.http.services.smokeping-svc.loadbalancer.server.port=80"

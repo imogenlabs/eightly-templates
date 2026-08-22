@@ -25,7 +25,7 @@ services:
       - "traefik.http.routers.exportarr-rtr.entrypoints=https"
       - "traefik.http.routers.exportarr-rtr.rule=Host(`exportarr.${DOMAIN}`)"
       - "traefik.http.routers.exportarr-rtr.tls=true"
-      - "traefik.http.routers.exportarr-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.exportarr-rtr.tls.certresolver=cloudflare"
       - "traefik.http.routers.exportarr-rtr.middlewares=chain-authelia@file"
       - "traefik.http.routers.exportarr-rtr.service=exportarr-svc"
       - "traefik.http.services.exportarr-svc.loadbalancer.server.port=3000"

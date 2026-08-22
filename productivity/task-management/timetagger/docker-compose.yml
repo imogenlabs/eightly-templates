@@ -27,7 +27,7 @@ services:
       - "traefik.http.routers.timetagger-rtr.entrypoints=https"
       - "traefik.http.routers.timetagger-rtr.rule=Host(`timetagger.${DOMAIN}`)"
       - "traefik.http.routers.timetagger-rtr.tls=true"
-      - "traefik.http.routers.timetagger-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.timetagger-rtr.tls.certresolver=cloudflare"
       - "traefik.http.routers.timetagger-rtr.middlewares=chain-authelia@file"
       - "traefik.http.routers.timetagger-rtr.service=timetagger-svc"
       - "traefik.http.services.timetagger-svc.loadbalancer.server.port=80"

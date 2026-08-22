@@ -35,7 +35,7 @@ services:
       - "traefik.http.routers.authentik-rtr.entrypoints=https"
       - "traefik.http.routers.authentik-rtr.rule=Host(`authentik.${DOMAIN}`)"
       - "traefik.http.routers.authentik-rtr.tls=true"
-      - "traefik.http.routers.authentik-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.authentik-rtr.tls.certresolver=cloudflare"
       - "traefik.http.routers.authentik-rtr.middlewares=chain-authelia@file"
       - "traefik.http.routers.authentik-rtr.service=authentik-svc"
       - "traefik.http.services.authentik-svc.loadbalancer.server.port=9000"

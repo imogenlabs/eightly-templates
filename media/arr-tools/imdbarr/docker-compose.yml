@@ -27,7 +27,7 @@ services:
       - "traefik.http.routers.imdbarr-rtr.entrypoints=https"
       - "traefik.http.routers.imdbarr-rtr.rule=Host(`imdbarr.${DOMAIN}`)"
       - "traefik.http.routers.imdbarr-rtr.tls=true"
-      - "traefik.http.routers.imdbarr-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.imdbarr-rtr.tls.certresolver=cloudflare"
       - "traefik.http.routers.imdbarr-rtr.middlewares=chain-authelia@file"
       - "traefik.http.routers.imdbarr-rtr.service=imdbarr-svc"
       - "traefik.http.services.imdbarr-svc.loadbalancer.server.port=3000"

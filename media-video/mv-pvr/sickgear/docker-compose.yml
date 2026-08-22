@@ -29,7 +29,7 @@ services:
       - "traefik.http.routers.sickgear-rtr.entrypoints=https"
       - "traefik.http.routers.sickgear-rtr.rule=Host(`sickgear.${DOMAIN}`)"
       - "traefik.http.routers.sickgear-rtr.tls=true"
-      - "traefik.http.routers.sickgear-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.sickgear-rtr.tls.certresolver=cloudflare"
       - "traefik.http.routers.sickgear-rtr.middlewares=chain-authelia@file"
       - "traefik.http.routers.sickgear-rtr.service=sickgear-svc"
       - "traefik.http.services.sickgear-svc.loadbalancer.server.port=8081"

@@ -30,7 +30,7 @@ services:
       - "traefik.http.routers.drone-rtr.entrypoints=https"
       - "traefik.http.routers.drone-rtr.rule=Host(`drone.${DOMAIN}`)"
       - "traefik.http.routers.drone-rtr.tls=true"
-      - "traefik.http.routers.drone-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.drone-rtr.tls.certresolver=cloudflare"
       - "traefik.http.routers.drone-rtr.middlewares=chain-authelia@file"
       - "traefik.http.routers.drone-rtr.service=drone-svc"
       - "traefik.http.services.drone-svc.loadbalancer.server.port=80"

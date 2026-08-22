@@ -31,7 +31,7 @@ services:
       - "traefik.http.routers.geth-ethereum-rtr.entrypoints=https"
       - "traefik.http.routers.geth-ethereum-rtr.rule=Host(`geth-ethereum.${DOMAIN}`)"
       - "traefik.http.routers.geth-ethereum-rtr.tls=true"
-      - "traefik.http.routers.geth-ethereum-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.geth-ethereum-rtr.tls.certresolver=cloudflare"
       - "traefik.http.routers.geth-ethereum-rtr.middlewares=chain-authelia@file"
       - "traefik.http.routers.geth-ethereum-rtr.service=geth-ethereum-svc"
       - "traefik.http.services.geth-ethereum-svc.loadbalancer.server.port=8551"

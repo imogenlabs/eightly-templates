@@ -28,7 +28,7 @@ services:
       - "traefik.http.routers.purgebot-rtr.entrypoints=https"
       - "traefik.http.routers.purgebot-rtr.rule=Host(`purgebot.${DOMAIN}`)"
       - "traefik.http.routers.purgebot-rtr.tls=true"
-      - "traefik.http.routers.purgebot-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.purgebot-rtr.tls.certresolver=cloudflare"
       - "traefik.http.routers.purgebot-rtr.middlewares=chain-authelia@file"
       - "traefik.http.routers.purgebot-rtr.service=purgebot-svc"
       - "traefik.http.services.purgebot-svc.loadbalancer.server.port=3050"

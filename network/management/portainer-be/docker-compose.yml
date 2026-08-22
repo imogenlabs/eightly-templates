@@ -29,7 +29,7 @@ services:
       - "traefik.http.routers.portainer-be-rtr.entrypoints=https"
       - "traefik.http.routers.portainer-be-rtr.rule=Host(`portainer-be.${DOMAIN}`)"
       - "traefik.http.routers.portainer-be-rtr.tls=true"
-      - "traefik.http.routers.portainer-be-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.portainer-be-rtr.tls.certresolver=cloudflare"
       - "traefik.http.routers.portainer-be-rtr.middlewares=chain-authelia@file"
       - "traefik.http.routers.portainer-be-rtr.service=portainer-be-svc"
       - "traefik.http.services.portainer-be-svc.loadbalancer.server.port=9000"

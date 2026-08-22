@@ -36,7 +36,7 @@ services:
       - "traefik.http.routers.electrumx-rtr.entrypoints=https"
       - "traefik.http.routers.electrumx-rtr.rule=Host(`electrumx.${DOMAIN}`)"
       - "traefik.http.routers.electrumx-rtr.tls=true"
-      - "traefik.http.routers.electrumx-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.electrumx-rtr.tls.certresolver=cloudflare"
       - "traefik.http.routers.electrumx-rtr.middlewares=chain-authelia@file"
       - "traefik.http.routers.electrumx-rtr.service=electrumx-svc"
       - "traefik.http.services.electrumx-svc.loadbalancer.server.port=50001"

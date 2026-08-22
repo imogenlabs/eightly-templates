@@ -30,7 +30,7 @@ services:
       - "traefik.http.routers.sonarqube-rtr.entrypoints=https"
       - "traefik.http.routers.sonarqube-rtr.rule=Host(`sonarqube.${DOMAIN}`)"
       - "traefik.http.routers.sonarqube-rtr.tls=true"
-      - "traefik.http.routers.sonarqube-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.sonarqube-rtr.tls.certresolver=cloudflare"
       - "traefik.http.routers.sonarqube-rtr.middlewares=chain-authelia@file"
       - "traefik.http.routers.sonarqube-rtr.service=sonarqube-svc"
       - "traefik.http.services.sonarqube-svc.loadbalancer.server.port=9000"

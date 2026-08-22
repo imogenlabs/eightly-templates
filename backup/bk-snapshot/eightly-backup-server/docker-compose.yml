@@ -20,7 +20,7 @@ services:
       - "traefik.http.routers.eightly-backup-server-rtr.entrypoints=https"
       - "traefik.http.routers.eightly-backup-server-rtr.rule=Host(`backup.${DOMAIN}`)"
       - "traefik.http.routers.eightly-backup-server-rtr.tls=true"
-      - "traefik.http.routers.eightly-backup-server-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.eightly-backup-server-rtr.tls.certresolver=cloudflare"
       - "traefik.http.routers.eightly-backup-server-rtr.middlewares=chain-authelia@file"
       - "traefik.http.routers.eightly-backup-server-rtr.service=eightly-backup-server-svc"
       - "traefik.http.services.eightly-backup-server-svc.loadbalancer.server.port=8007"

@@ -27,7 +27,7 @@ services:
       - "traefik.http.routers.filestash-rtr.entrypoints=https"
       - "traefik.http.routers.filestash-rtr.rule=Host(`filestash.${DOMAIN}`)"
       - "traefik.http.routers.filestash-rtr.tls=true"
-      - "traefik.http.routers.filestash-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.filestash-rtr.tls.certresolver=cloudflare"
       - "traefik.http.routers.filestash-rtr.middlewares=chain-authelia@file"
       - "traefik.http.routers.filestash-rtr.service=filestash-svc"
       - "traefik.http.services.filestash-svc.loadbalancer.server.port=8334"

@@ -31,7 +31,7 @@ services:
       - "traefik.http.routers.faster-whisper-rtr.entrypoints=https"
       - "traefik.http.routers.faster-whisper-rtr.rule=Host(`faster-whisper.${DOMAIN}`)"
       - "traefik.http.routers.faster-whisper-rtr.tls=true"
-      - "traefik.http.routers.faster-whisper-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.faster-whisper-rtr.tls.certresolver=cloudflare"
       - "traefik.http.routers.faster-whisper-rtr.middlewares=chain-authelia@file"
       - "traefik.http.routers.faster-whisper-rtr.service=faster-whisper-svc"
       - "traefik.http.services.faster-whisper-svc.loadbalancer.server.port=10300"

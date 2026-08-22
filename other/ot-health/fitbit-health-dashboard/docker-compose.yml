@@ -28,7 +28,7 @@ services:
       - "traefik.http.routers.fitbit-health-dashboard-rtr.entrypoints=https"
       - "traefik.http.routers.fitbit-health-dashboard-rtr.rule=Host(`fitbit-health-dashboard.${DOMAIN}`)"
       - "traefik.http.routers.fitbit-health-dashboard-rtr.tls=true"
-      - "traefik.http.routers.fitbit-health-dashboard-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.fitbit-health-dashboard-rtr.tls.certresolver=cloudflare"
       - "traefik.http.routers.fitbit-health-dashboard-rtr.middlewares=chain-authelia@file"
       - "traefik.http.routers.fitbit-health-dashboard-rtr.service=fitbit-health-dashboard-svc"
       - "traefik.http.services.fitbit-health-dashboard-svc.loadbalancer.server.port=8086"

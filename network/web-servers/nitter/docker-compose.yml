@@ -27,7 +27,7 @@ services:
       - "traefik.http.routers.nitter-rtr.entrypoints=https"
       - "traefik.http.routers.nitter-rtr.rule=Host(`nitter.${DOMAIN}`)"
       - "traefik.http.routers.nitter-rtr.tls=true"
-      - "traefik.http.routers.nitter-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.nitter-rtr.tls.certresolver=cloudflare"
       - "traefik.http.routers.nitter-rtr.middlewares=chain-authelia@file"
       - "traefik.http.routers.nitter-rtr.service=nitter-svc"
       - "traefik.http.services.nitter-svc.loadbalancer.server.port=8080"

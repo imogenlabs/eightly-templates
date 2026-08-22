@@ -30,7 +30,7 @@ services:
       - "traefik.http.routers.youtrack-rtr.entrypoints=https"
       - "traefik.http.routers.youtrack-rtr.rule=Host(`youtrack.${DOMAIN}`)"
       - "traefik.http.routers.youtrack-rtr.tls=true"
-      - "traefik.http.routers.youtrack-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.youtrack-rtr.tls.certresolver=cloudflare"
       - "traefik.http.routers.youtrack-rtr.middlewares=chain-authelia@file"
       - "traefik.http.routers.youtrack-rtr.service=youtrack-svc"
       - "traefik.http.services.youtrack-svc.loadbalancer.server.port=8080"

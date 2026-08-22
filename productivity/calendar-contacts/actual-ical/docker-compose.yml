@@ -33,7 +33,7 @@ services:
       - "traefik.http.routers.actual-ical-rtr.entrypoints=https"
       - "traefik.http.routers.actual-ical-rtr.rule=Host(`actual-ical.${DOMAIN}`)"
       - "traefik.http.routers.actual-ical-rtr.tls=true"
-      - "traefik.http.routers.actual-ical-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.actual-ical-rtr.tls.certresolver=cloudflare"
       - "traefik.http.routers.actual-ical-rtr.middlewares=chain-authelia@file"
       - "traefik.http.routers.actual-ical-rtr.service=actual-ical-svc"
       - "traefik.http.services.actual-ical-svc.loadbalancer.server.port=3000"

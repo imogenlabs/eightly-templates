@@ -35,7 +35,7 @@ services:
       - "traefik.http.routers.seafile-notification-server-rtr.entrypoints=https"
       - "traefik.http.routers.seafile-notification-server-rtr.rule=Host(`seafile-notification-server.${DOMAIN}`)"
       - "traefik.http.routers.seafile-notification-server-rtr.tls=true"
-      - "traefik.http.routers.seafile-notification-server-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.seafile-notification-server-rtr.tls.certresolver=cloudflare"
       - "traefik.http.routers.seafile-notification-server-rtr.middlewares=chain-authelia@file"
       - "traefik.http.routers.seafile-notification-server-rtr.service=seafile-notification-server-svc"
       - "traefik.http.services.seafile-notification-server-svc.loadbalancer.server.port=8083"

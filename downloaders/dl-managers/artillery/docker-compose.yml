@@ -29,7 +29,7 @@ services:
       - "traefik.http.routers.artillery-rtr.entrypoints=https"
       - "traefik.http.routers.artillery-rtr.rule=Host(`artillery.${DOMAIN}`)"
       - "traefik.http.routers.artillery-rtr.tls=true"
-      - "traefik.http.routers.artillery-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.artillery-rtr.tls.certresolver=cloudflare"
       - "traefik.http.routers.artillery-rtr.middlewares=chain-authelia@file"
       - "traefik.http.routers.artillery-rtr.service=artillery-svc"
       - "traefik.http.services.artillery-svc.loadbalancer.server.port=80"

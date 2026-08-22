@@ -31,7 +31,7 @@ services:
       - "traefik.http.routers.serveo-rtr.entrypoints=https"
       - "traefik.http.routers.serveo-rtr.rule=Host(`serveo.${DOMAIN}`)"
       - "traefik.http.routers.serveo-rtr.tls=true"
-      - "traefik.http.routers.serveo-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.serveo-rtr.tls.certresolver=cloudflare"
       - "traefik.http.routers.serveo-rtr.middlewares=chain-authelia@file"
       - "traefik.http.routers.serveo-rtr.service=serveo-svc"
       - "traefik.http.services.serveo-svc.loadbalancer.server.port=80"

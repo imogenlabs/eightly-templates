@@ -22,7 +22,7 @@ services:
       - "traefik.http.routers.feeds-fun-rtr.entrypoints=https"
       - "traefik.http.routers.feeds-fun-rtr.rule=Host(`feeds-fun.${DOMAIN}`)"
       - "traefik.http.routers.feeds-fun-rtr.tls=true"
-      - "traefik.http.routers.feeds-fun-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.feeds-fun-rtr.tls.certresolver=cloudflare"
       - "traefik.http.routers.feeds-fun-rtr.middlewares=chain-authelia@file"
       - "traefik.http.routers.feeds-fun-rtr.service=feeds-fun-svc"
       - "traefik.http.services.feeds-fun-svc.loadbalancer.server.port=5432"

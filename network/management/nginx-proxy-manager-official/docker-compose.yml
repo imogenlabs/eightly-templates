@@ -32,7 +32,7 @@ services:
       - "traefik.http.routers.nginx-proxy-manager-official-rtr.entrypoints=https"
       - "traefik.http.routers.nginx-proxy-manager-official-rtr.rule=Host(`nginx-proxy-manager-official.${DOMAIN}`)"
       - "traefik.http.routers.nginx-proxy-manager-official-rtr.tls=true"
-      - "traefik.http.routers.nginx-proxy-manager-official-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.nginx-proxy-manager-official-rtr.tls.certresolver=cloudflare"
       - "traefik.http.routers.nginx-proxy-manager-official-rtr.middlewares=chain-authelia@file"
       - "traefik.http.routers.nginx-proxy-manager-official-rtr.service=nginx-proxy-manager-official-svc"
       - "traefik.http.services.nginx-proxy-manager-official-svc.loadbalancer.server.port=81"

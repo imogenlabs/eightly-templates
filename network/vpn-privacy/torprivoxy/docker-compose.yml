@@ -26,7 +26,7 @@ services:
       - "traefik.http.routers.torprivoxy-rtr.entrypoints=https"
       - "traefik.http.routers.torprivoxy-rtr.rule=Host(`torprivoxy.${DOMAIN}`)"
       - "traefik.http.routers.torprivoxy-rtr.tls=true"
-      - "traefik.http.routers.torprivoxy-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.torprivoxy-rtr.tls.certresolver=cloudflare"
       - "traefik.http.routers.torprivoxy-rtr.middlewares=chain-authelia@file"
       - "traefik.http.routers.torprivoxy-rtr.service=torprivoxy-svc"
       - "traefik.http.services.torprivoxy-svc.loadbalancer.server.port=8118"

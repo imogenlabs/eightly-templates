@@ -29,7 +29,7 @@ services:
       - "traefik.http.routers.obsidian-rtr.entrypoints=https"
       - "traefik.http.routers.obsidian-rtr.rule=Host(`obsidian.${DOMAIN}`)"
       - "traefik.http.routers.obsidian-rtr.tls=true"
-      - "traefik.http.routers.obsidian-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.obsidian-rtr.tls.certresolver=cloudflare"
       - "traefik.http.routers.obsidian-rtr.middlewares=chain-authelia@file"
       - "traefik.http.routers.obsidian-rtr.service=obsidian-svc"
       - "traefik.http.services.obsidian-svc.loadbalancer.server.port=3000"

@@ -29,7 +29,7 @@ services:
       - "traefik.http.routers.pwndrop-rtr.entrypoints=https"
       - "traefik.http.routers.pwndrop-rtr.rule=Host(`pwndrop.${DOMAIN}`)"
       - "traefik.http.routers.pwndrop-rtr.tls=true"
-      - "traefik.http.routers.pwndrop-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.pwndrop-rtr.tls.certresolver=cloudflare"
       - "traefik.http.routers.pwndrop-rtr.middlewares=chain-authelia@file"
       - "traefik.http.routers.pwndrop-rtr.service=pwndrop-svc"
       - "traefik.http.services.pwndrop-svc.loadbalancer.server.port=8080"

@@ -22,7 +22,7 @@ services:
       - "traefik.http.routers.mox-rtr.entrypoints=https"
       - "traefik.http.routers.mox-rtr.rule=Host(`mox.${DOMAIN}`)"
       - "traefik.http.routers.mox-rtr.tls=true"
-      - "traefik.http.routers.mox-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.mox-rtr.tls.certresolver=cloudflare"
       - "traefik.http.routers.mox-rtr.middlewares=chain-authelia@file"
       - "traefik.http.routers.mox-rtr.service=mox-svc"
       - "traefik.http.services.mox-svc.loadbalancer.server.port=25"

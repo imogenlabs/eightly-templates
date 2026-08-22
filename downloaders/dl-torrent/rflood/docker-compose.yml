@@ -39,7 +39,7 @@ services:
       - "traefik.http.routers.rflood-rtr.entrypoints=https"
       - "traefik.http.routers.rflood-rtr.rule=Host(`rflood.${DOMAIN}`)"
       - "traefik.http.routers.rflood-rtr.tls=true"
-      - "traefik.http.routers.rflood-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.rflood-rtr.tls.certresolver=cloudflare"
       - "traefik.http.routers.rflood-rtr.middlewares=chain-authelia@file"
       - "traefik.http.routers.rflood-rtr.service=rflood-svc"
       - "traefik.http.services.rflood-svc.loadbalancer.server.port=3000"

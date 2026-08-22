@@ -24,7 +24,7 @@ services:
       - "traefik.http.routers.olivetin-rtr.entrypoints=https"
       - "traefik.http.routers.olivetin-rtr.rule=Host(`olivetin.${DOMAIN}`)"
       - "traefik.http.routers.olivetin-rtr.tls=true"
-      - "traefik.http.routers.olivetin-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.olivetin-rtr.tls.certresolver=cloudflare"
       - "traefik.http.routers.olivetin-rtr.middlewares=chain-authelia@file"
       - "traefik.http.routers.olivetin-rtr.service=olivetin-svc"
       - "traefik.http.services.olivetin-svc.loadbalancer.server.port=1337"

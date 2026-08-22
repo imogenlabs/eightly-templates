@@ -32,7 +32,7 @@ services:
       - "traefik.http.routers.kaizoku-rtr.entrypoints=https"
       - "traefik.http.routers.kaizoku-rtr.rule=Host(`kaizoku.${DOMAIN}`)"
       - "traefik.http.routers.kaizoku-rtr.tls=true"
-      - "traefik.http.routers.kaizoku-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.kaizoku-rtr.tls.certresolver=cloudflare"
       - "traefik.http.routers.kaizoku-rtr.middlewares=chain-authelia@file"
       - "traefik.http.routers.kaizoku-rtr.service=kaizoku-svc"
       - "traefik.http.services.kaizoku-svc.loadbalancer.server.port=3000"

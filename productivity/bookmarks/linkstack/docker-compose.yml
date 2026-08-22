@@ -26,7 +26,7 @@ services:
       - "traefik.http.routers.linkstack-rtr.entrypoints=https"
       - "traefik.http.routers.linkstack-rtr.rule=Host(`linkstack.${DOMAIN}`)"
       - "traefik.http.routers.linkstack-rtr.tls=true"
-      - "traefik.http.routers.linkstack-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.linkstack-rtr.tls.certresolver=cloudflare"
       - "traefik.http.routers.linkstack-rtr.middlewares=chain-authelia@file"
       - "traefik.http.routers.linkstack-rtr.service=linkstack-svc"
       - "traefik.http.services.linkstack-svc.loadbalancer.server.port=80"

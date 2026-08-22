@@ -28,7 +28,7 @@ services:
       - "traefik.http.routers.dockman-rtr.entrypoints=https"
       - "traefik.http.routers.dockman-rtr.rule=Host(`dockman.${DOMAIN}`)"
       - "traefik.http.routers.dockman-rtr.tls=true"
-      - "traefik.http.routers.dockman-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.dockman-rtr.tls.certresolver=cloudflare"
       - "traefik.http.routers.dockman-rtr.middlewares=chain-authelia@file"
       - "traefik.http.routers.dockman-rtr.service=dockman-svc"
       - "traefik.http.services.dockman-svc.loadbalancer.server.port=8866"

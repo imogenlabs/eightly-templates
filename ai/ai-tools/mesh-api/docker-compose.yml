@@ -33,7 +33,7 @@ services:
       - "traefik.http.routers.mesh-api-rtr.entrypoints=https"
       - "traefik.http.routers.mesh-api-rtr.rule=Host(`mesh-api.${DOMAIN}`)"
       - "traefik.http.routers.mesh-api-rtr.tls=true"
-      - "traefik.http.routers.mesh-api-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.mesh-api-rtr.tls.certresolver=cloudflare"
       - "traefik.http.routers.mesh-api-rtr.middlewares=chain-authelia@file"
       - "traefik.http.routers.mesh-api-rtr.service=mesh-api-svc"
       - "traefik.http.services.mesh-api-svc.loadbalancer.server.port=5000"

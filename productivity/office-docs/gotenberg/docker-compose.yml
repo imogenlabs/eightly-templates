@@ -25,7 +25,7 @@ services:
       - "traefik.http.routers.gotenberg-rtr.entrypoints=https"
       - "traefik.http.routers.gotenberg-rtr.rule=Host(`gotenberg.${DOMAIN}`)"
       - "traefik.http.routers.gotenberg-rtr.tls=true"
-      - "traefik.http.routers.gotenberg-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.gotenberg-rtr.tls.certresolver=cloudflare"
       - "traefik.http.routers.gotenberg-rtr.middlewares=chain-authelia@file"
       - "traefik.http.routers.gotenberg-rtr.service=gotenberg-svc"
       - "traefik.http.services.gotenberg-svc.loadbalancer.server.port=3000"

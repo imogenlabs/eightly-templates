@@ -27,7 +27,7 @@ services:
       - "traefik.http.routers.qdrant-rtr.entrypoints=https"
       - "traefik.http.routers.qdrant-rtr.rule=Host(`qdrant.${DOMAIN}`)"
       - "traefik.http.routers.qdrant-rtr.tls=true"
-      - "traefik.http.routers.qdrant-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.qdrant-rtr.tls.certresolver=cloudflare"
       - "traefik.http.routers.qdrant-rtr.middlewares=chain-authelia@file"
       - "traefik.http.routers.qdrant-rtr.service=qdrant-svc"
       - "traefik.http.services.qdrant-svc.loadbalancer.server.port=6333"

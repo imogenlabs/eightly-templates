@@ -26,7 +26,7 @@ services:
       - "traefik.http.routers.frigate-notify-rtr.entrypoints=https"
       - "traefik.http.routers.frigate-notify-rtr.rule=Host(`frigate-notify.${DOMAIN}`)"
       - "traefik.http.routers.frigate-notify-rtr.tls=true"
-      - "traefik.http.routers.frigate-notify-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.frigate-notify-rtr.tls.certresolver=cloudflare"
       - "traefik.http.routers.frigate-notify-rtr.middlewares=chain-authelia@file"
       - "traefik.http.routers.frigate-notify-rtr.service=frigate-notify-svc"
       - "traefik.http.services.frigate-notify-svc.loadbalancer.server.port=8000"

@@ -26,7 +26,7 @@ services:
       - "traefik.http.routers.drivebase-rtr.entrypoints=https"
       - "traefik.http.routers.drivebase-rtr.rule=Host(`drivebase.${DOMAIN}`)"
       - "traefik.http.routers.drivebase-rtr.tls=true"
-      - "traefik.http.routers.drivebase-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.drivebase-rtr.tls.certresolver=cloudflare"
       - "traefik.http.routers.drivebase-rtr.middlewares=chain-authelia@file"
       - "traefik.http.routers.drivebase-rtr.service=drivebase-svc"
       - "traefik.http.services.drivebase-svc.loadbalancer.server.port=3000"

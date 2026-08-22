@@ -26,7 +26,7 @@ services:
       - "traefik.http.routers.maildev-rtr.entrypoints=https"
       - "traefik.http.routers.maildev-rtr.rule=Host(`maildev.${DOMAIN}`)"
       - "traefik.http.routers.maildev-rtr.tls=true"
-      - "traefik.http.routers.maildev-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.maildev-rtr.tls.certresolver=cloudflare"
       - "traefik.http.routers.maildev-rtr.middlewares=chain-authelia@file"
       - "traefik.http.routers.maildev-rtr.service=maildev-svc"
       - "traefik.http.services.maildev-svc.loadbalancer.server.port=1080"

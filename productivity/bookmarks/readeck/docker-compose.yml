@@ -31,7 +31,7 @@ services:
       - "traefik.http.routers.readeck-rtr.entrypoints=https"
       - "traefik.http.routers.readeck-rtr.rule=Host(`readeck.${DOMAIN}`)"
       - "traefik.http.routers.readeck-rtr.tls=true"
-      - "traefik.http.routers.readeck-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.readeck-rtr.tls.certresolver=cloudflare"
       - "traefik.http.routers.readeck-rtr.middlewares=chain-authelia@file"
       - "traefik.http.routers.readeck-rtr.service=readeck-svc"
       - "traefik.http.services.readeck-svc.loadbalancer.server.port=8000"

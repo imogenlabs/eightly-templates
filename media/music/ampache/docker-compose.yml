@@ -29,7 +29,7 @@ services:
       - "traefik.http.routers.ampache-rtr.entrypoints=https"
       - "traefik.http.routers.ampache-rtr.rule=Host(`ampache.${DOMAIN}`)"
       - "traefik.http.routers.ampache-rtr.tls=true"
-      - "traefik.http.routers.ampache-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.ampache-rtr.tls.certresolver=cloudflare"
       - "traefik.http.routers.ampache-rtr.middlewares=chain-authelia@file"
       - "traefik.http.routers.ampache-rtr.service=ampache-svc"
       - "traefik.http.services.ampache-svc.loadbalancer.server.port=80"

@@ -27,7 +27,7 @@ services:
       - "traefik.http.routers.agendav-rtr.entrypoints=https"
       - "traefik.http.routers.agendav-rtr.rule=Host(`agendav.${DOMAIN}`)"
       - "traefik.http.routers.agendav-rtr.tls=true"
-      - "traefik.http.routers.agendav-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.agendav-rtr.tls.certresolver=cloudflare"
       - "traefik.http.routers.agendav-rtr.middlewares=chain-authelia@file"
       - "traefik.http.routers.agendav-rtr.service=agendav-svc"
       - "traefik.http.services.agendav-svc.loadbalancer.server.port=80"

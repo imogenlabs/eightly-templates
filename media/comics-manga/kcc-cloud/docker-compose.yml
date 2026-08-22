@@ -34,7 +34,7 @@ services:
       - "traefik.http.routers.kcc-cloud-rtr.entrypoints=https"
       - "traefik.http.routers.kcc-cloud-rtr.rule=Host(`kcc-cloud.${DOMAIN}`)"
       - "traefik.http.routers.kcc-cloud-rtr.tls=true"
-      - "traefik.http.routers.kcc-cloud-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.kcc-cloud-rtr.tls.certresolver=cloudflare"
       - "traefik.http.routers.kcc-cloud-rtr.middlewares=chain-authelia@file"
       - "traefik.http.routers.kcc-cloud-rtr.service=kcc-cloud-svc"
       - "traefik.http.services.kcc-cloud-svc.loadbalancer.server.port=80"

@@ -29,7 +29,7 @@ services:
       - "traefik.http.routers.pairdrop-rtr.entrypoints=https"
       - "traefik.http.routers.pairdrop-rtr.rule=Host(`pairdrop.${DOMAIN}`)"
       - "traefik.http.routers.pairdrop-rtr.tls=true"
-      - "traefik.http.routers.pairdrop-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.pairdrop-rtr.tls.certresolver=cloudflare"
       - "traefik.http.routers.pairdrop-rtr.middlewares=chain-authelia@file"
       - "traefik.http.routers.pairdrop-rtr.service=pairdrop-svc"
       - "traefik.http.services.pairdrop-svc.loadbalancer.server.port=3000"

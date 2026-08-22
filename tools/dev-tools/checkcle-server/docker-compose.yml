@@ -27,7 +27,7 @@ services:
       - "traefik.http.routers.checkcle-server-rtr.entrypoints=https"
       - "traefik.http.routers.checkcle-server-rtr.rule=Host(`checkcle-server.${DOMAIN}`)"
       - "traefik.http.routers.checkcle-server-rtr.tls=true"
-      - "traefik.http.routers.checkcle-server-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.checkcle-server-rtr.tls.certresolver=cloudflare"
       - "traefik.http.routers.checkcle-server-rtr.middlewares=chain-authelia@file"
       - "traefik.http.routers.checkcle-server-rtr.service=checkcle-server-svc"
       - "traefik.http.services.checkcle-server-svc.loadbalancer.server.port=8090"

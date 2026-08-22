@@ -29,7 +29,7 @@ services:
       - "traefik.http.routers.ollamaui-rtr.entrypoints=https"
       - "traefik.http.routers.ollamaui-rtr.rule=Host(`ollamaui.${DOMAIN}`)"
       - "traefik.http.routers.ollamaui-rtr.tls=true"
-      - "traefik.http.routers.ollamaui-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.ollamaui-rtr.tls.certresolver=cloudflare"
       - "traefik.http.routers.ollamaui-rtr.middlewares=chain-authelia@file"
       - "traefik.http.routers.ollamaui-rtr.service=ollamaui-svc"
       - "traefik.http.services.ollamaui-svc.loadbalancer.server.port=3000"

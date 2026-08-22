@@ -35,7 +35,7 @@ services:
       - "traefik.http.routers.tracks-rtr.entrypoints=https"
       - "traefik.http.routers.tracks-rtr.rule=Host(`tracks.${DOMAIN}`)"
       - "traefik.http.routers.tracks-rtr.tls=true"
-      - "traefik.http.routers.tracks-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.tracks-rtr.tls.certresolver=cloudflare"
       - "traefik.http.routers.tracks-rtr.middlewares=chain-authelia@file"
       - "traefik.http.routers.tracks-rtr.service=tracks-svc"
       - "traefik.http.services.tracks-svc.loadbalancer.server.port=3000"

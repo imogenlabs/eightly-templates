@@ -33,7 +33,7 @@ services:
       - "traefik.http.routers.pmda-rtr.entrypoints=https"
       - "traefik.http.routers.pmda-rtr.rule=Host(`pmda.${DOMAIN}`)"
       - "traefik.http.routers.pmda-rtr.tls=true"
-      - "traefik.http.routers.pmda-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.pmda-rtr.tls.certresolver=cloudflare"
       - "traefik.http.routers.pmda-rtr.middlewares=chain-authelia@file"
       - "traefik.http.routers.pmda-rtr.service=pmda-svc"
       - "traefik.http.services.pmda-svc.loadbalancer.server.port=5005"

@@ -28,7 +28,7 @@ services:
       - "traefik.http.routers.mailpit-rtr.entrypoints=https"
       - "traefik.http.routers.mailpit-rtr.rule=Host(`mailpit.${DOMAIN}`)"
       - "traefik.http.routers.mailpit-rtr.tls=true"
-      - "traefik.http.routers.mailpit-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.mailpit-rtr.tls.certresolver=cloudflare"
       - "traefik.http.routers.mailpit-rtr.middlewares=chain-authelia@file"
       - "traefik.http.routers.mailpit-rtr.service=mailpit-svc"
       - "traefik.http.services.mailpit-svc.loadbalancer.server.port=1025"

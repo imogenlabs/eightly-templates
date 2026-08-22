@@ -28,7 +28,7 @@ services:
       - "traefik.http.routers.grocy-rtr.entrypoints=https"
       - "traefik.http.routers.grocy-rtr.rule=Host(`grocy.${DOMAIN}`)"
       - "traefik.http.routers.grocy-rtr.tls=true"
-      - "traefik.http.routers.grocy-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.grocy-rtr.tls.certresolver=cloudflare"
       - "traefik.http.routers.grocy-rtr.middlewares=chain-authelia@file"
       - "traefik.http.routers.grocy-rtr.service=grocy-svc"
       - "traefik.http.services.grocy-svc.loadbalancer.server.port=80"

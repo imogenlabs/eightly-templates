@@ -87,7 +87,7 @@ services:
       - "traefik.http.routers.coder-rtr.entrypoints=https"
       - "traefik.http.routers.coder-rtr.rule=Host(`coder.${DOMAIN}`)"
       - "traefik.http.routers.coder-rtr.tls=true"
-      - "traefik.http.routers.coder-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.coder-rtr.tls.certresolver=cloudflare"
       - "traefik.http.routers.coder-rtr.middlewares=chain-authelia@file"
       - "traefik.http.routers.coder-rtr.service=coder-svc"
       - "traefik.http.services.coder-svc.loadbalancer.server.port=7080"
@@ -95,7 +95,7 @@ services:
       - "traefik.http.routers.coder-ws-rtr.entrypoints=https"
       - "traefik.http.routers.coder-ws-rtr.rule=Host(`*.coder.${DOMAIN}`)"
       - "traefik.http.routers.coder-ws-rtr.tls=true"
-      - "traefik.http.routers.coder-ws-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.coder-ws-rtr.tls.certresolver=cloudflare"
       - "traefik.http.routers.coder-ws-rtr.service=coder-svc"
 
 networks:

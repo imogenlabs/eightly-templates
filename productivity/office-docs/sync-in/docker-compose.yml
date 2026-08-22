@@ -30,7 +30,7 @@ services:
       - "traefik.http.routers.sync-in-rtr.entrypoints=https"
       - "traefik.http.routers.sync-in-rtr.rule=Host(`sync-in.${DOMAIN}`)"
       - "traefik.http.routers.sync-in-rtr.tls=true"
-      - "traefik.http.routers.sync-in-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.sync-in-rtr.tls.certresolver=cloudflare"
       - "traefik.http.routers.sync-in-rtr.middlewares=chain-authelia@file"
       - "traefik.http.routers.sync-in-rtr.service=sync-in-svc"
       - "traefik.http.services.sync-in-svc.loadbalancer.server.port=8080"

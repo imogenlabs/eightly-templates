@@ -26,7 +26,7 @@ services:
       - "traefik.http.routers.web-check-rtr.entrypoints=https"
       - "traefik.http.routers.web-check-rtr.rule=Host(`web-check.${DOMAIN}`)"
       - "traefik.http.routers.web-check-rtr.tls=true"
-      - "traefik.http.routers.web-check-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.web-check-rtr.tls.certresolver=cloudflare"
       - "traefik.http.routers.web-check-rtr.middlewares=chain-authelia@file"
       - "traefik.http.routers.web-check-rtr.service=web-check-svc"
       - "traefik.http.services.web-check-svc.loadbalancer.server.port=3000"

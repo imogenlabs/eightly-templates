@@ -27,7 +27,7 @@ services:
       - "traefik.http.routers.codechef-rtr.entrypoints=https"
       - "traefik.http.routers.codechef-rtr.rule=Host(`codechef.${DOMAIN}`)"
       - "traefik.http.routers.codechef-rtr.tls=true"
-      - "traefik.http.routers.codechef-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.codechef-rtr.tls.certresolver=cloudflare"
       - "traefik.http.routers.codechef-rtr.middlewares=chain-authelia@file"
       - "traefik.http.routers.codechef-rtr.service=codechef-svc"
       - "traefik.http.services.codechef-svc.loadbalancer.server.port=4200"

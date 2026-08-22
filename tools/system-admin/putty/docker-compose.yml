@@ -48,7 +48,7 @@ services:
       - "traefik.http.routers.putty-rtr.entrypoints=https"
       - "traefik.http.routers.putty-rtr.rule=Host(`putty.${DOMAIN}`)"
       - "traefik.http.routers.putty-rtr.tls=true"
-      - "traefik.http.routers.putty-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.putty-rtr.tls.certresolver=cloudflare"
       - "traefik.http.routers.putty-rtr.middlewares=chain-authelia@file"
       - "traefik.http.routers.putty-rtr.service=putty-svc"
       - "traefik.http.services.putty-svc.loadbalancer.server.port=5800"

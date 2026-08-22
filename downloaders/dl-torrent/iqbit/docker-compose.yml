@@ -26,7 +26,7 @@ services:
       - "traefik.http.routers.iqbit-rtr.entrypoints=https"
       - "traefik.http.routers.iqbit-rtr.rule=Host(`iqbit.${DOMAIN}`)"
       - "traefik.http.routers.iqbit-rtr.tls=true"
-      - "traefik.http.routers.iqbit-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.iqbit-rtr.tls.certresolver=cloudflare"
       - "traefik.http.routers.iqbit-rtr.middlewares=chain-authelia@file"
       - "traefik.http.routers.iqbit-rtr.service=iqbit-svc"
       - "traefik.http.services.iqbit-svc.loadbalancer.server.port=8081"

@@ -38,7 +38,7 @@ services:
       - "traefik.http.routers.whisparr-rtr.entrypoints=https"
       - "traefik.http.routers.whisparr-rtr.rule=Host(`whisparr.${DOMAIN}`)"
       - "traefik.http.routers.whisparr-rtr.tls=true"
-      - "traefik.http.routers.whisparr-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.whisparr-rtr.tls.certresolver=cloudflare"
       - "traefik.http.routers.whisparr-rtr.middlewares=chain-authelia@file"
       - "traefik.http.routers.whisparr-rtr.service=whisparr-svc"
       - "traefik.http.services.whisparr-svc.loadbalancer.server.port=6969"

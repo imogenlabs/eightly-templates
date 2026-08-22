@@ -28,7 +28,7 @@ services:
       - "traefik.http.routers.discord-rtr.entrypoints=https"
       - "traefik.http.routers.discord-rtr.rule=Host(`discord.${DOMAIN}`)"
       - "traefik.http.routers.discord-rtr.tls=true"
-      - "traefik.http.routers.discord-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.discord-rtr.tls.certresolver=cloudflare"
       - "traefik.http.routers.discord-rtr.middlewares=chain-authelia@file"
       - "traefik.http.routers.discord-rtr.service=discord-svc"
       - "traefik.http.services.discord-svc.loadbalancer.server.scheme=https"

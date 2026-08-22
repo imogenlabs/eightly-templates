@@ -30,7 +30,7 @@ services:
       - "traefik.http.routers.mqttexplorer-rtr.entrypoints=https"
       - "traefik.http.routers.mqttexplorer-rtr.rule=Host(`mqttexplorer.${DOMAIN}`)"
       - "traefik.http.routers.mqttexplorer-rtr.tls=true"
-      - "traefik.http.routers.mqttexplorer-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.mqttexplorer-rtr.tls.certresolver=cloudflare"
       - "traefik.http.routers.mqttexplorer-rtr.middlewares=chain-authelia@file"
       - "traefik.http.routers.mqttexplorer-rtr.service=mqttexplorer-svc"
       - "traefik.http.services.mqttexplorer-svc.loadbalancer.server.port=4000"

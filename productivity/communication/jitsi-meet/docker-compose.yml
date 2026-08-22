@@ -23,7 +23,7 @@ services:
       - "traefik.http.routers.jitsi-meet-rtr.entrypoints=https"
       - "traefik.http.routers.jitsi-meet-rtr.rule=Host(`jitsi-meet.${DOMAIN}`)"
       - "traefik.http.routers.jitsi-meet-rtr.tls=true"
-      - "traefik.http.routers.jitsi-meet-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.jitsi-meet-rtr.tls.certresolver=cloudflare"
       - "traefik.http.routers.jitsi-meet-rtr.middlewares=chain-authelia@file"
       - "traefik.http.routers.jitsi-meet-rtr.service=jitsi-meet-svc"
       - "traefik.http.services.jitsi-meet-svc.loadbalancer.server.port=443"

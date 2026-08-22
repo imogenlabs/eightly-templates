@@ -29,7 +29,7 @@ services:
       - "traefik.http.routers.bookshelf-rtr.entrypoints=https"
       - "traefik.http.routers.bookshelf-rtr.rule=Host(`bookshelf.${DOMAIN}`)"
       - "traefik.http.routers.bookshelf-rtr.tls=true"
-      - "traefik.http.routers.bookshelf-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.bookshelf-rtr.tls.certresolver=cloudflare"
       - "traefik.http.routers.bookshelf-rtr.middlewares=chain-authelia@file"
       - "traefik.http.routers.bookshelf-rtr.service=bookshelf-svc"
       - "traefik.http.services.bookshelf-svc.loadbalancer.server.port=8787"

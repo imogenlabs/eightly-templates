@@ -27,7 +27,7 @@ services:
       - "traefik.http.routers.bulwark-rtr.entrypoints=https"
       - "traefik.http.routers.bulwark-rtr.rule=Host(`bulwark.${DOMAIN}`)"
       - "traefik.http.routers.bulwark-rtr.tls=true"
-      - "traefik.http.routers.bulwark-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.bulwark-rtr.tls.certresolver=cloudflare"
       - "traefik.http.routers.bulwark-rtr.middlewares=chain-authelia@file"
       - "traefik.http.routers.bulwark-rtr.service=bulwark-svc"
       - "traefik.http.services.bulwark-svc.loadbalancer.server.port=3000"

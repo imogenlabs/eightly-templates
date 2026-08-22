@@ -36,7 +36,7 @@ services:
       - "traefik.http.routers.matomo-rtr.entrypoints=https"
       - "traefik.http.routers.matomo-rtr.rule=Host(`matomo.${DOMAIN}`)"
       - "traefik.http.routers.matomo-rtr.tls=true"
-      - "traefik.http.routers.matomo-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.matomo-rtr.tls.certresolver=cloudflare"
       - "traefik.http.routers.matomo-rtr.middlewares=chain-authelia@file"
       - "traefik.http.routers.matomo-rtr.service=matomo-svc"
       - "traefik.http.services.matomo-svc.loadbalancer.server.port=80"

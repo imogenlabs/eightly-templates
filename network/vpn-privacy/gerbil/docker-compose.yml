@@ -29,7 +29,7 @@ services:
       - "traefik.http.routers.gerbil-rtr.entrypoints=https"
       - "traefik.http.routers.gerbil-rtr.rule=Host(`gerbil.${DOMAIN}`)"
       - "traefik.http.routers.gerbil-rtr.tls=true"
-      - "traefik.http.routers.gerbil-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.gerbil-rtr.tls.certresolver=cloudflare"
       - "traefik.http.routers.gerbil-rtr.middlewares=chain-authelia@file"
       - "traefik.http.routers.gerbil-rtr.service=gerbil-svc"
       - "traefik.http.services.gerbil-svc.loadbalancer.server.port=51822"

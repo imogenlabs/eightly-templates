@@ -28,7 +28,7 @@ services:
       - "traefik.http.routers.mesh-bot-rtr.entrypoints=https"
       - "traefik.http.routers.mesh-bot-rtr.rule=Host(`mesh-bot.${DOMAIN}`)"
       - "traefik.http.routers.mesh-bot-rtr.tls=true"
-      - "traefik.http.routers.mesh-bot-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.mesh-bot-rtr.tls.certresolver=cloudflare"
       - "traefik.http.routers.mesh-bot-rtr.middlewares=chain-authelia@file"
       - "traefik.http.routers.mesh-bot-rtr.service=mesh-bot-svc"
       - "traefik.http.services.mesh-bot-svc.loadbalancer.server.port=8420"

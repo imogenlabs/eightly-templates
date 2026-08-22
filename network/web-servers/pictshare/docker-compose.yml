@@ -28,7 +28,7 @@ services:
       - "traefik.http.routers.pictshare-rtr.entrypoints=https"
       - "traefik.http.routers.pictshare-rtr.rule=Host(`pictshare.${DOMAIN}`)"
       - "traefik.http.routers.pictshare-rtr.tls=true"
-      - "traefik.http.routers.pictshare-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.pictshare-rtr.tls.certresolver=cloudflare"
       - "traefik.http.routers.pictshare-rtr.middlewares=chain-authelia@file"
       - "traefik.http.routers.pictshare-rtr.service=pictshare-svc"
       - "traefik.http.services.pictshare-svc.loadbalancer.server.port=80"

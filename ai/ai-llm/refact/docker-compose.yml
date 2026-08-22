@@ -27,7 +27,7 @@ services:
       - "traefik.http.routers.refact-rtr.entrypoints=https"
       - "traefik.http.routers.refact-rtr.rule=Host(`refact.${DOMAIN}`)"
       - "traefik.http.routers.refact-rtr.tls=true"
-      - "traefik.http.routers.refact-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.refact-rtr.tls.certresolver=cloudflare"
       - "traefik.http.routers.refact-rtr.middlewares=chain-authelia@file"
       - "traefik.http.routers.refact-rtr.service=refact-svc"
       - "traefik.http.services.refact-svc.loadbalancer.server.port=8008"

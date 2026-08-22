@@ -36,7 +36,7 @@ services:
       - "traefik.http.routers.garage-s3-tailscale-rtr.entrypoints=https"
       - "traefik.http.routers.garage-s3-tailscale-rtr.rule=Host(`garage-s3-tailscale.${DOMAIN}`)"
       - "traefik.http.routers.garage-s3-tailscale-rtr.tls=true"
-      - "traefik.http.routers.garage-s3-tailscale-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.garage-s3-tailscale-rtr.tls.certresolver=cloudflare"
       - "traefik.http.routers.garage-s3-tailscale-rtr.middlewares=chain-authelia@file"
       - "traefik.http.routers.garage-s3-tailscale-rtr.service=garage-s3-tailscale-svc"
       - "traefik.http.services.garage-s3-tailscale-svc.loadbalancer.server.port=9000"
