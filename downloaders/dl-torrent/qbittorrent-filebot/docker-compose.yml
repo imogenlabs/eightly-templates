@@ -21,9 +21,7 @@ services:
     networks:
       - proxy
     volumes:
-      - /opt/appdata/qbittorrent-filebot/media:/media:rw
-      - /opt/appdata/qbittorrent-filebot/downloads:/downloads:rw
-      - /opt/appdata/qbittorrent-filebot/data:/data:rw
+      - unionfs_data:/data
     healthcheck:
       test: ["CMD-SHELL", "curl -f http://localhost:8080/ || exit 1"]
       interval: 30s
@@ -44,3 +42,10 @@ networks:
   proxy:
     driver: bridge
     external: true
+volumes:
+  unionfs_data:
+    driver: local
+    driver_opts:
+      type: none
+      o: bind
+      device: ${POOL_ROOT:-/mnt}/data

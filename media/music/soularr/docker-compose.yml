@@ -13,9 +13,16 @@ services:
     networks:
       - proxy
     volumes:
-      - /opt/slskd/downloads:/downloads:rw
+      - unionfs_data:/downloads
       - /opt/appdata/soularr/data:/data:rw
 networks:
   proxy:
     driver: bridge
     external: true
+volumes:
+  unionfs_data:
+    driver: local
+    driver_opts:
+      type: none
+      o: bind
+      device: ${POOL_ROOT:-/mnt}/data

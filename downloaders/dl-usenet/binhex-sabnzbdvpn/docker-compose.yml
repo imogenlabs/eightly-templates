@@ -35,7 +35,7 @@ services:
       - proxy
     volumes:
       - /opt/appdata/sabnzbdvpn:/config:rw
-      - /opt/appdata/binhex-sabnzbdvpn/data:/data:rw
+      - unionfs_data:/data
     privileged: true
     healthcheck:
       test: ["CMD-SHELL", "curl -f http://localhost:8080/api?mode=version || exit 1"]
@@ -57,3 +57,10 @@ networks:
   proxy:
     driver: bridge
     external: true
+volumes:
+  unionfs_data:
+    driver: local
+    driver_opts:
+      type: none
+      o: bind
+      device: ${POOL_ROOT:-/mnt}/data
