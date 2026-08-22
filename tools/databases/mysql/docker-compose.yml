@@ -34,7 +34,7 @@ services:
       - "traefik.http.routers.mysql-rtr.entrypoints=https"
       - "traefik.http.routers.mysql-rtr.rule=Host(`mysql.${DOMAIN}`)"
       - "traefik.http.routers.mysql-rtr.tls=true"
-      - "traefik.http.routers.mysql-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.mysql-rtr.tls.certresolver=cloudflare"
       - "traefik.http.routers.mysql-rtr.middlewares=chain-authelia@file"
       - "traefik.http.routers.mysql-rtr.service=mysql-svc"
       - "traefik.http.services.mysql-svc.loadbalancer.server.port=3306"

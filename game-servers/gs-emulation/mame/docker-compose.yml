@@ -30,7 +30,7 @@ services:
       - "traefik.http.routers.mame-rtr.entrypoints=https"
       - "traefik.http.routers.mame-rtr.rule=Host(`mame.${DOMAIN}`)"
       - "traefik.http.routers.mame-rtr.tls=true"
-      - "traefik.http.routers.mame-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.mame-rtr.tls.certresolver=cloudflare"
       - "traefik.http.routers.mame-rtr.middlewares=chain-authelia@file"
       - "traefik.http.routers.mame-rtr.service=mame-svc"
       - "traefik.http.services.mame-svc.loadbalancer.server.port=3000"

@@ -27,7 +27,7 @@ services:
       - "traefik.http.routers.webhook-rtr.entrypoints=https"
       - "traefik.http.routers.webhook-rtr.rule=Host(`webhook.${DOMAIN}`)"
       - "traefik.http.routers.webhook-rtr.tls=true"
-      - "traefik.http.routers.webhook-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.webhook-rtr.tls.certresolver=cloudflare"
       - "traefik.http.routers.webhook-rtr.middlewares=chain-authelia@file"
       - "traefik.http.routers.webhook-rtr.service=webhook-svc"
       - "traefik.http.services.webhook-svc.loadbalancer.server.port=9000"

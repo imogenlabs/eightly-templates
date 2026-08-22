@@ -29,7 +29,7 @@ services:
       - "traefik.http.routers.tauticord-rtr.entrypoints=https"
       - "traefik.http.routers.tauticord-rtr.rule=Host(`tauticord.${DOMAIN}`)"
       - "traefik.http.routers.tauticord-rtr.tls=true"
-      - "traefik.http.routers.tauticord-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.tauticord-rtr.tls.certresolver=cloudflare"
       - "traefik.http.routers.tauticord-rtr.middlewares=chain-authelia@file"
       - "traefik.http.routers.tauticord-rtr.service=tauticord-svc"
       - "traefik.http.services.tauticord-svc.loadbalancer.server.port=8283"

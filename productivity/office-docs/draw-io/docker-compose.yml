@@ -27,7 +27,7 @@ services:
       - "traefik.http.routers.draw-io-rtr.entrypoints=https"
       - "traefik.http.routers.draw-io-rtr.rule=Host(`draw-io.${DOMAIN}`)"
       - "traefik.http.routers.draw-io-rtr.tls=true"
-      - "traefik.http.routers.draw-io-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.draw-io-rtr.tls.certresolver=cloudflare"
       - "traefik.http.routers.draw-io-rtr.middlewares=chain-authelia@file"
       - "traefik.http.routers.draw-io-rtr.service=draw-io-svc"
       - "traefik.http.services.draw-io-svc.loadbalancer.server.port=8080"

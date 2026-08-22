@@ -27,7 +27,7 @@ services:
       - "traefik.http.routers.vertd-rtr.entrypoints=https"
       - "traefik.http.routers.vertd-rtr.rule=Host(`vertd.${DOMAIN}`)"
       - "traefik.http.routers.vertd-rtr.tls=true"
-      - "traefik.http.routers.vertd-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.vertd-rtr.tls.certresolver=cloudflare"
       - "traefik.http.routers.vertd-rtr.middlewares=chain-authelia@file"
       - "traefik.http.routers.vertd-rtr.service=vertd-svc"
       - "traefik.http.services.vertd-svc.loadbalancer.server.port=24153"

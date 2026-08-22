@@ -32,7 +32,7 @@ services:
       - "traefik.http.routers.bar-assistant-backend-rtr.entrypoints=https"
       - "traefik.http.routers.bar-assistant-backend-rtr.rule=Host(`bar-assistant-backend.${DOMAIN}`)"
       - "traefik.http.routers.bar-assistant-backend-rtr.tls=true"
-      - "traefik.http.routers.bar-assistant-backend-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.bar-assistant-backend-rtr.tls.certresolver=cloudflare"
       - "traefik.http.routers.bar-assistant-backend-rtr.middlewares=chain-authelia@file"
       - "traefik.http.routers.bar-assistant-backend-rtr.service=bar-assistant-backend-svc"
       - "traefik.http.services.bar-assistant-backend-svc.loadbalancer.server.port=8080"

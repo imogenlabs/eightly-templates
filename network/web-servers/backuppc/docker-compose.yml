@@ -30,7 +30,7 @@ services:
       - "traefik.http.routers.backuppc-rtr.entrypoints=https"
       - "traefik.http.routers.backuppc-rtr.rule=Host(`backuppc.${DOMAIN}`)"
       - "traefik.http.routers.backuppc-rtr.tls=true"
-      - "traefik.http.routers.backuppc-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.backuppc-rtr.tls.certresolver=cloudflare"
       - "traefik.http.routers.backuppc-rtr.middlewares=chain-authelia@file"
       - "traefik.http.routers.backuppc-rtr.service=backuppc-svc"
       - "traefik.http.services.backuppc-svc.loadbalancer.server.port=80"

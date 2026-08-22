@@ -32,7 +32,7 @@ services:
       - "traefik.http.routers.openra-rtr.entrypoints=https"
       - "traefik.http.routers.openra-rtr.rule=Host(`openra.${DOMAIN}`)"
       - "traefik.http.routers.openra-rtr.tls=true"
-      - "traefik.http.routers.openra-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.openra-rtr.tls.certresolver=cloudflare"
       - "traefik.http.routers.openra-rtr.middlewares=chain-authelia@file"
       - "traefik.http.routers.openra-rtr.service=openra-svc"
       - "traefik.http.services.openra-svc.loadbalancer.server.port=1234"

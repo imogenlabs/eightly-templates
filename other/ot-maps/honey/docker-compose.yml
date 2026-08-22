@@ -26,7 +26,7 @@ services:
       - "traefik.http.routers.honey-rtr.entrypoints=https"
       - "traefik.http.routers.honey-rtr.rule=Host(`honey.${DOMAIN}`)"
       - "traefik.http.routers.honey-rtr.tls=true"
-      - "traefik.http.routers.honey-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.honey-rtr.tls.certresolver=cloudflare"
       - "traefik.http.routers.honey-rtr.middlewares=chain-authelia@file"
       - "traefik.http.routers.honey-rtr.service=honey-svc"
       - "traefik.http.services.honey-svc.loadbalancer.server.port=4173"

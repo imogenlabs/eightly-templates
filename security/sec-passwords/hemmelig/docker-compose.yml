@@ -26,7 +26,7 @@ services:
       - "traefik.http.routers.hemmelig-rtr.entrypoints=https"
       - "traefik.http.routers.hemmelig-rtr.rule=Host(`hemmelig.${DOMAIN}`)"
       - "traefik.http.routers.hemmelig-rtr.tls=true"
-      - "traefik.http.routers.hemmelig-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.hemmelig-rtr.tls.certresolver=cloudflare"
       - "traefik.http.routers.hemmelig-rtr.middlewares=chain-authelia@file"
       - "traefik.http.routers.hemmelig-rtr.service=hemmelig-svc"
       - "traefik.http.services.hemmelig-svc.loadbalancer.server.port=3000"

@@ -37,7 +37,7 @@ services:
       - "traefik.http.routers.huly-frontend-rtr.entrypoints=https"
       - "traefik.http.routers.huly-frontend-rtr.rule=Host(`huly-frontend.${DOMAIN}`)"
       - "traefik.http.routers.huly-frontend-rtr.tls=true"
-      - "traefik.http.routers.huly-frontend-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.huly-frontend-rtr.tls.certresolver=cloudflare"
       - "traefik.http.routers.huly-frontend-rtr.middlewares=chain-authelia@file"
       - "traefik.http.routers.huly-frontend-rtr.service=huly-frontend-svc"
       - "traefik.http.services.huly-frontend-svc.loadbalancer.server.port=8080"

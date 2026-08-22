@@ -27,7 +27,7 @@ services:
       - "traefik.http.routers.companion-rtr.entrypoints=https"
       - "traefik.http.routers.companion-rtr.rule=Host(`companion.${DOMAIN}`)"
       - "traefik.http.routers.companion-rtr.tls=true"
-      - "traefik.http.routers.companion-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.companion-rtr.tls.certresolver=cloudflare"
       - "traefik.http.routers.companion-rtr.middlewares=chain-authelia@file"
       - "traefik.http.routers.companion-rtr.service=companion-svc"
       - "traefik.http.services.companion-svc.loadbalancer.server.port=8000"

@@ -29,7 +29,7 @@ services:
       - "traefik.http.routers.piwigo-rtr.entrypoints=https"
       - "traefik.http.routers.piwigo-rtr.rule=Host(`piwigo.${DOMAIN}`)"
       - "traefik.http.routers.piwigo-rtr.tls=true"
-      - "traefik.http.routers.piwigo-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.piwigo-rtr.tls.certresolver=cloudflare"
       - "traefik.http.routers.piwigo-rtr.middlewares=chain-authelia@file"
       - "traefik.http.routers.piwigo-rtr.service=piwigo-svc"
       - "traefik.http.services.piwigo-svc.loadbalancer.server.port=80"

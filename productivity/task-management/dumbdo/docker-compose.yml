@@ -27,7 +27,7 @@ services:
       - "traefik.http.routers.dumbdo-rtr.entrypoints=https"
       - "traefik.http.routers.dumbdo-rtr.rule=Host(`dumbdo.${DOMAIN}`)"
       - "traefik.http.routers.dumbdo-rtr.tls=true"
-      - "traefik.http.routers.dumbdo-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.dumbdo-rtr.tls.certresolver=cloudflare"
       - "traefik.http.routers.dumbdo-rtr.middlewares=chain-authelia@file"
       - "traefik.http.routers.dumbdo-rtr.service=dumbdo-svc"
       - "traefik.http.services.dumbdo-svc.loadbalancer.server.port=3000"

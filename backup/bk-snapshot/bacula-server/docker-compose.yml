@@ -38,7 +38,7 @@ services:
       - "traefik.http.routers.bacula-server-rtr.entrypoints=https"
       - "traefik.http.routers.bacula-server-rtr.rule=Host(`bacula-server.${DOMAIN}`)"
       - "traefik.http.routers.bacula-server-rtr.tls=true"
-      - "traefik.http.routers.bacula-server-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.bacula-server-rtr.tls.certresolver=cloudflare"
       - "traefik.http.routers.bacula-server-rtr.middlewares=chain-authelia@file"
       - "traefik.http.routers.bacula-server-rtr.service=bacula-server-svc"
       - "traefik.http.services.bacula-server-svc.loadbalancer.server.port=9103"

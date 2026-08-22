@@ -42,7 +42,7 @@ services:
       - "traefik.http.routers.mediamtx-rtr.entrypoints=https"
       - "traefik.http.routers.mediamtx-rtr.rule=Host(`mediamtx.${DOMAIN}`)"
       - "traefik.http.routers.mediamtx-rtr.tls=true"
-      - "traefik.http.routers.mediamtx-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.mediamtx-rtr.tls.certresolver=cloudflare"
       - "traefik.http.routers.mediamtx-rtr.middlewares=chain-authelia@file"
       - "traefik.http.routers.mediamtx-rtr.service=mediamtx-svc"
       - "traefik.http.services.mediamtx-svc.loadbalancer.server.port=8000"

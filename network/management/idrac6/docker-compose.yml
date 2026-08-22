@@ -33,7 +33,7 @@ services:
       - "traefik.http.routers.idrac6-rtr.entrypoints=https"
       - "traefik.http.routers.idrac6-rtr.rule=Host(`idrac6.${DOMAIN}`)"
       - "traefik.http.routers.idrac6-rtr.tls=true"
-      - "traefik.http.routers.idrac6-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.idrac6-rtr.tls.certresolver=cloudflare"
       - "traefik.http.routers.idrac6-rtr.middlewares=chain-authelia@file"
       - "traefik.http.routers.idrac6-rtr.service=idrac6-svc"
       - "traefik.http.services.idrac6-svc.loadbalancer.server.port=5800"

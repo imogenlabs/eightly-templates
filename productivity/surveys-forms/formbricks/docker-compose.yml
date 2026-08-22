@@ -25,7 +25,7 @@ services:
       - "traefik.http.routers.formbricks-rtr.entrypoints=https"
       - "traefik.http.routers.formbricks-rtr.rule=Host(`formbricks.${DOMAIN}`)"
       - "traefik.http.routers.formbricks-rtr.tls=true"
-      - "traefik.http.routers.formbricks-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.formbricks-rtr.tls.certresolver=cloudflare"
       - "traefik.http.routers.formbricks-rtr.middlewares=chain-authelia@file"
       - "traefik.http.routers.formbricks-rtr.service=formbricks-svc"
       - "traefik.http.services.formbricks-svc.loadbalancer.server.port=3000"

@@ -30,7 +30,7 @@ services:
       - "traefik.http.routers.cryptgeon-redis-rtr.entrypoints=https"
       - "traefik.http.routers.cryptgeon-redis-rtr.rule=Host(`cryptgeon-redis.${DOMAIN}`)"
       - "traefik.http.routers.cryptgeon-redis-rtr.tls=true"
-      - "traefik.http.routers.cryptgeon-redis-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.cryptgeon-redis-rtr.tls.certresolver=cloudflare"
       - "traefik.http.routers.cryptgeon-redis-rtr.middlewares=chain-authelia@file"
       - "traefik.http.routers.cryptgeon-redis-rtr.service=cryptgeon-redis-svc"
       - "traefik.http.services.cryptgeon-redis-svc.loadbalancer.server.port=5000"

@@ -32,7 +32,7 @@ services:
       - "traefik.http.routers.gossa-rtr.entrypoints=https"
       - "traefik.http.routers.gossa-rtr.rule=Host(`gossa.${DOMAIN}`)"
       - "traefik.http.routers.gossa-rtr.tls=true"
-      - "traefik.http.routers.gossa-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.gossa-rtr.tls.certresolver=cloudflare"
       - "traefik.http.routers.gossa-rtr.middlewares=chain-authelia@file"
       - "traefik.http.routers.gossa-rtr.service=gossa-svc"
       - "traefik.http.services.gossa-svc.loadbalancer.server.port=8001"

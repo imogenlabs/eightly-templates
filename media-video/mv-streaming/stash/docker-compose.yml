@@ -38,7 +38,7 @@ services:
       - "traefik.http.routers.stash-rtr.entrypoints=https"
       - "traefik.http.routers.stash-rtr.rule=Host(`stash.${DOMAIN}`)"
       - "traefik.http.routers.stash-rtr.tls=true"
-      - "traefik.http.routers.stash-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.stash-rtr.tls.certresolver=cloudflare"
       - "traefik.http.routers.stash-rtr.middlewares=chain-authelia@file"
       - "traefik.http.routers.stash-rtr.service=stash-svc"
       - "traefik.http.services.stash-svc.loadbalancer.server.port=9999"

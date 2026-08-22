@@ -29,7 +29,7 @@ services:
       - "traefik.http.routers.couchpotato-rtr.entrypoints=https"
       - "traefik.http.routers.couchpotato-rtr.rule=Host(`couchpotato.${DOMAIN}`)"
       - "traefik.http.routers.couchpotato-rtr.tls=true"
-      - "traefik.http.routers.couchpotato-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.couchpotato-rtr.tls.certresolver=cloudflare"
       - "traefik.http.routers.couchpotato-rtr.middlewares=chain-authelia@file"
       - "traefik.http.routers.couchpotato-rtr.service=couchpotato-svc"
       - "traefik.http.services.couchpotato-svc.loadbalancer.server.port=5050"

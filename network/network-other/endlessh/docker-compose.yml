@@ -30,6 +30,6 @@ services:
       - "traefik.http.routers.endlessh.entrypoints=websecure"
       - "traefik.http.routers.endlessh.rule=Host(`endlessh.${DOMAIN}`)"
       - "traefik.http.routers.endlessh.tls=true"
-      - "traefik.http.routers.endlessh.tls.certresolver=cfdns"
+      - "traefik.http.routers.endlessh.tls.certresolver=cloudflare"
       - "traefik.http.routers.endlessh.middlewares=authelia@docker"
       - "traefik.http.services.endlessh.loadbalancer.server.port=${ENDLESSH_PORT}"

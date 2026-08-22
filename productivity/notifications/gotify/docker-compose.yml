@@ -23,7 +23,7 @@ services:
       - "traefik.http.routers.gotify-rtr.entrypoints=https"
       - "traefik.http.routers.gotify-rtr.rule=Host(`gotify.${DOMAIN}`)"
       - "traefik.http.routers.gotify-rtr.tls=true"
-      - "traefik.http.routers.gotify-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.gotify-rtr.tls.certresolver=cloudflare"
       - "traefik.http.routers.gotify-rtr.middlewares=chain-authelia@file"
       - "traefik.http.routers.gotify-rtr.service=gotify-svc"
       - "traefik.http.services.gotify-svc.loadbalancer.server.port=80"

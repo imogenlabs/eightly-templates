@@ -30,7 +30,7 @@ services:
       - "traefik.http.routers.broadcaster-rtr.entrypoints=https"
       - "traefik.http.routers.broadcaster-rtr.rule=Host(`broadcaster.${DOMAIN}`)"
       - "traefik.http.routers.broadcaster-rtr.tls=true"
-      - "traefik.http.routers.broadcaster-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.broadcaster-rtr.tls.certresolver=cloudflare"
       - "traefik.http.routers.broadcaster-rtr.middlewares=chain-authelia@file"
       - "traefik.http.routers.broadcaster-rtr.service=broadcaster-svc"
       - "traefik.http.services.broadcaster-svc.loadbalancer.server.port=12121"

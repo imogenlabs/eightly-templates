@@ -33,7 +33,7 @@ services:
       - "traefik.http.routers.mediafusion-rtr.entrypoints=https"
       - "traefik.http.routers.mediafusion-rtr.rule=Host(`mediafusion.${DOMAIN}`)"
       - "traefik.http.routers.mediafusion-rtr.tls=true"
-      - "traefik.http.routers.mediafusion-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.mediafusion-rtr.tls.certresolver=cloudflare"
       - "traefik.http.routers.mediafusion-rtr.middlewares=chain-authelia@file"
       - "traefik.http.routers.mediafusion-rtr.service=mediafusion-svc"
       - "traefik.http.services.mediafusion-svc.loadbalancer.server.port=8000"

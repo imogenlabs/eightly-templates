@@ -29,7 +29,7 @@ services:
       - "traefik.http.routers.sosse-rtr.entrypoints=https"
       - "traefik.http.routers.sosse-rtr.rule=Host(`sosse.${DOMAIN}`)"
       - "traefik.http.routers.sosse-rtr.tls=true"
-      - "traefik.http.routers.sosse-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.sosse-rtr.tls.certresolver=cloudflare"
       - "traefik.http.routers.sosse-rtr.middlewares=chain-authelia@file"
       - "traefik.http.routers.sosse-rtr.service=sosse-svc"
       - "traefik.http.services.sosse-svc.loadbalancer.server.port=80"

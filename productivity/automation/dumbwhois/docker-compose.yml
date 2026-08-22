@@ -25,7 +25,7 @@ services:
       - "traefik.http.routers.dumbwhois-rtr.entrypoints=https"
       - "traefik.http.routers.dumbwhois-rtr.rule=Host(`dumbwhois.${DOMAIN}`)"
       - "traefik.http.routers.dumbwhois-rtr.tls=true"
-      - "traefik.http.routers.dumbwhois-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.dumbwhois-rtr.tls.certresolver=cloudflare"
       - "traefik.http.routers.dumbwhois-rtr.middlewares=chain-authelia@file"
       - "traefik.http.routers.dumbwhois-rtr.service=dumbwhois-svc"
       - "traefik.http.services.dumbwhois-svc.loadbalancer.server.port=3000"

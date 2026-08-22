@@ -31,7 +31,7 @@ services:
       - "traefik.http.routers.fileflows-rtr.entrypoints=https"
       - "traefik.http.routers.fileflows-rtr.rule=Host(`fileflows.${DOMAIN}`)"
       - "traefik.http.routers.fileflows-rtr.tls=true"
-      - "traefik.http.routers.fileflows-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.fileflows-rtr.tls.certresolver=cloudflare"
       - "traefik.http.routers.fileflows-rtr.middlewares=chain-authelia@file"
       - "traefik.http.routers.fileflows-rtr.service=fileflows-svc"
       - "traefik.http.services.fileflows-svc.loadbalancer.server.port=5000"

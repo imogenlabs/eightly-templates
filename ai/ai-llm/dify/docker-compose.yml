@@ -35,7 +35,7 @@ services:
       - "traefik.http.routers.dify-rtr.entrypoints=https"
       - "traefik.http.routers.dify-rtr.rule=Host(`dify.${DOMAIN}`)"
       - "traefik.http.routers.dify-rtr.tls=true"
-      - "traefik.http.routers.dify-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.dify-rtr.tls.certresolver=cloudflare"
       - "traefik.http.routers.dify-rtr.middlewares=chain-authelia@file"
       - "traefik.http.routers.dify-rtr.service=dify-svc"
       - "traefik.http.services.dify-svc.loadbalancer.server.port=5001"

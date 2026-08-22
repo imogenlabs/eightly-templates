@@ -28,7 +28,7 @@ services:
       - "traefik.http.routers.rauthy-rtr.entrypoints=https"
       - "traefik.http.routers.rauthy-rtr.rule=Host(`rauthy.${DOMAIN}`)"
       - "traefik.http.routers.rauthy-rtr.tls=true"
-      - "traefik.http.routers.rauthy-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.rauthy-rtr.tls.certresolver=cloudflare"
       - "traefik.http.routers.rauthy-rtr.middlewares=chain-authelia@file"
       - "traefik.http.routers.rauthy-rtr.service=rauthy-svc"
       - "traefik.http.services.rauthy-svc.loadbalancer.server.port=8443"

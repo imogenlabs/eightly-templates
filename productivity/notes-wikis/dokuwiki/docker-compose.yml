@@ -29,7 +29,7 @@ services:
       - "traefik.http.routers.dokuwiki-rtr.entrypoints=https"
       - "traefik.http.routers.dokuwiki-rtr.rule=Host(`dokuwiki.${DOMAIN}`)"
       - "traefik.http.routers.dokuwiki-rtr.tls=true"
-      - "traefik.http.routers.dokuwiki-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.dokuwiki-rtr.tls.certresolver=cloudflare"
       - "traefik.http.routers.dokuwiki-rtr.middlewares=chain-authelia@file"
       - "traefik.http.routers.dokuwiki-rtr.service=dokuwiki-svc"
       - "traefik.http.services.dokuwiki-svc.loadbalancer.server.port=80"

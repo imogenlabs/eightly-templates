@@ -27,7 +27,7 @@ services:
       - "traefik.http.routers.actualbudget-rtr.entrypoints=https"
       - "traefik.http.routers.actualbudget-rtr.rule=Host(`actualbudget.${DOMAIN}`)"
       - "traefik.http.routers.actualbudget-rtr.tls=true"
-      - "traefik.http.routers.actualbudget-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.actualbudget-rtr.tls.certresolver=cloudflare"
       - "traefik.http.routers.actualbudget-rtr.middlewares=chain-authelia@file"
       - "traefik.http.routers.actualbudget-rtr.service=actualbudget-svc"
       - "traefik.http.services.actualbudget-svc.loadbalancer.server.port=5006"

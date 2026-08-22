@@ -27,7 +27,7 @@ services:
       - "traefik.http.routers.quickshare-rtr.entrypoints=https"
       - "traefik.http.routers.quickshare-rtr.rule=Host(`quickshare.${DOMAIN}`)"
       - "traefik.http.routers.quickshare-rtr.tls=true"
-      - "traefik.http.routers.quickshare-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.quickshare-rtr.tls.certresolver=cloudflare"
       - "traefik.http.routers.quickshare-rtr.middlewares=chain-authelia@file"
       - "traefik.http.routers.quickshare-rtr.service=quickshare-svc"
       - "traefik.http.services.quickshare-svc.loadbalancer.server.port=8686"

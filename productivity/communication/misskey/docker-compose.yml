@@ -28,7 +28,7 @@ services:
       - "traefik.http.routers.misskey-rtr.entrypoints=https"
       - "traefik.http.routers.misskey-rtr.rule=Host(`misskey.${DOMAIN}`)"
       - "traefik.http.routers.misskey-rtr.tls=true"
-      - "traefik.http.routers.misskey-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.misskey-rtr.tls.certresolver=cloudflare"
       - "traefik.http.routers.misskey-rtr.middlewares=chain-authelia@file"
       - "traefik.http.routers.misskey-rtr.service=misskey-svc"
       - "traefik.http.services.misskey-svc.loadbalancer.server.port=3000"

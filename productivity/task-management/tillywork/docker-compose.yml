@@ -41,7 +41,7 @@ services:
       - "traefik.http.routers.tillywork-rtr.entrypoints=https"
       - "traefik.http.routers.tillywork-rtr.rule=Host(`tillywork.${DOMAIN}`)"
       - "traefik.http.routers.tillywork-rtr.tls=true"
-      - "traefik.http.routers.tillywork-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.tillywork-rtr.tls.certresolver=cloudflare"
       - "traefik.http.routers.tillywork-rtr.middlewares=chain-authelia@file"
       - "traefik.http.routers.tillywork-rtr.service=tillywork-svc"
       - "traefik.http.services.tillywork-svc.loadbalancer.server.port=80"

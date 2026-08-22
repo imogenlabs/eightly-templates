@@ -27,7 +27,7 @@ services:
       - "traefik.http.routers.barcodebuddy-rtr.entrypoints=https"
       - "traefik.http.routers.barcodebuddy-rtr.rule=Host(`barcodebuddy.${DOMAIN}`)"
       - "traefik.http.routers.barcodebuddy-rtr.tls=true"
-      - "traefik.http.routers.barcodebuddy-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.barcodebuddy-rtr.tls.certresolver=cloudflare"
       - "traefik.http.routers.barcodebuddy-rtr.middlewares=chain-authelia@file"
       - "traefik.http.routers.barcodebuddy-rtr.service=barcodebuddy-svc"
       - "traefik.http.services.barcodebuddy-svc.loadbalancer.server.port=80"

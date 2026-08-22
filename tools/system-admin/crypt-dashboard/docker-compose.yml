@@ -33,7 +33,7 @@ services:
       - "traefik.http.routers.crypt-dashboard-rtr.entrypoints=https"
       - "traefik.http.routers.crypt-dashboard-rtr.rule=Host(`crypt-dashboard.${DOMAIN}`)"
       - "traefik.http.routers.crypt-dashboard-rtr.tls=true"
-      - "traefik.http.routers.crypt-dashboard-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.crypt-dashboard-rtr.tls.certresolver=cloudflare"
       - "traefik.http.routers.crypt-dashboard-rtr.middlewares=chain-authelia@file"
       - "traefik.http.routers.crypt-dashboard-rtr.service=crypt-dashboard-svc"
       - "traefik.http.services.crypt-dashboard-svc.loadbalancer.server.port=3000"

@@ -29,7 +29,7 @@ services:
       - "traefik.http.routers.ocpp2mqtt-rtr.entrypoints=https"
       - "traefik.http.routers.ocpp2mqtt-rtr.rule=Host(`ocpp2mqtt.${DOMAIN}`)"
       - "traefik.http.routers.ocpp2mqtt-rtr.tls=true"
-      - "traefik.http.routers.ocpp2mqtt-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.ocpp2mqtt-rtr.tls.certresolver=cloudflare"
       - "traefik.http.routers.ocpp2mqtt-rtr.middlewares=chain-authelia@file"
       - "traefik.http.routers.ocpp2mqtt-rtr.service=ocpp2mqtt-svc"
       - "traefik.http.services.ocpp2mqtt-svc.loadbalancer.server.port=3000"

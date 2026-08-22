@@ -27,7 +27,7 @@ services:
       - "traefik.http.routers.searxng-rtr.entrypoints=https"
       - "traefik.http.routers.searxng-rtr.rule=Host(`searxng.${DOMAIN}`)"
       - "traefik.http.routers.searxng-rtr.tls=true"
-      - "traefik.http.routers.searxng-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.searxng-rtr.tls.certresolver=cloudflare"
       - "traefik.http.routers.searxng-rtr.middlewares=chain-authelia@file"
       - "traefik.http.routers.searxng-rtr.service=searxng-svc"
       - "traefik.http.services.searxng-svc.loadbalancer.server.port=8080"

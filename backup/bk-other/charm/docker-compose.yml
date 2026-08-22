@@ -31,7 +31,7 @@ services:
       - "traefik.http.routers.charm-rtr.entrypoints=https"
       - "traefik.http.routers.charm-rtr.rule=Host(`charm.${DOMAIN}`)"
       - "traefik.http.routers.charm-rtr.tls=true"
-      - "traefik.http.routers.charm-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.charm-rtr.tls.certresolver=cloudflare"
       - "traefik.http.routers.charm-rtr.middlewares=chain-authelia@file"
       - "traefik.http.routers.charm-rtr.service=charm-svc"
       - "traefik.http.services.charm-svc.loadbalancer.server.port=35353"

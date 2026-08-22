@@ -32,7 +32,7 @@ services:
       - "traefik.http.routers.sneedznab-rtr.entrypoints=https"
       - "traefik.http.routers.sneedznab-rtr.rule=Host(`sneedznab.${DOMAIN}`)"
       - "traefik.http.routers.sneedznab-rtr.tls=true"
-      - "traefik.http.routers.sneedznab-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.sneedznab-rtr.tls.certresolver=cloudflare"
       - "traefik.http.routers.sneedznab-rtr.middlewares=chain-authelia@file"
       - "traefik.http.routers.sneedznab-rtr.service=sneedznab-svc"
       - "traefik.http.services.sneedznab-svc.loadbalancer.server.port=3000"

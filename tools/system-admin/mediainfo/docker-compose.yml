@@ -49,7 +49,7 @@ services:
       - "traefik.http.routers.mediainfo-rtr.entrypoints=https"
       - "traefik.http.routers.mediainfo-rtr.rule=Host(`mediainfo.${DOMAIN}`)"
       - "traefik.http.routers.mediainfo-rtr.tls=true"
-      - "traefik.http.routers.mediainfo-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.mediainfo-rtr.tls.certresolver=cloudflare"
       - "traefik.http.routers.mediainfo-rtr.middlewares=chain-authelia@file"
       - "traefik.http.routers.mediainfo-rtr.service=mediainfo-svc"
       - "traefik.http.services.mediainfo-svc.loadbalancer.server.port=5800"

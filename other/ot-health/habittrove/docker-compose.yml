@@ -27,7 +27,7 @@ services:
       - "traefik.http.routers.habittrove-rtr.entrypoints=https"
       - "traefik.http.routers.habittrove-rtr.rule=Host(`habittrove.${DOMAIN}`)"
       - "traefik.http.routers.habittrove-rtr.tls=true"
-      - "traefik.http.routers.habittrove-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.habittrove-rtr.tls.certresolver=cloudflare"
       - "traefik.http.routers.habittrove-rtr.middlewares=chain-authelia@file"
       - "traefik.http.routers.habittrove-rtr.service=habittrove-svc"
       - "traefik.http.services.habittrove-svc.loadbalancer.server.port=3000"

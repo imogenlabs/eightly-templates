@@ -29,7 +29,7 @@ services:
       - "traefik.http.routers.kubek-rtr.entrypoints=https"
       - "traefik.http.routers.kubek-rtr.rule=Host(`kubek.${DOMAIN}`)"
       - "traefik.http.routers.kubek-rtr.tls=true"
-      - "traefik.http.routers.kubek-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.kubek-rtr.tls.certresolver=cloudflare"
       - "traefik.http.routers.kubek-rtr.middlewares=chain-authelia@file"
       - "traefik.http.routers.kubek-rtr.service=kubek-svc"
       - "traefik.http.services.kubek-svc.loadbalancer.server.port=3000"

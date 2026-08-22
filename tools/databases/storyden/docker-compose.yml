@@ -28,7 +28,7 @@ services:
       - "traefik.http.routers.storyden-rtr.entrypoints=https"
       - "traefik.http.routers.storyden-rtr.rule=Host(`storyden.${DOMAIN}`)"
       - "traefik.http.routers.storyden-rtr.tls=true"
-      - "traefik.http.routers.storyden-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.storyden-rtr.tls.certresolver=cloudflare"
       - "traefik.http.routers.storyden-rtr.middlewares=chain-authelia@file"
       - "traefik.http.routers.storyden-rtr.service=storyden-svc"
       - "traefik.http.services.storyden-svc.loadbalancer.server.port=8000"

@@ -29,7 +29,7 @@ services:
       - "traefik.http.routers.backapp-rtr.entrypoints=https"
       - "traefik.http.routers.backapp-rtr.rule=Host(`backapp.${DOMAIN}`)"
       - "traefik.http.routers.backapp-rtr.tls=true"
-      - "traefik.http.routers.backapp-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.backapp-rtr.tls.certresolver=cloudflare"
       - "traefik.http.routers.backapp-rtr.middlewares=chain-authelia@file"
       - "traefik.http.routers.backapp-rtr.service=backapp-svc"
       - "traefik.http.services.backapp-svc.loadbalancer.server.port=8080"

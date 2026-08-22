@@ -27,7 +27,7 @@ services:
       - "traefik.http.routers.redis-stack-server-rtr.entrypoints=https"
       - "traefik.http.routers.redis-stack-server-rtr.rule=Host(`redis-stack-server.${DOMAIN}`)"
       - "traefik.http.routers.redis-stack-server-rtr.tls=true"
-      - "traefik.http.routers.redis-stack-server-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.redis-stack-server-rtr.tls.certresolver=cloudflare"
       - "traefik.http.routers.redis-stack-server-rtr.middlewares=chain-authelia@file"
       - "traefik.http.routers.redis-stack-server-rtr.service=redis-stack-server-svc"
       - "traefik.http.services.redis-stack-server-svc.loadbalancer.server.port=6379"

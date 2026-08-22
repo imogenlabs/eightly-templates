@@ -28,7 +28,7 @@ services:
       - "traefik.http.routers.jupyter-tpo-rtr.entrypoints=https"
       - "traefik.http.routers.jupyter-tpo-rtr.rule=Host(`jupyter-tpo.${DOMAIN}`)"
       - "traefik.http.routers.jupyter-tpo-rtr.tls=true"
-      - "traefik.http.routers.jupyter-tpo-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.jupyter-tpo-rtr.tls.certresolver=cloudflare"
       - "traefik.http.routers.jupyter-tpo-rtr.middlewares=chain-authelia@file"
       - "traefik.http.routers.jupyter-tpo-rtr.service=jupyter-tpo-svc"
       - "traefik.http.services.jupyter-tpo-svc.loadbalancer.server.port=8888"

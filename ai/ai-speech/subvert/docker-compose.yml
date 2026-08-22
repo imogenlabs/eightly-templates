@@ -27,7 +27,7 @@ services:
       - "traefik.http.routers.subvert-rtr.entrypoints=https"
       - "traefik.http.routers.subvert-rtr.rule=Host(`subvert.${DOMAIN}`)"
       - "traefik.http.routers.subvert-rtr.tls=true"
-      - "traefik.http.routers.subvert-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.subvert-rtr.tls.certresolver=cloudflare"
       - "traefik.http.routers.subvert-rtr.middlewares=chain-authelia@file"
       - "traefik.http.routers.subvert-rtr.service=subvert-svc"
       - "traefik.http.services.subvert-svc.loadbalancer.server.port=80"

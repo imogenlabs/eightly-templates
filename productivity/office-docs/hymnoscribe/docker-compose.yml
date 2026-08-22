@@ -26,7 +26,7 @@ services:
       - "traefik.http.routers.hymnoscribe-rtr.entrypoints=https"
       - "traefik.http.routers.hymnoscribe-rtr.rule=Host(`hymnoscribe.${DOMAIN}`)"
       - "traefik.http.routers.hymnoscribe-rtr.tls=true"
-      - "traefik.http.routers.hymnoscribe-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.hymnoscribe-rtr.tls.certresolver=cloudflare"
       - "traefik.http.routers.hymnoscribe-rtr.middlewares=chain-authelia@file"
       - "traefik.http.routers.hymnoscribe-rtr.service=hymnoscribe-svc"
       - "traefik.http.services.hymnoscribe-svc.loadbalancer.server.port=3000"

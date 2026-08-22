@@ -28,7 +28,7 @@ services:
       - "traefik.http.routers.goaccess-rtr.entrypoints=https"
       - "traefik.http.routers.goaccess-rtr.rule=Host(`goaccess.${DOMAIN}`)"
       - "traefik.http.routers.goaccess-rtr.tls=true"
-      - "traefik.http.routers.goaccess-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.goaccess-rtr.tls.certresolver=cloudflare"
       - "traefik.http.routers.goaccess-rtr.middlewares=chain-authelia@file"
       - "traefik.http.routers.goaccess-rtr.service=goaccess-svc"
       - "traefik.http.services.goaccess-svc.loadbalancer.server.port=7890"

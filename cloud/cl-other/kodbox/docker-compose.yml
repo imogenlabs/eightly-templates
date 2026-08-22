@@ -28,7 +28,7 @@ services:
       - "traefik.http.routers.kodbox-rtr.entrypoints=https"
       - "traefik.http.routers.kodbox-rtr.rule=Host(`kodbox.${DOMAIN}`)"
       - "traefik.http.routers.kodbox-rtr.tls=true"
-      - "traefik.http.routers.kodbox-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.kodbox-rtr.tls.certresolver=cloudflare"
       - "traefik.http.routers.kodbox-rtr.middlewares=chain-authelia@file"
       - "traefik.http.routers.kodbox-rtr.service=kodbox-svc"
       - "traefik.http.services.kodbox-svc.loadbalancer.server.port=80"

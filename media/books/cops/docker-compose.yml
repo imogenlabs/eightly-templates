@@ -30,7 +30,7 @@ services:
       - "traefik.http.routers.cops-rtr.entrypoints=https"
       - "traefik.http.routers.cops-rtr.rule=Host(`cops.${DOMAIN}`)"
       - "traefik.http.routers.cops-rtr.tls=true"
-      - "traefik.http.routers.cops-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.cops-rtr.tls.certresolver=cloudflare"
       - "traefik.http.routers.cops-rtr.middlewares=chain-authelia@file"
       - "traefik.http.routers.cops-rtr.service=cops-svc"
       - "traefik.http.services.cops-svc.loadbalancer.server.port=80"

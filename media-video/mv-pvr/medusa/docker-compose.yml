@@ -29,7 +29,7 @@ services:
       - "traefik.http.routers.medusa-rtr.entrypoints=https"
       - "traefik.http.routers.medusa-rtr.rule=Host(`medusa.${DOMAIN}`)"
       - "traefik.http.routers.medusa-rtr.tls=true"
-      - "traefik.http.routers.medusa-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.medusa-rtr.tls.certresolver=cloudflare"
       - "traefik.http.routers.medusa-rtr.middlewares=chain-authelia@file"
       - "traefik.http.routers.medusa-rtr.service=medusa-svc"
       - "traefik.http.services.medusa-svc.loadbalancer.server.port=8081"

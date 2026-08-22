@@ -26,7 +26,7 @@ services:
       - "traefik.http.routers.letterfeed-rtr.entrypoints=https"
       - "traefik.http.routers.letterfeed-rtr.rule=Host(`letterfeed.${DOMAIN}`)"
       - "traefik.http.routers.letterfeed-rtr.tls=true"
-      - "traefik.http.routers.letterfeed-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.letterfeed-rtr.tls.certresolver=cloudflare"
       - "traefik.http.routers.letterfeed-rtr.middlewares=chain-authelia@file"
       - "traefik.http.routers.letterfeed-rtr.service=letterfeed-svc"
       - "traefik.http.services.letterfeed-svc.loadbalancer.server.port=3000"

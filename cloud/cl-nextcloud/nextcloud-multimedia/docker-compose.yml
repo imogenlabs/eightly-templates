@@ -29,7 +29,7 @@ services:
       - "traefik.http.routers.nextcloud-multimedia-rtr.entrypoints=https"
       - "traefik.http.routers.nextcloud-multimedia-rtr.rule=Host(`nextcloud-multimedia.${DOMAIN}`)"
       - "traefik.http.routers.nextcloud-multimedia-rtr.tls=true"
-      - "traefik.http.routers.nextcloud-multimedia-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.nextcloud-multimedia-rtr.tls.certresolver=cloudflare"
       - "traefik.http.routers.nextcloud-multimedia-rtr.middlewares=chain-authelia@file"
       - "traefik.http.routers.nextcloud-multimedia-rtr.service=nextcloud-multimedia-svc"
       - "traefik.http.services.nextcloud-multimedia-svc.loadbalancer.server.port=80"

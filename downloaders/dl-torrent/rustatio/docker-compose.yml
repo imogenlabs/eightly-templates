@@ -30,7 +30,7 @@ services:
       - "traefik.http.routers.rustatio-rtr.entrypoints=https"
       - "traefik.http.routers.rustatio-rtr.rule=Host(`rustatio.${DOMAIN}`)"
       - "traefik.http.routers.rustatio-rtr.tls=true"
-      - "traefik.http.routers.rustatio-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.rustatio-rtr.tls.certresolver=cloudflare"
       - "traefik.http.routers.rustatio-rtr.middlewares=chain-authelia@file"
       - "traefik.http.routers.rustatio-rtr.service=rustatio-svc"
       - "traefik.http.services.rustatio-svc.loadbalancer.server.port=8080"

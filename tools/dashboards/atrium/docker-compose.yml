@@ -29,7 +29,7 @@ services:
       - "traefik.http.routers.atrium-rtr.entrypoints=https"
       - "traefik.http.routers.atrium-rtr.rule=Host(`atrium.${DOMAIN}`)"
       - "traefik.http.routers.atrium-rtr.tls=true"
-      - "traefik.http.routers.atrium-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.atrium-rtr.tls.certresolver=cloudflare"
       - "traefik.http.routers.atrium-rtr.middlewares=chain-authelia@file"
       - "traefik.http.routers.atrium-rtr.service=atrium-svc"
       - "traefik.http.services.atrium-svc.loadbalancer.server.port=8080"

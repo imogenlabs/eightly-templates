@@ -31,7 +31,7 @@ services:
       - "traefik.http.routers.countly-rtr.entrypoints=https"
       - "traefik.http.routers.countly-rtr.rule=Host(`countly.${DOMAIN}`)"
       - "traefik.http.routers.countly-rtr.tls=true"
-      - "traefik.http.routers.countly-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.countly-rtr.tls.certresolver=cloudflare"
       - "traefik.http.routers.countly-rtr.middlewares=chain-authelia@file"
       - "traefik.http.routers.countly-rtr.service=countly-svc"
       - "traefik.http.services.countly-svc.loadbalancer.server.port=80"

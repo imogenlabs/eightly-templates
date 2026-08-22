@@ -39,7 +39,7 @@ services:
       - "traefik.http.routers.home-information-rtr.entrypoints=https"
       - "traefik.http.routers.home-information-rtr.rule=Host(`home-information.${DOMAIN}`)"
       - "traefik.http.routers.home-information-rtr.tls=true"
-      - "traefik.http.routers.home-information-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.home-information-rtr.tls.certresolver=cloudflare"
       - "traefik.http.routers.home-information-rtr.middlewares=chain-authelia@file"
       - "traefik.http.routers.home-information-rtr.service=home-information-svc"
       - "traefik.http.services.home-information-svc.loadbalancer.server.port=8000"

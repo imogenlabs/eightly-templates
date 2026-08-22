@@ -30,7 +30,7 @@ services:
       - "traefik.http.routers.doublecommander-rtr.entrypoints=https"
       - "traefik.http.routers.doublecommander-rtr.rule=Host(`doublecommander.${DOMAIN}`)"
       - "traefik.http.routers.doublecommander-rtr.tls=true"
-      - "traefik.http.routers.doublecommander-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.doublecommander-rtr.tls.certresolver=cloudflare"
       - "traefik.http.routers.doublecommander-rtr.middlewares=chain-authelia@file"
       - "traefik.http.routers.doublecommander-rtr.service=doublecommander-svc"
       - "traefik.http.services.doublecommander-svc.loadbalancer.server.port=3000"

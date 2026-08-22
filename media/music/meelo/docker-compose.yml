@@ -32,7 +32,7 @@ services:
       - "traefik.http.routers.meelo-rtr.entrypoints=https"
       - "traefik.http.routers.meelo-rtr.rule=Host(`meelo.${DOMAIN}`)"
       - "traefik.http.routers.meelo-rtr.tls=true"
-      - "traefik.http.routers.meelo-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.meelo-rtr.tls.certresolver=cloudflare"
       - "traefik.http.routers.meelo-rtr.middlewares=chain-authelia@file"
       - "traefik.http.routers.meelo-rtr.service=meelo-svc"
       - "traefik.http.services.meelo-svc.loadbalancer.server.port=3000"

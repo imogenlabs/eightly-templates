@@ -28,7 +28,7 @@ services:
       - "traefik.http.routers.hearchco-agent-rtr.entrypoints=https"
       - "traefik.http.routers.hearchco-agent-rtr.rule=Host(`hearchco-agent.${DOMAIN}`)"
       - "traefik.http.routers.hearchco-agent-rtr.tls=true"
-      - "traefik.http.routers.hearchco-agent-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.hearchco-agent-rtr.tls.certresolver=cloudflare"
       - "traefik.http.routers.hearchco-agent-rtr.middlewares=chain-authelia@file"
       - "traefik.http.routers.hearchco-agent-rtr.service=hearchco-agent-svc"
       - "traefik.http.services.hearchco-agent-svc.loadbalancer.server.port=8000"

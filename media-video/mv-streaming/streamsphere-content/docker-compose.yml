@@ -27,7 +27,7 @@ services:
       - "traefik.http.routers.streamsphere-content-rtr.entrypoints=https"
       - "traefik.http.routers.streamsphere-content-rtr.rule=Host(`streamsphere-content.${DOMAIN}`)"
       - "traefik.http.routers.streamsphere-content-rtr.tls=true"
-      - "traefik.http.routers.streamsphere-content-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.streamsphere-content-rtr.tls.certresolver=cloudflare"
       - "traefik.http.routers.streamsphere-content-rtr.middlewares=chain-authelia@file"
       - "traefik.http.routers.streamsphere-content-rtr.service=streamsphere-content-svc"
       - "traefik.http.services.streamsphere-content-svc.loadbalancer.server.port=3500"

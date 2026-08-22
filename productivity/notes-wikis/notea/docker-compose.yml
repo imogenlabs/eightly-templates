@@ -26,7 +26,7 @@ services:
       - "traefik.http.routers.notea-rtr.entrypoints=https"
       - "traefik.http.routers.notea-rtr.rule=Host(`notea.${DOMAIN}`)"
       - "traefik.http.routers.notea-rtr.tls=true"
-      - "traefik.http.routers.notea-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.notea-rtr.tls.certresolver=cloudflare"
       - "traefik.http.routers.notea-rtr.middlewares=chain-authelia@file"
       - "traefik.http.routers.notea-rtr.service=notea-svc"
       - "traefik.http.services.notea-svc.loadbalancer.server.port=3000"

@@ -30,7 +30,7 @@ services:
       - "traefik.http.routers.youtube-dl-rtr.entrypoints=https"
       - "traefik.http.routers.youtube-dl-rtr.rule=Host(`youtube-dl.${DOMAIN}`)"
       - "traefik.http.routers.youtube-dl-rtr.tls=true"
-      - "traefik.http.routers.youtube-dl-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.youtube-dl-rtr.tls.certresolver=cloudflare"
       - "traefik.http.routers.youtube-dl-rtr.middlewares=chain-authelia@file"
       - "traefik.http.routers.youtube-dl-rtr.service=youtube-dl-svc"
       - "traefik.http.services.youtube-dl-svc.loadbalancer.server.port=8080"

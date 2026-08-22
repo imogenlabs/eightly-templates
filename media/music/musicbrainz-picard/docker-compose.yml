@@ -32,7 +32,7 @@ services:
       - "traefik.http.routers.musicbrainz-picard-rtr.entrypoints=https"
       - "traefik.http.routers.musicbrainz-picard-rtr.rule=Host(`musicbrainz-picard.${DOMAIN}`)"
       - "traefik.http.routers.musicbrainz-picard-rtr.tls=true"
-      - "traefik.http.routers.musicbrainz-picard-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.musicbrainz-picard-rtr.tls.certresolver=cloudflare"
       - "traefik.http.routers.musicbrainz-picard-rtr.middlewares=chain-authelia@file"
       - "traefik.http.routers.musicbrainz-picard-rtr.service=musicbrainz-picard-svc"
       - "traefik.http.services.musicbrainz-picard-svc.loadbalancer.server.port=5800"

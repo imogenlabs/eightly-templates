@@ -20,7 +20,7 @@ services:
       - "traefik.http.routers.socat-rtr.entrypoints=https"
       - "traefik.http.routers.socat-rtr.rule=Host(`socat.${DOMAIN}`)"
       - "traefik.http.routers.socat-rtr.tls=true"
-      - "traefik.http.routers.socat-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.socat-rtr.tls.certresolver=cloudflare"
       - "traefik.http.routers.socat-rtr.middlewares=chain-authelia@file"
       - "traefik.http.routers.socat-rtr.service=socat-svc"
       - "traefik.http.services.socat-svc.loadbalancer.server.port=443"

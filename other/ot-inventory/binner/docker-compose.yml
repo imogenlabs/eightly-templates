@@ -28,7 +28,7 @@ services:
       - "traefik.http.routers.binner-rtr.entrypoints=https"
       - "traefik.http.routers.binner-rtr.rule=Host(`binner.${DOMAIN}`)"
       - "traefik.http.routers.binner-rtr.tls=true"
-      - "traefik.http.routers.binner-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.binner-rtr.tls.certresolver=cloudflare"
       - "traefik.http.routers.binner-rtr.middlewares=chain-authelia@file"
       - "traefik.http.routers.binner-rtr.service=binner-svc"
       - "traefik.http.services.binner-svc.loadbalancer.server.port=8090"

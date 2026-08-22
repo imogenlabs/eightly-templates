@@ -29,7 +29,7 @@ services:
       - "traefik.http.routers.livekit-rtr.entrypoints=https"
       - "traefik.http.routers.livekit-rtr.rule=Host(`livekit.${DOMAIN}`)"
       - "traefik.http.routers.livekit-rtr.tls=true"
-      - "traefik.http.routers.livekit-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.livekit-rtr.tls.certresolver=cloudflare"
       - "traefik.http.routers.livekit-rtr.middlewares=chain-authelia@file"
       - "traefik.http.routers.livekit-rtr.service=livekit-svc"
       - "traefik.http.services.livekit-svc.loadbalancer.server.port=7880"

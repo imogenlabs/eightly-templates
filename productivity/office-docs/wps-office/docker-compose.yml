@@ -29,7 +29,7 @@ services:
       - "traefik.http.routers.wps-office-rtr.entrypoints=https"
       - "traefik.http.routers.wps-office-rtr.rule=Host(`wps-office.${DOMAIN}`)"
       - "traefik.http.routers.wps-office-rtr.tls=true"
-      - "traefik.http.routers.wps-office-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.wps-office-rtr.tls.certresolver=cloudflare"
       - "traefik.http.routers.wps-office-rtr.middlewares=chain-authelia@file"
       - "traefik.http.routers.wps-office-rtr.service=wps-office-svc"
       - "traefik.http.services.wps-office-svc.loadbalancer.server.port=3000"

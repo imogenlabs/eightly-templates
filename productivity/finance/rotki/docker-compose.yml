@@ -30,7 +30,7 @@ services:
       - "traefik.http.routers.rotki-rtr.entrypoints=https"
       - "traefik.http.routers.rotki-rtr.rule=Host(`rotki.${DOMAIN}`)"
       - "traefik.http.routers.rotki-rtr.tls=true"
-      - "traefik.http.routers.rotki-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.rotki-rtr.tls.certresolver=cloudflare"
       - "traefik.http.routers.rotki-rtr.middlewares=chain-authelia@file"
       - "traefik.http.routers.rotki-rtr.service=rotki-svc"
       - "traefik.http.services.rotki-svc.loadbalancer.server.port=80"

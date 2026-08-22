@@ -27,7 +27,7 @@ services:
       - "traefik.http.routers.xwiki-rtr.entrypoints=https"
       - "traefik.http.routers.xwiki-rtr.rule=Host(`xwiki.${DOMAIN}`)"
       - "traefik.http.routers.xwiki-rtr.tls=true"
-      - "traefik.http.routers.xwiki-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.xwiki-rtr.tls.certresolver=cloudflare"
       - "traefik.http.routers.xwiki-rtr.middlewares=chain-authelia@file"
       - "traefik.http.routers.xwiki-rtr.service=xwiki-svc"
       - "traefik.http.services.xwiki-svc.loadbalancer.server.port=8080"

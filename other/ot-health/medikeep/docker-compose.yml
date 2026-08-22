@@ -38,7 +38,7 @@ services:
       - "traefik.http.routers.medikeep-rtr.entrypoints=https"
       - "traefik.http.routers.medikeep-rtr.rule=Host(`medikeep.${DOMAIN}`)"
       - "traefik.http.routers.medikeep-rtr.tls=true"
-      - "traefik.http.routers.medikeep-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.medikeep-rtr.tls.certresolver=cloudflare"
       - "traefik.http.routers.medikeep-rtr.middlewares=chain-authelia@file"
       - "traefik.http.routers.medikeep-rtr.service=medikeep-svc"
       - "traefik.http.services.medikeep-svc.loadbalancer.server.port=8000"

@@ -25,7 +25,7 @@ services:
       - "traefik.http.routers.doods-rtr.entrypoints=https"
       - "traefik.http.routers.doods-rtr.rule=Host(`doods.${DOMAIN}`)"
       - "traefik.http.routers.doods-rtr.tls=true"
-      - "traefik.http.routers.doods-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.doods-rtr.tls.certresolver=cloudflare"
       - "traefik.http.routers.doods-rtr.middlewares=chain-authelia@file"
       - "traefik.http.routers.doods-rtr.service=doods-svc"
       - "traefik.http.services.doods-svc.loadbalancer.server.port=8080"

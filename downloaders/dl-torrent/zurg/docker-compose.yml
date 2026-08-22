@@ -29,7 +29,7 @@ services:
       - "traefik.http.routers.zurg-rtr.entrypoints=https"
       - "traefik.http.routers.zurg-rtr.rule=Host(`zurg.${DOMAIN}`)"
       - "traefik.http.routers.zurg-rtr.tls=true"
-      - "traefik.http.routers.zurg-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.zurg-rtr.tls.certresolver=cloudflare"
       - "traefik.http.routers.zurg-rtr.middlewares=chain-authelia@file"
       - "traefik.http.routers.zurg-rtr.service=zurg-svc"
       - "traefik.http.services.zurg-svc.loadbalancer.server.port=9999"

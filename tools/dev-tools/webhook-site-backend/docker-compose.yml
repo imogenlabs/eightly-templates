@@ -35,7 +35,7 @@ services:
       - "traefik.http.routers.webhook-site-backend-rtr.entrypoints=https"
       - "traefik.http.routers.webhook-site-backend-rtr.rule=Host(`webhook-site-backend.${DOMAIN}`)"
       - "traefik.http.routers.webhook-site-backend-rtr.tls=true"
-      - "traefik.http.routers.webhook-site-backend-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.webhook-site-backend-rtr.tls.certresolver=cloudflare"
       - "traefik.http.routers.webhook-site-backend-rtr.middlewares=chain-authelia@file"
       - "traefik.http.routers.webhook-site-backend-rtr.service=webhook-site-backend-svc"
       - "traefik.http.services.webhook-site-backend-svc.loadbalancer.server.port=6001"

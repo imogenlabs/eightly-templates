@@ -28,7 +28,7 @@ services:
       - "traefik.http.routers.ffmpeg-malin-rtr.entrypoints=https"
       - "traefik.http.routers.ffmpeg-malin-rtr.rule=Host(`ffmpeg-malin.${DOMAIN}`)"
       - "traefik.http.routers.ffmpeg-malin-rtr.tls=true"
-      - "traefik.http.routers.ffmpeg-malin-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.ffmpeg-malin-rtr.tls.certresolver=cloudflare"
       - "traefik.http.routers.ffmpeg-malin-rtr.middlewares=chain-authelia@file"
       - "traefik.http.routers.ffmpeg-malin-rtr.service=ffmpeg-malin-svc"
       - "traefik.http.services.ffmpeg-malin-svc.loadbalancer.server.port=22"

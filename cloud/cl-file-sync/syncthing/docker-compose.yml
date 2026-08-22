@@ -33,7 +33,7 @@ services:
       - "traefik.http.routers.syncthing-rtr.entrypoints=https"
       - "traefik.http.routers.syncthing-rtr.rule=Host(`syncthing.${DOMAIN}`)"
       - "traefik.http.routers.syncthing-rtr.tls=true"
-      - "traefik.http.routers.syncthing-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.syncthing-rtr.tls.certresolver=cloudflare"
       - "traefik.http.routers.syncthing-rtr.middlewares=chain-authelia@file"
       - "traefik.http.routers.syncthing-rtr.service=syncthing-svc"
       - "traefik.http.services.syncthing-svc.loadbalancer.server.port=8384"

@@ -27,7 +27,7 @@ services:
       - "traefik.http.routers.synclounge-rtr.entrypoints=https"
       - "traefik.http.routers.synclounge-rtr.rule=Host(`synclounge.${DOMAIN}`)"
       - "traefik.http.routers.synclounge-rtr.tls=true"
-      - "traefik.http.routers.synclounge-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.synclounge-rtr.tls.certresolver=cloudflare"
       - "traefik.http.routers.synclounge-rtr.middlewares=chain-authelia@file"
       - "traefik.http.routers.synclounge-rtr.service=synclounge-svc"
       - "traefik.http.services.synclounge-svc.loadbalancer.server.port=8088"

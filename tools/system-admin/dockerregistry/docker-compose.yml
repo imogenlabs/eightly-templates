@@ -27,7 +27,7 @@ services:
       - "traefik.http.routers.dockerregistry-rtr.entrypoints=https"
       - "traefik.http.routers.dockerregistry-rtr.rule=Host(`dockerregistry.${DOMAIN}`)"
       - "traefik.http.routers.dockerregistry-rtr.tls=true"
-      - "traefik.http.routers.dockerregistry-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.dockerregistry-rtr.tls.certresolver=cloudflare"
       - "traefik.http.routers.dockerregistry-rtr.middlewares=chain-authelia@file"
       - "traefik.http.routers.dockerregistry-rtr.service=dockerregistry-svc"
       - "traefik.http.services.dockerregistry-svc.loadbalancer.server.port=5000"

@@ -26,7 +26,7 @@ services:
       - "traefik.http.routers.crosswatch-rtr.entrypoints=https"
       - "traefik.http.routers.crosswatch-rtr.rule=Host(`crosswatch.${DOMAIN}`)"
       - "traefik.http.routers.crosswatch-rtr.tls=true"
-      - "traefik.http.routers.crosswatch-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.crosswatch-rtr.tls.certresolver=cloudflare"
       - "traefik.http.routers.crosswatch-rtr.middlewares=chain-authelia@file"
       - "traefik.http.routers.crosswatch-rtr.service=crosswatch-svc"
       - "traefik.http.services.crosswatch-svc.loadbalancer.server.port=8787"

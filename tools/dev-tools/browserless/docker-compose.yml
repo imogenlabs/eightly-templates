@@ -25,7 +25,7 @@ services:
       - "traefik.http.routers.browserless-rtr.entrypoints=https"
       - "traefik.http.routers.browserless-rtr.rule=Host(`browserless.${DOMAIN}`)"
       - "traefik.http.routers.browserless-rtr.tls=true"
-      - "traefik.http.routers.browserless-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.browserless-rtr.tls.certresolver=cloudflare"
       - "traefik.http.routers.browserless-rtr.middlewares=chain-authelia@file"
       - "traefik.http.routers.browserless-rtr.service=browserless-svc"
       - "traefik.http.services.browserless-svc.loadbalancer.server.port=3000"

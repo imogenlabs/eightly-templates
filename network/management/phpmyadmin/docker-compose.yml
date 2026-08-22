@@ -30,7 +30,7 @@ services:
       - "traefik.http.routers.phpmyadmin-rtr.entrypoints=https"
       - "traefik.http.routers.phpmyadmin-rtr.rule=Host(`phpmyadmin.${DOMAIN}`)"
       - "traefik.http.routers.phpmyadmin-rtr.tls=true"
-      - "traefik.http.routers.phpmyadmin-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.phpmyadmin-rtr.tls.certresolver=cloudflare"
       - "traefik.http.routers.phpmyadmin-rtr.middlewares=chain-authelia@file"
       - "traefik.http.routers.phpmyadmin-rtr.service=phpmyadmin-svc"
       - "traefik.http.services.phpmyadmin-svc.loadbalancer.server.port=80"

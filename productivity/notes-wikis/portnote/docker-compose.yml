@@ -26,7 +26,7 @@ services:
       - "traefik.http.routers.portnote-rtr.entrypoints=https"
       - "traefik.http.routers.portnote-rtr.rule=Host(`portnote.${DOMAIN}`)"
       - "traefik.http.routers.portnote-rtr.tls=true"
-      - "traefik.http.routers.portnote-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.portnote-rtr.tls.certresolver=cloudflare"
       - "traefik.http.routers.portnote-rtr.middlewares=chain-authelia@file"
       - "traefik.http.routers.portnote-rtr.service=portnote-svc"
       - "traefik.http.services.portnote-svc.loadbalancer.server.port=3000"

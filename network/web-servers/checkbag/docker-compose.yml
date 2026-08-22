@@ -32,7 +32,7 @@ services:
       - "traefik.http.routers.checkbag-rtr.entrypoints=https"
       - "traefik.http.routers.checkbag-rtr.rule=Host(`checkbag.${DOMAIN}`)"
       - "traefik.http.routers.checkbag-rtr.tls=true"
-      - "traefik.http.routers.checkbag-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.checkbag-rtr.tls.certresolver=cloudflare"
       - "traefik.http.routers.checkbag-rtr.middlewares=chain-authelia@file"
       - "traefik.http.routers.checkbag-rtr.service=checkbag-svc"
       - "traefik.http.services.checkbag-svc.loadbalancer.server.port=8080"

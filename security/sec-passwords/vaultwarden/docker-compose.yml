@@ -30,7 +30,7 @@ services:
       - "traefik.http.routers.vaultwarden-rtr.entrypoints=https"
       - "traefik.http.routers.vaultwarden-rtr.rule=Host(`vaultwarden.${DOMAIN}`)"
       - "traefik.http.routers.vaultwarden-rtr.tls=true"
-      - "traefik.http.routers.vaultwarden-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.vaultwarden-rtr.tls.certresolver=cloudflare"
       - "traefik.http.routers.vaultwarden-rtr.middlewares=chain-authelia@file"
       - "traefik.http.routers.vaultwarden-rtr.service=vaultwarden-svc"
       - "traefik.http.services.vaultwarden-svc.loadbalancer.server.port=80"

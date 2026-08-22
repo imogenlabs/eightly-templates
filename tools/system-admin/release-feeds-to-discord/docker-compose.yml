@@ -29,7 +29,7 @@ services:
       - "traefik.http.routers.release-feeds-to-discord-rtr.entrypoints=https"
       - "traefik.http.routers.release-feeds-to-discord-rtr.rule=Host(`release-feeds-to-discord.${DOMAIN}`)"
       - "traefik.http.routers.release-feeds-to-discord-rtr.tls=true"
-      - "traefik.http.routers.release-feeds-to-discord-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.release-feeds-to-discord-rtr.tls.certresolver=cloudflare"
       - "traefik.http.routers.release-feeds-to-discord-rtr.middlewares=chain-authelia@file"
       - "traefik.http.routers.release-feeds-to-discord-rtr.service=release-feeds-to-discord-svc"
       - "traefik.http.services.release-feeds-to-discord-svc.loadbalancer.server.port=6543"

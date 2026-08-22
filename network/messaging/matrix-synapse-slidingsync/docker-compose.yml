@@ -26,7 +26,7 @@ services:
       - "traefik.http.routers.matrix-synapse-slidingsync-rtr.entrypoints=https"
       - "traefik.http.routers.matrix-synapse-slidingsync-rtr.rule=Host(`matrix-synapse-slidingsync.${DOMAIN}`)"
       - "traefik.http.routers.matrix-synapse-slidingsync-rtr.tls=true"
-      - "traefik.http.routers.matrix-synapse-slidingsync-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.matrix-synapse-slidingsync-rtr.tls.certresolver=cloudflare"
       - "traefik.http.routers.matrix-synapse-slidingsync-rtr.middlewares=chain-authelia@file"
       - "traefik.http.routers.matrix-synapse-slidingsync-rtr.service=matrix-synapse-slidingsync-svc"
       - "traefik.http.services.matrix-synapse-slidingsync-svc.loadbalancer.server.port=8009"

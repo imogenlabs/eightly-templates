@@ -28,7 +28,7 @@ services:
       - "traefik.http.routers.ente-rtr.entrypoints=https"
       - "traefik.http.routers.ente-rtr.rule=Host(`ente.${DOMAIN}`)"
       - "traefik.http.routers.ente-rtr.tls=true"
-      - "traefik.http.routers.ente-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.ente-rtr.tls.certresolver=cloudflare"
       - "traefik.http.routers.ente-rtr.middlewares=chain-authelia@file"
       - "traefik.http.routers.ente-rtr.service=ente-svc"
       - "traefik.http.services.ente-svc.loadbalancer.server.port=8080"

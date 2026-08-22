@@ -20,7 +20,7 @@ services:
       - "traefik.http.routers.ferretdb-rtr.entrypoints=https"
       - "traefik.http.routers.ferretdb-rtr.rule=Host(`ferretdb.${DOMAIN}`)"
       - "traefik.http.routers.ferretdb-rtr.tls=true"
-      - "traefik.http.routers.ferretdb-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.ferretdb-rtr.tls.certresolver=cloudflare"
       - "traefik.http.routers.ferretdb-rtr.middlewares=chain-authelia@file"
       - "traefik.http.routers.ferretdb-rtr.service=ferretdb-svc"
       - "traefik.http.services.ferretdb-svc.loadbalancer.server.port=27017"

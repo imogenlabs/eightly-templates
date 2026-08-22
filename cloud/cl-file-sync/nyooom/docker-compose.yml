@@ -27,7 +27,7 @@ services:
       - "traefik.http.routers.nyooom-rtr.entrypoints=https"
       - "traefik.http.routers.nyooom-rtr.rule=Host(`nyooom.${DOMAIN}`)"
       - "traefik.http.routers.nyooom-rtr.tls=true"
-      - "traefik.http.routers.nyooom-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.nyooom-rtr.tls.certresolver=cloudflare"
       - "traefik.http.routers.nyooom-rtr.middlewares=chain-authelia@file"
       - "traefik.http.routers.nyooom-rtr.service=nyooom-svc"
       - "traefik.http.services.nyooom-svc.loadbalancer.server.port=8080"

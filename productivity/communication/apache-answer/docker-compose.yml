@@ -26,7 +26,7 @@ services:
       - "traefik.http.routers.apache-answer-rtr.entrypoints=https"
       - "traefik.http.routers.apache-answer-rtr.rule=Host(`apache-answer.${DOMAIN}`)"
       - "traefik.http.routers.apache-answer-rtr.tls=true"
-      - "traefik.http.routers.apache-answer-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.apache-answer-rtr.tls.certresolver=cloudflare"
       - "traefik.http.routers.apache-answer-rtr.middlewares=chain-authelia@file"
       - "traefik.http.routers.apache-answer-rtr.service=apache-answer-svc"
       - "traefik.http.services.apache-answer-svc.loadbalancer.server.port=80"

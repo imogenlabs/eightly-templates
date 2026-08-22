@@ -29,7 +29,7 @@ services:
       - "traefik.http.routers.codex-docs-rtr.entrypoints=https"
       - "traefik.http.routers.codex-docs-rtr.rule=Host(`codex-docs.${DOMAIN}`)"
       - "traefik.http.routers.codex-docs-rtr.tls=true"
-      - "traefik.http.routers.codex-docs-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.codex-docs-rtr.tls.certresolver=cloudflare"
       - "traefik.http.routers.codex-docs-rtr.middlewares=chain-authelia@file"
       - "traefik.http.routers.codex-docs-rtr.service=codex-docs-svc"
       - "traefik.http.services.codex-docs-svc.loadbalancer.server.port=3000"

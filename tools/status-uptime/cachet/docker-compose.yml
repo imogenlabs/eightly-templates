@@ -27,7 +27,7 @@ services:
       - "traefik.http.routers.cachet-rtr.entrypoints=https"
       - "traefik.http.routers.cachet-rtr.rule=Host(`cachet.${DOMAIN}`)"
       - "traefik.http.routers.cachet-rtr.tls=true"
-      - "traefik.http.routers.cachet-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.cachet-rtr.tls.certresolver=cloudflare"
       - "traefik.http.routers.cachet-rtr.middlewares=chain-authelia@file"
       - "traefik.http.routers.cachet-rtr.service=cachet-svc"
       - "traefik.http.services.cachet-svc.loadbalancer.server.port=8000"

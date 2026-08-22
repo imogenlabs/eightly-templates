@@ -26,7 +26,7 @@ services:
       - "traefik.http.routers.fladder-rtr.entrypoints=https"
       - "traefik.http.routers.fladder-rtr.rule=Host(`fladder.${DOMAIN}`)"
       - "traefik.http.routers.fladder-rtr.tls=true"
-      - "traefik.http.routers.fladder-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.fladder-rtr.tls.certresolver=cloudflare"
       - "traefik.http.routers.fladder-rtr.middlewares=chain-authelia@file"
       - "traefik.http.routers.fladder-rtr.service=fladder-svc"
       - "traefik.http.services.fladder-svc.loadbalancer.server.port=80"

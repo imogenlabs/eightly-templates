@@ -29,7 +29,7 @@ services:
       - "traefik.http.routers.ottrbox-rtr.entrypoints=https"
       - "traefik.http.routers.ottrbox-rtr.rule=Host(`ottrbox.${DOMAIN}`)"
       - "traefik.http.routers.ottrbox-rtr.tls=true"
-      - "traefik.http.routers.ottrbox-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.ottrbox-rtr.tls.certresolver=cloudflare"
       - "traefik.http.routers.ottrbox-rtr.middlewares=chain-authelia@file"
       - "traefik.http.routers.ottrbox-rtr.service=ottrbox-svc"
       - "traefik.http.services.ottrbox-svc.loadbalancer.server.port=3000"

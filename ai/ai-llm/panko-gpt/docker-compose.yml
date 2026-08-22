@@ -27,7 +27,7 @@ services:
       - "traefik.http.routers.panko-gpt-rtr.entrypoints=https"
       - "traefik.http.routers.panko-gpt-rtr.rule=Host(`panko-gpt.${DOMAIN}`)"
       - "traefik.http.routers.panko-gpt-rtr.tls=true"
-      - "traefik.http.routers.panko-gpt-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.panko-gpt-rtr.tls.certresolver=cloudflare"
       - "traefik.http.routers.panko-gpt-rtr.middlewares=chain-authelia@file"
       - "traefik.http.routers.panko-gpt-rtr.service=panko-gpt-svc"
       - "traefik.http.services.panko-gpt-svc.loadbalancer.server.port=5002"

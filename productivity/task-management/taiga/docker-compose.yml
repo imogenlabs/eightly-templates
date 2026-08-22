@@ -29,7 +29,7 @@ services:
       - "traefik.http.routers.taiga-rtr.entrypoints=https"
       - "traefik.http.routers.taiga-rtr.rule=Host(`taiga.${DOMAIN}`)"
       - "traefik.http.routers.taiga-rtr.tls=true"
-      - "traefik.http.routers.taiga-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.taiga-rtr.tls.certresolver=cloudflare"
       - "traefik.http.routers.taiga-rtr.middlewares=chain-authelia@file"
       - "traefik.http.routers.taiga-rtr.service=taiga-svc"
       - "traefik.http.services.taiga-svc.loadbalancer.server.port=80"

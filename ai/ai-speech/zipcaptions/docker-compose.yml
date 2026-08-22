@@ -27,7 +27,7 @@ services:
       - "traefik.http.routers.zipcaptions-rtr.entrypoints=https"
       - "traefik.http.routers.zipcaptions-rtr.rule=Host(`zipcaptions.${DOMAIN}`)"
       - "traefik.http.routers.zipcaptions-rtr.tls=true"
-      - "traefik.http.routers.zipcaptions-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.zipcaptions-rtr.tls.certresolver=cloudflare"
       - "traefik.http.routers.zipcaptions-rtr.middlewares=chain-authelia@file"
       - "traefik.http.routers.zipcaptions-rtr.service=zipcaptions-svc"
       - "traefik.http.services.zipcaptions-svc.loadbalancer.server.port=27017"

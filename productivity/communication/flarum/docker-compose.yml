@@ -35,7 +35,7 @@ services:
       - "traefik.http.routers.flarum-rtr.entrypoints=https"
       - "traefik.http.routers.flarum-rtr.rule=Host(`flarum.${DOMAIN}`)"
       - "traefik.http.routers.flarum-rtr.tls=true"
-      - "traefik.http.routers.flarum-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.flarum-rtr.tls.certresolver=cloudflare"
       - "traefik.http.routers.flarum-rtr.middlewares=chain-authelia@file"
       - "traefik.http.routers.flarum-rtr.service=flarum-svc"
       - "traefik.http.services.flarum-svc.loadbalancer.server.port=8000"

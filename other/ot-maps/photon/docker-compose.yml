@@ -25,7 +25,7 @@ services:
       - "traefik.http.routers.photon-rtr.entrypoints=https"
       - "traefik.http.routers.photon-rtr.rule=Host(`photon.${DOMAIN}`)"
       - "traefik.http.routers.photon-rtr.tls=true"
-      - "traefik.http.routers.photon-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.photon-rtr.tls.certresolver=cloudflare"
       - "traefik.http.routers.photon-rtr.middlewares=chain-authelia@file"
       - "traefik.http.routers.photon-rtr.service=photon-svc"
       - "traefik.http.services.photon-svc.loadbalancer.server.port=2322"

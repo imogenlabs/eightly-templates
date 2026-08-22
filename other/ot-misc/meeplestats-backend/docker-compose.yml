@@ -39,7 +39,7 @@ services:
       - "traefik.http.routers.meeplestats-backend-rtr.entrypoints=https"
       - "traefik.http.routers.meeplestats-backend-rtr.rule=Host(`meeplestats-backend.${DOMAIN}`)"
       - "traefik.http.routers.meeplestats-backend-rtr.tls=true"
-      - "traefik.http.routers.meeplestats-backend-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.meeplestats-backend-rtr.tls.certresolver=cloudflare"
       - "traefik.http.routers.meeplestats-backend-rtr.middlewares=chain-authelia@file"
       - "traefik.http.routers.meeplestats-backend-rtr.service=meeplestats-backend-svc"
       - "traefik.http.services.meeplestats-backend-svc.loadbalancer.server.port=5000"

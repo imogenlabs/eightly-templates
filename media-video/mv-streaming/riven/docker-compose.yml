@@ -28,7 +28,7 @@ services:
       - "traefik.http.routers.riven-rtr.entrypoints=https"
       - "traefik.http.routers.riven-rtr.rule=Host(`riven.${DOMAIN}`)"
       - "traefik.http.routers.riven-rtr.tls=true"
-      - "traefik.http.routers.riven-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.riven-rtr.tls.certresolver=cloudflare"
       - "traefik.http.routers.riven-rtr.middlewares=chain-authelia@file"
       - "traefik.http.routers.riven-rtr.service=riven-svc"
       - "traefik.http.services.riven-svc.loadbalancer.server.port=3000"

@@ -37,7 +37,7 @@ services:
       - "traefik.http.routers.netdata-glibc-rtr.entrypoints=https"
       - "traefik.http.routers.netdata-glibc-rtr.rule=Host(`netdata-glibc.${DOMAIN}`)"
       - "traefik.http.routers.netdata-glibc-rtr.tls=true"
-      - "traefik.http.routers.netdata-glibc-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.netdata-glibc-rtr.tls.certresolver=cloudflare"
       - "traefik.http.routers.netdata-glibc-rtr.middlewares=chain-authelia@file"
       - "traefik.http.routers.netdata-glibc-rtr.service=netdata-glibc-svc"
       - "traefik.http.services.netdata-glibc-svc.loadbalancer.server.port=19999"

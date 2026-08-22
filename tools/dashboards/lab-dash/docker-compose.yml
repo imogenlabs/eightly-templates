@@ -30,7 +30,7 @@ services:
       - "traefik.http.routers.lab-dash-rtr.entrypoints=https"
       - "traefik.http.routers.lab-dash-rtr.rule=Host(`lab-dash.${DOMAIN}`)"
       - "traefik.http.routers.lab-dash-rtr.tls=true"
-      - "traefik.http.routers.lab-dash-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.lab-dash-rtr.tls.certresolver=cloudflare"
       - "traefik.http.routers.lab-dash-rtr.middlewares=chain-authelia@file"
       - "traefik.http.routers.lab-dash-rtr.service=lab-dash-svc"
       - "traefik.http.services.lab-dash-svc.loadbalancer.server.port=2022"

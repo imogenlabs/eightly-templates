@@ -28,7 +28,7 @@ services:
       - "traefik.http.routers.teampass-rtr.entrypoints=https"
       - "traefik.http.routers.teampass-rtr.rule=Host(`teampass.${DOMAIN}`)"
       - "traefik.http.routers.teampass-rtr.tls=true"
-      - "traefik.http.routers.teampass-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.teampass-rtr.tls.certresolver=cloudflare"
       - "traefik.http.routers.teampass-rtr.middlewares=chain-authelia@file"
       - "traefik.http.routers.teampass-rtr.service=teampass-svc"
       - "traefik.http.services.teampass-svc.loadbalancer.server.port=80"

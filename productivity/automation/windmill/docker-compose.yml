@@ -33,7 +33,7 @@ services:
       - "traefik.http.routers.windmill-rtr.entrypoints=https"
       - "traefik.http.routers.windmill-rtr.rule=Host(`windmill.${DOMAIN}`)"
       - "traefik.http.routers.windmill-rtr.tls=true"
-      - "traefik.http.routers.windmill-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.windmill-rtr.tls.certresolver=cloudflare"
       - "traefik.http.routers.windmill-rtr.middlewares=chain-authelia@file"
       - "traefik.http.routers.windmill-rtr.service=windmill-svc"
       - "traefik.http.services.windmill-svc.loadbalancer.server.port=8000"

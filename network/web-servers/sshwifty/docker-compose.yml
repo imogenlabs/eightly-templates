@@ -28,7 +28,7 @@ services:
       - "traefik.http.routers.sshwifty-rtr.entrypoints=https"
       - "traefik.http.routers.sshwifty-rtr.rule=Host(`sshwifty.${DOMAIN}`)"
       - "traefik.http.routers.sshwifty-rtr.tls=true"
-      - "traefik.http.routers.sshwifty-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.sshwifty-rtr.tls.certresolver=cloudflare"
       - "traefik.http.routers.sshwifty-rtr.middlewares=chain-authelia@file"
       - "traefik.http.routers.sshwifty-rtr.service=sshwifty-svc"
       - "traefik.http.services.sshwifty-svc.loadbalancer.server.port=8182"

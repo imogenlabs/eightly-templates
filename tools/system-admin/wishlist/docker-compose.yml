@@ -21,7 +21,7 @@ services:
       - "traefik.http.routers.wishlist-rtr.entrypoints=https"
       - "traefik.http.routers.wishlist-rtr.rule=Host(`wishlist.${DOMAIN}`)"
       - "traefik.http.routers.wishlist-rtr.tls=true"
-      - "traefik.http.routers.wishlist-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.wishlist-rtr.tls.certresolver=cloudflare"
       - "traefik.http.routers.wishlist-rtr.middlewares=chain-authelia@file"
       - "traefik.http.routers.wishlist-rtr.service=wishlist-svc"
       - "traefik.http.services.wishlist-svc.loadbalancer.server.port=22"

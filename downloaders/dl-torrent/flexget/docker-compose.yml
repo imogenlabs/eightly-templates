@@ -33,7 +33,7 @@ services:
       - "traefik.http.routers.flexget-rtr.entrypoints=https"
       - "traefik.http.routers.flexget-rtr.rule=Host(`flexget.${DOMAIN}`)"
       - "traefik.http.routers.flexget-rtr.tls=true"
-      - "traefik.http.routers.flexget-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.flexget-rtr.tls.certresolver=cloudflare"
       - "traefik.http.routers.flexget-rtr.middlewares=chain-authelia@file"
       - "traefik.http.routers.flexget-rtr.service=flexget-svc"
       - "traefik.http.services.flexget-svc.loadbalancer.server.port=5050"

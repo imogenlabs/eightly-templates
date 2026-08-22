@@ -31,7 +31,7 @@ services:
       - "traefik.http.routers.gitlab-ce-rtr.entrypoints=https"
       - "traefik.http.routers.gitlab-ce-rtr.rule=Host(`gitlab-ce.${DOMAIN}`)"
       - "traefik.http.routers.gitlab-ce-rtr.tls=true"
-      - "traefik.http.routers.gitlab-ce-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.gitlab-ce-rtr.tls.certresolver=cloudflare"
       - "traefik.http.routers.gitlab-ce-rtr.middlewares=chain-authelia@file"
       - "traefik.http.routers.gitlab-ce-rtr.service=gitlab-ce-svc"
       - "traefik.http.services.gitlab-ce-svc.loadbalancer.server.port=9080"

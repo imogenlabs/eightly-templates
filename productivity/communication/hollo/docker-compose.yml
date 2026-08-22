@@ -27,7 +27,7 @@ services:
       - "traefik.http.routers.hollo-rtr.entrypoints=https"
       - "traefik.http.routers.hollo-rtr.rule=Host(`hollo.${DOMAIN}`)"
       - "traefik.http.routers.hollo-rtr.tls=true"
-      - "traefik.http.routers.hollo-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.hollo-rtr.tls.certresolver=cloudflare"
       - "traefik.http.routers.hollo-rtr.middlewares=chain-authelia@file"
       - "traefik.http.routers.hollo-rtr.service=hollo-svc"
       - "traefik.http.services.hollo-svc.loadbalancer.server.port=3000"
