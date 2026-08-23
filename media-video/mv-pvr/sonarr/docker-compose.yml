@@ -25,7 +25,7 @@ services:
       - "${SECURITYOPS}:${SECURITYOPSSET}"
     volumes:
       - "${APPFOLDER}/sonarr:/config:rw"
-      - "unionfs:/mnt"
+      - "unionfs_data:/data"
     labels:
       - "traefik.enable=true"
       - "traefik.docker.network=proxy"
@@ -33,7 +33,7 @@ services:
       - "traefik.http.routers.sonarr-rtr.entrypoints=https"
       - "traefik.http.routers.sonarr-rtr.rule=Host(`sonarr.${DOMAIN}`)"
       - "traefik.http.routers.sonarr-rtr.tls=true"
-      - "traefik.http.routers.sonarr-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.sonarr-rtr.tls.certresolver=cloudflare"
       - "traefik.http.routers.sonarr-rtr.middlewares=chain-authelia@file"
       - "traefik.http.routers.sonarr-rtr.service=sonarr-svc"
       - "traefik.http.services.sonarr-svc.loadbalancer.server.port=8989"
@@ -42,9 +42,9 @@ networks:
     driver: bridge
     external: true
 volumes:
-  unionfs:
+  unionfs_data:
     driver: local
     driver_opts:
       type: none
       o: bind
-      device: ${POOL_ROOT:-/mnt}
+      device: ${POOL_ROOT:-/mnt}/data

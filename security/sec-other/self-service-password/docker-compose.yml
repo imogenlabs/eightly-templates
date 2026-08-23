@@ -27,7 +27,7 @@ services:
       - "traefik.http.routers.self-service-password-rtr.entrypoints=https"
       - "traefik.http.routers.self-service-password-rtr.rule=Host(`self-service-password.${DOMAIN}`)"
       - "traefik.http.routers.self-service-password-rtr.tls=true"
-      - "traefik.http.routers.self-service-password-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.self-service-password-rtr.tls.certresolver=cloudflare"
       - "traefik.http.routers.self-service-password-rtr.middlewares=chain-authelia@file"
       - "traefik.http.routers.self-service-password-rtr.service=self-service-password-svc"
       - "traefik.http.services.self-service-password-svc.loadbalancer.server.port=80"

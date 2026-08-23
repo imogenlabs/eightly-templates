@@ -26,7 +26,7 @@ services:
       - "traefik.http.routers.deluge-exporter-rtr.entrypoints=https"
       - "traefik.http.routers.deluge-exporter-rtr.rule=Host(`deluge-exporter.${DOMAIN}`)"
       - "traefik.http.routers.deluge-exporter-rtr.tls=true"
-      - "traefik.http.routers.deluge-exporter-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.deluge-exporter-rtr.tls.certresolver=cloudflare"
       - "traefik.http.routers.deluge-exporter-rtr.middlewares=chain-authelia@file"
       - "traefik.http.routers.deluge-exporter-rtr.service=deluge-exporter-svc"
       - "traefik.http.services.deluge-exporter-svc.loadbalancer.server.port=8011"

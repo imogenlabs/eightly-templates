@@ -27,7 +27,7 @@ services:
       - "traefik.http.routers.grimoire-rtr.entrypoints=https"
       - "traefik.http.routers.grimoire-rtr.rule=Host(`grimoire.${DOMAIN}`)"
       - "traefik.http.routers.grimoire-rtr.tls=true"
-      - "traefik.http.routers.grimoire-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.grimoire-rtr.tls.certresolver=cloudflare"
       - "traefik.http.routers.grimoire-rtr.middlewares=chain-authelia@file"
       - "traefik.http.routers.grimoire-rtr.service=grimoire-svc"
       - "traefik.http.services.grimoire-svc.loadbalancer.server.port=5173"

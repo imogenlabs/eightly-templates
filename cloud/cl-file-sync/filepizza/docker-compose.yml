@@ -27,7 +27,7 @@ services:
       - "traefik.http.routers.filepizza-rtr.entrypoints=https"
       - "traefik.http.routers.filepizza-rtr.rule=Host(`filepizza.${DOMAIN}`)"
       - "traefik.http.routers.filepizza-rtr.tls=true"
-      - "traefik.http.routers.filepizza-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.filepizza-rtr.tls.certresolver=cloudflare"
       - "traefik.http.routers.filepizza-rtr.middlewares=chain-authelia@file"
       - "traefik.http.routers.filepizza-rtr.service=filepizza-svc"
       - "traefik.http.services.filepizza-svc.loadbalancer.server.port=3000"

@@ -32,7 +32,7 @@ services:
       - "traefik.http.routers.ghostfolio-rtr.entrypoints=https"
       - "traefik.http.routers.ghostfolio-rtr.rule=Host(`ghostfolio.${DOMAIN}`)"
       - "traefik.http.routers.ghostfolio-rtr.tls=true"
-      - "traefik.http.routers.ghostfolio-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.ghostfolio-rtr.tls.certresolver=cloudflare"
       - "traefik.http.routers.ghostfolio-rtr.middlewares=chain-authelia@file"
       - "traefik.http.routers.ghostfolio-rtr.service=ghostfolio-svc"
       - "traefik.http.services.ghostfolio-svc.loadbalancer.server.port=3333"

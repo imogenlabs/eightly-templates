@@ -22,7 +22,7 @@ services:
       - "traefik.http.routers.authgear-rtr.entrypoints=https"
       - "traefik.http.routers.authgear-rtr.rule=Host(`authgear.${DOMAIN}`)"
       - "traefik.http.routers.authgear-rtr.tls=true"
-      - "traefik.http.routers.authgear-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.authgear-rtr.tls.certresolver=cloudflare"
       - "traefik.http.routers.authgear-rtr.middlewares=chain-authelia@file"
       - "traefik.http.routers.authgear-rtr.service=authgear-svc"
       - "traefik.http.services.authgear-svc.loadbalancer.server.port=5432"

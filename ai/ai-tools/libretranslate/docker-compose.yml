@@ -27,7 +27,7 @@ services:
       - "traefik.http.routers.libretranslate-rtr.entrypoints=https"
       - "traefik.http.routers.libretranslate-rtr.rule=Host(`libretranslate.${DOMAIN}`)"
       - "traefik.http.routers.libretranslate-rtr.tls=true"
-      - "traefik.http.routers.libretranslate-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.libretranslate-rtr.tls.certresolver=cloudflare"
       - "traefik.http.routers.libretranslate-rtr.middlewares=chain-authelia@file"
       - "traefik.http.routers.libretranslate-rtr.service=libretranslate-svc"
       - "traefik.http.services.libretranslate-svc.loadbalancer.server.port=5000"

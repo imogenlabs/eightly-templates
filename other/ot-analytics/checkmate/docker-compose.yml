@@ -27,7 +27,7 @@ services:
       - "traefik.http.routers.checkmate-rtr.entrypoints=https"
       - "traefik.http.routers.checkmate-rtr.rule=Host(`checkmate.${DOMAIN}`)"
       - "traefik.http.routers.checkmate-rtr.tls=true"
-      - "traefik.http.routers.checkmate-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.checkmate-rtr.tls.certresolver=cloudflare"
       - "traefik.http.routers.checkmate-rtr.middlewares=chain-authelia@file"
       - "traefik.http.routers.checkmate-rtr.service=checkmate-svc"
       - "traefik.http.services.checkmate-svc.loadbalancer.server.port=5000"

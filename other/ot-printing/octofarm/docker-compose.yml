@@ -30,7 +30,7 @@ services:
       - "traefik.http.routers.octofarm-rtr.entrypoints=https"
       - "traefik.http.routers.octofarm-rtr.rule=Host(`octofarm.${DOMAIN}`)"
       - "traefik.http.routers.octofarm-rtr.tls=true"
-      - "traefik.http.routers.octofarm-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.octofarm-rtr.tls.certresolver=cloudflare"
       - "traefik.http.routers.octofarm-rtr.middlewares=chain-authelia@file"
       - "traefik.http.routers.octofarm-rtr.service=octofarm-svc"
       - "traefik.http.services.octofarm-svc.loadbalancer.server.port=4000"

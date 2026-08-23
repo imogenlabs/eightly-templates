@@ -32,7 +32,7 @@ services:
       - "traefik.http.routers.onlyoffice-mysql-server-rtr.entrypoints=https"
       - "traefik.http.routers.onlyoffice-mysql-server-rtr.rule=Host(`onlyoffice-mysql-server.${DOMAIN}`)"
       - "traefik.http.routers.onlyoffice-mysql-server-rtr.tls=true"
-      - "traefik.http.routers.onlyoffice-mysql-server-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.onlyoffice-mysql-server-rtr.tls.certresolver=cloudflare"
       - "traefik.http.routers.onlyoffice-mysql-server-rtr.middlewares=chain-authelia@file"
       - "traefik.http.routers.onlyoffice-mysql-server-rtr.service=onlyoffice-mysql-server-svc"
       - "traefik.http.services.onlyoffice-mysql-server-svc.loadbalancer.server.port=3306"

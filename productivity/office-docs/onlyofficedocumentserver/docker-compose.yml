@@ -33,7 +33,7 @@ services:
       - "traefik.http.routers.onlyofficedocumentserver-rtr.entrypoints=https"
       - "traefik.http.routers.onlyofficedocumentserver-rtr.rule=Host(`onlyofficedocumentserver.${DOMAIN}`)"
       - "traefik.http.routers.onlyofficedocumentserver-rtr.tls=true"
-      - "traefik.http.routers.onlyofficedocumentserver-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.onlyofficedocumentserver-rtr.tls.certresolver=cloudflare"
       - "traefik.http.routers.onlyofficedocumentserver-rtr.middlewares=chain-authelia@file"
       - "traefik.http.routers.onlyofficedocumentserver-rtr.service=onlyofficedocumentserver-svc"
       - "traefik.http.services.onlyofficedocumentserver-svc.loadbalancer.server.port=80"

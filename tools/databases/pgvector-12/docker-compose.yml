@@ -21,7 +21,7 @@ services:
       - "traefik.http.routers.pgvector-12-rtr.entrypoints=https"
       - "traefik.http.routers.pgvector-12-rtr.rule=Host(`pgvector-12.${DOMAIN}`)"
       - "traefik.http.routers.pgvector-12-rtr.tls=true"
-      - "traefik.http.routers.pgvector-12-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.pgvector-12-rtr.tls.certresolver=cloudflare"
       - "traefik.http.routers.pgvector-12-rtr.middlewares=chain-authelia@file"
       - "traefik.http.routers.pgvector-12-rtr.service=pgvector-12-svc"
       - "traefik.http.services.pgvector-12-svc.loadbalancer.server.port=5432"

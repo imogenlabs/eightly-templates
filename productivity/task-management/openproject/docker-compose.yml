@@ -34,7 +34,7 @@ services:
       - "traefik.http.routers.openproject-rtr.entrypoints=https"
       - "traefik.http.routers.openproject-rtr.rule=Host(`openproject.${DOMAIN}`)"
       - "traefik.http.routers.openproject-rtr.tls=true"
-      - "traefik.http.routers.openproject-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.openproject-rtr.tls.certresolver=cloudflare"
       - "traefik.http.routers.openproject-rtr.middlewares=chain-authelia@file"
       - "traefik.http.routers.openproject-rtr.service=openproject-svc"
       - "traefik.http.services.openproject-svc.loadbalancer.server.port=8080"

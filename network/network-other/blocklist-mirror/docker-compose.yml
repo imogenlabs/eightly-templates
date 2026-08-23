@@ -25,7 +25,7 @@ services:
       - "traefik.http.routers.blocklist-mirror-rtr.entrypoints=https"
       - "traefik.http.routers.blocklist-mirror-rtr.rule=Host(`blocklist-mirror.${DOMAIN}`)"
       - "traefik.http.routers.blocklist-mirror-rtr.tls=true"
-      - "traefik.http.routers.blocklist-mirror-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.blocklist-mirror-rtr.tls.certresolver=cloudflare"
       - "traefik.http.routers.blocklist-mirror-rtr.middlewares=chain-authelia@file"
       - "traefik.http.routers.blocklist-mirror-rtr.service=blocklist-mirror-svc"
       - "traefik.http.services.blocklist-mirror-svc.loadbalancer.server.port=41412"

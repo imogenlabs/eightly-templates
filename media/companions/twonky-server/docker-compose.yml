@@ -28,7 +28,7 @@ services:
       - "traefik.http.routers.twonky-server-rtr.entrypoints=https"
       - "traefik.http.routers.twonky-server-rtr.rule=Host(`twonky-server.${DOMAIN}`)"
       - "traefik.http.routers.twonky-server-rtr.tls=true"
-      - "traefik.http.routers.twonky-server-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.twonky-server-rtr.tls.certresolver=cloudflare"
       - "traefik.http.routers.twonky-server-rtr.middlewares=chain-authelia@file"
       - "traefik.http.routers.twonky-server-rtr.service=twonky-server-svc"
       - "traefik.http.services.twonky-server-svc.loadbalancer.server.port=9000"

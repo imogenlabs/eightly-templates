@@ -27,7 +27,7 @@ services:
       - "traefik.http.routers.emboxd-rtr.entrypoints=https"
       - "traefik.http.routers.emboxd-rtr.rule=Host(`emboxd.${DOMAIN}`)"
       - "traefik.http.routers.emboxd-rtr.tls=true"
-      - "traefik.http.routers.emboxd-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.emboxd-rtr.tls.certresolver=cloudflare"
       - "traefik.http.routers.emboxd-rtr.middlewares=chain-authelia@file"
       - "traefik.http.routers.emboxd-rtr.service=emboxd-svc"
       - "traefik.http.services.emboxd-svc.loadbalancer.server.port=80"

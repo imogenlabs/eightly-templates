@@ -30,7 +30,7 @@ services:
       - "traefik.http.routers.agent-zero-rtr.entrypoints=https"
       - "traefik.http.routers.agent-zero-rtr.rule=Host(`agent-zero.${DOMAIN}`)"
       - "traefik.http.routers.agent-zero-rtr.tls=true"
-      - "traefik.http.routers.agent-zero-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.agent-zero-rtr.tls.certresolver=cloudflare"
       - "traefik.http.routers.agent-zero-rtr.middlewares=chain-authelia@file"
       - "traefik.http.routers.agent-zero-rtr.service=agent-zero-svc"
       - "traefik.http.services.agent-zero-svc.loadbalancer.server.port=80"

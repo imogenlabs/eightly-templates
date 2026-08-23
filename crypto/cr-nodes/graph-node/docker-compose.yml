@@ -37,7 +37,7 @@ services:
       - "traefik.http.routers.graph-node-rtr.entrypoints=https"
       - "traefik.http.routers.graph-node-rtr.rule=Host(`graph-node.${DOMAIN}`)"
       - "traefik.http.routers.graph-node-rtr.tls=true"
-      - "traefik.http.routers.graph-node-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.graph-node-rtr.tls.certresolver=cloudflare"
       - "traefik.http.routers.graph-node-rtr.middlewares=chain-authelia@file"
       - "traefik.http.routers.graph-node-rtr.service=graph-node-svc"
       - "traefik.http.services.graph-node-svc.loadbalancer.server.port=8000"

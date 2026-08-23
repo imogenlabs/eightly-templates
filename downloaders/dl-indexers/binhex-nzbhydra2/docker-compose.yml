@@ -18,7 +18,7 @@ services:
       - proxy
     volumes:
       - /opt/appdata/nzbhydra2:/config:rw
-      - /opt/appdata/binhex-nzbhydra2/data:/data:rw
+      - unionfs_data:/data
     healthcheck:
       test: ["CMD-SHELL", "wget --no-verbose --tries=1 --spider http://localhost:5076/ || exit 1"]
       interval: 30s
@@ -31,7 +31,7 @@ services:
       - "traefik.http.routers.binhex-nzbhydra2-rtr.entrypoints=https"
       - "traefik.http.routers.binhex-nzbhydra2-rtr.rule=Host(`binhex-nzbhydra2.${DOMAIN}`)"
       - "traefik.http.routers.binhex-nzbhydra2-rtr.tls=true"
-      - "traefik.http.routers.binhex-nzbhydra2-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.binhex-nzbhydra2-rtr.tls.certresolver=cloudflare"
       - "traefik.http.routers.binhex-nzbhydra2-rtr.middlewares=chain-authelia@file"
       - "traefik.http.routers.binhex-nzbhydra2-rtr.service=binhex-nzbhydra2-svc"
       - "traefik.http.services.binhex-nzbhydra2-svc.loadbalancer.server.port=5076"
@@ -39,3 +39,10 @@ networks:
   proxy:
     driver: bridge
     external: true
+volumes:
+  unionfs_data:
+    driver: local
+    driver_opts:
+      type: none
+      o: bind
+      device: ${POOL_ROOT:-/mnt}/data

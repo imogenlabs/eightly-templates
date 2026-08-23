@@ -28,7 +28,7 @@ services:
       - "traefik.http.routers.roundcubemail-rtr.entrypoints=https"
       - "traefik.http.routers.roundcubemail-rtr.rule=Host(`roundcubemail.${DOMAIN}`)"
       - "traefik.http.routers.roundcubemail-rtr.tls=true"
-      - "traefik.http.routers.roundcubemail-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.roundcubemail-rtr.tls.certresolver=cloudflare"
       - "traefik.http.routers.roundcubemail-rtr.middlewares=chain-authelia@file"
       - "traefik.http.routers.roundcubemail-rtr.service=roundcubemail-svc"
       - "traefik.http.services.roundcubemail-svc.loadbalancer.server.port=80"

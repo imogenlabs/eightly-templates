@@ -34,7 +34,7 @@ services:
       - "traefik.http.routers.pastefy-rtr.entrypoints=https"
       - "traefik.http.routers.pastefy-rtr.rule=Host(`pastefy.${DOMAIN}`)"
       - "traefik.http.routers.pastefy-rtr.tls=true"
-      - "traefik.http.routers.pastefy-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.pastefy-rtr.tls.certresolver=cloudflare"
       - "traefik.http.routers.pastefy-rtr.middlewares=chain-authelia@file"
       - "traefik.http.routers.pastefy-rtr.service=pastefy-svc"
       - "traefik.http.services.pastefy-svc.loadbalancer.server.port=80"

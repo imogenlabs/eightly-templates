@@ -27,7 +27,7 @@ services:
       - "traefik.http.routers.degoog-rtr.entrypoints=https"
       - "traefik.http.routers.degoog-rtr.rule=Host(`degoog.${DOMAIN}`)"
       - "traefik.http.routers.degoog-rtr.tls=true"
-      - "traefik.http.routers.degoog-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.degoog-rtr.tls.certresolver=cloudflare"
       - "traefik.http.routers.degoog-rtr.middlewares=chain-authelia@file"
       - "traefik.http.routers.degoog-rtr.service=degoog-svc"
       - "traefik.http.services.degoog-svc.loadbalancer.server.port=4444"

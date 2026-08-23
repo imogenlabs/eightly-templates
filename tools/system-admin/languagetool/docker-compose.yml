@@ -29,7 +29,7 @@ services:
       - "traefik.http.routers.languagetool-rtr.entrypoints=https"
       - "traefik.http.routers.languagetool-rtr.rule=Host(`languagetool.${DOMAIN}`)"
       - "traefik.http.routers.languagetool-rtr.tls=true"
-      - "traefik.http.routers.languagetool-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.languagetool-rtr.tls.certresolver=cloudflare"
       - "traefik.http.routers.languagetool-rtr.middlewares=chain-authelia@file"
       - "traefik.http.routers.languagetool-rtr.service=languagetool-svc"
       - "traefik.http.services.languagetool-svc.loadbalancer.server.port=8010"

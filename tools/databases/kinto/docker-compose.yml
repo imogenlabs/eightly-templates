@@ -26,7 +26,7 @@ services:
       - "traefik.http.routers.kinto-rtr.entrypoints=https"
       - "traefik.http.routers.kinto-rtr.rule=Host(`kinto.${DOMAIN}`)"
       - "traefik.http.routers.kinto-rtr.tls=true"
-      - "traefik.http.routers.kinto-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.kinto-rtr.tls.certresolver=cloudflare"
       - "traefik.http.routers.kinto-rtr.middlewares=chain-authelia@file"
       - "traefik.http.routers.kinto-rtr.service=kinto-svc"
       - "traefik.http.services.kinto-svc.loadbalancer.server.port=8888"

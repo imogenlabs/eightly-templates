@@ -27,7 +27,7 @@ services:
       - "traefik.http.routers.enpass-rtr.entrypoints=https"
       - "traefik.http.routers.enpass-rtr.rule=Host(`enpass.${DOMAIN}`)"
       - "traefik.http.routers.enpass-rtr.tls=true"
-      - "traefik.http.routers.enpass-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.enpass-rtr.tls.certresolver=cloudflare"
       - "traefik.http.routers.enpass-rtr.middlewares=chain-authelia@file"
       - "traefik.http.routers.enpass-rtr.service=enpass-svc"
       - "traefik.http.services.enpass-svc.loadbalancer.server.port=8080"

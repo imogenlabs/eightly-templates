@@ -26,7 +26,7 @@ services:
       - "traefik.http.routers.rabbitmq-rtr.entrypoints=https"
       - "traefik.http.routers.rabbitmq-rtr.rule=Host(`rabbitmq.${DOMAIN}`)"
       - "traefik.http.routers.rabbitmq-rtr.tls=true"
-      - "traefik.http.routers.rabbitmq-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.rabbitmq-rtr.tls.certresolver=cloudflare"
       - "traefik.http.routers.rabbitmq-rtr.middlewares=chain-authelia@file"
       - "traefik.http.routers.rabbitmq-rtr.service=rabbitmq-svc"
       - "traefik.http.services.rabbitmq-svc.loadbalancer.server.port=15672"

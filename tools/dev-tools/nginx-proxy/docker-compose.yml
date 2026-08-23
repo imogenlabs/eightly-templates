@@ -26,7 +26,7 @@ services:
       - "traefik.http.routers.nginx-proxy-rtr.entrypoints=https"
       - "traefik.http.routers.nginx-proxy-rtr.rule=Host(`nginx-proxy.${DOMAIN}`)"
       - "traefik.http.routers.nginx-proxy-rtr.tls=true"
-      - "traefik.http.routers.nginx-proxy-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.nginx-proxy-rtr.tls.certresolver=cloudflare"
       - "traefik.http.routers.nginx-proxy-rtr.middlewares=chain-authelia@file"
       - "traefik.http.routers.nginx-proxy-rtr.service=nginx-proxy-svc"
       - "traefik.http.services.nginx-proxy-svc.loadbalancer.server.port=80"

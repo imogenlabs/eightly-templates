@@ -32,7 +32,7 @@ services:
       - "traefik.http.routers.munkireport-rtr.entrypoints=https"
       - "traefik.http.routers.munkireport-rtr.rule=Host(`munkireport.${DOMAIN}`)"
       - "traefik.http.routers.munkireport-rtr.tls=true"
-      - "traefik.http.routers.munkireport-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.munkireport-rtr.tls.certresolver=cloudflare"
       - "traefik.http.routers.munkireport-rtr.middlewares=chain-authelia@file"
       - "traefik.http.routers.munkireport-rtr.service=munkireport-svc"
       - "traefik.http.services.munkireport-svc.loadbalancer.server.port=80"

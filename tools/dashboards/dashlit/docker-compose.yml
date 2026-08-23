@@ -26,7 +26,7 @@ services:
       - "traefik.http.routers.dashlit-rtr.entrypoints=https"
       - "traefik.http.routers.dashlit-rtr.rule=Host(`dashlit.${DOMAIN}`)"
       - "traefik.http.routers.dashlit-rtr.tls=true"
-      - "traefik.http.routers.dashlit-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.dashlit-rtr.tls.certresolver=cloudflare"
       - "traefik.http.routers.dashlit-rtr.middlewares=chain-authelia@file"
       - "traefik.http.routers.dashlit-rtr.service=dashlit-svc"
       - "traefik.http.services.dashlit-svc.loadbalancer.server.port=3000"

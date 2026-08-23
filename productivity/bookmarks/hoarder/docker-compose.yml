@@ -28,7 +28,7 @@ services:
       - "traefik.http.routers.hoarder-rtr.entrypoints=https"
       - "traefik.http.routers.hoarder-rtr.rule=Host(`hoarder.${DOMAIN}`)"
       - "traefik.http.routers.hoarder-rtr.tls=true"
-      - "traefik.http.routers.hoarder-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.hoarder-rtr.tls.certresolver=cloudflare"
       - "traefik.http.routers.hoarder-rtr.middlewares=chain-authelia@file"
       - "traefik.http.routers.hoarder-rtr.service=hoarder-svc"
       - "traefik.http.services.hoarder-svc.loadbalancer.server.port=3000"

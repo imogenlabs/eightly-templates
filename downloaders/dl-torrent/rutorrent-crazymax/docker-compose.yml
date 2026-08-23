@@ -17,7 +17,7 @@ services:
     networks:
       - proxy
     volumes:
-      - /opt/downloads:/downloads:rw
+      - unionfs_torrents:/downloads
       - /opt/appdata/rutorrent-crazymax:/data:rw
       - /opt/appdata/rutorrent-crazymax/passwd:/passwd:rw
     labels:
@@ -26,7 +26,7 @@ services:
       - "traefik.http.routers.rutorrent-crazymax-rtr.entrypoints=https"
       - "traefik.http.routers.rutorrent-crazymax-rtr.rule=Host(`rutorrent-crazymax.${DOMAIN}`)"
       - "traefik.http.routers.rutorrent-crazymax-rtr.tls=true"
-      - "traefik.http.routers.rutorrent-crazymax-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.rutorrent-crazymax-rtr.tls.certresolver=cloudflare"
       - "traefik.http.routers.rutorrent-crazymax-rtr.middlewares=chain-authelia@file"
       - "traefik.http.routers.rutorrent-crazymax-rtr.service=rutorrent-crazymax-svc"
       - "traefik.http.services.rutorrent-crazymax-svc.loadbalancer.server.port=6881"
@@ -34,3 +34,10 @@ networks:
   proxy:
     driver: bridge
     external: true
+volumes:
+  unionfs_torrents:
+    driver: local
+    driver_opts:
+      type: none
+      o: bind
+      device: ${POOL_ROOT:-/mnt}/data/torrents

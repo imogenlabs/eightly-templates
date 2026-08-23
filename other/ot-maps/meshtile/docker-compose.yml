@@ -27,7 +27,7 @@ services:
       - "traefik.http.routers.meshtile-rtr.entrypoints=https"
       - "traefik.http.routers.meshtile-rtr.rule=Host(`meshtile.${DOMAIN}`)"
       - "traefik.http.routers.meshtile-rtr.tls=true"
-      - "traefik.http.routers.meshtile-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.meshtile-rtr.tls.certresolver=cloudflare"
       - "traefik.http.routers.meshtile-rtr.middlewares=chain-authelia@file"
       - "traefik.http.routers.meshtile-rtr.service=meshtile-svc"
       - "traefik.http.services.meshtile-svc.loadbalancer.server.port=8080"

@@ -31,7 +31,7 @@ services:
       - "traefik.http.routers.scanservjs-rtr.entrypoints=https"
       - "traefik.http.routers.scanservjs-rtr.rule=Host(`scanservjs.${DOMAIN}`)"
       - "traefik.http.routers.scanservjs-rtr.tls=true"
-      - "traefik.http.routers.scanservjs-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.scanservjs-rtr.tls.certresolver=cloudflare"
       - "traefik.http.routers.scanservjs-rtr.middlewares=chain-authelia@file"
       - "traefik.http.routers.scanservjs-rtr.service=scanservjs-svc"
       - "traefik.http.services.scanservjs-svc.loadbalancer.server.port=8080"

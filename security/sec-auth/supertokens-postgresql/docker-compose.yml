@@ -26,7 +26,7 @@ services:
       - "traefik.http.routers.supertokens-postgresql-rtr.entrypoints=https"
       - "traefik.http.routers.supertokens-postgresql-rtr.rule=Host(`supertokens-postgresql.${DOMAIN}`)"
       - "traefik.http.routers.supertokens-postgresql-rtr.tls=true"
-      - "traefik.http.routers.supertokens-postgresql-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.supertokens-postgresql-rtr.tls.certresolver=cloudflare"
       - "traefik.http.routers.supertokens-postgresql-rtr.middlewares=chain-authelia@file"
       - "traefik.http.routers.supertokens-postgresql-rtr.service=supertokens-postgresql-svc"
       - "traefik.http.services.supertokens-postgresql-svc.loadbalancer.server.port=3567"

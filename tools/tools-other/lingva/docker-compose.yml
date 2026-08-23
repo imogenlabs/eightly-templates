@@ -26,7 +26,7 @@ services:
       - "traefik.http.routers.lingva-rtr.entrypoints=https"
       - "traefik.http.routers.lingva-rtr.rule=Host(`lingva.${DOMAIN}`)"
       - "traefik.http.routers.lingva-rtr.tls=true"
-      - "traefik.http.routers.lingva-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.lingva-rtr.tls.certresolver=cloudflare"
       - "traefik.http.routers.lingva-rtr.middlewares=chain-authelia@file"
       - "traefik.http.routers.lingva-rtr.service=lingva-svc"
       - "traefik.http.services.lingva-svc.loadbalancer.server.port=3000"

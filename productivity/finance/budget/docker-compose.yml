@@ -47,7 +47,7 @@ services:
       - "traefik.http.routers.budget-rtr.entrypoints=https"
       - "traefik.http.routers.budget-rtr.rule=Host(`budget.${DOMAIN}`)"
       - "traefik.http.routers.budget-rtr.tls=true"
-      - "traefik.http.routers.budget-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.budget-rtr.tls.certresolver=cloudflare"
       - "traefik.http.routers.budget-rtr.middlewares=chain-authelia@file"
       - "traefik.http.routers.budget-rtr.service=budget-svc"
       - "traefik.http.services.budget-svc.loadbalancer.server.port=80"

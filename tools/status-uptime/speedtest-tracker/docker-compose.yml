@@ -28,7 +28,7 @@ services:
       - "traefik.http.routers.speedtest-tracker-rtr.entrypoints=https"
       - "traefik.http.routers.speedtest-tracker-rtr.rule=Host(`speedtest-tracker.${DOMAIN}`)"
       - "traefik.http.routers.speedtest-tracker-rtr.tls=true"
-      - "traefik.http.routers.speedtest-tracker-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.speedtest-tracker-rtr.tls.certresolver=cloudflare"
       - "traefik.http.routers.speedtest-tracker-rtr.middlewares=chain-authelia@file"
       - "traefik.http.routers.speedtest-tracker-rtr.service=speedtest-tracker-svc"
       - "traefik.http.services.speedtest-tracker-svc.loadbalancer.server.port=80"

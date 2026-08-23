@@ -31,7 +31,7 @@ services:
       - "traefik.http.routers.wgdashboard-rtr.entrypoints=https"
       - "traefik.http.routers.wgdashboard-rtr.rule=Host(`wgdashboard.${DOMAIN}`)"
       - "traefik.http.routers.wgdashboard-rtr.tls=true"
-      - "traefik.http.routers.wgdashboard-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.wgdashboard-rtr.tls.certresolver=cloudflare"
       - "traefik.http.routers.wgdashboard-rtr.middlewares=chain-authelia@file"
       - "traefik.http.routers.wgdashboard-rtr.service=wgdashboard-svc"
       - "traefik.http.services.wgdashboard-svc.loadbalancer.server.port=10086"

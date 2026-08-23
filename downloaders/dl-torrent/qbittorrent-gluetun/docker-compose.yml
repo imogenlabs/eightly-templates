@@ -43,7 +43,7 @@ services:
       - "${SECURITYOPS}:${SECURITYOPSSET}"
     volumes:
       - "${APPFOLDER}/qbittorrent:/config:rw"
-      - "unionfs:/mnt"
+      - "unionfs_data:/data"
     labels:
       - "traefik.enable=true"
       - "traefik.docker.network=proxy"
@@ -51,7 +51,7 @@ services:
       - "traefik.http.routers.qbittorrent-rtr.entrypoints=https"
       - "traefik.http.routers.qbittorrent-rtr.rule=Host(`qbittorrent.${DOMAIN}`)"
       - "traefik.http.routers.qbittorrent-rtr.tls=true"
-      - "traefik.http.routers.qbittorrent-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.qbittorrent-rtr.tls.certresolver=cloudflare"
       - "traefik.http.routers.qbittorrent-rtr.middlewares=chain-authelia@file"
       - "traefik.http.routers.qbittorrent-rtr.service=qbittorrent-svc"
       - "traefik.http.services.qbittorrent-svc.loadbalancer.server.port=8080"
@@ -60,9 +60,9 @@ networks:
     driver: bridge
     external: true
 volumes:
-  unionfs:
+  unionfs_data:
     driver: local
     driver_opts:
       type: none
       o: bind
-      device: ${POOL_ROOT:-/mnt}
+      device: ${POOL_ROOT:-/mnt}/data

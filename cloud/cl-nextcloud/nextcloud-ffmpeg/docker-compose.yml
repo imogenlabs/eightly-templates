@@ -28,7 +28,7 @@ services:
       - "traefik.http.routers.nextcloud-ffmpeg-rtr.entrypoints=https"
       - "traefik.http.routers.nextcloud-ffmpeg-rtr.rule=Host(`nextcloud-ffmpeg.${DOMAIN}`)"
       - "traefik.http.routers.nextcloud-ffmpeg-rtr.tls=true"
-      - "traefik.http.routers.nextcloud-ffmpeg-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.nextcloud-ffmpeg-rtr.tls.certresolver=cloudflare"
       - "traefik.http.routers.nextcloud-ffmpeg-rtr.middlewares=chain-authelia@file"
       - "traefik.http.routers.nextcloud-ffmpeg-rtr.service=nextcloud-ffmpeg-svc"
       - "traefik.http.services.nextcloud-ffmpeg-svc.loadbalancer.server.port=80"

@@ -39,7 +39,7 @@ services:
       - proxy
     volumes:
       - /opt/appdata/delugevpn:/config:rw
-      - /opt/appdata/binhex-delugevpn/data:/data:rw
+      - unionfs_data:/data
     privileged: true
     healthcheck:
       test: ["CMD-SHELL", "curl -f http://localhost:8112/ || exit 1"]
@@ -53,7 +53,7 @@ services:
       - "traefik.http.routers.binhex-delugevpn-rtr.entrypoints=https"
       - "traefik.http.routers.binhex-delugevpn-rtr.rule=Host(`binhex-delugevpn.${DOMAIN}`)"
       - "traefik.http.routers.binhex-delugevpn-rtr.tls=true"
-      - "traefik.http.routers.binhex-delugevpn-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.binhex-delugevpn-rtr.tls.certresolver=cloudflare"
       - "traefik.http.routers.binhex-delugevpn-rtr.middlewares=chain-authelia@file"
       - "traefik.http.routers.binhex-delugevpn-rtr.service=binhex-delugevpn-svc"
       - "traefik.http.services.binhex-delugevpn-svc.loadbalancer.server.port=8112"
@@ -61,3 +61,10 @@ networks:
   proxy:
     driver: bridge
     external: true
+volumes:
+  unionfs_data:
+    driver: local
+    driver_opts:
+      type: none
+      o: bind
+      device: ${POOL_ROOT:-/mnt}/data

@@ -26,7 +26,7 @@ services:
       - "traefik.http.routers.emby-sync-rtr.entrypoints=https"
       - "traefik.http.routers.emby-sync-rtr.rule=Host(`emby-sync.${DOMAIN}`)"
       - "traefik.http.routers.emby-sync-rtr.tls=true"
-      - "traefik.http.routers.emby-sync-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.emby-sync-rtr.tls.certresolver=cloudflare"
       - "traefik.http.routers.emby-sync-rtr.middlewares=chain-authelia@file"
       - "traefik.http.routers.emby-sync-rtr.service=emby-sync-svc"
       - "traefik.http.services.emby-sync-svc.loadbalancer.server.port=5000"

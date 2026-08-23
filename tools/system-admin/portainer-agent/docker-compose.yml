@@ -28,7 +28,7 @@ services:
       - "traefik.http.routers.portainer-agent-rtr.entrypoints=https"
       - "traefik.http.routers.portainer-agent-rtr.rule=Host(`portainer-agent.${DOMAIN}`)"
       - "traefik.http.routers.portainer-agent-rtr.tls=true"
-      - "traefik.http.routers.portainer-agent-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.portainer-agent-rtr.tls.certresolver=cloudflare"
       - "traefik.http.routers.portainer-agent-rtr.middlewares=chain-authelia@file"
       - "traefik.http.routers.portainer-agent-rtr.service=portainer-agent-svc"
       - "traefik.http.services.portainer-agent-svc.loadbalancer.server.port=9001"

@@ -41,7 +41,7 @@ services:
       - "traefik.http.routers.phpbb-rtr.entrypoints=https"
       - "traefik.http.routers.phpbb-rtr.rule=Host(`phpbb.${DOMAIN}`)"
       - "traefik.http.routers.phpbb-rtr.tls=true"
-      - "traefik.http.routers.phpbb-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.phpbb-rtr.tls.certresolver=cloudflare"
       - "traefik.http.routers.phpbb-rtr.middlewares=chain-authelia@file"
       - "traefik.http.routers.phpbb-rtr.service=phpbb-svc"
       - "traefik.http.services.phpbb-svc.loadbalancer.server.port=8080"

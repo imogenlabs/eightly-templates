@@ -26,7 +26,7 @@ services:
       - "traefik.http.routers.nanote-rtr.entrypoints=https"
       - "traefik.http.routers.nanote-rtr.rule=Host(`nanote.${DOMAIN}`)"
       - "traefik.http.routers.nanote-rtr.tls=true"
-      - "traefik.http.routers.nanote-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.nanote-rtr.tls.certresolver=cloudflare"
       - "traefik.http.routers.nanote-rtr.middlewares=chain-authelia@file"
       - "traefik.http.routers.nanote-rtr.service=nanote-svc"
       - "traefik.http.services.nanote-svc.loadbalancer.server.port=3000"

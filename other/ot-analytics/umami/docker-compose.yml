@@ -27,7 +27,7 @@ services:
       - "traefik.http.routers.umami-rtr.entrypoints=https"
       - "traefik.http.routers.umami-rtr.rule=Host(`umami.${DOMAIN}`)"
       - "traefik.http.routers.umami-rtr.tls=true"
-      - "traefik.http.routers.umami-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.umami-rtr.tls.certresolver=cloudflare"
       - "traefik.http.routers.umami-rtr.middlewares=chain-authelia@file"
       - "traefik.http.routers.umami-rtr.service=umami-svc"
       - "traefik.http.services.umami-svc.loadbalancer.server.port=3000"

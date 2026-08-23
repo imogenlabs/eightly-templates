@@ -42,7 +42,7 @@ services:
       - "traefik.http.routers.kutt-rtr.entrypoints=https"
       - "traefik.http.routers.kutt-rtr.rule=Host(`kutt.${DOMAIN}`)"
       - "traefik.http.routers.kutt-rtr.tls=true"
-      - "traefik.http.routers.kutt-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.kutt-rtr.tls.certresolver=cloudflare"
       - "traefik.http.routers.kutt-rtr.middlewares=chain-authelia@file"
       - "traefik.http.routers.kutt-rtr.service=kutt-svc"
       - "traefik.http.services.kutt-svc.loadbalancer.server.port=3000"

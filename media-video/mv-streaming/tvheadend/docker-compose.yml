@@ -30,7 +30,7 @@ services:
       - "traefik.http.routers.tvheadend-rtr.entrypoints=https"
       - "traefik.http.routers.tvheadend-rtr.rule=Host(`tvheadend.${DOMAIN}`)"
       - "traefik.http.routers.tvheadend-rtr.tls=true"
-      - "traefik.http.routers.tvheadend-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.tvheadend-rtr.tls.certresolver=cloudflare"
       - "traefik.http.routers.tvheadend-rtr.middlewares=chain-authelia@file"
       - "traefik.http.routers.tvheadend-rtr.service=tvheadend-svc"
       - "traefik.http.services.tvheadend-svc.loadbalancer.server.port=9981"

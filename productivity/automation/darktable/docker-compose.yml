@@ -29,7 +29,7 @@ services:
       - "traefik.http.routers.darktable-rtr.entrypoints=https"
       - "traefik.http.routers.darktable-rtr.rule=Host(`darktable.${DOMAIN}`)"
       - "traefik.http.routers.darktable-rtr.tls=true"
-      - "traefik.http.routers.darktable-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.darktable-rtr.tls.certresolver=cloudflare"
       - "traefik.http.routers.darktable-rtr.middlewares=chain-authelia@file"
       - "traefik.http.routers.darktable-rtr.service=darktable-svc"
       - "traefik.http.services.darktable-svc.loadbalancer.server.port=3000"

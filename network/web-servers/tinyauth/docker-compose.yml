@@ -29,7 +29,7 @@ services:
       - "traefik.http.routers.tinyauth-rtr.entrypoints=https"
       - "traefik.http.routers.tinyauth-rtr.rule=Host(`tinyauth.${DOMAIN}`)"
       - "traefik.http.routers.tinyauth-rtr.tls=true"
-      - "traefik.http.routers.tinyauth-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.tinyauth-rtr.tls.certresolver=cloudflare"
       - "traefik.http.routers.tinyauth-rtr.middlewares=chain-authelia@file"
       - "traefik.http.routers.tinyauth-rtr.service=tinyauth-svc"
       - "traefik.http.services.tinyauth-svc.loadbalancer.server.port=3000"

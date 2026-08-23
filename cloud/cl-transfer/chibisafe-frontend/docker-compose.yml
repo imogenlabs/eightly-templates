@@ -26,7 +26,7 @@ services:
       - "traefik.http.routers.chibisafe-frontend-rtr.entrypoints=https"
       - "traefik.http.routers.chibisafe-frontend-rtr.rule=Host(`chibisafe-frontend.${DOMAIN}`)"
       - "traefik.http.routers.chibisafe-frontend-rtr.tls=true"
-      - "traefik.http.routers.chibisafe-frontend-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.chibisafe-frontend-rtr.tls.certresolver=cloudflare"
       - "traefik.http.routers.chibisafe-frontend-rtr.middlewares=chain-authelia@file"
       - "traefik.http.routers.chibisafe-frontend-rtr.service=chibisafe-frontend-svc"
       - "traefik.http.services.chibisafe-frontend-svc.loadbalancer.server.port=8001"

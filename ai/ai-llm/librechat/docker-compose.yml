@@ -35,7 +35,7 @@ services:
       - "traefik.http.routers.librechat-rtr.entrypoints=https"
       - "traefik.http.routers.librechat-rtr.rule=Host(`librechat.${DOMAIN}`)"
       - "traefik.http.routers.librechat-rtr.tls=true"
-      - "traefik.http.routers.librechat-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.librechat-rtr.tls.certresolver=cloudflare"
       - "traefik.http.routers.librechat-rtr.middlewares=chain-authelia@file"
       - "traefik.http.routers.librechat-rtr.service=librechat-svc"
       - "traefik.http.services.librechat-svc.loadbalancer.server.port=3080"

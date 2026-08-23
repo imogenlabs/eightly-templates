@@ -27,7 +27,7 @@ services:
       - "traefik.http.routers.fritzbox-exporter-rtr.entrypoints=https"
       - "traefik.http.routers.fritzbox-exporter-rtr.rule=Host(`fritzbox-exporter.${DOMAIN}`)"
       - "traefik.http.routers.fritzbox-exporter-rtr.tls=true"
-      - "traefik.http.routers.fritzbox-exporter-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.fritzbox-exporter-rtr.tls.certresolver=cloudflare"
       - "traefik.http.routers.fritzbox-exporter-rtr.middlewares=chain-authelia@file"
       - "traefik.http.routers.fritzbox-exporter-rtr.service=fritzbox-exporter-svc"
       - "traefik.http.services.fritzbox-exporter-svc.loadbalancer.server.port=9787"

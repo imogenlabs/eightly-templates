@@ -30,7 +30,7 @@ services:
       - "traefik.http.routers.mediamanager-rtr.entrypoints=https"
       - "traefik.http.routers.mediamanager-rtr.rule=Host(`mediamanager.${DOMAIN}`)"
       - "traefik.http.routers.mediamanager-rtr.tls=true"
-      - "traefik.http.routers.mediamanager-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.mediamanager-rtr.tls.certresolver=cloudflare"
       - "traefik.http.routers.mediamanager-rtr.middlewares=chain-authelia@file"
       - "traefik.http.routers.mediamanager-rtr.service=mediamanager-svc"
       - "traefik.http.services.mediamanager-svc.loadbalancer.server.port=8000"

@@ -15,7 +15,7 @@ services:
     networks:
       - proxy
     volumes:
-      - /opt/appdata/amarr/data/downloads/amule/complete/:/data/downloads/amule/complete/:rw
+      - unionfs_data:/data
       - /opt/appdata/amarr/config:/config:rw
     healthcheck:
       test: ["CMD-SHELL", "wget --no-verbose --tries=1 --spider http://localhost:8080/ || exit 1"]
@@ -29,7 +29,7 @@ services:
       - "traefik.http.routers.amarr-rtr.entrypoints=https"
       - "traefik.http.routers.amarr-rtr.rule=Host(`amarr.${DOMAIN}`)"
       - "traefik.http.routers.amarr-rtr.tls=true"
-      - "traefik.http.routers.amarr-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.amarr-rtr.tls.certresolver=cloudflare"
       - "traefik.http.routers.amarr-rtr.middlewares=chain-authelia@file"
       - "traefik.http.routers.amarr-rtr.service=amarr-svc"
       - "traefik.http.services.amarr-svc.loadbalancer.server.port=8080"
@@ -37,3 +37,10 @@ networks:
   proxy:
     driver: bridge
     external: true
+volumes:
+  unionfs_data:
+    driver: local
+    driver_opts:
+      type: none
+      o: bind
+      device: ${POOL_ROOT:-/mnt}/data

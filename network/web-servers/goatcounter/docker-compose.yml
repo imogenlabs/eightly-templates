@@ -27,7 +27,7 @@ services:
       - "traefik.http.routers.goatcounter-rtr.entrypoints=https"
       - "traefik.http.routers.goatcounter-rtr.rule=Host(`goatcounter.${DOMAIN}`)"
       - "traefik.http.routers.goatcounter-rtr.tls=true"
-      - "traefik.http.routers.goatcounter-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.goatcounter-rtr.tls.certresolver=cloudflare"
       - "traefik.http.routers.goatcounter-rtr.middlewares=chain-authelia@file"
       - "traefik.http.routers.goatcounter-rtr.service=goatcounter-svc"
       - "traefik.http.services.goatcounter-svc.loadbalancer.server.port=80"

@@ -18,8 +18,7 @@ services:
       - proxy
     volumes:
       - /opt/appdata/sonarr:/config:rw
-      - /opt/data:/media:rw
-      - /opt/appdata/binhex-sonarr/data:/data:rw
+      - unionfs_data:/data
     healthcheck:
       test: ["CMD-SHELL", "curl -f http://localhost:8989/ping || exit 1"]
       interval: 30s
@@ -32,7 +31,7 @@ services:
       - "traefik.http.routers.binhex-sonarr-rtr.entrypoints=https"
       - "traefik.http.routers.binhex-sonarr-rtr.rule=Host(`binhex-sonarr.${DOMAIN}`)"
       - "traefik.http.routers.binhex-sonarr-rtr.tls=true"
-      - "traefik.http.routers.binhex-sonarr-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.binhex-sonarr-rtr.tls.certresolver=cloudflare"
       - "traefik.http.routers.binhex-sonarr-rtr.middlewares=chain-authelia@file"
       - "traefik.http.routers.binhex-sonarr-rtr.service=binhex-sonarr-svc"
       - "traefik.http.services.binhex-sonarr-svc.loadbalancer.server.port=8989"
@@ -40,3 +39,10 @@ networks:
   proxy:
     driver: bridge
     external: true
+volumes:
+  unionfs_data:
+    driver: local
+    driver_opts:
+      type: none
+      o: bind
+      device: ${POOL_ROOT:-/mnt}/data

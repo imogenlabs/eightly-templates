@@ -28,7 +28,7 @@ services:
       - "traefik.http.routers.tendacontroller-rtr.entrypoints=https"
       - "traefik.http.routers.tendacontroller-rtr.rule=Host(`tendacontroller.${DOMAIN}`)"
       - "traefik.http.routers.tendacontroller-rtr.tls=true"
-      - "traefik.http.routers.tendacontroller-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.tendacontroller-rtr.tls.certresolver=cloudflare"
       - "traefik.http.routers.tendacontroller-rtr.middlewares=chain-authelia@file"
       - "traefik.http.routers.tendacontroller-rtr.service=tendacontroller-svc"
       - "traefik.http.services.tendacontroller-svc.loadbalancer.server.port=80"

@@ -29,7 +29,7 @@ services:
       - "traefik.http.routers.ontime-rtr.entrypoints=https"
       - "traefik.http.routers.ontime-rtr.rule=Host(`ontime.${DOMAIN}`)"
       - "traefik.http.routers.ontime-rtr.tls=true"
-      - "traefik.http.routers.ontime-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.ontime-rtr.tls.certresolver=cloudflare"
       - "traefik.http.routers.ontime-rtr.middlewares=chain-authelia@file"
       - "traefik.http.routers.ontime-rtr.service=ontime-svc"
       - "traefik.http.services.ontime-svc.loadbalancer.server.port=4001"

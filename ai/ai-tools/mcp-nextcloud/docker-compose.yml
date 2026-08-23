@@ -27,7 +27,7 @@ services:
       - "traefik.http.routers.mcp-nextcloud-rtr.entrypoints=https"
       - "traefik.http.routers.mcp-nextcloud-rtr.rule=Host(`mcp-nextcloud.${DOMAIN}`)"
       - "traefik.http.routers.mcp-nextcloud-rtr.tls=true"
-      - "traefik.http.routers.mcp-nextcloud-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.mcp-nextcloud-rtr.tls.certresolver=cloudflare"
       - "traefik.http.routers.mcp-nextcloud-rtr.middlewares=chain-authelia@file"
       - "traefik.http.routers.mcp-nextcloud-rtr.service=mcp-nextcloud-svc"
       - "traefik.http.services.mcp-nextcloud-svc.loadbalancer.server.port=8000"

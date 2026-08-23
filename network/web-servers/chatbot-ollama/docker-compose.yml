@@ -25,7 +25,7 @@ services:
       - "traefik.http.routers.chatbot-ollama-rtr.entrypoints=https"
       - "traefik.http.routers.chatbot-ollama-rtr.rule=Host(`chatbot-ollama.${DOMAIN}`)"
       - "traefik.http.routers.chatbot-ollama-rtr.tls=true"
-      - "traefik.http.routers.chatbot-ollama-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.chatbot-ollama-rtr.tls.certresolver=cloudflare"
       - "traefik.http.routers.chatbot-ollama-rtr.middlewares=chain-authelia@file"
       - "traefik.http.routers.chatbot-ollama-rtr.service=chatbot-ollama-svc"
       - "traefik.http.services.chatbot-ollama-svc.loadbalancer.server.port=3000"

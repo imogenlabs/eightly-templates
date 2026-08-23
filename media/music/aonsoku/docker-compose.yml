@@ -30,7 +30,7 @@ services:
       - "traefik.http.routers.aonsoku-rtr.entrypoints=https"
       - "traefik.http.routers.aonsoku-rtr.rule=Host(`aonsoku.${DOMAIN}`)"
       - "traefik.http.routers.aonsoku-rtr.tls=true"
-      - "traefik.http.routers.aonsoku-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.aonsoku-rtr.tls.certresolver=cloudflare"
       - "traefik.http.routers.aonsoku-rtr.middlewares=chain-authelia@file"
       - "traefik.http.routers.aonsoku-rtr.service=aonsoku-svc"
       - "traefik.http.services.aonsoku-svc.loadbalancer.server.port=8080"

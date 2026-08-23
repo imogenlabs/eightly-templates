@@ -25,7 +25,7 @@ services:
       - "traefik.http.routers.unmanic-rtr.entrypoints=https"
       - "traefik.http.routers.unmanic-rtr.rule=Host(`unmanic.${DOMAIN}`)"
       - "traefik.http.routers.unmanic-rtr.tls=true"
-      - "traefik.http.routers.unmanic-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.unmanic-rtr.tls.certresolver=cloudflare"
       - "traefik.http.routers.unmanic-rtr.middlewares=chain-authelia@file"
       - "traefik.http.routers.unmanic-rtr.service=unmanic-svc"
       - "traefik.http.services.unmanic-svc.loadbalancer.server.port=8888"

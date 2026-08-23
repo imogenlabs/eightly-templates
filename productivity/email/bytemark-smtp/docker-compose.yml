@@ -19,7 +19,7 @@ services:
       - "traefik.http.routers.bytemark-smtp-rtr.entrypoints=https"
       - "traefik.http.routers.bytemark-smtp-rtr.rule=Host(`bytemark-smtp.${DOMAIN}`)"
       - "traefik.http.routers.bytemark-smtp-rtr.tls=true"
-      - "traefik.http.routers.bytemark-smtp-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.bytemark-smtp-rtr.tls.certresolver=cloudflare"
       - "traefik.http.routers.bytemark-smtp-rtr.middlewares=chain-authelia@file"
       - "traefik.http.routers.bytemark-smtp-rtr.service=bytemark-smtp-svc"
       - "traefik.http.services.bytemark-smtp-svc.loadbalancer.server.port=25"

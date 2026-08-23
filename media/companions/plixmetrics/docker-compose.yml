@@ -27,7 +27,7 @@ services:
       - "traefik.http.routers.plixmetrics-rtr.entrypoints=https"
       - "traefik.http.routers.plixmetrics-rtr.rule=Host(`plixmetrics.${DOMAIN}`)"
       - "traefik.http.routers.plixmetrics-rtr.tls=true"
-      - "traefik.http.routers.plixmetrics-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.plixmetrics-rtr.tls.certresolver=cloudflare"
       - "traefik.http.routers.plixmetrics-rtr.middlewares=chain-authelia@file"
       - "traefik.http.routers.plixmetrics-rtr.service=plixmetrics-svc"
       - "traefik.http.services.plixmetrics-svc.loadbalancer.server.port=8282"

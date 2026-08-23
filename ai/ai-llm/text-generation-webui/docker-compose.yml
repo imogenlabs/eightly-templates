@@ -43,7 +43,7 @@ services:
       - "traefik.http.routers.text-generation-webui-rtr.entrypoints=https"
       - "traefik.http.routers.text-generation-webui-rtr.rule=Host(`text-generation-webui.${DOMAIN}`)"
       - "traefik.http.routers.text-generation-webui-rtr.tls=true"
-      - "traefik.http.routers.text-generation-webui-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.text-generation-webui-rtr.tls.certresolver=cloudflare"
       - "traefik.http.routers.text-generation-webui-rtr.middlewares=chain-authelia@file"
       - "traefik.http.routers.text-generation-webui-rtr.service=text-generation-webui-svc"
       - "traefik.http.services.text-generation-webui-svc.loadbalancer.server.port=7860"

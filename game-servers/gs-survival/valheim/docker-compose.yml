@@ -28,7 +28,7 @@ services:
       - "traefik.http.routers.valheim-rtr.entrypoints=https"
       - "traefik.http.routers.valheim-rtr.rule=Host(`valheim.${DOMAIN}`)"
       - "traefik.http.routers.valheim-rtr.tls=true"
-      - "traefik.http.routers.valheim-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.valheim-rtr.tls.certresolver=cloudflare"
       - "traefik.http.routers.valheim-rtr.middlewares=chain-authelia@file"
       - "traefik.http.routers.valheim-rtr.service=valheim-svc"
       - "traefik.http.services.valheim-svc.loadbalancer.server.port=2456"

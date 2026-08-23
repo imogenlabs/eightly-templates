@@ -26,7 +26,7 @@ services:
       - "traefik.http.routers.canine-rtr.entrypoints=https"
       - "traefik.http.routers.canine-rtr.rule=Host(`canine.${DOMAIN}`)"
       - "traefik.http.routers.canine-rtr.tls=true"
-      - "traefik.http.routers.canine-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.canine-rtr.tls.certresolver=cloudflare"
       - "traefik.http.routers.canine-rtr.middlewares=chain-authelia@file"
       - "traefik.http.routers.canine-rtr.service=canine-svc"
       - "traefik.http.services.canine-svc.loadbalancer.server.port=3000"

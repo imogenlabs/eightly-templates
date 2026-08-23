@@ -27,7 +27,7 @@ services:
       - "traefik.http.routers.couchtube-rtr.entrypoints=https"
       - "traefik.http.routers.couchtube-rtr.rule=Host(`couchtube.${DOMAIN}`)"
       - "traefik.http.routers.couchtube-rtr.tls=true"
-      - "traefik.http.routers.couchtube-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.couchtube-rtr.tls.certresolver=cloudflare"
       - "traefik.http.routers.couchtube-rtr.middlewares=chain-authelia@file"
       - "traefik.http.routers.couchtube-rtr.service=couchtube-svc"
       - "traefik.http.services.couchtube-svc.loadbalancer.server.port=8363"

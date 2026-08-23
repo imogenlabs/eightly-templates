@@ -29,7 +29,7 @@ services:
       - "traefik.http.routers.tabby-web-rtr.entrypoints=https"
       - "traefik.http.routers.tabby-web-rtr.rule=Host(`tabby-web.${DOMAIN}`)"
       - "traefik.http.routers.tabby-web-rtr.tls=true"
-      - "traefik.http.routers.tabby-web-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.tabby-web-rtr.tls.certresolver=cloudflare"
       - "traefik.http.routers.tabby-web-rtr.middlewares=chain-authelia@file"
       - "traefik.http.routers.tabby-web-rtr.service=tabby-web-svc"
       - "traefik.http.services.tabby-web-svc.loadbalancer.server.port=80"

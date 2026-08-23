@@ -35,7 +35,7 @@ services:
       - proxy
     volumes:
       - /opt/appdata/sabnzbdvpn:/config:rw
-      - /opt/appdata/binhex-sabnzbdvpn/data:/data:rw
+      - unionfs_data:/data
     privileged: true
     healthcheck:
       test: ["CMD-SHELL", "curl -f http://localhost:8080/api?mode=version || exit 1"]
@@ -49,7 +49,7 @@ services:
       - "traefik.http.routers.binhex-sabnzbdvpn-rtr.entrypoints=https"
       - "traefik.http.routers.binhex-sabnzbdvpn-rtr.rule=Host(`binhex-sabnzbdvpn.${DOMAIN}`)"
       - "traefik.http.routers.binhex-sabnzbdvpn-rtr.tls=true"
-      - "traefik.http.routers.binhex-sabnzbdvpn-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.binhex-sabnzbdvpn-rtr.tls.certresolver=cloudflare"
       - "traefik.http.routers.binhex-sabnzbdvpn-rtr.middlewares=chain-authelia@file"
       - "traefik.http.routers.binhex-sabnzbdvpn-rtr.service=binhex-sabnzbdvpn-svc"
       - "traefik.http.services.binhex-sabnzbdvpn-svc.loadbalancer.server.port=8080"
@@ -57,3 +57,10 @@ networks:
   proxy:
     driver: bridge
     external: true
+volumes:
+  unionfs_data:
+    driver: local
+    driver_opts:
+      type: none
+      o: bind
+      device: ${POOL_ROOT:-/mnt}/data

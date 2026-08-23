@@ -29,7 +29,7 @@ services:
       - "traefik.http.routers.flink-rtr.entrypoints=https"
       - "traefik.http.routers.flink-rtr.rule=Host(`flink.${DOMAIN}`)"
       - "traefik.http.routers.flink-rtr.tls=true"
-      - "traefik.http.routers.flink-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.flink-rtr.tls.certresolver=cloudflare"
       - "traefik.http.routers.flink-rtr.middlewares=chain-authelia@file"
       - "traefik.http.routers.flink-rtr.service=flink-svc"
       - "traefik.http.services.flink-svc.loadbalancer.server.port=8080"

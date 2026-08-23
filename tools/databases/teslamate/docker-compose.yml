@@ -26,7 +26,7 @@ services:
       - "traefik.http.routers.teslamate-rtr.entrypoints=https"
       - "traefik.http.routers.teslamate-rtr.rule=Host(`teslamate.${DOMAIN}`)"
       - "traefik.http.routers.teslamate-rtr.tls=true"
-      - "traefik.http.routers.teslamate-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.teslamate-rtr.tls.certresolver=cloudflare"
       - "traefik.http.routers.teslamate-rtr.middlewares=chain-authelia@file"
       - "traefik.http.routers.teslamate-rtr.service=teslamate-svc"
       - "traefik.http.services.teslamate-svc.loadbalancer.server.port=4000"

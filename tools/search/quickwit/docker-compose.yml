@@ -28,7 +28,7 @@ services:
       - "traefik.http.routers.quickwit-rtr.entrypoints=https"
       - "traefik.http.routers.quickwit-rtr.rule=Host(`quickwit.${DOMAIN}`)"
       - "traefik.http.routers.quickwit-rtr.tls=true"
-      - "traefik.http.routers.quickwit-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.quickwit-rtr.tls.certresolver=cloudflare"
       - "traefik.http.routers.quickwit-rtr.middlewares=chain-authelia@file"
       - "traefik.http.routers.quickwit-rtr.service=quickwit-svc"
       - "traefik.http.services.quickwit-svc.loadbalancer.server.port=4566"

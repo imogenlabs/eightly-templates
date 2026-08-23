@@ -27,7 +27,7 @@ services:
       - "traefik.http.routers.convos-rtr.entrypoints=https"
       - "traefik.http.routers.convos-rtr.rule=Host(`convos.${DOMAIN}`)"
       - "traefik.http.routers.convos-rtr.tls=true"
-      - "traefik.http.routers.convos-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.convos-rtr.tls.certresolver=cloudflare"
       - "traefik.http.routers.convos-rtr.middlewares=chain-authelia@file"
       - "traefik.http.routers.convos-rtr.service=convos-svc"
       - "traefik.http.services.convos-svc.loadbalancer.server.port=3000"

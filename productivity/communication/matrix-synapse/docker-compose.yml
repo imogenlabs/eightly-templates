@@ -31,7 +31,7 @@ services:
       - "traefik.http.routers.matrix-synapse-rtr.entrypoints=https"
       - "traefik.http.routers.matrix-synapse-rtr.rule=Host(`matrix-synapse.${DOMAIN}`)"
       - "traefik.http.routers.matrix-synapse-rtr.tls=true"
-      - "traefik.http.routers.matrix-synapse-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.matrix-synapse-rtr.tls.certresolver=cloudflare"
       - "traefik.http.routers.matrix-synapse-rtr.middlewares=chain-authelia@file"
       - "traefik.http.routers.matrix-synapse-rtr.service=matrix-synapse-svc"
       - "traefik.http.services.matrix-synapse-svc.loadbalancer.server.port=8008"

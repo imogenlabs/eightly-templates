@@ -26,7 +26,7 @@ services:
       - proxy
     volumes:
       - /opt/appdata/qbittorrent:/config:rw
-      - /opt/appdata/binhex-qbittorrent/data:/data:rw
+      - unionfs_data:/data
     privileged: true
     healthcheck:
       test: ["CMD-SHELL", "curl -f http://localhost:8080/ || exit 1"]
@@ -40,7 +40,7 @@ services:
       - "traefik.http.routers.binhex-qbittorrent-rtr.entrypoints=https"
       - "traefik.http.routers.binhex-qbittorrent-rtr.rule=Host(`binhex-qbittorrent.${DOMAIN}`)"
       - "traefik.http.routers.binhex-qbittorrent-rtr.tls=true"
-      - "traefik.http.routers.binhex-qbittorrent-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.binhex-qbittorrent-rtr.tls.certresolver=cloudflare"
       - "traefik.http.routers.binhex-qbittorrent-rtr.middlewares=chain-authelia@file"
       - "traefik.http.routers.binhex-qbittorrent-rtr.service=binhex-qbittorrent-svc"
       - "traefik.http.services.binhex-qbittorrent-svc.loadbalancer.server.port=8080"
@@ -48,3 +48,10 @@ networks:
   proxy:
     driver: bridge
     external: true
+volumes:
+  unionfs_data:
+    driver: local
+    driver_opts:
+      type: none
+      o: bind
+      device: ${POOL_ROOT:-/mnt}/data

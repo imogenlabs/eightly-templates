@@ -16,7 +16,7 @@ services:
       - "${SECURITYOPS}:${SECURITYOPSSET}"
     volumes:
       - "${APPFOLDER}/nzbhydra:/config:rw"
-      - "unionfs:/mnt"
+      - "unionfs_data:/data"
     labels:
       - "traefik.enable=true"
       - "traefik.docker.network=proxy"
@@ -24,7 +24,7 @@ services:
       - "traefik.http.routers.nzbhydra2-rtr.entrypoints=https"
       - "traefik.http.routers.nzbhydra2-rtr.rule=Host(`nzbhydra.${DOMAIN}`)"
       - "traefik.http.routers.nzbhydra2-rtr.tls=true"
-      - "traefik.http.routers.nzbhydra2-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.nzbhydra2-rtr.tls.certresolver=cloudflare"
       - "traefik.http.routers.nzbhydra2-rtr.middlewares=chain-authelia@file"
       - "traefik.http.routers.nzbhydra2-rtr.service=nzbhydra2-svc"
       - "traefik.http.services.nzbhydra2-svc.loadbalancer.server.port=5076"
@@ -33,9 +33,9 @@ networks:
     driver: bridge
     external: true
 volumes:
-  unionfs:
+  unionfs_data:
     driver: local
     driver_opts:
       type: none
       o: bind
-      device: ${POOL_ROOT:-/mnt}
+      device: ${POOL_ROOT:-/mnt}/data

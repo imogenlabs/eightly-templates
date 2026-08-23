@@ -25,7 +25,7 @@ services:
       - "traefik.http.routers.filemanagerui-rtr.entrypoints=https"
       - "traefik.http.routers.filemanagerui-rtr.rule=Host(`filemanagerui.${DOMAIN}`)"
       - "traefik.http.routers.filemanagerui-rtr.tls=true"
-      - "traefik.http.routers.filemanagerui-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.filemanagerui-rtr.tls.certresolver=cloudflare"
       - "traefik.http.routers.filemanagerui-rtr.middlewares=chain-authelia@file"
       - "traefik.http.routers.filemanagerui-rtr.service=filemanagerui-svc"
       - "traefik.http.services.filemanagerui-svc.loadbalancer.server.port=8764"

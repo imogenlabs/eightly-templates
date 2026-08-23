@@ -21,7 +21,7 @@ services:
       - "traefik.http.routers.promtail-syslog-rtr.entrypoints=https"
       - "traefik.http.routers.promtail-syslog-rtr.rule=Host(`promtail-syslog.${DOMAIN}`)"
       - "traefik.http.routers.promtail-syslog-rtr.tls=true"
-      - "traefik.http.routers.promtail-syslog-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.promtail-syslog-rtr.tls.certresolver=cloudflare"
       - "traefik.http.routers.promtail-syslog-rtr.middlewares=chain-authelia@file"
       - "traefik.http.routers.promtail-syslog-rtr.service=promtail-syslog-svc"
       - "traefik.http.services.promtail-syslog-svc.loadbalancer.server.port=514"

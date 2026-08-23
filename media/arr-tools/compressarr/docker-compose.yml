@@ -29,7 +29,7 @@ services:
       - "traefik.http.routers.compressarr-rtr.entrypoints=https"
       - "traefik.http.routers.compressarr-rtr.rule=Host(`compressarr.${DOMAIN}`)"
       - "traefik.http.routers.compressarr-rtr.tls=true"
-      - "traefik.http.routers.compressarr-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.compressarr-rtr.tls.certresolver=cloudflare"
       - "traefik.http.routers.compressarr-rtr.middlewares=chain-authelia@file"
       - "traefik.http.routers.compressarr-rtr.service=compressarr-svc"
       - "traefik.http.services.compressarr-svc.loadbalancer.server.port=80"

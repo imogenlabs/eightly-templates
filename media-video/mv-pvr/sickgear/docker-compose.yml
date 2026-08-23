@@ -16,8 +16,7 @@ services:
       - proxy
     volumes:
       - /opt/appdata/sickgear/config:/config:rw
-      - /opt/appdata/sickgear/tv:/tv:rw
-      - /opt/appdata/sickgear/downloads:/downloads:rw
+      - unionfs_data:/data
     healthcheck:
       test: ["CMD-SHELL", "wget --no-verbose --tries=1 --spider http://localhost:8081/ || exit 1"]
       interval: 30s
@@ -30,7 +29,7 @@ services:
       - "traefik.http.routers.sickgear-rtr.entrypoints=https"
       - "traefik.http.routers.sickgear-rtr.rule=Host(`sickgear.${DOMAIN}`)"
       - "traefik.http.routers.sickgear-rtr.tls=true"
-      - "traefik.http.routers.sickgear-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.sickgear-rtr.tls.certresolver=cloudflare"
       - "traefik.http.routers.sickgear-rtr.middlewares=chain-authelia@file"
       - "traefik.http.routers.sickgear-rtr.service=sickgear-svc"
       - "traefik.http.services.sickgear-svc.loadbalancer.server.port=8081"
@@ -38,3 +37,10 @@ networks:
   proxy:
     driver: bridge
     external: true
+volumes:
+  unionfs_data:
+    driver: local
+    driver_opts:
+      type: none
+      o: bind
+      device: ${POOL_ROOT:-/mnt}/data

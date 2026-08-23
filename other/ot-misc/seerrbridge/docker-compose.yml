@@ -22,7 +22,7 @@ services:
       - "traefik.http.routers.seerrbridge-rtr.entrypoints=https"
       - "traefik.http.routers.seerrbridge-rtr.rule=Host(`seerrbridge.${DOMAIN}`)"
       - "traefik.http.routers.seerrbridge-rtr.tls=true"
-      - "traefik.http.routers.seerrbridge-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.seerrbridge-rtr.tls.certresolver=cloudflare"
       - "traefik.http.routers.seerrbridge-rtr.middlewares=chain-authelia@file"
       - "traefik.http.routers.seerrbridge-rtr.service=seerrbridge-svc"
       - "traefik.http.services.seerrbridge-svc.loadbalancer.server.port=3306"

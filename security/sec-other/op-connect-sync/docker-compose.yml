@@ -28,7 +28,7 @@ services:
       - "traefik.http.routers.op-connect-sync-rtr.entrypoints=https"
       - "traefik.http.routers.op-connect-sync-rtr.rule=Host(`op-connect-sync.${DOMAIN}`)"
       - "traefik.http.routers.op-connect-sync-rtr.tls=true"
-      - "traefik.http.routers.op-connect-sync-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.op-connect-sync-rtr.tls.certresolver=cloudflare"
       - "traefik.http.routers.op-connect-sync-rtr.middlewares=chain-authelia@file"
       - "traefik.http.routers.op-connect-sync-rtr.service=op-connect-sync-svc"
       - "traefik.http.services.op-connect-sync-svc.loadbalancer.server.port=8080"

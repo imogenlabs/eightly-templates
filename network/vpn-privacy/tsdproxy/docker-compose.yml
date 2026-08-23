@@ -29,7 +29,7 @@ services:
       - "traefik.http.routers.tsdproxy-rtr.entrypoints=https"
       - "traefik.http.routers.tsdproxy-rtr.rule=Host(`tsdproxy.${DOMAIN}`)"
       - "traefik.http.routers.tsdproxy-rtr.tls=true"
-      - "traefik.http.routers.tsdproxy-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.tsdproxy-rtr.tls.certresolver=cloudflare"
       - "traefik.http.routers.tsdproxy-rtr.middlewares=chain-authelia@file"
       - "traefik.http.routers.tsdproxy-rtr.service=tsdproxy-svc"
       - "traefik.http.services.tsdproxy-svc.loadbalancer.server.port=8080"

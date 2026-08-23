@@ -31,7 +31,7 @@ services:
       - "traefik.http.routers.uglyfeed-rtr.entrypoints=https"
       - "traefik.http.routers.uglyfeed-rtr.rule=Host(`uglyfeed.${DOMAIN}`)"
       - "traefik.http.routers.uglyfeed-rtr.tls=true"
-      - "traefik.http.routers.uglyfeed-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.uglyfeed-rtr.tls.certresolver=cloudflare"
       - "traefik.http.routers.uglyfeed-rtr.middlewares=chain-authelia@file"
       - "traefik.http.routers.uglyfeed-rtr.service=uglyfeed-svc"
       - "traefik.http.services.uglyfeed-svc.loadbalancer.server.port=8501"

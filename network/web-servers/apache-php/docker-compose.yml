@@ -31,7 +31,7 @@ services:
       - "traefik.http.routers.apache-php-rtr.entrypoints=https"
       - "traefik.http.routers.apache-php-rtr.rule=Host(`apache-php.${DOMAIN}`)"
       - "traefik.http.routers.apache-php-rtr.tls=true"
-      - "traefik.http.routers.apache-php-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.apache-php-rtr.tls.certresolver=cloudflare"
       - "traefik.http.routers.apache-php-rtr.middlewares=chain-authelia@file"
       - "traefik.http.routers.apache-php-rtr.service=apache-php-svc"
       - "traefik.http.services.apache-php-svc.loadbalancer.server.port=80"

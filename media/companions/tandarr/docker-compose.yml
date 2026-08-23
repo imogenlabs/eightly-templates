@@ -27,7 +27,7 @@ services:
       - "traefik.http.routers.tandarr-rtr.entrypoints=https"
       - "traefik.http.routers.tandarr-rtr.rule=Host(`tandarr.${DOMAIN}`)"
       - "traefik.http.routers.tandarr-rtr.tls=true"
-      - "traefik.http.routers.tandarr-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.tandarr-rtr.tls.certresolver=cloudflare"
       - "traefik.http.routers.tandarr-rtr.middlewares=chain-authelia@file"
       - "traefik.http.routers.tandarr-rtr.service=tandarr-svc"
       - "traefik.http.services.tandarr-svc.loadbalancer.server.port=3000"

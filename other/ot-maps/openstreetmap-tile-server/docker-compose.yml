@@ -34,7 +34,7 @@ services:
       - "traefik.http.routers.openstreetmap-tile-server-rtr.entrypoints=https"
       - "traefik.http.routers.openstreetmap-tile-server-rtr.rule=Host(`openstreetmap-tile-server.${DOMAIN}`)"
       - "traefik.http.routers.openstreetmap-tile-server-rtr.tls=true"
-      - "traefik.http.routers.openstreetmap-tile-server-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.openstreetmap-tile-server-rtr.tls.certresolver=cloudflare"
       - "traefik.http.routers.openstreetmap-tile-server-rtr.middlewares=chain-authelia@file"
       - "traefik.http.routers.openstreetmap-tile-server-rtr.service=openstreetmap-tile-server-svc"
       - "traefik.http.services.openstreetmap-tile-server-svc.loadbalancer.server.port=80"

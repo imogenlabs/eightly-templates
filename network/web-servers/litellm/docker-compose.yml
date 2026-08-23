@@ -27,7 +27,7 @@ services:
       - "traefik.http.routers.litellm-rtr.entrypoints=https"
       - "traefik.http.routers.litellm-rtr.rule=Host(`litellm.${DOMAIN}`)"
       - "traefik.http.routers.litellm-rtr.tls=true"
-      - "traefik.http.routers.litellm-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.litellm-rtr.tls.certresolver=cloudflare"
       - "traefik.http.routers.litellm-rtr.middlewares=chain-authelia@file"
       - "traefik.http.routers.litellm-rtr.service=litellm-svc"
       - "traefik.http.services.litellm-svc.loadbalancer.server.port=4000"

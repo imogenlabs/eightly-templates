@@ -30,7 +30,7 @@ services:
       - "traefik.http.routers.sourcegraph-rtr.entrypoints=https"
       - "traefik.http.routers.sourcegraph-rtr.rule=Host(`sourcegraph.${DOMAIN}`)"
       - "traefik.http.routers.sourcegraph-rtr.tls=true"
-      - "traefik.http.routers.sourcegraph-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.sourcegraph-rtr.tls.certresolver=cloudflare"
       - "traefik.http.routers.sourcegraph-rtr.middlewares=chain-authelia@file"
       - "traefik.http.routers.sourcegraph-rtr.service=sourcegraph-svc"
       - "traefik.http.services.sourcegraph-svc.loadbalancer.server.port=7080"

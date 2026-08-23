@@ -31,7 +31,7 @@ services:
       - "traefik.http.routers.btdex-rtr.entrypoints=https"
       - "traefik.http.routers.btdex-rtr.rule=Host(`btdex.${DOMAIN}`)"
       - "traefik.http.routers.btdex-rtr.tls=true"
-      - "traefik.http.routers.btdex-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.btdex-rtr.tls.certresolver=cloudflare"
       - "traefik.http.routers.btdex-rtr.middlewares=chain-authelia@file"
       - "traefik.http.routers.btdex-rtr.service=btdex-svc"
       - "traefik.http.services.btdex-svc.loadbalancer.server.port=3000"

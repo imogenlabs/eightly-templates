@@ -30,7 +30,7 @@ services:
       - "traefik.http.routers.beets-rtr.entrypoints=https"
       - "traefik.http.routers.beets-rtr.rule=Host(`beets.${DOMAIN}`)"
       - "traefik.http.routers.beets-rtr.tls=true"
-      - "traefik.http.routers.beets-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.beets-rtr.tls.certresolver=cloudflare"
       - "traefik.http.routers.beets-rtr.middlewares=chain-authelia@file"
       - "traefik.http.routers.beets-rtr.service=beets-svc"
       - "traefik.http.services.beets-svc.loadbalancer.server.port=8337"

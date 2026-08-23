@@ -32,7 +32,7 @@ services:
       - "traefik.http.routers.sealskin-rtr.entrypoints=https"
       - "traefik.http.routers.sealskin-rtr.rule=Host(`sealskin.${DOMAIN}`)"
       - "traefik.http.routers.sealskin-rtr.tls=true"
-      - "traefik.http.routers.sealskin-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.sealskin-rtr.tls.certresolver=cloudflare"
       - "traefik.http.routers.sealskin-rtr.middlewares=chain-authelia@file"
       - "traefik.http.routers.sealskin-rtr.service=sealskin-svc"
       - "traefik.http.services.sealskin-svc.loadbalancer.server.port=8443"

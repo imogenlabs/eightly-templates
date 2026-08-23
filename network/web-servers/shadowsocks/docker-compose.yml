@@ -28,7 +28,7 @@ services:
       - "traefik.http.routers.shadowsocks-rtr.entrypoints=https"
       - "traefik.http.routers.shadowsocks-rtr.rule=Host(`shadowsocks.${DOMAIN}`)"
       - "traefik.http.routers.shadowsocks-rtr.tls=true"
-      - "traefik.http.routers.shadowsocks-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.shadowsocks-rtr.tls.certresolver=cloudflare"
       - "traefik.http.routers.shadowsocks-rtr.middlewares=chain-authelia@file"
       - "traefik.http.routers.shadowsocks-rtr.service=shadowsocks-svc"
       - "traefik.http.services.shadowsocks-svc.loadbalancer.server.port=8388"

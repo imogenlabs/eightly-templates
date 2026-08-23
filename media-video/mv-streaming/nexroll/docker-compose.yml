@@ -32,7 +32,7 @@ services:
       - "traefik.http.routers.nexroll-rtr.entrypoints=https"
       - "traefik.http.routers.nexroll-rtr.rule=Host(`nexroll.${DOMAIN}`)"
       - "traefik.http.routers.nexroll-rtr.tls=true"
-      - "traefik.http.routers.nexroll-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.nexroll-rtr.tls.certresolver=cloudflare"
       - "traefik.http.routers.nexroll-rtr.middlewares=chain-authelia@file"
       - "traefik.http.routers.nexroll-rtr.service=nexroll-svc"
       - "traefik.http.services.nexroll-svc.loadbalancer.server.port=9393"

@@ -31,7 +31,7 @@ services:
       - "traefik.http.routers.bashupload-rtr.entrypoints=https"
       - "traefik.http.routers.bashupload-rtr.rule=Host(`bashupload.${DOMAIN}`)"
       - "traefik.http.routers.bashupload-rtr.tls=true"
-      - "traefik.http.routers.bashupload-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.bashupload-rtr.tls.certresolver=cloudflare"
       - "traefik.http.routers.bashupload-rtr.middlewares=chain-authelia@file"
       - "traefik.http.routers.bashupload-rtr.service=bashupload-svc"
       - "traefik.http.services.bashupload-svc.loadbalancer.server.port=80"

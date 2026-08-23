@@ -16,8 +16,7 @@ services:
       - proxy
     volumes:
       - /opt/appdata/medusa/config:/config:rw
-      - /opt/appdata/medusa/downloads:/downloads:rw
-      - /opt/appdata/medusa/tv:/tv:rw
+      - unionfs_data:/data
     healthcheck:
       test: ["CMD-SHELL", "wget --no-verbose --tries=1 --spider http://localhost:8081/ || exit 1"]
       interval: 30s
@@ -30,7 +29,7 @@ services:
       - "traefik.http.routers.medusa-rtr.entrypoints=https"
       - "traefik.http.routers.medusa-rtr.rule=Host(`medusa.${DOMAIN}`)"
       - "traefik.http.routers.medusa-rtr.tls=true"
-      - "traefik.http.routers.medusa-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.medusa-rtr.tls.certresolver=cloudflare"
       - "traefik.http.routers.medusa-rtr.middlewares=chain-authelia@file"
       - "traefik.http.routers.medusa-rtr.service=medusa-svc"
       - "traefik.http.services.medusa-svc.loadbalancer.server.port=8081"
@@ -38,3 +37,10 @@ networks:
   proxy:
     driver: bridge
     external: true
+volumes:
+  unionfs_data:
+    driver: local
+    driver_opts:
+      type: none
+      o: bind
+      device: ${POOL_ROOT:-/mnt}/data

@@ -27,7 +27,7 @@ services:
       - "traefik.http.routers.drone-runner-rtr.entrypoints=https"
       - "traefik.http.routers.drone-runner-rtr.rule=Host(`drone-runner.${DOMAIN}`)"
       - "traefik.http.routers.drone-runner-rtr.tls=true"
-      - "traefik.http.routers.drone-runner-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.drone-runner-rtr.tls.certresolver=cloudflare"
       - "traefik.http.routers.drone-runner-rtr.middlewares=chain-authelia@file"
       - "traefik.http.routers.drone-runner-rtr.service=drone-runner-svc"
       - "traefik.http.services.drone-runner-svc.loadbalancer.server.port=3000"

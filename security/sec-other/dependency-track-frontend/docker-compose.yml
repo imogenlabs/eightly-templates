@@ -26,7 +26,7 @@ services:
       - "traefik.http.routers.dependency-track-frontend-rtr.entrypoints=https"
       - "traefik.http.routers.dependency-track-frontend-rtr.rule=Host(`dependency-track-frontend.${DOMAIN}`)"
       - "traefik.http.routers.dependency-track-frontend-rtr.tls=true"
-      - "traefik.http.routers.dependency-track-frontend-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.dependency-track-frontend-rtr.tls.certresolver=cloudflare"
       - "traefik.http.routers.dependency-track-frontend-rtr.middlewares=chain-authelia@file"
       - "traefik.http.routers.dependency-track-frontend-rtr.service=dependency-track-frontend-svc"
       - "traefik.http.services.dependency-track-frontend-svc.loadbalancer.server.port=8080"

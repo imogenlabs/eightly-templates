@@ -32,7 +32,7 @@ services:
       - "traefik.http.routers.m3u-to-strm-rtr.entrypoints=https"
       - "traefik.http.routers.m3u-to-strm-rtr.rule=Host(`m3u-to-strm.${DOMAIN}`)"
       - "traefik.http.routers.m3u-to-strm-rtr.tls=true"
-      - "traefik.http.routers.m3u-to-strm-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.m3u-to-strm-rtr.tls.certresolver=cloudflare"
       - "traefik.http.routers.m3u-to-strm-rtr.middlewares=chain-authelia@file"
       - "traefik.http.routers.m3u-to-strm-rtr.service=m3u-to-strm-svc"
       - "traefik.http.services.m3u-to-strm-svc.loadbalancer.server.port=8080"

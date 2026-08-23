@@ -42,7 +42,7 @@ services:
       - "traefik.http.routers.pad-ws-rtr.entrypoints=https"
       - "traefik.http.routers.pad-ws-rtr.rule=Host(`pad-ws.${DOMAIN}`)"
       - "traefik.http.routers.pad-ws-rtr.tls=true"
-      - "traefik.http.routers.pad-ws-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.pad-ws-rtr.tls.certresolver=cloudflare"
       - "traefik.http.routers.pad-ws-rtr.middlewares=chain-authelia@file"
       - "traefik.http.routers.pad-ws-rtr.service=pad-ws-svc"
       - "traefik.http.services.pad-ws-svc.loadbalancer.server.port=8000"

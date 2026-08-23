@@ -26,7 +26,7 @@ services:
       - "traefik.http.routers.emailengine-rtr.entrypoints=https"
       - "traefik.http.routers.emailengine-rtr.rule=Host(`emailengine.${DOMAIN}`)"
       - "traefik.http.routers.emailengine-rtr.tls=true"
-      - "traefik.http.routers.emailengine-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.emailengine-rtr.tls.certresolver=cloudflare"
       - "traefik.http.routers.emailengine-rtr.middlewares=chain-authelia@file"
       - "traefik.http.routers.emailengine-rtr.service=emailengine-svc"
       - "traefik.http.services.emailengine-svc.loadbalancer.server.port=3000"

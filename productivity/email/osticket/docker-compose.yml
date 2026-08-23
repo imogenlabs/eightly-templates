@@ -39,7 +39,7 @@ services:
       - "traefik.http.routers.osticket-rtr.entrypoints=https"
       - "traefik.http.routers.osticket-rtr.rule=Host(`osticket.${DOMAIN}`)"
       - "traefik.http.routers.osticket-rtr.tls=true"
-      - "traefik.http.routers.osticket-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.osticket-rtr.tls.certresolver=cloudflare"
       - "traefik.http.routers.osticket-rtr.middlewares=chain-authelia@file"
       - "traefik.http.routers.osticket-rtr.service=osticket-svc"
       - "traefik.http.services.osticket-svc.loadbalancer.server.port=80"

@@ -25,7 +25,7 @@ services:
       - "traefik.http.routers.terraform-http-backend-rtr.entrypoints=https"
       - "traefik.http.routers.terraform-http-backend-rtr.rule=Host(`terraform-http-backend.${DOMAIN}`)"
       - "traefik.http.routers.terraform-http-backend-rtr.tls=true"
-      - "traefik.http.routers.terraform-http-backend-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.terraform-http-backend-rtr.tls.certresolver=cloudflare"
       - "traefik.http.routers.terraform-http-backend-rtr.middlewares=chain-authelia@file"
       - "traefik.http.routers.terraform-http-backend-rtr.service=terraform-http-backend-svc"
       - "traefik.http.services.terraform-http-backend-svc.loadbalancer.server.port=8080"

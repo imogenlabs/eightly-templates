@@ -26,7 +26,7 @@ services:
       - "traefik.http.routers.dockerizalo-rtr.entrypoints=https"
       - "traefik.http.routers.dockerizalo-rtr.rule=Host(`dockerizalo.${DOMAIN}`)"
       - "traefik.http.routers.dockerizalo-rtr.tls=true"
-      - "traefik.http.routers.dockerizalo-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.dockerizalo-rtr.tls.certresolver=cloudflare"
       - "traefik.http.routers.dockerizalo-rtr.middlewares=chain-authelia@file"
       - "traefik.http.routers.dockerizalo-rtr.service=dockerizalo-svc"
       - "traefik.http.services.dockerizalo-svc.loadbalancer.server.port=8080"

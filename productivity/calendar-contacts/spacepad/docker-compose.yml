@@ -26,7 +26,7 @@ services:
       - "traefik.http.routers.spacepad-rtr.entrypoints=https"
       - "traefik.http.routers.spacepad-rtr.rule=Host(`spacepad.${DOMAIN}`)"
       - "traefik.http.routers.spacepad-rtr.tls=true"
-      - "traefik.http.routers.spacepad-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.spacepad-rtr.tls.certresolver=cloudflare"
       - "traefik.http.routers.spacepad-rtr.middlewares=chain-authelia@file"
       - "traefik.http.routers.spacepad-rtr.service=spacepad-svc"
       - "traefik.http.services.spacepad-svc.loadbalancer.server.port=8080"

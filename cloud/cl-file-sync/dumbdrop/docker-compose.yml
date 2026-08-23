@@ -27,7 +27,7 @@ services:
       - "traefik.http.routers.dumbdrop-rtr.entrypoints=https"
       - "traefik.http.routers.dumbdrop-rtr.rule=Host(`dumbdrop.${DOMAIN}`)"
       - "traefik.http.routers.dumbdrop-rtr.tls=true"
-      - "traefik.http.routers.dumbdrop-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.dumbdrop-rtr.tls.certresolver=cloudflare"
       - "traefik.http.routers.dumbdrop-rtr.middlewares=chain-authelia@file"
       - "traefik.http.routers.dumbdrop-rtr.service=dumbdrop-svc"
       - "traefik.http.services.dumbdrop-svc.loadbalancer.server.port=3000"

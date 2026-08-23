@@ -28,7 +28,7 @@ services:
       - "traefik.http.routers.podsync-rtr.entrypoints=https"
       - "traefik.http.routers.podsync-rtr.rule=Host(`podsync.${DOMAIN}`)"
       - "traefik.http.routers.podsync-rtr.tls=true"
-      - "traefik.http.routers.podsync-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.podsync-rtr.tls.certresolver=cloudflare"
       - "traefik.http.routers.podsync-rtr.middlewares=chain-authelia@file"
       - "traefik.http.routers.podsync-rtr.service=podsync-svc"
       - "traefik.http.services.podsync-svc.loadbalancer.server.port=8080"

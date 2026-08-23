@@ -16,7 +16,7 @@ services:
       - proxy
     volumes:
       - /opt/appdata/rdt-client/db:/data/db:rw
-      - /opt/data:/data/downloads:rw
+      - unionfs_torrents:/data/downloads
     healthcheck:
       test: ["CMD-SHELL", "wget --no-verbose --tries=1 --spider http://localhost:6500/ || exit 1"]
       interval: 30s
@@ -29,7 +29,7 @@ services:
       - "traefik.http.routers.rdt-client-rtr.entrypoints=https"
       - "traefik.http.routers.rdt-client-rtr.rule=Host(`rdt-client.${DOMAIN}`)"
       - "traefik.http.routers.rdt-client-rtr.tls=true"
-      - "traefik.http.routers.rdt-client-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.rdt-client-rtr.tls.certresolver=cloudflare"
       - "traefik.http.routers.rdt-client-rtr.middlewares=chain-authelia@file"
       - "traefik.http.routers.rdt-client-rtr.service=rdt-client-svc"
       - "traefik.http.services.rdt-client-svc.loadbalancer.server.port=6500"
@@ -37,3 +37,10 @@ networks:
   proxy:
     driver: bridge
     external: true
+volumes:
+  unionfs_torrents:
+    driver: local
+    driver_opts:
+      type: none
+      o: bind
+      device: ${POOL_ROOT:-/mnt}/data/torrents

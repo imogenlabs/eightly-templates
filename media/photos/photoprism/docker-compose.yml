@@ -29,7 +29,7 @@ services:
       - "traefik.http.routers.photoprism-rtr.entrypoints=https"
       - "traefik.http.routers.photoprism-rtr.rule=Host(`photoprism.${DOMAIN}`)"
       - "traefik.http.routers.photoprism-rtr.tls=true"
-      - "traefik.http.routers.photoprism-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.photoprism-rtr.tls.certresolver=cloudflare"
       - "traefik.http.routers.photoprism-rtr.middlewares=chain-authelia@file"
       - "traefik.http.routers.photoprism-rtr.service=photoprism-svc"
       - "traefik.http.services.photoprism-svc.loadbalancer.server.port=2342"

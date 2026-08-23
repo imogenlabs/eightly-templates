@@ -35,7 +35,7 @@ services:
       - "traefik.http.routers.splunk-rtr.entrypoints=https"
       - "traefik.http.routers.splunk-rtr.rule=Host(`splunk.${DOMAIN}`)"
       - "traefik.http.routers.splunk-rtr.tls=true"
-      - "traefik.http.routers.splunk-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.splunk-rtr.tls.certresolver=cloudflare"
       - "traefik.http.routers.splunk-rtr.middlewares=chain-authelia@file"
       - "traefik.http.routers.splunk-rtr.service=splunk-svc"
       - "traefik.http.services.splunk-svc.loadbalancer.server.port=8000"

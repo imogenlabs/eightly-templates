@@ -26,7 +26,7 @@ services:
       - "traefik.http.routers.autocaliweb-rtr.entrypoints=https"
       - "traefik.http.routers.autocaliweb-rtr.rule=Host(`autocaliweb.${DOMAIN}`)"
       - "traefik.http.routers.autocaliweb-rtr.tls=true"
-      - "traefik.http.routers.autocaliweb-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.autocaliweb-rtr.tls.certresolver=cloudflare"
       - "traefik.http.routers.autocaliweb-rtr.middlewares=chain-authelia@file"
       - "traefik.http.routers.autocaliweb-rtr.service=autocaliweb-svc"
       - "traefik.http.services.autocaliweb-svc.loadbalancer.server.port=8083"

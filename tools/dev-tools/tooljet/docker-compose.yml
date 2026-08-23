@@ -28,7 +28,7 @@ services:
       - "traefik.http.routers.tooljet-rtr.entrypoints=https"
       - "traefik.http.routers.tooljet-rtr.rule=Host(`tooljet.${DOMAIN}`)"
       - "traefik.http.routers.tooljet-rtr.tls=true"
-      - "traefik.http.routers.tooljet-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.tooljet-rtr.tls.certresolver=cloudflare"
       - "traefik.http.routers.tooljet-rtr.middlewares=chain-authelia@file"
       - "traefik.http.routers.tooljet-rtr.service=tooljet-svc"
       - "traefik.http.services.tooljet-svc.loadbalancer.server.port=8082"

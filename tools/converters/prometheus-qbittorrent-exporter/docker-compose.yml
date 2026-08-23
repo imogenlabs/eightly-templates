@@ -25,7 +25,7 @@ services:
       - "traefik.http.routers.prometheus-qbittorrent-exporter-rtr.entrypoints=https"
       - "traefik.http.routers.prometheus-qbittorrent-exporter-rtr.rule=Host(`prometheus-qbittorrent-exporter.${DOMAIN}`)"
       - "traefik.http.routers.prometheus-qbittorrent-exporter-rtr.tls=true"
-      - "traefik.http.routers.prometheus-qbittorrent-exporter-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.prometheus-qbittorrent-exporter-rtr.tls.certresolver=cloudflare"
       - "traefik.http.routers.prometheus-qbittorrent-exporter-rtr.middlewares=chain-authelia@file"
       - "traefik.http.routers.prometheus-qbittorrent-exporter-rtr.service=prometheus-qbittorrent-exporter-svc"
       - "traefik.http.services.prometheus-qbittorrent-exporter-svc.loadbalancer.server.port=8000"

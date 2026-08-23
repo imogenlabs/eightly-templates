@@ -28,7 +28,7 @@ services:
       - "traefik.http.routers.posterr-rtr.entrypoints=https"
       - "traefik.http.routers.posterr-rtr.rule=Host(`posterr.${DOMAIN}`)"
       - "traefik.http.routers.posterr-rtr.tls=true"
-      - "traefik.http.routers.posterr-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.posterr-rtr.tls.certresolver=cloudflare"
       - "traefik.http.routers.posterr-rtr.middlewares=chain-authelia@file"
       - "traefik.http.routers.posterr-rtr.service=posterr-svc"
       - "traefik.http.services.posterr-svc.loadbalancer.server.port=3000"

@@ -25,7 +25,7 @@ services:
       - "traefik.http.routers.streamdock-rtr.entrypoints=https"
       - "traefik.http.routers.streamdock-rtr.rule=Host(`streamdock.${DOMAIN}`)"
       - "traefik.http.routers.streamdock-rtr.tls=true"
-      - "traefik.http.routers.streamdock-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.streamdock-rtr.tls.certresolver=cloudflare"
       - "traefik.http.routers.streamdock-rtr.middlewares=chain-authelia@file"
       - "traefik.http.routers.streamdock-rtr.service=streamdock-svc"
       - "traefik.http.services.streamdock-svc.loadbalancer.server.port=6050"

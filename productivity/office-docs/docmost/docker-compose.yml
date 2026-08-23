@@ -27,7 +27,7 @@ services:
       - "traefik.http.routers.docmost-rtr.entrypoints=https"
       - "traefik.http.routers.docmost-rtr.rule=Host(`docmost.${DOMAIN}`)"
       - "traefik.http.routers.docmost-rtr.tls=true"
-      - "traefik.http.routers.docmost-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.docmost-rtr.tls.certresolver=cloudflare"
       - "traefik.http.routers.docmost-rtr.middlewares=chain-authelia@file"
       - "traefik.http.routers.docmost-rtr.service=docmost-svc"
       - "traefik.http.services.docmost-svc.loadbalancer.server.port=3000"

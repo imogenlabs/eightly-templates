@@ -42,7 +42,7 @@ services:
       - "traefik.http.routers.rclone-rtr.entrypoints=https"
       - "traefik.http.routers.rclone-rtr.rule=Host(`rclone.${DOMAIN}`)"
       - "traefik.http.routers.rclone-rtr.tls=true"
-      - "traefik.http.routers.rclone-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.rclone-rtr.tls.certresolver=cloudflare"
       - "traefik.http.routers.rclone-rtr.middlewares=chain-authelia@file"
       - "traefik.http.routers.rclone-rtr.service=rclone-svc"
       - "traefik.http.services.rclone-svc.loadbalancer.server.port=5572"

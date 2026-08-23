@@ -31,7 +31,7 @@ services:
       - "traefik.http.routers.cadvisor-rtr.entrypoints=https"
       - "traefik.http.routers.cadvisor-rtr.rule=Host(`cadvisor.${DOMAIN}`)"
       - "traefik.http.routers.cadvisor-rtr.tls=true"
-      - "traefik.http.routers.cadvisor-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.cadvisor-rtr.tls.certresolver=cloudflare"
       - "traefik.http.routers.cadvisor-rtr.middlewares=chain-authelia@file"
       - "traefik.http.routers.cadvisor-rtr.service=cadvisor-svc"
       - "traefik.http.services.cadvisor-svc.loadbalancer.server.port=8080"

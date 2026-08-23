@@ -38,7 +38,7 @@ services:
       - "traefik.http.routers.zitadel-rtr.entrypoints=https"
       - "traefik.http.routers.zitadel-rtr.rule=Host(`zitadel.${DOMAIN}`)"
       - "traefik.http.routers.zitadel-rtr.tls=true"
-      - "traefik.http.routers.zitadel-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.zitadel-rtr.tls.certresolver=cloudflare"
       - "traefik.http.routers.zitadel-rtr.middlewares=chain-authelia@file"
       - "traefik.http.routers.zitadel-rtr.service=zitadel-svc"
       - "traefik.http.services.zitadel-svc.loadbalancer.server.port=8080"

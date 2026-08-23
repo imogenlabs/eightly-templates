@@ -31,7 +31,7 @@ services:
       - "traefik.http.routers.iptv-proxy-rtr.entrypoints=https"
       - "traefik.http.routers.iptv-proxy-rtr.rule=Host(`iptv-proxy.${DOMAIN}`)"
       - "traefik.http.routers.iptv-proxy-rtr.tls=true"
-      - "traefik.http.routers.iptv-proxy-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.iptv-proxy-rtr.tls.certresolver=cloudflare"
       - "traefik.http.routers.iptv-proxy-rtr.middlewares=chain-authelia@file"
       - "traefik.http.routers.iptv-proxy-rtr.service=iptv-proxy-svc"
       - "traefik.http.services.iptv-proxy-svc.loadbalancer.server.port=8080"
