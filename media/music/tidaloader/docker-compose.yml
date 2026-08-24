@@ -19,7 +19,7 @@ services:
     networks:
       - proxy
     volumes:
-      - /opt/appdata/tidaloader/music:/music:rw
+      - array_music:/music:rw
     healthcheck:
       test: ["CMD-SHELL", "wget --no-verbose --tries=1 --spider http://localhost:8001/ || exit 1"]
       interval: 30s
@@ -40,3 +40,11 @@ networks:
   proxy:
     driver: bridge
     external: true
+
+volumes:
+  array_music:
+    driver: local
+    driver_opts:
+      type: none
+      o: bind
+      device: ${POOL_ROOT:-/mnt}/data/media/music

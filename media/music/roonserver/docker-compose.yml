@@ -13,5 +13,13 @@ services:
     volumes:
       - /opt/appdata/appdata/roonserver/app/:/app:rw
       - /opt/appdata/appdata/roonserver/data/:/data:rw
-      - /opt/appdata/roonserver/music:/music:rw
+      - array_music:/music:rw
       - /opt/appdata/roonserver/backup:/backup:rw
+
+volumes:
+  array_music:
+    driver: local
+    driver_opts:
+      type: none
+      o: bind
+      device: ${POOL_ROOT:-/mnt}/data/media/music

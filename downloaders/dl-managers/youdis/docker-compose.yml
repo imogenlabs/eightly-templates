@@ -12,9 +12,17 @@ services:
     networks:
       - proxy
     volumes:
-      - /opt/appdata/youdis/downloads:/downloads:rw
+      - array_usenet:/downloads:rw
       - /opt/appdata/youdis/config:/config:rw
 networks:
   proxy:
     driver: bridge
     external: true
+
+volumes:
+  array_usenet:
+    driver: local
+    driver_opts:
+      type: none
+      o: bind
+      device: ${POOL_ROOT:-/mnt}/data/usenet

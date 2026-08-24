@@ -15,7 +15,7 @@ services:
     networks:
       - proxy
     volumes:
-      - /opt/appdata/fmd2-wine/downloads:/downloads:rw
+      - array_usenet:/downloads:rw
       - /opt/appdata/fmd2-wine/lua:/app/FMD2/lua:rw
       - /opt/appdata/fmd2-wine/data:/app/FMD2/data:rw
       - /opt/appdata/fmd2-wine/wine:/config/.wine:rw
@@ -40,3 +40,11 @@ networks:
   proxy:
     driver: bridge
     external: true
+
+volumes:
+  array_usenet:
+    driver: local
+    driver_opts:
+      type: none
+      o: bind
+      device: ${POOL_ROOT:-/mnt}/data/usenet

@@ -14,12 +14,32 @@ services:
     volumes:
       - /opt/appdata/ytdl-sub/config:/config:rw
       - /opt/appdata/ytdl-sub/tv_shows:/tv_shows:rw
-      - /opt/appdata/ytdl-sub/music:/music:rw
+      - array_music:/music:rw
       - /opt/appdata/ytdl-sub/music_videos:/music_videos:rw
-      - /opt/appdata/ytdl-sub/movies:/movies:rw
-      - /opt/appdata/ytdl-sub/media:/media:rw
+      - array_movies:/movies:rw
+      - array_media:/media:rw
       - /opt/appdata/ytdl-sub/tmp:/tmp:rw
 networks:
   proxy:
     driver: bridge
     external: true
+
+volumes:
+  array_media:
+    driver: local
+    driver_opts:
+      type: none
+      o: bind
+      device: ${POOL_ROOT:-/mnt}/data/media
+  array_movies:
+    driver: local
+    driver_opts:
+      type: none
+      o: bind
+      device: ${POOL_ROOT:-/mnt}/data/media/movies
+  array_music:
+    driver: local
+    driver_opts:
+      type: none
+      o: bind
+      device: ${POOL_ROOT:-/mnt}/data/media/music

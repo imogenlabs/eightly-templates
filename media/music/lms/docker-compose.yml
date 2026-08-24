@@ -14,7 +14,7 @@ services:
     networks:
       - proxy
     volumes:
-      - /opt/appdata/lms/music:/music:ro
+      - array_music:/music:ro
       - /opt/appdata/lms/var/lms:/var/lms:rw
       - /opt/appdata/lms/etc/:/etc/:rw
     healthcheck:
@@ -37,3 +37,11 @@ networks:
   proxy:
     driver: bridge
     external: true
+
+volumes:
+  array_music:
+    driver: local
+    driver_opts:
+      type: none
+      o: bind
+      device: ${POOL_ROOT:-/mnt}/data/media/music

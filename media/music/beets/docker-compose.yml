@@ -16,8 +16,8 @@ services:
       - proxy
     volumes:
       - /opt/appdata/beets/config:/config:rw
-      - /opt/appdata/beets/music:/music:rw
-      - /opt/appdata/beets/downloads:/downloads:rw
+      - array_music:/music:rw
+      - array_usenet:/downloads:rw
     healthcheck:
       test: ["CMD-SHELL", "wget --no-verbose --tries=1 --spider http://localhost:8337/ || exit 1"]
       interval: 30s
@@ -38,3 +38,17 @@ networks:
   proxy:
     driver: bridge
     external: true
+
+volumes:
+  array_music:
+    driver: local
+    driver_opts:
+      type: none
+      o: bind
+      device: ${POOL_ROOT:-/mnt}/data/media/music
+  array_usenet:
+    driver: local
+    driver_opts:
+      type: none
+      o: bind
+      device: ${POOL_ROOT:-/mnt}/data/usenet

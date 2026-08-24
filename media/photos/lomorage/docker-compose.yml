@@ -11,6 +11,14 @@ services:
       - TZ=${TZ:-UTC}
     network_mode: host
     volumes:
-      - /opt/appdata/lomorage/media:/media:rw
+      - array_media:/media:rw
       - /opt/appdata/lomorage/lomo:/lomo:rw
       - /opt/appdata/lomorage/etc/passwd:/etc/passwd:rw
+
+volumes:
+  array_media:
+    driver: local
+    driver_opts:
+      type: none
+      o: bind
+      device: ${POOL_ROOT:-/mnt}/data/media

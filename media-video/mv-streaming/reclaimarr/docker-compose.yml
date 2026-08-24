@@ -18,8 +18,16 @@ services:
     networks:
       - proxy
     volumes:
-      - /opt/appdata/reclaimarr/media:/media:rw
+      - array_media:/media:rw
 networks:
   proxy:
     driver: bridge
     external: true
+
+volumes:
+  array_media:
+    driver: local
+    driver_opts:
+      type: none
+      o: bind
+      device: ${POOL_ROOT:-/mnt}/data/media

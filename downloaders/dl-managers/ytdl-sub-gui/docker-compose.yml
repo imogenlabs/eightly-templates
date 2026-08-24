@@ -16,9 +16,9 @@ services:
     volumes:
       - /opt/appdata/ytdl-sub-gui/config:/config:rw
       - /opt/appdata/ytdl-sub-gui/tv_shows:/tv_shows:rw
-      - /opt/appdata/ytdl-sub-gui/music:/music:rw
+      - array_music:/music:rw
       - /opt/appdata/ytdl-sub-gui/music_videos:/music_videos:rw
-      - /opt/appdata/ytdl-sub-gui/movies:/movies:rw
+      - array_movies:/movies:rw
     healthcheck:
       test: ["CMD-SHELL", "wget --no-verbose --tries=1 --spider http://localhost:8443/ || exit 1"]
       interval: 30s
@@ -39,3 +39,17 @@ networks:
   proxy:
     driver: bridge
     external: true
+
+volumes:
+  array_movies:
+    driver: local
+    driver_opts:
+      type: none
+      o: bind
+      device: ${POOL_ROOT:-/mnt}/data/media/movies
+  array_music:
+    driver: local
+    driver_opts:
+      type: none
+      o: bind
+      device: ${POOL_ROOT:-/mnt}/data/media/music

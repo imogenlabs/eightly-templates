@@ -32,7 +32,7 @@ services:
       - "traefik.http.routers.prometheus-rtr.entrypoints=https"
       - "traefik.http.routers.prometheus-rtr.rule=Host(`prometheus.${DOMAIN}`)"
       - "traefik.http.routers.prometheus-rtr.tls=true"
-      - "traefik.http.routers.prometheus-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.prometheus-rtr.tls.certresolver=cloudflare"
       - "traefik.http.routers.prometheus-rtr.middlewares=chain-authelia@file"
       - "traefik.http.routers.prometheus-rtr.service=prometheus-svc"
       - "traefik.http.services.prometheus-svc.loadbalancer.server.port=9090"

@@ -18,8 +18,8 @@ services:
     networks:
       - proxy
     volumes:
-      - /opt/appdata/soulbeet/downloads:/downloads:rw
-      - /opt/appdata/soulbeet/music:/music:rw
+      - array_usenet:/downloads:rw
+      - array_music:/music:rw
       - /opt/appdata/soulbeetNAVIDROME_URL:NAVIDROME_URL:rw
       - /opt/appdata/soulbeet/data:/data:rw
     healthcheck:
@@ -42,3 +42,17 @@ networks:
   proxy:
     driver: bridge
     external: true
+
+volumes:
+  array_music:
+    driver: local
+    driver_opts:
+      type: none
+      o: bind
+      device: ${POOL_ROOT:-/mnt}/data/media/music
+  array_usenet:
+    driver: local
+    driver_opts:
+      type: none
+      o: bind
+      device: ${POOL_ROOT:-/mnt}/data/usenet

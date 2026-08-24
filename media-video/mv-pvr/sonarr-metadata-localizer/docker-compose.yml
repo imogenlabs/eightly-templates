@@ -30,7 +30,7 @@ services:
     networks:
       - proxy
     volumes:
-      - /opt/appdata/sonarr-metadata-localizer/tv:/tv:rw
+      - array_tv:/tv:rw
     healthcheck:
       test: ["CMD-SHELL", "curl -f http://localhost:8787/ping || exit 1"]
       interval: 30s
@@ -51,3 +51,11 @@ networks:
   proxy:
     driver: bridge
     external: true
+
+volumes:
+  array_tv:
+    driver: local
+    driver_opts:
+      type: none
+      o: bind
+      device: ${POOL_ROOT:-/mnt}/data/media/tv
