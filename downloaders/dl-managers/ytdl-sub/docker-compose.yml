@@ -12,13 +12,13 @@ services:
     networks:
       - proxy
     volumes:
-      - /opt/appdata/ytdl-sub/config:/config:rw
-      - /opt/appdata/ytdl-sub/tv_shows:/tv_shows:rw
+      - ${APPFOLDER}/ytdl-sub/config:/config:rw
+      - ${APPFOLDER}/ytdl-sub/tv_shows:/tv_shows:rw
       - array_music:/music:rw
-      - /opt/appdata/ytdl-sub/music_videos:/music_videos:rw
+      - ${APPFOLDER}/ytdl-sub/music_videos:/music_videos:rw
       - array_movies:/movies:rw
       - array_media:/media:rw
-      - /opt/appdata/ytdl-sub/tmp:/tmp:rw
+      - ${APPFOLDER}/ytdl-sub/tmp:/tmp:rw
 networks:
   proxy:
     driver: bridge

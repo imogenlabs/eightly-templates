@@ -15,9 +15,9 @@ services:
     networks:
       - proxy
     volumes:
-      - /opt/appdata/arksurvivalascended/usr/games/.wine/drive_c/POK/Steam/steamapps/common/ARK Survival Ascended Dedicated Server/ShooterGame:/usr/games/.wine/drive_c/POK/Steam/steamapps/common/ARK Survival Ascended Dedicated Server/ShooterGame:rw
-      - /opt/appdata/arksurvivalascended/usr/games/.wine/drive_c/POK/Steam/steamapps/common/ARK Survival Ascended Dedicated Server:/usr/games/.wine/drive_c/POK/Steam/steamapps/common/ARK Survival Ascended Dedicated Server:rw
-      - /opt/appdata/arksurvivalascended/usr/games/.wine/drive_c/POK/Steam/steamapps/downloading:/usr/games/.wine/drive_c/POK/Steam/steamapps/downloading:rw
+      - ${APPFOLDER}/arksurvivalascended/usr/games/.wine/drive_c/POK/Steam/steamapps/common/ARK Survival Ascended Dedicated Server/ShooterGame:/usr/games/.wine/drive_c/POK/Steam/steamapps/common/ARK Survival Ascended Dedicated Server/ShooterGame:rw
+      - ${APPFOLDER}/arksurvivalascended/usr/games/.wine/drive_c/POK/Steam/steamapps/common/ARK Survival Ascended Dedicated Server:/usr/games/.wine/drive_c/POK/Steam/steamapps/common/ARK Survival Ascended Dedicated Server:rw
+      - ${APPFOLDER}/arksurvivalascended/usr/games/.wine/drive_c/POK/Steam/steamapps/downloading:/usr/games/.wine/drive_c/POK/Steam/steamapps/downloading:rw
     healthcheck:
       test: ["CMD-SHELL", "wget --no-verbose --tries=1 --spider http://localhost:7777/ || exit 1"]
       interval: 30s

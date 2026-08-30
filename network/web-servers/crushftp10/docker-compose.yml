@@ -23,8 +23,8 @@ services:
     networks:
       - proxy
     volumes:
-      - /opt/appdata/crushftp10/opt/FTP/Shared:/opt/FTP/Shared:rw
-      - /opt/appdata/appdata/crushftp:/var/opt/CrushFTP10:rw
+      - ${APPFOLDER}/crushftp10/opt/FTP/Shared:/opt/FTP/Shared:rw
+      - ${APPFOLDER}/crushftp:/var/opt/CrushFTP10:rw
     healthcheck:
       test: ["CMD-SHELL", "wget --no-verbose --tries=1 --spider http://localhost:21/ || exit 1"]
       interval: 30s

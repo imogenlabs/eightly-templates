@@ -14,8 +14,8 @@ services:
     networks:
       - proxy
     volumes:
-      - /opt/appdata/jupyterlab/notebooks:/opt/app/data:rw
-      - /opt/appdata/jupyterlab/config:/appdata:rw
+      - ${APPFOLDER}/jupyterlab/notebooks:/opt/app/data:rw
+      - ${APPFOLDER}/jupyterlab/config:/appdata:rw
     healthcheck:
       test: ["CMD-SHELL", "wget --no-verbose --tries=1 --spider http://localhost:8888/ || exit 1"]
       interval: 30s

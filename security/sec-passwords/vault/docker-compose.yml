@@ -21,8 +21,8 @@ services:
     networks:
       - proxy
     volumes:
-      - /opt/appdata/vault/data/:/vault/file/:rw
-      - /opt/appdata/vault/config.hcl:/vault/config/config.hcl:rw
+      - ${APPFOLDER}/vault/data/:/vault/file/:rw
+      - ${APPFOLDER}/vault/config.hcl:/vault/config/config.hcl:rw
     healthcheck:
       # 127.0.0.1, not localhost: vault listens on IPv4 only and busybox wget
       # tries [::1] first, so the old check got connection refused on every run.

@@ -15,7 +15,7 @@ services:
     networks:
       - proxy
     volumes:
-      - /opt/appdata/bazarr/config:/config:rw
+      - ${APPFOLDER}/bazarr/config:/config:rw
       - unionfs_data:/data
     healthcheck:
       test: ["CMD-SHELL", "curl -f http://localhost:6767/ || exit 1"]

@@ -16,8 +16,8 @@ services:
     networks:
       - proxy
     volumes:
-      - /opt/appdata/storyteller:/data:rw
-      - /opt/appdata/storyteller/data/assets:/data/assets:rw
+      - ${APPFOLDER}/storyteller:/data:rw
+      - ${APPFOLDER}/storyteller/data/assets:/data/assets:rw
     healthcheck:
       test: ["CMD", "curl", "-f", "http://localhost:8001/-/health"]
       interval: 60s

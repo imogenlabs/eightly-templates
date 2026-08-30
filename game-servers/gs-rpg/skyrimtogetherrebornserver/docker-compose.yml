@@ -14,9 +14,9 @@ services:
     networks:
       - proxy
     volumes:
-      - /opt/appdata/skyrimtogetherrebornserver/home/server/config/:/home/server/config/:rw
-      - /opt/appdata/skyrimtogetherrebornserver/home/server/Data/:/home/server/Data/:rw
-      - /opt/appdata/skyrimtogetherrebornserver/home/server/logs/:/home/server/logs/:rw
+      - ${APPFOLDER}/skyrimtogetherrebornserver/home/server/config/:/home/server/config/:rw
+      - ${APPFOLDER}/skyrimtogetherrebornserver/home/server/Data/:/home/server/Data/:rw
+      - ${APPFOLDER}/skyrimtogetherrebornserver/home/server/logs/:/home/server/logs/:rw
     healthcheck:
       test: ["CMD-SHELL", "wget --no-verbose --tries=1 --spider http://localhost:10578/ || exit 1"]
       interval: 30s

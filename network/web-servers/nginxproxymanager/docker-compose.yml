@@ -23,7 +23,7 @@ services:
     networks:
       - proxy
     volumes:
-      - /opt/appdata/nginx-proxy-manager:/config:rw
+      - ${APPFOLDER}/nginx-proxy-manager:/config:rw
     healthcheck:
       test: ["CMD-SHELL", "curl -f http://localhost:4443/ || exit 1"]
       interval: 30s

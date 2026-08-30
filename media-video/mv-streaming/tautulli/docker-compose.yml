@@ -14,7 +14,7 @@ services:
     networks:
       - proxy
     volumes:
-      - /opt/appdata/appdata/tautulli:/config:rw
+      - ${APPFOLDER}/tautulli:/config:rw
     healthcheck:
       test: ["CMD-SHELL", "curl -f http://localhost:8181/status || exit 1"]
       interval: 30s

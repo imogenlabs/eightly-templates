@@ -68,9 +68,9 @@ services:
     networks:
       - proxy
     volumes:
-      - /opt/appdata/azuracast_relay/acme:/var/app/acme:rw
-      - /opt/appdata/azuracast_relay/tmp:/var/app/www_tmp:rw
-      - /opt/appdata/azuracast_relay/stations:/var/app/stations:rw
+      - ${APPFOLDER}/azuracast_relay/acme:/var/app/acme:rw
+      - ${APPFOLDER}/azuracast_relay/tmp:/var/app/www_tmp:rw
+      - ${APPFOLDER}/azuracast_relay/stations:/var/app/stations:rw
     healthcheck:
       test: ["CMD-SHELL", "wget --no-verbose --tries=1 --spider http://localhost:80/ || exit 1"]
       interval: 30s

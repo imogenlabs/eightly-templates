@@ -14,8 +14,8 @@ services:
     networks:
       - proxy
     volumes:
-      - /opt/appdata/radicale/config:/etc/radicale:rw
-      - /opt/appdata/radicale/data:/var/lib/radicale:rw
+      - ${APPFOLDER}/radicale/config:/etc/radicale:rw
+      - ${APPFOLDER}/radicale/data:/var/lib/radicale:rw
     healthcheck:
       test: ["CMD-SHELL", "wget --no-verbose --tries=1 --spider http://localhost:5232/ || exit 1"]
       interval: 30s

@@ -14,7 +14,7 @@ services:
     networks:
       - proxy
     volumes:
-      - /opt/appdata/compreface/var/lib/postgresql/data:/var/lib/postgresql/data:rw
+      - ${APPFOLDER}/compreface/var/lib/postgresql/data:/var/lib/postgresql/data:rw
     healthcheck:
       test: ["CMD-SHELL", "wget --no-verbose --tries=1 --spider http://localhost:80/ || exit 1"]
       interval: 30s

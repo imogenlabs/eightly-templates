@@ -14,9 +14,9 @@ services:
     networks:
       - proxy
     volumes:
-      - /opt/appdata/audiobookshelf/audiobooks:/audiobooks:rw
-      - /opt/appdata/audiobookshelf/config/:/config:rw
-      - /opt/appdata/audiobookshelf/metadata/:/metadata:rw
+      - ${APPFOLDER}/audiobookshelf/audiobooks:/audiobooks:rw
+      - ${APPFOLDER}/audiobookshelf/config/:/config:rw
+      - ${APPFOLDER}/audiobookshelf/metadata/:/metadata:rw
     healthcheck:
       test: ["CMD-SHELL", "wget -q --spider http://localhost:80/healthcheck || exit 1"]
       interval: 30s

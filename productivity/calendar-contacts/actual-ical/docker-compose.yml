@@ -20,7 +20,7 @@ services:
     networks:
       - proxy
     volumes:
-      - /opt/appdata/actual-ical/app/.actual-cache:/app/.actual-cache:rw
+      - ${APPFOLDER}/actual-ical/app/.actual-cache:/app/.actual-cache:rw
     healthcheck:
       test: ["CMD-SHELL", "curl -f http://localhost:3000/health || exit 1"]
       interval: 30s

@@ -15,8 +15,8 @@ services:
     networks:
       - proxy
     volumes:
-      - /opt/appdata/zombiepanic-source/serverdata/steamcmd:/serverdata/steamcmd:rw
-      - /opt/appdata/zombiepanic-source/serverdata/serverfiles:/serverdata/serverfiles:rw
+      - ${APPFOLDER}/zombiepanic-source/serverdata/steamcmd:/serverdata/steamcmd:rw
+      - ${APPFOLDER}/zombiepanic-source/serverdata/serverfiles:/serverdata/serverfiles:rw
     healthcheck:
       test: ["CMD-SHELL", "curl -f http://localhost:27015/api/v1/Status || exit 1"]
       interval: 30s

@@ -34,7 +34,7 @@ services:
       - proxy
     volumes:
       - /opt/data:/Same/path/as/qbittorrent/downloads/:rw
-      - /opt/appdata/qbit_manage:/config:rw
+      - ${APPFOLDER}/qbit_manage:/config:rw
     healthcheck:
       test: ["CMD-SHELL", "wget --no-verbose --tries=1 --spider http://localhost:8080/ || exit 1"]
       interval: 30s

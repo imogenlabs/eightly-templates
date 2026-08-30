@@ -14,8 +14,8 @@ services:
     networks:
       - proxy
     volumes:
-      - /opt/appdata/preroll-plus/prerolls:/prerolls:rw
-      - /opt/appdata/prerolls_plus/config:/config:rw
+      - ${APPFOLDER}/preroll-plus/prerolls:/prerolls:rw
+      - ${APPFOLDER}/prerolls_plus/config:/config:rw
     healthcheck:
       test: ["CMD-SHELL", "wget --no-verbose --tries=1 --spider http://localhost:4949/ || exit 1"]
       interval: 30s

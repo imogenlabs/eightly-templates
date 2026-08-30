@@ -16,9 +16,9 @@ services:
     networks:
       - proxy
     volumes:
-      - /opt/appdata/simplex/xftp/config:/etc/opt/simplex-xftp:rw,shared
-      - /opt/appdata/simplex/xftp/logs:/var/opt/simplex-xftp:rw,shared
-      - /opt/appdata/simplex/xftp/files:/srv/xftp:rw,shared
+      - ${APPFOLDER}/simplex/xftp/config:/etc/opt/simplex-xftp:rw,shared
+      - ${APPFOLDER}/simplex/xftp/logs:/var/opt/simplex-xftp:rw,shared
+      - ${APPFOLDER}/simplex/xftp/files:/srv/xftp:rw,shared
     healthcheck:
       test: ["CMD-SHELL", "curl -f http://localhost:443/identity || exit 1"]
       interval: 30s

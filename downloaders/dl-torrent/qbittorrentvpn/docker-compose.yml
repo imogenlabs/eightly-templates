@@ -23,7 +23,7 @@ services:
       - proxy
     volumes:
       - unionfs_data:/data
-      - /opt/appdata/appdata/qbittorrentvpn:/config:rw
+      - ${APPFOLDER}/qbittorrentvpn:/config:rw
     privileged: true
     healthcheck:
       test: ["CMD-SHELL", "curl -f http://localhost:8080/ || exit 1"]

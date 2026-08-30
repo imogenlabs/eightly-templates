@@ -14,8 +14,8 @@ services:
     networks:
       - proxy
     volumes:
-      - /opt/appdata/sportarr/sports:/sports:rw
-      - /opt/appdata/sportarr/config:/config:rw
+      - ${APPFOLDER}/sportarr/sports:/sports:rw
+      - ${APPFOLDER}/sportarr/config:/config:rw
     healthcheck:
       test: ["CMD-SHELL", "wget --no-verbose --tries=1 --spider http://localhost:1867/ || exit 1"]
       interval: 30s

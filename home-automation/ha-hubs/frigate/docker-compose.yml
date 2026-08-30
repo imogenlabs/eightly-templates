@@ -18,9 +18,9 @@ services:
     networks:
       - proxy
     volumes:
-      - /opt/appdata/frigate:/config:rw
-      - /opt/appdata/frigate/media/frigate:/media/frigate:rw
-      - /opt/appdata/frigate/etc/localtime:/etc/localtime:rw
+      - ${APPFOLDER}/frigate:/config:rw
+      - ${APPFOLDER}/frigate/media/frigate:/media/frigate:rw
+      - ${APPFOLDER}/frigate/etc/localtime:/etc/localtime:rw
     healthcheck:
       test: ["CMD-SHELL", "curl -f http://localhost:5000/api/version || exit 1"]
       interval: 30s

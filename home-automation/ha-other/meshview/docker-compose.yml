@@ -14,10 +14,10 @@ services:
     networks:
       - proxy
     volumes:
-      - /opt/appdata/meshview/config:/etc/meshview:rw
-      - /opt/appdata/meshview/data:/var/lib/meshview:rw
-      - /opt/appdata/meshview/logs:/var/log/meshview:rw
-      - /opt/appdata/meshview/backups:/var/lib/meshview/backups:rw
+      - ${APPFOLDER}/meshview/config:/etc/meshview:rw
+      - ${APPFOLDER}/meshview/data:/var/lib/meshview:rw
+      - ${APPFOLDER}/meshview/logs:/var/log/meshview:rw
+      - ${APPFOLDER}/meshview/backups:/var/lib/meshview/backups:rw
     healthcheck:
       test: ["CMD-SHELL", "wget --no-verbose --tries=1 --spider http://localhost:8081/ || exit 1"]
       interval: 30s

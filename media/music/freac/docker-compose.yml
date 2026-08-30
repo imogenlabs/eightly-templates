@@ -35,9 +35,9 @@ services:
     networks:
       - proxy
     volumes:
-      - /opt/appdata/freac:/config:rw
+      - ${APPFOLDER}/freac:/config:rw
       - /opt/data:/storage:ro
-      - /opt/appdata/freac/output:/output:rw
+      - ${APPFOLDER}/freac/output:/output:rw
     healthcheck:
       test: ["CMD-SHELL", "wget --no-verbose --tries=1 --spider http://localhost:5800/ || exit 1"]
       interval: 30s

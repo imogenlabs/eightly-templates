@@ -14,7 +14,7 @@ services:
     networks:
       - proxy
     volumes:
-      - /opt/appdata/ProjectZomboidReporter-nginx:/etc/nginx/conf.d:ro
+      - ${APPFOLDER}/ProjectZomboidReporter-nginx:/etc/nginx/conf.d:ro
     privileged: true
     healthcheck:
       test: ["CMD-SHELL", "wget --no-verbose --tries=1 --spider http://localhost:80/ || exit 1"]

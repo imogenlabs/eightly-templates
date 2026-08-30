@@ -14,8 +14,8 @@ services:
     networks:
       - proxy
     volumes:
-      - /opt/appdata/binner/app/db:/app/db:rw
-      - /opt/appdata/binner/app/logs:/app/logs:rw
+      - ${APPFOLDER}/binner/app/db:/app/db:rw
+      - ${APPFOLDER}/binner/app/logs:/app/logs:rw
     healthcheck:
       test: ["CMD-SHELL", "wget --no-verbose --tries=1 --spider http://localhost:8090/ || exit 1"]
       interval: 30s

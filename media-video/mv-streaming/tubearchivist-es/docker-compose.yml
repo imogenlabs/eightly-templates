@@ -15,7 +15,7 @@ services:
     networks:
       - proxy
     volumes:
-      - /opt/appdata/tubearchivist-es/usr/share/elasticsearch/data:/usr/share/elasticsearch/data:rw
+      - ${APPFOLDER}/tubearchivist-es/usr/share/elasticsearch/data:/usr/share/elasticsearch/data:rw
     healthcheck:
       test: ["CMD-SHELL", "wget --no-verbose --tries=1 --spider http://localhost:9200/ || exit 1"]
       interval: 30s

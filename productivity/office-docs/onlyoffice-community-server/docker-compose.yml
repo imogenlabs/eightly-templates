@@ -26,8 +26,8 @@ services:
     networks:
       - proxy
     volumes:
-      - /opt/appdata/onlyoffice/CommunityServer/data:/var/www/onlyoffice/Data:rw
-      - /opt/appdata/onlyoffice/CommunityServer/logs:/var/log/onlyoffice:rw
+      - ${APPFOLDER}/onlyoffice/CommunityServer/data:/var/www/onlyoffice/Data:rw
+      - ${APPFOLDER}/onlyoffice/CommunityServer/logs:/var/log/onlyoffice:rw
     healthcheck:
       test: ["CMD-SHELL", "wget --no-verbose --tries=1 --spider http://localhost:80/ || exit 1"]
       interval: 30s

@@ -15,8 +15,8 @@ services:
     networks:
       - proxy
     volumes:
-      - /opt/appdata/anythingllm/.env:/app/server/.env:rw
-      - /opt/appdata/anythingllm:/app/server/storage:rw
+      - ${APPFOLDER}/anythingllm/.env:/app/server/.env:rw
+      - ${APPFOLDER}/anythingllm:/app/server/storage:rw
     healthcheck:
       test: ["CMD-SHELL", "curl -f http://localhost:3001/identity || exit 1"]
       interval: 30s

@@ -14,7 +14,7 @@ services:
     networks:
       - proxy
     volumes:
-      - /opt/appdata/Jenkins:/var/jenkins_home:rw
+      - ${APPFOLDER}/Jenkins:/var/jenkins_home:rw
     healthcheck:
       test: ["CMD", "curl", "-f", "http://localhost:8080/login"]
       interval: 30s

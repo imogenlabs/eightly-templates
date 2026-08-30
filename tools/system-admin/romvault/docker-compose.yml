@@ -25,10 +25,10 @@ services:
     networks:
       - proxy
     volumes:
-      - /opt/appdata/ROMVault/DatRoot:/config/DatRoot:rw,slave
-      - /opt/appdata/ROMVault/RomRoot:/config/RomRoot:rw,slave
-      - /opt/appdata/ROMVault/ToSort:/config/ToSort:rw
-      - /opt/appdata/ROMVault:/config:rw
+      - ${APPFOLDER}/ROMVault/DatRoot:/config/DatRoot:rw,slave
+      - ${APPFOLDER}/ROMVault/RomRoot:/config/RomRoot:rw,slave
+      - ${APPFOLDER}/ROMVault/ToSort:/config/ToSort:rw
+      - ${APPFOLDER}/ROMVault:/config:rw
     healthcheck:
       test: ["CMD-SHELL", "wget --no-verbose --tries=1 --spider http://localhost:5800/ || exit 1"]
       interval: 30s

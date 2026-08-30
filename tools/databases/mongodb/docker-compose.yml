@@ -14,7 +14,7 @@ services:
     networks:
       - proxy
     volumes:
-      - /opt/appdata/mongodb/:/data/db:rw
+      - ${APPFOLDER}/mongodb/:/data/db:rw
     healthcheck:
       test: ["CMD", "mongosh", "--eval", "db.adminCommand('ping')"]
       interval: 10s

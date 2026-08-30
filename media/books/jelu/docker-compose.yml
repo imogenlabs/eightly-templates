@@ -14,10 +14,10 @@ services:
     networks:
       - proxy
     volumes:
-      - /opt/appdata/jelu/config:/config:rw
-      - /opt/appdata/jelu/database:/database:rw
-      - /opt/appdata/jelu/files/images:/files/images:rw
-      - /opt/appdata/jelu/files/imports:/files/imports:rw
+      - ${APPFOLDER}/jelu/config:/config:rw
+      - ${APPFOLDER}/jelu/database:/database:rw
+      - ${APPFOLDER}/jelu/files/images:/files/images:rw
+      - ${APPFOLDER}/jelu/files/imports:/files/imports:rw
     healthcheck:
       test: ["CMD-SHELL", "wget --no-verbose --tries=1 --spider http://localhost:11111/ || exit 1"]
       interval: 30s

@@ -17,7 +17,7 @@ services:
     networks:
       - proxy
     volumes:
-      - /opt/appdata/softserve:/soft-serve:rw
+      - ${APPFOLDER}/softserve:/soft-serve:rw
     healthcheck:
       test: ["CMD-SHELL", "wget --no-verbose --tries=1 --spider http://localhost:23231/ || exit 1"]
       interval: 30s

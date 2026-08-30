@@ -16,8 +16,8 @@ services:
     networks:
       - proxy
     volumes:
-      - /opt/appdata/wallabag/:/var/www/wallabag/data:rw
-      - /opt/appdata/wallabag/images/:/var/www/wallabag/web/assets/images:rw
+      - ${APPFOLDER}/wallabag/:/var/www/wallabag/data:rw
+      - ${APPFOLDER}/wallabag/images/:/var/www/wallabag/web/assets/images:rw
     healthcheck:
       test: ["CMD", "curl", "-f", "--user-agent", "healthcheck", "http://localhost/api/info"]
       interval: 30s

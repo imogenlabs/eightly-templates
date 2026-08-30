@@ -17,10 +17,10 @@ services:
     networks:
       - proxy
     volumes:
-      - /opt/appdata/ecodms/srv/scaninput:/srv/scaninput:rw
-      - /opt/appdata/ecodms/srv/restore:/srv/restore:rw
-      - /opt/appdata/ecodms/srv/backup:/srv/backup:rw
-      - /opt/appdata/ecodms/srv/data:/srv/data:rw
+      - ${APPFOLDER}/ecodms/srv/scaninput:/srv/scaninput:rw
+      - ${APPFOLDER}/ecodms/srv/restore:/srv/restore:rw
+      - ${APPFOLDER}/ecodms/srv/backup:/srv/backup:rw
+      - ${APPFOLDER}/ecodms/srv/data:/srv/data:rw
     healthcheck:
       test: ["CMD-SHELL", "wget --no-verbose --tries=1 --spider http://localhost:17001/ || exit 1"]
       interval: 30s

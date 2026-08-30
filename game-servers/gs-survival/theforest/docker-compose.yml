@@ -16,8 +16,8 @@ services:
     networks:
       - proxy
     volumes:
-      - /opt/appdata/theforest/serverdata/steamcmd:/serverdata/steamcmd:rw
-      - /opt/appdata/theforest/serverdata/serverfiles:/serverdata/serverfiles:rw
+      - ${APPFOLDER}/theforest/serverdata/steamcmd:/serverdata/steamcmd:rw
+      - ${APPFOLDER}/theforest/serverdata/serverfiles:/serverdata/serverfiles:rw
     healthcheck:
       test: ["CMD-SHELL", "wget --no-verbose --tries=1 --spider http://localhost:8766/ || exit 1"]
       interval: 30s

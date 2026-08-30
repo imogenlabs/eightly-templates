@@ -20,12 +20,12 @@ services:
     networks:
       - proxy
     volumes:
-      - /opt/appdata/bacula-server/opt/bacula:/opt/bacula:rw
-      - /opt/appdata/bacula-server/working:/opt/bacula/working:rw
-      - /opt/appdata/bacula-server/etc:/opt/bacula/etc:rw
-      - /opt/appdata/bacula-server/log/bacula:/opt/bacula/log:rw
-      - /opt/appdata/bacula-server/log/apache2:/var/log/apache2:rw
-      - /opt/appdata/bacula-server/bacularis:/etc/bacularis:rw
+      - ${APPFOLDER}/bacula-server/opt/bacula:/opt/bacula:rw
+      - ${APPFOLDER}/bacula-server/working:/opt/bacula/working:rw
+      - ${APPFOLDER}/bacula-server/etc:/opt/bacula/etc:rw
+      - ${APPFOLDER}/bacula-server/log/bacula:/opt/bacula/log:rw
+      - ${APPFOLDER}/bacula-server/log/apache2:/var/log/apache2:rw
+      - ${APPFOLDER}/bacula-server/bacularis:/etc/bacularis:rw
     healthcheck:
       test: ["CMD-SHELL", "wget --no-verbose --tries=1 --spider http://localhost:9103/ || exit 1"]
       interval: 30s

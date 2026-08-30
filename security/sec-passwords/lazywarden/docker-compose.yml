@@ -10,9 +10,9 @@ services:
       - PUID=${PUID:-1000}
       - TZ=${TZ:-UTC}
       - UNLOCK_VAULT=true
-      - /root/lazywarden/config=/opt/appdata/lazywarden/config
-      - /app/.env=/opt/appdata/lazywarden/.env
-      - /root/lazywarden/backup-drive=/opt/appdata/lazywarden/backup
+      - /root/lazywarden/config=${APPFOLDER}/lazywarden/config
+      - /app/.env=${APPFOLDER}/lazywarden/.env
+      - /root/lazywarden/backup-drive=${APPFOLDER}/lazywarden/backup
     networks:
       - proxy
 networks:

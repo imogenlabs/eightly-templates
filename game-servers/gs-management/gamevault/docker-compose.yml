@@ -16,9 +16,9 @@ services:
     networks:
       - proxy
     volumes:
-      - /opt/appdata/gamevault/files:/files:rw
-      - /opt/appdata/gamevault/media:/media:rw
-      - /opt/appdata/gamevault/logs:/logs:rw
+      - ${APPFOLDER}/gamevault/files:/files:rw
+      - ${APPFOLDER}/gamevault/media:/media:rw
+      - ${APPFOLDER}/gamevault/logs:/logs:rw
     healthcheck:
       test: ["CMD-SHELL", "wget --no-verbose --tries=1 --spider http://localhost:8080/ || exit 1"]
       interval: 30s

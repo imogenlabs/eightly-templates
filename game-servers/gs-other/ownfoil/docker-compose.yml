@@ -14,8 +14,8 @@ services:
     networks:
       - proxy
     volumes:
-      - /opt/appdata/ownfoil/games:/games:rw
-      - /opt/appdata/ownfoil/config:/app/config:rw
+      - ${APPFOLDER}/ownfoil/games:/games:rw
+      - ${APPFOLDER}/ownfoil/config:/app/config:rw
     healthcheck:
       test: ["CMD-SHELL", "wget --no-verbose --tries=1 --spider http://localhost:8465/ || exit 1"]
       interval: 30s

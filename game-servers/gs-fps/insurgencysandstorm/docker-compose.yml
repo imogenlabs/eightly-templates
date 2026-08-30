@@ -15,8 +15,8 @@ services:
     networks:
       - proxy
     volumes:
-      - /opt/appdata/insurgencysandstorm/serverdata/steamcmd:/serverdata/steamcmd:rw
-      - /opt/appdata/insurgencysandstorm/serverdata/serverfiles:/serverdata/serverfiles:rw
+      - ${APPFOLDER}/insurgencysandstorm/serverdata/steamcmd:/serverdata/steamcmd:rw
+      - ${APPFOLDER}/insurgencysandstorm/serverdata/serverfiles:/serverdata/serverfiles:rw
     healthcheck:
       test: ["CMD-SHELL", "wget --no-verbose --tries=1 --spider http://localhost:27102/ || exit 1"]
       interval: 30s

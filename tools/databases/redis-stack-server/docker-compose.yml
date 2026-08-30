@@ -14,7 +14,7 @@ services:
     networks:
       - proxy
     volumes:
-      - /opt/appdata/redis_stack_server/data:/data:rw
+      - ${APPFOLDER}/redis_stack_server/data:/data:rw
     healthcheck:
       test: ["CMD", "redis-cli", "ping"]
       interval: 10s

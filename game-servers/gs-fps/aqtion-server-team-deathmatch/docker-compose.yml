@@ -28,10 +28,10 @@ services:
     networks:
       - proxy
     volumes:
-      - /opt/appdata/aqtion-server-team-deathmatch/aq2server/action/motd.txt:/aq2server/action/motd.txt:ro
-      - /opt/appdata/aqtion_server_tdm/maps:/aq2server/action/maps:rw
-      - /opt/appdata/aqtion_server_tdm/logs:/aq2server/action/logs:rw
-      - /opt/appdata/aqtion_server_tdm/demos:/aq2server/action/demos:rw
+      - ${APPFOLDER}/aqtion-server-team-deathmatch/aq2server/action/motd.txt:/aq2server/action/motd.txt:ro
+      - ${APPFOLDER}/aqtion_server_tdm/maps:/aq2server/action/maps:rw
+      - ${APPFOLDER}/aqtion_server_tdm/logs:/aq2server/action/logs:rw
+      - ${APPFOLDER}/aqtion_server_tdm/demos:/aq2server/action/demos:rw
     healthcheck:
       test: ["CMD-SHELL", "wget --no-verbose --tries=1 --spider http://localhost:27940/ || exit 1"]
       interval: 30s

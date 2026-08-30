@@ -79,11 +79,11 @@ services:
     networks:
       - proxy
     volumes:
-      - /opt/appdata/brick_tracker/parts:/app/static/parts:rw
-      - /opt/appdata/brick_tracker/instructions:/app/static/instructions:rw
-      - /opt/appdata/brick_tracker/sets:/app/static/sets:rw
-      - /opt/appdata/brick_tracker/minifigs:/app/static/minifigures:rw
-      - /opt/appdata/brick_tracker/data:/data:rw
+      - ${APPFOLDER}/brick_tracker/parts:/app/static/parts:rw
+      - ${APPFOLDER}/brick_tracker/instructions:/app/static/instructions:rw
+      - ${APPFOLDER}/brick_tracker/sets:/app/static/sets:rw
+      - ${APPFOLDER}/brick_tracker/minifigs:/app/static/minifigures:rw
+      - ${APPFOLDER}/brick_tracker/data:/data:rw
     healthcheck:
       # Two things were wrong with the healthcheck this replaces, and both meant
       # it could never pass: the image ships no curl (nor wget - it is a slim

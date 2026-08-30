@@ -15,7 +15,7 @@ services:
       - proxy
     volumes:
       - /mnt:/mnt:rw
-      - /opt/appdata/unraid-duplicate-file-handler:/app/static/output:rw
+      - ${APPFOLDER}/unraid-duplicate-file-handler:/app/static/output:rw
     healthcheck:
       test: ["CMD-SHELL", "wget --no-verbose --tries=1 --spider http://localhost:5000/ || exit 1"]
       interval: 30s

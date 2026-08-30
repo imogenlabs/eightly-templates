@@ -15,7 +15,7 @@ services:
     networks:
       - proxy
     volumes:
-      - /opt/appdata/shapeshifter-obfuscator:/state:rw
+      - ${APPFOLDER}/shapeshifter-obfuscator:/state:rw
     healthcheck:
       test: ["CMD-SHELL", "wget --no-verbose --tries=1 --spider http://localhost:2222/ || exit 1"]
       interval: 30s

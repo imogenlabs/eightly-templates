@@ -15,8 +15,8 @@ services:
     networks:
       - proxy
     volumes:
-      - /opt/appdata/kubek/servers:/usr/kubek/servers:rw
-      - /opt/appdata/kubek/binaries:/usr/kubek/binaries:rw
+      - ${APPFOLDER}/kubek/servers:/usr/kubek/servers:rw
+      - ${APPFOLDER}/kubek/binaries:/usr/kubek/binaries:rw
     healthcheck:
       test: ["CMD-SHELL", "wget --no-verbose --tries=1 --spider http://localhost:3000/ || exit 1"]
       interval: 30s

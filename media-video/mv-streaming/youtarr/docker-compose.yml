@@ -20,10 +20,10 @@ services:
     networks:
       - proxy
     volumes:
-      - /opt/appdata/youtarr/usr/src/app/data:/usr/src/app/data:rw
-      - /opt/appdata/youtarr/config:/app/config:rw
-      - /opt/appdata/youtarr/images:/app/server/images:rw
-      - /opt/appdata/youtarr/jobs:/app/jobs:rw
+      - ${APPFOLDER}/youtarr/usr/src/app/data:/usr/src/app/data:rw
+      - ${APPFOLDER}/youtarr/config:/app/config:rw
+      - ${APPFOLDER}/youtarr/images:/app/server/images:rw
+      - ${APPFOLDER}/youtarr/jobs:/app/jobs:rw
     healthcheck:
       test: ["CMD-SHELL", "wget --no-verbose --tries=1 --spider http://localhost:3011/ || exit 1"]
       interval: 30s

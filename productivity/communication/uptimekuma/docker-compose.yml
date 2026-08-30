@@ -14,7 +14,7 @@ services:
     networks:
       - proxy
     volumes:
-      - /opt/appdata/uptimekuma:/app/data:rw
+      - ${APPFOLDER}/uptimekuma:/app/data:rw
       - /var/run/docker.sock:/var/run/docker.sock:ro
     healthcheck:
       test: ["CMD", "node", "/app/extra/healthcheck.js"]

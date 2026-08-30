@@ -17,10 +17,10 @@ services:
     networks:
       - proxy
     volumes:
-      - /opt/appdata/posterizarr:/config:rw
-      - /opt/appdata/posterizarr/assets:/assets:rw
-      - /opt/appdata/posterizarr/manualassets:/manualassets:rw
-      - /opt/appdata/posterizarr/assetsbackup:/assetsbackup:rw
+      - ${APPFOLDER}/posterizarr:/config:rw
+      - ${APPFOLDER}/posterizarr/assets:/assets:rw
+      - ${APPFOLDER}/posterizarr/manualassets:/manualassets:rw
+      - ${APPFOLDER}/posterizarr/assetsbackup:/assetsbackup:rw
     healthcheck:
       test: ["CMD-SHELL", "wget --no-verbose --tries=1 --spider http://localhost:8000/ || exit 1"]
       interval: 30s

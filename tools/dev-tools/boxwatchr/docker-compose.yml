@@ -15,8 +15,8 @@ services:
     networks:
       - proxy
     volumes:
-      - /opt/appdata/boxwatchr/config:/app/config:rw
-      - /opt/appdata/boxwatchr/data:/app/data:rw
+      - ${APPFOLDER}/boxwatchr/config:/app/config:rw
+      - ${APPFOLDER}/boxwatchr/data:/app/data:rw
     healthcheck:
       test: ["CMD-SHELL", "wget --no-verbose --tries=1 --spider http://localhost:8143/ || exit 1"]
       interval: 30s

@@ -12,9 +12,9 @@ services:
     networks:
       - proxy
     volumes:
-      - /opt/appdata/postgres-backup-local/var/opt/pgbackups:/var/opt/pgbackups:rw
-      - /opt/appdata/postgres-backup-local/var/lib/postgresql/data:/var/lib/postgresql/data:rw
-      - /opt/appdata/postgres-backup-local/backups:/backups:rw
+      - ${APPFOLDER}/postgres-backup-local/var/opt/pgbackups:/var/opt/pgbackups:rw
+      - ${APPFOLDER}/postgres-backup-local/var/lib/postgresql/data:/var/lib/postgresql/data:rw
+      - ${APPFOLDER}/postgres-backup-local/backups:/backups:rw
     healthcheck:
       test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-postgres}"]
       interval: 10s

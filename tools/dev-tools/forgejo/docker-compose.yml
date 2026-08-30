@@ -15,7 +15,7 @@ services:
     networks:
       - proxy
     volumes:
-      - /opt/appdata/forgejo:/data:rw
+      - ${APPFOLDER}/forgejo:/data:rw
     healthcheck:
       test: ["CMD", "curl", "-f", "http://localhost:3000/api/healthz"]
       interval: 30s

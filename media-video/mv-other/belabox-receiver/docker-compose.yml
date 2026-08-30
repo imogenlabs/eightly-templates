@@ -16,9 +16,9 @@ services:
     networks:
       - proxy
     volumes:
-      - /opt/appdata/belabox-receiver/app/config.json:/app/config.json:rw
-      - /opt/appdata/belabox-receiver/etc/sls/sls.conf:/etc/sls/sls.conf:rw
-      - /opt/appdata/belabox-receiver/app/.env:/app/.env:rw
+      - ${APPFOLDER}/belabox-receiver/app/config.json:/app/config.json:rw
+      - ${APPFOLDER}/belabox-receiver/etc/sls/sls.conf:/etc/sls/sls.conf:rw
+      - ${APPFOLDER}/belabox-receiver/app/.env:/app/.env:rw
     healthcheck:
       test: ["CMD-SHELL", "wget --no-verbose --tries=1 --spider http://localhost:5000/ || exit 1"]
       interval: 30s

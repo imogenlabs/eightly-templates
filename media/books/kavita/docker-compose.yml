@@ -14,8 +14,8 @@ services:
     networks:
       - proxy
     volumes:
-      - /opt/appdata/kavita/kavita/config:/kavita/config:rw
-      - /opt/appdata/kavita/library:/library:rw
+      - ${APPFOLDER}/kavita/kavita/config:/kavita/config:rw
+      - ${APPFOLDER}/kavita/library:/library:rw
     healthcheck:
       test: ["CMD", "curl", "-fsS", "http://localhost:5000/api/health"]
       interval: 30s

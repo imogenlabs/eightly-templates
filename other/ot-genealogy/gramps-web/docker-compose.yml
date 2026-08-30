@@ -15,14 +15,14 @@ services:
     networks:
       - proxy
     volumes:
-      - /opt/appdata/gramps/users:/app/users:rw
-      - /opt/appdata/gramps/indexdir:/app/indexdir:rw
-      - /opt/appdata/gramps/thumbnail_cache:/app/thumbnail_cache:rw
-      - /opt/appdata/gramps/cache:/app/cache:rw
-      - /opt/appdata/gramps/secret:/app/secret:rw
-      - /opt/appdata/gramps/database:/root/.gramps/grampsdb:rw
-      - /opt/appdata/gramps/media:/app/media:rw
-      - /opt/appdata/gramps/tmp:/tmp:rw
+      - ${APPFOLDER}/gramps/users:/app/users:rw
+      - ${APPFOLDER}/gramps/indexdir:/app/indexdir:rw
+      - ${APPFOLDER}/gramps/thumbnail_cache:/app/thumbnail_cache:rw
+      - ${APPFOLDER}/gramps/cache:/app/cache:rw
+      - ${APPFOLDER}/gramps/secret:/app/secret:rw
+      - ${APPFOLDER}/gramps/database:/root/.gramps/grampsdb:rw
+      - ${APPFOLDER}/gramps/media:/app/media:rw
+      - ${APPFOLDER}/gramps/tmp:/tmp:rw
     healthcheck:
       test: ["CMD-SHELL", "wget --no-verbose --tries=1 --spider http://localhost:5000/ || exit 1"]
       interval: 30s

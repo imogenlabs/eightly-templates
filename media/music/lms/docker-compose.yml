@@ -15,8 +15,8 @@ services:
       - proxy
     volumes:
       - array_music:/music:ro
-      - /opt/appdata/lms/var/lms:/var/lms:rw
-      - /opt/appdata/lms/etc/:/etc/:rw
+      - ${APPFOLDER}/lms/var/lms:/var/lms:rw
+      - ${APPFOLDER}/lms/etc/:/etc/:rw
     healthcheck:
       test: ["CMD-SHELL", "wget --no-verbose --tries=1 --spider http://localhost:5082/ || exit 1"]
       interval: 30s

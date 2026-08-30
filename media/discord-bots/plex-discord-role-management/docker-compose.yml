@@ -17,7 +17,7 @@ services:
     networks:
       - proxy
     volumes:
-      - /opt/appdata/plex-discord-role-management/app/config:/app/config:rw
+      - ${APPFOLDER}/plex-discord-role-management/app/config:/app/config:rw
     healthcheck:
       test: ["CMD-SHELL", "curl -f http://localhost:3000/identity || exit 1"]
       interval: 30s

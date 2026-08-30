@@ -16,8 +16,8 @@ services:
       - proxy
     volumes:
       - /opt/data:/srv:rw
-      - /opt/appdata/FileBrowser-PNP:/config:rw
-      - /opt/appdata/FileBrowser-PNP/filebrowser.db:/database.db:rw
+      - ${APPFOLDER}/FileBrowser-PNP:/config:rw
+      - ${APPFOLDER}/FileBrowser-PNP/filebrowser.db:/database.db:rw
     healthcheck:
       test: ["CMD", "wget", "-q", "--spider", "http://localhost:80/health"]
       interval: 30s

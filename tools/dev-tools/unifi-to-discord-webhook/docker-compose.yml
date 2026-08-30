@@ -17,7 +17,7 @@ services:
     networks:
       - proxy
     volumes:
-      - /opt/appdata/unifi-to-discord-webhook/var/:/var/:rw
+      - ${APPFOLDER}/unifi-to-discord-webhook/var/:/var/:rw
     healthcheck:
       test: ["CMD-SHELL", "wget --no-verbose --tries=1 --spider http://localhost:8080/ || exit 1"]
       interval: 30s

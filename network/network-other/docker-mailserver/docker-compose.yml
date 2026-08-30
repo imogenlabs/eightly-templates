@@ -27,11 +27,11 @@ services:
     networks:
       - proxy
     volumes:
-      - /opt/appdata/dms/mail-data/:/var/mail/:rw
-      - /opt/appdata/dms/mail-state/:/var/mail-state/:rw
-      - /opt/appdata/dms/mail-log/:/var/log/mail/:rw
-      - /opt/appdata/dms/config/:/tmp/docker-mailserver/:rw
-      - /opt/appdata/docker-mailserver/etc/letsencrypt/:/etc/letsencrypt/:rw
+      - ${APPFOLDER}/dms/mail-data/:/var/mail/:rw
+      - ${APPFOLDER}/dms/mail-state/:/var/mail-state/:rw
+      - ${APPFOLDER}/dms/mail-log/:/var/log/mail/:rw
+      - ${APPFOLDER}/dms/config/:/tmp/docker-mailserver/:rw
+      - ${APPFOLDER}/docker-mailserver/etc/letsencrypt/:/etc/letsencrypt/:rw
       - /etc/localtime:/etc/localtime:ro
     labels:
       - "traefik.enable=true"

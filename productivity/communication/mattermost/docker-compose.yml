@@ -16,12 +16,12 @@ services:
     networks:
       - proxy
     volumes:
-      - /opt/appdata/mattermost/data/:/mattermost/data:rw
-      - /opt/appdata/mattermost/logs/:/mattermost/logs:rw
-      - /opt/appdata/mattermost/config/:/mattermost/config:rw
-      - /opt/appdata/mattermost/plugins/:/mattermost/plugins:rw
-      - /opt/appdata/mattermost/client/plugins/:/mattermost/client/plugins:rw
-      - /opt/appdata/mattermost/mattermost/bleve-indexes:/mattermost/bleve-indexes:rw
+      - ${APPFOLDER}/mattermost/data/:/mattermost/data:rw
+      - ${APPFOLDER}/mattermost/logs/:/mattermost/logs:rw
+      - ${APPFOLDER}/mattermost/config/:/mattermost/config:rw
+      - ${APPFOLDER}/mattermost/plugins/:/mattermost/plugins:rw
+      - ${APPFOLDER}/mattermost/client/plugins/:/mattermost/client/plugins:rw
+      - ${APPFOLDER}/mattermost/mattermost/bleve-indexes:/mattermost/bleve-indexes:rw
     healthcheck:
       test: ["CMD", "curl", "-f", "http://localhost:8065/api/v4/system/ping"]
       interval: 30s

@@ -24,10 +24,10 @@ services:
     networks:
       - proxy
     volumes:
-      - /opt/appdata/duplicacy/config:/config:rw
-      - /opt/appdata/duplicacy/cache:/cache:rw
-      - /opt/appdata/duplicacy/logs:/logs:rw
-      - /opt/appdata/duplicacy/data:/data:rw
+      - ${APPFOLDER}/duplicacy/config:/config:rw
+      - ${APPFOLDER}/duplicacy/cache:/cache:rw
+      - ${APPFOLDER}/duplicacy/logs:/logs:rw
+      - ${APPFOLDER}/duplicacy/data:/data:rw
     healthcheck:
       test: ["CMD-SHELL", "wget --no-verbose --tries=1 --spider http://localhost:3875/ || exit 1"]
       interval: 30s

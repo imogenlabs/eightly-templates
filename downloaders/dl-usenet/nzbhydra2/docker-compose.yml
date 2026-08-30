@@ -24,7 +24,7 @@ services:
     networks:
       - proxy
     volumes:
-      - /opt/appdata/nzbhydra2/config:/config:rw
+      - ${APPFOLDER}/nzbhydra2/config:/config:rw
     healthcheck:
       test: ["CMD-SHELL", "wget --no-verbose --tries=1 --spider http://localhost:5076/ || exit 1"]
       interval: 30s

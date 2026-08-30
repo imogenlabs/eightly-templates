@@ -16,10 +16,10 @@ services:
     networks:
       - proxy
     volumes:
-      - /opt/appdata/onlyoffice/mysql/conf.d:/etc/mysql/conf.d:rw
-      - /opt/appdata/onlyoffice/mysql/data:/var/lib/mysql:rw
-      - /opt/appdata/onlyoffice/mysql/initdb:/docker-entrypoint-initdb.d:rw
-      - /opt/appdata/onlyoffice/mysql/logs:/var/log/mysql:rw
+      - ${APPFOLDER}/onlyoffice/mysql/conf.d:/etc/mysql/conf.d:rw
+      - ${APPFOLDER}/onlyoffice/mysql/data:/var/lib/mysql:rw
+      - ${APPFOLDER}/onlyoffice/mysql/initdb:/docker-entrypoint-initdb.d:rw
+      - ${APPFOLDER}/onlyoffice/mysql/logs:/var/log/mysql:rw
     healthcheck:
       test: ["CMD", "mysqladmin", "ping", "-h", "localhost"]
       interval: 10s

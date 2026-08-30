@@ -14,7 +14,7 @@ services:
     networks:
       - proxy
     volumes:
-      - /opt/appdata/sonarrtorss/data:/data:rw
+      - ${APPFOLDER}/sonarrtorss/data:/data:rw
     healthcheck:
       test: ["CMD-SHELL", "curl -f http://localhost:18989/ping || exit 1"]
       interval: 30s

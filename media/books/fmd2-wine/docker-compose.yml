@@ -16,10 +16,10 @@ services:
       - proxy
     volumes:
       - array_usenet:/downloads:rw
-      - /opt/appdata/fmd2-wine/lua:/app/FMD2/lua:rw
-      - /opt/appdata/fmd2-wine/data:/app/FMD2/data:rw
-      - /opt/appdata/fmd2-wine/wine:/config/.wine:rw
-      - /opt/appdata/fmd2-wine/userdata:/app/FMD2/userdata:rw
+      - ${APPFOLDER}/fmd2-wine/lua:/app/FMD2/lua:rw
+      - ${APPFOLDER}/fmd2-wine/data:/app/FMD2/data:rw
+      - ${APPFOLDER}/fmd2-wine/wine:/config/.wine:rw
+      - ${APPFOLDER}/fmd2-wine/userdata:/app/FMD2/userdata:rw
     healthcheck:
       test: ["CMD-SHELL", "wget --no-verbose --tries=1 --spider http://localhost:6080/ || exit 1"]
       interval: 30s

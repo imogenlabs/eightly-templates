@@ -15,7 +15,7 @@ services:
     networks:
       - proxy
     volumes:
-      - /opt/appdata/yacy/:/opt/yacy_search_server/DATA:rw
+      - ${APPFOLDER}/yacy/:/opt/yacy_search_server/DATA:rw
     healthcheck:
       test: ["CMD-SHELL", "wget --no-verbose --tries=1 --spider http://localhost:8090/ || exit 1"]
       interval: 30s

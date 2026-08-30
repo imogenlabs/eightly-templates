@@ -15,7 +15,7 @@ services:
     networks:
       - proxy
     volumes:
-      - /opt/appdata/gitea:/data:rw
+      - ${APPFOLDER}/gitea:/data:rw
     healthcheck:
       test: ["CMD-SHELL", "curl -f http://localhost:3000/api/healthz || exit 1"]
       interval: 30s

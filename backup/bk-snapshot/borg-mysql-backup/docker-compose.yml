@@ -17,12 +17,12 @@ services:
     networks:
       - proxy
     volumes:
-      - /opt/appdata/borg-mysql-backup/backup:/backup:rw
+      - ${APPFOLDER}/borg-mysql-backup/backup:/backup:rw
       - /etc/localtime:/etc/localtime:ro
-      - /opt/appdata/borg-mysql-backup/.borg/cache:/root/.cache/borg:rw
-      - /opt/appdata/borg-mysql-backup/.borg/config:/root/.config/borg:rw
-      - /opt/appdata/borg-mysql-backup/logs:/var/log:rw
-      - /opt/appdata/borg-mysql-backup:/config:ro
+      - ${APPFOLDER}/borg-mysql-backup/.borg/cache:/root/.cache/borg:rw
+      - ${APPFOLDER}/borg-mysql-backup/.borg/config:/root/.config/borg:rw
+      - ${APPFOLDER}/borg-mysql-backup/logs:/var/log:rw
+      - ${APPFOLDER}/borg-mysql-backup:/config:ro
     healthcheck:
       test: ["CMD", "mysqladmin", "ping", "-h", "localhost"]
       interval: 10s

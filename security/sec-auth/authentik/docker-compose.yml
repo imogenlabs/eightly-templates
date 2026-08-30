@@ -19,9 +19,9 @@ services:
     networks:
       - proxy
     volumes:
-      - /opt/appdata/authentik/templates:/templates:rw
+      - ${APPFOLDER}/authentik/templates:/templates:rw
       - /var/run/docker.sock:/var/run/docker.sock:ro
-      - /opt/appdata/authentik/media:/media:rw
+      - ${APPFOLDER}/authentik/media:/media:rw
     privileged: true
     healthcheck:
       test: ["CMD", "wget", "--spider", "-q", "http://localhost:9000/-/health/live/"]

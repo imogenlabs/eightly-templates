@@ -21,9 +21,9 @@ services:
     networks:
       - proxy
     volumes:
-      - /opt/appdata/NginxProxyManager-CrowdSec/:/config:rw
-      - /opt/appdata/NginxProxyManager-CrowdSec/UnraidData/certifications:/etc/letsencrypt:rw
-      - /opt/appdata/NginxProxyManager-CrowdSec/UnraidData/logs:/var/log:rw
+      - ${APPFOLDER}/NginxProxyManager-CrowdSec/:/config:rw
+      - ${APPFOLDER}/NginxProxyManager-CrowdSec/UnraidData/certifications:/etc/letsencrypt:rw
+      - ${APPFOLDER}/NginxProxyManager-CrowdSec/UnraidData/logs:/var/log:rw
     healthcheck:
       test: ["CMD-SHELL", "curl -f http://localhost:3000/ || exit 1"]
       interval: 30s

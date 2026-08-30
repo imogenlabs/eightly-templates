@@ -15,11 +15,11 @@ services:
     networks:
       - proxy
     volumes:
-      - /opt/appdata/crowdsec/var/lib/crowdsec/data:/var/lib/crowdsec/data:rw
-      - /opt/appdata/crowdsec/etc/crowdsec:/etc/crowdsec:rw
-      - /opt/appdata/crowdsec/var/log/auth.log:/var/log/auth.log:rw
-      - /opt/appdata/crowdsec/var/log/crowdsec:/var/log/crowdsec:rw
-      - /opt/appdata/crowdsec/syslog:/syslog:ro
+      - ${APPFOLDER}/crowdsec/var/lib/crowdsec/data:/var/lib/crowdsec/data:rw
+      - ${APPFOLDER}/crowdsec/etc/crowdsec:/etc/crowdsec:rw
+      - ${APPFOLDER}/crowdsec/var/log/auth.log:/var/log/auth.log:rw
+      - ${APPFOLDER}/crowdsec/var/log/crowdsec:/var/log/crowdsec:rw
+      - ${APPFOLDER}/crowdsec/syslog:/syslog:ro
     healthcheck:
       test: ["CMD", "cscli", "lapi", "status"]
       interval: 30s

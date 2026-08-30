@@ -17,7 +17,7 @@ services:
     networks:
       - proxy
     volumes:
-      - /opt/appdata/sabnzbd:/config:rw
+      - ${APPFOLDER}/sabnzbd:/config:rw
       - unionfs_data:/data
     healthcheck:
       test: ["CMD-SHELL", "curl -f http://localhost:8080/api?mode=version || exit 1"]

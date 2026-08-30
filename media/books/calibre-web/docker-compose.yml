@@ -17,8 +17,8 @@ services:
     networks:
       - proxy
     volumes:
-      - /opt/appdata/calibre-web/config:/config:rw
-      - /opt/appdata/calibre-web/books:/books:rw
+      - ${APPFOLDER}/calibre-web/config:/config:rw
+      - ${APPFOLDER}/calibre-web/books:/books:rw
     healthcheck:
       test: ["CMD", "curl", "-f", "http://localhost:8083/login"]
       interval: 60s

@@ -16,7 +16,7 @@ services:
     networks:
       - proxy
     volumes:
-      - /opt/appdata/maubot:/data:rw
+      - ${APPFOLDER}/maubot:/data:rw
     healthcheck:
       test: ["CMD-SHELL", "wget --no-verbose --tries=1 --spider http://localhost:29316/ || exit 1"]
       interval: 30s

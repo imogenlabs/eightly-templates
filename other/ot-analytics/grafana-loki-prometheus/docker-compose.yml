@@ -211,7 +211,7 @@ services:
       - "/var/log:/var/log:ro"
       - "/var/lib/docker/containers:/var/lib/docker/containers:ro"
       - "/var/run/docker.sock:/var/run/docker.sock:ro"
-      - "${APPFOLDER:-/opt/appdata}:/opt/appdata:ro"
+      - "${APPFOLDER:-${APPFOLDER}}:${APPFOLDER}:ro"
       - "/etc/localtime:/etc/localtime:ro"
     
     # Network configuration

@@ -14,7 +14,7 @@ services:
     networks:
       - proxy
     volumes:
-      - /opt/appdata/dokemon/data:/data:rw
+      - ${APPFOLDER}/dokemon/data:/data:rw
       - /var/run/docker.sock:/var/run/docker.sock:rw
     healthcheck:
       test: ["CMD-SHELL", "wget --no-verbose --tries=1 --spider http://localhost:9090/ || exit 1"]

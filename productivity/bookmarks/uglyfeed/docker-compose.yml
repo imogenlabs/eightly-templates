@@ -15,10 +15,10 @@ services:
     networks:
       - proxy
     volumes:
-      - /opt/appdata/uglyfeed/config.yaml:/app/config.yaml:rw
-      - /opt/appdata/uglyfeed/input:/app/input:rw
-      - /opt/appdata/uglyfeed/output:/app/output:rw
-      - /opt/appdata/uglyfeed/rewritten:/app/rewritten:rw
+      - ${APPFOLDER}/uglyfeed/config.yaml:/app/config.yaml:rw
+      - ${APPFOLDER}/uglyfeed/input:/app/input:rw
+      - ${APPFOLDER}/uglyfeed/output:/app/output:rw
+      - ${APPFOLDER}/uglyfeed/rewritten:/app/rewritten:rw
     healthcheck:
       test: ["CMD-SHELL", "wget --no-verbose --tries=1 --spider http://localhost:8501/ || exit 1"]
       interval: 30s

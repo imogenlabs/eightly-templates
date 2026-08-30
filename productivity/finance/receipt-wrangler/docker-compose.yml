@@ -15,9 +15,9 @@ services:
     networks:
       - proxy
     volumes:
-      - /opt/appdata/receipt-wrangler/app/receipt-wrangler-api/sqlite:/app/receipt-wrangler-api/sqlite:rw,shared
-      - /opt/appdata/receipt-wrangler/app/receipt-wrangler-api/logs:/app/receipt-wrangler-api/logs:rw
-      - /opt/appdata/receipt-wrangler/app/receipt-wrangler-api/data:/app/receipt-wrangler-api/data:rw
+      - ${APPFOLDER}/receipt-wrangler/app/receipt-wrangler-api/sqlite:/app/receipt-wrangler-api/sqlite:rw,shared
+      - ${APPFOLDER}/receipt-wrangler/app/receipt-wrangler-api/logs:/app/receipt-wrangler-api/logs:rw
+      - ${APPFOLDER}/receipt-wrangler/app/receipt-wrangler-api/data:/app/receipt-wrangler-api/data:rw
     healthcheck:
       test: ["CMD-SHELL", "wget --no-verbose --tries=1 --spider http://localhost:80/ || exit 1"]
       interval: 30s

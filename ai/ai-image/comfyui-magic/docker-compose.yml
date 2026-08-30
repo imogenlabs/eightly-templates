@@ -17,7 +17,7 @@ services:
     networks:
       - proxy
     volumes:
-      - /opt/appdata/comfy-ui:/storage:rw
+      - ${APPFOLDER}/comfy-ui:/storage:rw
     healthcheck:
       test: ["CMD-SHELL", "curl -f http://localhost:8188/system_stats || exit 1"]
       interval: 30s

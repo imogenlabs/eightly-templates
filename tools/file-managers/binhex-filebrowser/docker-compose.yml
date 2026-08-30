@@ -21,7 +21,7 @@ services:
     networks:
       - proxy
     volumes:
-      - /opt/appdata/filebrowser:/config:rw
+      - ${APPFOLDER}/filebrowser:/config:rw
       - /opt/data:/media:rw
     healthcheck:
       test: ["CMD", "wget", "-q", "--spider", "http://localhost:8125/health"]

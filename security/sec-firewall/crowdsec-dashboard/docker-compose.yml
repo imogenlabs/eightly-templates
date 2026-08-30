@@ -16,8 +16,8 @@ services:
     networks:
       - proxy
     volumes:
-      - /opt/appdata/crowdsec/data/:/metabase-data/:rw
-      - /opt/appdata/crowdsec/dashboard/:/data/:rw
+      - ${APPFOLDER}/crowdsec/data/:/metabase-data/:rw
+      - ${APPFOLDER}/crowdsec/dashboard/:/data/:rw
     healthcheck:
       test: ["CMD", "cscli", "lapi", "status"]
       interval: 30s

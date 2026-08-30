@@ -14,13 +14,13 @@ services:
     networks:
       - proxy
     volumes:
-      - /opt/appdata/shinobipro/opt/shinobi/videos:/opt/shinobi/videos:rw,slave
-      - /opt/appdata/shinobipro/dev/shm/streams:/dev/shm/streams:rw
-      - /opt/appdata/shinobipro:/config:rw
-      - /opt/appdata/shinobipro/var/lib/mysql:/var/lib/mysql:rw
-      - /opt/appdata/shinobipro/opt/shinobi/libs/customAutoLoad:/opt/shinobi/libs/customAutoLoad:rw
-      - /opt/appdata/shinobipro/usr/share/zoneinfo/:/usr/share/zoneinfo/:ro
-      - /opt/appdata/shinobipro/etc/localtime:/etc/localtime:ro
+      - ${APPFOLDER}/shinobipro/opt/shinobi/videos:/opt/shinobi/videos:rw,slave
+      - ${APPFOLDER}/shinobipro/dev/shm/streams:/dev/shm/streams:rw
+      - ${APPFOLDER}/shinobipro:/config:rw
+      - ${APPFOLDER}/shinobipro/var/lib/mysql:/var/lib/mysql:rw
+      - ${APPFOLDER}/shinobipro/opt/shinobi/libs/customAutoLoad:/opt/shinobi/libs/customAutoLoad:rw
+      - ${APPFOLDER}/shinobipro/usr/share/zoneinfo/:/usr/share/zoneinfo/:ro
+      - ${APPFOLDER}/shinobipro/etc/localtime:/etc/localtime:ro
     healthcheck:
       test: ["CMD-SHELL", "wget --no-verbose --tries=1 --spider http://localhost:8080/ || exit 1"]
       interval: 30s

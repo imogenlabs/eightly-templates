@@ -14,12 +14,12 @@ services:
     networks:
       - proxy
     volumes:
-      - /opt/appdata/alertmanager/storage:/alertmanager:rw
+      - ${APPFOLDER}/alertmanager/storage:/alertmanager:rw
       # .yml, not .yaml. The image's own CMD is
       # --config.file=/etc/alertmanager/alertmanager.yml, so a .yaml mounted
       # beside it was never opened: Alertmanager started on its built-in
       # defaults and every edit to the mounted file did nothing (EOS-1105).
-      - /opt/appdata/alertmanager/alertmanager.yml:/etc/alertmanager/alertmanager.yml:rw
+      - ${APPFOLDER}/alertmanager/alertmanager.yml:/etc/alertmanager/alertmanager.yml:rw
     healthcheck:
       test: ["CMD-SHELL", "wget --no-verbose --tries=1 --spider http://localhost:9093/ || exit 1"]
       interval: 30s

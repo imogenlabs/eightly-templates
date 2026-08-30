@@ -14,9 +14,9 @@ services:
     networks:
       - proxy
     volumes:
-      - /opt/appdata/STConfig/Config:/home/node/app/config:rw
-      - /opt/appdata/STConfig/Plugins:/plugins:rw
-      - /opt/appdata/STConfig/Data:/home/node/app/data:rw
+      - ${APPFOLDER}/STConfig/Config:/home/node/app/config:rw
+      - ${APPFOLDER}/STConfig/Plugins:/plugins:rw
+      - ${APPFOLDER}/STConfig/Data:/home/node/app/data:rw
     healthcheck:
       test: ["CMD-SHELL", "wget --no-verbose --tries=1 --spider http://localhost:8000/ || exit 1"]
       interval: 30s

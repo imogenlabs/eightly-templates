@@ -24,9 +24,9 @@ services:
     networks:
       - proxy
     volumes:
-      - /opt/appdata/sftpgo/data:/srv/sftpgo/data:rw
-      - /opt/appdata/sftpgo/backups:/srv/sftpgo/backups:rw
-      - /opt/appdata/sftpgo/config:/var/lib/sftpgo:rw
+      - ${APPFOLDER}/sftpgo/data:/srv/sftpgo/data:rw
+      - ${APPFOLDER}/sftpgo/backups:/srv/sftpgo/backups:rw
+      - ${APPFOLDER}/sftpgo/config:/var/lib/sftpgo:rw
       - /opt/data:/data:rw
     healthcheck:
       test: ["CMD", "curl", "-f", "http://localhost:8080/healthz"]

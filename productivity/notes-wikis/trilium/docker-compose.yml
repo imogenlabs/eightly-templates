@@ -14,8 +14,8 @@ services:
     networks:
       - proxy
     volumes:
-      - /opt/appdata/trilium:/home/node/trilium-data:rw
-      - /opt/appdata/trilium/backup:/home/node/trilium-data/backup:rw
+      - ${APPFOLDER}/trilium:/home/node/trilium-data:rw
+      - ${APPFOLDER}/trilium/backup:/home/node/trilium-data/backup:rw
     healthcheck:
       test: ["CMD", "curl", "-f", "http://localhost:8080/api/health-check"]
       interval: 30s

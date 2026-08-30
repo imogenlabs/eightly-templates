@@ -15,7 +15,7 @@ services:
       - proxy
     volumes:
       - array_media:/media:rw
-      - /opt/appdata/dim:/opt/dim/config:rw
+      - ${APPFOLDER}/dim:/opt/dim/config:rw
     healthcheck:
       test: ["CMD-SHELL", "wget --no-verbose --tries=1 --spider http://localhost:8000/ || exit 1"]
       interval: 30s

@@ -16,9 +16,9 @@ services:
     networks:
       - proxy
     volumes:
-      - /opt/appdata/agent-dvr/agent/Media/XML/:/agent/Media/XML/:rw
-      - /opt/appdata/agent-dvr/agent/Media/WebServerRoot/Media/:/agent/Media/WebServerRoot/Media/:rw
-      - /opt/appdata/agent-dvr/agent/Commands:/agent/Commands:rw
+      - ${APPFOLDER}/agent-dvr/agent/Media/XML/:/agent/Media/XML/:rw
+      - ${APPFOLDER}/agent-dvr/agent/Media/WebServerRoot/Media/:/agent/Media/WebServerRoot/Media/:rw
+      - ${APPFOLDER}/agent-dvr/agent/Commands:/agent/Commands:rw
     healthcheck:
       test: ["CMD-SHELL", "wget --no-verbose --tries=1 --spider http://localhost:8090/ || exit 1"]
       interval: 30s

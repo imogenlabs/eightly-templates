@@ -14,8 +14,8 @@ services:
     networks:
       - proxy
     volumes:
-      - /opt/appdata/borgserver/sshkeys:/sshkeys:rw
-      - /opt/appdata/borgserver/backup:/backup:rw
+      - ${APPFOLDER}/borgserver/sshkeys:/sshkeys:rw
+      - ${APPFOLDER}/borgserver/backup:/backup:rw
     labels:
       - "traefik.enable=true"
       - "traefik.docker.network=proxy"

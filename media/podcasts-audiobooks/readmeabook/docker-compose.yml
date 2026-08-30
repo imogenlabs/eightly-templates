@@ -15,12 +15,12 @@ services:
     networks:
       - proxy
     volumes:
-      - /opt/appdata/readmeabook/config:/app/config:rw
+      - ${APPFOLDER}/readmeabook/config:/app/config:rw
       - /opt/data/downloads:/downloads:rw
       - /opt/data/media/audiobooks:/media:rw
-      - /opt/appdata/readmeabook/pgdata:/var/lib/postgresql/data:rw
-      - /opt/appdata/readmeabook/redis:/var/lib/redis:rw
-      - /opt/appdata/readmeabook/cache:/app/cache:rw
+      - ${APPFOLDER}/readmeabook/pgdata:/var/lib/postgresql/data:rw
+      - ${APPFOLDER}/readmeabook/redis:/var/lib/redis:rw
+      - ${APPFOLDER}/readmeabook/cache:/app/cache:rw
     healthcheck:
       test: ["CMD-SHELL", "wget --no-verbose --tries=1 --spider http://localhost:3030/ || exit 1"]
       interval: 30s

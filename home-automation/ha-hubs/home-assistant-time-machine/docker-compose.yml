@@ -15,9 +15,9 @@ services:
     networks:
       - proxy
     volumes:
-      - /opt/appdata/home-assistant-time-machine/media:/media:rw
-      - /opt/appdata/home_assistant_time_machine/config:/config:rw
-      - /opt/appdata/home_assistant_time_machine/data:/data:rw
+      - ${APPFOLDER}/home-assistant-time-machine/media:/media:rw
+      - ${APPFOLDER}/home_assistant_time_machine/config:/config:rw
+      - ${APPFOLDER}/home_assistant_time_machine/data:/data:rw
     healthcheck:
       test: ["CMD-SHELL", "curl -f http://localhost:8123/ || exit 1"]
       interval: 30s

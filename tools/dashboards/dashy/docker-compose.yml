@@ -16,8 +16,8 @@ services:
     networks:
       - proxy
     volumes:
-      - /opt/appdata/dashy/app/user-data/:/app/user-data/:rw
-      - /opt/appdata/dashy/app/user-data/item-icons/:/app/user-data/item-icons/:rw
+      - ${APPFOLDER}/dashy/app/user-data/:/app/user-data/:rw
+      - ${APPFOLDER}/dashy/app/user-data/item-icons/:/app/user-data/item-icons/:rw
     healthcheck:
       test: ["CMD", "node", "/app/services/healthcheck"]
       interval: 30s

@@ -20,9 +20,9 @@ services:
     networks:
       - proxy
     volumes:
-      - /opt/appdata/discordsoundboard/etc/DiscordSoundboard/bin/sounds:/etc/DiscordSoundboard/bin/sounds:rw
-      - /opt/appdata/DiscordSoundboard:/discordDB:rw
-      - /opt/appdata/DiscordSoundboard:/etc/DiscordSoundboard/config:rw
+      - ${APPFOLDER}/discordsoundboard/etc/DiscordSoundboard/bin/sounds:/etc/DiscordSoundboard/bin/sounds:rw
+      - ${APPFOLDER}/DiscordSoundboard:/discordDB:rw
+      - ${APPFOLDER}/DiscordSoundboard:/etc/DiscordSoundboard/config:rw
     healthcheck:
       test: ["CMD-SHELL", "wget --no-verbose --tries=1 --spider http://localhost:8080/ || exit 1"]
       interval: 30s

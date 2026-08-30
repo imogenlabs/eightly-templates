@@ -16,7 +16,7 @@ services:
     networks:
       - proxy
     volumes:
-      - /opt/appdata/multitheftauto/serverdata/serverfiles:/serverdata/serverfiles:rw
+      - ${APPFOLDER}/multitheftauto/serverdata/serverfiles:/serverdata/serverfiles:rw
     healthcheck:
       test: ["CMD-SHELL", "wget --no-verbose --tries=1 --spider http://localhost:22003/ || exit 1"]
       interval: 30s

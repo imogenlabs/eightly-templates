@@ -14,8 +14,8 @@ services:
     networks:
       - proxy
     volumes:
-      - /opt/appdata/goaccess/var/log:/var/log:rw
-      - /opt/appdata/goaccess/var/www/goaccess:/var/www/goaccess:rw
+      - ${APPFOLDER}/goaccess/var/log:/var/log:rw
+      - ${APPFOLDER}/goaccess/var/www/goaccess:/var/www/goaccess:rw
     healthcheck:
       test: ["CMD-SHELL", "wget --no-verbose --tries=1 --spider http://localhost:7890/ || exit 1"]
       interval: 30s

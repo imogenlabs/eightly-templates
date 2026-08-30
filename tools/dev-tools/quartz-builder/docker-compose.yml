@@ -18,8 +18,8 @@ services:
     networks:
       - proxy
     volumes:
-      - /opt/appdata/quartz-builder/vault:/vault:ro
-      - /opt/appdata/quartz_builder/output:/output:rw
+      - ${APPFOLDER}/quartz-builder/vault:/vault:ro
+      - ${APPFOLDER}/quartz_builder/output:/output:rw
     healthcheck:
       test: ["CMD-SHELL", "wget --no-verbose --tries=1 --spider http://localhost:3000/ || exit 1"]
       interval: 30s

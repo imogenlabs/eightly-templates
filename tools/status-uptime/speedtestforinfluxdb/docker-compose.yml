@@ -12,7 +12,7 @@ services:
     networks:
       - proxy
     volumes:
-      - /opt/appdata/speedtest-influxdb/config.ini:/src/config.ini:rw
+      - ${APPFOLDER}/speedtest-influxdb/config.ini:/src/config.ini:rw
     healthcheck:
       test: ["CMD", "influx", "ping"]
       interval: 10s

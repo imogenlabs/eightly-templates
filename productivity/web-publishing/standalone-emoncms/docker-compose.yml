@@ -33,8 +33,8 @@ services:
     networks:
       - proxy
     volumes:
-      - /opt/appdata/standalone-emoncms/var/opt/emoncms/phpfina/:/var/opt/emoncms/phpfina/:rw
-      - /opt/appdata/standalone-emoncms/var/opt/emoncms/phptimeseries/:/var/opt/emoncms/phptimeseries/:rw
+      - ${APPFOLDER}/standalone-emoncms/var/opt/emoncms/phpfina/:/var/opt/emoncms/phpfina/:rw
+      - ${APPFOLDER}/standalone-emoncms/var/opt/emoncms/phptimeseries/:/var/opt/emoncms/phptimeseries/:rw
     healthcheck:
       test: ["CMD-SHELL", "wget --no-verbose --tries=1 --spider http://localhost:80/ || exit 1"]
       interval: 30s

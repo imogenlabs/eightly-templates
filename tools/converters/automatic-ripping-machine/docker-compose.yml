@@ -16,11 +16,11 @@ services:
     networks:
       - proxy
     volumes:
-      - /opt/appdata/ARM/:/home/arm:rw
-      - /opt/appdata/ARM/music:/home/arm/Music:rw
-      - /opt/appdata/ARM/config:/etc/arm/config:rw
-      - /opt/appdata/ARM/logs:/home/arm/logs:rw
-      - /opt/appdata/ARM/media:/home/arm/media:rw
+      - ${APPFOLDER}/ARM/:/home/arm:rw
+      - ${APPFOLDER}/ARM/music:/home/arm/Music:rw
+      - ${APPFOLDER}/ARM/config:/etc/arm/config:rw
+      - ${APPFOLDER}/ARM/logs:/home/arm/logs:rw
+      - ${APPFOLDER}/ARM/media:/home/arm/media:rw
     privileged: true
     healthcheck:
       test: ["CMD-SHELL", "wget --no-verbose --tries=1 --spider http://localhost:8080/ || exit 1"]

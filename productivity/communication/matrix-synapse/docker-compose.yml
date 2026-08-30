@@ -18,7 +18,7 @@ services:
     networks:
       - proxy
     volumes:
-      - /opt/appdata/synapse:/data:rw
+      - ${APPFOLDER}/synapse:/data:rw
     healthcheck:
       test: ["CMD", "curl", "-fSs", "http://localhost:8008/health"]
       interval: 30s

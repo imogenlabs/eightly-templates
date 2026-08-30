@@ -33,8 +33,8 @@ services:
     networks:
       - proxy
     volumes:
-      - /opt/appdata/posteria/config/posters:/config/posters:rw
-      - /opt/appdata/posteria/logs:/config/data:rw
+      - ${APPFOLDER}/posteria/config/posters:/config/posters:rw
+      - ${APPFOLDER}/posteria/logs:/config/data:rw
     healthcheck:
       test: ["CMD-SHELL", "wget --no-verbose --tries=1 --spider http://localhost:80/ || exit 1"]
       interval: 30s

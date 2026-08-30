@@ -18,8 +18,8 @@ services:
     networks:
       - proxy
     volumes:
-      - /opt/appdata/windmill/logs:/tmp/windmill/logs:rw
-      - /opt/appdata/windmill/cache:/tmp/windmill/cache:rw
+      - ${APPFOLDER}/windmill/logs:/tmp/windmill/logs:rw
+      - ${APPFOLDER}/windmill/cache:/tmp/windmill/cache:rw
       - /var/run/docker.sock:/var/run/docker.sock:rw
     healthcheck:
       test: ["CMD-SHELL", "wget --no-verbose --tries=1 --spider http://localhost:8000/ || exit 1"]

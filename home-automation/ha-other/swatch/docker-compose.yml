@@ -14,10 +14,10 @@ services:
     networks:
       - proxy
     volumes:
-      - /opt/appdata/swatch:/config:rw
+      - ${APPFOLDER}/swatch:/config:rw
       - /opt/media/swatch/:/media/:rw
-      - /opt/appdata/database/swatch/:/database/:rw
-      - /opt/appdata/swatch/etc/localtime:/etc/localtime:rw
+      - ${APPFOLDER}/database/swatch/:/database/:rw
+      - ${APPFOLDER}/swatch/etc/localtime:/etc/localtime:rw
     healthcheck:
       test: ["CMD-SHELL", "wget --no-verbose --tries=1 --spider http://localhost:4500/ || exit 1"]
       interval: 30s

@@ -14,10 +14,10 @@ services:
     networks:
       - proxy
     volumes:
-      - /opt/appdata/plex-generate-vid-previews/plex:/plex:rw
-      - /opt/appdata/plex-generate-vid-previews/data/movies:/data/movies:ro
-      - /opt/appdata/plex-generate-vid-previews/data/tv:/data/tv:ro
-      - /opt/appdata/plex-generate-vid-previews/config:/config:rw
+      - ${APPFOLDER}/plex-generate-vid-previews/plex:/plex:rw
+      - ${APPFOLDER}/plex-generate-vid-previews/data/movies:/data/movies:ro
+      - ${APPFOLDER}/plex-generate-vid-previews/data/tv:/data/tv:ro
+      - ${APPFOLDER}/plex-generate-vid-previews/config:/config:rw
     healthcheck:
       test: ["CMD-SHELL", "curl -f http://localhost:8080/identity || exit 1"]
       interval: 30s

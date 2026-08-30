@@ -14,10 +14,10 @@ services:
     networks:
       - proxy
     volumes:
-      - /opt/appdata/iPXE-buildweb/logs:/logs:rw
-      - /opt/appdata/iPXE-buildweb/ipxe:/ipxe:rw
-      - /opt/appdata/iPXE-buildweb/ipxe-buildweb:/ipxe-buildweb:rw
-      - /opt/appdata/iPXE-buildweb/cache:/cache:rw
+      - ${APPFOLDER}/iPXE-buildweb/logs:/logs:rw
+      - ${APPFOLDER}/iPXE-buildweb/ipxe:/ipxe:rw
+      - ${APPFOLDER}/iPXE-buildweb/ipxe-buildweb:/ipxe-buildweb:rw
+      - ${APPFOLDER}/iPXE-buildweb/cache:/cache:rw
     healthcheck:
       test: ["CMD-SHELL", "wget --no-verbose --tries=1 --spider http://localhost:80/ || exit 1"]
       interval: 30s

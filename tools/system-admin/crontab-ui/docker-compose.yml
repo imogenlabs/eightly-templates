@@ -16,8 +16,8 @@ services:
     networks:
       - proxy
     volumes:
-      - /opt/appdata/crontab-ui/etc/crontabs:/etc/crontabs:rw
-      - /opt/appdata/crontab-ui:/crontab-ui/crontabs:rw
+      - ${APPFOLDER}/crontab-ui/etc/crontabs:/etc/crontabs:rw
+      - ${APPFOLDER}/crontab-ui:/crontab-ui/crontabs:rw
     healthcheck:
       test: ["CMD-SHELL", "wget --no-verbose --tries=1 --spider http://localhost:8000/ || exit 1"]
       interval: 30s

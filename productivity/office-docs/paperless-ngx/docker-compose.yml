@@ -22,10 +22,10 @@ services:
     networks:
       - proxy
     volumes:
-      - /opt/appdata/paperless-ngx/data:/usr/src/paperless/data:rw
-      - /opt/appdata/paperless-ngx/usr/src/paperless/media:/usr/src/paperless/media:rw
-      - /opt/appdata/paperless-ngx/usr/src/paperless/consume:/usr/src/paperless/consume:rw
-      - /opt/appdata/paperless-ngx/usr/src/paperless/export:/usr/src/paperless/export:rw
+      - ${APPFOLDER}/paperless-ngx/data:/usr/src/paperless/data:rw
+      - ${APPFOLDER}/paperless-ngx/usr/src/paperless/media:/usr/src/paperless/media:rw
+      - ${APPFOLDER}/paperless-ngx/usr/src/paperless/consume:/usr/src/paperless/consume:rw
+      - ${APPFOLDER}/paperless-ngx/usr/src/paperless/export:/usr/src/paperless/export:rw
     healthcheck:
       test: ["CMD-SHELL", "curl -f http://localhost:8000/ || exit 1"]
       interval: 30s

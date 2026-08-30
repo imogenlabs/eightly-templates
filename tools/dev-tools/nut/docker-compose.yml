@@ -14,10 +14,10 @@ services:
     networks:
       - proxy
     volumes:
-      - /opt/appdata/nut/nut/titles:/nut/titles:rw
-      - /opt/appdata/nut/nut/conf:/nut/conf:rw
-      - /opt/appdata/nut/nut/_NSPOUT:/nut/_NSPOUT:rw
-      - /opt/appdata/nut/nut/titledb:/nut/titledb:rw
+      - ${APPFOLDER}/nut/nut/titles:/nut/titles:rw
+      - ${APPFOLDER}/nut/nut/conf:/nut/conf:rw
+      - ${APPFOLDER}/nut/nut/_NSPOUT:/nut/_NSPOUT:rw
+      - ${APPFOLDER}/nut/nut/titledb:/nut/titledb:rw
     healthcheck:
       test: ["CMD-SHELL", "wget --no-verbose --tries=1 --spider http://localhost:9000/ || exit 1"]
       interval: 30s

@@ -31,10 +31,10 @@ services:
     networks:
       - proxy
     volumes:
-      - /opt/appdata/dawarich/imports:/var/app/tmp/imports/watched:rw
-      - /opt/appdata/dawarich/storage:/var/app/storage:rw
-      - /opt/appdata/dawarich/db_data:/dawarich_db_data:rw
-      - /opt/appdata/dawarich/wwwroot:/var/app/public:rw
+      - ${APPFOLDER}/dawarich/imports:/var/app/tmp/imports/watched:rw
+      - ${APPFOLDER}/dawarich/storage:/var/app/storage:rw
+      - ${APPFOLDER}/dawarich/db_data:/dawarich_db_data:rw
+      - ${APPFOLDER}/dawarich/wwwroot:/var/app/public:rw
     healthcheck:
       test: ["CMD-SHELL", "wget --no-verbose --tries=1 --spider http://localhost:3000/ || exit 1"]
       interval: 30s

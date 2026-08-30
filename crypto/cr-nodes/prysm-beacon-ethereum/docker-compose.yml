@@ -17,7 +17,7 @@ services:
     networks:
       - proxy
     volumes:
-      - /opt/appdata/prysm:/data:rw
+      - ${APPFOLDER}/prysm:/data:rw
     healthcheck:
       test: ["CMD-SHELL", "wget --no-verbose --tries=1 --spider http://localhost:3500/ || exit 1"]
       interval: 30s

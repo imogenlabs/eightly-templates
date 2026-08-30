@@ -17,7 +17,7 @@ services:
     networks:
       - proxy
     volumes:
-      - /opt/appdata/radarr:/config:rw
+      - ${APPFOLDER}/radarr:/config:rw
       - unionfs_data:/data
     healthcheck:
       test: ["CMD-SHELL", "curl -f http://localhost:7878/ping || exit 1"]

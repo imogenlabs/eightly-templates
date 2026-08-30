@@ -18,10 +18,10 @@ services:
     networks:
       - proxy
     volumes:
-      - /opt/appdata/youtube-dl-material/app/audio/:/app/audio/:rw
-      - /opt/appdata/youtube-dl-material/app/video/:/app/video/:rw
-      - /opt/appdata/youtube-dl-material/app/subscriptions/:/app/subscriptions/:rw
-      - /opt/appdata/youtubedl-material:/app/appdata:rw
+      - ${APPFOLDER}/youtube-dl-material/app/audio/:/app/audio/:rw
+      - ${APPFOLDER}/youtube-dl-material/app/video/:/app/video/:rw
+      - ${APPFOLDER}/youtube-dl-material/app/subscriptions/:/app/subscriptions/:rw
+      - ${APPFOLDER}/youtubedl-material:/app/appdata:rw
     healthcheck:
       test: ["CMD-SHELL", "wget --no-verbose --tries=1 --spider http://localhost:17442/ || exit 1"]
       interval: 30s

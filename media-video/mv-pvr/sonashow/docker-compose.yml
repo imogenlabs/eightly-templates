@@ -14,8 +14,8 @@ services:
     networks:
       - proxy
     volumes:
-      - /opt/appdata/sonashow/sonashow/config:/sonashow/config:rw
-      - /opt/appdata/sonashow/etc/localtime:/etc/localtime:ro
+      - ${APPFOLDER}/sonashow/sonashow/config:/sonashow/config:rw
+      - ${APPFOLDER}/sonashow/etc/localtime:/etc/localtime:ro
     healthcheck:
       test: ["CMD-SHELL", "wget --no-verbose --tries=1 --spider http://localhost:5000/ || exit 1"]
       interval: 30s

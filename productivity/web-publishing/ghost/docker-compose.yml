@@ -18,7 +18,7 @@ services:
     networks:
       - proxy
     volumes:
-      - /opt/appdata/ghost/content:/var/lib/ghost/content:rw
+      - ${APPFOLDER}/ghost/content:/var/lib/ghost/content:rw
     healthcheck:
       test: ["CMD", "curl", "-f", "http://localhost:2368/ghost/api/admin/site/"]
       interval: 30s

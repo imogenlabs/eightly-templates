@@ -19,9 +19,9 @@ services:
     networks:
       - proxy
     volumes:
-      - /opt/appdata/jellyfin-with-request/data/tvshows:/data/tvshows:rw
-      - /opt/appdata/jellyfin-with-request/data/movies:/data/movies:rw
-      - /opt/appdata/jellyfin_with_request:/config:rw
+      - ${APPFOLDER}/jellyfin-with-request/data/tvshows:/data/tvshows:rw
+      - ${APPFOLDER}/jellyfin-with-request/data/movies:/data/movies:rw
+      - ${APPFOLDER}/jellyfin_with_request:/config:rw
     healthcheck:
       test: ["CMD-SHELL", "curl -f http://localhost:8096/health || exit 1"]
       interval: 30s

@@ -14,9 +14,9 @@ services:
     networks:
       - proxy
     volumes:
-      - /opt/appdata/nextcloud-multimedia/var/www/html:/var/www/html:rw
-      - /opt/appdata/nextcloud-multimedia/var/www/html/custom_apps:/var/www/html/custom_apps:rw
-      - /opt/appdata/nextcloud-multimedia/var/www/html/config:/var/www/html/config:rw
+      - ${APPFOLDER}/nextcloud-multimedia/var/www/html:/var/www/html:rw
+      - ${APPFOLDER}/nextcloud-multimedia/var/www/html/custom_apps:/var/www/html/custom_apps:rw
+      - ${APPFOLDER}/nextcloud-multimedia/var/www/html/config:/var/www/html/config:rw
     healthcheck:
       test: ["CMD", "curl", "-f", "http://localhost:80/status.php"]
       interval: 30s

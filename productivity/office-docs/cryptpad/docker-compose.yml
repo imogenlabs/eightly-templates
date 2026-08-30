@@ -18,14 +18,14 @@ services:
     networks:
       - proxy
     volumes:
-      - /opt/appdata/cryptpad/blob:/cryptpad/blob:rw
-      - /opt/appdata/cryptpad/block:/cryptpad/block:rw
-      - /opt/appdata/cryptpad/customize:/cryptpad/customize:rw
-      - /opt/appdata/cryptpad/data:/cryptpad/data:rw
-      - /opt/appdata/cryptpad/datastore:/cryptpad/datastore:rw
-      - /opt/appdata/cryptpad/config/config.js:/cryptpad/config/config.js:rw
-      - /opt/appdata/cryptpad/cryptpad/onlyoffice-conf:/cryptpad/onlyoffice-conf:rw
-      - /opt/appdata/cryptpad/cryptpad/www/common/onlyoffice/dist:/cryptpad/www/common/onlyoffice/dist:rw
+      - ${APPFOLDER}/cryptpad/blob:/cryptpad/blob:rw
+      - ${APPFOLDER}/cryptpad/block:/cryptpad/block:rw
+      - ${APPFOLDER}/cryptpad/customize:/cryptpad/customize:rw
+      - ${APPFOLDER}/cryptpad/data:/cryptpad/data:rw
+      - ${APPFOLDER}/cryptpad/datastore:/cryptpad/datastore:rw
+      - ${APPFOLDER}/cryptpad/config/config.js:/cryptpad/config/config.js:rw
+      - ${APPFOLDER}/cryptpad/cryptpad/onlyoffice-conf:/cryptpad/onlyoffice-conf:rw
+      - ${APPFOLDER}/cryptpad/cryptpad/www/common/onlyoffice/dist:/cryptpad/www/common/onlyoffice/dist:rw
     healthcheck:
       test: ["CMD-SHELL", "wget --no-verbose --tries=1 --spider http://localhost:3000/ || exit 1"]
       interval: 30s

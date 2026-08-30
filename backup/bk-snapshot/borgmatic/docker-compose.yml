@@ -16,10 +16,10 @@ services:
       - /boot:/boot:ro
       - /opt/data/borg_backup/repo:/opt/borg-repository:rw,slave
       - /opt/data/borg_backup/cache:/root/.cache/borg:rw,slave
-      - /opt/appdata/borgmatic/config:/etc/borgmatic.d:rw
-      - /opt/appdata/borgmatic/borg_keys:/root/.config/borg:rw
-      - /opt/appdata/borgmatic/state:/root/.local/state/borgmatic:rw
-      - /opt/appdata/borgmatic/ssh_keys:/root/.ssh:rw
+      - ${APPFOLDER}/borgmatic/config:/etc/borgmatic.d:rw
+      - ${APPFOLDER}/borgmatic/borg_keys:/root/.config/borg:rw
+      - ${APPFOLDER}/borgmatic/state:/root/.local/state/borgmatic:rw
+      - ${APPFOLDER}/borgmatic/ssh_keys:/root/.ssh:rw
 networks:
   proxy:
     driver: bridge

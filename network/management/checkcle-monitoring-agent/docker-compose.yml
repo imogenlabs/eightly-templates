@@ -15,15 +15,15 @@ services:
     networks:
       - proxy
     volumes:
-      - /opt/appdata/checkcle-monitoring-agent/var/lib/monitoring-agent:/var/lib/monitoring-agent:rw
-      - /opt/appdata/checkcle-monitoring-agent/var/log/monitoring-agent:/var/log/monitoring-agent:rw
+      - ${APPFOLDER}/checkcle-monitoring-agent/var/lib/monitoring-agent:/var/lib/monitoring-agent:rw
+      - ${APPFOLDER}/checkcle-monitoring-agent/var/log/monitoring-agent:/var/log/monitoring-agent:rw
       - /var/run/docker.sock:/var/run/docker.sock:ro
-      - /opt/appdata/checkcle-monitoring-agent/host/proc:/host/proc:ro
-      - /opt/appdata/checkcle-monitoring-agent/host/etc:/host/etc:ro
-      - /opt/appdata/checkcle-monitoring-agent/host/sys:/host/sys:ro
-      - /opt/appdata/checkcle-monitoring-agent/host/root:/host/root:ro
-      - /opt/appdata/checkcle-monitoring-agent/host/var/run:/host/var/run:ro
-      - /opt/appdata/checkcle-monitoring-agent/host/dev:/host/dev:ro
+      - ${APPFOLDER}/checkcle-monitoring-agent/host/proc:/host/proc:ro
+      - ${APPFOLDER}/checkcle-monitoring-agent/host/etc:/host/etc:ro
+      - ${APPFOLDER}/checkcle-monitoring-agent/host/sys:/host/sys:ro
+      - ${APPFOLDER}/checkcle-monitoring-agent/host/root:/host/root:ro
+      - ${APPFOLDER}/checkcle-monitoring-agent/host/var/run:/host/var/run:ro
+      - ${APPFOLDER}/checkcle-monitoring-agent/host/dev:/host/dev:ro
     healthcheck:
       test: ["CMD-SHELL", "wget --no-verbose --tries=1 --spider http://localhost:8081/ || exit 1"]
       interval: 30s

@@ -25,8 +25,8 @@ services:
     networks:
       - proxy
     volumes:
-      - /opt/appdata/kokoro-fastapi-zh/models:/app/api/src/models:rw
-      - /opt/appdata/kokoro-fastapi-zh/voices:/app/api/src/voices:rw
+      - ${APPFOLDER}/kokoro-fastapi-zh/models:/app/api/src/models:rw
+      - ${APPFOLDER}/kokoro-fastapi-zh/voices:/app/api/src/voices:rw
     healthcheck:
       test: ["CMD-SHELL", "wget --no-verbose --tries=1 --spider http://localhost:8880/ || exit 1"]
       interval: 30s

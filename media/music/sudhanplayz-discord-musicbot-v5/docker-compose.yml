@@ -16,7 +16,7 @@ services:
     networks:
       - proxy
     volumes:
-      - /opt/appdata/sudhanplayz-discord-musicbot-v5/usr/src/app/config.js:/usr/src/app/config.js:rw
+      - ${APPFOLDER}/sudhanplayz-discord-musicbot-v5/usr/src/app/config.js:/usr/src/app/config.js:rw
     healthcheck:
       test: ["CMD-SHELL", "wget --no-verbose --tries=1 --spider http://localhost:4200/ || exit 1"]
       interval: 30s

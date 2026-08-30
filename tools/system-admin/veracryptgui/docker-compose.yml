@@ -15,10 +15,10 @@ services:
     networks:
       - proxy
     volumes:
-      - /opt/appdata/veracryptgui/config:/config:rw
-      - /opt/appdata/veracryptgui/opt/containers:/opt/containers:rw
-      - /opt/appdata/veracryptgui/opt/disks:/opt/disks:rw,shared
-      - /opt/appdata/veracryptgui/media:/media:rw,shared
+      - ${APPFOLDER}/veracryptgui/config:/config:rw
+      - ${APPFOLDER}/veracryptgui/opt/containers:/opt/containers:rw
+      - ${APPFOLDER}/veracryptgui/opt/disks:/opt/disks:rw,shared
+      - ${APPFOLDER}/veracryptgui/media:/media:rw,shared
     privileged: true
     healthcheck:
       test: ["CMD-SHELL", "wget --no-verbose --tries=1 --spider http://localhost:5800/ || exit 1"]

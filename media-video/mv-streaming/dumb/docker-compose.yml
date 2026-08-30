@@ -20,11 +20,11 @@ services:
     networks:
       - proxy
     volumes:
-      - /opt/appdata/DUMB/config:/config:rw
-      - /opt/appdata/DUMB/log:/log:rw
-      - /opt/appdata/DUMB/opt/debrid:/opt/debrid:rw,shared
-      - /opt/appdata/DUMB/cache:/cache:rw
-      - /opt/appdata/DUMB/data:/data:rw
+      - ${APPFOLDER}/DUMB/config:/config:rw
+      - ${APPFOLDER}/DUMB/log:/log:rw
+      - ${APPFOLDER}/DUMB/opt/debrid:/opt/debrid:rw,shared
+      - ${APPFOLDER}/DUMB/cache:/cache:rw
+      - ${APPFOLDER}/DUMB/data:/data:rw
     healthcheck:
       test: ["CMD-SHELL", "wget --no-verbose --tries=1 --spider http://localhost:32400/ || exit 1"]
       interval: 30s

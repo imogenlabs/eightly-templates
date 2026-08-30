@@ -37,8 +37,8 @@ services:
     networks:
       - proxy
     volumes:
-      - /opt/appdata/appdata/ferdium-server/data:/data:rw
-      - /opt/appdata/appdata/ferdium-server/recipes:/app/recipes:rw
+      - ${APPFOLDER}/ferdium-server/data:/data:rw
+      - ${APPFOLDER}/ferdium-server/recipes:/app/recipes:rw
     healthcheck:
       test: ["CMD-SHELL", "wget --no-verbose --tries=1 --spider http://localhost:3333/ || exit 1"]
       interval: 30s

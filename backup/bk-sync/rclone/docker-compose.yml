@@ -25,8 +25,8 @@ services:
     networks:
       - proxy
     volumes:
-      - /opt/appdata/rclone/config/rclone:/config/rclone:rw
-      - /opt/appdata/rclone/data:/data:rw
+      - ${APPFOLDER}/rclone/config/rclone:/config/rclone:rw
+      - ${APPFOLDER}/rclone/data:/data:rw
     healthcheck:
       # 401 means the daemon is up and authenticating, which is health. Plain
       # --spider treats any non-2xx as dead, so it would report a correctly

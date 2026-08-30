@@ -24,7 +24,7 @@ services:
     networks:
       - proxy
     volumes:
-      - /opt/appdata/webdav/data:/var/lib/dav:rw
+      - ${APPFOLDER}/webdav/data:/var/lib/dav:rw
     healthcheck:
       # An authenticated share answers 401 at /, which is health, not failure.
       test: ["CMD-SHELL", "wget -q -S -O /dev/null http://localhost:80/ 2>&1 | grep -qE 'HTTP/[0-9.]+ (200|401)' || exit 1"]

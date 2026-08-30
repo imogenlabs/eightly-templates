@@ -24,8 +24,8 @@ services:
     networks:
       - proxy
     volumes:
-      - /opt/appdata/stash/config:/config:rw
-      - /opt/appdata/stash/data:/data:rw
+      - ${APPFOLDER}/stash/config:/config:rw
+      - ${APPFOLDER}/stash/data:/data:rw
     healthcheck:
       test: ["CMD", "curl", "-f", "http://localhost:9999/"]
       interval: 30s

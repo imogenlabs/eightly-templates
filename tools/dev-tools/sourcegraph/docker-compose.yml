@@ -16,8 +16,8 @@ services:
     networks:
       - proxy
     volumes:
-      - /opt/appdata/appdata/sourcegraph/config:/etc/sourcegraph:rw
-      - /opt/appdata/appdata/sourcegraph/data:/var/opt/sourcegraph:rw
+      - ${APPFOLDER}/sourcegraph/config:/etc/sourcegraph:rw
+      - ${APPFOLDER}/sourcegraph/data:/var/opt/sourcegraph:rw
     healthcheck:
       test: ["CMD-SHELL", "wget --no-verbose --tries=1 --spider http://localhost:7080/ || exit 1"]
       interval: 30s

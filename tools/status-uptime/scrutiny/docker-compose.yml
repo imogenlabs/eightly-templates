@@ -16,8 +16,8 @@ services:
     volumes:
       - /run/udev:/run/udev:ro
       - /dev/disk:/dev/disk:ro
-      - /opt/appdata/scrutiny/opt/scrutiny/config:/opt/scrutiny/config:rw
-      - /opt/appdata/scrutiny/opt/scrutiny/influxdb:/opt/scrutiny/influxdb:rw
+      - ${APPFOLDER}/scrutiny/opt/scrutiny/config:/opt/scrutiny/config:rw
+      - ${APPFOLDER}/scrutiny/opt/scrutiny/influxdb:/opt/scrutiny/influxdb:rw
     privileged: true
     healthcheck:
       test: ["CMD-SHELL", "wget --no-verbose --tries=1 --spider http://localhost:8080/ || exit 1"]

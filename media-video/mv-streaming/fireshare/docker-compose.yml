@@ -22,9 +22,9 @@ services:
     networks:
       - proxy
     volumes:
-      - /opt/appdata/fireshare/data:/data:rw
-      - /opt/appdata/fireshare/videos:/videos:rw
-      - /opt/appdata/fireshare/processed:/processed:rw
+      - ${APPFOLDER}/fireshare/data:/data:rw
+      - ${APPFOLDER}/fireshare/videos:/videos:rw
+      - ${APPFOLDER}/fireshare/processed:/processed:rw
     healthcheck:
       test: ["CMD-SHELL", "wget --no-verbose --tries=1 --spider http://localhost:80/ || exit 1"]
       interval: 30s

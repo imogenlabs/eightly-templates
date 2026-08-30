@@ -14,11 +14,11 @@ services:
     networks:
       - proxy
     volumes:
-      - /opt/appdata/cubebackup365/index:/cubebackup_index:rw
-      - /opt/appdata/cubebackup-microsoft365/cubebackup_data:/cubebackup_data:rw
-      - /opt/appdata/cubebackup365/cfg:/opt/cubebackup365/etc:rw
-      - /opt/appdata/cubebackup365/data:/opt/cubebackup365/data:rw
-      - /opt/appdata/cubebackup365/log:/opt/cubebackup365/log:rw
+      - ${APPFOLDER}/cubebackup365/index:/cubebackup_index:rw
+      - ${APPFOLDER}/cubebackup-microsoft365/cubebackup_data:/cubebackup_data:rw
+      - ${APPFOLDER}/cubebackup365/cfg:/opt/cubebackup365/etc:rw
+      - ${APPFOLDER}/cubebackup365/data:/opt/cubebackup365/data:rw
+      - ${APPFOLDER}/cubebackup365/log:/opt/cubebackup365/log:rw
     healthcheck:
       test: ["CMD-SHELL", "wget --no-verbose --tries=1 --spider http://localhost:80/ || exit 1"]
       interval: 30s

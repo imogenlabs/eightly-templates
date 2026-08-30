@@ -15,9 +15,9 @@ services:
     networks:
       - proxy
     volumes:
-      - /opt/appdata/duplicati/config:/config:rw
-      - /opt/appdata/duplicati/backups:/backups:rw
-      - /opt/appdata/duplicati/source:/source:rw
+      - ${APPFOLDER}/duplicati/config:/config:rw
+      - ${APPFOLDER}/duplicati/backups:/backups:rw
+      - ${APPFOLDER}/duplicati/source:/source:rw
     healthcheck:
       test: ["CMD-SHELL", "curl -f http://localhost:8200/ || exit 1"]
       interval: 30s

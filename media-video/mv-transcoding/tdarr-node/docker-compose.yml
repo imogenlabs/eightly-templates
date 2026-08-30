@@ -18,10 +18,10 @@ services:
     networks:
       - proxy
     volumes:
-      - /opt/appdata/tdarr/configs:/app/configs:rw
-      - /opt/appdata/tdarr/logs:/app/logs:rw
-      - /opt/appdata/tdarr-node/opt/media:/opt/media:rw
-      - /opt/appdata/tdarr-node/temp:/temp:rw
+      - ${APPFOLDER}/tdarr/configs:/app/configs:rw
+      - ${APPFOLDER}/tdarr/logs:/app/logs:rw
+      - ${APPFOLDER}/tdarr-node/opt/media:/opt/media:rw
+      - ${APPFOLDER}/tdarr-node/temp:/temp:rw
     healthcheck:
       test: ["CMD-SHELL", "wget --no-verbose --tries=1 --spider http://localhost:8267/ || exit 1"]
       interval: 30s

@@ -13,10 +13,10 @@ services:
     networks:
       - proxy
     volumes:
-      - /opt/appdata/qbitrr/sonarr.db:/sonarr.db:ro
-      - /opt/appdata/qbitrr/radarr.db:/radarr.db:ro
-      - /opt/appdata/qbitrr/completed_downloads:/completed_downloads:rw
-      - /opt/appdata/qbitrr:/config:rw
+      - ${APPFOLDER}/qbitrr/sonarr.db:/sonarr.db:ro
+      - ${APPFOLDER}/qbitrr/radarr.db:/radarr.db:ro
+      - ${APPFOLDER}/qbitrr/completed_downloads:/completed_downloads:rw
+      - ${APPFOLDER}/qbitrr:/config:rw
 networks:
   proxy:
     driver: bridge

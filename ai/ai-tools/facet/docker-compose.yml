@@ -15,8 +15,8 @@ services:
     networks:
       - proxy
     volumes:
-      - /opt/appdata/facet/data:/data:rw
-      - /opt/appdata/facet/uploads:/uploads:rw
+      - ${APPFOLDER}/facet/data:/data:rw
+      - ${APPFOLDER}/facet/uploads:/uploads:rw
     healthcheck:
       test: ["CMD-SHELL", "wget --no-verbose --tries=1 --spider http://localhost:8080/ || exit 1"]
       interval: 30s

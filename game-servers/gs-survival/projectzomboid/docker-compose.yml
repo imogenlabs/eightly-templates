@@ -15,8 +15,8 @@ services:
     networks:
       - proxy
     volumes:
-      - /opt/appdata/projectzomboid/serverdata/steamcmd:/serverdata/steamcmd:rw
-      - /opt/appdata/projectzomboid/serverdata/serverfiles:/serverdata/serverfiles:rw
+      - ${APPFOLDER}/projectzomboid/serverdata/steamcmd:/serverdata/steamcmd:rw
+      - ${APPFOLDER}/projectzomboid/serverdata/serverfiles:/serverdata/serverfiles:rw
     healthcheck:
       test: ["CMD-SHELL", "wget --no-verbose --tries=1 --spider http://localhost:16261/ || exit 1"]
       interval: 30s

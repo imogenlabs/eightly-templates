@@ -25,7 +25,7 @@ services:
     networks:
       - proxy
     volumes:
-      - /opt/appdata/ntfy:/config:rw
+      - ${APPFOLDER}/ntfy:/config:rw
     healthcheck:
       test: ["CMD-SHELL", "wget -q --tries=1 http://localhost:80/v1/health -O - | grep -Eo '\"healthy\"\\s*:\\s*true' || exit 1"]
       interval: 30s

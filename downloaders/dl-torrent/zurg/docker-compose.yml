@@ -14,9 +14,9 @@ services:
     networks:
       - proxy
     volumes:
-      - /opt/appdata/zurg/config.yml:/app/config.yml:rw
-      - /opt/appdata/zurg/app/plex_update.sh:/app/plex_update.sh:rw
-      - /opt/appdata/zurg/data:/app/data:rw
+      - ${APPFOLDER}/zurg/config.yml:/app/config.yml:rw
+      - ${APPFOLDER}/zurg/app/plex_update.sh:/app/plex_update.sh:rw
+      - ${APPFOLDER}/zurg/data:/app/data:rw
     healthcheck:
       test: ["CMD-SHELL", "wget --no-verbose --tries=1 --spider http://localhost:9999/ || exit 1"]
       interval: 30s

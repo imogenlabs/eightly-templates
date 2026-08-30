@@ -9,15 +9,15 @@ services:
       - PGID=${PGID:-1000}
       - PUID=${PUID:-1000}
       - TZ=${TZ:-UTC}
-      - DOCKGE_STACKS_DIR=/opt/appdata/dockge/stacks
+      - DOCKGE_STACKS_DIR=${APPFOLDER}/dockge/stacks
     ports:
       - 5001:5001/tcp
     networks:
       - proxy
     volumes:
       - /var/run/docker.sock:/var/run/docker.sock:rw
-      - /opt/appdata/dockge/data:/app/data:rw
-      - /opt/appdata/dockge/stacks:/opt/appdata/dockge/stacks:rw
+      - ${APPFOLDER}/dockge/data:/app/data:rw
+      - ${APPFOLDER}/dockge/stacks:${APPFOLDER}/dockge/stacks:rw
     healthcheck:
       test: ["CMD-SHELL", "wget --no-verbose --tries=1 --spider http://localhost:5001/ || exit 1"]
       interval: 30s

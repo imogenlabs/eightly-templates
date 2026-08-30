@@ -14,11 +14,11 @@ services:
     networks:
       - proxy
     volumes:
-      - /opt/appdata/vs-code-server/root/workspace:/root/workspace:rw
-      - /opt/appdata/vs-code-server/root/.vscode/cli-data:/root/.vscode/cli-data:rw
-      - /opt/appdata/vs-code-server/root/.vscode/server-data:/root/.vscode/server-data:rw
-      - /opt/appdata/vs-code-server/root/.vscode/user-data:/root/.vscode/user-data:rw
-      - /opt/appdata/vs-code-server/root/.vscode/extensions:/root/.vscode/extensions:rw
+      - ${APPFOLDER}/vs-code-server/root/workspace:/root/workspace:rw
+      - ${APPFOLDER}/vs-code-server/root/.vscode/cli-data:/root/.vscode/cli-data:rw
+      - ${APPFOLDER}/vs-code-server/root/.vscode/server-data:/root/.vscode/server-data:rw
+      - ${APPFOLDER}/vs-code-server/root/.vscode/user-data:/root/.vscode/user-data:rw
+      - ${APPFOLDER}/vs-code-server/root/.vscode/extensions:/root/.vscode/extensions:rw
     healthcheck:
       test: ["CMD-SHELL", "curl -f http://localhost:8000/healthz || exit 1"]
       interval: 30s

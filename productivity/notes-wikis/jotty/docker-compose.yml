@@ -27,9 +27,9 @@ services:
     networks:
       - proxy
     volumes:
-      - /opt/appdata/jotty/app/data:/app/data:rw
-      - /opt/appdata/jotty/app/config:/app/config:rw
-      - /opt/appdata/jotty/app/.next/cache:/app/.next/cache:rw
+      - ${APPFOLDER}/jotty/app/data:/app/data:rw
+      - ${APPFOLDER}/jotty/app/config:/app/config:rw
+      - ${APPFOLDER}/jotty/app/.next/cache:/app/.next/cache:rw
     healthcheck:
       test: ["CMD-SHELL", "wget --no-verbose --tries=1 --spider http://localhost:3000/ || exit 1"]
       interval: 30s

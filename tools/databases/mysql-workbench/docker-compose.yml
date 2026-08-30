@@ -16,7 +16,7 @@ services:
     networks:
       - proxy
     volumes:
-      - /opt/appdata/mysql-workbench/config:/config:rw
+      - ${APPFOLDER}/mysql-workbench/config:/config:rw
     healthcheck:
       test: ["CMD", "mysqladmin", "ping", "-h", "localhost"]
       interval: 10s

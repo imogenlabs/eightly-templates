@@ -17,9 +17,9 @@ services:
     networks:
       - proxy
     volumes:
-      - /opt/appdata/planka/user-avatars:/app/public/user-avatars:rw
-      - /opt/appdata/planka/project-background-images:/app/public/project-background-images:rw
-      - /opt/appdata/planka/attachments:/app/private/attachments:rw
+      - ${APPFOLDER}/planka/user-avatars:/app/public/user-avatars:rw
+      - ${APPFOLDER}/planka/project-background-images:/app/public/project-background-images:rw
+      - ${APPFOLDER}/planka/attachments:/app/private/attachments:rw
     healthcheck:
       test: ["CMD-SHELL", "wget --no-verbose --tries=1 --spider http://localhost:1337/ || exit 1"]
       interval: 30s

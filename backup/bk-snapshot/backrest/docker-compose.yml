@@ -17,10 +17,10 @@ services:
     networks:
       - proxy
     volumes:
-      - /opt/appdata/backrest/config:/config:rw
-      - /opt/appdata/backrest/cache:/cache:rw
-      - /opt/appdata/backrest/data:/data:rw
-      - /opt/appdata/backrest/repos:/repos:rw
+      - ${APPFOLDER}/backrest/config:/config:rw
+      - ${APPFOLDER}/backrest/cache:/cache:rw
+      - ${APPFOLDER}/backrest/data:/data:rw
+      - ${APPFOLDER}/backrest/repos:/repos:rw
       - /opt/backup:/backup:ro
     healthcheck:
       test: ["CMD-SHELL", "wget --no-verbose --tries=1 --spider http://localhost:9898/ || exit 1"]

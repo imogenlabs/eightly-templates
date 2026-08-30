@@ -14,8 +14,8 @@ services:
     networks:
       - proxy
     volumes:
-      - /opt/appdata/koshelf/books:/books:ro
-      - /opt/appdata/koshelf/settings:/settings:ro
+      - ${APPFOLDER}/koshelf/books:/books:ro
+      - ${APPFOLDER}/koshelf/settings:/settings:ro
     healthcheck:
       test: ["CMD-SHELL", "wget --no-verbose --tries=1 --spider http://localhost:3000/ || exit 1"]
       interval: 30s

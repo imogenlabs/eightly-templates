@@ -14,8 +14,8 @@ services:
     networks:
       - proxy
     volumes:
-      - /opt/appdata/ripper/out:/out:rw
-      - /opt/appdata/ripper:/config:rw
+      - ${APPFOLDER}/ripper/out:/out:rw
+      - ${APPFOLDER}/ripper:/config:rw
     privileged: true
     healthcheck:
       test: ["CMD-SHELL", "wget --no-verbose --tries=1 --spider http://localhost:9090/ || exit 1"]

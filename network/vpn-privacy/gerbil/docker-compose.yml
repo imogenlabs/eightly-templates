@@ -16,7 +16,7 @@ services:
     networks:
       - proxy
     volumes:
-      - /opt/appdata/gerbil/var/config:/var/config:rw
+      - ${APPFOLDER}/gerbil/var/config:/var/config:rw
     healthcheck:
       test: ["CMD-SHELL", "wget --no-verbose --tries=1 --spider http://localhost:51822/ || exit 1"]
       interval: 30s

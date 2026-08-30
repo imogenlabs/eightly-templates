@@ -24,10 +24,10 @@ services:
     networks:
       - proxy
     volumes:
-      - /opt/appdata/official-windows/storage:/storage:rw
-      - /opt/appdata/official-windows/shared:/data:rw
-      - /opt/appdata/binhex-official-windows/custom.iso:/custom.iso:rw
-      - /opt/appdata/binhex-official-windows/oem:/oem:rw
+      - ${APPFOLDER}/official-windows/storage:/storage:rw
+      - ${APPFOLDER}/official-windows/shared:/data:rw
+      - ${APPFOLDER}/binhex-official-windows/custom.iso:/custom.iso:rw
+      - ${APPFOLDER}/binhex-official-windows/oem:/oem:rw
     healthcheck:
       test: ["CMD-SHELL", "wget --no-verbose --tries=1 --spider http://localhost:8006/ || exit 1"]
       interval: 30s

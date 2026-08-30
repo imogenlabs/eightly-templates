@@ -22,7 +22,7 @@ services:
       - proxy
     volumes:
       - /opt/:/home/admin/sftp:rw
-      - /opt/appdata/sftp-fail2ban:/config:rw
+      - ${APPFOLDER}/sftp-fail2ban:/config:rw
     healthcheck:
       test: ["CMD", "fail2ban-client", "ping"]
       interval: 30s

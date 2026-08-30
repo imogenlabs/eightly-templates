@@ -26,9 +26,9 @@ services:
     networks:
       - proxy
     volumes:
-      - /opt/appdata/scriberr/db:/app/db:rw
-      - /opt/appdata/scriberr/config:/scriberr:rw
-      - /opt/appdata/scriberr/models:/scriberr/models:rw
+      - ${APPFOLDER}/scriberr/db:/app/db:rw
+      - ${APPFOLDER}/scriberr/config:/scriberr:rw
+      - ${APPFOLDER}/scriberr/models:/scriberr/models:rw
     healthcheck:
       test: ["CMD-SHELL", "wget --no-verbose --tries=1 --spider http://localhost:3000/ || exit 1"]
       interval: 30s

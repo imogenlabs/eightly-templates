@@ -14,8 +14,8 @@ services:
     networks:
       - proxy
     volumes:
-      - /opt/appdata/legit/var/www/git:/var/www/git:rw
-      - /opt/appdata/legit/config:/config:rw
+      - ${APPFOLDER}/legit/var/www/git:/var/www/git:rw
+      - ${APPFOLDER}/legit/config:/config:rw
     healthcheck:
       test: ["CMD-SHELL", "wget --no-verbose --tries=1 --spider http://localhost:5555/ || exit 1"]
       interval: 30s

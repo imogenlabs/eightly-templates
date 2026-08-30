@@ -14,10 +14,10 @@ services:
     networks:
       - proxy
     volumes:
-      - /opt/appdata/PiGalery/config:/app/data/config:rw
-      - /opt/appdata/pigallery2/app/data/images/:/app/data/images/:ro
-      - /opt/appdata/PiGalery/tmp:/app/data/tmp:rw
-      - /opt/appdata/PiGalery/db:/app/data/db:rw
+      - ${APPFOLDER}/PiGalery/config:/app/data/config:rw
+      - ${APPFOLDER}/pigallery2/app/data/images/:/app/data/images/:ro
+      - ${APPFOLDER}/PiGalery/tmp:/app/data/tmp:rw
+      - ${APPFOLDER}/PiGalery/db:/app/data/db:rw
     privileged: true
     healthcheck:
       test: ["CMD-SHELL", "wget --no-verbose --tries=1 --spider http://localhost:80/ || exit 1"]

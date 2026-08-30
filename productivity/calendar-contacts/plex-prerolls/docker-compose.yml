@@ -14,11 +14,11 @@ services:
     networks:
       - proxy
     volumes:
-      - /opt/appdata/plex_prerolls/files:/files:ro
-      - /opt/appdata/plex-prerolls/auto_rolls:/auto_rolls:rw
-      - /opt/appdata/plex_prerolls/config:/config:ro
-      - /opt/appdata/plex_prerolls/logs:/logs:rw
-      - /opt/appdata/plex_prerolls/renders:/renders:rw
+      - ${APPFOLDER}/plex_prerolls/files:/files:ro
+      - ${APPFOLDER}/plex-prerolls/auto_rolls:/auto_rolls:rw
+      - ${APPFOLDER}/plex_prerolls/config:/config:ro
+      - ${APPFOLDER}/plex_prerolls/logs:/logs:rw
+      - ${APPFOLDER}/plex_prerolls/renders:/renders:rw
     healthcheck:
       test: ["CMD-SHELL", "curl -f http://localhost:8283/identity || exit 1"]
       interval: 30s

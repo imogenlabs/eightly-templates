@@ -20,7 +20,7 @@ services:
     networks:
       - proxy
     volumes:
-      - /opt/appdata/minio/config:/config:rw
+      - ${APPFOLDER}/minio/config:/config:rw
     healthcheck:
       test: ["CMD", "curl", "-f", "http://localhost:9000/minio/health/live"]
       interval: 30s

@@ -19,7 +19,7 @@ services:
     networks:
       - proxy
     volumes:
-      - /opt/appdata/mainfrezzer-wireguard-client/etc/wireguard/:/etc/wireguard/:rw
+      - ${APPFOLDER}/mainfrezzer-wireguard-client/etc/wireguard/:/etc/wireguard/:rw
     healthcheck:
       test: ["CMD-SHELL", "wg show | grep -q interface || exit 1"]
       interval: 30s

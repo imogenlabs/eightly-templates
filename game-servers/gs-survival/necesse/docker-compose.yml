@@ -15,8 +15,8 @@ services:
     networks:
       - proxy
     volumes:
-      - /opt/appdata/necesse/serverdata/steamcmd:/serverdata/steamcmd:rw
-      - /opt/appdata/necesse/serverdata/serverfiles:/serverdata/serverfiles:rw
+      - ${APPFOLDER}/necesse/serverdata/steamcmd:/serverdata/steamcmd:rw
+      - ${APPFOLDER}/necesse/serverdata/serverfiles:/serverdata/serverfiles:rw
     healthcheck:
       test: ["CMD-SHELL", "wget --no-verbose --tries=1 --spider http://localhost:14159/ || exit 1"]
       interval: 30s

@@ -15,8 +15,8 @@ services:
     networks:
       - proxy
     volumes:
-      - /opt/appdata/donetick/config:/config:rw
-      - /opt/appdata/donetick/database:/usr/src/app/data:rw
+      - ${APPFOLDER}/donetick/config:/config:rw
+      - ${APPFOLDER}/donetick/database:/usr/src/app/data:rw
     healthcheck:
       test: ["CMD-SHELL", "wget --no-verbose --tries=1 --spider http://localhost:2021/ || exit 1"]
       interval: 30s

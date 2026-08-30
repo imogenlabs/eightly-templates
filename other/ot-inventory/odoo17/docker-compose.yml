@@ -14,8 +14,8 @@ services:
     networks:
       - proxy
     volumes:
-      - /opt/appdata/odoo17/opt/extra-addons:/opt/extra-addons:rw
-      - /opt/appdata/odoo17/etc/odoo:/etc/odoo:rw
+      - ${APPFOLDER}/odoo17/opt/extra-addons:/opt/extra-addons:rw
+      - ${APPFOLDER}/odoo17/etc/odoo:/etc/odoo:rw
     healthcheck:
       test: ["CMD-SHELL", "wget --no-verbose --tries=1 --spider http://localhost:8069/ || exit 1"]
       interval: 30s

@@ -14,9 +14,9 @@ services:
     networks:
       - proxy
     volumes:
-      - /opt/appdata/artillery/config:/config:rw
+      - ${APPFOLDER}/artillery/config:/config:rw
       - array_usenet:/downloads:rw
-      - /opt/appdata/artillery/tasks:/tasks:rw
+      - ${APPFOLDER}/artillery/tasks:/tasks:rw
     healthcheck:
       test: ["CMD-SHELL", "wget --no-verbose --tries=1 --spider http://localhost:80/ || exit 1"]
       interval: 30s

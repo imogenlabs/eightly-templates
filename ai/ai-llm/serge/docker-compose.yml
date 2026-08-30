@@ -14,8 +14,8 @@ services:
     networks:
       - proxy
     volumes:
-      - /opt/appdata/serge/db:/data/db/:rw
-      - /opt/appdata/serge/weights:/usr/src/app/weights:rw
+      - ${APPFOLDER}/serge/db:/data/db/:rw
+      - ${APPFOLDER}/serge/weights:/usr/src/app/weights:rw
     healthcheck:
       test: ["CMD-SHELL", "wget --no-verbose --tries=1 --spider http://localhost:8008/ || exit 1"]
       interval: 30s

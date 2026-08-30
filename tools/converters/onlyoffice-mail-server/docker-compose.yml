@@ -17,10 +17,10 @@ services:
     networks:
       - proxy
     volumes:
-      - /opt/appdata/onlyoffice/MailServer/data:/var/vmail:rw
-      - /opt/appdata/onlyoffice/MailServer/data/certs:/etc/pki/tls/mailserver:rw
-      - /opt/appdata/onlyoffice/MailServer/logs:/var/log:rw
-      - /opt/appdata/onlyoffice/MailServer/mysql:/var/lib/mysql:rw
+      - ${APPFOLDER}/onlyoffice/MailServer/data:/var/vmail:rw
+      - ${APPFOLDER}/onlyoffice/MailServer/data/certs:/etc/pki/tls/mailserver:rw
+      - ${APPFOLDER}/onlyoffice/MailServer/logs:/var/log:rw
+      - ${APPFOLDER}/onlyoffice/MailServer/mysql:/var/lib/mysql:rw
     privileged: true
 networks:
   proxy:

@@ -16,9 +16,9 @@ services:
     networks:
       - proxy
     volumes:
-      - /opt/appdata/directus/uploads/:/directus/uploads/:rw
-      - /opt/appdata/directus/extensions/:/directus/extensions/:rw
-      - /opt/appdata/directus/database/:/directus/database/:rw
+      - ${APPFOLDER}/directus/uploads/:/directus/uploads/:rw
+      - ${APPFOLDER}/directus/extensions/:/directus/extensions/:rw
+      - ${APPFOLDER}/directus/database/:/directus/database/:rw
     healthcheck:
       test: ["CMD", "wget", "--spider", "-q", "http://localhost:8055/server/health"]
       interval: 30s

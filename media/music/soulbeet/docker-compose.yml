@@ -20,8 +20,8 @@ services:
     volumes:
       - array_usenet:/downloads:rw
       - array_music:/music:rw
-      - /opt/appdata/soulbeetNAVIDROME_URL:NAVIDROME_URL:rw
-      - /opt/appdata/soulbeet/data:/data:rw
+      - ${APPFOLDER}/soulbeetNAVIDROME_URL:NAVIDROME_URL:rw
+      - ${APPFOLDER}/soulbeet/data:/data:rw
     healthcheck:
       test: ["CMD-SHELL", "wget --no-verbose --tries=1 --spider http://localhost:9765/ || exit 1"]
       interval: 30s

@@ -18,8 +18,8 @@ services:
     networks:
       - proxy
     volumes:
-      - /opt/appdata/frozenflame/serverdata/steamcmd:/serverdata/steamcmd:rw
-      - /opt/appdata/frozenflame/serverdata/serverfiles:/serverdata/serverfiles:rw
+      - ${APPFOLDER}/frozenflame/serverdata/steamcmd:/serverdata/steamcmd:rw
+      - ${APPFOLDER}/frozenflame/serverdata/serverfiles:/serverdata/serverfiles:rw
     healthcheck:
       test: ["CMD", "curl", "-f", "http://localhost:25575/"]
       interval: 30s

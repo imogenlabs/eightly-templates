@@ -48,10 +48,10 @@ services:
       - proxy
     volumes:
       - /opt/data:/storage:ro
-      - /opt/appdata/handbrake-for-nvidia/watch:/watch:rw
-      - /opt/appdata/handbrake-for-nvidia/output:/output:rw
-      - /opt/appdata/HandBrake:/config:rw
-      - /opt/appdata/handbrake-for-nvidia/trash:/trash:rw
+      - ${APPFOLDER}/handbrake-for-nvidia/watch:/watch:rw
+      - ${APPFOLDER}/handbrake-for-nvidia/output:/output:rw
+      - ${APPFOLDER}/HandBrake:/config:rw
+      - ${APPFOLDER}/handbrake-for-nvidia/trash:/trash:rw
     healthcheck:
       test: ["CMD-SHELL", "wget --no-verbose --tries=1 --spider http://localhost:5800/ || exit 1"]
       interval: 30s

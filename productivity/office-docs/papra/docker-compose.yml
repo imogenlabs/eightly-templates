@@ -18,7 +18,7 @@ services:
     networks:
       - proxy
     volumes:
-      - /opt/appdata/papra:/app/app-data:rw
+      - ${APPFOLDER}/papra:/app/app-data:rw
     healthcheck:
       test: ["CMD-SHELL", "wget --no-verbose --tries=1 --spider http://localhost:1221/ || exit 1"]
       interval: 30s

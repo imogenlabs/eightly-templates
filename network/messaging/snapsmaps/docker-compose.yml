@@ -28,8 +28,8 @@ services:
     networks:
       - proxy
     volumes:
-      - /opt/appdata/snapsmaps/data:/data:rw
-      - /opt/appdata/snapsmaps/content/images:/content/images:rw
+      - ${APPFOLDER}/snapsmaps/data:/data:rw
+      - ${APPFOLDER}/snapsmaps/content/images:/content/images:rw
     healthcheck:
       test: ["CMD-SHELL", "wget --no-verbose --tries=1 --spider http://localhost:80/ || exit 1"]
       interval: 30s

@@ -16,9 +16,9 @@ services:
     networks:
       - proxy
     volumes:
-      - /opt/appdata/gitlab-ce/config:/etc/gitlab:rw
-      - /opt/appdata/gitlab-ce/data:/var/opt/gitlab:rw
-      - /opt/appdata/gitlab-ce/log:/var/log/gitlab:rw
+      - ${APPFOLDER}/gitlab-ce/config:/etc/gitlab:rw
+      - ${APPFOLDER}/gitlab-ce/data:/var/opt/gitlab:rw
+      - ${APPFOLDER}/gitlab-ce/log:/var/log/gitlab:rw
     healthcheck:
       test: ["CMD", "curl", "-f", "http://localhost:22/-/health"]
       interval: 60s

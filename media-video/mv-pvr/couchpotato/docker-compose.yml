@@ -15,7 +15,7 @@ services:
     networks:
       - proxy
     volumes:
-      - /opt/appdata/couchpotato/config:/config:rw
+      - ${APPFOLDER}/couchpotato/config:/config:rw
       - unionfs_data:/data
     healthcheck:
       test: ["CMD-SHELL", "wget --no-verbose --tries=1 --spider http://localhost:5050/ || exit 1"]

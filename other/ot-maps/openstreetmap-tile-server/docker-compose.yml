@@ -17,11 +17,11 @@ services:
     networks:
       - proxy
     volumes:
-      - /opt/appdata/osm-tile-server/database:/data/database/:rw
-      - /opt/appdata/osm-tile-server/tiles:/data/tiles/:rw
-      - /opt/appdata/osm-tile-server/data/region.osm.pbf:/data/region.osm.pbf:ro
-      - /opt/appdata/osm-tile-server/style:/data/style/:rw
-      - /opt/appdata/osm-tile-server/osmosis:/data/osmosis/:rw
+      - ${APPFOLDER}/osm-tile-server/database:/data/database/:rw
+      - ${APPFOLDER}/osm-tile-server/tiles:/data/tiles/:rw
+      - ${APPFOLDER}/osm-tile-server/data/region.osm.pbf:/data/region.osm.pbf:ro
+      - ${APPFOLDER}/osm-tile-server/style:/data/style/:rw
+      - ${APPFOLDER}/osm-tile-server/osmosis:/data/osmosis/:rw
     healthcheck:
       test: ["CMD-SHELL", "wget --no-verbose --tries=1 --spider http://localhost:80/ || exit 1"]
       interval: 30s

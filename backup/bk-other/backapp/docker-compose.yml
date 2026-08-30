@@ -14,9 +14,9 @@ services:
     networks:
       - proxy
     volumes:
-      - /opt/appdata/backapp/app-data:/data:rw
-      - /opt/appdata/backapp/backups/app:/var/backups/app:rw
-      - /opt/appdata/backapp/backups/archive:/var/backups/archive:rw
+      - ${APPFOLDER}/backapp/app-data:/data:rw
+      - ${APPFOLDER}/backapp/backups/app:/var/backups/app:rw
+      - ${APPFOLDER}/backapp/backups/archive:/var/backups/archive:rw
     healthcheck:
       test: ["CMD-SHELL", "wget --no-verbose --tries=1 --spider http://localhost:8080/ || exit 1"]
       interval: 30s

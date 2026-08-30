@@ -14,7 +14,7 @@ services:
     networks:
       - proxy
     volumes:
-      - /opt/appdata/xwiki/usr/local/xwiki:/usr/local/xwiki:rw
+      - ${APPFOLDER}/xwiki/usr/local/xwiki:/usr/local/xwiki:rw
     healthcheck:
       test: ["CMD", "mysqladmin", "ping", "-h", "localhost"]
       interval: 10s

@@ -19,8 +19,8 @@ services:
     networks:
       - proxy
     volumes:
-      - /opt/appdata/adguard_home/workingdir:/opt/adguardhome/work:rw
-      - /opt/appdata/adguard_home/config:/opt/adguardhome/conf:rw
+      - ${APPFOLDER}/adguard_home/workingdir:/opt/adguardhome/work:rw
+      - ${APPFOLDER}/adguard_home/config:/opt/adguardhome/conf:rw
     healthcheck:
       test: ["CMD-SHELL", "wget -q --spider http://localhost:80/ || exit 1"]
       interval: 30s

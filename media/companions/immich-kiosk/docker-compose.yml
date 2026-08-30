@@ -29,7 +29,7 @@ services:
     networks:
       - proxy
     volumes:
-      - /opt/appdata/immich_kiosk/config.yaml:/config.yaml:rw
+      - ${APPFOLDER}/immich_kiosk/config.yaml:/config.yaml:rw
     healthcheck:
       test: ["CMD", "mongosh", "--eval", "db.adminCommand('ping')"]
       interval: 10s

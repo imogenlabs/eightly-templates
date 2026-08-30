@@ -14,8 +14,8 @@ services:
     networks:
       - proxy
     volumes:
-      - /opt/appdata/valheim/serverdata/steamcmd:/serverdata/steamcmd:rw
-      - /opt/appdata/valheim/serverdata/serverfiles:/serverdata/serverfiles:rw
+      - ${APPFOLDER}/valheim/serverdata/steamcmd:/serverdata/steamcmd:rw
+      - ${APPFOLDER}/valheim/serverdata/serverfiles:/serverdata/serverfiles:rw
     healthcheck:
       test: ["CMD-SHELL", "wget --no-verbose --tries=1 --spider http://localhost:2456/ || exit 1"]
       interval: 30s

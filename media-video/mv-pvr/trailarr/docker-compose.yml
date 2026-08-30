@@ -14,9 +14,9 @@ services:
     networks:
       - proxy
     volumes:
-      - /opt/appdata/trailarr:/config:rw
-      - /opt/appdata/trailarrRADARR_ROOT_FOLDER:RADARR_ROOT_FOLDER:rw
-      - /opt/appdata/trailarrSONARR_ROOT_FOLDER:SONARR_ROOT_FOLDER:rw
+      - ${APPFOLDER}/trailarr:/config:rw
+      - ${APPFOLDER}/trailarrRADARR_ROOT_FOLDER:RADARR_ROOT_FOLDER:rw
+      - ${APPFOLDER}/trailarrSONARR_ROOT_FOLDER:SONARR_ROOT_FOLDER:rw
     healthcheck:
       test: ["CMD-SHELL", "wget --no-verbose --tries=1 --spider http://localhost:7889/ || exit 1"]
       interval: 30s

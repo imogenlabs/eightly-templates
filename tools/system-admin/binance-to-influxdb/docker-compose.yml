@@ -12,7 +12,7 @@ services:
     networks:
       - proxy
     volumes:
-      - /opt/appdata/binance-ingester:/config:rw
+      - ${APPFOLDER}/binance-ingester:/config:rw
     healthcheck:
       test: ["CMD", "influx", "ping"]
       interval: 10s

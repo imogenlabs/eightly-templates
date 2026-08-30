@@ -18,11 +18,11 @@ services:
     networks:
       - proxy
     volumes:
-      - /opt/appdata/crafty-4/servers/:/crafty/servers:rw
-      - /opt/appdata/crafty-4/backups/:/crafty/backups:rw
-      - /opt/appdata/crafty-4/logs/:/crafty/logs:rw
-      - /opt/appdata/crafty-4/config/:/crafty/app/config:rw
-      - /opt/appdata/crafty-4/import/:/crafty/import:rw
+      - ${APPFOLDER}/crafty-4/servers/:/crafty/servers:rw
+      - ${APPFOLDER}/crafty-4/backups/:/crafty/backups:rw
+      - ${APPFOLDER}/crafty-4/logs/:/crafty/logs:rw
+      - ${APPFOLDER}/crafty-4/config/:/crafty/app/config:rw
+      - ${APPFOLDER}/crafty-4/import/:/crafty/import:rw
     healthcheck:
       test: ["CMD-SHELL", "wget --no-verbose --tries=1 --spider http://localhost:8443/ || exit 1"]
       interval: 30s

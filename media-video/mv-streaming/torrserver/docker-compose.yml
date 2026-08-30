@@ -15,8 +15,8 @@ services:
     networks:
       - proxy
     volumes:
-      - /opt/appdata/torrserver/config:/opt/ts/config:rw
-      - /opt/appdata/torrserver/torrents:/opt/ts/torrents:rw
+      - ${APPFOLDER}/torrserver/config:/opt/ts/config:rw
+      - ${APPFOLDER}/torrserver/torrents:/opt/ts/torrents:rw
     healthcheck:
       test: ["CMD-SHELL", "wget --no-verbose --tries=1 --spider http://localhost:8090/ || exit 1"]
       interval: 30s

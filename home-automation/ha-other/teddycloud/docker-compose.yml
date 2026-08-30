@@ -15,11 +15,11 @@ services:
     networks:
       - proxy
     volumes:
-      - /opt/appdata/teddycloud/teddycloud/data/content:/teddycloud/data/content:rw
-      - /opt/appdata/teddycloud/teddycloud/config:/teddycloud/config:rw
-      - /opt/appdata/teddycloud/teddycloud/certs:/teddycloud/certs:rw
-      - /opt/appdata/teddycloud/teddycloud/data/library:/teddycloud/data/library:rw
-      - /opt/appdata/teddycloud/teddycloud/data/firmware:/teddycloud/data/firmware:rw
+      - ${APPFOLDER}/teddycloud/teddycloud/data/content:/teddycloud/data/content:rw
+      - ${APPFOLDER}/teddycloud/teddycloud/config:/teddycloud/config:rw
+      - ${APPFOLDER}/teddycloud/teddycloud/certs:/teddycloud/certs:rw
+      - ${APPFOLDER}/teddycloud/teddycloud/data/library:/teddycloud/data/library:rw
+      - ${APPFOLDER}/teddycloud/teddycloud/data/firmware:/teddycloud/data/firmware:rw
     healthcheck:
       test: ["CMD-SHELL", "wget --no-verbose --tries=1 --spider http://localhost:80/ || exit 1"]
       interval: 30s

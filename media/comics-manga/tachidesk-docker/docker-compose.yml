@@ -19,10 +19,10 @@ services:
     networks:
       - proxy
     volumes:
-      - /opt/appdata/Tachidesk-Docker:/home/suwayomi/.local/share/Tachidesk:rw
-      - /opt/appdata/tachidesk-docker/home/suwayomi/.local/share/Tachidesk/downloads:/home/suwayomi/.local/share/Tachidesk/downloads:rw
-      - /opt/appdata/tachidesk-docker/home/suwayomi/.local/share/Tachidesk/local:/home/suwayomi/.local/share/Tachidesk/local:rw
-      - /opt/appdata/tachidesk-docker/tmp/Tachidesk:/tmp/Tachidesk:rw
+      - ${APPFOLDER}/Tachidesk-Docker:/home/suwayomi/.local/share/Tachidesk:rw
+      - ${APPFOLDER}/tachidesk-docker/home/suwayomi/.local/share/Tachidesk/downloads:/home/suwayomi/.local/share/Tachidesk/downloads:rw
+      - ${APPFOLDER}/tachidesk-docker/home/suwayomi/.local/share/Tachidesk/local:/home/suwayomi/.local/share/Tachidesk/local:rw
+      - ${APPFOLDER}/tachidesk-docker/tmp/Tachidesk:/tmp/Tachidesk:rw
     healthcheck:
       test: ["CMD-SHELL", "wget --no-verbose --tries=1 --spider http://localhost:4567/ || exit 1"]
       interval: 30s

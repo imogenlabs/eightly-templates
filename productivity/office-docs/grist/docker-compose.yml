@@ -15,8 +15,8 @@ services:
     networks:
       - proxy
     volumes:
-      - /opt/appdata/grist/config:/config:rw
-      - /opt/appdata/grist/persist:/persist:rw
+      - ${APPFOLDER}/grist/config:/config:rw
+      - ${APPFOLDER}/grist/persist:/persist:rw
     healthcheck:
       test: ["CMD-SHELL", "wget --no-verbose --tries=1 --spider http://localhost:8484/ || exit 1"]
       interval: 30s

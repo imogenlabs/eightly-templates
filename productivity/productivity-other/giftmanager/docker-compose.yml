@@ -15,7 +15,7 @@ services:
       - proxy
     volumes:
       - /var/run/docker.sock:/var/run/docker.sock:ro
-      - /opt/appdata/gift_manager/data:/app/data:rw
+      - ${APPFOLDER}/gift_manager/data:/app/data:rw
     healthcheck:
       test: ["CMD-SHELL", "wget --no-verbose --tries=1 --spider http://localhost:5000/ || exit 1"]
       interval: 30s

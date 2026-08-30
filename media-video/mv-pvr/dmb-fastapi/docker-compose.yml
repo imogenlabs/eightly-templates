@@ -22,14 +22,14 @@ services:
     networks:
       - proxy
     volumes:
-      - /opt/appdata/dmb-fastapi/config:/config:rw
-      - /opt/appdata/dmb-fastapi/log:/log:rw
-      - /opt/appdata/dmb-fastapi/zurg/RD:/zurg/RD:rw
-      - /opt/appdata/dmb-fastapi/riven/data:/riven/backend/data:rw
+      - ${APPFOLDER}/dmb-fastapi/config:/config:rw
+      - ${APPFOLDER}/dmb-fastapi/log:/log:rw
+      - ${APPFOLDER}/dmb-fastapi/zurg/RD:/zurg/RD:rw
+      - ${APPFOLDER}/dmb-fastapi/riven/data:/riven/backend/data:rw
       - /opt/DMB/dmb-fastapi/zurg/mnt:/data:rw,shared
       - /opt/DMB/dmb-fastapi/riven/mnt:/mnt:rw
-      - /opt/appdata/dmb-fastapi/postgres/data:/postgres_data:rw
-      - /opt/appdata/dmb-fastapi/pgadmin/data:/pgadmin/data:rw
+      - ${APPFOLDER}/dmb-fastapi/postgres/data:/postgres_data:rw
+      - ${APPFOLDER}/dmb-fastapi/pgadmin/data:/pgadmin/data:rw
       - /opt/DMB/zilean/data:/zilean/app/data:rw
     healthcheck:
       test: ["CMD-SHELL", "wget --no-verbose --tries=1 --spider http://localhost:3000/ || exit 1"]

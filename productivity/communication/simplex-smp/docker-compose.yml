@@ -19,8 +19,8 @@ services:
     networks:
       - proxy
     volumes:
-      - /opt/appdata/simplex/smp/config:/etc/opt/simplex:rw,shared
-      - /opt/appdata/simplex/smp/logs:/var/opt/simplex:rw,shared
+      - ${APPFOLDER}/simplex/smp/config:/etc/opt/simplex:rw,shared
+      - ${APPFOLDER}/simplex/smp/logs:/var/opt/simplex:rw,shared
     healthcheck:
       test: ["CMD-SHELL", "curl -f http://localhost:5223/identity || exit 1"]
       interval: 30s

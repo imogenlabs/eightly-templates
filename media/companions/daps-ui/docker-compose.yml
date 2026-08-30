@@ -15,9 +15,9 @@ services:
     networks:
       - proxy
     volumes:
-      - /opt/appdata/daps-ui/posters:/posters:rw
-      - /opt/appdata/daps-ui/assets:/assets:rw
-      - /opt/appdata/daps-ui/config:/config:rw
+      - ${APPFOLDER}/daps-ui/posters:/posters:rw
+      - ${APPFOLDER}/daps-ui/assets:/assets:rw
+      - ${APPFOLDER}/daps-ui/config:/config:rw
     healthcheck:
       test: ["CMD-SHELL", "wget --no-verbose --tries=1 --spider http://localhost:8000/ || exit 1"]
       interval: 30s

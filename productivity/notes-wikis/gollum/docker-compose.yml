@@ -14,7 +14,7 @@ services:
     networks:
       - proxy
     volumes:
-      - /opt/appdata/gollum:/wiki:rw
+      - ${APPFOLDER}/gollum:/wiki:rw
     healthcheck:
       test: ["CMD-SHELL", "wget --no-verbose --tries=1 --spider http://localhost:4567/ || exit 1"]
       interval: 30s

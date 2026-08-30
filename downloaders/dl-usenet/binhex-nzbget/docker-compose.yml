@@ -17,7 +17,7 @@ services:
     networks:
       - proxy
     volumes:
-      - /opt/appdata/nzbget:/config:rw
+      - ${APPFOLDER}/nzbget:/config:rw
       - unionfs_data:/data
     healthcheck:
       test: ["CMD-SHELL", "curl -f http://localhost:6789/ || exit 1"]

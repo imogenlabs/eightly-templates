@@ -15,8 +15,8 @@ services:
       - proxy
     volumes:
       - /opt/plex-media:/films:ro
-      - /opt/appdata/plex-utills:/config:rw
-      - /opt/appdata/plex-utills/logs:/logs:rw
+      - ${APPFOLDER}/plex-utills:/config:rw
+      - ${APPFOLDER}/plex-utills/logs:/logs:rw
     healthcheck:
       test: ["CMD-SHELL", "curl -f http://localhost:80/identity || exit 1"]
       interval: 30s

@@ -20,8 +20,8 @@ services:
     networks:
       - proxy
     volumes:
-      - /opt/appdata/openproject/pgdata:/var/openproject/pgdata:rw
-      - /opt/appdata/openproject/assets:/var/openproject/assets:rw
+      - ${APPFOLDER}/openproject/pgdata:/var/openproject/pgdata:rw
+      - ${APPFOLDER}/openproject/assets:/var/openproject/assets:rw
     healthcheck:
       test: ["CMD-SHELL", "wget --no-verbose --tries=1 --spider http://localhost:8080/ || exit 1"]
       interval: 30s

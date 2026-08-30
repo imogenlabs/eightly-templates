@@ -14,7 +14,7 @@ services:
     networks:
       - proxy
     volumes:
-      - /opt/appdata/starmade/starmade:/starmade:rw
+      - ${APPFOLDER}/starmade/starmade:/starmade:rw
     healthcheck:
       test: ["CMD-SHELL", "wget --no-verbose --tries=1 --spider http://localhost:4242/ || exit 1"]
       interval: 30s

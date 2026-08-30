@@ -18,9 +18,9 @@ services:
     networks:
       - proxy
     volumes:
-      - /opt/appdata/onlyofficedocumentserver/var/log/onlyoffice:/var/log/onlyoffice:rw
-      - /opt/appdata/onlyofficedocumentserver/var/www/onlyoffice/Data:/var/www/onlyoffice/Data:rw
-      - /opt/appdata/onlyofficedocumentserver/usr/share/fonts:/usr/share/fonts:rw
+      - ${APPFOLDER}/onlyofficedocumentserver/var/log/onlyoffice:/var/log/onlyoffice:rw
+      - ${APPFOLDER}/onlyofficedocumentserver/var/www/onlyoffice/Data:/var/www/onlyoffice/Data:rw
+      - ${APPFOLDER}/onlyofficedocumentserver/usr/share/fonts:/usr/share/fonts:rw
     healthcheck:
       test: ["CMD-SHELL", "wget --no-verbose --tries=1 --spider http://localhost:80/ || exit 1"]
       interval: 30s

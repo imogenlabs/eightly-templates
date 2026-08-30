@@ -17,9 +17,9 @@ services:
     networks:
       - proxy
     volumes:
-      - /opt/appdata/nginx-proxy-manager-official/data:/data:rw
-      - /opt/appdata/nginx-proxy-manager-official/etc/letsencrypt:/etc/letsencrypt:rw
-      - /opt/appdata/nginx-proxy-manager-official/var/log:/var/log:rw
+      - ${APPFOLDER}/nginx-proxy-manager-official/data:/data:rw
+      - ${APPFOLDER}/nginx-proxy-manager-official/etc/letsencrypt:/etc/letsencrypt:rw
+      - ${APPFOLDER}/nginx-proxy-manager-official/var/log:/var/log:rw
     healthcheck:
       test: ["CMD-SHELL", "curl -f http://localhost:81/ || exit 1"]
       interval: 30s

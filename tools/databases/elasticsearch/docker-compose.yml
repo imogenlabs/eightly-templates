@@ -16,7 +16,7 @@ services:
     networks:
       - proxy
     volumes:
-      - /opt/appdata/elasticsearch/data:/usr/share/elasticsearch/data:rw
+      - ${APPFOLDER}/elasticsearch/data:/usr/share/elasticsearch/data:rw
     healthcheck:
       test: ["CMD-SHELL", "curl -f http://localhost:9200/_cluster/health || exit 1"]
       interval: 30s

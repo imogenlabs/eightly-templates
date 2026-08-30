@@ -24,7 +24,7 @@ services:
     networks:
       - proxy
     volumes:
-      - /opt/appdata/ApacheGuacamole:/config:rw
+      - ${APPFOLDER}/ApacheGuacamole:/config:rw
     healthcheck:
       test: ["CMD", "healthcheck.sh", "--connect", "--innodb_initialized"]
       interval: 10s

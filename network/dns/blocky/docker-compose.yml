@@ -17,8 +17,8 @@ services:
       - proxy
     volumes:
       - /etc/localtime:/etc/localtime:ro
-      - /opt/appdata/blocky/app/config:/app/config:rw
-      - /opt/appdata/blocky/logs:/logs:rw
+      - ${APPFOLDER}/blocky/app/config:/app/config:rw
+      - ${APPFOLDER}/blocky/logs:/logs:rw
     labels:
       - "traefik.enable=true"
       - "traefik.docker.network=proxy"

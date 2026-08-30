@@ -17,7 +17,7 @@ services:
     networks:
       - proxy
     volumes:
-      - /opt/appdata/trackly/:/data:rw
+      - ${APPFOLDER}/trackly/:/data:rw
       - array_music:/music:ro
     healthcheck:
       test: ["CMD-SHELL", "wget --no-verbose --tries=1 --spider http://localhost:11888/ || exit 1"]

@@ -18,7 +18,7 @@ services:
     networks:
       - proxy
     volumes:
-      - /opt/appdata/charm:/data:rw
+      - ${APPFOLDER}/charm:/data:rw
     healthcheck:
       test: ["CMD-SHELL", "wget --no-verbose --tries=1 --spider http://localhost:35353/ || exit 1"]
       interval: 30s

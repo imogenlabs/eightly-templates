@@ -15,11 +15,11 @@ services:
     networks:
       - proxy
     volumes:
-      - /opt/appdata/homehub/config.yml:/app/config.yml:ro
-      - /opt/appdata/homehub/uploads:/app/uploads:rw
-      - /opt/appdata/homehub/media:/app/media:rw
-      - /opt/appdata/homehub/pdfs:/app/pdfs:rw
-      - /opt/appdata/homehub/data:/app/data:rw
+      - ${APPFOLDER}/homehub/config.yml:/app/config.yml:ro
+      - ${APPFOLDER}/homehub/uploads:/app/uploads:rw
+      - ${APPFOLDER}/homehub/media:/app/media:rw
+      - ${APPFOLDER}/homehub/pdfs:/app/pdfs:rw
+      - ${APPFOLDER}/homehub/data:/app/data:rw
     healthcheck:
       test: ["CMD-SHELL", "wget --no-verbose --tries=1 --spider http://localhost:5000/ || exit 1"]
       interval: 30s

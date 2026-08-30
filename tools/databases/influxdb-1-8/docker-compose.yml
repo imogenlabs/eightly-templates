@@ -15,7 +15,7 @@ services:
     networks:
       - proxy
     volumes:
-      - /opt/appdata/influxdb-1-8/var/lib/influxdb:/var/lib/influxdb:rw
+      - ${APPFOLDER}/influxdb-1-8/var/lib/influxdb:/var/lib/influxdb:rw
     healthcheck:
       test: ["CMD", "influx", "ping"]
       interval: 10s

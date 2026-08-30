@@ -15,7 +15,7 @@ services:
     networks:
       - proxy
     volumes:
-      - /opt/appdata/outline/var/lib/outline/data:/var/lib/outline/data:rw
+      - ${APPFOLDER}/outline/var/lib/outline/data:/var/lib/outline/data:rw
     healthcheck:
       test: ["CMD-SHELL", "wget -qO- http://localhost:3000/_health | grep -q OK || exit 1"]
       interval: 30s

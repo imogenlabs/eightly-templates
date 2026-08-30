@@ -14,8 +14,8 @@ services:
     networks:
       - proxy
     volumes:
-      - /opt/appdata/jupyter_ctpo/iti:/iti:rw
-      - /opt/appdata/jupyter_ctpo/home:/home/jupyter:rw
+      - ${APPFOLDER}/jupyter_ctpo/iti:/iti:rw
+      - ${APPFOLDER}/jupyter_ctpo/home:/home/jupyter:rw
     healthcheck:
       test: ["CMD-SHELL", "wget --no-verbose --tries=1 --spider http://localhost:8888/ || exit 1"]
       interval: 30s

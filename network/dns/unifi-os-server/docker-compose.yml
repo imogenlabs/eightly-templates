@@ -31,13 +31,13 @@ services:
     networks:
       - proxy
     volumes:
-      - /opt/appdata/unifi-os-server/persistent:/persistent:rw
-      - /opt/appdata/unifi-os-server/var-log:/var/log:rw
-      - /opt/appdata/unifi-os-server/data:/data:rw
-      - /opt/appdata/unifi-os-server/srv:/srv:rw
-      - /opt/appdata/unifi-os-server/var-lib-unifi:/var/lib/unifi:rw
-      - /opt/appdata/unifi-os-server/var-lib-mongodb:/var/lib/mongodb:rw
-      - /opt/appdata/unifi-os-server/etc-rabbitmq-ssl:/etc/rabbitmq/ssl:rw
+      - ${APPFOLDER}/unifi-os-server/persistent:/persistent:rw
+      - ${APPFOLDER}/unifi-os-server/var-log:/var/log:rw
+      - ${APPFOLDER}/unifi-os-server/data:/data:rw
+      - ${APPFOLDER}/unifi-os-server/srv:/srv:rw
+      - ${APPFOLDER}/unifi-os-server/var-lib-unifi:/var/lib/unifi:rw
+      - ${APPFOLDER}/unifi-os-server/var-lib-mongodb:/var/lib/mongodb:rw
+      - ${APPFOLDER}/unifi-os-server/etc-rabbitmq-ssl:/etc/rabbitmq/ssl:rw
     labels:
       - "traefik.enable=true"
       - "traefik.docker.network=proxy"

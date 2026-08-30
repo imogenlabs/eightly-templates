@@ -14,7 +14,7 @@ services:
     networks:
       - proxy
     volumes:
-      - /opt/appdata/verdaccio/verdaccio/conf:/verdaccio/conf:rw
+      - ${APPFOLDER}/verdaccio/verdaccio/conf:/verdaccio/conf:rw
     healthcheck:
       test: ["CMD", "wget", "--spider", "-q", "http://localhost:4873/-/ping"]
       interval: 30s

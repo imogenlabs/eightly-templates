@@ -16,8 +16,8 @@ services:
     networks:
       - proxy
     volumes:
-      - /opt/appdata/eco/serverdata/steamcmd:/serverdata/steamcmd:rw
-      - /opt/appdata/eco/serverdata/serverfiles:/serverdata/serverfiles:rw
+      - ${APPFOLDER}/eco/serverdata/steamcmd:/serverdata/steamcmd:rw
+      - ${APPFOLDER}/eco/serverdata/serverfiles:/serverdata/serverfiles:rw
     healthcheck:
       test: ["CMD-SHELL", "wget --no-verbose --tries=1 --spider http://localhost:3000/ || exit 1"]
       interval: 30s

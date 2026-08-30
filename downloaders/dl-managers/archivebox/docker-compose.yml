@@ -15,8 +15,8 @@ services:
     networks:
       - proxy
     volumes:
-      - /opt/appdata/archivebox/data:/data:rw
-      - /opt/appdata/archivebox/data/archive:/data/archive:rw
+      - ${APPFOLDER}/archivebox/data:/data:rw
+      - ${APPFOLDER}/archivebox/data/archive:/data/archive:rw
     healthcheck:
       test: ["CMD", "curl", "-f", "http://localhost:8000/"]
       interval: 30s

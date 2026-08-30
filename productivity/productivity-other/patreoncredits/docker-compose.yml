@@ -15,7 +15,7 @@ services:
     networks:
       - proxy
     volumes:
-      - /opt/appdata/patreon-credits/output:/app/output:rw
+      - ${APPFOLDER}/patreon-credits/output:/app/output:rw
     healthcheck:
       test: ["CMD-SHELL", "wget --no-verbose --tries=1 --spider http://localhost:8787/ || exit 1"]
       interval: 30s

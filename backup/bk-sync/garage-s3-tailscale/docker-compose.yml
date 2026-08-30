@@ -20,10 +20,10 @@ services:
     networks:
       - proxy
     volumes:
-      - /opt/appdata/garage-s3-simple/meta:/meta:rw
-      - /opt/appdata/garage-s3-tailscale/data:/data:rw
-      - /opt/appdata/garage-s3-tailscale/config:/config:rw
-      - /opt/appdata/garage-s3-tailscale/var/lib/tailscale:/var/lib/tailscale:rw
+      - ${APPFOLDER}/garage-s3-simple/meta:/meta:rw
+      - ${APPFOLDER}/garage-s3-tailscale/data:/data:rw
+      - ${APPFOLDER}/garage-s3-tailscale/config:/config:rw
+      - ${APPFOLDER}/garage-s3-tailscale/var/lib/tailscale:/var/lib/tailscale:rw
     healthcheck:
       test: ["CMD-SHELL", "wget --no-verbose --tries=1 --spider http://localhost:9000/ || exit 1"]
       interval: 30s

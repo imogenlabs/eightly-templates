@@ -54,7 +54,7 @@ scrape_configs:
           job: traefik
           service: traefik
           type: access-log
-          __path__: /opt/appdata/traefik/logs/access.log
+          __path__: ${APPFOLDER}/traefik/logs/access.log
     pipeline_stages:
       - json:
           expressions:
@@ -82,7 +82,7 @@ scrape_configs:
           job: traefik
           service: traefik
           type: error-log
-          __path__: /opt/appdata/traefik/logs/traefik.log
+          __path__: ${APPFOLDER}/traefik/logs/traefik.log
     pipeline_stages:
       - json:
           expressions:
@@ -103,7 +103,7 @@ scrape_configs:
         labels:
           job: authelia
           service: authelia
-          __path__: /opt/appdata/authelia/authelia.log
+          __path__: ${APPFOLDER}/authelia/authelia.log
     pipeline_stages:
       - json:
           expressions:
@@ -129,7 +129,7 @@ scrape_configs:
         labels:
           job: plex
           service: plex
-          __path__: /opt/appdata/plex/Library/Application Support/Plex Media Server/Logs/*.log
+          __path__: ${APPFOLDER}/plex/Library/Application Support/Plex Media Server/Logs/*.log
 
   # Sonarr logs
   - job_name: sonarr
@@ -139,7 +139,7 @@ scrape_configs:
         labels:
           job: sonarr
           service: sonarr
-          __path__: /opt/appdata/sonarr/logs/*.txt
+          __path__: ${APPFOLDER}/sonarr/logs/*.txt
 
   # Radarr logs
   - job_name: radarr
@@ -149,7 +149,7 @@ scrape_configs:
         labels:
           job: radarr
           service: radarr
-          __path__: /opt/appdata/radarr/logs/*.txt
+          __path__: ${APPFOLDER}/radarr/logs/*.txt
 
   # qBittorrent logs
   - job_name: qbittorrent
@@ -159,7 +159,7 @@ scrape_configs:
         labels:
           job: qbittorrent
           service: qbittorrent
-          __path__: /opt/appdata/qbittorrent/data/logs/*.log
+          __path__: ${APPFOLDER}/qbittorrent/data/logs/*.log
 
   # Generic application logs
   - job_name: applications
@@ -168,9 +168,9 @@ scrape_configs:
           - localhost
         labels:
           job: applications
-          __path__: /opt/appdata/*/logs/*.log
+          __path__: ${APPFOLDER}/*/logs/*.log
     pipeline_stages:
       - regex:
-          expression: '/opt/appdata/(?P<app>[^/]+)/logs/.*'
+          expression: '${APPFOLDER}/(?P<app>[^/]+)/logs/.*'
       - labels:
           app:

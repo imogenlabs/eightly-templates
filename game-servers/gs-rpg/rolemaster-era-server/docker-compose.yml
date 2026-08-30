@@ -14,9 +14,9 @@ services:
     networks:
       - proxy
     volumes:
-      - /opt/appdata/rolemaster-era-server/srv/ERA-Linux/:/srv/ERA-Linux/:rw
-      - /opt/appdata/rolemaster-era-server/srv/Characters:/srv/Characters:rw
-      - /opt/appdata/rolemaster-era-server/srv/Modules:/srv/Modules:rw
+      - ${APPFOLDER}/rolemaster-era-server/srv/ERA-Linux/:/srv/ERA-Linux/:rw
+      - ${APPFOLDER}/rolemaster-era-server/srv/Characters:/srv/Characters:rw
+      - ${APPFOLDER}/rolemaster-era-server/srv/Modules:/srv/Modules:rw
     healthcheck:
       test: ["CMD-SHELL", "wget --no-verbose --tries=1 --spider http://localhost:7777/ || exit 1"]
       interval: 30s

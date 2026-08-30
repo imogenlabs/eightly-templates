@@ -15,7 +15,7 @@ services:
     networks:
       - proxy
     volumes:
-      - /opt/appdata/autoscan/config:/config:rw
+      - ${APPFOLDER}/autoscan/config:/config:rw
     healthcheck:
       test: ["CMD-SHELL", "wget --no-verbose --tries=1 --spider http://localhost:3030/ || exit 1"]
       interval: 30s

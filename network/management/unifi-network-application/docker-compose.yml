@@ -30,7 +30,7 @@ services:
     networks:
       - proxy
     volumes:
-      - /opt/appdata/unifi-network-application/config:/config:rw
+      - ${APPFOLDER}/unifi-network-application/config:/config:rw
     healthcheck:
       test: ["CMD-SHELL", "wget --no-verbose --tries=1 --spider http://localhost:8443/ || exit 1"]
       interval: 30s

@@ -24,7 +24,7 @@ services:
     networks:
       - proxy
     volumes:
-      - /opt/appdata/qbittorrent/config:/config:rw
+      - ${APPFOLDER}/qbittorrent/config:/config:rw
       - unionfs_data:/data
     healthcheck:
       test: ["CMD-SHELL", "curl -f http://localhost:8080/ || exit 1"]

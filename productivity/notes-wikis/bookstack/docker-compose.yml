@@ -16,7 +16,7 @@ services:
     networks:
       - proxy
     volumes:
-      - /opt/appdata/bookstack/config:/config:rw
+      - ${APPFOLDER}/bookstack/config:/config:rw
     healthcheck:
       test: ["CMD-SHELL", "curl -f http://localhost:80/status || exit 1"]
       interval: 30s

@@ -14,8 +14,8 @@ services:
     networks:
       - proxy
     volumes:
-      - /opt/appdata/nextcloud-ffmpeg:/var/www/html:rw
-      - /opt/appdata/nextcloud-ffmpeg/var/www/html/data:/var/www/html/data:rw
+      - ${APPFOLDER}/nextcloud-ffmpeg:/var/www/html:rw
+      - ${APPFOLDER}/nextcloud-ffmpeg/var/www/html/data:/var/www/html/data:rw
     healthcheck:
       test: ["CMD", "curl", "-f", "http://localhost:80/status.php"]
       interval: 30s

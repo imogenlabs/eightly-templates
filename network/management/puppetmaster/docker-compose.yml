@@ -15,9 +15,9 @@ services:
     networks:
       - proxy
     volumes:
-      - /opt/appdata/puppetmaster/etc/puppetlabs/puppet:/etc/puppetlabs/puppet:rw
-      - /opt/appdata/puppetmaster/etc/puppetlabs/puppet/ssl:/etc/puppetlabs/puppet/ssl:rw
-      - /opt/appdata/puppetmaster/etc/puppetlabs/code:/etc/puppetlabs/code:rw
+      - ${APPFOLDER}/puppetmaster/etc/puppetlabs/puppet:/etc/puppetlabs/puppet:rw
+      - ${APPFOLDER}/puppetmaster/etc/puppetlabs/puppet/ssl:/etc/puppetlabs/puppet/ssl:rw
+      - ${APPFOLDER}/puppetmaster/etc/puppetlabs/code:/etc/puppetlabs/code:rw
     healthcheck:
       test: ["CMD-SHELL", "wget --no-verbose --tries=1 --spider http://localhost:8140/ || exit 1"]
       interval: 30s

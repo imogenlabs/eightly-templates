@@ -15,7 +15,7 @@ services:
     networks:
       - proxy
     volumes:
-      - /opt/appdata/wtwp:/app/data:rw
+      - ${APPFOLDER}/wtwp:/app/data:rw
     healthcheck:
       test: ["CMD-SHELL", "curl -f http://localhost:3000/identity || exit 1"]
       interval: 30s

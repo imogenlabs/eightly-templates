@@ -21,8 +21,8 @@ services:
     networks:
       - proxy
     volumes:
-      - /opt/appdata/Seafile/notification-server/config:/shared:rw
-      - /opt/appdata/Seafile/notification-server/logs:/shared/logs:rw
+      - ${APPFOLDER}/Seafile/notification-server/config:/shared:rw
+      - ${APPFOLDER}/Seafile/notification-server/logs:/shared/logs:rw
     healthcheck:
       test: ["CMD", "curl", "-f", "http://localhost:8083/api2/ping/"]
       interval: 30s

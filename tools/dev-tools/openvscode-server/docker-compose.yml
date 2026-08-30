@@ -18,7 +18,7 @@ services:
     networks:
       - proxy
     volumes:
-      - /opt/appdata/openvscode-server/config:/config:rw
+      - ${APPFOLDER}/openvscode-server/config:/config:rw
     healthcheck:
       test: ["CMD-SHELL", "curl -f http://localhost:3000/healthz || exit 1"]
       interval: 30s

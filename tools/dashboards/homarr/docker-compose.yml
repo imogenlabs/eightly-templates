@@ -19,7 +19,7 @@ services:
     networks:
       - proxy
     volumes:
-      - /opt/appdata/homarr/appdata:/appdata:rw
+      - ${APPFOLDER}/homarr/appdata:/appdata:rw
       - /var/run/docker.sock:/var/run/docker.sock:ro
     healthcheck:
       test: ["CMD", "wget", "--spider", "-q", "http://localhost:7575/"]

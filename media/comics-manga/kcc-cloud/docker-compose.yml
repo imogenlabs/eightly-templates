@@ -18,10 +18,10 @@ services:
     networks:
       - proxy
     volumes:
-      - /opt/appdata/kcc-cloud/data:/data:rw
-      - /opt/appdata/kcc-cloud/data/outputs:/data/outputs:rw
-      - /opt/appdata/kcc-cloud/data/uploads:/data/uploads:rw
-      - /opt/appdata/kcc-cloud/data/tmp:/data/tmp:rw
+      - ${APPFOLDER}/kcc-cloud/data:/data:rw
+      - ${APPFOLDER}/kcc-cloud/data/outputs:/data/outputs:rw
+      - ${APPFOLDER}/kcc-cloud/data/uploads:/data/uploads:rw
+      - ${APPFOLDER}/kcc-cloud/data/tmp:/data/tmp:rw
     healthcheck:
       test: ["CMD-SHELL", "wget --no-verbose --tries=1 --spider http://localhost:80/ || exit 1"]
       interval: 30s

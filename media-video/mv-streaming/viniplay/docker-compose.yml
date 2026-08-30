@@ -16,7 +16,7 @@ services:
       - proxy
     volumes:
       - /opt/dvr/viniplay/dvr:/dvr:rw
-      - /opt/appdata/viniplay/data:/data:rw
+      - ${APPFOLDER}/viniplay/data:/data:rw
     healthcheck:
       test: ["CMD-SHELL", "wget --no-verbose --tries=1 --spider http://localhost:8998/ || exit 1"]
       interval: 30s

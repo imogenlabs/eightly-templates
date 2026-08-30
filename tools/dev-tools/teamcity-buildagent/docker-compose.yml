@@ -14,9 +14,9 @@ services:
     networks:
       - proxy
     volumes:
-      - /opt/appdata/teamcity-buildagent:/data/teamcity_agent/conf:rw
-      - /opt/appdata/teamcity-buildagent/opt/buildagent/work:/opt/buildagent/work:rw
-      - /opt/appdata/teamcity-buildagent/opt/buildagent/temp:/opt/buildagent/temp:rw
+      - ${APPFOLDER}/teamcity-buildagent:/data/teamcity_agent/conf:rw
+      - ${APPFOLDER}/teamcity-buildagent/opt/buildagent/work:/opt/buildagent/work:rw
+      - ${APPFOLDER}/teamcity-buildagent/opt/buildagent/temp:/opt/buildagent/temp:rw
       - buildagent_volumes:/var/lib/docker:rw
     privileged: true
 networks:

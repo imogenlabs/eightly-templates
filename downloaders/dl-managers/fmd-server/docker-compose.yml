@@ -14,8 +14,8 @@ services:
     networks:
       - proxy
     volumes:
-      - /opt/appdata/fmd_server/config.yml:/etc/fmd-server/config.yml:ro
-      - /opt/appdata/fmd_server/db:/var/lib/fmd-server/db/:rw
+      - ${APPFOLDER}/fmd_server/config.yml:/etc/fmd-server/config.yml:ro
+      - ${APPFOLDER}/fmd_server/db:/var/lib/fmd-server/db/:rw
     healthcheck:
       test: ["CMD", "curl", "-f", "http://localhost:8080/-/health"]
       interval: 60s

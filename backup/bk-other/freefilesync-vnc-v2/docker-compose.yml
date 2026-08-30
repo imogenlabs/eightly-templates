@@ -15,9 +15,9 @@ services:
     networks:
       - proxy
     volumes:
-      - /opt/appdata/freefilesync-vnc-v2/path1:/path1:ro
-      - /opt/appdata/freefilesync-vnc-v2/path2:/path2:rw
-      - /opt/appdata/freefilesync:/home/freefilesync/:rw
+      - ${APPFOLDER}/freefilesync-vnc-v2/path1:/path1:ro
+      - ${APPFOLDER}/freefilesync-vnc-v2/path2:/path2:rw
+      - ${APPFOLDER}/freefilesync:/home/freefilesync/:rw
     healthcheck:
       test: ["CMD-SHELL", "wget --no-verbose --tries=1 --spider http://localhost:8080/ || exit 1"]
       interval: 30s

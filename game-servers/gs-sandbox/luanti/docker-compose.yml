@@ -16,7 +16,7 @@ services:
     networks:
       - proxy
     volumes:
-      - /opt/appdata/luanti/config/.minetest:/config/.minetest:rw
+      - ${APPFOLDER}/luanti/config/.minetest:/config/.minetest:rw
     healthcheck:
       test: ["CMD-SHELL", "wget --no-verbose --tries=1 --spider http://localhost:30000/ || exit 1"]
       interval: 30s

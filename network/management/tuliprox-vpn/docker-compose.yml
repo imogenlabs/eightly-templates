@@ -24,11 +24,11 @@ services:
     networks:
       - proxy
     volumes:
-      - /opt/appdata/tuliprox-vpn/config:/app/config:rw
-      - /opt/appdata/tuliprox-vpn/data:/app/data:rw
-      - /opt/appdata/tuliprox-vpn/backup:/app/backup:rw
-      - /opt/appdata/tuliprox-vpn/downloads:/app/downloads:rw
-      - /opt/appdata/tuliprox-vpn/epg:/app/epg:rw
+      - ${APPFOLDER}/tuliprox-vpn/config:/app/config:rw
+      - ${APPFOLDER}/tuliprox-vpn/data:/app/data:rw
+      - ${APPFOLDER}/tuliprox-vpn/backup:/app/backup:rw
+      - ${APPFOLDER}/tuliprox-vpn/downloads:/app/downloads:rw
+      - ${APPFOLDER}/tuliprox-vpn/epg:/app/epg:rw
     healthcheck:
       test: ["CMD-SHELL", "wget --no-verbose --tries=1 --spider http://localhost:8901/ || exit 1"]
       interval: 30s

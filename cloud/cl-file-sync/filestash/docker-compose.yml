@@ -14,7 +14,7 @@ services:
     networks:
       - proxy
     volumes:
-      - /opt/appdata/filestash/app/data/state/:/app/data/state/:rw
+      - ${APPFOLDER}/filestash/app/data/state/:/app/data/state/:rw
     healthcheck:
       test: ["CMD", "curl", "-f", "http://localhost:8334/"]
       interval: 30s

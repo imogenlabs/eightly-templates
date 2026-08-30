@@ -32,7 +32,7 @@ services:
     networks:
       - proxy
     volumes:
-      - /opt/appdata/calibre-web-automated-book-downloader/:/var/log/cwa-book-downloader:rw
+      - ${APPFOLDER}/calibre-web-automated-book-downloader/:/var/log/cwa-book-downloader:rw
       - /opt/calibre_library/import/:/cwa-book-ingest:rw
     healthcheck:
       test: ["CMD", "curl", "-f", "http://localhost:8084/login"]

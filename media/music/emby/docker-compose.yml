@@ -16,10 +16,10 @@ services:
     networks:
       - proxy
     volumes:
-      - /opt/appdata/emby/config:/config:rw
-      - /opt/appdata/emby/data/tvshows:/data/tvshows:rw
-      - /opt/appdata/emby/data/movies:/data/movies:rw
-      - /opt/appdata/emby/opt/vc/lib:/opt/vc/lib:rw
+      - ${APPFOLDER}/emby/config:/config:rw
+      - ${APPFOLDER}/emby/data/tvshows:/data/tvshows:rw
+      - ${APPFOLDER}/emby/data/movies:/data/movies:rw
+      - ${APPFOLDER}/emby/opt/vc/lib:/opt/vc/lib:rw
     healthcheck:
       test: ["CMD-SHELL", "curl -f http://localhost:8096/emby/system/info/public || exit 1"]
       interval: 30s

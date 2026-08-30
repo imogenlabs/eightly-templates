@@ -17,9 +17,9 @@ services:
     networks:
       - proxy
     volumes:
-      - /opt/appdata/MunkiReport/db:/var/munkireport/app/db:rw
-      - /opt/appdata/MunkiReport/users:/var/munkireport/local/users:rw
-      - /opt/appdata/MunkiReport/config/php_custom.ini:/usr/local/etc/php/conf.d/php_custom.ini:ro
+      - ${APPFOLDER}/MunkiReport/db:/var/munkireport/app/db:rw
+      - ${APPFOLDER}/MunkiReport/users:/var/munkireport/local/users:rw
+      - ${APPFOLDER}/MunkiReport/config/php_custom.ini:/usr/local/etc/php/conf.d/php_custom.ini:ro
     healthcheck:
       test: ["CMD-SHELL", "wget --no-verbose --tries=1 --spider http://localhost:80/ || exit 1"]
       interval: 30s

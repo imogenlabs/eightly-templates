@@ -22,8 +22,8 @@ services:
     networks:
       - proxy
     volumes:
-      - /opt/appdata/budibase/data/:/data:rw
-      - /opt/appdata/budibase/couchdb_data/:/opt/couchdb/data:rw
+      - ${APPFOLDER}/budibase/data/:/data:rw
+      - ${APPFOLDER}/budibase/couchdb_data/:/opt/couchdb/data:rw
     healthcheck:
       test: ["CMD-SHELL", "wget --no-verbose --tries=1 --spider http://localhost:80/ || exit 1"]
       interval: 30s

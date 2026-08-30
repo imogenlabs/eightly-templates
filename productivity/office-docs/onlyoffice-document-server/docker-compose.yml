@@ -15,12 +15,12 @@ services:
     networks:
       - proxy
     volumes:
-      - /opt/appdata/onlyoffice/DocumentServer/logs:/var/log/onlyoffice:rw
-      - /opt/appdata/onlyoffice/DocumentServer/data:/var/www/onlyoffice/Data:rw
-      - /opt/appdata/onlyoffice/DocumentServer/lib:/var/lib/onlyoffice:rw
-      - /opt/appdata/onlyoffice/DocumentServer/db:/var/lib/postgresql:rw
-      - /opt/appdata/onlyoffice/DocumentServer/fonts:/usr/share/fonts/truetype/custom:rw
-      - /opt/appdata/onlyoffice/DocumentServer/forgotten:/var/lib/onlyoffice/documentserver/App_Data/cache/files/forgotten:rw
+      - ${APPFOLDER}/onlyoffice/DocumentServer/logs:/var/log/onlyoffice:rw
+      - ${APPFOLDER}/onlyoffice/DocumentServer/data:/var/www/onlyoffice/Data:rw
+      - ${APPFOLDER}/onlyoffice/DocumentServer/lib:/var/lib/onlyoffice:rw
+      - ${APPFOLDER}/onlyoffice/DocumentServer/db:/var/lib/postgresql:rw
+      - ${APPFOLDER}/onlyoffice/DocumentServer/fonts:/usr/share/fonts/truetype/custom:rw
+      - ${APPFOLDER}/onlyoffice/DocumentServer/forgotten:/var/lib/onlyoffice/documentserver/App_Data/cache/files/forgotten:rw
     healthcheck:
       test: ["CMD-SHELL", "wget --no-verbose --tries=1 --spider http://localhost:80/ || exit 1"]
       interval: 30s

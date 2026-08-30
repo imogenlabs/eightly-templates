@@ -22,9 +22,9 @@ services:
     networks:
       - proxy
     volumes:
-      - /opt/appdata/flowise/root/.flowise/storage:/root/.flowise/storage:rw
-      - /opt/appdata/flowise/root/.flowise/secrets:/root/.flowise/secrets:rw
-      - /opt/appdata/flowise/root/.flowise/keys:/root/.flowise/keys:rw
+      - ${APPFOLDER}/flowise/root/.flowise/storage:/root/.flowise/storage:rw
+      - ${APPFOLDER}/flowise/root/.flowise/secrets:/root/.flowise/secrets:rw
+      - ${APPFOLDER}/flowise/root/.flowise/keys:/root/.flowise/keys:rw
     healthcheck:
       test: ["CMD-SHELL", "wget --no-verbose --tries=1 --spider http://localhost:3000/ || exit 1"]
       interval: 30s

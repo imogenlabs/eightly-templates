@@ -14,10 +14,10 @@ services:
     networks:
       - proxy
     volumes:
-      - /opt/appdata/ytdl-sub-gui/config:/config:rw
-      - /opt/appdata/ytdl-sub-gui/tv_shows:/tv_shows:rw
+      - ${APPFOLDER}/ytdl-sub-gui/config:/config:rw
+      - ${APPFOLDER}/ytdl-sub-gui/tv_shows:/tv_shows:rw
       - array_music:/music:rw
-      - /opt/appdata/ytdl-sub-gui/music_videos:/music_videos:rw
+      - ${APPFOLDER}/ytdl-sub-gui/music_videos:/music_videos:rw
       - array_movies:/movies:rw
     healthcheck:
       test: ["CMD-SHELL", "wget --no-verbose --tries=1 --spider http://localhost:8443/ || exit 1"]

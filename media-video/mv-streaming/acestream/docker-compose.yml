@@ -14,7 +14,7 @@ services:
     networks:
       - proxy
     volumes:
-      - /opt/appdata/acestream/srv/ace/.ACEStream:/srv/ace/.ACEStream:rw
+      - ${APPFOLDER}/acestream/srv/ace/.ACEStream:/srv/ace/.ACEStream:rw
     healthcheck:
       test: ["CMD-SHELL", "wget --no-verbose --tries=1 --spider http://localhost:6878/ || exit 1"]
       interval: 30s

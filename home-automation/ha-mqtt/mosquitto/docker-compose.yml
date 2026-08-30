@@ -17,7 +17,7 @@ services:
     networks:
       - proxy
     volumes:
-      - /opt/appdata/mosquitto/config:/config:rw
+      - ${APPFOLDER}/mosquitto/config:/config:rw
     healthcheck:
       test: ["CMD-SHELL", "mosquitto_sub -t \"$$SYS/#\" -C 1 -i healthcheck -W 3 || exit 1"]
       interval: 30s

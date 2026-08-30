@@ -15,9 +15,9 @@ services:
     networks:
       - proxy
     volumes:
-      - /opt/appdata/sync_in/environment.yaml:/app/environment/environment.yaml:rw
-      - /opt/appdata/sync_in/data:/app/data:rw
-      - /opt/appdata/sync_in/releases:/app/static/releases:ro
+      - ${APPFOLDER}/sync_in/environment.yaml:/app/environment/environment.yaml:rw
+      - ${APPFOLDER}/sync_in/data:/app/data:rw
+      - ${APPFOLDER}/sync_in/releases:/app/static/releases:ro
     healthcheck:
       test: ["CMD-SHELL", "wget --no-verbose --tries=1 --spider http://localhost:8080/ || exit 1"]
       interval: 30s

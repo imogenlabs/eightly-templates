@@ -15,8 +15,8 @@ services:
     networks:
       - proxy
     volumes:
-      - /opt/appdata/alloy/etc/alloy:/etc/alloy:rw
-      - /opt/appdata/alloy/var/lib/alloy/data:/var/lib/alloy/data:rw
+      - ${APPFOLDER}/alloy/etc/alloy:/etc/alloy:rw
+      - ${APPFOLDER}/alloy/var/lib/alloy/data:/var/lib/alloy/data:rw
       - /var/run/docker.sock:/var/run/docker.sock:ro
     healthcheck:
       test: ["CMD-SHELL", "curl -f http://localhost:12345/api/health || exit 1"]

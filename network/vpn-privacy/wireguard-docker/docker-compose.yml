@@ -18,7 +18,7 @@ services:
     networks:
       - proxy
     volumes:
-      - /opt/appdata/wireguard-docker/config:/config:rw
+      - ${APPFOLDER}/wireguard-docker/config:/config:rw
       - /lib/modules:/lib/modules:rw
     healthcheck:
       test: ["CMD-SHELL", "wg show | grep -q interface || exit 1"]

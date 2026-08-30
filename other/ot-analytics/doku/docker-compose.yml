@@ -15,8 +15,8 @@ services:
       - proxy
     volumes:
       - /var/run/docker.sock:/var/run/docker.sock:rw
-      - /opt/appdata/doku/hostroot/opt/data:/hostroot/opt/data:ro
-      - /opt/appdata/doku/hostroot/var/lib/docker/:/hostroot/var/lib/docker/:ro
+      - ${APPFOLDER}/doku/hostroot/opt/data:/hostroot/opt/data:ro
+      - ${APPFOLDER}/doku/hostroot/var/lib/docker/:/hostroot/var/lib/docker/:ro
     healthcheck:
       test: ["CMD-SHELL", "wget --no-verbose --tries=1 --spider http://localhost:9090/ || exit 1"]
       interval: 30s

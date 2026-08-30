@@ -27,8 +27,8 @@ services:
     networks:
       - proxy
     volumes:
-      - /opt/appdata/vikunja:/app/vikunja/files:rw
-      - /opt/appdata/vikunja/config:/etc/vikunja:rw
+      - ${APPFOLDER}/vikunja:/app/vikunja/files:rw
+      - ${APPFOLDER}/vikunja/config:/etc/vikunja:rw
     healthcheck:
       test: ["CMD", "/app/vikunja/vikunja", "healthcheck"]
       interval: 30s

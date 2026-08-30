@@ -28,7 +28,7 @@ services:
     networks:
       - proxy
     volumes:
-      - /opt/appdata/deluge:/config:rw
+      - ${APPFOLDER}/deluge:/config:rw
       - unionfs_data:/data
     healthcheck:
       test: ["CMD-SHELL", "curl -f http://localhost:8112/ || exit 1"]

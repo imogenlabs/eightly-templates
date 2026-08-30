@@ -14,10 +14,10 @@ services:
     networks:
       - proxy
     volumes:
-      - /opt/appdata/nextcloud/var/www/html:/var/www/html:rw
-      - /opt/appdata/nextcloud/var/www/html/custom_apps:/var/www/html/custom_apps:rw
-      - /opt/appdata/nextcloud/var/www/html/config:/var/www/html/config:rw
-      - /opt/appdata/nextcloud/var/www/html/data:/var/www/html/data:rw
+      - ${APPFOLDER}/nextcloud/var/www/html:/var/www/html:rw
+      - ${APPFOLDER}/nextcloud/var/www/html/custom_apps:/var/www/html/custom_apps:rw
+      - ${APPFOLDER}/nextcloud/var/www/html/config:/var/www/html/config:rw
+      - ${APPFOLDER}/nextcloud/var/www/html/data:/var/www/html/data:rw
     healthcheck:
       test: ["CMD", "curl", "-f", "http://localhost:80/status.php"]
       interval: 30s

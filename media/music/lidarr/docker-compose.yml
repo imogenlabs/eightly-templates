@@ -15,7 +15,7 @@ services:
     networks:
       - proxy
     volumes:
-      - /opt/appdata/lidarr/config:/config:rw
+      - ${APPFOLDER}/lidarr/config:/config:rw
       - unionfs_data:/data
     healthcheck:
       test: ["CMD-SHELL", "curl -f http://localhost:8686/ping || exit 1"]

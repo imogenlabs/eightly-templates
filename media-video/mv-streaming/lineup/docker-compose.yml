@@ -16,8 +16,8 @@ services:
     networks:
       - proxy
     volumes:
-      - /opt/appdata/lineup:/config:rw
-      - /opt/appdata/lineup/xmltv:/xmltv:rw
+      - ${APPFOLDER}/lineup:/config:rw
+      - ${APPFOLDER}/lineup/xmltv:/xmltv:rw
     healthcheck:
       test: ["CMD-SHELL", "wget --no-verbose --tries=1 --spider http://localhost:8080/ || exit 1"]
       interval: 30s

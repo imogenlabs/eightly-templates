@@ -19,9 +19,9 @@ services:
     networks:
       - proxy
     volumes:
-      - /opt/appdata/aperture/aperture-libraries:/aperture-libraries:rw
-      - /opt/appdata/aperture/media:/media:ro
-      - /opt/appdata/aperture/backups:/backups:rw
+      - ${APPFOLDER}/aperture/aperture-libraries:/aperture-libraries:rw
+      - ${APPFOLDER}/aperture/media:/media:ro
+      - ${APPFOLDER}/aperture/backups:/backups:rw
     healthcheck:
       test: ["CMD-SHELL", "wget --no-verbose --tries=1 --spider http://localhost:3456/ || exit 1"]
       interval: 30s

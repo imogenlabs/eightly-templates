@@ -19,9 +19,9 @@ services:
     networks:
       - proxy
     volumes:
-      - /opt/appdata/rdiff-backup/:/app:rw
-      - /opt/appdata/rdiff-backup-rdiffweb/backups:/backups:rw
-      - /opt/appdata/rdiff-backup-rdiffweb/source:/source:rw
+      - ${APPFOLDER}/rdiff-backup/:/app:rw
+      - ${APPFOLDER}/rdiff-backup-rdiffweb/backups:/backups:rw
+      - ${APPFOLDER}/rdiff-backup-rdiffweb/source:/source:rw
     healthcheck:
       test: ["CMD-SHELL", "wget --no-verbose --tries=1 --spider http://localhost:8080/ || exit 1"]
       interval: 30s

@@ -22,8 +22,8 @@ services:
     networks:
       - proxy
     volumes:
-      - /opt/appdata/jackettvpn/blackhole:/blackhole:rw
-      - /opt/appdata/jackettvpn/:/config:rw
+      - ${APPFOLDER}/jackettvpn/blackhole:/blackhole:rw
+      - ${APPFOLDER}/jackettvpn/:/config:rw
     privileged: true
     healthcheck:
       test: ["CMD-SHELL", "curl -f http://localhost:9117/UI/Dashboard || exit 1"]

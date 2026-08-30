@@ -14,9 +14,9 @@ services:
     networks:
       - proxy
     volumes:
-      - /opt/appdata/fertilizer:/config:rw
-      - /opt/appdata/fertilizer/data:/data:rw
-      - /opt/appdata/fertilizer/torrents:/torrents:rw
+      - ${APPFOLDER}/fertilizer:/config:rw
+      - ${APPFOLDER}/fertilizer/data:/data:rw
+      - ${APPFOLDER}/fertilizer/torrents:/torrents:rw
     healthcheck:
       test: ["CMD-SHELL", "wget --no-verbose --tries=1 --spider http://localhost:9713/ || exit 1"]
       interval: 30s

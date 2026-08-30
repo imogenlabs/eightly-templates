@@ -14,7 +14,7 @@ services:
     networks:
       - proxy
     volumes:
-      - /opt/appdata/focalboard/opt/focalboard/data:/opt/focalboard/data:rw
+      - ${APPFOLDER}/focalboard/opt/focalboard/data:/opt/focalboard/data:rw
     healthcheck:
       test: ["CMD", "curl", "-f", "http://localhost:8000/api/v4/system/ping"]
       interval: 30s

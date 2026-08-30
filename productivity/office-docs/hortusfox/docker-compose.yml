@@ -26,11 +26,11 @@ services:
     networks:
       - proxy
     volumes:
-      - /opt/appdata/hortusfox-web/app_images:/var/www/html/public/img:rw
-      - /opt/appdata/hortusfox-web/app_logs:/var/www/html/app/logs:rw
-      - /opt/appdata/hortusfox/themes:/var/www/html/public/themes:rw
-      - /opt/appdata/hortusfox/app_backup:/var/www/html/public/backup:rw
-      - /opt/appdata/hortusfox/app_migrations:/var/www/html/app/migrations:rw
+      - ${APPFOLDER}/hortusfox-web/app_images:/var/www/html/public/img:rw
+      - ${APPFOLDER}/hortusfox-web/app_logs:/var/www/html/app/logs:rw
+      - ${APPFOLDER}/hortusfox/themes:/var/www/html/public/themes:rw
+      - ${APPFOLDER}/hortusfox/app_backup:/var/www/html/public/backup:rw
+      - ${APPFOLDER}/hortusfox/app_migrations:/var/www/html/app/migrations:rw
     healthcheck:
       test: ["CMD-SHELL", "wget --no-verbose --tries=1 --spider http://localhost:80/ || exit 1"]
       interval: 30s

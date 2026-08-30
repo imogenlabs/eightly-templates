@@ -17,7 +17,7 @@ services:
     networks:
       - proxy
     volumes:
-      - /opt/appdata/clonehero:/data:rw
+      - ${APPFOLDER}/clonehero:/data:rw
     healthcheck:
       test: ["CMD-SHELL", "wget --no-verbose --tries=1 --spider http://localhost:14242/ || exit 1"]
       interval: 30s

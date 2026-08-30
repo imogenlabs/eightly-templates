@@ -27,8 +27,8 @@ services:
     networks:
       - proxy
     volumes:
-      - /opt/appdata/authentik/media:/media:rw
-      - /opt/appdata/authentik/templates:/templates:rw
+      - ${APPFOLDER}/authentik/media:/media:rw
+      - ${APPFOLDER}/authentik/templates:/templates:rw
     healthcheck:
       test: ["CMD", "wget", "--spider", "-q", "http://localhost:9000/-/health/live/"]
       interval: 30s

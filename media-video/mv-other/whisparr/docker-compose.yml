@@ -24,7 +24,7 @@ services:
     networks:
       - proxy
     volumes:
-      - /opt/appdata/whisparr/config:/config:rw
+      - ${APPFOLDER}/whisparr/config:/config:rw
       - unionfs_data:/data
     healthcheck:
       test: ["CMD-SHELL", "curl -f http://localhost:6969/ping || exit 1"]

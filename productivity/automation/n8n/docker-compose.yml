@@ -15,7 +15,7 @@ services:
     networks:
       - proxy
     volumes:
-      - /opt/appdata/appdata/n8n:/home/node/.n8n:rw
+      - ${APPFOLDER}/n8n:/home/node/.n8n:rw
     healthcheck:
       test: ["CMD-SHELL", "curl -f http://localhost:5678/healthz || exit 1"]
       interval: 30s

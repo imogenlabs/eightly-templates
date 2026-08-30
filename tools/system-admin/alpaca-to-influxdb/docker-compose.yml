@@ -12,7 +12,7 @@ services:
     networks:
       - proxy
     volumes:
-      - /opt/appdata/alpaca-to-influxdb:/config:rw
+      - ${APPFOLDER}/alpaca-to-influxdb:/config:rw
     healthcheck:
       test: ["CMD", "influx", "ping"]
       interval: 10s

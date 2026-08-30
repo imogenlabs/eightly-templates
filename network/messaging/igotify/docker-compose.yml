@@ -14,7 +14,7 @@ services:
     networks:
       - proxy
     volumes:
-      - /opt/appdata/igotify/api-data/:/app/data:rw
+      - ${APPFOLDER}/igotify/api-data/:/app/data:rw
     healthcheck:
       test: ["CMD", "wget", "--spider", "-q", "http://localhost:8080/health"]
       interval: 30s

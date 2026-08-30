@@ -15,8 +15,8 @@ services:
     networks:
       - proxy
     volumes:
-      - /opt/appdata/plauna/data:/data:rw
-      - /opt/appdata/plauna/config:/config:rw
+      - ${APPFOLDER}/plauna/data:/data:rw
+      - ${APPFOLDER}/plauna/config:/config:rw
     healthcheck:
       test: ["CMD-SHELL", "wget --no-verbose --tries=1 --spider http://localhost:8080/ || exit 1"]
       interval: 30s

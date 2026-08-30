@@ -35,7 +35,7 @@ services:
     networks:
       - proxy
     volumes:
-      - /opt/appdata/audacious:/config:rw
+      - ${APPFOLDER}/audacious:/config:rw
       - /opt/data:/storage:ro
     healthcheck:
       test: ["CMD-SHELL", "wget --no-verbose --tries=1 --spider http://localhost:5800/ || exit 1"]

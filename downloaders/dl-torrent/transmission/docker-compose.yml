@@ -17,7 +17,7 @@ services:
     networks:
       - proxy
     volumes:
-      - /opt/appdata/transmission/config:/config:rw
+      - ${APPFOLDER}/transmission/config:/config:rw
       - unionfs_data:/data
     healthcheck:
       test: ["CMD-SHELL", "curl -sf http://localhost:9091/transmission/web/ || curl -sf http://localhost:9091/ || exit 1"]

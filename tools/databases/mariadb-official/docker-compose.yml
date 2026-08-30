@@ -14,8 +14,8 @@ services:
     networks:
       - proxy
     volumes:
-      - /opt/appdata/mariadb-official/var/lib/mysql:/var/lib/mysql:rw
-      - /opt/appdata/mariadb-official/etc/mysql/conf.d:/etc/mysql/conf.d:rw
+      - ${APPFOLDER}/mariadb-official/var/lib/mysql:/var/lib/mysql:rw
+      - ${APPFOLDER}/mariadb-official/etc/mysql/conf.d:/etc/mysql/conf.d:rw
     healthcheck:
       test: ["CMD", "healthcheck.sh", "--connect", "--innodb_initialized"]
       interval: 10s

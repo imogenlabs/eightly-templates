@@ -16,8 +16,8 @@ services:
     networks:
       - proxy
     volumes:
-      - /opt/appdata/bitcoin/electrs:/data/:rw
-      - /opt/appdata/bitcoin/core:/data/.bitcoin/:ro
+      - ${APPFOLDER}/bitcoin/electrs:/data/:rw
+      - ${APPFOLDER}/bitcoin/core:/data/.bitcoin/:ro
     healthcheck:
       test: ["CMD-SHELL", "wget --no-verbose --tries=1 --spider http://localhost:50001/ || exit 1"]
       interval: 30s

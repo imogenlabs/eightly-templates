@@ -16,8 +16,8 @@ services:
     networks:
       - proxy
     volumes:
-      - /opt/appdata/newznabarr/config:/config:rw
-      - /opt/appdata/newznabarr/downloads:/data/downloads/downloadarr:rw
+      - ${APPFOLDER}/newznabarr/config:/config:rw
+      - ${APPFOLDER}/newznabarr/downloads:/data/downloads/downloadarr:rw
     healthcheck:
       test: ["CMD-SHELL", "wget --no-verbose --tries=1 --spider http://localhost:10000/ || exit 1"]
       interval: 30s

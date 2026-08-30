@@ -14,9 +14,9 @@ services:
     networks:
       - proxy
     volumes:
-      - /opt/appdata/sdnext/data:/sdnext/data:rw
-      - /opt/appdata/sdnext/models:/sdnext/models:rw
-      - /opt/appdata/sdnext/output:/sdnext/output:rw
+      - ${APPFOLDER}/sdnext/data:/sdnext/data:rw
+      - ${APPFOLDER}/sdnext/models:/sdnext/models:rw
+      - ${APPFOLDER}/sdnext/output:/sdnext/output:rw
     healthcheck:
       test: ["CMD-SHELL", "wget --no-verbose --tries=1 --spider http://localhost:7860/ || exit 1"]
       interval: 30s

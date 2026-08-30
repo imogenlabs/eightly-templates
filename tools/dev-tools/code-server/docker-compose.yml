@@ -22,7 +22,7 @@ services:
     networks:
       - proxy
     volumes:
-      - /opt/appdata/code-server/config:/config:rw
+      - ${APPFOLDER}/code-server/config:/config:rw
     healthcheck:
       test: ["CMD-SHELL", "curl -f http://localhost:8443/healthz || exit 1"]
       interval: 30s

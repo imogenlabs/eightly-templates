@@ -14,9 +14,9 @@ services:
     networks:
       - proxy
     volumes:
-      - /opt/appdata/jellylooter:/config:rw
-      - /opt/appdata/jellylooter/storage:/storage:rw
-      - /opt/appdata/jellylooter/cache:/cache:rw
+      - ${APPFOLDER}/jellylooter:/config:rw
+      - ${APPFOLDER}/jellylooter/storage:/storage:rw
+      - ${APPFOLDER}/jellylooter/cache:/cache:rw
     healthcheck:
       test: ["CMD-SHELL", "wget --no-verbose --tries=1 --spider http://localhost:5000/ || exit 1"]
       interval: 30s

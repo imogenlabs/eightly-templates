@@ -15,8 +15,8 @@ services:
     networks:
       - proxy
     volumes:
-      - /opt/appdata/mylar3/config:/config:rw
-      - /opt/appdata/mylar3/comics:/comics:rw
+      - ${APPFOLDER}/mylar3/config:/config:rw
+      - ${APPFOLDER}/mylar3/comics:/comics:rw
       - array_usenet:/downloads:rw
     healthcheck:
       test: ["CMD-SHELL", "wget --no-verbose --tries=1 --spider http://localhost:8090/ || exit 1"]

@@ -14,7 +14,7 @@ services:
     networks:
       - proxy
     volumes:
-      - /opt/appdata/dockhand:/app/data:rw
+      - ${APPFOLDER}/dockhand:/app/data:rw
       - /var/run/docker.sock:/var/run/docker.sock:rw
     healthcheck:
       test: ["CMD-SHELL", "wget --no-verbose --tries=1 --spider http://localhost:3000/ || exit 1"]

@@ -15,10 +15,10 @@ services:
     networks:
       - proxy
     volumes:
-      - /opt/appdata/docpht/config/:/var/www/app/src/config:rw
-      - /opt/appdata/docpht/data/:/var/www/app/data:rw
-      - /opt/appdata/docpht/pages/:/var/www/app/pages:rw
-      - /opt/appdata/docpht/ssl/:/etc/nginx/ssl:rw
+      - ${APPFOLDER}/docpht/config/:/var/www/app/src/config:rw
+      - ${APPFOLDER}/docpht/data/:/var/www/app/data:rw
+      - ${APPFOLDER}/docpht/pages/:/var/www/app/pages:rw
+      - ${APPFOLDER}/docpht/ssl/:/etc/nginx/ssl:rw
     healthcheck:
       test: ["CMD-SHELL", "wget --no-verbose --tries=1 --spider http://localhost:80/ || exit 1"]
       interval: 30s

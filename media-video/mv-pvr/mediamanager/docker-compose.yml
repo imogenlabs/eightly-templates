@@ -15,9 +15,9 @@ services:
     networks:
       - proxy
     volumes:
-      - /opt/appdata/media_manager/data:/data:rw
-      - /opt/appdata/media_manager/data/images:/data/images:rw
-      - /opt/appdata/media_manager/config:/app/config:rw
+      - ${APPFOLDER}/media_manager/data:/data:rw
+      - ${APPFOLDER}/media_manager/data/images:/data/images:rw
+      - ${APPFOLDER}/media_manager/config:/app/config:rw
     healthcheck:
       test: ["CMD-SHELL", "wget --no-verbose --tries=1 --spider http://localhost:8000/ || exit 1"]
       interval: 30s

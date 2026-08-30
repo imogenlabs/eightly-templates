@@ -17,10 +17,10 @@ services:
       - proxy
     volumes:
       - /opt/Photos:/ps/library:rw
-      - /opt/appdata/photostructure/opt/to-import-photos:/opt/to-import-photos:rw
-      - /opt/appdata/photostructure/tmp:/ps/tmp:rw
-      - /opt/appdata/photostructure/logs:/ps/logs:rw
-      - /opt/appdata/photostructure/config:/ps/config:rw
+      - ${APPFOLDER}/photostructure/opt/to-import-photos:/opt/to-import-photos:rw
+      - ${APPFOLDER}/photostructure/tmp:/ps/tmp:rw
+      - ${APPFOLDER}/photostructure/logs:/ps/logs:rw
+      - ${APPFOLDER}/photostructure/config:/ps/config:rw
     healthcheck:
       test: ["CMD-SHELL", "wget --no-verbose --tries=1 --spider http://localhost:1787/ || exit 1"]
       interval: 30s

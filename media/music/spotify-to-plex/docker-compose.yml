@@ -14,7 +14,7 @@ services:
     networks:
       - proxy
     volumes:
-      - /opt/appdata/spotify-to-plex/app/config:/app/config:rw
+      - ${APPFOLDER}/spotify-to-plex/app/config:/app/config:rw
     healthcheck:
       test: ["CMD-SHELL", "curl -f http://localhost:9030/identity || exit 1"]
       interval: 30s

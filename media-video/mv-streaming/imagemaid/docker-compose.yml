@@ -26,8 +26,8 @@ services:
     networks:
       - proxy
     volumes:
-      - /opt/appdata/imagemaid/config:/config:rw
-      - /opt/appdata/imagemaid/plex:/plex:rw
+      - ${APPFOLDER}/imagemaid/config:/config:rw
+      - ${APPFOLDER}/imagemaid/plex:/plex:rw
     healthcheck:
       test: ["CMD-SHELL", "pgrep -f python || exit 1"]
       interval: 60s

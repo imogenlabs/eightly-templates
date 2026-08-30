@@ -14,12 +14,12 @@ services:
     networks:
       - proxy
     volumes:
-      - /opt/appdata/selfhst-icons/app/icons/svg:/app/icons/svg:ro
-      - /opt/appdata/selfhst-icons/app/icons/webp:/app/icons/webp:ro
-      - /opt/appdata/selfhst-icons/app/icons/avif:/app/icons/avif:ro
-      - /opt/appdata/selfhst-icons/app/icons/png:/app/icons/png:ro
-      - /opt/appdata/selfhst-icons/app/icons/ico:/app/icons/ico:ro
-      - /opt/appdata/selfhst-icons/app/icons/custom:/app/icons/custom:ro
+      - ${APPFOLDER}/selfhst-icons/app/icons/svg:/app/icons/svg:ro
+      - ${APPFOLDER}/selfhst-icons/app/icons/webp:/app/icons/webp:ro
+      - ${APPFOLDER}/selfhst-icons/app/icons/avif:/app/icons/avif:ro
+      - ${APPFOLDER}/selfhst-icons/app/icons/png:/app/icons/png:ro
+      - ${APPFOLDER}/selfhst-icons/app/icons/ico:/app/icons/ico:ro
+      - ${APPFOLDER}/selfhst-icons/app/icons/custom:/app/icons/custom:ro
     healthcheck:
       test: ["CMD-SHELL", "wget --no-verbose --tries=1 --spider http://localhost:4050/ || exit 1"]
       interval: 30s

@@ -14,7 +14,7 @@ services:
     networks:
       - proxy
     volumes:
-      - /opt/appdata/authelia:/config:rw
+      - ${APPFOLDER}/authelia:/config:rw
     healthcheck:
       test: ["CMD-SHELL", "wget -q --spider http://localhost:9091/api/health || exit 1"]
       interval: 30s

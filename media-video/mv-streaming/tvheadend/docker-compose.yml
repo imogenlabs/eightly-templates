@@ -16,8 +16,8 @@ services:
     networks:
       - proxy
     volumes:
-      - /opt/appdata/tvheadend/config:/config:rw
-      - /opt/appdata/tvheadend/recordings:/recordings:rw
+      - ${APPFOLDER}/tvheadend/config:/config:rw
+      - ${APPFOLDER}/tvheadend/recordings:/recordings:rw
     healthcheck:
       test: ["CMD-SHELL", "wget --no-verbose --tries=1 --spider http://localhost:9981/ || exit 1"]
       interval: 30s

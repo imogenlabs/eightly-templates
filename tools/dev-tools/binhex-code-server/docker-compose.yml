@@ -20,8 +20,8 @@ services:
     networks:
       - proxy
     volumes:
-      - /opt/appdata/code-server:/config:rw
-      - /opt/appdata/binhex-code-server/data:/data:rw
+      - ${APPFOLDER}/code-server:/config:rw
+      - ${APPFOLDER}/binhex-code-server/data:/data:rw
     healthcheck:
       test: ["CMD-SHELL", "curl -f http://localhost:8500/healthz || exit 1"]
       interval: 30s

@@ -19,7 +19,7 @@ services:
     networks:
       - proxy
     volumes:
-      - /opt/appdata/jenkins:/config:rw
+      - ${APPFOLDER}/jenkins:/config:rw
     privileged: true
     healthcheck:
       test: ["CMD", "curl", "-f", "http://localhost:8090/login"]

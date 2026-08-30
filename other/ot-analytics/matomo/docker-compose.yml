@@ -23,7 +23,7 @@ services:
     networks:
       - proxy
     volumes:
-      - /opt/appdata/matomo:/var/www/html:rw
+      - ${APPFOLDER}/matomo:/var/www/html:rw
     healthcheck:
       test: ["CMD", "curl", "-f", "http://localhost:80/matomo.php"]
       interval: 30s

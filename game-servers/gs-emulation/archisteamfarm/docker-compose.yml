@@ -14,9 +14,9 @@ services:
     networks:
       - proxy
     volumes:
-      - /opt/appdata/archisteamfarm/app/config:/app/config:rw
-      - /opt/appdata/ASF/plugins:/app/plugins/customPlugins:rw
-      - /opt/appdata/ASF/logs:/app/logs:rw
+      - ${APPFOLDER}/archisteamfarm/app/config:/app/config:rw
+      - ${APPFOLDER}/ASF/plugins:/app/plugins/customPlugins:rw
+      - ${APPFOLDER}/ASF/logs:/app/logs:rw
     healthcheck:
       test: ["CMD-SHELL", "wget --no-verbose --tries=1 --spider http://localhost:1242/ || exit 1"]
       interval: 30s

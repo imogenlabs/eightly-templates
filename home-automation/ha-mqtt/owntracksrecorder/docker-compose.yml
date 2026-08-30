@@ -15,7 +15,7 @@ services:
     networks:
       - proxy
     volumes:
-      - /opt/appdata/owntracksrecorder/store:/store:rw
+      - ${APPFOLDER}/owntracksrecorder/store:/store:rw
     healthcheck:
       test: ["CMD-SHELL", "wget --no-verbose --tries=1 --spider http://localhost:8083/ || exit 1"]
       interval: 30s

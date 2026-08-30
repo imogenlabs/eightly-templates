@@ -14,8 +14,8 @@ services:
     networks:
       - proxy
     volumes:
-      - /opt/appdata/grafanamimir/mimir:/mimir:rw
-      - /opt/appdata/grafanamimir/mimir/config:/mimir/config:rw
+      - ${APPFOLDER}/grafanamimir/mimir:/mimir:rw
+      - ${APPFOLDER}/grafanamimir/mimir/config:/mimir/config:rw
     healthcheck:
       test: ["CMD-SHELL", "curl -f http://localhost:9009/api/health || exit 1"]
       interval: 30s

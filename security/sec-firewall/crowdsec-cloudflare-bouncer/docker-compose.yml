@@ -15,7 +15,7 @@ services:
     networks:
       - proxy
     volumes:
-      - /opt/appdata/crowdsec/:/etc/crowdsec:rw
+      - ${APPFOLDER}/crowdsec/:/etc/crowdsec:rw
     healthcheck:
       test: ["CMD", "cscli", "lapi", "status"]
       interval: 30s

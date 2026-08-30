@@ -14,7 +14,7 @@ services:
     networks:
       - proxy
     volumes:
-      - /opt/appdata/jellEmPlex-Dedupe:/app/serverconfig:rw
+      - ${APPFOLDER}/jellEmPlex-Dedupe:/app/serverconfig:rw
     healthcheck:
       test: ["CMD-SHELL", "curl -f http://localhost:80/identity || exit 1"]
       interval: 30s

@@ -14,9 +14,9 @@ services:
     networks:
       - proxy
     volumes:
-      - /opt/appdata/mafl/config.yaml:/app/data/config.yml:ro
-      - /opt/appdata/mafl/favicons:/app/public/favicons:rw
-      - /opt/appdata/mafl/icons:/app/public/icons:rw
+      - ${APPFOLDER}/mafl/config.yaml:/app/data/config.yml:ro
+      - ${APPFOLDER}/mafl/favicons:/app/public/favicons:rw
+      - ${APPFOLDER}/mafl/icons:/app/public/icons:rw
     healthcheck:
       test: ["CMD-SHELL", "wget --no-verbose --tries=1 --spider http://localhost:3000/ || exit 1"]
       interval: 30s

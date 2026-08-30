@@ -15,8 +15,8 @@ services:
     networks:
       - proxy
     volumes:
-      - /opt/appdata/web-portal/app/data:/app/data:rw
-      - /opt/appdata/web-portal/data/plugins:/data/plugins:rw
+      - ${APPFOLDER}/web-portal/app/data:/app/data:rw
+      - ${APPFOLDER}/web-portal/data/plugins:/data/plugins:rw
     healthcheck:
       test: ["CMD-SHELL", "wget --no-verbose --tries=1 --spider http://localhost:8000/ || exit 1"]
       interval: 30s

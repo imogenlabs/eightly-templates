@@ -11,10 +11,10 @@ services:
       - TZ=${TZ:-UTC}
     network_mode: host
     volumes:
-      - /opt/appdata/appdata/roonserver/app/:/app:rw
-      - /opt/appdata/appdata/roonserver/data/:/data:rw
+      - ${APPFOLDER}/roonserver/app/:/app:rw
+      - ${APPFOLDER}/roonserver/data/:/data:rw
       - array_music:/music:rw
-      - /opt/appdata/roonserver/backup:/backup:rw
+      - ${APPFOLDER}/roonserver/backup:/backup:rw
 
 volumes:
   array_music:

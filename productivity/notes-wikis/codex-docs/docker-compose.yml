@@ -14,9 +14,9 @@ services:
     networks:
       - proxy
     volumes:
-      - /opt/appdata/codex-docs/usr/src/app/docs-config.yaml:/usr/src/app/docs-config.yaml:rw
-      - /opt/appdata/codex-docs/usr/src/app/uploads:/usr/src/app/uploads:rw
-      - /opt/appdata/codex-docs/usr/src/app/db:/usr/src/app/db:rw
+      - ${APPFOLDER}/codex-docs/usr/src/app/docs-config.yaml:/usr/src/app/docs-config.yaml:rw
+      - ${APPFOLDER}/codex-docs/usr/src/app/uploads:/usr/src/app/uploads:rw
+      - ${APPFOLDER}/codex-docs/usr/src/app/db:/usr/src/app/db:rw
     healthcheck:
       test: ["CMD-SHELL", "wget --no-verbose --tries=1 --spider http://localhost:3000/ || exit 1"]
       interval: 30s

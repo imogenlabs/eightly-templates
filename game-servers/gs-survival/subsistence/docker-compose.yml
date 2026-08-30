@@ -15,8 +15,8 @@ services:
     networks:
       - proxy
     volumes:
-      - /opt/appdata/subsistence/serverdata/steamcmd:/serverdata/steamcmd:rw
-      - /opt/appdata/subsistence/serverdata/serverfiles:/serverdata/serverfiles:rw
+      - ${APPFOLDER}/subsistence/serverdata/steamcmd:/serverdata/steamcmd:rw
+      - ${APPFOLDER}/subsistence/serverdata/serverfiles:/serverdata/serverfiles:rw
     healthcheck:
       test: ["CMD-SHELL", "wget --no-verbose --tries=1 --spider http://localhost:7777/ || exit 1"]
       interval: 30s

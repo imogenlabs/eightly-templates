@@ -14,7 +14,7 @@ services:
     networks:
       - proxy
     volumes:
-      - /opt/appdata/send/uploads:/uploads:rw
+      - ${APPFOLDER}/send/uploads:/uploads:rw
     healthcheck:
       test: ["CMD", "curl", "-f", "http://localhost:1443/-/health"]
       interval: 60s

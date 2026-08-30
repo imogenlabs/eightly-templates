@@ -43,10 +43,10 @@ services:
     networks:
       - proxy
     volumes:
-      - /opt/appdata/speakr/uploads:/data/uploads:rw
-      - /opt/appdata/speakr/instance:/data/instance:rw
-      - /opt/appdata/speakr/exports:/data/exports:rw
-      - /opt/appdata/speakr/auto-process:/data/auto-process:rw
+      - ${APPFOLDER}/speakr/uploads:/data/uploads:rw
+      - ${APPFOLDER}/speakr/instance:/data/instance:rw
+      - ${APPFOLDER}/speakr/exports:/data/exports:rw
+      - ${APPFOLDER}/speakr/auto-process:/data/auto-process:rw
     healthcheck:
       test: ["CMD-SHELL", "wget --no-verbose --tries=1 --spider http://localhost:8899/ || exit 1"]
       interval: 30s

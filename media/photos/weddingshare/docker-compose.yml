@@ -25,10 +25,10 @@ services:
     networks:
       - proxy
     volumes:
-      - /opt/appdata/WeddingShare/config:/app/config:rw
-      - /opt/appdata/WeddingShare/uploads:/app/wwwroot/uploads:rw
-      - /opt/appdata/WeddingShare/thumbnails:/app/wwwroot/thumbnails:rw
-      - /opt/appdata/WeddingShare/custom_resources:/app/wwwroot/custom_resources:rw
+      - ${APPFOLDER}/WeddingShare/config:/app/config:rw
+      - ${APPFOLDER}/WeddingShare/uploads:/app/wwwroot/uploads:rw
+      - ${APPFOLDER}/WeddingShare/thumbnails:/app/wwwroot/thumbnails:rw
+      - ${APPFOLDER}/WeddingShare/custom_resources:/app/wwwroot/custom_resources:rw
     healthcheck:
       test: ["CMD-SHELL", "wget --no-verbose --tries=1 --spider http://localhost:5000/ || exit 1"]
       interval: 30s

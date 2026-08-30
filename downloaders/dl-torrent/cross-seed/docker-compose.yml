@@ -14,10 +14,10 @@ services:
     networks:
       - proxy
     volumes:
-      - /opt/appdata/cross-seed:/config:rw
+      - ${APPFOLDER}/cross-seed:/config:rw
       - unionfs_data:/data
-      - /opt/appdata/cross-seed/torrents:/torrents:ro
-      - /opt/appdata/cross-seed/cross-seeds:/cross-seeds:rw
+      - ${APPFOLDER}/cross-seed/torrents:/torrents:ro
+      - ${APPFOLDER}/cross-seed/cross-seeds:/cross-seeds:rw
     healthcheck:
       test: ["CMD-SHELL", "wget --no-verbose --tries=1 --spider http://localhost:2468/ || exit 1"]
       interval: 30s

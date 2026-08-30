@@ -14,7 +14,7 @@ services:
     networks:
       - proxy
     volumes:
-      - /opt/appdata/changedetection/:/datastore:rw
+      - ${APPFOLDER}/changedetection/:/datastore:rw
     healthcheck:
       test: ["CMD-SHELL", "bash -c \":> /dev/tcp/127.0.0.1/5000\" || exit 1"]
       interval: 30s

@@ -16,7 +16,7 @@ services:
     networks:
       - proxy
     volumes:
-      - /opt/appdata/youtube-dl/config:/config:rw
+      - ${APPFOLDER}/youtube-dl/config:/config:rw
       - array_usenet:/downloads:rw
     healthcheck:
       test: ["CMD-SHELL", "wget --no-verbose --tries=1 --spider http://localhost:8080/ || exit 1"]

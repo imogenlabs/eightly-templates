@@ -29,7 +29,7 @@ services:
     networks:
       - proxy
     volumes:
-      - /opt/appdata/forgotten_movies/data:/app/data:rw
+      - ${APPFOLDER}/forgotten_movies/data:/app/data:rw
     healthcheck:
       test: ["CMD", "curl", "-f", "http://localhost:8741/ghost/api/admin/site/"]
       interval: 30s

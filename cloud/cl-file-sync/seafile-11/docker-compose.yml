@@ -20,7 +20,7 @@ services:
     networks:
       - proxy
     volumes:
-      - /opt/appdata/seafile/:/shared/:rw
+      - ${APPFOLDER}/seafile/:/shared/:rw
     healthcheck:
       test: ["CMD", "curl", "-f", "http://localhost:80/api2/ping/"]
       interval: 30s

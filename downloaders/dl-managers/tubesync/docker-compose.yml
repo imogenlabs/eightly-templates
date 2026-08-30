@@ -16,7 +16,7 @@ services:
     networks:
       - proxy
     volumes:
-      - /opt/appdata/tubesync:/config:rw
+      - ${APPFOLDER}/tubesync:/config:rw
       - array_usenet:/downloads:rw
     healthcheck:
       test: ["CMD", "curl", "-f", "http://localhost:4848/healthcheck"]

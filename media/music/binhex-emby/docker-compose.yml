@@ -17,7 +17,7 @@ services:
     networks:
       - proxy
     volumes:
-      - /opt/appdata/emby:/config:rw
+      - ${APPFOLDER}/emby:/config:rw
       - /opt/data:/media:rw
     healthcheck:
       test: ["CMD-SHELL", "curl -f http://localhost:8096/emby/system/info/public || exit 1"]
