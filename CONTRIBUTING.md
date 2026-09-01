@@ -2,6 +2,22 @@
 
 Want your Docker app in the Eight.ly App Store? Submit a pull request.
 
+## If your template is already in here
+
+Much of this catalog is generated from application metadata the self-hosting
+community published. If your work is in it:
+
+- **You are credited** in that app's `metadata.json` (`author`, `projectUrl`,
+  `supportUrl`). If the credit is wrong, open an issue and we will fix it.
+- **You can have it removed.** Open an issue asking for it and we will take it
+  out. No argument, no delay, no justification needed.
+- **You can correct it.** You know your app better than a generator does — a
+  pull request from the original author is the best version of this catalog we
+  can have.
+
+See NOTICE for where the catalog comes from and what the licence does and does
+not cover.
+
 ## What You Need
 
 1. A public Docker image (Docker Hub, GHCR, or any public registry)
