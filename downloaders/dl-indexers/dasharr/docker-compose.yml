@@ -14,7 +14,12 @@ services:
     networks:
       - proxy
     volumes:
-      - ${APPFOLDER}/dasharr/backend/prowlarr/prowlarr.db:/backend/prowlarr/prowlarr.db:ro
+      # EOS-1720: bind Prowlarr's OWN config directory, read-only. Two reasons
+      # it is the directory and not the .db file: the database is in WAL mode,
+      # so prowlarr.db-wal and prowlarr.db-shm must come with it or a reader
+      # sees stale data; and the path exists already on any box running
+      # Prowlarr, so nobody has to copy a database by hand to install this.
+      - ${APPFOLDER}/prowlarr:/backend/prowlarr:ro
       - ${APPFOLDER}/dasharr/backend/config:/backend/config:rw
     healthcheck:
       test: ["CMD-SHELL", "wget --no-verbose --tries=1 --spider http://localhost:80/ || exit 1"]
