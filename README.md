@@ -8,7 +8,7 @@
 
 Curated Docker Compose templates for the Eight.ly platform.
 
-**Over 3,000 apps** across 14 groups and 115 subcategories, each with a `docker-compose.yml` and `metadata.json`.
+**3,246 apps** across 14 groups and 113 subcategories. Everything an app needs lives in that app's own folder.
 
 ## Structure
 
@@ -18,25 +18,34 @@ templates/
     {subcategory}/            # streaming, databases, dns, etc.
       {app-name}/
         docker-compose.yml    # Standard Docker Compose file
-        metadata.json         # Name, description, icon, URLs, author
+        metadata.json         # Name, description, publisher, URLs, author
+        icon.webp             # The app's icon, beside what it belongs to
 ```
+
+**One folder per app, and nothing about an app lives anywhere else.** Icons
+used to sit in a parallel `icons/` tree keyed by category path, with a central
+`icons/index.json` mapping one to the other. Moving an app to a better category
+then took the compose file and the metadata and left the picture behind: twelve
+media servers rendered as blank tiles on `main` because of exactly that. Since
+EOS-1708 a recategorisation is a single `git mv` and there is no index to keep
+in step.
 
 ## Groups
 
 | Group | Apps | Subcategories |
 |-------|------|---------------|
 | AI & Machine Learning | 108 | LLMs, Image Gen, Speech, Vision, Research, Tools |
-| Media | 372 | Music, Photos, Books, Podcasts, Comics, Companions, Arr Tools |
-| Video & TV | 173 | Streaming, PVR, Transcoding, Subtitles, Requests |
-| Downloaders | 129 | Torrent, Usenet, Indexers, Download Managers |
+| Media | 375 | Music, Photos, Books, Podcasts, Comics, Companions, Arr Tools |
+| Video & TV | 181 | Streaming, PVR, Transcoding, Subtitles, Requests |
+| Downloaders | 127 | Torrent, Usenet, Indexers, Download Managers |
 | Network & Web | 402 | Web Servers, DNS, VPN, Messaging, File Transfer |
-| Cloud & Storage | 94 | File Sync, Nextcloud, Object Storage, File Transfer |
-| Backup & Recovery | 64 | Snapshot, Sync, Cloud Backup, Database, Disaster Recovery |
+| Cloud & Storage | 95 | File Sync, Nextcloud, Object Storage, File Transfer |
+| Backup & Recovery | 65 | Snapshot, Sync, Cloud Backup, Database, Disaster Recovery |
 | Security & Identity | 100 | Auth/SSO, Passwords, Firewall, Scanning, Certs, VPN |
-| Home Automation | 117 | Hubs, MQTT, Cameras, Energy, Voice, Sensors |
-| Productivity | 494 | Office, Notes, Tasks, Email, Finance, Communication, Automation |
-| Tools & System | 631 | System Admin, Databases, Dev Tools, Dashboards, Search |
-| Game Servers | 270 | Minecraft, Survival, FPS, Strategy, Emulation, Management |
+| Home Automation | 118 | Hubs, MQTT, Cameras, Energy, Voice, Sensors |
+| Productivity | 493 | Office, Notes, Tasks, Email, Finance, Communication, Automation |
+| Tools & System | 621 | System Admin, Databases, Dev Tools, Dashboards, Search |
+| Game Servers | 269 | Minecraft, Survival, FPS, Strategy, Emulation, Management |
 | Crypto & Blockchain | 31 | Mining, Nodes, Wallets, Trading |
 | Other | 261 | Recipes, Inventory, 3D Printing, Maps, Health, Analytics |
 
@@ -86,9 +95,18 @@ and move its content onto the array deliberately.
   "projectUrl": "https://github.com/RaunoT/plex-rewind",
   "supportUrl": "https://github.com/RaunoT/plex-rewind/issues",
   "iconUrl": "https://raw.githubusercontent.com/...",
-  "author": "grtgbln"
+  "iconSource": "https://raw.githubusercontent.com/...",
+  "iconSha256": "2947e259...",
+  "author": "grtgbln",
+  "publisher": "linuxserver"
 }
 ```
+
+`author` is who wrote the template. `publisher` is who builds the image, and
+they are usually not the same person — 3,241 entries carry it, derived from the
+image registry. `iconUrl` is the upstream address the icon came from, kept as
+provenance; `iconSource` and `iconSha256` describe the copy actually shipped in
+`icon.webp`, which is what the product loads. Nothing is hotlinked at runtime.
 
 ---
 
