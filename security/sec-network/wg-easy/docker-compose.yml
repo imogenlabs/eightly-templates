@@ -20,10 +20,7 @@ services:
     image: "ghcr.io/wg-easy/wg-easy:14"
     restart: "${RESTARTAPP}"
     ports:
-      - target: 51820
-        published: 51820
-        protocol: udp
-        mode: host
+      - "51820:51820/udp"
     networks:
       - ${DOCKERNETWORK}
     security_opt:
