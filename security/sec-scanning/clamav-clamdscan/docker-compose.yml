@@ -11,7 +11,7 @@ services:
       - TZ=${TZ:-UTC}
     network_mode: host
     volumes:
-      - /path/to/scan:/scan:ro
+      - ${APPFOLDER}/CAVclamdscan/scan:/scan:ro
       - ${APPFOLDER}/CAVclamdscan/db:/var/lib/clamav:rw
       - ${APPFOLDER}/CAVclamdscan/log:/var/log/clamav:rw
       - ${APPFOLDER}/CAVclamdscan/etc:/etc/clamav:rw
