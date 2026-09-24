@@ -8,6 +8,12 @@
 
 Curated Docker Compose templates for the Eight.ly platform.
 
+## Where catalogue changes go
+
+App Store changes ship from `main`. Open pull requests against `main`; `dev`
+does not publish to updates.eight.ly. CI flags catalogue differences between
+the branches and pull requests aimed at a branch that does not publish.
+
 **3,246 apps** across 14 groups and 113 subcategories. Everything an app needs lives in that app's own folder.
 
 ## Structure
