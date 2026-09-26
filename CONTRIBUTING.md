@@ -74,7 +74,7 @@ services:
     ports:
       - "8080:8080/tcp"
     volumes:
-      - /opt/appdata/your-app-name/config:/config:rw
+      - ${APPFOLDER}/your-app-name/config:/config:rw
     networks:
       - proxy
 networks:
@@ -88,7 +88,9 @@ networks:
 - **File name** must match the service name: `your-app-name.yml`
 - **Image** must be a public Docker image that anyone can pull
 - **Ports** use the format `"hostPort:containerPort/protocol"`
-- **Volumes** use `/opt/appdata/<app-name>/` as the host base path
+- **Volumes** use `${APPFOLDER}/<app-name>/` as the host base path. Never write the
+  appdata root out literally: `${APPFOLDER}` is the root the owner chose, and a
+  literal path puts their data somewhere else when they move it
 - **Always include** `PUID`, `PGID`, and `TZ` in environment
 - **Always include** the `proxy` network (Eight.ly uses it for routing)
 - **No hardcoded secrets** — use environment variables for passwords, API keys, etc.
@@ -156,8 +158,8 @@ instead and let the app create it:
 
 ```yaml
     volumes:
-      - /opt/appdata/your-app/data:/data          # good
-    # - /opt/appdata/your-app/app.db:/data/app.db  # becomes a directory
+      - ${APPFOLDER}/your-app/data:/data          # good
+    # - ${APPFOLDER}/your-app/app.db:/data/app.db  # becomes a directory
 ```
 
 ### 6. Test it
