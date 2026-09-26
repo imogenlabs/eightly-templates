@@ -1,7 +1,7 @@
 {
   "name": "plex-dbrepair",
   "displayName": "Plex Dbrepair",
-  "description": "You must mount your Plex container's appdata folder into this container. Example: /mnt/user/appdata/plex Inside this folder you should see the directory structure: Li ary/Application Support/Plex ...",
+  "description": "Warning: DO NOT run this on Plex 1.43.0 and up due to plex SQL chagnes on FTS... You must mount your Plex container's appdata folder into this container.\n\nExample: ${APPFOLDER}/plex\n\nInside this folder you should see the directory structure:\nLibrary/Application Support/Plex Media Server\n\nDo NOT mount the Library folder itself. Mount the parent Plex appdata directory.\n\nThe script runs once automatically and repairs the Plex database, then the container exits.\n\nNo Plex container or Plex process should be running during repair.\n\nCheck container logs to monitor progress. You may also open the console and run \"top\" to verify activity.",
   "projectUrl": "https://github.com/bmartino1/plex-dbrepair-docker",
   "supportUrl": "https://github.com/bmartino1/plex-dbrepair-docker/issues",
   "iconUrl": "https://raw.githubusercontent.com/linuxserver/docker-templates/master/linuxserver.io/img/plex-logo.png",

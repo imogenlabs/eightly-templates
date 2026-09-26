@@ -1,7 +1,7 @@
 {
   "name": "apache-webdav",
   "displayName": "Apache Webdav",
-  "description": "Very simple WebDAV server based on Apache. You need a WebDAV client to transfer files. It does not include a WebUI to upload files through your owser. Specifying USERNAME and PASSWORD only suppor...",
+  "description": "Very simple WebDAV server based on Apache. You need a WebDAV client to transfer files. It does not include a WebUI to upload files through your browser.\n\nSpecifying USERNAME and PASSWORD only supports a single user. If you want to have lots of different logins for various users, bind mount user.passwd as follows:\n\nOpen the Eight.ly WebTerminal >_ and execute the following:\nmkdir ${APPFOLDER}/apachewebdav\ntouch ${APPFOLDER}/apachewebdav/user.passwd\n\nAdd a new Path to this container with the following values:\nContainer Path: /user.passwd\nHost Path: ${APPFOLDER}/apachewebdav/user.passwd\n\nAfter starting the container, open its console and execute the following for \"Basic\" authentification by changing \"John\" to your username (it asks for your password after executing):\nhtpasswd -B /user.passwd John\n\nor this if you choosed \"Digest\" authentification:\nhtdigest user.passwd WebDAV-Login John\n\nExecute the command multiple times with different usernames to add more users.",
   "projectUrl": "https://httpd.apache.org/docs/2.4/mod/mod_dav.html",
   "iconUrl": "https://raw.githubusercontent.com/mgutt/unraid-docker-templates/main/mgutt/images/webdav-powered-by-apache.png",
   "author": "mgutt",
