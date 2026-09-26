@@ -114,6 +114,11 @@ image registry. `iconUrl` is the upstream address the icon came from, kept as
 provenance; `iconSource` and `iconSha256` describe the copy actually shipped in
 `icon.webp`, which is what the product loads. Nothing is hotlinked at runtime.
 
+Leave `author` absent when the template repository is unknown, even when the
+image publisher is known. A publisher is never a stand-in for an author: the
+importer records `publisher` from the image namespace and never copies it
+into `author`.
+
 ---
 
 Built by [Imogen Labs AI](https://imogenlabs.ai) · © 2026
