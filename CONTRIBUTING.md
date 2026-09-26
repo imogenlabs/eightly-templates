@@ -1,6 +1,7 @@
 # Contributing a Community App Template
 
-Want your Docker app in the Eight.ly App Store? Submit a pull request.
+Want your Docker app in the Eight.ly App Store? Submit a pull request **against `main`**,
+the only branch that publishes to the App Store.
 
 ## If your template is already in here
 
