@@ -20,14 +20,17 @@ services:
     volumes:
       - "${APPFOLDER}/mariadb:/config:rw"
     healthcheck:
-      test: ["CMD", "healthcheck.sh", "--connect", "--innodb_initialized"]
+      # healthcheck.sh ships only in the official mariadb image; this is the
+      # linuxserver one, which has mariadb-admin (EOS-2431). ping exits 0 when
+      # the server answers, even with access denied, so no password is needed.
+      # Over TCP, so the check does not depend on the socket path.
+      test: ["CMD", "mariadb-admin", "ping", "-h", "127.0.0.1"]
       interval: 10s
       timeout: 5s
       retries: 5
       start_period: 30s
     labels:
       - "dockupdater.enable=true"
-    labels:
       - "traefik.enable=true"
       - "traefik.docker.network=proxy"
       - "traefik.http.routers.mariadb-rtr.entrypoints=https"
