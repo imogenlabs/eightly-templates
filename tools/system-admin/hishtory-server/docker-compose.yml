@@ -17,7 +17,7 @@ services:
     healthcheck:
       # Over TCP, so it stays unhealthy while the image's first-run init
       # serves only its local socket.
-      test: ["CMD", "pg_isready", "-h", "127.0.0.1", "-p", "5432"]
+      test: ["CMD", "pg_isready", "-h", "127.0.0.1", "-p", "5432", "-U", "${HISHTORY_DB_USER:-hishtory}", "-d", "hishtory"]
       interval: 10s
       timeout: 5s
       retries: 5
@@ -39,10 +39,12 @@ services:
       # The server opens SQLite whenever HISHTORY_SQLITE_DB is set and only
       # falls through to Postgres when it is not (ddworken/hishtory
       # backend/server/server.go), so it is deliberately absent here (EOS-2429).
-      # The user and password stay out of the URL: the server's driver (pgx)
-      # reads PGUSER and PGPASSWORD from the environment, so the install
-      # wizard never has to rebuild a URL around a password (EOS-2424).
-      - HISHTORY_POSTGRES_DB=postgresql://hishtory-db:5432/hishtory?sslmode=disable
+      # The user and password must be in the URL: the linuxserver image's
+      # init-hishtory-config splits HISHTORY_POSTGRES_DB on @ : / to find the
+      # host and port it waits for, and without them it waits forever (seen on
+      # appsweep, EOS-2429). Eight.ly keeps a password inside a URL intact
+      # since EOS-2428.
+      - HISHTORY_POSTGRES_DB=postgresql://${HISHTORY_DB_USER:-hishtory}:${HISHTORY_DB_PASS}@hishtory-db:5432/hishtory?sslmode=disable
       - PGUSER=${HISHTORY_DB_USER:-hishtory}
       - PGPASSWORD=${HISHTORY_DB_PASS}
       - UMASK=022
