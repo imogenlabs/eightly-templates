@@ -8,7 +8,7 @@ services:
       - "PUID=${PUID:-1000}"
       - "TZ=${TZ}"
       - "POSTGRES_USER=coder"
-      - "POSTGRES_PASSWORD=${CODER_DB_PASSWORD}"
+      - "POSTGRES_PASSWORD=${PGPASSWORD}"
       - "POSTGRES_DB=coder"
     image: "postgres:16-alpine"
     restart: "${RESTARTAPP}"
@@ -47,7 +47,16 @@ services:
       - "PUID=${PUID:-1000}"
       - "TZ=${TZ}"
       - "UMASK=${UMASK}"
-      - "CODER_PG_CONNECTION_URL=postgresql://coder:${CODER_DB_PASSWORD}@coder-db:5432/coder?sslmode=disable"
+      # The password is NOT written into the URL. The installer's wizard shows
+      # this service's environment with every placeholder resolved, and a
+      # password it has not been told yet resolves to nothing -- so a URL
+      # carrying ${...} came back from the wizard as "coder:@coder-db" and
+      # replaced this line (EOS-2424). Coder's Postgres driver (lib/pq) reads
+      # PGPASSWORD from the environment, and PGPASSWORD is the one name the
+      # owner is asked for, so the database and the app always get the same
+      # password.
+      - "CODER_PG_CONNECTION_URL=postgresql://coder@coder-db:5432/coder?sslmode=disable"
+      - "PGPASSWORD=${PGPASSWORD}"
       - "CODER_HTTP_ADDRESS=0.0.0.0:7080"
       - "CODER_ACCESS_URL=https://coder.${DOMAIN}"
       - "CODER_WILDCARD_ACCESS_URL=*.coder.${DOMAIN}"
@@ -70,8 +79,12 @@ services:
           memory: 512M
           cpus: '0.5'
     volumes:
+      # Coder's whole on-disk state lives under its HOME (~/.config/coderv2,
+      # ~/.cache/coder); templates are stored in Postgres. There is no
+      # /opt/coder/templates mount: /opt/coder is the coder program itself, a
+      # FILE in the image, and Docker cannot mount a folder inside a file
+      # (EOS-2424 -- every install failed and rolled back on it).
       - "${APPFOLDER}/coder/config:/home/coder:rw"
-      - "${APPFOLDER}/coder/templates:/opt/coder/templates:rw"
       - "/var/run/docker.sock:/var/run/docker.sock:rw"
       - "/etc/localtime:/etc/localtime:ro"
     healthcheck:
