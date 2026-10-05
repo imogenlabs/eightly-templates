@@ -1,0 +1,35 @@
+# Frigate with a Google Coral doing the object detection (EOS-2068).
+#
+# Not installed by default: Frigate refuses to start when an edgetpu detector
+# names a Coral it cannot open, so a box without one would get a broken app.
+# To use it:
+#   1. Install Frigate from the App Store and tick the Coral on the Resources
+#      step (USB Coral Accelerator, or the M.2 / Mini PCIe Coral).
+#   2. Copy this file to Frigate's config folder as config.yml
+#      (${APPFOLDER}/frigate/config.yml, the folder the template mounts at
+#      /config) and restart Frigate.
+#   3. Replace the camera below with your own.
+#
+# Frigate's own reference: https://docs.frigate.video/configuration/object_detectors/
+
+mqtt:
+  enabled: false
+
+detectors:
+  coral:
+    type: edgetpu
+    # "usb" for the USB Accelerator. For an M.2 or Mini PCIe Coral use "pci".
+    device: usb
+
+cameras:
+  front_door:
+    ffmpeg:
+      inputs:
+        # Your camera's RTSP address.
+        - path: rtsp://<user>:<password>@<camera-address>:554/stream1
+          roles:
+            - detect
+    detect:
+      width: 1280
+      height: 720
+      fps: 5
