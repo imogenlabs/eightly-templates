@@ -20,7 +20,7 @@ services:
     volumes:
       - ${APPFOLDER}/frigate:/config:rw
       - ${APPFOLDER}/frigate/media/frigate:/media/frigate:rw
-      - ${APPFOLDER}/frigate/etc/localtime:/etc/localtime:rw
+      - /etc/localtime:/etc/localtime:ro
     healthcheck:
       test: ["CMD-SHELL", "curl -f http://localhost:5000/api/version || exit 1"]
       interval: 30s

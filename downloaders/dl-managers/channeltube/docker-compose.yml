@@ -17,7 +17,7 @@ services:
       - ${APPFOLDER}/channeltube/channeltube/config:/channeltube/config:rw
       - /opt/channeltube/video:/channeltube/downloads:rw
       - /opt/channeltube/audio:/channeltube/audio_downloads:rw
-      - ${APPFOLDER}/channeltube/etc/localtime:/etc/localtime:ro
+      - /etc/localtime:/etc/localtime:ro
     healthcheck:
       test: ["CMD-SHELL", "wget --no-verbose --tries=1 --spider http://localhost:5000/ || exit 1"]
       interval: 30s
