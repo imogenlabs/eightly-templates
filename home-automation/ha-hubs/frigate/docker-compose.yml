@@ -37,7 +37,9 @@ services:
       - "traefik.http.routers.frigate-rtr.tls.certresolver=cloudflare"
       - "traefik.http.routers.frigate-rtr.middlewares=chain-authelia@file"
       - "traefik.http.routers.frigate-rtr.service=frigate-svc"
-      - "traefik.http.services.frigate-svc.loadbalancer.server.port=8971"
+      # EOS-2580: 8971 is Frigate's own HTTPS port, which Traefik cannot trust;
+      # 5000 is its plain HTTP port, reached here only through Authelia above.
+      - "traefik.http.services.frigate-svc.loadbalancer.server.port=5000"
 networks:
   proxy:
     driver: bridge
