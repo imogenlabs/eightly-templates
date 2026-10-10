@@ -18,16 +18,6 @@ services:
       - proxy
     volumes:
       - ${APPFOLDER}/sevtechages/:/data:rw
-    labels:
-      - "traefik.enable=true"
-      - "traefik.docker.network=proxy"
-      - "traefik.http.routers.sevtechages-rtr.entrypoints=https"
-      - "traefik.http.routers.sevtechages-rtr.rule=Host(`sevtechages.${DOMAIN}`)"
-      - "traefik.http.routers.sevtechages-rtr.tls=true"
-      - "traefik.http.routers.sevtechages-rtr.tls.certresolver=cloudflare"
-      - "traefik.http.routers.sevtechages-rtr.middlewares=chain-authelia@file"
-      - "traefik.http.routers.sevtechages-rtr.service=sevtechages-svc"
-      - "traefik.http.services.sevtechages-svc.loadbalancer.server.port=25565"
 networks:
   proxy:
     driver: bridge

@@ -17,16 +17,6 @@ services:
       - proxy
     volumes:
       - ${APPFOLDER}/enigmatica6/:/data:rw
-    labels:
-      - "traefik.enable=true"
-      - "traefik.docker.network=proxy"
-      - "traefik.http.routers.enigmatica6-rtr.entrypoints=https"
-      - "traefik.http.routers.enigmatica6-rtr.rule=Host(`enigmatica6.${DOMAIN}`)"
-      - "traefik.http.routers.enigmatica6-rtr.tls=true"
-      - "traefik.http.routers.enigmatica6-rtr.tls.certresolver=cloudflare"
-      - "traefik.http.routers.enigmatica6-rtr.middlewares=chain-authelia@file"
-      - "traefik.http.routers.enigmatica6-rtr.service=enigmatica6-svc"
-      - "traefik.http.services.enigmatica6-svc.loadbalancer.server.port=25565"
 networks:
   proxy:
     driver: bridge

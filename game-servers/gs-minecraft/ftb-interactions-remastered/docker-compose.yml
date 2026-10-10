@@ -18,16 +18,6 @@ services:
       - proxy
     volumes:
       - ${APPFOLDER}/ftbinteractionsremastered/:/data:rw
-    labels:
-      - "traefik.enable=true"
-      - "traefik.docker.network=proxy"
-      - "traefik.http.routers.ftb-interactions-remastered-rtr.entrypoints=https"
-      - "traefik.http.routers.ftb-interactions-remastered-rtr.rule=Host(`ftb-interactions-remastered.${DOMAIN}`)"
-      - "traefik.http.routers.ftb-interactions-remastered-rtr.tls=true"
-      - "traefik.http.routers.ftb-interactions-remastered-rtr.tls.certresolver=cloudflare"
-      - "traefik.http.routers.ftb-interactions-remastered-rtr.middlewares=chain-authelia@file"
-      - "traefik.http.routers.ftb-interactions-remastered-rtr.service=ftb-interactions-remastered-svc"
-      - "traefik.http.services.ftb-interactions-remastered-svc.loadbalancer.server.port=25565"
 networks:
   proxy:
     driver: bridge
