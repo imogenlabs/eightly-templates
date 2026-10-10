@@ -1,7 +1,7 @@
 # Eight.ly Templates
 
 <p align="center">
-  <img src="https://img.shields.io/badge/apps-3%2C246-blue?style=flat-square" alt="Apps" />
+  <img src="https://img.shields.io/badge/apps-3%2C247-blue?style=flat-square" alt="Apps" />
   <img src="https://img.shields.io/badge/groups-14-green?style=flat-square" alt="Groups" />
   <img src="https://img.shields.io/badge/subcategories-115-orange?style=flat-square" alt="Subcategories" />
 </p>
@@ -14,7 +14,7 @@ App Store changes ship from `main`. Open pull requests against `main`; `dev`
 does not publish to updates.eight.ly. CI flags catalogue differences between
 the branches and pull requests aimed at a branch that does not publish.
 
-**3,246 apps** across 14 groups and 113 subcategories. Everything an app needs lives in that app's own folder.
+**3,247 apps** across 14 groups and 113 subcategories. Everything an app needs lives in that app's own folder.
 
 ## Structure
 
@@ -42,7 +42,7 @@ in step.
 |-------|------|---------------|
 | AI & Machine Learning | 108 | LLMs, Image Gen, Speech, Vision, Research, Tools |
 | Media | 375 | Music, Photos, Books, Podcasts, Comics, Companions, Arr Tools |
-| Video & TV | 181 | Streaming, PVR, Transcoding, Subtitles, Requests |
+| Video & TV | 182 | Streaming, PVR, Transcoding, Subtitles, Requests |
 | Downloaders | 127 | Torrent, Usenet, Indexers, Download Managers |
 | Network & Web | 402 | Web Servers, DNS, VPN, Messaging, File Transfer |
 | Cloud & Storage | 95 | File Sync, Nextcloud, Object Storage, File Transfer |
