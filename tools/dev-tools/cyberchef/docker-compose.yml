@@ -10,11 +10,11 @@ services:
       - PUID=${PUID:-1000}
       - TZ=${TZ:-UTC}
     ports:
-      - 8000:80/tcp
+      - 8000:8080/tcp
     networks:
       - proxy
     healthcheck:
-      test: ["CMD-SHELL", "wget --no-verbose --tries=1 --spider http://localhost:80/ || exit 1"]
+      test: ["CMD-SHELL", "wget --no-verbose --tries=1 --spider http://localhost:8080/ || exit 1"]
       interval: 30s
       timeout: 10s
       retries: 3
@@ -28,7 +28,7 @@ services:
       - "traefik.http.routers.cyberchef-rtr.tls.certresolver=cloudflare"
       - "traefik.http.routers.cyberchef-rtr.middlewares=chain-authelia@file"
       - "traefik.http.routers.cyberchef-rtr.service=cyberchef-svc"
-      - "traefik.http.services.cyberchef-svc.loadbalancer.server.port=80"
+      - "traefik.http.services.cyberchef-svc.loadbalancer.server.port=8080"
 networks:
   proxy:
     driver: bridge
