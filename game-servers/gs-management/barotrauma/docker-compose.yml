@@ -23,16 +23,6 @@ services:
       timeout: 10s
       retries: 3
       start_period: 30s
-    labels:
-      - "traefik.enable=true"
-      - "traefik.docker.network=proxy"
-      - "traefik.http.routers.barotrauma-rtr.entrypoints=https"
-      - "traefik.http.routers.barotrauma-rtr.rule=Host(`barotrauma.${DOMAIN}`)"
-      - "traefik.http.routers.barotrauma-rtr.tls=true"
-      - "traefik.http.routers.barotrauma-rtr.tls.certresolver=cloudflare"
-      - "traefik.http.routers.barotrauma-rtr.middlewares=chain-authelia@file"
-      - "traefik.http.routers.barotrauma-rtr.service=barotrauma-svc"
-      - "traefik.http.services.barotrauma-svc.loadbalancer.server.port=27015"
 networks:
   proxy:
     driver: bridge

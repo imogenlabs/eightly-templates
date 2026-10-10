@@ -23,16 +23,6 @@ services:
       timeout: 10s
       retries: 3
       start_period: 30s
-    labels:
-      - "traefik.enable=true"
-      - "traefik.docker.network=proxy"
-      - "traefik.http.routers.svencoop-rtr.entrypoints=https"
-      - "traefik.http.routers.svencoop-rtr.rule=Host(`svencoop.${DOMAIN}`)"
-      - "traefik.http.routers.svencoop-rtr.tls=true"
-      - "traefik.http.routers.svencoop-rtr.tls.certresolver=cloudflare"
-      - "traefik.http.routers.svencoop-rtr.middlewares=chain-authelia@file"
-      - "traefik.http.routers.svencoop-rtr.service=svencoop-svc"
-      - "traefik.http.services.svencoop-svc.loadbalancer.server.port=27015"
 networks:
   proxy:
     driver: bridge

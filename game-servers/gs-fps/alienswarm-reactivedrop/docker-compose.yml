@@ -23,16 +23,6 @@ services:
       timeout: 10s
       retries: 3
       start_period: 30s
-    labels:
-      - "traefik.enable=true"
-      - "traefik.docker.network=proxy"
-      - "traefik.http.routers.alienswarm-reactivedrop-rtr.entrypoints=https"
-      - "traefik.http.routers.alienswarm-reactivedrop-rtr.rule=Host(`alienswarm-reactivedrop.${DOMAIN}`)"
-      - "traefik.http.routers.alienswarm-reactivedrop-rtr.tls=true"
-      - "traefik.http.routers.alienswarm-reactivedrop-rtr.tls.certresolver=cloudflare"
-      - "traefik.http.routers.alienswarm-reactivedrop-rtr.middlewares=chain-authelia@file"
-      - "traefik.http.routers.alienswarm-reactivedrop-rtr.service=alienswarm-reactivedrop-svc"
-      - "traefik.http.services.alienswarm-reactivedrop-svc.loadbalancer.server.port=27015"
 networks:
   proxy:
     driver: bridge

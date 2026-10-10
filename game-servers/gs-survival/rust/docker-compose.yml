@@ -25,16 +25,6 @@ services:
       timeout: 10s
       retries: 3
       start_period: 30s
-    labels:
-      - "traefik.enable=true"
-      - "traefik.docker.network=proxy"
-      - "traefik.http.routers.rust-rtr.entrypoints=https"
-      - "traefik.http.routers.rust-rtr.rule=Host(`rust.${DOMAIN}`)"
-      - "traefik.http.routers.rust-rtr.tls=true"
-      - "traefik.http.routers.rust-rtr.tls.certresolver=cloudflare"
-      - "traefik.http.routers.rust-rtr.middlewares=chain-authelia@file"
-      - "traefik.http.routers.rust-rtr.service=rust-svc"
-      - "traefik.http.services.rust-svc.loadbalancer.server.port=28015"
 networks:
   proxy:
     driver: bridge
