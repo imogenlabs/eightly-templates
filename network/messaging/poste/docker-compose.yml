@@ -9,6 +9,10 @@ services:
       - PGID=${PGID:-1000}
       - PUID=${PUID:-1000}
       - TZ=${TZ:-UTC}
+      # Without this every page redirects to https://<host>/ on 443, which this
+      # template publishes as 43443 (and the proxy owns 443 on the box), so the
+      # setup page never loaded. The proxy route serves it over https.
+      - HTTPS=OFF
     ports:
       - 25:25/tcp
       - 8280:80/tcp
