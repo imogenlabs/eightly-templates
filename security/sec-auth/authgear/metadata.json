@@ -1,6 +1,14 @@
 {
   "name": "authgear",
   "displayName": "Authgear",
-  "description": "Minimal PgBouncer image that is easy to configure",
-  "publisher": "edoburu"
+  "description": "Authgear is an open-source login and user-management service: sign-up and sign-in pages, passwords, passkeys, one-time codes, social login, and a portal for managing users and projects. This installs the whole of it: the Authgear server, its images server and the portal, with PostgreSQL, Redis and MinIO, and creates the first administrator for you. Open the portal at authgear-portal.<your domain> and sign in with the administrator email and password you chose; applications use authgear.<your domain>. Three settings are required: one password for the databases (letters and numbers only, at least 8), and the email address and password of the first administrator (letters and numbers only for the password, at least 8). Email verification is switched off until you add a mail server in the portal. New projects made in the portal get an address under authgear.<your domain>; point a wildcard DNS name for it at this box.",
+  "projectUrl": "https://www.authgear.com",
+  "supportUrl": "https://github.com/authgear/authgear-server/issues",
+  "image": "quay.io/theauthgear/authgear-portal:2026-06-11.0",
+  "requiredEnv": [
+    "AUTHGEAR_PASSWORD",
+    "AUTHGEAR_ADMIN_EMAIL",
+    "AUTHGEAR_ADMIN_PASSWORD"
+  ],
+  "publisher": "authgear"
 }

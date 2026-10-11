@@ -1,6 +1,21 @@
 {
   "name": "stoat",
   "displayName": "Stoat",
-  "description": "KeyDB is a multithreaded open source key-value store that functions as a data structure server.",
-  "publisher": "eqalpha"
+  "description": "Stoat (formerly Revolt) is an open-source chat service: servers, channels, direct messages, file sharing and a web app. This installs the whole of it: the web app, API, events and file services, the link and image proxy, and the MongoDB, Valkey, RabbitMQ and MinIO it stores things in, behind Caddy. Open it at stoat.<your domain> and create an account. Two settings are required: one password (letters and numbers only, at least 8) used for all of its databases, and a files encryption key, made with: openssl rand -base64 32. Keep the key: files already uploaded cannot be read without it. Push notifications, voice and video and the GIF picker are not included; they need keys of their own.",
+  "projectUrl": "https://stoat.chat",
+  "supportUrl": "https://github.com/stoatchat/stoatchat/issues",
+  "image": "ghcr.io/stoatchat/for-web:4017c18",
+  "requiredEnv": [
+    "STOAT_PASSWORD",
+    "STOAT_FILES_ENCRYPTION_KEY"
+  ],
+  "configFiles": [
+    {
+      "path": "/etc/caddy/Caddyfile",
+      "seed": "seed/Caddyfile",
+      "reason": "Caddy is Stoat's front door: without this file it does not send /api, /ws, /autumn and /january to their services and the web app cannot talk to its server.",
+      "docs": "https://github.com/stoatchat/self-hosted/blob/main/Caddyfile"
+    }
+  ],
+  "publisher": "stoatchat"
 }

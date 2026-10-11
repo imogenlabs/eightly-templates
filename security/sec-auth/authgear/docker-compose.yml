@@ -1,19 +1,470 @@
-version: "3"
+---
+# Authgear as authgear/authgear-example-docker-compose ships it (EOS-2645): the
+# server, the images server and the portal, with PostgreSQL (with pg_partman),
+# Redis and MinIO. The template used to run only a PgBouncer image.
+#
+# Upstream's README has you run migrations and a setup.sh by hand. They run here
+# as one-shot jobs in order: migrate, write the project config (authgear init
+# generates its own keys), upload it, create the first admin user, give that user
+# portal access. Each job leaves a marker in ${APPFOLDER}/authgear/setup and does
+# nothing on the next start. Left out: upstream's Deno hook runner, which only
+# TypeScript hooks use.
 services:
-  authgear:
-    image: edoburu/pgbouncer:v1.24.1-p1
-    container_name: authgear
+  authgear-db:
+    hostname: authgear-db
+    container_name: authgear-db
+    # Authgear needs the pg_partman extension. Upstream builds it into its own
+    # image; Huntress publishes the same thing (Debian's postgresql-16-partman).
+    image: huntress/postgres-partman:16
     restart: unless-stopped
-    ports:
-      - 6432:5432
-      - 5432:5432
-      - 6379:6379
     environment:
-      - PUID=${PUID:-1000}
-      - PGID=${PGID:-1000}
-      - TZ=${TZ}
+      - TZ=${TZ:-UTC}
+      - POSTGRES_USER=authgear
+      - POSTGRES_DB=authgear
+      # No shared default credential (EOS-1137): the owner sets it at install.
+      # Letters and numbers only, at least 8: it goes into connection addresses
+      # and MinIO refuses anything shorter.
+      - POSTGRES_PASSWORD=${AUTHGEAR_PASSWORD}
     volumes:
-      - ${APPFOLDER}/authgear:/config
+      - ${APPFOLDER}/authgear/db:/var/lib/postgresql/data
+    networks:
+      - proxy
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U authgear -d authgear"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+  authgear-redis:
+    hostname: authgear-redis
+    container_name: authgear-redis
+    image: redis:6.2.20
+    restart: unless-stopped
+    command: ["redis-server", "--requirepass", "${AUTHGEAR_PASSWORD}"]
+    environment:
+      - REDISCLI_AUTH=${AUTHGEAR_PASSWORD}
+    volumes:
+      - ${APPFOLDER}/authgear/redis:/data
+    networks:
+      - proxy
+    healthcheck:
+      test: ["CMD-SHELL", "redis-cli ping | grep -q PONG"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+  authgear-minio:
+    hostname: authgear-minio
+    container_name: authgear-minio
+    image: pgsty/silo:RELEASE.2026-09-16T00-00-00Z-distroless
+    command: ["server", "/data"]
+    restart: unless-stopped
+    environment:
+      - MINIO_ROOT_USER=authgear
+      - MINIO_ROOT_PASSWORD=${AUTHGEAR_PASSWORD}
+    volumes:
+      - ${APPFOLDER}/authgear/minio:/data
+    networks:
+      - proxy
+  authgear-init-minio:
+    container_name: authgear-init-minio
+    image: pgsty/mc:RELEASE.2026-09-13T00-00-00Z
+    restart: "no"
+    depends_on:
+      - authgear-minio
+    entrypoint: ["/bin/sh", "-c"]
+    command:
+      - |
+        until /usr/bin/mc ready local; do sleep 1; done
+        /usr/bin/mc mb --ignore-existing local/images
+        /usr/bin/mc mb --ignore-existing local/userexport
+    environment:
+      - MC_HOST_local=http://authgear:${AUTHGEAR_PASSWORD}@authgear-minio:9000
+    networks:
+      - proxy
+  authgear-migrate:
+    container_name: authgear-migrate
+    image: quay.io/theauthgear/authgear-server:2026-06-11.0
+    restart: "no"
+    depends_on:
+      authgear-db:
+        condition: service_healthy
+    entrypoint: ["/bin/sh", "-c"]
+    command:
+      - authgear database migrate up && authgear audit database migrate up && authgear images database migrate up && authgear search database migrate up
+    environment:
+      - DATABASE_URL=postgres://authgear:${AUTHGEAR_PASSWORD}@authgear-db:5432/authgear?sslmode=disable
+      - DATABASE_SCHEMA=public
+      - AUDIT_DATABASE_URL=postgres://authgear:${AUTHGEAR_PASSWORD}@authgear-db:5432/authgear?sslmode=disable
+      - AUDIT_DATABASE_SCHEMA=public
+      - SEARCH_DATABASE_URL=postgres://authgear:${AUTHGEAR_PASSWORD}@authgear-db:5432/authgear?sslmode=disable
+      - SEARCH_DATABASE_SCHEMA=public
+    networks:
+      - proxy
+  authgear-migrate-portal:
+    container_name: authgear-migrate-portal
+    image: quay.io/theauthgear/authgear-portal:2026-06-11.0
+    restart: "no"
+    depends_on:
+      authgear-db:
+        condition: service_healthy
+      authgear-migrate:
+        condition: service_completed_successfully
+    entrypoint: ["/bin/sh", "-c"]
+    command:
+      - authgear-portal database migrate up
+    environment:
+      - DATABASE_URL=postgres://authgear:${AUTHGEAR_PASSWORD}@authgear-db:5432/authgear?sslmode=disable
+      - DATABASE_SCHEMA=public
+      - AUDIT_DATABASE_URL=postgres://authgear:${AUTHGEAR_PASSWORD}@authgear-db:5432/authgear?sslmode=disable
+      - AUDIT_DATABASE_SCHEMA=public
+      - SEARCH_DATABASE_URL=postgres://authgear:${AUTHGEAR_PASSWORD}@authgear-db:5432/authgear?sslmode=disable
+      - SEARCH_DATABASE_SCHEMA=public
+    networks:
+      - proxy
+  authgear-init:
+    container_name: authgear-init
+    image: quay.io/theauthgear/authgear-server:2026-06-11.0
+    restart: "no"
+    entrypoint: ["/bin/sh", "-c"]
+    command:
+      - |
+        set -e
+        if [ -f /work/.initialised ]; then echo "Project config already written."; exit 0; fi
+        mkdir -p /work/accounts
+        authgear init --interactive=false \
+          --purpose=portal \
+          --for-helm-chart=true \
+          --app-id=accounts \
+          --public-origin="https://authgear.${DOMAIN}" \
+          --portal-origin="https://authgear-portal.${DOMAIN}" \
+          --portal-client-id=portal \
+          --phone-otp-mode=sms \
+          --disable-email-verification=true \
+          --search-implementation=postgresql \
+          -o /work/accounts
+        touch /work/.initialised
+    volumes:
+      - ${APPFOLDER}/authgear/setup:/work
+    networks:
+      - proxy
+  authgear-seed-plan:
+    container_name: authgear-seed-plan
+    image: huntress/postgres-partman:16
+    restart: "no"
+    depends_on:
+      authgear-migrate-portal:
+        condition: service_completed_successfully
+    # The portal assigns every new project the free2026 plan and refuses to create
+    # one if the row is missing (authgear-server CONTRIBUTING.md, database config source).
+    entrypoint: ["/bin/sh", "-c"]
+    command:
+      - psql "$$DATABASE_URL" -v ON_ERROR_STOP=1 -c "INSERT INTO _portal_plan (id, name, feature_config, created_at, updated_at) SELECT 'free2026', 'free2026', '{}', NOW(), NOW() WHERE NOT EXISTS (SELECT 1 FROM _portal_plan WHERE name = 'free2026')"
+    environment:
+      - DATABASE_URL=postgres://authgear:${AUTHGEAR_PASSWORD}@authgear-db:5432/authgear?sslmode=disable
+    networks:
+      - proxy
+  authgear-configure:
+    container_name: authgear-configure
+    image: quay.io/theauthgear/authgear-portal:2026-06-11.0
+    restart: "no"
+    depends_on:
+      authgear-init:
+        condition: service_completed_successfully
+      authgear-migrate-portal:
+        condition: service_completed_successfully
+      authgear-seed-plan:
+        condition: service_completed_successfully
+    entrypoint: ["/bin/sh", "-c"]
+    command:
+      - |
+        set -e
+        if [ -f /work/.configured ]; then echo "Project config already uploaded."; exit 0; fi
+        cd /work/accounts
+        authgear-portal internal configsource create /work/accounts
+        authgear-portal internal domain create-default --default-domain-suffix ".authgear.${DOMAIN}"
+        authgear-portal internal domain create-custom accounts --apex-domain="${DOMAIN}" --domain="authgear.${DOMAIN}"
+        touch /work/.configured
+    environment:
+      - DATABASE_URL=postgres://authgear:${AUTHGEAR_PASSWORD}@authgear-db:5432/authgear?sslmode=disable
+      - DATABASE_SCHEMA=public
+      - AUDIT_DATABASE_URL=postgres://authgear:${AUTHGEAR_PASSWORD}@authgear-db:5432/authgear?sslmode=disable
+      - AUDIT_DATABASE_SCHEMA=public
+      - SEARCH_DATABASE_URL=postgres://authgear:${AUTHGEAR_PASSWORD}@authgear-db:5432/authgear?sslmode=disable
+      - SEARCH_DATABASE_SCHEMA=public
+    volumes:
+      - ${APPFOLDER}/authgear/setup:/work
+    networks:
+      - proxy
+  authgear:
+    hostname: authgear
+    container_name: authgear
+    image: quay.io/theauthgear/authgear-server:2026-06-11.0
+    restart: unless-stopped
+    depends_on:
+      authgear-configure:
+        condition: service_completed_successfully
+      authgear-init-minio:
+        condition: service_completed_successfully
+      authgear-redis:
+        condition: service_healthy
+    environment:
+      - TZ=${TZ:-UTC}
+      - DATABASE_URL=postgres://authgear:${AUTHGEAR_PASSWORD}@authgear-db:5432/authgear?sslmode=disable
+      - DATABASE_SCHEMA=public
+      - AUDIT_DATABASE_URL=postgres://authgear:${AUTHGEAR_PASSWORD}@authgear-db:5432/authgear?sslmode=disable
+      - AUDIT_DATABASE_SCHEMA=public
+      - SEARCH_DATABASE_URL=postgres://authgear:${AUTHGEAR_PASSWORD}@authgear-db:5432/authgear?sslmode=disable
+      - SEARCH_DATABASE_SCHEMA=public
+      - REDIS_URL=redis://:${AUTHGEAR_PASSWORD}@authgear-redis:6379/0
+      - ANALYTIC_REDIS_URL=redis://:${AUTHGEAR_PASSWORD}@authgear-redis:6379/1
+      - DEV_MODE=false
+      - LOG_LEVEL=info
+      - TRUST_PROXY=true
+      - AUDIT_LOG_ENABLED=true
+      - SEARCH_ENABLED=true
+      - ANALYTIC_ENABLED=true
+      - CONFIG_SOURCE_TYPE=database
+      - CUSTOM_RESOURCE_DIRECTORY=/app
+      - APP_CUSTOM_RESOURCE_DIRECTORY=/app
+      - AUTHGEAR_APP_ID=accounts
+      - AUTHGEAR_CLIENT_ID=portal
+      - AUTHGEAR_ENDPOINT=https://authgear.${DOMAIN}
+      - AUTHGEAR_ENDPOINT_INTERNAL=http://authgear:3000
+      - AUTHGEAR_WEB_SDK_SESSION_TYPE=refresh_token
+      - ADMIN_API_ENDPOINT=http://authgear:3002
+      - APP_HOST_SUFFIX=.authgear.${DOMAIN}
+      - APP_HOST_SUFFIXES=.authgear.${DOMAIN}
+      - IMAGES_OBJECT_STORE_TYPE=MINIO
+      - IMAGES_OBJECT_STORE_MINIO_ENDPOINT=http://authgear-minio:9000
+      - IMAGES_OBJECT_STORE_MINIO_BUCKET_NAME=images
+      - IMAGES_OBJECT_STORE_MINIO_ACCESS_KEY_ID=authgear
+      - IMAGES_OBJECT_STORE_MINIO_SECRET_ACCESS_KEY=${AUTHGEAR_PASSWORD}
+      - USEREXPORT_OBJECT_STORE_TYPE=MINIO
+      - USEREXPORT_OBJECT_STORE_MINIO_ENDPOINT=http://authgear-minio:9000
+      - USEREXPORT_OBJECT_STORE_MINIO_BUCKET_NAME=userexport
+      - USEREXPORT_OBJECT_STORE_MINIO_ACCESS_KEY_ID=authgear
+      - USEREXPORT_OBJECT_STORE_MINIO_SECRET_ACCESS_KEY=${AUTHGEAR_PASSWORD}
+    networks:
+      - proxy
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.authgear-rtr.entrypoints=https"
+      - "traefik.http.routers.authgear-rtr.rule=Host(`authgear.${DOMAIN}`) || HostRegexp(`^.+\\.authgear\\.${DOMAIN}$$`)"
+      - "traefik.http.routers.authgear-rtr.tls=true"
+      - "traefik.http.routers.authgear-rtr.tls.certresolver=cloudflare"
+      - "traefik.http.routers.authgear-rtr.middlewares=chain-no-auth@file"
+      - "traefik.http.routers.authgear-rtr.service=authgear-svc"
+      - "traefik.http.services.authgear-svc.loadbalancer.server.port=3000"
+      - "traefik.http.routers.authgear-admin-rtr.entrypoints=https"
+      - "traefik.http.routers.authgear-admin-rtr.rule=(Host(`authgear.${DOMAIN}`) || HostRegexp(`^.+\\.authgear\\.${DOMAIN}$$`)) && PathPrefix(`/_api/admin`)"
+      - "traefik.http.routers.authgear-admin-rtr.tls=true"
+      - "traefik.http.routers.authgear-admin-rtr.tls.certresolver=cloudflare"
+      - "traefik.http.routers.authgear-admin-rtr.middlewares=chain-no-auth@file"
+      - "traefik.http.routers.authgear-admin-rtr.service=authgear-admin-svc"
+      - "traefik.http.services.authgear-admin-svc.loadbalancer.server.port=3002"
+      - "traefik.http.routers.authgear-resolver-rtr.entrypoints=https"
+      - "traefik.http.routers.authgear-resolver-rtr.rule=(Host(`authgear.${DOMAIN}`) || HostRegexp(`^.+\\.authgear\\.${DOMAIN}$$`)) && PathPrefix(`/_resolver`)"
+      - "traefik.http.routers.authgear-resolver-rtr.tls=true"
+      - "traefik.http.routers.authgear-resolver-rtr.tls.certresolver=cloudflare"
+      - "traefik.http.routers.authgear-resolver-rtr.middlewares=chain-no-auth@file"
+      - "traefik.http.routers.authgear-resolver-rtr.service=authgear-resolver-svc"
+      - "traefik.http.services.authgear-resolver-svc.loadbalancer.server.port=3001"
+  authgear-images:
+    hostname: authgear-images
+    container_name: authgear-images
+    image: quay.io/theauthgear/authgear-server:2026-06-11.0
+    restart: unless-stopped
+    # Upstream's example compose starts this container with the image default,
+    # which is the main server again; the images server is its own subcommand.
+    command: ["authgear", "images", "start"]
+    depends_on:
+      authgear-configure:
+        condition: service_completed_successfully
+      authgear-init-minio:
+        condition: service_completed_successfully
+    environment:
+      - TZ=${TZ:-UTC}
+      - DATABASE_URL=postgres://authgear:${AUTHGEAR_PASSWORD}@authgear-db:5432/authgear?sslmode=disable
+      - DATABASE_SCHEMA=public
+      - AUDIT_DATABASE_URL=postgres://authgear:${AUTHGEAR_PASSWORD}@authgear-db:5432/authgear?sslmode=disable
+      - AUDIT_DATABASE_SCHEMA=public
+      - SEARCH_DATABASE_URL=postgres://authgear:${AUTHGEAR_PASSWORD}@authgear-db:5432/authgear?sslmode=disable
+      - SEARCH_DATABASE_SCHEMA=public
+      - REDIS_URL=redis://:${AUTHGEAR_PASSWORD}@authgear-redis:6379/0
+      - ANALYTIC_REDIS_URL=redis://:${AUTHGEAR_PASSWORD}@authgear-redis:6379/1
+      - DEV_MODE=false
+      - LOG_LEVEL=info
+      - TRUST_PROXY=true
+      - AUDIT_LOG_ENABLED=true
+      - SEARCH_ENABLED=true
+      - ANALYTIC_ENABLED=true
+      - CONFIG_SOURCE_TYPE=database
+      - CUSTOM_RESOURCE_DIRECTORY=/app
+      - APP_CUSTOM_RESOURCE_DIRECTORY=/app
+      - AUTHGEAR_APP_ID=accounts
+      - AUTHGEAR_CLIENT_ID=portal
+      - AUTHGEAR_ENDPOINT=https://authgear.${DOMAIN}
+      - AUTHGEAR_ENDPOINT_INTERNAL=http://authgear:3000
+      - AUTHGEAR_WEB_SDK_SESSION_TYPE=refresh_token
+      - ADMIN_API_ENDPOINT=http://authgear:3002
+      - APP_HOST_SUFFIX=.authgear.${DOMAIN}
+      - APP_HOST_SUFFIXES=.authgear.${DOMAIN}
+      - IMAGES_OBJECT_STORE_TYPE=MINIO
+      - IMAGES_OBJECT_STORE_MINIO_ENDPOINT=http://authgear-minio:9000
+      - IMAGES_OBJECT_STORE_MINIO_BUCKET_NAME=images
+      - IMAGES_OBJECT_STORE_MINIO_ACCESS_KEY_ID=authgear
+      - IMAGES_OBJECT_STORE_MINIO_SECRET_ACCESS_KEY=${AUTHGEAR_PASSWORD}
+      - USEREXPORT_OBJECT_STORE_TYPE=MINIO
+      - USEREXPORT_OBJECT_STORE_MINIO_ENDPOINT=http://authgear-minio:9000
+      - USEREXPORT_OBJECT_STORE_MINIO_BUCKET_NAME=userexport
+      - USEREXPORT_OBJECT_STORE_MINIO_ACCESS_KEY_ID=authgear
+      - USEREXPORT_OBJECT_STORE_MINIO_SECRET_ACCESS_KEY=${AUTHGEAR_PASSWORD}
+    networks:
+      - proxy
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.authgear-images-rtr.entrypoints=https"
+      - "traefik.http.routers.authgear-images-rtr.rule=(Host(`authgear.${DOMAIN}`) || HostRegexp(`^.+\\.authgear\\.${DOMAIN}$$`)) && PathPrefix(`/_images`)"
+      - "traefik.http.routers.authgear-images-rtr.tls=true"
+      - "traefik.http.routers.authgear-images-rtr.tls.certresolver=cloudflare"
+      - "traefik.http.routers.authgear-images-rtr.middlewares=chain-no-auth@file"
+      - "traefik.http.routers.authgear-images-rtr.service=authgear-images-svc"
+      - "traefik.http.services.authgear-images-svc.loadbalancer.server.port=3004"
+  authgear-portal:
+    hostname: authgear-portal
+    container_name: authgear-portal
+    image: quay.io/theauthgear/authgear-portal:2026-06-11.0
+    restart: unless-stopped
+    depends_on:
+      authgear-configure:
+        condition: service_completed_successfully
+      authgear-redis:
+        condition: service_healthy
+    environment:
+      - TZ=${TZ:-UTC}
+      - DATABASE_URL=postgres://authgear:${AUTHGEAR_PASSWORD}@authgear-db:5432/authgear?sslmode=disable
+      - DATABASE_SCHEMA=public
+      - AUDIT_DATABASE_URL=postgres://authgear:${AUTHGEAR_PASSWORD}@authgear-db:5432/authgear?sslmode=disable
+      - AUDIT_DATABASE_SCHEMA=public
+      - SEARCH_DATABASE_URL=postgres://authgear:${AUTHGEAR_PASSWORD}@authgear-db:5432/authgear?sslmode=disable
+      - SEARCH_DATABASE_SCHEMA=public
+      - REDIS_URL=redis://:${AUTHGEAR_PASSWORD}@authgear-redis:6379/0
+      - ANALYTIC_REDIS_URL=redis://:${AUTHGEAR_PASSWORD}@authgear-redis:6379/1
+      - DEV_MODE=false
+      - LOG_LEVEL=info
+      - TRUST_PROXY=true
+      - AUDIT_LOG_ENABLED=true
+      - SEARCH_ENABLED=true
+      - ANALYTIC_ENABLED=true
+      - CONFIG_SOURCE_TYPE=database
+      - CUSTOM_RESOURCE_DIRECTORY=/app
+      - APP_CUSTOM_RESOURCE_DIRECTORY=/app
+      - AUTHGEAR_APP_ID=accounts
+      - AUTHGEAR_CLIENT_ID=portal
+      - AUTHGEAR_ENDPOINT=https://authgear.${DOMAIN}
+      - AUTHGEAR_ENDPOINT_INTERNAL=http://authgear:3000
+      - AUTHGEAR_WEB_SDK_SESSION_TYPE=refresh_token
+      - ADMIN_API_ENDPOINT=http://authgear:3002
+      - APP_HOST_SUFFIX=.authgear.${DOMAIN}
+      - APP_HOST_SUFFIXES=.authgear.${DOMAIN}
+      - IMAGES_OBJECT_STORE_TYPE=MINIO
+      - IMAGES_OBJECT_STORE_MINIO_ENDPOINT=http://authgear-minio:9000
+      - IMAGES_OBJECT_STORE_MINIO_BUCKET_NAME=images
+      - IMAGES_OBJECT_STORE_MINIO_ACCESS_KEY_ID=authgear
+      - IMAGES_OBJECT_STORE_MINIO_SECRET_ACCESS_KEY=${AUTHGEAR_PASSWORD}
+      - USEREXPORT_OBJECT_STORE_TYPE=MINIO
+      - USEREXPORT_OBJECT_STORE_MINIO_ENDPOINT=http://authgear-minio:9000
+      - USEREXPORT_OBJECT_STORE_MINIO_BUCKET_NAME=userexport
+      - USEREXPORT_OBJECT_STORE_MINIO_ACCESS_KEY_ID=authgear
+      - USEREXPORT_OBJECT_STORE_MINIO_SECRET_ACCESS_KEY=${AUTHGEAR_PASSWORD}
+    ports:
+      - 3003:3003
+    networks:
+      - proxy
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.authgear-portal-rtr.entrypoints=https"
+      - "traefik.http.routers.authgear-portal-rtr.rule=Host(`authgear-portal.${DOMAIN}`)"
+      - "traefik.http.routers.authgear-portal-rtr.tls=true"
+      - "traefik.http.routers.authgear-portal-rtr.tls.certresolver=cloudflare"
+      - "traefik.http.routers.authgear-portal-rtr.middlewares=chain-no-auth@file"
+      - "traefik.http.routers.authgear-portal-rtr.service=authgear-portal-svc"
+      - "traefik.http.services.authgear-portal-svc.loadbalancer.server.port=3003"
+  authgear-admin:
+    container_name: authgear-admin
+    image: quay.io/theauthgear/authgear-server:2026-06-11.0
+    restart: "no"
+    depends_on:
+      authgear:
+        condition: service_started
+    entrypoint: ["/bin/sh", "-c"]
+    command:
+      - |
+        set -e
+        if [ -f /work/.admin-created ]; then echo "Admin user already created."; exit 0; fi
+        cat > /tmp/create-user.graphql <<'GQL'
+        mutation createUser($$email: String!, $$password: String!) {
+          createUser(input: {
+            definition: { loginID: { key: "email", value: $$email } }
+            password: $$password
+          }) {
+            user { id }
+          }
+        }
+        GQL
+        printf '{"email":"%s","password":"%s"}' "$$AUTHGEAR_ADMIN_EMAIL" "$$AUTHGEAR_ADMIN_PASSWORD" > /tmp/variables.json
+        # The servers take a little while to come up after the config is uploaded.
+        n=0
+        until OUT=$$(authgear internal admin-api invoke --app-id accounts --endpoint http://authgear:3002 --host "authgear.${DOMAIN}" --query-file /tmp/create-user.graphql --variables-json-file /tmp/variables.json 2>/tmp/invoke.err) && ! echo "$$OUT" | grep -q '"errors"'; do
+          n=$$((n + 1))
+          if [ "$$n" -ge 30 ]; then echo "Could not create the admin user:"; echo "$$OUT"; cat /tmp/invoke.err; exit 1; fi
+          sleep 5
+        done
+        ID=$$(echo "$$OUT" | sed -n 's/.*"id"[[:space:]]*:[[:space:]]*"\([^"]*\)".*/\1/p' | head -n 1)
+        [ -n "$$ID" ] || { echo "No user id in: $$OUT"; exit 1; }
+        LEN=$$(printf %s "$$ID" | wc -c)
+        while [ $$((LEN % 4)) -ne 0 ]; do ID="$$ID="; LEN=$$((LEN + 1)); done
+        DECODED=$$(printf %s "$$ID" | tr '_-' '/+' | base64 -d)
+        printf %s "$${DECODED#*:}" > /work/admin-user-id
+        touch /work/.admin-created
+    environment:
+      - DATABASE_URL=postgres://authgear:${AUTHGEAR_PASSWORD}@authgear-db:5432/authgear?sslmode=disable
+      - DATABASE_SCHEMA=public
+      - AUDIT_DATABASE_URL=postgres://authgear:${AUTHGEAR_PASSWORD}@authgear-db:5432/authgear?sslmode=disable
+      - AUDIT_DATABASE_SCHEMA=public
+      - SEARCH_DATABASE_URL=postgres://authgear:${AUTHGEAR_PASSWORD}@authgear-db:5432/authgear?sslmode=disable
+      - SEARCH_DATABASE_SCHEMA=public
+      - AUTHGEAR_ADMIN_EMAIL=${AUTHGEAR_ADMIN_EMAIL}
+      - AUTHGEAR_ADMIN_PASSWORD=${AUTHGEAR_ADMIN_PASSWORD}
+    volumes:
+      - ${APPFOLDER}/authgear/setup:/work
+    networks:
+      - proxy
+  authgear-collaborator:
+    container_name: authgear-collaborator
+    image: quay.io/theauthgear/authgear-portal:2026-06-11.0
+    restart: "no"
+    depends_on:
+      authgear-admin:
+        condition: service_completed_successfully
+    entrypoint: ["/bin/sh", "-c"]
+    command:
+      - |
+        set -e
+        if [ -f /work/.collaborator ]; then echo "Admin already has portal access."; exit 0; fi
+        authgear-portal internal collaborator add --app-id accounts --user-id "$$(cat /work/admin-user-id)" --role owner
+        touch /work/.collaborator
+    environment:
+      - DATABASE_URL=postgres://authgear:${AUTHGEAR_PASSWORD}@authgear-db:5432/authgear?sslmode=disable
+      - DATABASE_SCHEMA=public
+      - AUDIT_DATABASE_URL=postgres://authgear:${AUTHGEAR_PASSWORD}@authgear-db:5432/authgear?sslmode=disable
+      - AUDIT_DATABASE_SCHEMA=public
+      - SEARCH_DATABASE_URL=postgres://authgear:${AUTHGEAR_PASSWORD}@authgear-db:5432/authgear?sslmode=disable
+      - SEARCH_DATABASE_SCHEMA=public
+    volumes:
+      - ${APPFOLDER}/authgear/setup:/work
     networks:
       - proxy
 networks:

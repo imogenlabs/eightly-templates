@@ -1,21 +1,297 @@
-version: "3"
+---
+# Stoat (the chat service formerly called Revolt) as stoatchat/self-hosted ships it
+# (EOS-2645, compose.yml at release v0.15.5): MongoDB, Valkey, RabbitMQ, MinIO, the API,
+# the events (websocket) service, the file server, the metadata and image proxy,
+# the scheduled-task daemon, the web app and Caddy as the one front door. The
+# template used to run only a KeyDB image.
+#
+# Left out: push notifications (pushd), voice and video (LiveKit and the voice
+# ingress) and the GIF picker (gifbox). Each needs keys or accounts of its own
+# (a web push key pair, a LiveKit key pair, a Tenor key) and the app runs
+# without them.
+#
+# Upstream's generate_config.sh writes Revolt.toml, livekit.yml, .env.web and
+# stoat.json with the domain in them. The app reads its settings from REVOLT__
+# variables as well, so the domain goes into the environment below, and the
+# Caddyfile (installed from seed/ before the first start, metadata.json
+# configFiles) takes the web address from Caddy's own environment.
 services:
-  stoat:
-    image: eqalpha/keydb
-    container_name: stoat
+  stoat-db:
+    hostname: stoat-db
+    container_name: stoat-db
+    image: mongo:8
     restart: unless-stopped
-    ports:
-      - 6379:6379
-      - 27017:27017
-      - 14009:9000
     environment:
-      - PUID=${PUID:-1000}
-      - PGID=${PGID:-1000}
-      - TZ=${TZ}
+      - TZ=${TZ:-UTC}
+      - MONGO_INITDB_ROOT_USERNAME=stoat
+      # No shared default credential (EOS-1137): the owner sets it at install.
+      # Letters and numbers only, at least 8: it is written into connection
+      # addresses and MinIO refuses anything shorter.
+      - MONGO_INITDB_ROOT_PASSWORD=${STOAT_PASSWORD}
     volumes:
-      - ${APPFOLDER}/stoat:/config
+      - ${APPFOLDER}/stoat/db:/data/db
     networks:
       - proxy
+    healthcheck:
+      test: ["CMD-SHELL", "mongosh --quiet -u stoat -p \"$$MONGO_INITDB_ROOT_PASSWORD\" --authenticationDatabase admin --eval 'db.runCommand(\"ping\").ok' | grep -q 1"]
+      interval: 10s
+      timeout: 10s
+      retries: 5
+      start_period: 20s
+  stoat-redis:
+    hostname: stoat-redis
+    container_name: stoat-redis
+    image: valkey/valkey:9-alpine
+    restart: unless-stopped
+    command: ["valkey-server", "--requirepass", "${STOAT_PASSWORD}"]
+    environment:
+      - VALKEY_PASSWORD=${STOAT_PASSWORD}
+    networks:
+      - proxy
+    healthcheck:
+      test: ["CMD-SHELL", "valkey-cli -a \"$$VALKEY_PASSWORD\" ping | grep -q PONG"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 5s
+  stoat-rabbit:
+    hostname: stoat-rabbit
+    container_name: stoat-rabbit
+    image: rabbitmq:4
+    restart: unless-stopped
+    environment:
+      - RABBITMQ_DEFAULT_USER=stoat
+      - RABBITMQ_DEFAULT_PASS=${STOAT_PASSWORD}
+    volumes:
+      - ${APPFOLDER}/stoat/rabbit:/var/lib/rabbitmq
+    networks:
+      - proxy
+    healthcheck:
+      test: ["CMD-SHELL", "rabbitmq-diagnostics -q ping"]
+      interval: 10s
+      timeout: 10s
+      retries: 3
+      start_period: 20s
+  stoat-minio:
+    hostname: stoat-minio
+    container_name: stoat-minio
+    image: pgsty/silo:RELEASE.2026-09-16T00-00-00Z
+    command: server /data
+    restart: unless-stopped
+    environment:
+      - MINIO_ROOT_USER=stoat
+      - MINIO_ROOT_PASSWORD=${STOAT_PASSWORD}
+      # The file server reaches buckets as <bucket>.<this name>, so the bucket
+      # has to resolve to this container (upstream does the same with its
+      # revolt-uploads.minio alias).
+      - MINIO_DOMAIN=stoat-minio
+    volumes:
+      - ${APPFOLDER}/stoat/minio:/data
+    networks:
+      proxy:
+        aliases:
+          - revolt-uploads.stoat-minio
+  stoat-createbuckets:
+    container_name: stoat-createbuckets
+    image: pgsty/mc:RELEASE.2026-09-16T00-00-00Z
+    restart: "no"
+    depends_on:
+      - stoat-minio
+    environment:
+      - STOAT_PASSWORD=${STOAT_PASSWORD}
+    entrypoint:
+      - /bin/sh
+      - -c
+      - |
+        while ! /usr/bin/mc ready minio; do
+          /usr/bin/mc alias set minio http://stoat-minio:9000 stoat "$$STOAT_PASSWORD"
+          echo 'Waiting for MinIO...' && sleep 1
+        done
+        /usr/bin/mc mb --ignore-existing minio/revolt-uploads
+        exit 0
+    networks:
+      - proxy
+  stoat-api:
+    hostname: stoat-api
+    container_name: stoat-api
+    image: ghcr.io/stoatchat/api:v0.15.5
+    restart: unless-stopped
+    depends_on:
+      stoat-db:
+        condition: service_healthy
+      stoat-redis:
+        condition: service_healthy
+      stoat-rabbit:
+        condition: service_healthy
+    environment:
+      - TZ=${TZ:-UTC}
+      - REVOLT__DATABASE__MONGODB=mongodb://stoat:${STOAT_PASSWORD}@stoat-db
+      - REVOLT__DATABASE__REDIS=redis://:${STOAT_PASSWORD}@stoat-redis/
+      - REVOLT__RABBIT__HOST=stoat-rabbit
+      - REVOLT__RABBIT__USERNAME=stoat
+      - REVOLT__RABBIT__PASSWORD=${STOAT_PASSWORD}
+      - REVOLT__HOSTS__APP=https://stoat.${DOMAIN}
+      - REVOLT__HOSTS__API=https://stoat.${DOMAIN}/api
+      - REVOLT__HOSTS__EVENTS=wss://stoat.${DOMAIN}/ws
+      - REVOLT__HOSTS__AUTUMN=https://stoat.${DOMAIN}/autumn
+      - REVOLT__HOSTS__JANUARY=https://stoat.${DOMAIN}/january
+      - REVOLT__FILES__ENCRYPTION_KEY=${STOAT_FILES_ENCRYPTION_KEY}
+      - REVOLT__FILES__S3__ENDPOINT=http://stoat-minio:9000
+      - REVOLT__FILES__S3__ACCESS_KEY_ID=stoat
+      - REVOLT__FILES__S3__SECRET_ACCESS_KEY=${STOAT_PASSWORD}
+    networks:
+      - proxy
+  stoat-events:
+    hostname: stoat-events
+    container_name: stoat-events
+    image: ghcr.io/stoatchat/events:v0.15.5
+    restart: unless-stopped
+    depends_on:
+      stoat-db:
+        condition: service_healthy
+      stoat-redis:
+        condition: service_healthy
+    environment:
+      - TZ=${TZ:-UTC}
+      - REVOLT__DATABASE__MONGODB=mongodb://stoat:${STOAT_PASSWORD}@stoat-db
+      - REVOLT__DATABASE__REDIS=redis://:${STOAT_PASSWORD}@stoat-redis/
+      - REVOLT__RABBIT__HOST=stoat-rabbit
+      - REVOLT__RABBIT__USERNAME=stoat
+      - REVOLT__RABBIT__PASSWORD=${STOAT_PASSWORD}
+      - REVOLT__HOSTS__APP=https://stoat.${DOMAIN}
+      - REVOLT__HOSTS__API=https://stoat.${DOMAIN}/api
+      - REVOLT__HOSTS__EVENTS=wss://stoat.${DOMAIN}/ws
+      - REVOLT__HOSTS__AUTUMN=https://stoat.${DOMAIN}/autumn
+      - REVOLT__HOSTS__JANUARY=https://stoat.${DOMAIN}/january
+      - REVOLT__FILES__ENCRYPTION_KEY=${STOAT_FILES_ENCRYPTION_KEY}
+      - REVOLT__FILES__S3__ENDPOINT=http://stoat-minio:9000
+      - REVOLT__FILES__S3__ACCESS_KEY_ID=stoat
+      - REVOLT__FILES__S3__SECRET_ACCESS_KEY=${STOAT_PASSWORD}
+    networks:
+      - proxy
+  stoat-autumn:
+    hostname: stoat-autumn
+    container_name: stoat-autumn
+    image: ghcr.io/stoatchat/file-server:v0.15.5
+    restart: unless-stopped
+    depends_on:
+      stoat-db:
+        condition: service_healthy
+      stoat-createbuckets:
+        condition: service_started
+    environment:
+      - TZ=${TZ:-UTC}
+      - REVOLT__DATABASE__MONGODB=mongodb://stoat:${STOAT_PASSWORD}@stoat-db
+      - REVOLT__DATABASE__REDIS=redis://:${STOAT_PASSWORD}@stoat-redis/
+      - REVOLT__RABBIT__HOST=stoat-rabbit
+      - REVOLT__RABBIT__USERNAME=stoat
+      - REVOLT__RABBIT__PASSWORD=${STOAT_PASSWORD}
+      - REVOLT__HOSTS__APP=https://stoat.${DOMAIN}
+      - REVOLT__HOSTS__API=https://stoat.${DOMAIN}/api
+      - REVOLT__HOSTS__EVENTS=wss://stoat.${DOMAIN}/ws
+      - REVOLT__HOSTS__AUTUMN=https://stoat.${DOMAIN}/autumn
+      - REVOLT__HOSTS__JANUARY=https://stoat.${DOMAIN}/january
+      - REVOLT__FILES__ENCRYPTION_KEY=${STOAT_FILES_ENCRYPTION_KEY}
+      - REVOLT__FILES__S3__ENDPOINT=http://stoat-minio:9000
+      - REVOLT__FILES__S3__ACCESS_KEY_ID=stoat
+      - REVOLT__FILES__S3__SECRET_ACCESS_KEY=${STOAT_PASSWORD}
+    networks:
+      - proxy
+  stoat-january:
+    hostname: stoat-january
+    container_name: stoat-january
+    image: ghcr.io/stoatchat/proxy:v0.15.5
+    restart: unless-stopped
+    environment:
+      - TZ=${TZ:-UTC}
+      - REVOLT__DATABASE__MONGODB=mongodb://stoat:${STOAT_PASSWORD}@stoat-db
+      - REVOLT__DATABASE__REDIS=redis://:${STOAT_PASSWORD}@stoat-redis/
+      - REVOLT__RABBIT__HOST=stoat-rabbit
+      - REVOLT__RABBIT__USERNAME=stoat
+      - REVOLT__RABBIT__PASSWORD=${STOAT_PASSWORD}
+      - REVOLT__HOSTS__APP=https://stoat.${DOMAIN}
+      - REVOLT__HOSTS__API=https://stoat.${DOMAIN}/api
+      - REVOLT__HOSTS__EVENTS=wss://stoat.${DOMAIN}/ws
+      - REVOLT__HOSTS__AUTUMN=https://stoat.${DOMAIN}/autumn
+      - REVOLT__HOSTS__JANUARY=https://stoat.${DOMAIN}/january
+      - REVOLT__FILES__ENCRYPTION_KEY=${STOAT_FILES_ENCRYPTION_KEY}
+      - REVOLT__FILES__S3__ENDPOINT=http://stoat-minio:9000
+      - REVOLT__FILES__S3__ACCESS_KEY_ID=stoat
+      - REVOLT__FILES__S3__SECRET_ACCESS_KEY=${STOAT_PASSWORD}
+    networks:
+      - proxy
+  stoat-crond:
+    hostname: stoat-crond
+    container_name: stoat-crond
+    image: ghcr.io/stoatchat/crond:v0.15.5
+    restart: unless-stopped
+    depends_on:
+      stoat-db:
+        condition: service_healthy
+      stoat-minio:
+        condition: service_started
+    environment:
+      - TZ=${TZ:-UTC}
+      - REVOLT__DATABASE__MONGODB=mongodb://stoat:${STOAT_PASSWORD}@stoat-db
+      - REVOLT__DATABASE__REDIS=redis://:${STOAT_PASSWORD}@stoat-redis/
+      - REVOLT__RABBIT__HOST=stoat-rabbit
+      - REVOLT__RABBIT__USERNAME=stoat
+      - REVOLT__RABBIT__PASSWORD=${STOAT_PASSWORD}
+      - REVOLT__HOSTS__APP=https://stoat.${DOMAIN}
+      - REVOLT__HOSTS__API=https://stoat.${DOMAIN}/api
+      - REVOLT__HOSTS__EVENTS=wss://stoat.${DOMAIN}/ws
+      - REVOLT__HOSTS__AUTUMN=https://stoat.${DOMAIN}/autumn
+      - REVOLT__HOSTS__JANUARY=https://stoat.${DOMAIN}/january
+      - REVOLT__FILES__ENCRYPTION_KEY=${STOAT_FILES_ENCRYPTION_KEY}
+      - REVOLT__FILES__S3__ENDPOINT=http://stoat-minio:9000
+      - REVOLT__FILES__S3__ACCESS_KEY_ID=stoat
+      - REVOLT__FILES__S3__SECRET_ACCESS_KEY=${STOAT_PASSWORD}
+    networks:
+      - proxy
+  stoat-web:
+    hostname: stoat-web
+    container_name: stoat-web
+    image: ghcr.io/stoatchat/for-web:4017c18
+    restart: unless-stopped
+    environment:
+      - TZ=${TZ:-UTC}
+      # Read by the web app's start-up script, which writes them into the page.
+      - VITE_HOST=stoat.${DOMAIN}
+      - VITE_API_URL=https://stoat.${DOMAIN}/api
+    networks:
+      - proxy
+  stoat:
+    hostname: stoat
+    container_name: stoat
+    image: caddy:2.10
+    restart: unless-stopped
+    depends_on:
+      - stoat-api
+      - stoat-events
+      - stoat-autumn
+      - stoat-january
+      - stoat-web
+    environment:
+      - TZ=${TZ:-UTC}
+      # Plain HTTP inside; the proxy in front of this box does the certificate.
+      - HOSTNAME=:80
+      - STOAT_API_URL=https://stoat.${DOMAIN}/api
+    ports:
+      - 14780:80
+    volumes:
+      - ${APPFOLDER}/stoat/Caddyfile:/etc/caddy/Caddyfile
+    networks:
+      - proxy
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.stoat-rtr.entrypoints=https"
+      - "traefik.http.routers.stoat-rtr.rule=Host(`stoat.${DOMAIN}`)"
+      - "traefik.http.routers.stoat-rtr.tls=true"
+      - "traefik.http.routers.stoat-rtr.tls.certresolver=cloudflare"
+      - "traefik.http.routers.stoat-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.stoat-rtr.service=stoat-svc"
+      - "traefik.http.services.stoat-svc.loadbalancer.server.port=80"
 networks:
   proxy:
     driver: bridge

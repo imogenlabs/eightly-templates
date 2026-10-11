@@ -1,0 +1,42 @@
+# Stoat's Caddyfile from stoatchat/self-hosted, with the container names this
+# template uses. The web address comes from Caddy's environment (HOSTNAME,
+# STOAT_API_URL), and the client discovery document that upstream serves from a
+# generated stoat.json is answered here directly. Routes for the parts this
+# template does not run (gifbox, LiveKit, voice ingress) are left out.
+{$HOSTNAME} {
+	route /.well-known/stoat {
+		header Access-Control-Allow-Origin *
+		header Content-Type application/json
+		respond `\{"api":"{$STOAT_API_URL}"\}` 200
+	}
+
+	route /api* {
+		uri strip_prefix /api
+		reverse_proxy http://stoat-api:14702 {
+			header_down Location "^/" "/api/"
+		}
+	}
+
+	route /ws {
+		uri strip_prefix /ws
+		reverse_proxy http://stoat-events:14703 {
+			header_down Location "^/" "/ws/"
+		}
+	}
+
+	route /autumn* {
+		uri strip_prefix /autumn
+		reverse_proxy http://stoat-autumn:14704 {
+			header_down Location "^/" "/autumn/"
+		}
+	}
+
+	route /january* {
+		uri strip_prefix /january
+		reverse_proxy http://stoat-january:14705 {
+			header_down Location "^/" "/january/"
+		}
+	}
+
+	reverse_proxy http://stoat-web:5000
+}
