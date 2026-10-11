@@ -1,4 +1,8 @@
 ---
+# Grafana Alloy (EOS-2648). The app folder is bound over /etc/alloy so the
+# configuration survives updates, which hides the config.alloy the image ships;
+# metadata.json declares it, and the App Store installs seed/config.alloy there
+# before the first start (never over an existing file).
 services:
   alloy:
     hostname: alloy
@@ -20,7 +24,10 @@ services:
       - ${APPFOLDER}/alloy/var/lib/alloy/data:/var/lib/alloy/data:rw
       - /var/run/docker.sock:/var/run/docker.sock:ro
     healthcheck:
-      test: ["CMD-SHELL", "curl -f http://localhost:12345/api/health || exit 1"]
+      # The image ships no curl or wget (its Dockerfile installs only
+      # ca-certificates, libsystemd0 and tzdata), so the check asks Alloy's
+      # own /-/ready endpoint through bash.
+      test: ["CMD", "bash", "-c", "exec 3<>/dev/tcp/127.0.0.1/12345 && printf 'GET /-/ready HTTP/1.0\\r\\n\\r\\n' >&3 && grep -q ' 200 ' <&3"]
       interval: 30s
       timeout: 10s
       retries: 3

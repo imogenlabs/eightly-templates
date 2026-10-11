@@ -6,6 +6,14 @@
   "supportUrl": "https://github.com/grafana/alloy",
   "iconUrl": "https://raw.githubusercontent.com/ccmpbll/unraid-docker-templates/main/images/grafana-alloy.png",
   "author": "ccmpbll",
+  "configFiles": [
+    {
+      "path": "/etc/alloy/config.alloy",
+      "seed": "seed/config.alloy",
+      "reason": "The template binds the app folder over /etc/alloy, which hides the config file the image ships; Alloy is started with /etc/alloy/config.alloy and cannot run without it.",
+      "docs": "https://grafana.com/docs/alloy/latest/set-up/install/docker/"
+    }
+  ],
   "publisher": "grafana",
   "iconSource": "https://raw.githubusercontent.com/ccmpbll/unraid-docker-templates/main/images/grafana-alloy.png",
   "iconSha256": "f46ab611ace49b38e513ed5796bc49ea081ef7a7ecd8ee92f771b6ea66f49207"
