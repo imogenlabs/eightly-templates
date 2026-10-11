@@ -1,19 +1,55 @@
-version: "3"
+---
+# SeerrBridge as its own docker-compose.yml ships it (EOS-2647): one "unified"
+# image that carries MySQL, the Python backend and the Nuxt dashboard together
+# (woahai321/SeerrBridge docker-compose.yml, Dockerfile.unified). The template
+# used to give it none of the settings or folders that compose file does, so
+# its database had no credentials it set and nothing it wrote survived.
+#
+# What it needs outside this box is set in its own web dashboard on first
+# start, not here: an Overseerr or Jellyseerr that sends it request webhooks
+# (http://seerrbridge:8777/jellyseer-webhook/ from a container on the same
+# network), a Real-Debrid account, and a Trakt API app's client ID (its
+# README, Configuration & Requirements, items 1 to 3).
 services:
   seerrbridge:
-    image: ghcr.io/woahai321/seerrbridge:latest
+    hostname: seerrbridge
     container_name: seerrbridge
+    image: ghcr.io/woahai321/seerrbridge:latest
     restart: unless-stopped
+    environment:
+      - TZ=${TZ:-UTC}
+      # The database runs inside this container on localhost and is never
+      # published. No shared default password (EOS-1137).
+      # Letters and numbers only: scripts/start-unified.sh in the image writes
+      # these into SQL inside single quotes and onto the mysql command line
+      # without quoting or escaping.
+      - MYSQL_ROOT_PASSWORD=${SEERRBRIDGE_DB_ROOT_PASSWORD}
+      - DB_HOST=localhost
+      - DB_PORT=3306
+      - DB_NAME=seerrbridge
+      - DB_USER=seerrbridge
+      - DB_PASSWORD=${SEERRBRIDGE_DB_PASSWORD}
+      - USE_DATABASE=true
+      - PYTHONUNBUFFERED=1
+      - PYTHONDONTWRITEBYTECODE=1
+      - NODE_ENV=production
+      - NUXT_HOST=0.0.0.0
+      - NUXT_PORT=3777
+      - SEERRBRIDGE_URL=http://localhost:8777
+      - SETUP_API_URL=http://localhost:8778
+      - SEERRBRIDGE_SETUP_URL=http://localhost:8778
     ports:
-      - 3307:3306
+      # Dashboard and the API Overseerr/Jellyseerr sends webhooks to. Not
+      # published: its MySQL (3306), and the setup API (8778), which has no
+      # sign-in and which only the dashboard's own server calls, over
+      # localhost inside this container (server/api/setup-test-dmm*.ts).
       - 3777:3777
       - 8777:8777
-    environment:
-      - PUID=${PUID:-1000}
-      - PGID=${PGID:-1000}
-      - TZ=${TZ}
     volumes:
-      - ${APPFOLDER}/seerrbridge:/config
+      - ${APPFOLDER}/seerrbridge/mysql:/var/lib/mysql
+      - ${APPFOLDER}/seerrbridge/logs:/app/logs
+      # Settings saved from the dashboard (its .env) live here.
+      - ${APPFOLDER}/seerrbridge/data:/app/data
     networks:
       - proxy
     labels:
