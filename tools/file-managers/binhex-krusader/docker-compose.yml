@@ -26,7 +26,7 @@ services:
       - /opt/data:/media:rw
     privileged: true
     healthcheck:
-      test: ["CMD-SHELL", "wget --no-verbose --tries=1 --spider http://localhost:5900/ || exit 1"]
+      test: ["CMD-SHELL", "wget --no-verbose --tries=1 --spider http://localhost:6080/ || exit 1"]
       interval: 30s
       timeout: 10s
       retries: 3
@@ -40,7 +40,7 @@ services:
       - "traefik.http.routers.binhex-krusader-rtr.tls.certresolver=cloudflare"
       - "traefik.http.routers.binhex-krusader-rtr.middlewares=chain-authelia@file"
       - "traefik.http.routers.binhex-krusader-rtr.service=binhex-krusader-svc"
-      - "traefik.http.services.binhex-krusader-svc.loadbalancer.server.port=5900"
+      - "traefik.http.services.binhex-krusader-svc.loadbalancer.server.port=6080"
 networks:
   proxy:
     driver: bridge

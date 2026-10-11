@@ -24,7 +24,7 @@ services:
       - "traefik.http.routers.promtail-syslog-rtr.tls.certresolver=cloudflare"
       - "traefik.http.routers.promtail-syslog-rtr.middlewares=chain-authelia@file"
       - "traefik.http.routers.promtail-syslog-rtr.service=promtail-syslog-svc"
-      - "traefik.http.services.promtail-syslog-svc.loadbalancer.server.port=514"
+      - "traefik.http.services.promtail-syslog-svc.loadbalancer.server.port=9080"
 networks:
   proxy:
     driver: bridge

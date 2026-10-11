@@ -17,7 +17,7 @@ services:
     volumes:
       - ${APPFOLDER}/ioquake3/ioquake3:/ioquake3:rw
     healthcheck:
-      test: ["CMD-SHELL", "wget --no-verbose --tries=1 --spider http://localhost:27960/ || exit 1"]
+      test: ["CMD-SHELL", "wget --no-verbose --tries=1 --spider http://localhost:8080/ || exit 1"]
       interval: 30s
       timeout: 10s
       retries: 3
@@ -31,7 +31,7 @@ services:
       - "traefik.http.routers.ioquake3-rtr.tls.certresolver=cloudflare"
       - "traefik.http.routers.ioquake3-rtr.middlewares=chain-authelia@file"
       - "traefik.http.routers.ioquake3-rtr.service=ioquake3-svc"
-      - "traefik.http.services.ioquake3-svc.loadbalancer.server.port=27960"
+      - "traefik.http.services.ioquake3-svc.loadbalancer.server.port=8080"
 networks:
   proxy:
     driver: bridge

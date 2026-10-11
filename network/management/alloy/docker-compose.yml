@@ -5,6 +5,7 @@ services:
     container_name: alloy
     image: grafana/alloy:latest
     restart: unless-stopped
+    command: ["run", "--server.http.listen-addr=0.0.0.0:12345", "--storage.path=/var/lib/alloy/data", "/etc/alloy/config.alloy"]
     environment:
       - PGID=${PGID:-1000}
       - PUID=${PUID:-1000}
@@ -33,7 +34,7 @@ services:
       - "traefik.http.routers.alloy-rtr.tls.certresolver=cloudflare"
       - "traefik.http.routers.alloy-rtr.middlewares=chain-authelia@file"
       - "traefik.http.routers.alloy-rtr.service=alloy-svc"
-      - "traefik.http.services.alloy-svc.loadbalancer.server.port=514"
+      - "traefik.http.services.alloy-svc.loadbalancer.server.port=12345"
 networks:
   proxy:
     driver: bridge

@@ -17,7 +17,7 @@ services:
     volumes:
       - ${APPFOLDER}/subversion:/home/svn:rw
     healthcheck:
-      test: ["CMD-SHELL", "wget --no-verbose --tries=1 --spider http://localhost:3690/ || exit 1"]
+      test: ["CMD-SHELL", "wget --no-verbose --tries=1 --spider http://localhost:80/ || exit 1"]
       interval: 30s
       timeout: 10s
       retries: 3
@@ -31,7 +31,7 @@ services:
       - "traefik.http.routers.subversion-rtr.tls.certresolver=cloudflare"
       - "traefik.http.routers.subversion-rtr.middlewares=chain-authelia@file"
       - "traefik.http.routers.subversion-rtr.service=subversion-svc"
-      - "traefik.http.services.subversion-svc.loadbalancer.server.port=3690"
+      - "traefik.http.services.subversion-svc.loadbalancer.server.port=80"
 networks:
   proxy:
     driver: bridge

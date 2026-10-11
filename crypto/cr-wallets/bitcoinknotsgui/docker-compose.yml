@@ -18,7 +18,7 @@ services:
     volumes:
       - ${APPFOLDER}/bitcoinknots:/config:rw
     healthcheck:
-      test: ["CMD-SHELL", "wget --no-verbose --tries=1 --spider http://localhost:5900/ || exit 1"]
+      test: ["CMD-SHELL", "wget --no-verbose --tries=1 --spider http://localhost:5800/ || exit 1"]
       interval: 30s
       timeout: 10s
       retries: 3
@@ -32,7 +32,7 @@ services:
       - "traefik.http.routers.bitcoinknotsgui-rtr.tls.certresolver=cloudflare"
       - "traefik.http.routers.bitcoinknotsgui-rtr.middlewares=chain-authelia@file"
       - "traefik.http.routers.bitcoinknotsgui-rtr.service=bitcoinknotsgui-svc"
-      - "traefik.http.services.bitcoinknotsgui-svc.loadbalancer.server.port=5900"
+      - "traefik.http.services.bitcoinknotsgui-svc.loadbalancer.server.port=5800"
 networks:
   proxy:
     driver: bridge

@@ -18,7 +18,7 @@ services:
     volumes:
       - ${APPFOLDER}/bitcoincore/config:/config:rw
     healthcheck:
-      test: ["CMD-SHELL", "wget --no-verbose --tries=1 --spider http://localhost:5900/ || exit 1"]
+      test: ["CMD-SHELL", "wget --no-verbose --tries=1 --spider http://localhost:5800/ || exit 1"]
       interval: 30s
       timeout: 10s
       retries: 3
@@ -32,7 +32,7 @@ services:
       - "traefik.http.routers.bitcoincoregui-rtr.tls.certresolver=cloudflare"
       - "traefik.http.routers.bitcoincoregui-rtr.middlewares=chain-authelia@file"
       - "traefik.http.routers.bitcoincoregui-rtr.service=bitcoincoregui-svc"
-      - "traefik.http.services.bitcoincoregui-svc.loadbalancer.server.port=5900"
+      - "traefik.http.services.bitcoincoregui-svc.loadbalancer.server.port=5800"
 networks:
   proxy:
     driver: bridge

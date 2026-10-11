@@ -30,7 +30,7 @@ services:
       - unionfs_data:/data
     privileged: true
     healthcheck:
-      test: ["CMD-SHELL", "wget --no-verbose --tries=1 --spider http://localhost:5900/ || exit 1"]
+      test: ["CMD-SHELL", "wget --no-verbose --tries=1 --spider http://localhost:6080/ || exit 1"]
       interval: 30s
       timeout: 10s
       retries: 3
@@ -44,7 +44,7 @@ services:
       - "traefik.http.routers.binhex-nicotineplus-rtr.tls.certresolver=cloudflare"
       - "traefik.http.routers.binhex-nicotineplus-rtr.middlewares=chain-authelia@file"
       - "traefik.http.routers.binhex-nicotineplus-rtr.service=binhex-nicotineplus-svc"
-      - "traefik.http.services.binhex-nicotineplus-svc.loadbalancer.server.port=5900"
+      - "traefik.http.services.binhex-nicotineplus-svc.loadbalancer.server.port=6080"
 networks:
   proxy:
     driver: bridge

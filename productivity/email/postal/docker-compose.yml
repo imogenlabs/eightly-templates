@@ -9,6 +9,9 @@ services:
       - PUID=${PUID:-1000}
       - PGID=${PGID:-1000}
       - TZ=${TZ:-UTC}
+      # Postal binds its web server to 127.0.0.1 unless told otherwise, which
+      # the proxy cannot reach (EOS-2641).
+      - WEB_SERVER_DEFAULT_BIND_ADDRESS=0.0.0.0
     ports:
       - 25:25/tcp
       - 587:587/tcp
@@ -28,7 +31,7 @@ services:
       - "traefik.http.routers.postal-rtr.tls.certresolver=cloudflare"
       - "traefik.http.routers.postal-rtr.middlewares=chain-authelia@file"
       - "traefik.http.routers.postal-rtr.service=postal-svc"
-      - "traefik.http.services.postal-svc.loadbalancer.server.port=25"
+      - "traefik.http.services.postal-svc.loadbalancer.server.port=5000"
 networks:
   proxy:
     driver: bridge

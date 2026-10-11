@@ -24,7 +24,7 @@ services:
       - ${APPFOLDER}/goland:/config:rw
       - ${APPFOLDER}/binhex-goland/data:/data:rw
     healthcheck:
-      test: ["CMD-SHELL", "wget --no-verbose --tries=1 --spider http://localhost:5900/ || exit 1"]
+      test: ["CMD-SHELL", "wget --no-verbose --tries=1 --spider http://localhost:6080/ || exit 1"]
       interval: 30s
       timeout: 10s
       retries: 3
@@ -38,7 +38,7 @@ services:
       - "traefik.http.routers.binhex-goland-rtr.tls.certresolver=cloudflare"
       - "traefik.http.routers.binhex-goland-rtr.middlewares=chain-authelia@file"
       - "traefik.http.routers.binhex-goland-rtr.service=binhex-goland-svc"
-      - "traefik.http.services.binhex-goland-svc.loadbalancer.server.port=5900"
+      - "traefik.http.services.binhex-goland-svc.loadbalancer.server.port=6080"
 networks:
   proxy:
     driver: bridge

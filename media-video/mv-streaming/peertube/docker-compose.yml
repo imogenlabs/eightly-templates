@@ -29,7 +29,7 @@ services:
       - ${APPFOLDER}/peertube/data:/data:rw
       - ${APPFOLDER}/peertube/config:/config:rw
     healthcheck:
-      test: ["CMD-SHELL", "wget --no-verbose --tries=1 --spider http://localhost:1935/ || exit 1"]
+      test: ["CMD-SHELL", "wget --no-verbose --tries=1 --spider http://localhost:9000/ || exit 1"]
       interval: 30s
       timeout: 10s
       retries: 3
@@ -43,7 +43,7 @@ services:
       - "traefik.http.routers.peertube-rtr.tls.certresolver=cloudflare"
       - "traefik.http.routers.peertube-rtr.middlewares=chain-authelia@file"
       - "traefik.http.routers.peertube-rtr.service=peertube-svc"
-      - "traefik.http.services.peertube-svc.loadbalancer.server.port=1935"
+      - "traefik.http.services.peertube-svc.loadbalancer.server.port=9000"
 networks:
   proxy:
     driver: bridge
