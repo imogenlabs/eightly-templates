@@ -9,6 +9,9 @@ services:
       - PGID=${PGID:-1000}
       - PUID=${PUID:-1000}
       - TZ=${TZ:-UTC}
+      # The image refuses to start until the owner accepts Microsoft's licence
+      # terms, so the install asks for it and nothing accepts on their behalf.
+      - ACCEPT_EULA=${SQLSERVER2017_ACCEPT_EULA}
       # Was the literal `ChangeMe!`, which nothing made anyone change,
       # so every install of this template shared it (EOS-1137).
       - MSSQL_SA_PASSWORD=${SQLSERVER2017_MSSQL_SA_PASSWORD}
