@@ -1,4 +1,9 @@
 ---
+# QuakeJS as treyyoder/quakejs-docker ships it (EOS-2649). The image serves the
+# front page, the game's websocket traffic, the assets and the admin console on
+# port 80 (Apache proxies the websocket to the game server on 27960 inside the
+# container), so 80 is the port to publish and to route. Sources: the image's
+# README ("Everything runs on one published port") and its docker-compose.yml.
 services:
   quakejs:
     hostname: quakejs
@@ -6,22 +11,25 @@ services:
     image: treyyoder/quakejs:latest
     restart: unless-stopped
     environment:
-      - PGID=${PGID:-1000}
-      - PUID=${PUID:-1000}
       - TZ=${TZ:-UTC}
-      - 80=80
-      - SERVER=192.168.0.266
-      - HTTP_PORT=80
+      # No ADMIN_PASSWORD here on purpose: left unset, the console generates
+      # one on first start, keeps it in the state folder and prints it once in
+      # the log (`grep generated`). An empty value would disable the console.
     ports:
+      # 8080 is the Eight.ly dashboard's own port, so the page is on 8094.
+      - 8094:80/tcp
       - 27960:27960/tcp
+    volumes:
+      # Maps and paks installed from the console; the image fills it with its
+      # bundled demo content at every start.
+      - ${APPFOLDER}/quakejs/assets:/var/www/html/assets
+      # The console password, settings, rotation, leaderboard and bans.
+      - ${APPFOLDER}/quakejs/state:/var/lib/quakejs
     networks:
       - proxy
-    healthcheck:
-      test: ["CMD-SHELL", "wget --no-verbose --tries=1 --spider http://localhost:80/ || exit 1"]
-      interval: 30s
-      timeout: 10s
-      retries: 3
-      start_period: 30s
+    # No healthcheck here: the image carries its own (/tools/healthcheck.sh,
+    # page + game port + console). The one this template used to set called
+    # wget, which the image does not install, so it could never pass.
     labels:
       - "traefik.enable=true"
       - "traefik.docker.network=proxy"
