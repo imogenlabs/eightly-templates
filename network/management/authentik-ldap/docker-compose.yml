@@ -20,16 +20,6 @@ services:
       timeout: 10s
       retries: 3
       start_period: 60s
-    labels:
-      - "traefik.enable=true"
-      - "traefik.docker.network=proxy"
-      - "traefik.http.routers.authentik-ldap-rtr.entrypoints=https"
-      - "traefik.http.routers.authentik-ldap-rtr.rule=Host(`authentik-ldap.${DOMAIN}`)"
-      - "traefik.http.routers.authentik-ldap-rtr.tls=true"
-      - "traefik.http.routers.authentik-ldap-rtr.tls.certresolver=cloudflare"
-      - "traefik.http.routers.authentik-ldap-rtr.middlewares=chain-authelia@file"
-      - "traefik.http.routers.authentik-ldap-rtr.service=authentik-ldap-svc"
-      - "traefik.http.services.authentik-ldap-svc.loadbalancer.server.port=3389"
 networks:
   proxy:
     driver: bridge

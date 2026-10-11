@@ -14,16 +14,6 @@ services:
       - 53:53/udp
     networks:
       - proxy
-    labels:
-      - "traefik.enable=true"
-      - "traefik.docker.network=proxy"
-      - "traefik.http.routers.dns-doh-companion-rtr.entrypoints=https"
-      - "traefik.http.routers.dns-doh-companion-rtr.rule=Host(`dns-doh-companion.${DOMAIN}`)"
-      - "traefik.http.routers.dns-doh-companion-rtr.tls=true"
-      - "traefik.http.routers.dns-doh-companion-rtr.tls.certresolver=cloudflare"
-      - "traefik.http.routers.dns-doh-companion-rtr.middlewares=chain-authelia@file"
-      - "traefik.http.routers.dns-doh-companion-rtr.service=dns-doh-companion-svc"
-      - "traefik.http.services.dns-doh-companion-svc.loadbalancer.server.port=53"
 networks:
   proxy:
     driver: bridge

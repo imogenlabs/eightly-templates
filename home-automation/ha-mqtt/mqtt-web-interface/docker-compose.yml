@@ -22,16 +22,6 @@ services:
       timeout: 10s
       retries: 3
       start_period: 30s
-    labels:
-      - "traefik.enable=true"
-      - "traefik.docker.network=proxy"
-      - "traefik.http.routers.mqtt-web-interface-rtr.entrypoints=https"
-      - "traefik.http.routers.mqtt-web-interface-rtr.rule=Host(`mqtt-web-interface.${DOMAIN}`)"
-      - "traefik.http.routers.mqtt-web-interface-rtr.tls=true"
-      - "traefik.http.routers.mqtt-web-interface-rtr.tls.certresolver=cloudflare"
-      - "traefik.http.routers.mqtt-web-interface-rtr.middlewares=chain-authelia@file"
-      - "traefik.http.routers.mqtt-web-interface-rtr.service=mqtt-web-interface-svc"
-      - "traefik.http.services.mqtt-web-interface-svc.loadbalancer.server.port=1883"
 networks:
   proxy:
     driver: bridge

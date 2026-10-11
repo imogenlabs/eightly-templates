@@ -23,16 +23,6 @@ services:
       timeout: 10s
       retries: 3
       start_period: 30s
-    labels:
-      - "traefik.enable=true"
-      - "traefik.docker.network=proxy"
-      - "traefik.http.routers.teamspeak3-rtr.entrypoints=https"
-      - "traefik.http.routers.teamspeak3-rtr.rule=Host(`teamspeak3.${DOMAIN}`)"
-      - "traefik.http.routers.teamspeak3-rtr.tls=true"
-      - "traefik.http.routers.teamspeak3-rtr.tls.certresolver=cloudflare"
-      - "traefik.http.routers.teamspeak3-rtr.middlewares=chain-authelia@file"
-      - "traefik.http.routers.teamspeak3-rtr.service=teamspeak3-svc"
-      - "traefik.http.services.teamspeak3-svc.loadbalancer.server.port=9987"
 networks:
   proxy:
     driver: bridge
