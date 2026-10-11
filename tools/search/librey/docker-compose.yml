@@ -44,7 +44,7 @@ services:
       - ${APPFOLDER}/librey/nginx:/var/log/nginx:rw
       - ${APPFOLDER}/librey/php:/var/log/php83:rw
     healthcheck:
-      test: ["CMD-SHELL", "wget --no-verbose --tries=1 --spider http://localhost:8080/ || exit 1"]
+      test: ["CMD-SHELL", "wget --no-verbose --tries=1 --spider http://127.0.0.1:8080/ || exit 1"]
       interval: 30s
       timeout: 10s
       retries: 3

@@ -20,7 +20,7 @@ services:
       - ${APPFOLDER}/transmission/config:/config:rw
       - unionfs_data:/data
     healthcheck:
-      test: ["CMD-SHELL", "curl -sf http://localhost:9091/transmission/web/ || curl -sf http://localhost:9091/ || exit 1"]
+      test: ["CMD-SHELL", "curl -sf http://127.0.0.1:9091/transmission/web/ || curl -sf http://127.0.0.1:9091/ || exit 1"]
       interval: 30s
       timeout: 10s
       retries: 3

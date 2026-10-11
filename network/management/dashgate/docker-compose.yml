@@ -23,7 +23,7 @@ services:
       - ${APPFOLDER}/dashgate:/config:rw
       - /var/run/docker.sock:/var/run/docker.sock:ro
     healthcheck:
-      test: ["CMD-SHELL", "wget --no-verbose --tries=1 --spider http://localhost:1738/ || exit 1"]
+      test: ["CMD-SHELL", "wget --no-verbose --tries=1 --spider http://127.0.0.1:1738/ || exit 1"]
       interval: 30s
       timeout: 10s
       retries: 3

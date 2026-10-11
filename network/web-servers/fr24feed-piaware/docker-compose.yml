@@ -19,7 +19,7 @@ services:
       - ${APPFOLDER}/fr24feed-piaware/usr/lib/fr24/public_html/config.js:/usr/lib/fr24/public_html/config.js:rw
       - ${APPFOLDER}/fr24feed-piaware/etc/fr24feed.ini:/etc/fr24feed.ini:rw
     healthcheck:
-      test: ["CMD-SHELL", "wget --no-verbose --tries=1 --spider http://localhost:8080/ || exit 1"]
+      test: ["CMD-SHELL", "wget --no-verbose --tries=1 --spider http://127.0.0.1:8080/ || exit 1"]
       interval: 30s
       timeout: 10s
       retries: 3

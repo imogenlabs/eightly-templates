@@ -24,7 +24,7 @@ services:
       - ${APPFOLDER}/tachidesk-docker/home/suwayomi/.local/share/Tachidesk/local:/home/suwayomi/.local/share/Tachidesk/local:rw
       - ${APPFOLDER}/tachidesk-docker/tmp/Tachidesk:/tmp/Tachidesk:rw
     healthcheck:
-      test: ["CMD-SHELL", "wget --no-verbose --tries=1 --spider http://localhost:4567/ || exit 1"]
+      test: ["CMD-SHELL", "wget --no-verbose --tries=1 --spider http://127.0.0.1:4567/ || exit 1"]
       interval: 30s
       timeout: 10s
       retries: 3

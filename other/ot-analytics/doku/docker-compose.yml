@@ -18,7 +18,7 @@ services:
       - ${APPFOLDER}/doku/hostroot/opt/data:/hostroot/opt/data:ro
       - ${APPFOLDER}/doku/hostroot/var/lib/docker/:/hostroot/var/lib/docker/:ro
     healthcheck:
-      test: ["CMD-SHELL", "wget --no-verbose --tries=1 --spider http://localhost:9090/ || exit 1"]
+      test: ["CMD-SHELL", "wget --no-verbose --tries=1 --spider http://127.0.0.1:9090/ || exit 1"]
       interval: 30s
       timeout: 10s
       retries: 3

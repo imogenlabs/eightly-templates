@@ -18,7 +18,7 @@ services:
       - ${APPFOLDER}/photoprism/photoprism/originals:/photoprism/originals:rw
       - ${APPFOLDER}/photoprism/photoprism/import:/photoprism/import:rw
     healthcheck:
-      test: ["CMD-SHELL", "curl -f http://localhost:2342/api/v1/status || exit 1"]
+      test: ["CMD-SHELL", "curl -f http://127.0.0.1:2342/api/v1/status || exit 1"]
       interval: 30s
       timeout: 10s
       retries: 3

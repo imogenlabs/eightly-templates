@@ -31,7 +31,7 @@ services:
       # 401 means the daemon is up and authenticating, which is health. Plain
       # --spider treats any non-2xx as dead, so it would report a correctly
       # secured rclone as failed.
-      test: ["CMD-SHELL", "wget -q -S -O /dev/null http://localhost:5572/ 2>&1 | grep -qE 'HTTP/[0-9.]+ (200|401)' || exit 1"]
+      test: ["CMD-SHELL", "wget -q -S -O /dev/null http://127.0.0.1:5572/ 2>&1 | grep -qE 'HTTP/[0-9.]+ (200|401)' || exit 1"]
       interval: 30s
       timeout: 10s
       retries: 3

@@ -20,7 +20,7 @@ services:
       - ${APPFOLDER}/simplex/xftp/logs:/var/opt/simplex-xftp:rw,shared
       - ${APPFOLDER}/simplex/xftp/files:/srv/xftp:rw,shared
     healthcheck:
-      test: ["CMD-SHELL", "curl -f http://localhost:443/identity || exit 1"]
+      test: ["CMD-SHELL", "curl -f http://127.0.0.1:443/identity || exit 1"]
       interval: 30s
       timeout: 10s
       retries: 3

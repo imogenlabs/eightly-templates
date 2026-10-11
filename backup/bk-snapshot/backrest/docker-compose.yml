@@ -23,7 +23,7 @@ services:
       - ${APPFOLDER}/backrest/repos:/repos:rw
       - /opt/backup:/backup:ro
     healthcheck:
-      test: ["CMD-SHELL", "wget --no-verbose --tries=1 --spider http://localhost:9898/ || exit 1"]
+      test: ["CMD-SHELL", "wget --no-verbose --tries=1 --spider http://127.0.0.1:9898/ || exit 1"]
       interval: 30s
       timeout: 10s
       retries: 3

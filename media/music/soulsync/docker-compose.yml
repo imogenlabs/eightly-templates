@@ -21,7 +21,7 @@ services:
       - /opt/media/music:/host/music:rw
       - ${APPFOLDER}/soulsync/database:/app/data:rw
     healthcheck:
-      test: ["CMD-SHELL", "wget --no-verbose --tries=1 --spider http://localhost:8008/ || exit 1"]
+      test: ["CMD-SHELL", "wget --no-verbose --tries=1 --spider http://127.0.0.1:8008/ || exit 1"]
       interval: 30s
       timeout: 10s
       retries: 3

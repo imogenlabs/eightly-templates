@@ -19,7 +19,7 @@ services:
       - ${APPFOLDER}/binhex-official-docker-registry-proxy/docker_mirror_cache:/docker_mirror_cache:rw
       - ${APPFOLDER}/binhex-official-docker-registry-proxy/ca:/ca:rw
     healthcheck:
-      test: ["CMD", "wget", "--spider", "-q", "http://localhost:3128/v2/"]
+      test: ["CMD", "wget", "--spider", "-q", "http://127.0.0.1:3128/v2/"]
       interval: 30s
       timeout: 10s
       retries: 3

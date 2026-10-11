@@ -20,7 +20,7 @@ services:
       - ${APPFOLDER}/directus/extensions/:/directus/extensions/:rw
       - ${APPFOLDER}/directus/database/:/directus/database/:rw
     healthcheck:
-      test: ["CMD", "wget", "--spider", "-q", "http://localhost:8055/server/health"]
+      test: ["CMD", "wget", "--spider", "-q", "http://127.0.0.1:8055/server/health"]
       interval: 30s
       timeout: 10s
       retries: 3

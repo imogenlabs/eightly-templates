@@ -18,7 +18,7 @@ services:
       - ${APPFOLDER}/mattermost-push-proxy/config/:/config:rw
       - ${APPFOLDER}/mattermost-push-proxy/certs:/certs:rw
     healthcheck:
-      test: ["CMD", "curl", "-f", "http://localhost:8066/api/v4/system/ping"]
+      test: ["CMD", "curl", "-f", "http://127.0.0.1:8066/api/v4/system/ping"]
       interval: 30s
       timeout: 10s
       retries: 3

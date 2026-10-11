@@ -18,7 +18,7 @@ services:
       - ${APPFOLDER}/cronicle/logs:/opt/cronicle/logs:rw
       - ${APPFOLDER}/cronicle/plugins:/opt/cronicle/plugins:rw
     healthcheck:
-      test: ["CMD-SHELL", "wget --no-verbose --tries=1 --spider http://localhost:3012/ || exit 1"]
+      test: ["CMD-SHELL", "wget --no-verbose --tries=1 --spider http://127.0.0.1:3012/ || exit 1"]
       interval: 30s
       timeout: 10s
       retries: 3

@@ -23,7 +23,7 @@ services:
       - ${APPFOLDER}/spotizerr/logs:/app/logs:rw
       - ${APPFOLDER}/spotizerr-phoenix/cache:/app/.cache:rw
     healthcheck:
-      test: ["CMD-SHELL", "wget --no-verbose --tries=1 --spider http://localhost:7171/ || exit 1"]
+      test: ["CMD-SHELL", "wget --no-verbose --tries=1 --spider http://127.0.0.1:7171/ || exit 1"]
       interval: 30s
       timeout: 10s
       retries: 3

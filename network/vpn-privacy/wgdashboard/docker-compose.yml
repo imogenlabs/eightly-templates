@@ -20,7 +20,7 @@ services:
       - ${APPFOLDER}/wgdashboard/etc/amnezia/amneziawg:/etc/amnezia/amneziawg:rw
       - ${APPFOLDER}/wgdashboard/etc/wireguard:/etc/wireguard:rw
     healthcheck:
-      test: ["CMD-SHELL", "wget --no-verbose --tries=1 --spider http://localhost:10086/ || exit 1"]
+      test: ["CMD-SHELL", "wget --no-verbose --tries=1 --spider http://127.0.0.1:10086/ || exit 1"]
       interval: 30s
       timeout: 10s
       retries: 3

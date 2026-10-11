@@ -22,7 +22,7 @@ services:
       - ${APPFOLDER}/tvapp2/config:/config:rw
       - ${APPFOLDER}/tvapp2/build:/usr/bin/app:rw
     healthcheck:
-      test: ["CMD-SHELL", "wget --no-verbose --tries=1 --spider http://localhost:4124/ || exit 1"]
+      test: ["CMD-SHELL", "wget --no-verbose --tries=1 --spider http://127.0.0.1:4124/ || exit 1"]
       interval: 30s
       timeout: 10s
       retries: 3

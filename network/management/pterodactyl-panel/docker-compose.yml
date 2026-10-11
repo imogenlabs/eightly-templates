@@ -28,7 +28,7 @@ services:
       - ${APPFOLDER}/pterodactyl-panel/app/nginx/http.d/:/app/nginx/http.d/:rw
       - ${APPFOLDER}/pteropanel/logs:/app/storage/logs:rw
     healthcheck:
-      test: ["CMD-SHELL", "wget --no-verbose --tries=1 --spider http://localhost:80/ || exit 1"]
+      test: ["CMD-SHELL", "wget --no-verbose --tries=1 --spider http://127.0.0.1:80/ || exit 1"]
       interval: 30s
       timeout: 10s
       retries: 3

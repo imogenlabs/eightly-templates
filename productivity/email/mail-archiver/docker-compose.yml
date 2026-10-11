@@ -51,7 +51,7 @@ services:
     volumes:
       - ${APPFOLDER}/mailarchiver/data-protection-keys:/app/DataProtection-Keys:rw
     healthcheck:
-      test: ["CMD-SHELL", "wget --no-verbose --tries=1 --spider http://localhost:5000/ || exit 1"]
+      test: ["CMD-SHELL", "wget --no-verbose --tries=1 --spider http://127.0.0.1:5000/ || exit 1"]
       interval: 30s
       timeout: 10s
       retries: 3

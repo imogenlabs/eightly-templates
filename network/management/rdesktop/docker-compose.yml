@@ -18,7 +18,7 @@ services:
       - /var/run/docker.sock:/var/run/docker.sock:rw
       - ${APPFOLDER}/rdesktop/config:/config:rw
     healthcheck:
-      test: ["CMD-SHELL", "nc -z localhost 3389 || exit 1"]
+      test: ["CMD-SHELL", "nc -z 127.0.0.1 3389 || exit 1"]
       interval: 30s
       timeout: 10s
       retries: 3

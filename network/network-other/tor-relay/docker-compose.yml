@@ -18,7 +18,7 @@ services:
       - /etc/localtime:/etc/localtime:ro
       - ${APPFOLDER}/tor-relay/etc/tor/:/etc/tor/:ro
     healthcheck:
-      test: ["CMD-SHELL", "wget --no-verbose --tries=1 --spider http://localhost:9030/ || exit 1"]
+      test: ["CMD-SHELL", "wget --no-verbose --tries=1 --spider http://127.0.0.1:9030/ || exit 1"]
       interval: 30s
       timeout: 10s
       retries: 3

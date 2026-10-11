@@ -21,7 +21,7 @@ services:
       - ${APPFOLDER}/pure-ftpd/:/data:rw
       - ${APPFOLDER}/pure-ftpd/home:/home:rw
     healthcheck:
-      test: ["CMD-SHELL", "wget --no-verbose --tries=1 --spider http://localhost:2100/ || exit 1"]
+      test: ["CMD-SHELL", "wget --no-verbose --tries=1 --spider http://127.0.0.1:2100/ || exit 1"]
       interval: 30s
       timeout: 10s
       retries: 3

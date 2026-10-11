@@ -19,7 +19,7 @@ services:
       - ${APPFOLDER}/cabernet/app/plugins_ext:/app/plugins_ext:rw
       - ${APPFOLDER}/cabernet/app/.cabernet:/app/.cabernet:rw
     healthcheck:
-      test: ["CMD-SHELL", "wget --no-verbose --tries=1 --spider http://localhost:6077/ || exit 1"]
+      test: ["CMD-SHELL", "wget --no-verbose --tries=1 --spider http://127.0.0.1:6077/ || exit 1"]
       interval: 30s
       timeout: 10s
       retries: 3

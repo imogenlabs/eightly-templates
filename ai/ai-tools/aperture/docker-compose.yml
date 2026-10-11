@@ -23,7 +23,7 @@ services:
       - ${APPFOLDER}/aperture/media:/media:ro
       - ${APPFOLDER}/aperture/backups:/backups:rw
     healthcheck:
-      test: ["CMD-SHELL", "wget --no-verbose --tries=1 --spider http://localhost:3456/ || exit 1"]
+      test: ["CMD-SHELL", "wget --no-verbose --tries=1 --spider http://127.0.0.1:3456/ || exit 1"]
       interval: 30s
       timeout: 10s
       retries: 3

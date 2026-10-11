@@ -18,7 +18,7 @@ services:
       - ${APPFOLDER}/zwavejs2mqtt/usr/src/app/store:/usr/src/app/store:rw
       - ${APPFOLDER}/zwavejs2mqtt/usr/src/app/bin:/usr/src/app/bin:rw
     healthcheck:
-      test: ["CMD-SHELL", "wget --no-verbose --tries=1 --spider http://localhost:8091/ || exit 1"]
+      test: ["CMD-SHELL", "wget --no-verbose --tries=1 --spider http://127.0.0.1:8091/ || exit 1"]
       interval: 30s
       timeout: 10s
       retries: 3

@@ -27,7 +27,7 @@ services:
       - ${APPFOLDER}/bacula-server/log/apache2:/var/log/apache2:rw
       - ${APPFOLDER}/bacula-server/bacularis:/etc/bacularis:rw
     healthcheck:
-      test: ["CMD-SHELL", "wget --no-verbose --tries=1 --spider http://localhost:9103/ || exit 1"]
+      test: ["CMD-SHELL", "wget --no-verbose --tries=1 --spider http://127.0.0.1:9103/ || exit 1"]
       interval: 30s
       timeout: 10s
       retries: 3

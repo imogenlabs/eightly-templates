@@ -19,7 +19,7 @@ services:
       - ${APPFOLDER}/sourcegraph/config:/etc/sourcegraph:rw
       - ${APPFOLDER}/sourcegraph/data:/var/opt/sourcegraph:rw
     healthcheck:
-      test: ["CMD-SHELL", "wget --no-verbose --tries=1 --spider http://localhost:7080/ || exit 1"]
+      test: ["CMD-SHELL", "wget --no-verbose --tries=1 --spider http://127.0.0.1:7080/ || exit 1"]
       interval: 30s
       timeout: 10s
       retries: 3

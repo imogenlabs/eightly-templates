@@ -18,7 +18,7 @@ services:
       - ${APPFOLDER}/audiobookshelf/config/:/config:rw
       - ${APPFOLDER}/audiobookshelf/metadata/:/metadata:rw
     healthcheck:
-      test: ["CMD-SHELL", "wget -q --spider http://localhost:80/healthcheck || exit 1"]
+      test: ["CMD-SHELL", "wget -q --spider http://127.0.0.1:80/healthcheck || exit 1"]
       interval: 30s
       timeout: 10s
       retries: 3

@@ -14,7 +14,7 @@ services:
     networks:
       - proxy
     healthcheck:
-      test: ["CMD-SHELL", "echo stats | nc localhost 11211 | grep -q pid"]
+      test: ["CMD-SHELL", "echo stats | nc 127.0.0.1 11211 | grep -q pid"]
       interval: 10s
       timeout: 5s
       retries: 3

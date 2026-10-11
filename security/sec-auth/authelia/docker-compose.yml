@@ -16,7 +16,7 @@ services:
     volumes:
       - ${APPFOLDER}/authelia:/config:rw
     healthcheck:
-      test: ["CMD-SHELL", "wget -q --spider http://localhost:9091/api/health || exit 1"]
+      test: ["CMD-SHELL", "wget -q --spider http://127.0.0.1:9091/api/health || exit 1"]
       interval: 30s
       timeout: 10s
       retries: 3

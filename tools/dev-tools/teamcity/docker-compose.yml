@@ -17,7 +17,7 @@ services:
       - ${APPFOLDER}/teamcity/opt/teamcity/logs:/opt/teamcity/logs:rw
       - ${APPFOLDER}/teamcity/data/teamcity_server/datadir:/data/teamcity_server/datadir:rw
     healthcheck:
-      test: ["CMD-SHELL", "wget --no-verbose --tries=1 --spider http://localhost:8111/ || exit 1"]
+      test: ["CMD-SHELL", "wget --no-verbose --tries=1 --spider http://127.0.0.1:8111/ || exit 1"]
       interval: 30s
       timeout: 10s
       retries: 3
