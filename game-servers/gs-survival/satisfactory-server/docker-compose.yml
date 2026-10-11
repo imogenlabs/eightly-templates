@@ -23,7 +23,7 @@ services:
     volumes:
       - ${APPFOLDER}/satisfactory-customer:/config:rw
     healthcheck:
-      test: ["CMD-SHELL", "wget --no-verbose --tries=1 --spider http://localhost:7777/ || exit 1"]
+      test: ["CMD-SHELL", "bash /home/steam/healthcheck.sh"]
       interval: 30s
       timeout: 10s
       retries: 3

@@ -16,7 +16,7 @@ services:
     volumes:
       - ${APPFOLDER}/counterstrike2d/serverdata/serverfiles:/serverdata/serverfiles:rw
     healthcheck:
-      test: ["CMD-SHELL", "wget --no-verbose --tries=1 --spider http://localhost:36963/ || exit 1"]
+      test: ["CMD-SHELL", "cat /proc/net/tcp /proc/net/tcp6 2>/dev/null | grep -qE '^ *[0-9]+: [0-9A-F]+:9063 [0-9A-F]+:[0-9A-F]+ 0A ' || cat /proc/net/udp /proc/net/udp6 2>/dev/null | grep -qE '^ *[0-9]+: [0-9A-F]+:9063 [0-9A-F]+:[0-9A-F]+ 07 ' # port 36963 listening"]
       interval: 30s
       timeout: 10s
       retries: 3

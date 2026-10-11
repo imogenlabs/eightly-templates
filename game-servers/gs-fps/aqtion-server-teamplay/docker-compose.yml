@@ -32,7 +32,7 @@ services:
       - ${APPFOLDER}/aqtion_server_tp/logs:/aq2server/action/logs:rw
       - ${APPFOLDER}/aqtion_server_tp/demos:/aq2server/action/demos:rw
     healthcheck:
-      test: ["CMD-SHELL", "wget --no-verbose --tries=1 --spider http://localhost:27940/ || exit 1"]
+      test: ["CMD-SHELL", "cat /proc/net/tcp /proc/net/tcp6 2>/dev/null | grep -qE '^ *[0-9]+: [0-9A-F]+:6D24 [0-9A-F]+:[0-9A-F]+ 0A ' || cat /proc/net/udp /proc/net/udp6 2>/dev/null | grep -qE '^ *[0-9]+: [0-9A-F]+:6D24 [0-9A-F]+:[0-9A-F]+ 07 ' # port 27940 listening"]
       interval: 30s
       timeout: 10s
       retries: 3

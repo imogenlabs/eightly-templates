@@ -24,7 +24,7 @@ services:
       - ${APPFOLDER}/iobroker/opt/iobroker:/opt/iobroker:rw
       - ${APPFOLDER}/iobroker/opt/userscripts:/opt/userscripts:rw
     healthcheck:
-      test: ["CMD-SHELL", "wget --no-verbose --tries=1 --spider http://localhost:5683/ || exit 1"]
+      test: ["CMD", "/bin/bash", "-c", "/opt/scripts/healthcheck.sh"]
       interval: 30s
       timeout: 10s
       retries: 3
