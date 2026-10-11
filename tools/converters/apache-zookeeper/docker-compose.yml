@@ -22,16 +22,6 @@ services:
       timeout: 10s
       retries: 3
       start_period: 30s
-    labels:
-      - "traefik.enable=true"
-      - "traefik.docker.network=proxy"
-      - "traefik.http.routers.apache-zookeeper-rtr.entrypoints=https"
-      - "traefik.http.routers.apache-zookeeper-rtr.rule=Host(`apache-zookeeper.${DOMAIN}`)"
-      - "traefik.http.routers.apache-zookeeper-rtr.tls=true"
-      - "traefik.http.routers.apache-zookeeper-rtr.tls.certresolver=cloudflare"
-      - "traefik.http.routers.apache-zookeeper-rtr.middlewares=chain-authelia@file"
-      - "traefik.http.routers.apache-zookeeper-rtr.service=apache-zookeeper-svc"
-      - "traefik.http.services.apache-zookeeper-svc.loadbalancer.server.port=2181"
 networks:
   proxy:
     driver: bridge

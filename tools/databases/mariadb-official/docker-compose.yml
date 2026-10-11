@@ -22,16 +22,6 @@ services:
       timeout: 5s
       retries: 5
       start_period: 30s
-    labels:
-      - "traefik.enable=true"
-      - "traefik.docker.network=proxy"
-      - "traefik.http.routers.mariadb-official-rtr.entrypoints=https"
-      - "traefik.http.routers.mariadb-official-rtr.rule=Host(`mariadb-official.${DOMAIN}`)"
-      - "traefik.http.routers.mariadb-official-rtr.tls=true"
-      - "traefik.http.routers.mariadb-official-rtr.tls.certresolver=cloudflare"
-      - "traefik.http.routers.mariadb-official-rtr.middlewares=chain-authelia@file"
-      - "traefik.http.routers.mariadb-official-rtr.service=mariadb-official-svc"
-      - "traefik.http.services.mariadb-official-svc.loadbalancer.server.port=3306"
 networks:
   proxy:
     driver: bridge
