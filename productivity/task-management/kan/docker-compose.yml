@@ -1,19 +1,80 @@
-version: "3"
+---
+# Kan as kanbn/kan's own docker-compose.yml ships it (EOS-2645): the web app,
+# a one-shot migration job and PostgreSQL. The template used to run only the
+# migration image (ghcr.io/kanbn/kan-migrate), which exits once the schema is
+# in place, so the board itself never ran.
 services:
-  kan:
-    image: ghcr.io/kanbn/kan-migrate:latest
-    container_name: kan
+  kan-db:
+    hostname: kan-db
+    container_name: kan-db
+    image: postgres:15
     restart: unless-stopped
-    ports:
-      - 5432:5432
     environment:
-      - PUID=${PUID:-1000}
-      - PGID=${PGID:-1000}
-      - TZ=${TZ}
+      - TZ=${TZ:-UTC}
+      - POSTGRES_DB=kan_db
+      - POSTGRES_USER=kan
+      # No shared default credential (EOS-1137): the owner sets it at install.
+      - POSTGRES_PASSWORD=${KAN_DB_PASSWORD}
     volumes:
-      - ${APPFOLDER}/kan:/config
+      - ${APPFOLDER}/kan/db:/var/lib/postgresql/data
     networks:
       - proxy
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U kan -d kan_db"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+  kan-migrate:
+    container_name: kan-migrate
+    image: ghcr.io/kanbn/kan-migrate:0.6.0
+    restart: "no"
+    depends_on:
+      kan-db:
+        condition: service_healthy
+    environment:
+      # The password stays out of the URL, so any character works: both
+      # images connect with node-postgres (pg), which reads PGPASSWORD when
+      # the URL carries none (the EOS-2424 shape).
+      - POSTGRES_URL=postgresql://kan@kan-db:5432/kan_db
+      - PGPASSWORD=${KAN_DB_PASSWORD}
+    networks:
+      - proxy
+  kan:
+    hostname: kan
+    container_name: kan
+    image: ghcr.io/kanbn/kan:0.6.0
+    restart: unless-stopped
+    depends_on:
+      kan-migrate:
+        condition: service_completed_successfully
+    environment:
+      - TZ=${TZ:-UTC}
+      # The address the board is opened at; sign-in links and redirects use it.
+      - NEXT_PUBLIC_BASE_URL=https://kan.${DOMAIN}
+      - BETTER_AUTH_SECRET=${KAN_AUTH_SECRET}
+      # The password stays out of the URL, so any character works: both
+      # images connect with node-postgres (pg), which reads PGPASSWORD when
+      # the URL carries none (the EOS-2424 shape).
+      - POSTGRES_URL=postgresql://kan@kan-db:5432/kan_db
+      - PGPASSWORD=${KAN_DB_PASSWORD}
+      # Email and password sign-in, as kan's README compose turns on.
+      - NEXT_PUBLIC_ALLOW_CREDENTIALS=true
+    ports:
+      # 3000 on the host is the box's own Grafana (Monitoring), so the board
+      # is published on 3020; the container side is upstream's 3000.
+      - 3020:3000
+    networks:
+      - proxy
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.kan-rtr.entrypoints=https"
+      - "traefik.http.routers.kan-rtr.rule=Host(`kan.${DOMAIN}`)"
+      - "traefik.http.routers.kan-rtr.tls=true"
+      - "traefik.http.routers.kan-rtr.tls.certresolver=cloudflare"
+      - "traefik.http.routers.kan-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.kan-rtr.service=kan-svc"
+      - "traefik.http.services.kan-svc.loadbalancer.server.port=3000"
 networks:
   proxy:
     driver: bridge

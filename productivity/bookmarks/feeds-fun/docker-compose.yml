@@ -1,21 +1,145 @@
-version: "3"
+---
+# Feeds Fun as Tiendil/feeds.fun's single-user example ships it (EOS-2645,
+# docs/examples/single-user at release-1.29.3): PostgreSQL, the API, the
+# background workers, a one-shot job that builds the web page into a shared
+# folder, and Caddy serving that page and proxying /spa/api to the API. The
+# template used to run only the backend image, with no database and nothing
+# serving the page.
+#
+# Upstream's ffun.env settings are set here as environment variables, which
+# the backend reads the same way (pydantic settings, FFUN_ prefix). Caddy's
+# Caddyfile and the backend's tag_processors.toml are installed from seed/ by
+# the App Store before the first start (metadata.json configFiles).
 services:
-  feeds-fun:
-    image: tiendil/feeds-fun-backend:latest
-    container_name: feeds-fun
+  feeds-fun-db:
+    hostname: feeds-fun-db
+    container_name: feeds-fun-db
+    image: postgres:18.3-trixie
     restart: unless-stopped
-    ports:
-      - 5432:5432
-      - 80:80
-      - 443:443
     environment:
-      - PUID=${PUID:-1000}
-      - PGID=${PGID:-1000}
-      - TZ=${TZ}
+      - POSTGRES_DB=ffun
+      - POSTGRES_USER=ffun
+      # No shared default credential (EOS-1137): the owner sets it at install.
+      # Letters and numbers only: the backend builds its database URL from the
+      # parts without escaping them (ffun/application/settings.py, PostgreSQL.dsn),
+      # so a / ? # @ or : in the password breaks the connection.
+      - POSTGRES_PASSWORD=${FEEDS_FUN_DB_PASSWORD}
     volumes:
-      - ${APPFOLDER}/feeds-fun:/config
+      - ${APPFOLDER}/feeds-fun/db:/var/lib/postgresql/18/docker
     networks:
       - proxy
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ffun -d ffun"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+  feeds-fun-api:
+    hostname: feeds-fun-api
+    container_name: feeds-fun-api
+    image: tiendil/feeds-fun-backend:1.29.3
+    restart: unless-stopped
+    depends_on:
+      feeds-fun-db:
+        condition: service_healthy
+    # Upstream runs the migrations on every start, then the API.
+    command:
+      - /bin/bash
+      - -c
+      - |
+        ffun migrate
+        echo "migrations successed"
+        uvicorn ffun.application.application:app --host 0.0.0.0 --port 8000 --workers 1
+    environment:
+      - TZ=${TZ:-UTC}
+      - FFUN_ENVIRONMENT=prod
+      - FFUN_DISPATCHER_ENFORCE_ENTITLEMENTS=False
+      - 'FFUN_ORIGINS=["feeds-fun.${DOMAIN}"]'
+      # Encrypts the AI API keys saved in Settings. Must be a Fernet key:
+      # 32 url-safe base64-encoded bytes.
+      - FFUN_USER_SETTINGS_SECRET_KEY=${FEEDS_FUN_SECRET_KEY}
+      - FFUN_POSTGRESQL__HOST=feeds-fun-db
+      - FFUN_POSTGRESQL__USER=ffun
+      - FFUN_POSTGRESQL__PASSWORD=${FEEDS_FUN_DB_PASSWORD}
+      - FFUN_POSTGRESQL__DATABASE=ffun
+      - FFUN_LIBRARIAN_TAG_PROCESSORS_CONFIG=/ffun/config/tag_processors.toml
+      - FFUN_ENABLE_API_SPA=True
+      - FFUN_AUTH_FORCE_EXTERNAL_USER_ID=dev-user
+      - FFUN_AUTH_FORCE_EXTERNAL_IDENTITY_PROVIDER_ID=single_user
+      - PYTHONOPTIMIZE=1
+    volumes:
+      - ${APPFOLDER}/feeds-fun/config:/ffun/config
+    networks:
+      - proxy
+  feeds-fun-workers:
+    hostname: feeds-fun-workers
+    container_name: feeds-fun-workers
+    image: tiendil/feeds-fun-backend:1.29.3
+    restart: unless-stopped
+    depends_on:
+      feeds-fun-db:
+        condition: service_healthy
+    command:
+      - /bin/bash
+      - -c
+      - |
+        ffun migrate
+        echo "migrations successed"
+        ffun workers --loader --librarian
+    environment:
+      - TZ=${TZ:-UTC}
+      - FFUN_ENVIRONMENT=prod
+      - FFUN_DISPATCHER_ENFORCE_ENTITLEMENTS=False
+      - 'FFUN_ORIGINS=["feeds-fun.${DOMAIN}"]'
+      - FFUN_USER_SETTINGS_SECRET_KEY=${FEEDS_FUN_SECRET_KEY}
+      - FFUN_POSTGRESQL__HOST=feeds-fun-db
+      - FFUN_POSTGRESQL__USER=ffun
+      - FFUN_POSTGRESQL__PASSWORD=${FEEDS_FUN_DB_PASSWORD}
+      - FFUN_POSTGRESQL__DATABASE=ffun
+      - FFUN_LIBRARIAN_TAG_PROCESSORS_CONFIG=/ffun/config/tag_processors.toml
+      - PYTHONOPTIMIZE=1
+    volumes:
+      - ${APPFOLDER}/feeds-fun/config:/ffun/config
+    networks:
+      - proxy
+  feeds-fun-frontend-data:
+    container_name: feeds-fun-frontend-data
+    image: tiendil/feeds-fun-frontend-data:1.29.3
+    # Builds the page and copies it into the shared folder, then exits.
+    restart: "no"
+    volumes:
+      - ${APPFOLDER}/feeds-fun/static:/ffun-static-data
+    networks:
+      - proxy
+  feeds-fun:
+    hostname: feeds-fun
+    container_name: feeds-fun
+    image: caddy:2.10.0
+    restart: unless-stopped
+    depends_on:
+      feeds-fun-api:
+        condition: service_started
+      feeds-fun-frontend-data:
+        condition: service_completed_successfully
+    ports:
+      # 80 and 443 on the host belong to the box's proxy.
+      - 8103:80
+    volumes:
+      - ${APPFOLDER}/feeds-fun/caddy:/etc/caddy
+      - ${APPFOLDER}/feeds-fun/caddy-data:/data
+      - ${APPFOLDER}/feeds-fun/caddy-config:/config
+      - ${APPFOLDER}/feeds-fun/static:/ffun-static-data
+    networks:
+      - proxy
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.feeds-fun-rtr.entrypoints=https"
+      - "traefik.http.routers.feeds-fun-rtr.rule=Host(`feeds-fun.${DOMAIN}`)"
+      - "traefik.http.routers.feeds-fun-rtr.tls=true"
+      - "traefik.http.routers.feeds-fun-rtr.tls.certresolver=cloudflare"
+      - "traefik.http.routers.feeds-fun-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.feeds-fun-rtr.service=feeds-fun-svc"
+      - "traefik.http.services.feeds-fun-svc.loadbalancer.server.port=80"
 networks:
   proxy:
     driver: bridge

@@ -1,6 +1,27 @@
 {
   "name": "feeds-fun",
   "displayName": "Feeds Fun",
-  "image": "tiendil/feeds-fun-backend:latest",
+  "description": "Feeds Fun is a news reader that tags every entry, so you can score tags and see what matters to you first. This installs the single-user setup: the web page, the API, the background workers and its own database. Use letters and numbers only for FEEDS_FUN_DB_PASSWORD: the app puts it into its database URL unescaped. FEEDS_FUN_SECRET_KEY must be a Fernet key (32 url-safe base64-encoded bytes); add an OpenAI or Gemini key in its Settings to turn on AI tagging.",
+  "projectUrl": "https://feeds.fun",
+  "supportUrl": "https://github.com/Tiendil/feeds.fun/issues",
+  "image": "tiendil/feeds-fun-backend:1.29.3",
+  "requiredEnv": [
+    "FEEDS_FUN_DB_PASSWORD",
+    "FEEDS_FUN_SECRET_KEY"
+  ],
+  "configFiles": [
+    {
+      "path": "/etc/caddy/Caddyfile",
+      "seed": "seed/Caddyfile",
+      "reason": "Caddy serves Feeds Fun's page and proxies its API only with this Caddyfile; the app folder bound over /etc/caddy hides the image's default, which serves neither.",
+      "docs": "https://github.com/Tiendil/feeds.fun/tree/main/docs/examples/single-user"
+    },
+    {
+      "path": "/ffun/config/tag_processors.toml",
+      "seed": "seed/tag_processors.toml",
+      "reason": "The backend reads its tag processors from FFUN_LIBRARIAN_TAG_PROCESSORS_CONFIG; the single-user example ships this file and the workers cannot tag entries without it.",
+      "docs": "https://github.com/Tiendil/feeds.fun/blob/main/docs/examples/single-user/README.md"
+    }
+  ],
   "publisher": "tiendil"
 }

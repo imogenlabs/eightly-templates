@@ -1,6 +1,21 @@
 {
   "name": "bigcapital",
   "displayName": "Bigcapital",
-  "description": "A Docker-based API for converting documents to PDF",
-  "publisher": "gotenberg"
+  "description": "Bigcapital is open-source accounting software for small businesses: invoices, bills, payments and financial reports. This installs the web app, its API server and its own database, cache and PDF service. File attachments need an S3 store, which this install does not include.",
+  "projectUrl": "https://bigcapital.app",
+  "supportUrl": "https://github.com/bigcapitalhq/bigcapital/issues",
+  "image": "bigcapitalhq/webapp:v0.15.43",
+  "requiredEnv": [
+    "BIGCAPITAL_DB_PASSWORD",
+    "BIGCAPITAL_JWT_SECRET"
+  ],
+  "configFiles": [
+    {
+      "path": "/etc/envoy/envoy.yaml",
+      "seed": "seed/envoy.yaml",
+      "reason": "Envoy is Bigcapital's front door: without this file it does not send /api to the server and the web app to the browser, and the page cannot load.",
+      "docs": "https://github.com/bigcapitalhq/bigcapital/blob/develop/docker/envoy/envoy.yaml"
+    }
+  ],
+  "publisher": "bigcapitalhq"
 }

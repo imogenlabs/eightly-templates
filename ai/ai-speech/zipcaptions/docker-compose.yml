@@ -1,26 +1,36 @@
+---
+# Zip Captions (EOS-2645). The template used to run mongodb/mongodb-community-
+# server under this name: the database from the project's development compose,
+# never the app. The app is a static web page that does the captioning in the
+# browser, published as educoder/zip-captions and run exactly like this in
+# jptrsn/zip-captions INSTALL.md ("image: educoder/zip-captions:develop",
+# ports 4200:80). That image is built (Dockerfile target staging_client) to
+# use the project's hosted service for sign-in and shared broadcasts.
+#
+# Browsers allow the microphone only on a secure page, so open it through the
+# https address the proxy gives it.
 services:
   zipcaptions:
-    image: mongodb/mongodb-community-server
+    hostname: zipcaptions
     container_name: zipcaptions
+    image: educoder/zip-captions:develop
     restart: unless-stopped
-    ports:
-      - 27017:27017
-      - 4200:4200
-      - 3000:3000
     environment:
-      - PUID=${PUID:-1000}
-      - PGID=${PGID:-1000}
-      - TZ=${TZ}
-    volumes:
-      - ${APPFOLDER}/zipcaptions:/config
+      - TZ=${TZ:-UTC}
+    ports:
+      - 4200:80
     networks:
       - proxy
-    healthcheck:
-      test: ["CMD", "mongosh", "--eval", "db.adminCommand('ping')"]
-      interval: 10s
-      timeout: 5s
-      retries: 5
-      start_period: 30s
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.zipcaptions-rtr.entrypoints=https"
+      - "traefik.http.routers.zipcaptions-rtr.rule=Host(`zipcaptions.${DOMAIN}`)"
+      - "traefik.http.routers.zipcaptions-rtr.tls=true"
+      - "traefik.http.routers.zipcaptions-rtr.tls.certresolver=cloudflare"
+      - "traefik.http.routers.zipcaptions-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.zipcaptions-rtr.service=zipcaptions-svc"
+      - "traefik.http.services.zipcaptions-svc.loadbalancer.server.port=80"
 networks:
   proxy:
     driver: bridge

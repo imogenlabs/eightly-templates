@@ -1,0 +1,24 @@
+# Feeds Fun's web server (EOS-2645), from docs/examples/single-user/Caddyfile
+# in Tiendil/feeds.fun. The one change: upstream's site address is
+# http://localhost, which answers only to that host name, so this listens on
+# :80 for whatever address the page is opened at.
+{
+    admin off
+}
+
+:80 {
+
+    encode gzip
+
+    route {
+        respond /caddy-alive-marker "Caddy works!"
+
+        reverse_proxy /spa/api/* feeds-fun-api:8000
+
+        root * /ffun-static-data
+        try_files {path} /index.html
+        file_server
+    }
+
+    log
+}

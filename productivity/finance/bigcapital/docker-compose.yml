@@ -1,21 +1,146 @@
-version: "3"
+---
+# Bigcapital as bigcapitalhq/bigcapital's docker-compose.prod.yml ships it
+# (EOS-2645): an Envoy front proxy, the web app, the API server, a one-shot
+# database migration, MariaDB, Redis and Gotenberg for PDFs. The template used
+# to run only gotenberg/gotenberg:7, the PDF helper, under Bigcapital's name.
+#
+# Where upstream builds an image from its repo, this uses the stock image the
+# build starts from: MariaDB (docker/mariadb only adds a GRANT ALL ON *.* for
+# its app user, so the app connects as root here instead), Redis 6.2.21
+# (docker/redis only adds a redis.conf), and for the migration the server
+# image running the same two commands docker/migration/Dockerfile runs.
+#
+# Not included: upstream's Garage S3 store, which needs its setup script run
+# by hand to mint keys and then copy them into the server's S3_* settings, so
+# file attachments are not available; ClickHouse, which upstream leaves off (CLICKHOUSE_ENABLED=false); and
+# Watchtower. The web page opens on the proxy (Envoy), which routes /api to
+# the server with the seeded envoy.yaml (metadata.json configFiles).
 services:
-  bigcapital:
-    image: gotenberg/gotenberg:7
-    container_name: bigcapital
+  bigcapital-mysql:
+    hostname: bigcapital-mysql
+    container_name: bigcapital-mysql
+    image: mariadb:11.4
     restart: unless-stopped
-    ports:
-      - 3306:3306
-      - 6379:6379
-      - 9000:3000
     environment:
-      - PUID=${PUID:-1000}
-      - PGID=${PGID:-1000}
-      - TZ=${TZ}
+      - TZ=${TZ:-UTC}
+      - MARIADB_DATABASE=bigcapital_system
+      # Bigcapital creates a database per organisation, so it connects with
+      # the root user. No shared default (EOS-1137).
+      - MARIADB_ROOT_PASSWORD=${BIGCAPITAL_DB_PASSWORD}
     volumes:
-      - ${APPFOLDER}/bigcapital:/config
+      - ${APPFOLDER}/bigcapital/mysql:/var/lib/mysql
     networks:
       - proxy
+    healthcheck:
+      test: ["CMD", "healthcheck.sh", "--connect", "--innodb_initialized"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 30s
+  bigcapital-redis:
+    hostname: bigcapital-redis
+    container_name: bigcapital-redis
+    image: redis:6.2.21
+    restart: unless-stopped
+    volumes:
+      - ${APPFOLDER}/bigcapital/redis:/data
+    networks:
+      - proxy
+  bigcapital-gotenberg:
+    hostname: bigcapital-gotenberg
+    container_name: bigcapital-gotenberg
+    image: gotenberg/gotenberg:7
+    restart: unless-stopped
+    networks:
+      - proxy
+  bigcapital-migration:
+    container_name: bigcapital-migration
+    image: bigcapitalhq/server:v0.15.43
+    restart: "no"
+    depends_on:
+      bigcapital-mysql:
+        condition: service_healthy
+    working_dir: /app/packages/server
+    command: ["sh", "-c", "node dist/cli.js system:migrate:latest && node dist/cli.js tenants:migrate:latest"]
+    environment:
+      - DB_HOST=bigcapital-mysql
+      - DB_USER=root
+      - DB_PASSWORD=${BIGCAPITAL_DB_PASSWORD}
+      - DB_CHARSET=utf8
+      - SYSTEM_DB_NAME=bigcapital_system
+      - TENANT_DB_NAME_PERFIX=bigcapital_tenant_
+    networks:
+      - proxy
+  bigcapital-server:
+    hostname: bigcapital-server
+    container_name: bigcapital-server
+    image: bigcapitalhq/server:v0.15.43
+    restart: unless-stopped
+    depends_on:
+      bigcapital-migration:
+        condition: service_completed_successfully
+      bigcapital-redis:
+        condition: service_started
+    environment:
+      - TZ=${TZ:-UTC}
+      - DB_HOST=bigcapital-mysql
+      - DB_USER=root
+      - DB_PASSWORD=${BIGCAPITAL_DB_PASSWORD}
+      - DB_CHARSET=utf8
+      - SYSTEM_DB_NAME=bigcapital_system
+      - TENANT_DB_NAME_PERFIX=bigcapital_tenant_
+      - REDIS_HOST=bigcapital-redis
+      - REDIS_PORT=6379
+      - QUEUE_HOST=bigcapital-redis
+      - QUEUE_PORT=6379
+      - CLICKHOUSE_ENABLED=false
+      # Signs sign-in tokens. Required upstream; the owner sets it at install.
+      - APP_JWT_SECRET=${BIGCAPITAL_JWT_SECRET}
+      - BASE_URL=https://bigcapital.${DOMAIN}
+      - SIGNUP_DISABLED=false
+      - SIGNUP_EMAIL_CONFIRMATION=false
+      # Upstream .env.example's production values for Gotenberg.
+      - GOTENBERG_URL=http://bigcapital-gotenberg:3000
+      - GOTENBERG_DOCS_URL=http://bigcapital-server:3000/public/
+      - EXCHANGE_RATE_SERVICE=open-exchange-rate
+      - THROTTLE_GLOBAL_TTL=60000
+      - THROTTLE_GLOBAL_LIMIT=300
+      - THROTTLE_AUTH_TTL=60000
+      - THROTTLE_AUTH_LIMIT=30
+    networks:
+      - proxy
+  bigcapital-webapp:
+    hostname: bigcapital-webapp
+    container_name: bigcapital-webapp
+    image: bigcapitalhq/webapp:v0.15.43
+    restart: unless-stopped
+    networks:
+      - proxy
+  bigcapital:
+    hostname: bigcapital
+    container_name: bigcapital
+    image: envoyproxy/envoy:v1.30-latest
+    restart: unless-stopped
+    depends_on:
+      - bigcapital-server
+      - bigcapital-webapp
+    ports:
+      # 80 and 443 on the host belong to the box's proxy.
+      - 8102:80
+    volumes:
+      - ${APPFOLDER}/bigcapital/envoy:/etc/envoy
+    networks:
+      - proxy
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.bigcapital-rtr.entrypoints=https"
+      - "traefik.http.routers.bigcapital-rtr.rule=Host(`bigcapital.${DOMAIN}`)"
+      - "traefik.http.routers.bigcapital-rtr.tls=true"
+      - "traefik.http.routers.bigcapital-rtr.tls.certresolver=cloudflare"
+      - "traefik.http.routers.bigcapital-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.bigcapital-rtr.service=bigcapital-svc"
+      - "traefik.http.services.bigcapital-svc.loadbalancer.server.port=80"
 networks:
   proxy:
     driver: bridge
