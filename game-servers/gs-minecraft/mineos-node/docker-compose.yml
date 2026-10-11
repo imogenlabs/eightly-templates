@@ -12,6 +12,10 @@ services:
       # Was the literal `mypass`: one credential shared by every install of
       # this template, and the first guess on any wordlist (EOS-1137).
       - USER_PASSWORD=${MINEOS_NODE_USER_PASSWORD}
+      # EOS-2641: the web UI serves plain HTTP on 8443 and the proxy is its TLS
+      # front. With the image default (true) it serves a self-signed cert that
+      # the proxy cannot verify.
+      - USE_HTTPS=false
     ports:
       - 25565-25575:25565-25575/tcp
       - 8443:8443/tcp
@@ -31,7 +35,7 @@ services:
       - "traefik.http.routers.mineos-node-rtr.tls.certresolver=cloudflare"
       - "traefik.http.routers.mineos-node-rtr.middlewares=chain-authelia@file"
       - "traefik.http.routers.mineos-node-rtr.service=mineos-node-svc"
-      - "traefik.http.services.mineos-node-svc.loadbalancer.server.port=25565"
+      - "traefik.http.services.mineos-node-svc.loadbalancer.server.port=8443"
 networks:
   proxy:
     driver: bridge

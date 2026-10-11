@@ -5,9 +5,9 @@ services:
     container_name: mox
     restart: unless-stopped
     ports:
-      - 1:25
-      - 1:465
-      - 1:587
+      - 25:25
+      - 465:465
+      - 587:587
     environment:
       - PUID=${PUID:-1000}
       - PGID=${PGID:-1000}
@@ -16,16 +16,6 @@ services:
       - ${APPFOLDER}/mox:/config
     networks:
       - proxy
-    labels:
-      - "traefik.enable=true"
-      - "traefik.docker.network=proxy"
-      - "traefik.http.routers.mox-rtr.entrypoints=https"
-      - "traefik.http.routers.mox-rtr.rule=Host(`mox.${DOMAIN}`)"
-      - "traefik.http.routers.mox-rtr.tls=true"
-      - "traefik.http.routers.mox-rtr.tls.certresolver=cloudflare"
-      - "traefik.http.routers.mox-rtr.middlewares=chain-authelia@file"
-      - "traefik.http.routers.mox-rtr.service=mox-svc"
-      - "traefik.http.services.mox-svc.loadbalancer.server.port=25"
 networks:
   proxy:
     driver: bridge
