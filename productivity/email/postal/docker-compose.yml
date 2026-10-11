@@ -1,27 +1,126 @@
 ---
+# Postal as Postal ships it (EOS-2646). The image's own command is `postal`,
+# which only prints its help and exits, so each part is started by name the way
+# postalserver/install's templates/docker-compose.v3.yml does: `postal
+# web-server`, `postal smtp-server` and `postal worker`, all from one image,
+# with MariaDB beside them (postalserver/install prerequisites/install-ubuntu.v3.sh
+# runs `mariadb` with MARIADB_DATABASE=postal and the root user).
+#
+# Configuration is by environment variable only, which Postal supports in place
+# of postal.yml (postalserver/postal doc/config/environment-variables.md). The
+# one file it needs is the signing key that `postal bootstrap` makes with
+# `openssl genrsa 1024`; postal-init makes the same key once, with the same
+# OpenSSL library through the image's Ruby, then runs `postal initialize`
+# (rake db:create postal:update), which is safe to run on every start.
+#
+# Postal answers only on POSTAL_WEB_HOSTNAME (Rails host authorization, added
+# in config/application.rb), so the web page opens at postal.<your domain>
+# through the proxy. Create the first admin with `postal make-user` in the
+# postal container's console.
 services:
+  postal-db:
+    hostname: postal-db
+    container_name: postal-db
+    image: mariadb:11.4
+    restart: unless-stopped
+    environment:
+      - TZ=${TZ:-UTC}
+      - MARIADB_DATABASE=postal
+      # Postal creates one database per mail server, so it connects as root,
+      # as its install guide does. No shared default (EOS-1137).
+      - MARIADB_ROOT_PASSWORD=${POSTAL_DB_PASSWORD}
+    volumes:
+      - ${APPFOLDER}/postal/db:/var/lib/mysql
+    networks:
+      - proxy
+    healthcheck:
+      test: ["CMD", "healthcheck.sh", "--connect", "--innodb_initialized"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 30s
+  postal-init:
+    container_name: postal-init
+    image: ghcr.io/postalserver/postal:3.3.7
+    restart: "no"
+    # Root only to write the key into the app folder; the long-running parts
+    # keep the image's own postal user.
+    user: "0"
+    depends_on:
+      postal-db:
+        condition: service_healthy
+    command:
+      - bash
+      - -c
+      - |
+        set -e
+        if [ ! -f /config/signing.key ]; then
+          echo "Creating the signing key"
+          ruby -ropenssl -e 'File.write("/config/signing.key", OpenSSL::PKey::RSA.new(1024).to_pem)'
+          chmod 644 /config/signing.key
+        fi
+        postal initialize
+    environment:
+      - TZ=${TZ:-UTC}
+      - MAIN_DB_HOST=postal-db
+      - MAIN_DB_USERNAME=root
+      - MAIN_DB_PASSWORD=${POSTAL_DB_PASSWORD}
+      - MESSAGE_DB_HOST=postal-db
+      - MESSAGE_DB_USERNAME=root
+      - MESSAGE_DB_PASSWORD=${POSTAL_DB_PASSWORD}
+      - POSTAL_SIGNING_KEY_PATH=/config/signing.key
+      - RAILS_SECRET_KEY=${POSTAL_SECRET_KEY}
+    volumes:
+      - ${APPFOLDER}/postal/config:/config
+    networks:
+      - proxy
   postal:
     hostname: postal
     container_name: postal
-    image: ghcr.io/postalserver/postal:latest
+    image: ghcr.io/postalserver/postal:3.3.7
     restart: unless-stopped
+    command: ["postal", "web-server"]
+    depends_on:
+      postal-init:
+        condition: service_completed_successfully
     environment:
-      - PUID=${PUID:-1000}
-      - PGID=${PGID:-1000}
       - TZ=${TZ:-UTC}
+      - POSTAL_WEB_HOSTNAME=postal.${DOMAIN}
+      - POSTAL_WEB_PROTOCOL=https
+      - POSTAL_SMTP_HOSTNAME=postal.${DOMAIN}
+      # The DNS names postalserver/install's bootstrap writes into postal.yml
+      # (examples/postal.v3.yml with its hostname); unset, Postal falls back
+      # to *.postal.example.com for routes, bounces and tracking.
+      - DNS_MX_RECORDS=mx.postal.${DOMAIN}
+      - DNS_SPF_INCLUDE=spf.postal.${DOMAIN}
+      - DNS_RETURN_PATH_DOMAIN=rp.postal.${DOMAIN}
+      - DNS_ROUTE_DOMAIN=routes.postal.${DOMAIN}
+      - DNS_TRACK_DOMAIN=track.postal.${DOMAIN}
+      - MAIN_DB_HOST=postal-db
+      - MAIN_DB_USERNAME=root
+      - MAIN_DB_PASSWORD=${POSTAL_DB_PASSWORD}
+      - MESSAGE_DB_HOST=postal-db
+      - MESSAGE_DB_USERNAME=root
+      - MESSAGE_DB_PASSWORD=${POSTAL_DB_PASSWORD}
+      - POSTAL_SIGNING_KEY_PATH=/config/signing.key
+      - RAILS_SECRET_KEY=${POSTAL_SECRET_KEY}
       # Postal binds its web server to 127.0.0.1 unless told otherwise, which
-      # the proxy cannot reach (EOS-2641).
+      # the proxy cannot reach (EOS-2641). It listens on 5000.
       - WEB_SERVER_DEFAULT_BIND_ADDRESS=0.0.0.0
     ports:
-      - 25:25/tcp
-      - 587:587/tcp
-      - 465:465/tcp
-      - 8089:80/tcp
+      - 8089:5000/tcp
     volumes:
-      - ${APPFOLDER}/postal/data:/data:rw
-      - ${APPFOLDER}/postal/config:/config:rw
+      - ${APPFOLDER}/postal/config:/config
     networks:
       - proxy
+    healthcheck:
+      # The page itself answers only on POSTAL_WEB_HOSTNAME, so this checks
+      # that the web server is listening.
+      test: ["CMD", "bash", "-c", ":> /dev/tcp/127.0.0.1/5000"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 60s
     labels:
       - "traefik.enable=true"
       - "traefik.docker.network=proxy"
@@ -32,6 +131,89 @@ services:
       - "traefik.http.routers.postal-rtr.middlewares=chain-authelia@file"
       - "traefik.http.routers.postal-rtr.service=postal-svc"
       - "traefik.http.services.postal-svc.loadbalancer.server.port=5000"
+  postal-smtp:
+    hostname: postal-smtp
+    container_name: postal-smtp
+    image: ghcr.io/postalserver/postal:3.3.7
+    restart: unless-stopped
+    command: ["postal", "smtp-server"]
+    depends_on:
+      postal-init:
+        condition: service_completed_successfully
+    environment:
+      - TZ=${TZ:-UTC}
+      - POSTAL_WEB_HOSTNAME=postal.${DOMAIN}
+      - POSTAL_WEB_PROTOCOL=https
+      - POSTAL_SMTP_HOSTNAME=postal.${DOMAIN}
+      # The DNS names postalserver/install's bootstrap writes into postal.yml
+      # (examples/postal.v3.yml with its hostname); unset, Postal falls back
+      # to *.postal.example.com for routes, bounces and tracking.
+      - DNS_MX_RECORDS=mx.postal.${DOMAIN}
+      - DNS_SPF_INCLUDE=spf.postal.${DOMAIN}
+      - DNS_RETURN_PATH_DOMAIN=rp.postal.${DOMAIN}
+      - DNS_ROUTE_DOMAIN=routes.postal.${DOMAIN}
+      - DNS_TRACK_DOMAIN=track.postal.${DOMAIN}
+      - MAIN_DB_HOST=postal-db
+      - MAIN_DB_USERNAME=root
+      - MAIN_DB_PASSWORD=${POSTAL_DB_PASSWORD}
+      - MESSAGE_DB_HOST=postal-db
+      - MESSAGE_DB_USERNAME=root
+      - MESSAGE_DB_PASSWORD=${POSTAL_DB_PASSWORD}
+      - POSTAL_SIGNING_KEY_PATH=/config/signing.key
+      - RAILS_SECRET_KEY=${POSTAL_SECRET_KEY}
+    ports:
+      # The SMTP server listens on 25 only (SMTP_SERVER_DEFAULT_PORT).
+      - 25:25/tcp
+    volumes:
+      - ${APPFOLDER}/postal/config:/config
+    networks:
+      - proxy
+    healthcheck:
+      test: ["CMD", "curl", "-fsS", "http://127.0.0.1:9091/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 60s
+  postal-worker:
+    hostname: postal-worker
+    container_name: postal-worker
+    image: ghcr.io/postalserver/postal:3.3.7
+    restart: unless-stopped
+    command: ["postal", "worker"]
+    depends_on:
+      postal-init:
+        condition: service_completed_successfully
+    environment:
+      - TZ=${TZ:-UTC}
+      - POSTAL_WEB_HOSTNAME=postal.${DOMAIN}
+      - POSTAL_WEB_PROTOCOL=https
+      - POSTAL_SMTP_HOSTNAME=postal.${DOMAIN}
+      # The DNS names postalserver/install's bootstrap writes into postal.yml
+      # (examples/postal.v3.yml with its hostname); unset, Postal falls back
+      # to *.postal.example.com for routes, bounces and tracking.
+      - DNS_MX_RECORDS=mx.postal.${DOMAIN}
+      - DNS_SPF_INCLUDE=spf.postal.${DOMAIN}
+      - DNS_RETURN_PATH_DOMAIN=rp.postal.${DOMAIN}
+      - DNS_ROUTE_DOMAIN=routes.postal.${DOMAIN}
+      - DNS_TRACK_DOMAIN=track.postal.${DOMAIN}
+      - MAIN_DB_HOST=postal-db
+      - MAIN_DB_USERNAME=root
+      - MAIN_DB_PASSWORD=${POSTAL_DB_PASSWORD}
+      - MESSAGE_DB_HOST=postal-db
+      - MESSAGE_DB_USERNAME=root
+      - MESSAGE_DB_PASSWORD=${POSTAL_DB_PASSWORD}
+      - POSTAL_SIGNING_KEY_PATH=/config/signing.key
+      - RAILS_SECRET_KEY=${POSTAL_SECRET_KEY}
+    volumes:
+      - ${APPFOLDER}/postal/config:/config
+    networks:
+      - proxy
+    healthcheck:
+      test: ["CMD", "curl", "-fsS", "http://127.0.0.1:9090/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 60s
 networks:
   proxy:
     driver: bridge
