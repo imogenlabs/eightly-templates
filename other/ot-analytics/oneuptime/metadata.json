@@ -1,6 +1,35 @@
 {
   "name": "oneuptime",
   "displayName": "Oneuptime",
-  "image": "oneuptime/app:${APP_TAG}",
+  "description": "OneUptime is an open-source monitoring platform: uptime monitors, status pages, incidents, on-call schedules, logs, traces and metrics in one place. This installs the whole of it: the app, its nginx front door, a monitoring probe, and the Postgres, Valkey and ClickHouse databases it stores data in. Open it at oneuptime.<your domain> and sign up to create the first account. It needs about 4 GB of memory. Give it one password and three long random strings (32 characters or more) for the four required settings: the secret, the encryption secret and the probe key should all differ. Browser (synthetic) monitors need a sandbox the probe is not given here; website, ping, port and API monitors work as they are.",
+  "projectUrl": "https://oneuptime.com",
+  "supportUrl": "https://github.com/OneUptime/oneuptime/issues",
+  "image": "oneuptime/app:14.0.38",
+  "requiredEnv": [
+    "ONEUPTIME_DB_PASSWORD",
+    "ONEUPTIME_SECRET",
+    "ONEUPTIME_ENCRYPTION_SECRET",
+    "ONEUPTIME_PROBE_KEY"
+  ],
+  "configFiles": [
+    {
+      "path": "/etc/clickhouse-server/config.d/cluster.xml",
+      "seed": "seed/cluster.xml",
+      "reason": "OneUptime creates its tables ON CLUSTER 'oneuptime'; without this file ClickHouse has no such cluster and the app cannot start.",
+      "docs": "https://github.com/OneUptime/oneuptime/blob/master/Clickhouse/config.d/cluster.xml"
+    },
+    {
+      "path": "/etc/clickhouse-server/config.d/system-log-ttl.xml",
+      "seed": "seed/system-log-ttl.xml",
+      "reason": "Without it ClickHouse keeps its own system logs forever and they slowly fill the disk.",
+      "docs": "https://github.com/OneUptime/oneuptime/blob/master/Clickhouse/config.d/system-log-ttl.xml"
+    },
+    {
+      "path": "/etc/clickhouse-server/users.d/distributed-insert-tuning.xml",
+      "seed": "seed/distributed-insert-tuning.xml",
+      "reason": "Without it ClickHouse forwards telemetry rows one file at a time and falls behind under load.",
+      "docs": "https://github.com/OneUptime/oneuptime/blob/master/Clickhouse/users.d/distributed-insert-tuning.xml"
+    }
+  ],
   "publisher": "oneuptime"
 }

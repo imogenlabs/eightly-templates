@@ -1,17 +1,279 @@
-version: "3"
+---
+# OneUptime as its own docker-compose.yml ships it (EOS-2647): Postgres, Valkey,
+# ClickHouse, the app, the nginx ingress that is its front door, and one probe.
+# The template used to run only oneuptime/app:${APP_TAG} with no tag and none of
+# the services the app cannot start without. Upstream's second probe and the
+# runner (code fixes and runbooks, off in the default config) are left out.
 services:
-  oneuptime:
-    image: oneuptime/app:${APP_TAG}
-    container_name: oneuptime
+  oneuptime-postgres:
+    hostname: oneuptime-postgres
+    container_name: oneuptime-postgres
+    image: postgres:15
     restart: unless-stopped
-    ports:
-      - 5400:5432
     environment:
-      - PUID=${PUID:-1000}
-      - PGID=${PGID:-1000}
-      - TZ=${TZ}
+      - TZ=${TZ:-UTC}
+      - POSTGRES_USER=postgres
+      # No shared default credential (EOS-1137): the owner sets it at install.
+      - POSTGRES_PASSWORD=${ONEUPTIME_DB_PASSWORD}
+      - POSTGRES_DB=oneuptimedb
     volumes:
-      - ${APPFOLDER}/oneuptime:/config
+      - ${APPFOLDER}/oneuptime/postgres:/var/lib/postgresql/data
+    networks:
+      - proxy
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 15s
+  oneuptime-valkey:
+    hostname: oneuptime-valkey
+    container_name: oneuptime-valkey
+    image: valkey/valkey:9.1-alpine
+    restart: unless-stopped
+    command: ["valkey-server", "--requirepass", "${ONEUPTIME_DB_PASSWORD}", "--save", "", "--appendonly", "no"]
+    networks:
+      proxy:
+        aliases:
+          - redis
+    healthcheck:
+      test: ["CMD-SHELL", "valkey-cli -a \"$$VALKEY_PASSWORD\" ping | grep -q PONG"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 10s
+    environment:
+      - VALKEY_PASSWORD=${ONEUPTIME_DB_PASSWORD}
+  oneuptime-clickhouse:
+    hostname: oneuptime-clickhouse
+    container_name: oneuptime-clickhouse
+    image: clickhouse/clickhouse-server:26.7
+    restart: unless-stopped
+    environment:
+      - TZ=${TZ:-UTC}
+      - CLICKHOUSE_USER=default
+      - CLICKHOUSE_PASSWORD=${ONEUPTIME_DB_PASSWORD}
+      - CLICKHOUSE_DB=oneuptime
+      - CLICKHOUSE_DEFAULT_ACCESS_MANAGEMENT=1
+    volumes:
+      - ${APPFOLDER}/oneuptime/clickhouse:/var/lib/clickhouse
+      # The three drop-ins upstream mounts over the image's own config.d/users.d.
+      # cluster.xml is the one the app cannot start without: it issues
+      # ON CLUSTER 'oneuptime' and creates Distributed tables over that cluster.
+      - ${APPFOLDER}/oneuptime/config/cluster.xml:/etc/clickhouse-server/config.d/cluster.xml
+      - ${APPFOLDER}/oneuptime/config/system-log-ttl.xml:/etc/clickhouse-server/config.d/system-log-ttl.xml
+      - ${APPFOLDER}/oneuptime/config/distributed-insert-tuning.xml:/etc/clickhouse-server/users.d/distributed-insert-tuning.xml
+    networks:
+      - proxy
+    healthcheck:
+      test: ["CMD-SHELL", "clickhouse-client --query 'SELECT 1'"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 15s
+  oneuptime:
+    hostname: oneuptime
+    container_name: oneuptime
+    image: oneuptime/app:${APP_TAG:-14.0.38}
+    restart: unless-stopped
+    depends_on:
+      oneuptime-postgres:
+        condition: service_healthy
+      oneuptime-valkey:
+        condition: service_healthy
+      oneuptime-clickhouse:
+        condition: service_healthy
+    environment:
+      - TZ=${TZ:-UTC}
+      - "HOST=oneuptime.${DOMAIN}"
+      - PROVISION_SSL=false
+      - HTTP_PROTOCOL=https
+      - "STATUS_PAGE_CNAME_RECORD=oneuptime.${DOMAIN}"
+      - "DASHBOARD_CNAME_RECORD=oneuptime.${DOMAIN}"
+      - LOG_LEVEL=ERROR
+      - NODE_ENV=production
+      - BILLING_ENABLED=false
+      - IS_ENTERPRISE_EDITION=false
+      - "SUBSCRIPTION_PLAN_BASIC=Basic,priceMonthlyId,priceYearlyId,0,0,1,0"
+      - "SUBSCRIPTION_PLAN_GROWTH=Growth,priceMonthlyId,priceYearlyId,0,0,2,14"
+      - "SUBSCRIPTION_PLAN_SCALE=Scale,priceMonthlyId,priceYearlyId,0,0,3,0"
+      - "SUBSCRIPTION_PLAN_ENTERPRISE=Enterprise,priceMonthlyId,priceYearlyId,-1,-1,4,14"
+      - GOOGLE_TAG_MANAGER_ENABLED=false
+      - CAPTCHA_ENABLED=false
+      - "VAPID_SUBJECT=mailto:support@oneuptime.com"
+      - ALLOWED_ACTIVE_MONITOR_COUNT_IN_FREE_PLAN=10
+      - ALLOW_PRIVATE_NETWORK_WEBHOOKS=false
+      - DATA_SOURCE_BLOCK_PRIVATE_ADDRESSES=false
+      - SERVER_APP_HOSTNAME=oneuptime
+      - SERVER_HOME_HOSTNAME=oneuptime
+      - APP_PORT=3002
+      - HOME_PORT=1444
+      - ONEUPTIME_SECRET=${ONEUPTIME_SECRET}
+      - "PUSH_NOTIFICATION_RELAY_URL=https://oneuptime.com/api/notification/push-relay/send"
+      - DATABASE_PORT=5432
+      - DATABASE_USERNAME=postgres
+      - DATABASE_PASSWORD=${ONEUPTIME_DB_PASSWORD}
+      - DATABASE_NAME=oneuptimedb
+      - DATABASE_HOST=oneuptime-postgres
+      - DATABASE_SSL_REJECT_UNAUTHORIZED=false
+      - VALKEY_USERNAME=default
+      - VALKEY_PASSWORD=${ONEUPTIME_DB_PASSWORD}
+      - VALKEY_HOST=oneuptime-valkey
+      - VALKEY_PORT=6379
+      - VALKEY_DB=0
+      - VALKEY_TLS_SENTINEL_MODE=false
+      - REDIS_USERNAME=default
+      - REDIS_PASSWORD=${ONEUPTIME_DB_PASSWORD}
+      - REDIS_HOST=oneuptime-valkey
+      - REDIS_PORT=6379
+      - REDIS_DB=0
+      - REDIS_TLS_SENTINEL_MODE=false
+      - ENCRYPTION_SECRET=${ONEUPTIME_ENCRYPTION_SECRET}
+      - CLICKHOUSE_USER=default
+      - CLICKHOUSE_PASSWORD=${ONEUPTIME_DB_PASSWORD}
+      - CLICKHOUSE_DATABASE=oneuptime
+      - CLICKHOUSE_HOST=oneuptime-clickhouse
+      - CLICKHOUSE_PORT=8123
+      - CLICKHOUSE_MAX_OPEN_CONNECTIONS=100
+      - AVERAGE_SPAN_ROW_SIZE_IN_BYTES=1024
+      - AVERAGE_LOG_ROW_SIZE_IN_BYTES=1024
+      - AVERAGE_METRIC_ROW_SIZE_IN_BYTES=1024
+      - AVERAGE_EXCEPTION_ROW_SIZE_IN_BYTES=1024
+      - WORKFLOW_SCRIPT_TIMEOUT_IN_MS=5000
+      - WORKFLOW_TIMEOUT_IN_MS=120000
+      - DISABLE_AUTOMATIC_INCIDENT_CREATION=false
+      - DISABLE_AUTOMATIC_ALERT_CREATION=false
+      - DISABLE_TELEMETRY_INGESTION=false
+      - DISABLE_UPDATE_CHECK=false
+      - DISABLE_ON_CALL_CALENDAR_FEED=false
+      - ON_CALL_CALENDAR_FEED_RATE_LIMIT_WINDOW_SECONDS=60
+      - ON_CALL_CALENDAR_FEED_RATE_LIMIT_PER_TOKEN_PER_WINDOW=60
+      - ON_CALL_CALENDAR_FEED_RATE_LIMIT_PER_IP_PER_WINDOW=3000
+      - DISABLE_MCP_OAUTH=false
+      - DISABLE_MCP_OAUTH_CLIENT_ID_METADATA_DOCUMENTS=false
+      - SOURCE_MAP_MAX_MAPS_PER_RELEASE=1000
+      - SOURCE_MAP_MAX_FILES_PER_REQUEST=50
+      - SOURCE_MAP_MAX_FILE_SIZE_BYTES=52428800
+      - SOURCE_MAP_MAX_BYTES_PER_RESOLVE=536870912
+      - SOURCE_MAP_RETENTION_DAYS=90
+      - TRUSTED_PROXY_HOPS=1
+      - INBOUND_EMAIL_PROVIDER=SendGrid
+      - ENABLE_QUEUE_DASHBOARD=false
+      - PORT=3002
+      - DISABLE_TELEMETRY=true
+      - ENABLE_PROFILING=false
+      - WORKER_CONCURRENCY=100
+      - TELEMETRY_CONCURRENCY=100
+      - SESSION_REPLAY_MAX_BYTES_PER_PROJECT_PER_DAY=1073741824
+      - TELEMETRY_FANIN_MAX_BATCH_ROWS=100000
+      - TELEMETRY_FANIN_MAX_WAIT_MS=5000
+      - TELEMETRY_FANIN_MAX_CONCURRENT_INSERTS=4
+      - TELEMETRY_FANIN_MAX_PENDING_ROWS=200000
+      - TELEMETRY_FANIN_RETRY_MAX_ATTEMPTS=6
+      - TELEMETRY_FANIN_RETRY_BASE_DELAY_MS=250
+      - TELEMETRY_FANIN_RETRY_MAX_DELAY_MS=10000
+      - TELEMETRY_WAIT_FOR_ASYNC_INSERT=false
+      - TELEMETRY_WRITER_REQUEST_TIMEOUT_MS=90000
+      - TELEMETRY_WRITER_MAX_BODY_BYTES=30000000
+      - TELEMETRY_WRITER_MAX_INFLIGHT_REQUESTS=100
+      - REGISTER_PROBE_KEY=${ONEUPTIME_PROBE_KEY}
+      - MQTT_INGEST_ENABLED=true
+      - MQTT_INGEST_PORT=1883
+    networks:
+      - proxy
+  oneuptime-ingress:
+    hostname: oneuptime-ingress
+    container_name: oneuptime-ingress
+    image: oneuptime/nginx:${APP_TAG:-14.0.38}
+    restart: unless-stopped
+    depends_on:
+      oneuptime-postgres:
+        condition: service_healthy
+      oneuptime-valkey:
+        condition: service_healthy
+      oneuptime-clickhouse:
+        condition: service_healthy
+    environment:
+      - TZ=${TZ:-UTC}
+      - "HOST=oneuptime.${DOMAIN}"
+      - PROVISION_SSL=false
+      - HTTP_PROTOCOL=https
+      - "STATUS_PAGE_CNAME_RECORD=oneuptime.${DOMAIN}"
+      - "DASHBOARD_CNAME_RECORD=oneuptime.${DOMAIN}"
+      - LOG_LEVEL=ERROR
+      - NODE_ENV=production
+      - BILLING_ENABLED=false
+      - IS_ENTERPRISE_EDITION=false
+      - "SUBSCRIPTION_PLAN_BASIC=Basic,priceMonthlyId,priceYearlyId,0,0,1,0"
+      - "SUBSCRIPTION_PLAN_GROWTH=Growth,priceMonthlyId,priceYearlyId,0,0,2,14"
+      - "SUBSCRIPTION_PLAN_SCALE=Scale,priceMonthlyId,priceYearlyId,0,0,3,0"
+      - "SUBSCRIPTION_PLAN_ENTERPRISE=Enterprise,priceMonthlyId,priceYearlyId,-1,-1,4,14"
+      - GOOGLE_TAG_MANAGER_ENABLED=false
+      - CAPTCHA_ENABLED=false
+      - "VAPID_SUBJECT=mailto:support@oneuptime.com"
+      - ALLOWED_ACTIVE_MONITOR_COUNT_IN_FREE_PLAN=10
+      - ALLOW_PRIVATE_NETWORK_WEBHOOKS=false
+      - DATA_SOURCE_BLOCK_PRIVATE_ADDRESSES=false
+      - SERVER_APP_HOSTNAME=oneuptime
+      - SERVER_HOME_HOSTNAME=oneuptime
+      - APP_PORT=3002
+      - HOME_PORT=1444
+      - ONEUPTIME_SECRET=${ONEUPTIME_SECRET}
+      - "PUSH_NOTIFICATION_RELAY_URL=https://oneuptime.com/api/notification/push-relay/send"
+      - DATABASE_PORT=5432
+      - DATABASE_USERNAME=postgres
+      - DATABASE_PASSWORD=${ONEUPTIME_DB_PASSWORD}
+      - DATABASE_NAME=oneuptimedb
+      - DATABASE_HOST=oneuptime-postgres
+      - DATABASE_SSL_REJECT_UNAUTHORIZED=false
+      - VALKEY_USERNAME=default
+      - VALKEY_PASSWORD=${ONEUPTIME_DB_PASSWORD}
+      - VALKEY_HOST=oneuptime-valkey
+      - VALKEY_PORT=6379
+      - VALKEY_DB=0
+      - VALKEY_TLS_SENTINEL_MODE=false
+      - REDIS_USERNAME=default
+      - REDIS_PASSWORD=${ONEUPTIME_DB_PASSWORD}
+      - REDIS_HOST=oneuptime-valkey
+      - REDIS_PORT=6379
+      - REDIS_DB=0
+      - REDIS_TLS_SENTINEL_MODE=false
+      - ENCRYPTION_SECRET=${ONEUPTIME_ENCRYPTION_SECRET}
+      - CLICKHOUSE_USER=default
+      - CLICKHOUSE_PASSWORD=${ONEUPTIME_DB_PASSWORD}
+      - CLICKHOUSE_DATABASE=oneuptime
+      - CLICKHOUSE_HOST=oneuptime-clickhouse
+      - CLICKHOUSE_PORT=8123
+      - CLICKHOUSE_MAX_OPEN_CONNECTIONS=100
+      - AVERAGE_SPAN_ROW_SIZE_IN_BYTES=1024
+      - AVERAGE_LOG_ROW_SIZE_IN_BYTES=1024
+      - AVERAGE_METRIC_ROW_SIZE_IN_BYTES=1024
+      - AVERAGE_EXCEPTION_ROW_SIZE_IN_BYTES=1024
+      - WORKFLOW_SCRIPT_TIMEOUT_IN_MS=5000
+      - WORKFLOW_TIMEOUT_IN_MS=120000
+      - DISABLE_AUTOMATIC_INCIDENT_CREATION=false
+      - DISABLE_AUTOMATIC_ALERT_CREATION=false
+      - DISABLE_TELEMETRY_INGESTION=false
+      - DISABLE_UPDATE_CHECK=false
+      - DISABLE_ON_CALL_CALENDAR_FEED=false
+      - ON_CALL_CALENDAR_FEED_RATE_LIMIT_WINDOW_SECONDS=60
+      - ON_CALL_CALENDAR_FEED_RATE_LIMIT_PER_TOKEN_PER_WINDOW=60
+      - ON_CALL_CALENDAR_FEED_RATE_LIMIT_PER_IP_PER_WINDOW=3000
+      - DISABLE_MCP_OAUTH=false
+      - DISABLE_MCP_OAUTH_CLIENT_ID_METADATA_DOCUMENTS=false
+      - SOURCE_MAP_MAX_MAPS_PER_RELEASE=1000
+      - SOURCE_MAP_MAX_FILES_PER_REQUEST=50
+      - SOURCE_MAP_MAX_FILE_SIZE_BYTES=52428800
+      - SOURCE_MAP_MAX_BYTES_PER_RESOLVE=536870912
+      - SOURCE_MAP_RETENTION_DAYS=90
+      - TRUSTED_PROXY_HOPS=1
+      - INBOUND_EMAIL_PROVIDER=SendGrid
+      - ENABLE_QUEUE_DASHBOARD=false
+      - ONEUPTIME_HTTP_PORT=7849
+      - NGINX_INGEST_ACCESS_LOG=on
+      - DISABLE_TELEMETRY=true
+    ports:
+      - 7849:7849
     networks:
       - proxy
     labels:
@@ -23,7 +285,44 @@ services:
       - "traefik.http.routers.oneuptime-rtr.tls.certresolver=cloudflare"
       - "traefik.http.routers.oneuptime-rtr.middlewares=chain-authelia@file"
       - "traefik.http.routers.oneuptime-rtr.service=oneuptime-svc"
-      - "traefik.http.services.oneuptime-svc.loadbalancer.server.port=3002"
+      - "traefik.http.services.oneuptime-svc.loadbalancer.server.port=7849"
+  oneuptime-probe:
+    hostname: oneuptime-probe
+    container_name: oneuptime-probe
+    image: oneuptime/probe:${APP_TAG:-14.0.38}
+    restart: unless-stopped
+    depends_on:
+      - oneuptime-ingress
+    # Upstream runs the probe on the host network with a reduced capability set.
+    # Here it joins the proxy network and reaches the dashboard through the
+    # ingress; Docker's default capabilities already include the ones upstream adds.
+    shm_size: 512m
+    security_opt:
+      - no-new-privileges:true
+    environment:
+      - TZ=${TZ:-UTC}
+      - "ONEUPTIME_URL=http://oneuptime-ingress:7849"
+      - REGISTER_PROBE_KEY=${ONEUPTIME_PROBE_KEY}
+      - PROBE_NAME=Probe-1
+      - "PROBE_DESCRIPTION=Global probe to monitor oneuptime resources"
+      - PROBE_MONITORING_WORKERS=5
+      - PROBE_KEY=${ONEUPTIME_PROBE_KEY}
+      - PROBE_SYNTHETIC_MONITOR_SCRIPT_TIMEOUT_IN_MS=60000
+      - PROBE_SYNTHETIC_MONITOR_MAX_CONCURRENCY=4
+      - PROBE_SYNTHETIC_MONITOR_MAX_PROCESS_TREE_RSS_BYTES=1610612736
+      - PROBE_SYNTHETIC_MONITOR_MAX_DISK_BYTES=268435456
+      - PROBE_SYNTHETIC_MONITOR_CHROMIUM_SANDBOX_ENABLED=true
+      - PROBE_CUSTOM_CODE_MONITOR_SCRIPT_TIMEOUT_IN_MS=60000
+      - PROBE_ALLOW_PRIVATE_NETWORK_MONITORS=false
+      - BILLING_ENABLED=false
+      - PROBE_MONITOR_FETCH_LIMIT=10
+      - PORT=3874
+      - NODE_ENV=production
+      - LOG_LEVEL=ERROR
+      - DISABLE_TELEMETRY=true
+      - ENABLE_PROFILING=false
+    networks:
+      - proxy
 networks:
   proxy:
     driver: bridge
