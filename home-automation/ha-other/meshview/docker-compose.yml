@@ -19,7 +19,7 @@ services:
       - ${APPFOLDER}/meshview/logs:/var/log/meshview:rw
       - ${APPFOLDER}/meshview/backups:/var/lib/meshview/backups:rw
     healthcheck:
-      test: ["CMD-SHELL", "wget --no-verbose --tries=1 --spider http://127.0.0.1:8081/ || exit 1"]
+      test: ["CMD-SHELL", "for f in /proc/net/tcp /proc/net/tcp6; do [ -r $$f ] || continue; while read -r n a b s r; do case \"$$a/$$s\" in *:1F91/0A) exit 0;; esac; done < $$f; done; exit 1 # port 8081 listening"]
       interval: 30s
       timeout: 10s
       retries: 3

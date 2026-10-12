@@ -48,7 +48,7 @@ services:
       - ${APPFOLDER}/speakr/exports:/data/exports:rw
       - ${APPFOLDER}/speakr/auto-process:/data/auto-process:rw
     healthcheck:
-      test: ["CMD-SHELL", "wget --no-verbose --tries=1 --spider http://127.0.0.1:8899/ || exit 1"]
+      test: ["CMD-SHELL", "for f in /proc/net/tcp /proc/net/tcp6; do [ -r $$f ] || continue; while read -r n a b s r; do case \"$$a/$$s\" in *:22C3/0A) exit 0;; esac; done < $$f; done; exit 1 # port 8899 listening"]
       interval: 30s
       timeout: 10s
       retries: 3

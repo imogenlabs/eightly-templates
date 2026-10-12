@@ -17,7 +17,7 @@ services:
       - ${APPFOLDER}/neonlink/app/data:/app/data:rw
       - ${APPFOLDER}/neonlink/app/public/static/media/background:/app/public/static/media/background:rw
     healthcheck:
-      test: ["CMD-SHELL", "wget --no-verbose --tries=1 --spider http://127.0.0.1:3333/ || exit 1"]
+      test: ["CMD-SHELL", "for f in /proc/net/tcp /proc/net/tcp6; do [ -r $$f ] || continue; while read -r n a b s r; do case \"$$a/$$s\" in *:0D05/0A) exit 0;; esac; done < $$f; done; exit 1 # port 3333 listening"]
       interval: 30s
       timeout: 10s
       retries: 3

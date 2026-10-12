@@ -18,7 +18,7 @@ services:
       - ${APPFOLDER}/picthor-io/root/picthor/cache:/root/picthor/cache:rw
       - ${APPFOLDER}/picthor-io/root/picthor-root-1:/root/picthor-root-1:ro
     healthcheck:
-      test: ["CMD-SHELL", "wget --no-verbose --tries=1 --spider http://127.0.0.1:5000/ || exit 1"]
+      test: ["CMD-SHELL", "curl -fsS -o /dev/null 'http://127.0.0.1:5000/' || exit 1"]
       interval: 30s
       timeout: 10s
       retries: 3

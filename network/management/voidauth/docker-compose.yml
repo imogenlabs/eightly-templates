@@ -29,7 +29,7 @@ services:
     volumes:
       - ${APPFOLDER}/voidauth/config:/app/config:rw
     healthcheck:
-      test: ["CMD-SHELL", "wget --no-verbose --tries=1 --spider http://127.0.0.1:3000/ || exit 1"]
+      test: ["CMD", "node", "-e", "\"fetch('http://127.0.0.1:'+(process.env.APP_PORT||3000)+'/healthcheck').then(r=>process.exit(r.status===200?0:1)).catch(e=>process.exit(1))\""]
       interval: 30s
       timeout: 10s
       retries: 3

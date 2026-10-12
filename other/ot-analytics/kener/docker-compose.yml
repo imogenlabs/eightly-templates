@@ -19,7 +19,7 @@ services:
     networks:
       - proxy
     healthcheck:
-      test: ["CMD", "redis-cli", "ping"]
+      test: ["CMD-SHELL", "sh -c 'curl -sf http://127.0.0.1:$${PORT}$${KENER_BASE_PATH}/healthcheck || exit 1'"]
       interval: 10s
       timeout: 5s
       retries: 5

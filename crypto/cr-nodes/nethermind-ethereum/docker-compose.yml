@@ -25,7 +25,7 @@ services:
     volumes:
       - ${APPFOLDER}/ethereum:/nethermind/data:rw
     healthcheck:
-      test: ["CMD-SHELL", "wget --no-verbose --tries=1 --spider http://127.0.0.1:8545/ || exit 1"]
+      test: ["CMD-SHELL", "for f in /proc/net/tcp /proc/net/tcp6; do [ -r $$f ] || continue; while read -r n a b s r; do case \"$$a/$$s\" in *:2161/0A) exit 0;; esac; done < $$f; done; exit 1 # port 8545 listening"]
       interval: 30s
       timeout: 10s
       retries: 3

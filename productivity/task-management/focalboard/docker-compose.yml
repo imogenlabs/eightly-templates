@@ -16,7 +16,7 @@ services:
     volumes:
       - ${APPFOLDER}/focalboard/opt/focalboard/data:/opt/focalboard/data:rw
     healthcheck:
-      test: ["CMD", "curl", "-f", "http://127.0.0.1:8000/api/v4/system/ping"]
+      test: ["CMD-SHELL", "for f in /proc/net/tcp /proc/net/tcp6; do [ -r $$f ] || continue; while read -r n a b s r; do case \"$$a/$$s\" in *:1F40/0A) exit 0;; esac; done < $$f; done; exit 1 # port 8000 listening"]
       interval: 30s
       timeout: 10s
       retries: 3

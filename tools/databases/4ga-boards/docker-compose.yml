@@ -19,7 +19,7 @@ services:
     networks:
       - proxy
     healthcheck:
-      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-postgres}"]
+      test: ["CMD-SHELL", "wget -q --spider http://127.0.0.1:1337 || exit 1"]
       interval: 10s
       timeout: 5s
       retries: 5

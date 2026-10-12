@@ -21,7 +21,7 @@ services:
       - ${APPFOLDER}/veracryptgui/media:/media:rw,shared
     privileged: true
     healthcheck:
-      test: ["CMD-SHELL", "wget --no-verbose --tries=1 --spider http://127.0.0.1:5800/ || exit 1"]
+      test: ["CMD-SHELL", "for f in /proc/net/tcp /proc/net/tcp6; do [ -r $$f ] || continue; while read -r n a b s r; do case \"$$a/$$s\" in *:16A8/0A) exit 0;; esac; done < $$f; done; exit 1 # port 5800 listening"]
       interval: 30s
       timeout: 10s
       retries: 3

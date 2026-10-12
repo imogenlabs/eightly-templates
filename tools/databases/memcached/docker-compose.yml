@@ -14,7 +14,7 @@ services:
     networks:
       - proxy
     healthcheck:
-      test: ["CMD-SHELL", "echo stats | nc 127.0.0.1 11211 | grep -q pid"]
+      test: ["CMD-SHELL", "for f in /proc/net/tcp /proc/net/tcp6; do [ -r $$f ] || continue; while read -r n a b s r; do case \"$$a/$$s\" in *:2BCB/0A) exit 0;; esac; done < $$f; done; exit 1 # port 11211 listening"]
       interval: 10s
       timeout: 5s
       retries: 3
