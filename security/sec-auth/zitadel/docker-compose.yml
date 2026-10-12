@@ -26,12 +26,9 @@ services:
       - 8080:8080/tcp
     networks:
       - proxy
+    # EOS-2715: no health check on purpose; the image has no shell and no health check of its own, so nothing can be run inside it to check the app.
     healthcheck:
-      test: ["CMD", "curl", "-f", "http://127.0.0.1:8080/debug/healthz"]
-      interval: 30s
-      timeout: 10s
-      retries: 3
-      start_period: 30s
+      disable: true
     labels:
       - "traefik.enable=true"
       - "traefik.docker.network=proxy"

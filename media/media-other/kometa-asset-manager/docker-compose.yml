@@ -17,7 +17,7 @@ services:
       - ${APPFOLDER}/kometa/assets:/assets:rw
       - ${APPFOLDER}/kam:/config:rw
     healthcheck:
-      test: ["CMD-SHELL", "pgrep -f python || exit 1"]
+      test: ["CMD-SHELL", "for f in /proc/net/tcp /proc/net/tcp6; do [ -r $$f ] || continue; while read -r n a b s r; do case \"$$a/$$s\" in *:1F40/0A) exit 0;; esac; done < $$f; done; exit 1 # port 8000 listening"]
       interval: 60s
       timeout: 10s
       retries: 3

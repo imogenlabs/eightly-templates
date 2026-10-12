@@ -31,7 +31,7 @@ services:
     volumes:
       - ${APPFOLDER}/immich_kiosk/config.yaml:/config.yaml:rw
     healthcheck:
-      test: ["CMD", "mongosh", "--eval", "db.adminCommand('ping')"]
+      test: ["CMD-SHELL", "for f in /proc/net/tcp /proc/net/tcp6; do [ -r $$f ] || continue; while read -r n a b s r; do case \"$$a/$$s\" in *:0BB8/0A) exit 0;; esac; done < $$f; done; exit 1 # port 3000 listening"]
       interval: 10s
       timeout: 5s
       retries: 5

@@ -16,7 +16,7 @@ services:
     networks:
       - proxy
     healthcheck:
-      test: ["CMD", "traefik", "healthcheck", "--ping"]
+      test: ["CMD-SHELL", "for f in /proc/net/tcp /proc/net/tcp6; do [ -r $$f ] || continue; while read -r n a b s r; do case \"$$a/$$s\" in *:1388/0A) exit 0;; esac; done < $$f; done; exit 1 # port 5000 listening"]
       interval: 30s
       timeout: 10s
       retries: 3

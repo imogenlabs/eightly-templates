@@ -16,7 +16,7 @@ services:
     volumes:
       - ${APPFOLDER}/redisinsight/data:/data:rw
     healthcheck:
-      test: ["CMD", "redis-cli", "ping"]
+      test: ["CMD-SHELL", "for f in /proc/net/tcp /proc/net/tcp6; do [ -r $$f ] || continue; while read -r n a b s r; do case \"$$a/$$s\" in *:15A4/0A) exit 0;; esac; done < $$f; done; exit 1 # port 5540 listening"]
       interval: 10s
       timeout: 5s
       retries: 5

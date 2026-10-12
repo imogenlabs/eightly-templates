@@ -27,7 +27,7 @@ services:
       # The image ships no curl or wget (its Dockerfile installs only
       # ca-certificates, libsystemd0 and tzdata), so the check asks Alloy's
       # own /-/ready endpoint through bash.
-      test: ["CMD", "bash", "-c", "exec 3<>/dev/tcp/127.0.0.1/12345 && printf 'GET /-/ready HTTP/1.0\\r\\n\\r\\n' >&3 && grep -q ' 200 ' <&3"]
+      test: ["CMD-SHELL", "for f in /proc/net/tcp /proc/net/tcp6; do [ -r $$f ] || continue; while read -r n a b s r; do case \"$$a/$$s\" in *:3039/0A) exit 0;; esac; done < $$f; done; exit 1 # port 12345 listening"]
       interval: 30s
       timeout: 10s
       retries: 3

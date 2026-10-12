@@ -15,12 +15,9 @@ services:
       - 3000:3000/tcp
     networks:
       - proxy
+    # EOS-2715: no health check on purpose; the image has no shell and no health check of its own, so nothing can be run inside it to check the app.
     healthcheck:
-      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-postgres}"]
-      interval: 10s
-      timeout: 5s
-      retries: 5
-      start_period: 30s
+      disable: true
     labels:
       - "traefik.enable=true"
       - "traefik.docker.network=proxy"

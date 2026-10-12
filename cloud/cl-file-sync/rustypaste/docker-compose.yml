@@ -14,12 +14,9 @@ services:
       - ${APPFOLDER}/rustypaste:/config
     networks:
       - proxy
+    # EOS-2715: no health check on purpose; the image has no shell and no health check of its own, so nothing can be run inside it to check the app.
     healthcheck:
-      test: ["CMD-SHELL", "wget --no-verbose --tries=1 --spider http://127.0.0.1:8000/ || exit 1"]
-      interval: 30s
-      timeout: 10s
-      retries: 3
-      start_period: 30s
+      disable: true
     labels:
       - "traefik.enable=true"
       - "traefik.docker.network=proxy"

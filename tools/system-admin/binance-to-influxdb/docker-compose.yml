@@ -13,12 +13,9 @@ services:
       - proxy
     volumes:
       - ${APPFOLDER}/binance-ingester:/config:rw
+    # EOS-2715: no health check on purpose; the check ran a tool this image does not contain, and the template publishes no web port and names no process that a shell check could look for.
     healthcheck:
-      test: ["CMD", "influx", "ping"]
-      interval: 10s
-      timeout: 5s
-      retries: 5
-      start_period: 30s
+      disable: true
 networks:
   proxy:
     driver: bridge

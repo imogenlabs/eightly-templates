@@ -14,7 +14,7 @@ services:
     networks:
       - proxy
     healthcheck:
-      test: ["CMD", "cscli", "lapi", "status"]
+      test: ["CMD-SHELL", "for f in /proc/net/tcp /proc/net/tcp6; do [ -r $$f ] || continue; while read -r n a b s r; do case \"$$a/$$s\" in *:A1C4/0A) exit 0;; esac; done < $$f; done; exit 1 # port 41412 listening"]
       interval: 30s
       timeout: 10s
       retries: 3

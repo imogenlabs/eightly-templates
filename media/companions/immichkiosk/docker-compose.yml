@@ -78,12 +78,9 @@ services:
       - proxy
     volumes:
       - ${APPFOLDER}/immich_kiosk/config.yaml:/config.yaml:rw
+    # EOS-2715: no health check on purpose; the image has no shell and no health check of its own, so nothing can be run inside it to check the app.
     healthcheck:
-      test: ["CMD", "mongosh", "--eval", "db.adminCommand('ping')"]
-      interval: 10s
-      timeout: 5s
-      retries: 5
-      start_period: 30s
+      disable: true
     labels:
       - "traefik.enable=true"
       - "traefik.docker.network=proxy"
