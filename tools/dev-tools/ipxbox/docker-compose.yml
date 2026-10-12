@@ -19,16 +19,6 @@ services:
       timeout: 10s
       retries: 3
       start_period: 30s
-    labels:
-      - "traefik.enable=true"
-      - "traefik.docker.network=proxy"
-      - "traefik.http.routers.ipxbox-rtr.entrypoints=https"
-      - "traefik.http.routers.ipxbox-rtr.rule=Host(`ipxbox.${DOMAIN}`)"
-      - "traefik.http.routers.ipxbox-rtr.tls=true"
-      - "traefik.http.routers.ipxbox-rtr.tls.certresolver=cloudflare"
-      - "traefik.http.routers.ipxbox-rtr.middlewares=chain-authelia@file"
-      - "traefik.http.routers.ipxbox-rtr.service=ipxbox-svc"
-      - "traefik.http.services.ipxbox-svc.loadbalancer.server.port=10000"
 networks:
   proxy:
     driver: bridge

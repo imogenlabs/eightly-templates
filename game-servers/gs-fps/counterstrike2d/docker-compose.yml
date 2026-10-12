@@ -21,16 +21,6 @@ services:
       timeout: 10s
       retries: 3
       start_period: 30s
-    labels:
-      - "traefik.enable=true"
-      - "traefik.docker.network=proxy"
-      - "traefik.http.routers.counterstrike2d-rtr.entrypoints=https"
-      - "traefik.http.routers.counterstrike2d-rtr.rule=Host(`counterstrike2d.${DOMAIN}`)"
-      - "traefik.http.routers.counterstrike2d-rtr.tls=true"
-      - "traefik.http.routers.counterstrike2d-rtr.tls.certresolver=cloudflare"
-      - "traefik.http.routers.counterstrike2d-rtr.middlewares=chain-authelia@file"
-      - "traefik.http.routers.counterstrike2d-rtr.service=counterstrike2d-svc"
-      - "traefik.http.services.counterstrike2d-svc.loadbalancer.server.port=36963"
 networks:
   proxy:
     driver: bridge

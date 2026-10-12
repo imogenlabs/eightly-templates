@@ -22,16 +22,6 @@ services:
       timeout: 10s
       retries: 3
       start_period: 30s
-    labels:
-      - "traefik.enable=true"
-      - "traefik.docker.network=proxy"
-      - "traefik.http.routers.eas3-mqtt-gateway-rtr.entrypoints=https"
-      - "traefik.http.routers.eas3-mqtt-gateway-rtr.rule=Host(`eas3-mqtt-gateway.${DOMAIN}`)"
-      - "traefik.http.routers.eas3-mqtt-gateway-rtr.tls=true"
-      - "traefik.http.routers.eas3-mqtt-gateway-rtr.tls.certresolver=cloudflare"
-      - "traefik.http.routers.eas3-mqtt-gateway-rtr.middlewares=chain-authelia@file"
-      - "traefik.http.routers.eas3-mqtt-gateway-rtr.service=eas3-mqtt-gateway-svc"
-      - "traefik.http.services.eas3-mqtt-gateway-svc.loadbalancer.server.port=45454"
 networks:
   proxy:
     driver: bridge

@@ -25,16 +25,6 @@ services:
       timeout: 10s
       retries: 3
       start_period: 30s
-    labels:
-      - "traefik.enable=true"
-      - "traefik.docker.network=proxy"
-      - "traefik.http.routers.dontstarvetogether-rtr.entrypoints=https"
-      - "traefik.http.routers.dontstarvetogether-rtr.rule=Host(`dontstarvetogether.${DOMAIN}`)"
-      - "traefik.http.routers.dontstarvetogether-rtr.tls=true"
-      - "traefik.http.routers.dontstarvetogether-rtr.tls.certresolver=cloudflare"
-      - "traefik.http.routers.dontstarvetogether-rtr.middlewares=chain-authelia@file"
-      - "traefik.http.routers.dontstarvetogether-rtr.service=dontstarvetogether-svc"
-      - "traefik.http.services.dontstarvetogether-svc.loadbalancer.server.port=10890"
 networks:
   proxy:
     driver: bridge

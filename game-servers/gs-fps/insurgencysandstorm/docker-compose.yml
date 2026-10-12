@@ -23,16 +23,6 @@ services:
       timeout: 10s
       retries: 3
       start_period: 30s
-    labels:
-      - "traefik.enable=true"
-      - "traefik.docker.network=proxy"
-      - "traefik.http.routers.insurgencysandstorm-rtr.entrypoints=https"
-      - "traefik.http.routers.insurgencysandstorm-rtr.rule=Host(`insurgencysandstorm.${DOMAIN}`)"
-      - "traefik.http.routers.insurgencysandstorm-rtr.tls=true"
-      - "traefik.http.routers.insurgencysandstorm-rtr.tls.certresolver=cloudflare"
-      - "traefik.http.routers.insurgencysandstorm-rtr.middlewares=chain-authelia@file"
-      - "traefik.http.routers.insurgencysandstorm-rtr.service=insurgencysandstorm-svc"
-      - "traefik.http.services.insurgencysandstorm-svc.loadbalancer.server.port=27102"
 networks:
   proxy:
     driver: bridge

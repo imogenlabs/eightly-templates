@@ -26,16 +26,6 @@ services:
       timeout: 10s
       retries: 3
       start_period: 30s
-    labels:
-      - "traefik.enable=true"
-      - "traefik.docker.network=proxy"
-      - "traefik.http.routers.arksurvivalevolved-rtr.entrypoints=https"
-      - "traefik.http.routers.arksurvivalevolved-rtr.rule=Host(`arksurvivalevolved.${DOMAIN}`)"
-      - "traefik.http.routers.arksurvivalevolved-rtr.tls=true"
-      - "traefik.http.routers.arksurvivalevolved-rtr.tls.certresolver=cloudflare"
-      - "traefik.http.routers.arksurvivalevolved-rtr.middlewares=chain-authelia@file"
-      - "traefik.http.routers.arksurvivalevolved-rtr.service=arksurvivalevolved-svc"
-      - "traefik.http.services.arksurvivalevolved-svc.loadbalancer.server.port=7777"
 networks:
   proxy:
     driver: bridge

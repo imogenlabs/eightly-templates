@@ -23,16 +23,6 @@ services:
       timeout: 10s
       retries: 3
       start_period: 30s
-    labels:
-      - "traefik.enable=true"
-      - "traefik.docker.network=proxy"
-      - "traefik.http.routers.vein-rtr.entrypoints=https"
-      - "traefik.http.routers.vein-rtr.rule=Host(`vein.${DOMAIN}`)"
-      - "traefik.http.routers.vein-rtr.tls=true"
-      - "traefik.http.routers.vein-rtr.tls.certresolver=cloudflare"
-      - "traefik.http.routers.vein-rtr.middlewares=chain-authelia@file"
-      - "traefik.http.routers.vein-rtr.service=vein-svc"
-      - "traefik.http.services.vein-svc.loadbalancer.server.port=7777"
 networks:
   proxy:
     driver: bridge

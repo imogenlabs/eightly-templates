@@ -23,16 +23,6 @@ services:
       timeout: 10s
       retries: 3
       start_period: 30s
-    labels:
-      - "traefik.enable=true"
-      - "traefik.docker.network=proxy"
-      - "traefik.http.routers.postscriptum-rtr.entrypoints=https"
-      - "traefik.http.routers.postscriptum-rtr.rule=Host(`postscriptum.${DOMAIN}`)"
-      - "traefik.http.routers.postscriptum-rtr.tls=true"
-      - "traefik.http.routers.postscriptum-rtr.tls.certresolver=cloudflare"
-      - "traefik.http.routers.postscriptum-rtr.middlewares=chain-authelia@file"
-      - "traefik.http.routers.postscriptum-rtr.service=postscriptum-svc"
-      - "traefik.http.services.postscriptum-svc.loadbalancer.server.port=10027"
 networks:
   proxy:
     driver: bridge
