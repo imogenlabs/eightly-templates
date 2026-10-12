@@ -122,3 +122,7 @@ into `author`.
 ---
 
 Built by [Imogen Labs AI](https://imogenlabs.ai) · © 2026
+
+## Releases in Jira
+
+Whoever cuts a release records it in Jira with `keen release sync --repo-path . --project TMPL --tag <tag> --head origin/main` (EOS-2718).
