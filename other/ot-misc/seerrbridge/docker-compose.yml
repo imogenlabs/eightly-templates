@@ -50,6 +50,18 @@ services:
       - ${APPFOLDER}/seerrbridge/logs:/app/logs
       # Settings saved from the dashboard (its .env) live here.
       - ${APPFOLDER}/seerrbridge/data:/app/data
+    healthcheck:
+      # The image's own check asks the backend on 8777, which opens only after
+      # the owner finishes setup in the dashboard, so every fresh install read
+      # unhealthy (EOS-2647). The dashboard answers /api/health from its first
+      # start (server/api/health.get.ts). Until /api/setup-status says setup
+      # is done that is the whole check; after it, the backend must answer
+      # too, as the image's own check asks. Timings are the image's own.
+      test: ["CMD-SHELL", "curl -fsS http://127.0.0.1:3777/api/health >/dev/null || exit 1; curl -fsS http://127.0.0.1:3777/api/setup-status | grep -Eq '\"needsSetup\": ?true' && exit 0; curl -fsS http://127.0.0.1:8777/status >/dev/null || exit 1"]
+      interval: 30s
+      timeout: 10s
+      start_period: 120s
+      retries: 3
     networks:
       - proxy
     labels:
