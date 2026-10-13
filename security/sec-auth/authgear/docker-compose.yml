@@ -120,10 +120,47 @@ services:
       - SEARCH_DATABASE_SCHEMA=public
     networks:
       - proxy
+  authgear-check-db:
+    container_name: authgear-check-db
+    image: huntress/postgres-partman:16
+    restart: "no"
+    depends_on:
+      authgear-migrate-portal:
+        condition: service_completed_successfully
+    # The setup jobs below each leave a marker in ${APPFOLDER}/authgear/setup and
+    # skip themselves next time. Those markers outlive the database: a reinstall
+    # onto a new database folder found them, skipped every step, and left a
+    # database with no project config and no administrator (os-dev, 13 Oct).
+    # So the database decides: when it holds no project config for "accounts",
+    # the markers are cleared and setup runs again.
+    entrypoint: ["/bin/sh", "-c"]
+    command:
+      - |
+        set -e
+        # On its own line, so a failed query stops the job rather than reading
+        # as "already set up".
+        found=$$(psql "$$DATABASE_URL" -tAc "SELECT count(*) FROM _portal_config_source WHERE app_id = 'accounts'")
+        case "$$found" in
+          0)
+            echo "This database has no project config yet; setup will run."
+            rm -f /work/.initialised /work/.configured /work/.admin-created /work/.collaborator /work/admin-user-id
+            ;;
+          1) echo "This database already holds the project config." ;;
+          *) echo "Could not tell whether this database holds the project config: '$$found'"; exit 1 ;;
+        esac
+    environment:
+      - DATABASE_URL=postgres://authgear:${AUTHGEAR_PASSWORD}@authgear-db:5432/authgear?sslmode=disable
+    volumes:
+      - ${APPFOLDER}/authgear/setup:/work
+    networks:
+      - proxy
   authgear-init:
     container_name: authgear-init
     image: quay.io/theauthgear/authgear-server:2026-06-11.0
     restart: "no"
+    depends_on:
+      authgear-check-db:
+        condition: service_completed_successfully
     entrypoint: ["/bin/sh", "-c"]
     command:
       - |
@@ -136,6 +173,7 @@ services:
         # credentials (secret 'db') is required"). Given the addresses, init
         # writes them in (SecretConfig.Validate requires db and redis).
         authgear init --interactive=false \
+          --overwrite=true \
           --purpose=portal \
           --app-id=accounts \
           --public-origin="https://authgear.${DOMAIN}" \
