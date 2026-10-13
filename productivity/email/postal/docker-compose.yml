@@ -17,6 +17,13 @@
 # in config/application.rb), so the web page opens at postal.<your domain>
 # through the proxy. Create the first admin with `postal make-user` in the
 # postal container's console.
+#
+# Open and click tracking is off out of the box (EOS-2666). Postal tracks
+# through a host per sending domain (click.<their domain>, CNAMEd to
+# DNS_TRACK_DOMAIN below), and that host must reach the web server with no
+# login in front and the header X-Postal-Track-Host: 1 (postalserver/install
+# examples/Caddyfile). Those hosts only exist once a sender adds one, so no
+# fixed router here can match them; metadata.json tells the owner how to add it.
 services:
   postal-db:
     hostname: postal-db

@@ -130,9 +130,13 @@ services:
         set -e
         if [ -f /work/.initialised ]; then echo "Project config already written."; exit 0; fi
         mkdir -p /work/accounts
+        # Not --for-helm-chart: that leaves the database and Redis secrets out
+        # of the project config for a Helm chart to add, and nothing adds them
+        # here, so every server read the config as invalid ("database
+        # credentials (secret 'db') is required"). Given the addresses, init
+        # writes them in (SecretConfig.Validate requires db and redis).
         authgear init --interactive=false \
           --purpose=portal \
-          --for-helm-chart=true \
           --app-id=accounts \
           --public-origin="https://authgear.${DOMAIN}" \
           --portal-origin="https://authgear-portal.${DOMAIN}" \
@@ -140,8 +144,20 @@ services:
           --phone-otp-mode=sms \
           --disable-email-verification=true \
           --search-implementation=postgresql \
+          --database-url="$$DATABASE_URL" \
+          --database-schema=public \
+          --audit-database-url="$$DATABASE_URL" \
+          --audit-database-schema=public \
+          --search-database-url="$$DATABASE_URL" \
+          --search-database-schema=public \
+          --redis-url="$$REDIS_URL" \
+          --analytic-redis-url="$$ANALYTIC_REDIS_URL" \
           -o /work/accounts
         touch /work/.initialised
+    environment:
+      - DATABASE_URL=postgres://authgear:${AUTHGEAR_PASSWORD}@authgear-db:5432/authgear?sslmode=disable
+      - REDIS_URL=redis://:${AUTHGEAR_PASSWORD}@authgear-redis:6379/0
+      - ANALYTIC_REDIS_URL=redis://:${AUTHGEAR_PASSWORD}@authgear-redis:6379/1
     volumes:
       - ${APPFOLDER}/authgear/setup:/work
     networks:

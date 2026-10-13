@@ -10,10 +10,12 @@
 # (docker/redis only adds a redis.conf), and for the migration the server
 # image running the same two commands docker/migration/Dockerfile runs.
 #
-# Not included: upstream's Garage S3 store, which needs its setup script run
-# by hand to mint keys and then copy them into the server's S3_* settings, so
-# file attachments are not available; ClickHouse, which upstream leaves off (CLICKHOUSE_ENABLED=false); and
-# Watchtower. The web page opens on the proxy (Envoy), which routes /api to
+# The server will not start without an S3 store ("bucket is required").
+# Upstream ships Garage, which needs its setup script run by hand to mint keys
+# and copy them into the server's S3_* settings; this template runs MinIO
+# instead, as the Stoat and Authgear templates do, and a one-shot job makes the
+# bucket before the server starts. Not included: ClickHouse, which upstream
+# leaves off (CLICKHOUSE_ENABLED=false), and Watchtower. The web page opens on the proxy (Envoy), which routes /api to
 # the server with the seeded envoy.yaml (metadata.json configFiles).
 services:
   bigcapital-mysql:
@@ -53,6 +55,38 @@ services:
     restart: unless-stopped
     networks:
       - proxy
+  bigcapital-minio:
+    hostname: bigcapital-minio
+    container_name: bigcapital-minio
+    image: pgsty/silo:RELEASE.2026-09-16T00-00-00Z
+    command: server /data
+    restart: unless-stopped
+    environment:
+      - MINIO_ROOT_USER=bigcapital
+      # MinIO refuses a password shorter than 8 characters.
+      - MINIO_ROOT_PASSWORD=${BIGCAPITAL_DB_PASSWORD}
+    volumes:
+      - ${APPFOLDER}/bigcapital/minio:/data
+    networks:
+      - proxy
+  bigcapital-createbucket:
+    container_name: bigcapital-createbucket
+    image: pgsty/mc:RELEASE.2026-09-16T00-00-00Z
+    restart: "no"
+    depends_on:
+      - bigcapital-minio
+    environment:
+      - BIGCAPITAL_DB_PASSWORD=${BIGCAPITAL_DB_PASSWORD}
+    entrypoint:
+      - /bin/sh
+      - -c
+      - |
+        until /usr/bin/mc alias set minio http://bigcapital-minio:9000 bigcapital "$$BIGCAPITAL_DB_PASSWORD" >/dev/null 2>&1 && /usr/bin/mc ready minio; do
+          echo 'Waiting for MinIO...' && sleep 1
+        done
+        /usr/bin/mc mb --ignore-existing minio/bigcapital
+    networks:
+      - proxy
   bigcapital-migration:
     container_name: bigcapital-migration
     image: bigcapitalhq/server:v0.15.43
@@ -79,6 +113,8 @@ services:
     depends_on:
       bigcapital-migration:
         condition: service_completed_successfully
+      bigcapital-createbucket:
+        condition: service_completed_successfully
       bigcapital-redis:
         condition: service_started
     environment:
@@ -103,6 +139,17 @@ services:
       - GOTENBERG_URL=http://bigcapital-gotenberg:3000
       - GOTENBERG_DOCS_URL=http://bigcapital-server:3000/public/
       - EXCHANGE_RATE_SERVICE=open-exchange-rate
+      # Attachments and documents, in the MinIO above. Names from upstream
+      # .env.example; S3-compatible stores need path-style addresses. The same
+      # client signs the View links (GetAttachmentPresignedUrl), so they carry
+      # this inside-the-box address and a browser cannot open them; upstream's
+      # http://garage:3900 is the same. The card says so.
+      - S3_REGION=us-east-1
+      - S3_ACCESS_KEY_ID=bigcapital
+      - S3_SECRET_ACCESS_KEY=${BIGCAPITAL_DB_PASSWORD}
+      - S3_ENDPOINT=http://bigcapital-minio:9000
+      - S3_BUCKET=bigcapital
+      - S3_FORCE_PATH_STYLE=true
       - THROTTLE_GLOBAL_TTL=60000
       - THROTTLE_GLOBAL_LIMIT=300
       - THROTTLE_AUTH_TTL=60000
