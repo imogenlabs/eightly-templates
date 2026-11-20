@@ -1,4 +1,8 @@
-# Eight.ly Templates
+<p align="center">
+  <img src="https://eight.ly/octopus-192.webp" alt="Eight.ly" width="120">
+</p>
+
+<h1 align="center">Eight.ly Templates</h1>
 
 <p align="center">
   <img src="https://img.shields.io/badge/apps-3%2C247-blue?style=flat-square" alt="Apps" />
