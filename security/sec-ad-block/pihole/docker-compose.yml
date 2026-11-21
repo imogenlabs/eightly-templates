@@ -22,11 +22,14 @@ services:
     environment:
       - "PGID=${PGID:-1000}"
       - "PUID=${PUID:-1000}"
-      - "PIHOLE_DNS_=${NS1};${NS2}" #Unbound DNS, Set this to Cloudflare or Google etc if not using Unbound.
-      - "ServerIP=${PORTBLOCK}"
+      # Pi-hole 6 reads only FTLCONF_ names; the v5 ones (WEBPASSWORD,
+      # PIHOLE_DNS_, DNSSEC, ServerIP) are ignored without an error (TMPL-47).
+      - "FTLCONF_dns_upstreams=${NS1};${NS2}" #Unbound DNS, Set this to Cloudflare or Google etc if not using Unbound.
       - "TZ=${TZ}"
-      - "WEBPASSWORD=${PIHOLEWEBPASSWORD}"
-      - "DNSSEC=${PIHOLEDNSSEC}"
+      - "FTLCONF_webserver_api_password=${PIHOLEWEBPASSWORD}"
+      - "FTLCONF_dns_dnssec=${PIHOLEDNSSEC}"
+      # Without this Pi-hole 6 does not read the dnsmasq.d folder mounted below.
+      - "FTLCONF_misc_etc_dnsmasq_d=true"
     restart: ${RESTARTAPP}
     volumes:
       - /etc/localtime:/etc/localtime:ro

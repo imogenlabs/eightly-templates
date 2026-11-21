@@ -3,7 +3,9 @@ services:
   postgresql-alpine:
     hostname: postgresql-alpine
     container_name: postgresql-alpine
-    image: postgres:alpine
+    # Pinned: the bare `alpine` tag follows the newest major version, and 18
+    # onward refuse the /var/lib/postgresql/data mount below (TMPL-47).
+    image: postgres:17-alpine
     restart: unless-stopped
     environment:
       - PGID=${PGID:-1000}
