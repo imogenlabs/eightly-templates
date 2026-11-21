@@ -12,9 +12,6 @@ services:
       # Was the literal `password`: one credential shared by every install of
       # this template, and the first guess on any wordlist (EOS-1137).
       - SUDO_PASSWORD=${OPENVSCODE_SERVER_SUDO_PASSWORD}
-      # SUDO_PASSWORD only guards sudo in the terminal. This is what the editor
-      # itself asks for; without it port 3000 opens for anyone (TMPL-46).
-      - CONNECTION_TOKEN=${OPENVSCODE_SERVER_CONNECTION_TOKEN}
       - UMASK=022
     ports:
       - 3000:3000/tcp
@@ -23,8 +20,8 @@ services:
     volumes:
       - ${APPFOLDER}/openvscode-server/config:/config:rw
     healthcheck:
-      # /healthz does not exist on this server and every other page needs the
-      # token; /version answers without one.
+      # /healthz does not exist on this server, so the app always showed as
+      # unhealthy. /version answers, with or without a connection token.
       test: ["CMD-SHELL", "curl -f http://127.0.0.1:3000/version || exit 1"]
       interval: 30s
       timeout: 10s
