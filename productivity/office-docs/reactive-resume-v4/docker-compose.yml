@@ -5,37 +5,34 @@ services:
     container_name: reactive-resume-v4
     image: amruthpillai/reactive-resume:latest
     restart: unless-stopped
+    # TMPL-48: this template carried version 4 settings while the image moved on
+    # to version 6, pointed at a database, storage and browser that nothing
+    # installed, and gave every install the same signing secrets. These are the
+    # current release's settings, with its own database beside it. Uploads are
+    # kept on disk under /app/data, so no separate storage service is needed.
+    depends_on:
+      reactive-resume-v4-postgres:
+        condition: service_healthy
     environment:
       - PGID=${PGID:-1000}
       - PUID=${PUID:-1000}
       - TZ=${TZ:-UTC}
-      - PUBLIC_URL=http://your.cv.app.address.or.IP
-      - STORAGE_URL=http://your.cv.storage.address.or.IP/default
-      - CHROME_TOKEN=chrome_token
-      - CHROME_URL=ws://chrome:3010
-      - DATABASE_URL=postgresql://postgres:postgres@postgres:5432/postgres
-      - ACCESS_TOKEN_SECRET=access_token_secret
-      - REFRESH_TOKEN_SECRET=refresh_token_secret
-      - MAIL_FROM=your@example.com
-      - SMTP_URL=smtp://username:password@smtp.example.com:587
-      - STORAGE_ENDPOINT=Address.or.IP.of.MinIO
-      - STORAGE_PORT=9768
-      - STORAGE_ACCESS_KEY=MinIO_User
-      - STORAGE_SECRET_KEY=MinIO_Pass
-      - REDIS_URL=redis://default:password@redis:6379
-      - DISABLE_SIGNUPS=false
-      - DISABLE_EMAIL_AUTH=false
-      - STORAGE_USE_SSL=false
-      - STORAGE_BUCKET=default
-      - STORAGE_REGION=us-east-1
-      - NODE_ENV=production
       - PORT=3000
+      # The address people open this app at, for example http://192.168.1.50:3000
+      - APP_URL=${REACTIVE_RESUME_APP_URL}
+      - DATABASE_URL=postgresql://postgres:${REACTIVE_RESUME_DB_PASSWORD}@reactive-resume-v4-postgres:5432/postgres
+      - AUTH_SECRET=${REACTIVE_RESUME_AUTH_SECRET}
+      - ENCRYPTION_SECRET=${REACTIVE_RESUME_ENCRYPTION_SECRET}
+      - FLAG_DISABLE_SIGNUPS=false
+      - FLAG_DISABLE_EMAIL_AUTH=false
     ports:
       - 3000:3000/tcp
     networks:
       - proxy
+    volumes:
+      - ${APPFOLDER}/reactive-resume-v4/data:/app/data:rw
     healthcheck:
-      test: ["CMD-SHELL", "for f in /proc/net/tcp /proc/net/tcp6; do [ -r $$f ] || continue; while read -r n a b s r; do case \"$$a/$$s\" in *:0BB8/0A) exit 0;; esac; done < $$f; done; exit 1 # port 3000 listening"]
+      test: ["CMD", "node", "-e", "fetch('http://127.0.0.1:3000/api/health').then((r) => { if (!r.ok) process.exit(1); }).catch(() => process.exit(1));"]
       interval: 30s
       timeout: 10s
       retries: 3
@@ -50,6 +47,27 @@ services:
       - "traefik.http.routers.reactive-resume-v4-rtr.middlewares=chain-authelia@file"
       - "traefik.http.routers.reactive-resume-v4-rtr.service=reactive-resume-v4-svc"
       - "traefik.http.services.reactive-resume-v4-svc.loadbalancer.server.port=3000"
+  reactive-resume-v4-postgres:
+    hostname: reactive-resume-v4-postgres
+    container_name: reactive-resume-v4-postgres
+    image: postgres:latest
+    restart: unless-stopped
+    environment:
+      - POSTGRES_DB=postgres
+      - POSTGRES_USER=postgres
+      - POSTGRES_PASSWORD=${REACTIVE_RESUME_DB_PASSWORD}
+    networks:
+      - proxy
+    volumes:
+      # PostgreSQL 18 and later keep their data in a version folder under
+      # /var/lib/postgresql; mounting /var/lib/postgresql/data stops them starting.
+      - ${APPFOLDER}/reactive-resume-v4/postgres:/var/lib/postgresql:rw
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres -d postgres"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 10s
 networks:
   proxy:
     driver: bridge
