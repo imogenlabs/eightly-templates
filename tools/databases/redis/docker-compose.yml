@@ -5,16 +5,19 @@ services:
     container_name: redis
     image: redis
     restart: unless-stopped
+    command: ["redis-server", "--requirepass", "${REDIS_PASSWORD}"]
     environment:
       - PGID=${PGID:-1000}
       - PUID=${PUID:-1000}
       - TZ=${TZ:-UTC}
+      # redis-cli reads its password from here, so the health check can log in.
+      - REDISCLI_AUTH=${REDIS_PASSWORD}
     ports:
       - 6379:6379/tcp
     networks:
       - proxy
     healthcheck:
-      test: ["CMD", "redis-cli", "ping"]
+      test: ["CMD-SHELL", "redis-cli ping | grep -q PONG"]
       interval: 10s
       timeout: 5s
       retries: 5
