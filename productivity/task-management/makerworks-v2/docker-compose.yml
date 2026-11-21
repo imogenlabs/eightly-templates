@@ -5,13 +5,20 @@ services:
     container_name: makerworks-v2
     image: ghcr.io/schartrand77/mkw2:latest
     restart: unless-stopped
+    depends_on:
+      makerworks-v2-db:
+        condition: service_healthy
+      makerworks-v2-redis:
+        condition: service_healthy
     environment:
       - PGID=${PGID:-1000}
       - PUID=${PUID:-1000}
       - TZ=${TZ:-UTC}
-      - DATABASE_URL=postgresql://postgres:postgres@postgres:5432/makerworks?schema=public
-      - REDIS_URL=redis://redis:6379
-      - BASE_URL=https://makerworks.example.com
+      - DATABASE_URL=postgresql://postgres:${MAKERWORKS_V2_DB_PASSWORD}@makerworks-v2-db:5432/makerworks?schema=public
+      - REDIS_URL=redis://makerworks-v2-redis:6379
+      - JWT_SECRET=${MAKERWORKS_V2_JWT_SECRET}
+      - ADMIN_PASSWORD=${MAKERWORKS_V2_ADMIN_PASSWORD}
+      - BASE_URL=https://makerworks-v2.${DOMAIN}
       - ADMIN_EMAIL=admin@example.com
       - ADMIN_NAME=Admin
       - STORAGE_DIR=/app/storage
@@ -75,6 +82,62 @@ services:
       - "traefik.http.routers.makerworks-v2-rtr.middlewares=chain-authelia@file"
       - "traefik.http.routers.makerworks-v2-rtr.service=makerworks-v2-svc"
       - "traefik.http.services.makerworks-v2-svc.loadbalancer.server.port=3000"
+  makerworks-v2-worker:
+    hostname: makerworks-v2-worker
+    container_name: makerworks-v2-worker
+    image: ghcr.io/schartrand77/mkw2:latest
+    restart: unless-stopped
+    command: ["npm", "run", "worker:processing"]
+    depends_on:
+      makerworks-v2-db:
+        condition: service_healthy
+      makerworks-v2-redis:
+        condition: service_healthy
+    environment:
+      - DATABASE_URL=postgresql://postgres:${MAKERWORKS_V2_DB_PASSWORD}@makerworks-v2-db:5432/makerworks?schema=public
+      - REDIS_URL=redis://makerworks-v2-redis:6379
+      - STORAGE_DIR=/app/storage
+      - PROCESSING_QUEUE_ATTEMPTS=5
+      - PROCESSING_QUEUE_BACKOFF_MS=5000
+      - IMAGE_WORKER_CONCURRENCY=2
+      - PREVIEW_WORKER_CONCURRENCY=1
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/makerworks/storage:/app/storage:rw
+  makerworks-v2-db:
+    hostname: makerworks-v2-db
+    container_name: makerworks-v2-db
+    # Version 15 on purpose: the app's backup tool is pg_dump 15 and will not dump a newer server.
+    image: postgres:15
+    restart: unless-stopped
+    environment:
+      - POSTGRES_USER=postgres
+      - POSTGRES_PASSWORD=${MAKERWORKS_V2_DB_PASSWORD}
+      - POSTGRES_DB=makerworks
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/makerworks/db:/var/lib/postgresql/data:rw
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres -d makerworks"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+  makerworks-v2-redis:
+    hostname: makerworks-v2-redis
+    container_name: makerworks-v2-redis
+    image: redis:latest
+    restart: unless-stopped
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/makerworks/redis:/data:rw
+    healthcheck:
+      test: ["CMD-SHELL", "redis-cli ping | grep -q PONG"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
 networks:
   proxy:
     driver: bridge
