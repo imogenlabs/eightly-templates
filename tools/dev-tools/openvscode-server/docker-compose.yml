@@ -20,7 +20,9 @@ services:
     volumes:
       - ${APPFOLDER}/openvscode-server/config:/config:rw
     healthcheck:
-      test: ["CMD-SHELL", "curl -f http://127.0.0.1:3000/healthz || exit 1"]
+      # /healthz does not exist on this server, so the app always showed as
+      # unhealthy. /version answers, with or without a connection token.
+      test: ["CMD-SHELL", "curl -f http://127.0.0.1:3000/version || exit 1"]
       interval: 30s
       timeout: 10s
       retries: 3
