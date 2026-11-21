@@ -5,11 +5,15 @@ services:
     container_name: spotizerr-phoenix
     image: spotizerrphoenix/spotizerr
     restart: unless-stopped
+    depends_on:
+      spotizerr-phoenix-redis:
+        condition: service_healthy
     environment:
       - PGID=${PGID:-1000}
       - PUID=${PUID:-1000}
       - TZ=${TZ:-UTC}
-      - REDIS_HOST=redis
+      - REDIS_HOST=spotizerr-phoenix-redis
+      - REDIS_PASSWORD=${SPOTIZERR_PHOENIX_REDIS_PASSWORD}
       - REDIS_PORT=6379
       - REDIS_DB=0
       - EXPLICIT_FILTER=false
@@ -21,7 +25,6 @@ services:
       - ${APPFOLDER}/spotizerr/config:/app/data:rw
       - ${APPFOLDER}/spotizerr-phoenix/app/downloads:/app/downloads:rw
       - ${APPFOLDER}/spotizerr/logs:/app/logs:rw
-      - ${APPFOLDER}/spotizerr-phoenix/cache:/app/.cache:rw
     # EOS-2715: no health check on purpose; the image has no shell and no health check of its own, so nothing can be run inside it to check the app.
     healthcheck:
       disable: true
@@ -35,6 +38,23 @@ services:
       - "traefik.http.routers.spotizerr-phoenix-rtr.middlewares=chain-authelia@file"
       - "traefik.http.routers.spotizerr-phoenix-rtr.service=spotizerr-phoenix-svc"
       - "traefik.http.services.spotizerr-phoenix-svc.loadbalancer.server.port=7171"
+  spotizerr-phoenix-redis:
+    hostname: spotizerr-phoenix-redis
+    container_name: spotizerr-phoenix-redis
+    image: redis:latest
+    restart: unless-stopped
+    command: ["redis-server", "--requirepass", "${SPOTIZERR_PHOENIX_REDIS_PASSWORD}", "--appendonly", "yes"]
+    environment:
+      - REDISCLI_AUTH=${SPOTIZERR_PHOENIX_REDIS_PASSWORD}
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/spotizerr/redis:/data:rw
+    healthcheck:
+      test: ["CMD-SHELL", "redis-cli ping | grep -q PONG"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
 networks:
   proxy:
     driver: bridge

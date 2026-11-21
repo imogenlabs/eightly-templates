@@ -3,15 +3,19 @@ services:
   vouchervault:
     hostname: vouchervault
     container_name: vouchervault
-    image: l4rm4nd/vouchervault:1.26.x
+    image: l4rm4nd/vouchervault:latest
     restart: unless-stopped
+    depends_on:
+      vouchervault-redis:
+        condition: service_healthy
     environment:
       - PGID=${PGID:-1000}
       - PUID=${PUID:-1000}
       - TZ=Europe/Berlin
       - SECURE_COOKIES=False
       - EXPIRY_THRESHOLD_DAYS=30
-      - REDIS_URL=redis://redis:6379/0
+      - REDIS_URL=redis://vouchervault-redis:6379/0
+      - DOMAIN=vouchervault.${DOMAIN}
     ports:
       - 8000:8000/tcp
     networks:
@@ -34,6 +38,20 @@ services:
       - "traefik.http.routers.vouchervault-rtr.middlewares=chain-authelia@file"
       - "traefik.http.routers.vouchervault-rtr.service=vouchervault-svc"
       - "traefik.http.services.vouchervault-svc.loadbalancer.server.port=8000"
+  vouchervault-redis:
+    hostname: vouchervault-redis
+    container_name: vouchervault-redis
+    image: redis:latest
+    restart: unless-stopped
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/vouchervault/redis:/data:rw
+    healthcheck:
+      test: ["CMD-SHELL", "redis-cli ping | grep -q PONG"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
 networks:
   proxy:
     driver: bridge

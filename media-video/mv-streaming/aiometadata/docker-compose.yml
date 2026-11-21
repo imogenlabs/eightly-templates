@@ -5,12 +5,16 @@ services:
     container_name: aiometadata
     image: ghcr.io/cedya77/aiometadata:latest
     restart: unless-stopped
+    depends_on:
+      aiometadata-redis:
+        condition: service_healthy
     environment:
       - PGID=${PGID:-1000}
       - PUID=${PUID:-1000}
       - TZ=${TZ:-UTC}
+      - HOST_NAME=https://aiometadata.${DOMAIN}
       - DATABASE_URI=sqlite://addon/data/db.sqlite
-      - REDIS_URL=redis://redis:6379
+      - REDIS_URL=redis://aiometadata-redis:6379
     ports:
       - 3232:3232/tcp
     networks:
@@ -33,6 +37,20 @@ services:
       - "traefik.http.routers.aiometadata-rtr.middlewares=chain-authelia@file"
       - "traefik.http.routers.aiometadata-rtr.service=aiometadata-svc"
       - "traefik.http.services.aiometadata-svc.loadbalancer.server.port=3232"
+  aiometadata-redis:
+    hostname: aiometadata-redis
+    container_name: aiometadata-redis
+    image: redis:latest
+    restart: unless-stopped
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/aiometadata/redis:/data:rw
+    healthcheck:
+      test: ["CMD-SHELL", "redis-cli ping | grep -q PONG"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
 networks:
   proxy:
     driver: bridge
