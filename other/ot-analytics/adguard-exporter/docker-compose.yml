@@ -10,9 +10,9 @@ services:
       - PUID=${PUID:-1000}
       - TZ=${TZ:-UTC}
       - adguard_protocol=http
-      - adguard_hostname=AdGuard IP
-      - adguard_username=AdGuard UserName
-      - adguard_password=AdGuard Password
+      - adguard_hostname=${ADGUARD_EXPORTER_UPSTREAM_HOSTNAME}
+      - adguard_username=${ADGUARD_EXPORTER_UPSTREAM_USERNAME}
+      - adguard_password=${ADGUARD_EXPORTER_UPSTREAM_PASSWORD}
       - interval=30s
       - server_port=9618
     ports:
