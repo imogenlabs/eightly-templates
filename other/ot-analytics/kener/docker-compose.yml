@@ -1,21 +1,23 @@
 version: "3"
 services:
   kener:
-    image: rajnandan1/kener:4.1.2
+    image: rajnandan1/kener:latest
     container_name: kener
     restart: unless-stopped
+    depends_on:
+      kener-redis:
+        condition: service_healthy
     ports:
       - 3000:3000
     environment:
       - PUID=${PUID:-1000}
       - PGID=${PGID:-1000}
       - TZ=${TZ}
-      - KENER_SECRET_KEY=${KENER_SECRET_KEY:-change-me-please-generate-with-openssl-rand-base64-32}
+      - KENER_SECRET_KEY=${KENER_SECRET_KEY}
       - ORIGIN=${ORIGIN:-http://localhost:3000}
-      - REDIS_URL=${REDIS_URL:-redis://redis:6379}
-      - DATABASE_URL=${DATABASE_URL:-sqlite://./database/kener.sqlite.db}
+      - REDIS_URL=redis://kener-redis:6379
     volumes:
-      - ${APPFOLDER}/kener:/config
+      - ${APPFOLDER}/kener/database:/app/database
     networks:
       - proxy
     healthcheck:
@@ -34,6 +36,20 @@ services:
       - "traefik.http.routers.kener-rtr.middlewares=chain-authelia@file"
       - "traefik.http.routers.kener-rtr.service=kener-svc"
       - "traefik.http.services.kener-svc.loadbalancer.server.port=3000"
+  kener-redis:
+    hostname: kener-redis
+    container_name: kener-redis
+    image: redis:latest
+    restart: unless-stopped
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/kener/redis:/data:rw
+    healthcheck:
+      test: ["CMD-SHELL", "redis-cli ping | grep -q PONG"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
 networks:
   proxy:
     driver: bridge
