@@ -4,7 +4,8 @@ services:
     hostname: httpyac
     container_name: httpyac
     image: ghcr.io/anweber/httpyac:latest
-    restart: unless-stopped
+    # Runs the request file once; a restart would replay every request in it.
+    restart: "no"
     command: ["send", "--all", "${HTTPYAC_REQUEST_FILE}"]
     environment:
       - PGID=${PGID:-1000}
