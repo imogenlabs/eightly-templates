@@ -17,11 +17,11 @@ services:
       - "${SECURITYOPS}:${SECURITYOPSSET}"
     volumes:
       - "${APPFOLDER}/youtubedl-material/appdata:/app/appdata"
-      - "${POOL_ROOT:-/mnt}/data/youtubedl-material/audio:/app/audio"
-      - "${POOL_ROOT:-/mnt}/data/youtubedl-material/video:/app/video"
-      - "${POOL_ROOT:-/mnt}/data/youtubedl-material/subscriptions:/app/subscriptions"
-      - "${POOL_ROOT:-/mnt}/data/youtubedl-material/users:/app/users"
-      - "unionfs_data:/mnt"
+      - "${POOL_ROOT:-/mnt}/data/youtubedl-material/audio:/app/audio:rw"
+      - "${POOL_ROOT:-/mnt}/data/youtubedl-material/video:/app/video:rw"
+      - "${POOL_ROOT:-/mnt}/data/youtubedl-material/subscriptions:/app/subscriptions:rw"
+      - "${POOL_ROOT:-/mnt}/data/youtubedl-material/users:/app/users:rw"
+      - "${POOL_ROOT:-/mnt}/data/youtubedl-material/browse:/mnt:rw"
     labels:
       - "traefik.enable=true"
       - "traefik.docker.network=proxy"
@@ -37,10 +37,3 @@ networks:
   proxy:
     driver: bridge
     external: true
-volumes:
-  unionfs_data:
-    driver: local
-    driver_opts:
-      type: none
-      o: bind
-      device: ${POOL_ROOT:-/mnt}/data

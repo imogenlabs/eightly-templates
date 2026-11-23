@@ -21,7 +21,7 @@ services:
     networks:
       - proxy
     volumes:
-      - unionfs_data:/home/admin/sftp:rw
+      - ${POOL_ROOT:-/mnt}/data/sftp-fail2ban:/home/admin/sftp:rw
       - ${APPFOLDER}/sftp-fail2ban:/config:rw
     healthcheck:
       test: ["CMD", "fail2ban-client", "ping"]
@@ -33,10 +33,3 @@ networks:
   proxy:
     driver: bridge
     external: true
-volumes:
-  unionfs_data:
-    driver: local
-    driver_opts:
-      type: none
-      o: bind
-      device: ${POOL_ROOT:-/mnt}/data

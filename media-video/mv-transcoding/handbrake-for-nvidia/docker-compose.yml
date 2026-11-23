@@ -47,8 +47,8 @@ services:
     networks:
       - proxy
     volumes:
-      - unionfs_data:/storage:ro
-      - ${POOL_ROOT:-/mnt}/data/handbrake-for-nvidia/watch:/watch:rw
+      - ${POOL_ROOT:-/mnt}/data/handbrake-for-nvidia/input:/storage:ro
+      - ${POOL_ROOT:-/mnt}/data/handbrake-for-nvidia/watch:/watch:ro
       - ${POOL_ROOT:-/mnt}/data/handbrake-for-nvidia/output:/output:rw
       - ${APPFOLDER}/handbrake-for-nvidia/config:/config:rw
       - ${POOL_ROOT:-/mnt}/data/handbrake-for-nvidia/trash:/trash:rw
@@ -72,10 +72,3 @@ networks:
   proxy:
     driver: bridge
     external: true
-volumes:
-  unionfs_data:
-    driver: local
-    driver_opts:
-      type: none
-      o: bind
-      device: ${POOL_ROOT:-/mnt}/data

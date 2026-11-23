@@ -22,7 +22,7 @@ services:
     volumes:
       - ${APPFOLDER}/nextexplorer/config:/config:rw
       - ${APPFOLDER}/nextexplorer/cache:/cache:rw
-      - unionfs_data:/opt/Data:rw
+      - ${POOL_ROOT:-/mnt}/data/nextexplorer:/opt/Data:rw
     healthcheck:
       test: ["CMD-SHELL", "wget --no-verbose --tries=1 --spider http://127.0.0.1:3000/ || exit 1"]
       interval: 30s
@@ -43,10 +43,3 @@ networks:
   proxy:
     driver: bridge
     external: true
-volumes:
-  unionfs_data:
-    driver: local
-    driver_opts:
-      type: none
-      o: bind
-      device: ${POOL_ROOT:-/mnt}/data

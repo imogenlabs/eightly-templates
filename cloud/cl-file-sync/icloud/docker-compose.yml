@@ -14,15 +14,8 @@ services:
       - proxy
     volumes:
       - ${APPFOLDER}/icloud/config:/config:rw
-      - unionfs_data:/icloud:rw
+      - ${POOL_ROOT:-/mnt}/data/icloud:/icloud:rw
 networks:
   proxy:
     driver: bridge
     external: true
-volumes:
-  unionfs_data:
-    driver: local
-    driver_opts:
-      type: none
-      o: bind
-      device: ${POOL_ROOT:-/mnt}/data

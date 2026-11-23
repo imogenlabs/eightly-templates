@@ -21,16 +21,9 @@ services:
     volumes:
       - ${APPFOLDER}/sagetvopen-sagetv-server-opendct-java16/sagetv:/opt/sagetv:rw
       - ${POOL_ROOT:-/mnt}/data/sagetvopen-sagetv-server-opendct-java16/recordings:/var/media:rw
-      - ${POOL_ROOT:-/mnt}/data/sagetvopen-sagetv-server-opendct-java16/imports:/var/mediaext:rw
-      - unionfs_data:/data:rw
+      - ${POOL_ROOT:-/mnt}/data/sagetvopen-sagetv-server-opendct-java16/imports:/var/mediaext:ro
+      - ${POOL_ROOT:-/mnt}/data/sagetvopen-sagetv-server-opendct-java16/library:/data:ro
       - ${APPFOLDER}/sagetvopen-sagetv-server-opendct-java16/opendct/etc:/etc/opendct:rw
       - ${APPFOLDER}/sagetvopen-sagetv-server-opendct-java16/opendct/log:/var/log/opendct:rw
       - ${APPFOLDER}/sagetvopen-sagetv-server-opendct-java16/opendct/opt:/opt/opendct:rw
     privileged: true
-volumes:
-  unionfs_data:
-    driver: local
-    driver_opts:
-      type: none
-      o: bind
-      device: ${POOL_ROOT:-/mnt}/data

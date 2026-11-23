@@ -19,7 +19,7 @@ services:
       - proxy
     volumes:
       - ${APPFOLDER}/pmda:/config:rw
-      - unionfs_data:/music:rw
+      - ${POOL_ROOT:-/mnt}/data/pmda/music:/music:rw
       - ${POOL_ROOT:-/mnt}/data/pmda/review:/dupes:rw
     healthcheck:
       test: ["CMD-SHELL", "curl -fsS -o /dev/null 'http://127.0.0.1:5005/' || exit 1"]
@@ -41,10 +41,3 @@ networks:
   proxy:
     driver: bridge
     external: true
-volumes:
-  unionfs_data:
-    driver: local
-    driver_opts:
-      type: none
-      o: bind
-      device: ${POOL_ROOT:-/mnt}/data
