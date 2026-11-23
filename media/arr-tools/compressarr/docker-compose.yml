@@ -16,7 +16,7 @@ services:
     volumes:
       - ${APPFOLDER}/compressarr/config:/config:rw
       - unionfs_data:/media:rw
-      - unionfs_data:/output:rw
+      - ${POOL_ROOT:-/mnt}/data/compressarr/output:/output:rw
     healthcheck:
       test: ["CMD-SHELL", "for f in /proc/net/tcp /proc/net/tcp6; do [ -r $$f ] || continue; while read -r n a b s r; do case \"$$a/$$s\" in *:0050/0A) exit 0;; esac; done < $$f; done; exit 1 # port 80 listening"]
       interval: 30s

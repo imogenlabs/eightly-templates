@@ -16,8 +16,8 @@ services:
       - "${SECURITYOPS}:${SECURITYOPSSET}"
     volumes:
       - "${APPFOLDER}/handbrake:/config:rw"
-      - "unionfs_data:/watch:rw"
-      - "unionfs_data:/output:rw"
+      - "${POOL_ROOT:-/mnt}/data/handbrake/watch:/watch:rw"
+      - "${POOL_ROOT:-/mnt}/data/handbrake/output:/output:rw"
       - "unionfs_data:/storage:ro"
       - "unionfs_data:/mnt"
     labels:

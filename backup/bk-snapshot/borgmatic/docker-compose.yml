@@ -13,7 +13,7 @@ services:
       - proxy
     volumes:
       - unionfs_data:/opt/data:ro
-      - unionfs_data:/opt/borg-repository:rw
+      - ${POOL_ROOT:-/mnt}/data/borgmatic/repository:/opt/borg-repository:rw
       - ${APPFOLDER}/borgmatic/cache:/root/.cache/borg:rw
       - ${APPFOLDER}/borgmatic/config:/etc/borgmatic.d:rw
       - ${APPFOLDER}/borgmatic/borg_keys:/root/.config/borg:rw

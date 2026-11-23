@@ -10,7 +10,7 @@ services:
       - "6888:6888/udp"
     volumes:
       - "${APPFOLDER}/aria:/config:rw"
-      - "unionfs_data:/downloads:rw"
+      - "${POOL_ROOT:-/mnt}/data/aria/downloads:/downloads:rw"
       - "unionfs_data:/mnt"
     environment:
       - "TZ=${TZ}"

@@ -22,7 +22,7 @@ services:
       - proxy
     volumes:
       - ${APPFOLDER}/grimmory:/app/data:rw
-      - unionfs_data:/bookdrop:rw
+      - ${POOL_ROOT:-/mnt}/data/grimmory/bookdrop:/bookdrop:rw
       - unionfs_data:/books:rw
     healthcheck:
       test: ["CMD-SHELL", "wget --no-verbose --tries=1 --spider http://127.0.0.1:6060/ || exit 1"]

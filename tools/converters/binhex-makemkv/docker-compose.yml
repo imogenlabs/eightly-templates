@@ -22,7 +22,7 @@ services:
       - proxy
     volumes:
       - ${APPFOLDER}/makemkv:/config:rw
-      - unionfs_data:/data:rw
+      - ${POOL_ROOT:-/mnt}/data/binhex-makemkv/data:/data:rw
       - unionfs_data:/media:rw
     healthcheck:
       test: ["CMD-SHELL", "curl -fsS -o /dev/null 'http://127.0.0.1:6080/' || exit 1"]

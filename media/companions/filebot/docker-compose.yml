@@ -54,8 +54,8 @@ services:
     volumes:
       - ${APPFOLDER}/filebot:/config:rw
       - unionfs_data:/storage:rw
-      - unionfs_data:/watch:rw
-      - unionfs_data:/output:rw
+      - ${POOL_ROOT:-/mnt}/data/filebot/watch:/watch:rw
+      - ${POOL_ROOT:-/mnt}/data/filebot/output:/output:rw
     healthcheck:
       test: ["CMD-SHELL", "wget --no-verbose --tries=1 --spider http://127.0.0.1:5800/ || exit 1"]
       interval: 30s
