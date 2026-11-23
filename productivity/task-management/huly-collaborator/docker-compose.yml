@@ -6,7 +6,8 @@ services:
     image: hardcoreeng/collaborator:latest
     restart: unless-stopped
     environment:
-      - SECRET=${HULY_SHARED_SECRET}
+      # The secret the owner's Huly server already uses; a made-up one would never match.
+      - SECRET=${HULY_SERVER_TOKEN}
       - PGID=${PGID:-1000}
       - PUID=${PUID:-1000}
       - TZ=${TZ:-UTC}
