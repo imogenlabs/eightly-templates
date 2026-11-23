@@ -38,8 +38,8 @@ services:
     restart: "${RESTARTAPP}"
     volumes:
       - "${APPFOLDER}/filerun/html:/var/www/html"
-      - "unionfs_data:/user-files"
-      - "unionfs_data:/mnt"
+      - "${POOL_ROOT:-/mnt}/data/filerun:/user-files:rw"
+      - "${POOL_ROOT:-/mnt}/data/filerun:/mnt:rw"
     networks:
       - ${DOCKERNETWORK}
       - default
@@ -67,10 +67,3 @@ networks:
     driver: bridge
     external: true
   default:
-volumes:
-  unionfs_data:
-    driver: local
-    driver_opts:
-      type: none
-      o: bind
-      device: ${POOL_ROOT:-/mnt}/data

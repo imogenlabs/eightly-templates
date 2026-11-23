@@ -18,7 +18,7 @@ services:
       - ${APPFOLDER}/fileflows/data:/app/Data:rw
       - ${APPFOLDER}/fileflows/logs:/app/Logs:rw
       - ${APPFOLDER}/temp/fileflows:/temp:rw
-      - unionfs_data:/media/:rw
+      - ${POOL_ROOT:-/mnt}/data/fileflows:/media/:rw
     healthcheck:
       test: ["CMD-SHELL", "wget --no-verbose --tries=1 --spider http://127.0.0.1:5000/ || exit 1"]
       interval: 30s
@@ -39,11 +39,3 @@ networks:
   proxy:
     driver: bridge
     external: true
-
-volumes:
-  unionfs_data:
-    driver: local
-    driver_opts:
-      type: none
-      o: bind
-      device: ${POOL_ROOT:-/mnt}/data

@@ -23,7 +23,7 @@ services:
       - proxy
     volumes:
       - ${APPFOLDER}/krusader:/config:rw
-      - unionfs_data:/media:rw
+      - ${POOL_ROOT:-/mnt}/data/binhex-krusader:/media:rw
     privileged: true
     healthcheck:
       test: ["CMD-SHELL", "curl -fsS -o /dev/null 'http://127.0.0.1:6080/' || exit 1"]
@@ -45,10 +45,3 @@ networks:
   proxy:
     driver: bridge
     external: true
-volumes:
-  unionfs_data:
-    driver: local
-    driver_opts:
-      type: none
-      o: bind
-      device: ${POOL_ROOT:-/mnt}/data

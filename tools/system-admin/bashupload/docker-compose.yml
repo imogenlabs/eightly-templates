@@ -18,7 +18,7 @@ services:
       - proxy
     volumes:
       - ${APPFOLDER}/bashupload:/app:rw
-      - unionfs_data:/app/files:rw
+      - ${POOL_ROOT:-/mnt}/data/bashupload:/app/files:rw
     healthcheck:
       test: ["CMD-SHELL", "wget --no-verbose --tries=1 --spider http://127.0.0.1:80/ || exit 1"]
       interval: 30s
@@ -39,10 +39,3 @@ networks:
   proxy:
     driver: bridge
     external: true
-volumes:
-  unionfs_data:
-    driver: local
-    driver_opts:
-      type: none
-      o: bind
-      device: ${POOL_ROOT:-/mnt}/data

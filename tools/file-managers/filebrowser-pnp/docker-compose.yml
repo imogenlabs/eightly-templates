@@ -15,7 +15,7 @@ services:
     networks:
       - proxy
     volumes:
-      - unionfs_data:/srv:rw
+      - ${POOL_ROOT:-/mnt}/data/filebrowser-pnp:/srv:rw
       - ${APPFOLDER}/FileBrowser-PNP:/config:rw
       - ${APPFOLDER}/FileBrowser-PNP/filebrowser.db:/database.db:rw
     healthcheck:
@@ -38,10 +38,3 @@ networks:
   proxy:
     driver: bridge
     external: true
-volumes:
-  unionfs_data:
-    driver: local
-    driver_opts:
-      type: none
-      o: bind
-      device: ${POOL_ROOT:-/mnt}/data

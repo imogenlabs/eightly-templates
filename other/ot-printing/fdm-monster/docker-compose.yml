@@ -14,7 +14,7 @@ services:
     networks:
       - proxy
     volumes:
-      - unionfs_data:/app/media:rw
+      - ${POOL_ROOT:-/mnt}/data/fdm-monster:/app/media:rw
       - ${APPFOLDER}/fdm-monster/database:/app/database:rw
     healthcheck:
       test: ["CMD-SHELL", "curl -fsS -o /dev/null 'http://127.0.0.1:4000/' || exit 1"]
@@ -36,10 +36,3 @@ networks:
   proxy:
     driver: bridge
     external: true
-volumes:
-  unionfs_data:
-    driver: local
-    driver_opts:
-      type: none
-      o: bind
-      device: ${POOL_ROOT:-/mnt}/data

@@ -53,7 +53,7 @@ services:
       - proxy
     volumes:
       - ${APPFOLDER}/filebot:/config:rw
-      - unionfs_data:/storage:rw
+      - ${POOL_ROOT:-/mnt}/data/filebot/storage:/storage:rw
       - ${POOL_ROOT:-/mnt}/data/filebot/watch:/watch:rw
       - ${POOL_ROOT:-/mnt}/data/filebot/output:/output:rw
     healthcheck:
@@ -76,10 +76,3 @@ networks:
   proxy:
     driver: bridge
     external: true
-volumes:
-  unionfs_data:
-    driver: local
-    driver_opts:
-      type: none
-      o: bind
-      device: ${POOL_ROOT:-/mnt}/data

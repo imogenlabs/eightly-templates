@@ -12,7 +12,7 @@ services:
     networks:
       - proxy
     volumes:
-      - unionfs_data:/opt/data:ro
+      - ${POOL_ROOT:-/mnt}/data/borgmatic/source:/opt/data:ro
       - ${POOL_ROOT:-/mnt}/data/borgmatic/repository:/opt/borg-repository:rw
       - ${APPFOLDER}/borgmatic/cache:/root/.cache/borg:rw
       - ${APPFOLDER}/borgmatic/config:/etc/borgmatic.d:rw
@@ -23,11 +23,3 @@ networks:
   proxy:
     driver: bridge
     external: true
-
-volumes:
-  unionfs_data:
-    driver: local
-    driver_opts:
-      type: none
-      o: bind
-      device: ${POOL_ROOT:-/mnt}/data

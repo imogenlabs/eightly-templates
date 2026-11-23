@@ -13,13 +13,5 @@ services:
       - NVIDIA_VISIBLE_DEVICES=all
     network_mode: host
     volumes:
-      - unionfs_data:/shares/DVR:rw
+      - ${POOL_ROOT:-/mnt}/data/channelsdvr-nvidia:/shares/DVR:rw
       - ${APPFOLDER}/channels-dvr:/channels-dvr:rw
-
-volumes:
-  unionfs_data:
-    driver: local
-    driver_opts:
-      type: none
-      o: bind
-      device: ${POOL_ROOT:-/mnt}/data

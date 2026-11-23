@@ -15,7 +15,7 @@ services:
       - proxy
     volumes:
       - ${APPFOLDER}/channeltube/channeltube/config:/channeltube/config:rw
-      - unionfs_data:/channeltube/downloads:rw
+      - ${POOL_ROOT:-/mnt}/data/channeltube/downloads:/channeltube/downloads:rw
       - ${POOL_ROOT:-/mnt}/data/channeltube/audio_downloads:/channeltube/audio_downloads:rw
       - /etc/localtime:/etc/localtime:ro
     healthcheck:
@@ -38,11 +38,3 @@ networks:
   proxy:
     driver: bridge
     external: true
-
-volumes:
-  unionfs_data:
-    driver: local
-    driver_opts:
-      type: none
-      o: bind
-      device: ${POOL_ROOT:-/mnt}/data
