@@ -21,9 +21,9 @@ services:
     networks:
       - proxy
     volumes:
-      - unionfs_data:/data/data:ro
-      - unionfs_data:/data/destination:rw
-      - unionfs_data:/restore/:rw
+      - ${POOL_ROOT:-/mnt}/data/vorta/source:/data/data:ro
+      - ${POOL_ROOT:-/mnt}/data/vorta/repository:/data/destination:rw
+      - ${POOL_ROOT:-/mnt}/data/vorta/restore:/restore/:rw
       - ${APPFOLDER}/vorta:/config:rw
     healthcheck:
       test: ["CMD-SHELL", "wget --no-verbose --tries=1 --spider http://127.0.0.1:5800/ || exit 1"]
@@ -45,11 +45,3 @@ networks:
   proxy:
     driver: bridge
     external: true
-
-volumes:
-  unionfs_data:
-    driver: local
-    driver_opts:
-      type: none
-      o: bind
-      device: ${POOL_ROOT:-/mnt}/data

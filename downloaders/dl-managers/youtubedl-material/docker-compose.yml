@@ -17,10 +17,10 @@ services:
       - "${SECURITYOPS}:${SECURITYOPSSET}"
     volumes:
       - "${APPFOLDER}/youtubedl-material/appdata:/app/appdata"
-      - "unionfs_data:/app/audio"
-      - "unionfs_data:/app/video"
-      - "unionfs_data:/app/subscriptions"
-      - "unionfs_data:/app/users"
+      - "${POOL_ROOT:-/mnt}/data/youtubedl-material/audio:/app/audio"
+      - "${POOL_ROOT:-/mnt}/data/youtubedl-material/video:/app/video"
+      - "${POOL_ROOT:-/mnt}/data/youtubedl-material/subscriptions:/app/subscriptions"
+      - "${POOL_ROOT:-/mnt}/data/youtubedl-material/users:/app/users"
       - "unionfs_data:/mnt"
     labels:
       - "traefik.enable=true"
