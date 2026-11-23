@@ -14,7 +14,7 @@ services:
     networks:
       - proxy
     volumes:
-      - /opt/media/sheetmusic:/library:rw
+      - unionfs_data:/library:rw
       - ${APPFOLDER}/notenregal:/data:rw
     healthcheck:
       test: ["CMD-SHELL", "wget --no-verbose --tries=1 --spider http://127.0.0.1:3001/ || exit 1"]
@@ -36,3 +36,10 @@ networks:
   proxy:
     driver: bridge
     external: true
+volumes:
+  unionfs_data:
+    driver: local
+    driver_opts:
+      type: none
+      o: bind
+      device: ${POOL_ROOT:-/mnt}/data

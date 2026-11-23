@@ -20,10 +20,17 @@ services:
     network_mode: host
     volumes:
       - ${APPFOLDER}/sagetv/:/opt/sagetv:rw
-      - /opt/media/sagetv/:/var/media:rw
-      - /opt/media/videos/:/var/mediaext:rw
-      - /opt/data:/data:rw
+      - unionfs_data:/var/media:rw
+      - unionfs_data:/var/mediaext:rw
+      - unionfs_data:/data:rw
       - ${APPFOLDER}/opendct/etc:/etc/opendct:rw
       - ${APPFOLDER}/opendct/log:/var/log/opendct:rw
       - ${APPFOLDER}/opendct/opt:/opt/opendct:rw
     privileged: true
+volumes:
+  unionfs_data:
+    driver: local
+    driver_opts:
+      type: none
+      o: bind
+      device: ${POOL_ROOT:-/mnt}/data

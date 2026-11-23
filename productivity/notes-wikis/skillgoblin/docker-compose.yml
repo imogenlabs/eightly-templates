@@ -19,7 +19,7 @@ services:
       - proxy
     volumes:
       - ${APPFOLDER}/skillgoblin/:/app/data/database:rw
-      - /opt/tutorials/:/app/data/content:rw
+      - unionfs_data:/app/data/content:rw
     healthcheck:
       test: ["CMD-SHELL", "wget --no-verbose --tries=1 --spider http://127.0.0.1:3000/ || exit 1"]
       interval: 30s
@@ -40,3 +40,10 @@ networks:
   proxy:
     driver: bridge
     external: true
+volumes:
+  unionfs_data:
+    driver: local
+    driver_opts:
+      type: none
+      o: bind
+      device: ${POOL_ROOT:-/mnt}/data

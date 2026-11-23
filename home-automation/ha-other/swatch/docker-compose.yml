@@ -15,7 +15,7 @@ services:
       - proxy
     volumes:
       - ${APPFOLDER}/swatch:/config:rw
-      - /opt/media/swatch/:/media/:rw
+      - unionfs_data:/media/:rw
       - ${APPFOLDER}/database/swatch/:/database/:rw
       - /etc/localtime:/etc/localtime:ro
     healthcheck:
@@ -38,3 +38,11 @@ networks:
   proxy:
     driver: bridge
     external: true
+
+volumes:
+  unionfs_data:
+    driver: local
+    driver_opts:
+      type: none
+      o: bind
+      device: ${POOL_ROOT:-/mnt}/data

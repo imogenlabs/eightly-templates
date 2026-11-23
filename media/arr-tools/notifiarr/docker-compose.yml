@@ -16,7 +16,7 @@ services:
     networks:
       - proxy
     volumes:
-      - /opt/disk1:/storage/1:ro
+      - unionfs_data:/storage/1:ro
       - ${APPFOLDER}/Notifiarr/:/config:rw
       - /var/run/utmp:/var/run/utmp:ro
       - /etc/machine-id:/etc/machine-id:ro
@@ -41,3 +41,11 @@ networks:
   proxy:
     driver: bridge
     external: true
+
+volumes:
+  unionfs_data:
+    driver: local
+    driver_opts:
+      type: none
+      o: bind
+      device: ${POOL_ROOT:-/mnt}/data

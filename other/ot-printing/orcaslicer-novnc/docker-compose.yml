@@ -16,7 +16,7 @@ services:
       - proxy
     volumes:
       - ${APPFOLDER}/orcaslicer:/configs/:rw
-      - /opt/data/3d-printing/:/prints/:rw
+      - unionfs_data:/prints/:rw
     healthcheck:
       test: ["CMD-SHELL", "wget --no-verbose --tries=1 --spider http://127.0.0.1:8080/ || exit 1"]
       interval: 30s
@@ -37,3 +37,10 @@ networks:
   proxy:
     driver: bridge
     external: true
+volumes:
+  unionfs_data:
+    driver: local
+    driver_opts:
+      type: none
+      o: bind
+      device: ${POOL_ROOT:-/mnt}/data

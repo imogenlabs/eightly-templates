@@ -24,10 +24,10 @@ services:
     networks:
       - proxy
     volumes:
-      - ${APPFOLDER}/sftpgo/data:/srv/sftpgo/data:rw
+      - unionfs_data:/srv/sftpgo/data:rw
       - ${APPFOLDER}/sftpgo/backups:/srv/sftpgo/backups:rw
       - ${APPFOLDER}/sftpgo/config:/var/lib/sftpgo:rw
-      - /opt/data:/data:rw
+      - unionfs_data:/data:rw
     healthcheck:
       test: ["CMD-SHELL", "for f in /proc/net/tcp /proc/net/tcp6; do [ -r $$f ] || continue; while read -r n a b s r; do case \"$$a/$$s\" in *:1F90/0A) exit 0;; esac; done < $$f; done; exit 1 # port 8080 listening"]
       interval: 30s
@@ -48,3 +48,10 @@ networks:
   proxy:
     driver: bridge
     external: true
+volumes:
+  unionfs_data:
+    driver: local
+    driver_opts:
+      type: none
+      o: bind
+      device: ${POOL_ROOT:-/mnt}/data

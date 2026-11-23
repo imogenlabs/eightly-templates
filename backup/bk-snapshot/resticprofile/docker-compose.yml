@@ -12,7 +12,7 @@ services:
     networks:
       - proxy
     volumes:
-      - /opt/data:/opt/data:ro
+      - unionfs_data:/opt/data:ro
       - ${APPFOLDER}/resticprofile/profiles:/resticprofile:ro
       - ${APPFOLDER}/resticprofile/pass:/pass:ro
       - ${APPFOLDER}/resticprofile/crontab:/crontab:ro
@@ -21,3 +21,11 @@ networks:
   proxy:
     driver: bridge
     external: true
+
+volumes:
+  unionfs_data:
+    driver: local
+    driver_opts:
+      type: none
+      o: bind
+      device: ${POOL_ROOT:-/mnt}/data

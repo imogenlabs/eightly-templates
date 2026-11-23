@@ -47,11 +47,11 @@ services:
     networks:
       - proxy
     volumes:
-      - /opt/data:/storage:ro
-      - ${APPFOLDER}/handbrake-for-nvidia/watch:/watch:rw
-      - ${APPFOLDER}/handbrake-for-nvidia/output:/output:rw
+      - unionfs_data:/storage:ro
+      - unionfs_data:/watch:rw
+      - unionfs_data:/output:rw
       - ${APPFOLDER}/HandBrake:/config:rw
-      - ${APPFOLDER}/handbrake-for-nvidia/trash:/trash:rw
+      - unionfs_data:/trash:rw
     healthcheck:
       test: ["CMD-SHELL", "for f in /proc/net/tcp /proc/net/tcp6; do [ -r $$f ] || continue; while read -r n a b s r; do case \"$$a/$$s\" in *:16A8/0A) exit 0;; esac; done < $$f; done; exit 1 # port 5800 listening"]
       interval: 30s
@@ -72,3 +72,10 @@ networks:
   proxy:
     driver: bridge
     external: true
+volumes:
+  unionfs_data:
+    driver: local
+    driver_opts:
+      type: none
+      o: bind
+      device: ${POOL_ROOT:-/mnt}/data

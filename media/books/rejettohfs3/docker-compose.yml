@@ -24,8 +24,15 @@ services:
       - ${APPFOLDER}/rejettohfs3/config:/home/hfs/.hfs:rw
       - ${APPFOLDER}/rejettohfs3/certificate:/app/certs:rw
       - ${APPFOLDER}/rejettohfs3/logs:/app/logs:rw
-      - /opt/:/app/myDisk:rw
+      - unionfs_data:/app/myDisk:rw
 networks:
   proxy:
     driver: bridge
     external: true
+volumes:
+  unionfs_data:
+    driver: local
+    driver_opts:
+      type: none
+      o: bind
+      device: ${POOL_ROOT:-/mnt}/data
