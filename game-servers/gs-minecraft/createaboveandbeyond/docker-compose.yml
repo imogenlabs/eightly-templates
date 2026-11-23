@@ -9,7 +9,8 @@ services:
       - PGID=${PGID:-1000}
       - PUID=${PUID:-1000}
       - TZ=${TZ:-UTC}
-      - EULA=false
+      # Set to true only after reading and accepting the Minecraft EULA.
+      - EULA=${EULA}
       - JVM_OPTS=-Xms2048m -Xmx4096m
     ports:
       - 25565:25565/tcp

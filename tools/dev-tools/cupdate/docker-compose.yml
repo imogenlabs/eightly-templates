@@ -8,5 +8,7 @@ services:
       - PUID=${PUID:-1000}
       - PGID=${PGID:-1000}
       - TZ=${TZ}
+      # Use a reachable Docker API URI; this template does not mount a local socket.
+      - CUPDATE_DOCKER_HOST=${CUPDATE_DOCKER_HOST}
     volumes:
       - ${APPFOLDER}/cupdate:/config

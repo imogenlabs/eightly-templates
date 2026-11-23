@@ -9,8 +9,11 @@ services:
       - PGID=${PGID:-1000}
       - PUID=${PUID:-1000}
       - TZ=${TZ:-UTC}
-      - MOD_IDS=123456,789012
-      - BOT_TOKEN=your_discord_bot_token_here
+      - MOD_IDS=${CICDODO_MOD_IDS}
+      - CURSEFORGE_API_KEY=${CICDODO_CURSEFORGE_API_KEY}
+      - DEBUG_CHANNEL_ID=${CICDODO_DEBUG_CHANNEL_ID}
+      - RELEASES_CHANNEL_IDS=${CICDODO_RELEASES_CHANNEL_IDS}
+      - BOT_TOKEN=${CICDODO_DISCORD_BOT_TOKEN}
       - MESSAGE_TAG=@everyone
       - MESSAGE_HEADER=Version {version} is now available!
       - MESSAGE_FOOTER=Update now!

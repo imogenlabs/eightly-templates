@@ -5,6 +5,7 @@ services:
     container_name: auto-archiver
     image: bellingcat/auto-archiver:latest
     restart: unless-stopped
+    command: ["--", "${ARCHIVE_URL}"]
     environment:
       - PGID=${PGID:-1000}
       - PUID=${PUID:-1000}
