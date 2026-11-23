@@ -18,7 +18,7 @@ services:
       - proxy
     volumes:
       - ${APPFOLDER}/syncthing:/config:rw
-      - /opt/data:/media:rw
+      - ${POOL_ROOT:-/mnt}/data/binhex-syncthing:/media:rw
     healthcheck:
       test: ["CMD-SHELL", "curl -fksSL http://127.0.0.1:8384/rest/noauth/health || exit 1"]
       interval: 30s

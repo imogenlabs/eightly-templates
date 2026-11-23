@@ -15,10 +15,10 @@ services:
     networks:
       - proxy
     volumes:
-      - /opt/system/dind-swarm-worker/certs:/certs:rw
-      - /opt/system/dind-swarm-worker/var/:/var/lib/docker:rw
-      - /opt/system/dind-swarm-worker/etc:/etc/docker:rw
-      - ${APPFOLDER}/dind-swarm-worker/mnt:/mnt:rw
+      - ${APPFOLDER}/dind-swarm-worker/certs:/certs:rw
+      - ${APPFOLDER}/dind-swarm-worker/var/:/var/lib/docker:rw
+      - ${APPFOLDER}/dind-swarm-worker/etc:/etc/docker:rw
+      - ${POOL_ROOT:-/mnt}/data/dind-swarm-worker:/mnt:rw
     privileged: true
 networks:
   proxy:

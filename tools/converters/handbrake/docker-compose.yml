@@ -16,10 +16,10 @@ services:
       - "${SECURITYOPS}:${SECURITYOPSSET}"
     volumes:
       - "${APPFOLDER}/handbrake:/config:rw"
-      - "/opt/handbrake/watch:/watch:rw"
-      - "/opt/handbrake/output:/output:rw"
-      - "/opt/handbrake/storage:/storage:ro"
-      - "unionfs:/mnt"
+      - "${POOL_ROOT:-/mnt}/data/handbrake/watch:/watch:ro"
+      - "${POOL_ROOT:-/mnt}/data/handbrake/output:/output:rw"
+      - "${POOL_ROOT:-/mnt}/data/handbrake/storage:/storage:ro"
+      - "${POOL_ROOT:-/mnt}/data/handbrake/storage:/mnt:ro"
     labels:
       - "traefik.enable=true"
       - "traefik.docker.network=proxy"
@@ -35,10 +35,3 @@ networks:
   proxy:
     driver: bridge
     external: true
-volumes:
-  unionfs:
-    driver: local
-    driver_opts:
-      type: none
-      o: bind
-      device: ${POOL_ROOT:-/mnt}

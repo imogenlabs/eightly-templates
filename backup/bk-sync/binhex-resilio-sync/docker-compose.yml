@@ -20,7 +20,7 @@ services:
       - proxy
     volumes:
       - ${APPFOLDER}/resilio-sync:/config:rw
-      - /opt/data:/media:rw
+      - ${POOL_ROOT:-/mnt}/data/binhex-resilio-sync:/media:rw
     healthcheck:
       test: ["CMD-SHELL", "curl -fsS -o /dev/null 'http://127.0.0.1:8888/' || exit 1"]
       interval: 30s

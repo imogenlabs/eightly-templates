@@ -15,7 +15,7 @@ services:
     networks:
       - proxy
     volumes:
-      - /opt/photos:/photos:rw
+      - ${POOL_ROOT:-/mnt}/data/a-eye:/photos:rw
       - ${APPFOLDER}/a-eye:/app/data:rw
     healthcheck:
       test: ["CMD-SHELL", "for f in /proc/net/tcp /proc/net/tcp6; do [ -r $$f ] || continue; while read -r n a b s r; do case \"$$a/$$s\" in *:1F40/0A) exit 0;; esac; done < $$f; done; exit 1 # port 8000 listening"]

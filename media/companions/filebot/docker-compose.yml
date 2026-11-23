@@ -53,9 +53,9 @@ services:
       - proxy
     volumes:
       - ${APPFOLDER}/filebot:/config:rw
-      - /opt/data:/storage:rw
-      - ${APPFOLDER}/filebot/watch:/watch:rw
-      - ${APPFOLDER}/filebot/output:/output:rw
+      - ${POOL_ROOT:-/mnt}/data/filebot/storage:/storage:rw
+      - ${POOL_ROOT:-/mnt}/data/filebot/watch:/watch:rw
+      - ${POOL_ROOT:-/mnt}/data/filebot/output:/output:rw
     healthcheck:
       test: ["CMD-SHELL", "wget --no-verbose --tries=1 --spider http://127.0.0.1:5800/ || exit 1"]
       interval: 30s

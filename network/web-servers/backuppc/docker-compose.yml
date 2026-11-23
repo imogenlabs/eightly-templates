@@ -14,7 +14,7 @@ services:
     networks:
       - proxy
     volumes:
-      - /opt/backuppc/:/var/lib/backuppc:rw
+      - ${POOL_ROOT:-/mnt}/data/backuppc:/var/lib/backuppc:rw
       - ${APPFOLDER}/backuppc/config/:/etc/backuppc:rw
       - ${APPFOLDER}/backuppc/ssh/:/home/backuppc:rw
       - ${APPFOLDER}/backuppc/logs/:/www/logs:rw

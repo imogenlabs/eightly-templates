@@ -17,8 +17,8 @@ services:
     networks:
       - proxy
     volumes:
-      - /mnt:/mnt:rw
-      - /opt/h265ize/temp:/tmp:rw
+      - ${POOL_ROOT:-/mnt}/data/h265ize:/mnt:rw
+      - ${APPFOLDER}/h265ize/temp:/tmp:rw
 networks:
   proxy:
     driver: bridge

@@ -15,7 +15,7 @@ services:
     networks:
       - proxy
     volumes:
-      - /opt/data:/srv:rw
+      - ${POOL_ROOT:-/mnt}/data/filebrowser-pnp:/srv:rw
       - ${APPFOLDER}/FileBrowser-PNP:/config:rw
       - ${APPFOLDER}/FileBrowser-PNP/filebrowser.db:/database.db:rw
     healthcheck:
