@@ -21,7 +21,7 @@ services:
     networks:
       - proxy
     volumes:
-      - /opt/:/home/admin/sftp:rw
+      - ${POOL_ROOT:-/mnt}/data/sftp-fail2ban:/home/admin/sftp:rw
       - ${APPFOLDER}/sftp-fail2ban:/config:rw
     healthcheck:
       test: ["CMD", "fail2ban-client", "ping"]

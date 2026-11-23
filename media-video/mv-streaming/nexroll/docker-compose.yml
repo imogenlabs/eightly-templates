@@ -19,7 +19,7 @@ services:
       - proxy
     volumes:
       - ${APPFOLDER}/nexroll:/data:rw
-      - /opt/media/prerolls:/data/prerolls:rw
+      - ${POOL_ROOT:-/mnt}/data/nexroll:/data/prerolls:rw
     healthcheck:
       test: ["CMD-SHELL", "curl -fsS -o /dev/null 'http://127.0.0.1:9393/' || exit 1"]
       interval: 30s

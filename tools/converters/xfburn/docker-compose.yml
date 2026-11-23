@@ -36,7 +36,7 @@ services:
       - proxy
     volumes:
       - ${APPFOLDER}/xfburn:/config:rw
-      - /opt/data:/storage:ro
+      - ${POOL_ROOT:-/mnt}/data/xfburn:/storage:ro
     healthcheck:
       test: ["CMD-SHELL", "wget --no-verbose --tries=1 --spider http://127.0.0.1:5800/ || exit 1"]
       interval: 30s

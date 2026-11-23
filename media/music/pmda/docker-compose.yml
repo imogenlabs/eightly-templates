@@ -19,8 +19,8 @@ services:
       - proxy
     volumes:
       - ${APPFOLDER}/pmda:/config:rw
-      - /opt/media/music:/music:rw
-      - /opt/PMDA/review:/dupes:rw
+      - ${POOL_ROOT:-/mnt}/data/pmda/music:/music:rw
+      - ${POOL_ROOT:-/mnt}/data/pmda/review:/dupes:rw
     healthcheck:
       test: ["CMD-SHELL", "curl -fsS -o /dev/null 'http://127.0.0.1:5005/' || exit 1"]
       interval: 30s

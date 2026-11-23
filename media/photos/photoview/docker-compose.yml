@@ -18,7 +18,7 @@ services:
       - proxy
     volumes:
       - ${APPFOLDER}/photoview:/app/cache:rw
-      - /opt/photos/:/photos:ro
+      - ${POOL_ROOT:-/mnt}/data/photoview:/photos:ro
     healthcheck:
       test: ["CMD-SHELL", "curl -fsS -o /dev/null 'http://127.0.0.1:80/' || exit 1"]
       interval: 30s

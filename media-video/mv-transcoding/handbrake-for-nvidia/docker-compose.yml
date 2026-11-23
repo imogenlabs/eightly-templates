@@ -47,11 +47,11 @@ services:
     networks:
       - proxy
     volumes:
-      - /opt/data:/storage:ro
-      - ${APPFOLDER}/handbrake-for-nvidia/watch:/watch:rw
-      - ${APPFOLDER}/handbrake-for-nvidia/output:/output:rw
-      - ${APPFOLDER}/HandBrake:/config:rw
-      - ${APPFOLDER}/handbrake-for-nvidia/trash:/trash:rw
+      - ${POOL_ROOT:-/mnt}/data/handbrake-for-nvidia/input:/storage:ro
+      - ${POOL_ROOT:-/mnt}/data/handbrake-for-nvidia/watch:/watch:ro
+      - ${POOL_ROOT:-/mnt}/data/handbrake-for-nvidia/output:/output:rw
+      - ${APPFOLDER}/handbrake-for-nvidia/config:/config:rw
+      - ${POOL_ROOT:-/mnt}/data/handbrake-for-nvidia/trash:/trash:rw
     healthcheck:
       test: ["CMD-SHELL", "for f in /proc/net/tcp /proc/net/tcp6; do [ -r $$f ] || continue; while read -r n a b s r; do case \"$$a/$$s\" in *:16A8/0A) exit 0;; esac; done < $$f; done; exit 1 # port 5800 listening"]
       interval: 30s
