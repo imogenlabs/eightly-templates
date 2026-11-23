@@ -5,6 +5,7 @@ services:
     container_name: gitsave
     restart: unless-stopped
     environment:
+      - JWT_SECRET=${GITSAVE_JWT_SECRET}
       - PUID=${PUID:-1000}
       - PGID=${PGID:-1000}
       - TZ=${TZ}
