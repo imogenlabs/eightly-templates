@@ -16,8 +16,7 @@ services:
     volumes:
       - ${APPFOLDER}/swatch:/config:rw
       - unionfs_data:/media/:rw
-      - ${APPFOLDER}/database/swatch/:/database/:rw
-      - /etc/localtime:/etc/localtime:ro
+      - ${APPFOLDER}/swatch/database/:/database/:rw
     healthcheck:
       test: ["CMD-SHELL", "wget --no-verbose --tries=1 --spider http://127.0.0.1:4500/ || exit 1"]
       interval: 30s

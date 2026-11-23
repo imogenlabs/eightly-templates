@@ -14,8 +14,8 @@ services:
     networks:
       - proxy
     volumes:
-      - ${APPFOLDER}/Javinizer/config:/config:rw
-      - ${APPFOLDER}/Javinizer/logs:/logs:rw
+      - ${APPFOLDER}/javinizer/config:/config:rw
+      - ${APPFOLDER}/javinizer/logs:/logs:rw
       - unionfs_data:/mnt:rw
     healthcheck:
       test: ["CMD-SHELL", "wget --no-verbose --tries=1 --spider http://127.0.0.1:8600/ || exit 1"]
