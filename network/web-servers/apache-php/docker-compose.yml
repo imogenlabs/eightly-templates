@@ -17,7 +17,6 @@ services:
     volumes:
       - unionfs_data:/web:rw
       - ${APPFOLDER}/apache-php/logs:/logs:rw
-      - /etc/localtime:/etc/localtime:ro
       - ${APPFOLDER}/Apache-PHP:/config:rw
     healthcheck:
       test: ["CMD-SHELL", "curl -fsS -o /dev/null 'http://127.0.0.1:80/' || exit 1"]
