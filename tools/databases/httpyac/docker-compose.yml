@@ -5,6 +5,7 @@ services:
     container_name: httpyac
     image: ghcr.io/anweber/httpyac:latest
     restart: unless-stopped
+    command: ["send", "--all", "${HTTPYAC_REQUEST_FILE}"]
     environment:
       - PGID=${PGID:-1000}
       - PUID=${PUID:-1000}
