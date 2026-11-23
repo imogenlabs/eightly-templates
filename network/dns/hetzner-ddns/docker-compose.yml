@@ -6,6 +6,7 @@ services:
     image: kutzilla/hetzner-ddns:latest
     restart: unless-stopped
     environment:
+      - API_TOKEN=${HETZNER_API_TOKEN}
       - PGID=${PGID:-1000}
       - PUID=${PUID:-1000}
       - TZ=${TZ:-UTC}
