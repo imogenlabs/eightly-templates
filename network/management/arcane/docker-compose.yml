@@ -17,7 +17,7 @@ services:
     volumes:
       - ${APPFOLDER}/arcane:/app/data:rw
       - /var/run/docker.sock:/var/run/docker.sock:rw
-      - /opt/projects:/app/data/projects:rw
+      - ${APPFOLDER}/arcane/projects:/app/data/projects:rw
     # EOS-2715: no health check on purpose; the image has no shell and no health check of its own, so nothing can be run inside it to check the app.
     healthcheck:
       disable: true

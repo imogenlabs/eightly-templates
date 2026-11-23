@@ -22,8 +22,8 @@ services:
       - proxy
     volumes:
       - ${APPFOLDER}/grimmory:/app/data:rw
-      - /opt/grimmory-bookdrop:/bookdrop:rw
-      - /opt/Books:/books:rw
+      - unionfs_data:/bookdrop:rw
+      - unionfs_data:/books:rw
     healthcheck:
       test: ["CMD-SHELL", "wget --no-verbose --tries=1 --spider http://127.0.0.1:6060/ || exit 1"]
       interval: 30s
@@ -44,3 +44,10 @@ networks:
   proxy:
     driver: bridge
     external: true
+volumes:
+  unionfs_data:
+    driver: local
+    driver_opts:
+      type: none
+      o: bind
+      device: ${POOL_ROOT:-/mnt}/data

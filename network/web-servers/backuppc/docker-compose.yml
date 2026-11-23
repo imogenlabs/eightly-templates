@@ -14,7 +14,7 @@ services:
     networks:
       - proxy
     volumes:
-      - /opt/backuppc/:/var/lib/backuppc:rw
+      - unionfs_data:/var/lib/backuppc:rw
       - ${APPFOLDER}/backuppc/config/:/etc/backuppc:rw
       - ${APPFOLDER}/backuppc/ssh/:/home/backuppc:rw
       - ${APPFOLDER}/backuppc/logs/:/www/logs:rw
@@ -38,3 +38,10 @@ networks:
   proxy:
     driver: bridge
     external: true
+volumes:
+  unionfs_data:
+    driver: local
+    driver_opts:
+      type: none
+      o: bind
+      device: ${POOL_ROOT:-/mnt}/data

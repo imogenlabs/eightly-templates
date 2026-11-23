@@ -23,7 +23,7 @@ services:
     networks:
       - proxy
     volumes:
-      - /opt/:/drive_d/:rw
+      - unionfs_data:/drive_d/:rw
       - ${APPFOLDER}/backblaze_personal_backup/:/config:rw
     healthcheck:
       test: ["CMD-SHELL", "curl -fsS -o /dev/null http://127.0.0.1:5800/ || exit 1"]
@@ -45,3 +45,10 @@ networks:
   proxy:
     driver: bridge
     external: true
+volumes:
+  unionfs_data:
+    driver: local
+    driver_opts:
+      type: none
+      o: bind
+      device: ${POOL_ROOT:-/mnt}/data

@@ -33,7 +33,7 @@ services:
       - proxy
     volumes:
       - ${APPFOLDER}/calibre-web-automated-book-downloader/:/var/log/cwa-book-downloader:rw
-      - /opt/calibre_library/import/:/cwa-book-ingest:rw
+      - unionfs_data:/cwa-book-ingest:rw
     healthcheck:
       test: ["CMD", "curl", "-f", "http://127.0.0.1:8084/login"]
       interval: 60s
@@ -54,3 +54,11 @@ networks:
   proxy:
     driver: bridge
     external: true
+
+volumes:
+  unionfs_data:
+    driver: local
+    driver_opts:
+      type: none
+      o: bind
+      device: ${POOL_ROOT:-/mnt}/data

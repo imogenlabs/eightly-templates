@@ -15,8 +15,8 @@ services:
     networks:
       - proxy
     volumes:
-      - /opt/data/SSD/www/:/web:rw
-      - /opt/data/SSD/appdata/apache-php/logs/:/logs:rw
+      - unionfs_data:/web:rw
+      - ${APPFOLDER}/apache-php/logs:/logs:rw
       - /etc/localtime:/etc/localtime:ro
       - ${APPFOLDER}/Apache-PHP:/config:rw
     healthcheck:
@@ -39,3 +39,10 @@ networks:
   proxy:
     driver: bridge
     external: true
+volumes:
+  unionfs_data:
+    driver: local
+    driver_opts:
+      type: none
+      o: bind
+      device: ${POOL_ROOT:-/mnt}/data

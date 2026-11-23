@@ -20,8 +20,8 @@ services:
       - ${APPFOLDER}/backrest/config:/config:rw
       - ${APPFOLDER}/backrest/cache:/cache:rw
       - ${APPFOLDER}/backrest/data:/data:rw
-      - ${APPFOLDER}/backrest/repos:/repos:rw
-      - /opt/backup:/backup:ro
+      - unionfs_data:/repos:rw
+      - unionfs_data:/backup:ro
     healthcheck:
       test: ["CMD-SHELL", "wget --no-verbose --tries=1 --spider http://127.0.0.1:9898/ || exit 1"]
       interval: 30s
@@ -42,3 +42,10 @@ networks:
   proxy:
     driver: bridge
     external: true
+volumes:
+  unionfs_data:
+    driver: local
+    driver_opts:
+      type: none
+      o: bind
+      device: ${POOL_ROOT:-/mnt}/data

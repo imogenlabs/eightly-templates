@@ -15,12 +15,19 @@ services:
     networks:
       - proxy
     volumes:
-      - /opt/system/dind-swarm-worker/certs:/certs:rw
-      - /opt/system/dind-swarm-worker/var/:/var/lib/docker:rw
-      - /opt/system/dind-swarm-worker/etc:/etc/docker:rw
-      - ${APPFOLDER}/dind-swarm-worker/mnt:/mnt:rw
+      - ${APPFOLDER}/dind-swarm-worker/certs:/certs:rw
+      - ${APPFOLDER}/dind-swarm-worker/var/:/var/lib/docker:rw
+      - ${APPFOLDER}/dind-swarm-worker/etc:/etc/docker:rw
+      - unionfs_data:/mnt:rw
     privileged: true
 networks:
   proxy:
     driver: bridge
     external: true
+volumes:
+  unionfs_data:
+    driver: local
+    driver_opts:
+      type: none
+      o: bind
+      device: ${POOL_ROOT:-/mnt}/data

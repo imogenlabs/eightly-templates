@@ -39,8 +39,8 @@ services:
       - proxy
     volumes:
       - ${APPFOLDER}/file-centipede:/config:rw
-      - /opt/data:/storage:ro
-      - ${APPFOLDER}/filecentipede/output:/output:rw
+      - unionfs_data:/storage:ro
+      - unionfs_data:/output:rw
     healthcheck:
       test: ["CMD-SHELL", "wget --no-verbose --tries=1 --spider http://127.0.0.1:5800/ || exit 1"]
       interval: 30s
@@ -61,3 +61,11 @@ networks:
   proxy:
     driver: bridge
     external: true
+
+volumes:
+  unionfs_data:
+    driver: local
+    driver_opts:
+      type: none
+      o: bind
+      device: ${POOL_ROOT:-/mnt}/data

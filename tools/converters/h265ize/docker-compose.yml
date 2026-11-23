@@ -17,9 +17,16 @@ services:
     networks:
       - proxy
     volumes:
-      - /mnt:/mnt:rw
-      - /opt/h265ize/temp:/tmp:rw
+      - unionfs_data:/mnt:rw
+      - ${APPFOLDER}/h265ize/temp:/tmp:rw
 networks:
   proxy:
     driver: bridge
     external: true
+volumes:
+  unionfs_data:
+    driver: local
+    driver_opts:
+      type: none
+      o: bind
+      device: ${POOL_ROOT:-/mnt}/data

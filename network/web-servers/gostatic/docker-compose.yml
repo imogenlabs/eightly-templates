@@ -14,7 +14,7 @@ services:
     networks:
       - proxy
     volumes:
-      - /opt/Appdata/goStatic:/srv/http:rw
+      - unionfs_data:/srv/http:rw
     # EOS-2715: no health check on purpose; the image has no shell and no health check of its own, so nothing can be run inside it to check the app.
     healthcheck:
       disable: true
@@ -32,3 +32,10 @@ networks:
   proxy:
     driver: bridge
     external: true
+volumes:
+  unionfs_data:
+    driver: local
+    driver_opts:
+      type: none
+      o: bind
+      device: ${POOL_ROOT:-/mnt}/data

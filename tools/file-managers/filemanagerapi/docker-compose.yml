@@ -22,7 +22,7 @@ services:
     networks:
       - proxy
     volumes:
-      - /opt/data:/opt/data:rw
+      - unionfs_data:/opt/data:rw
     healthcheck:
       test: ["CMD-SHELL", "for f in /proc/net/tcp /proc/net/tcp6; do [ -r $$f ] || continue; while read -r n a b s r; do case \"$$a/$$s\" in *:1F40/0A) exit 0;; esac; done < $$f; done; exit 1 # port 8000 listening"]
       interval: 30s
@@ -43,3 +43,11 @@ networks:
   proxy:
     driver: bridge
     external: true
+
+volumes:
+  unionfs_data:
+    driver: local
+    driver_opts:
+      type: none
+      o: bind
+      device: ${POOL_ROOT:-/mnt}/data
