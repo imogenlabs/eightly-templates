@@ -9,14 +9,17 @@ services:
       - PGID=${PGID:-1000}
       - PUID=${PUID:-1000}
       - TZ=${TZ:-UTC}
-      - REPO_URL=https://github.com/example/repo
+      - REPO_URL=${DOCKER_GITHUB_ACTIONS_RUNNER_REPO_URL}
+      - ACCESS_TOKEN=${DOCKER_GITHUB_ACTIONS_RUNNER_ACCESS_TOKEN}
       - RUNNER_SCOPE=repo
-      - RUNNER_WORKDIR=/
+      # Job containers are started on the host's Docker, so the work folder has to
+      # be the same path on the host and in this container.
+      - RUNNER_WORKDIR=${APPFOLDER}/github_runner/work
       - CONFIGURED_ACTIONS_RUNNER_FILES_DIR=/runner/persistent_files
     networks:
       - proxy
     volumes:
-      - /tmp/runner:/tmp/runner:rw
+      - ${APPFOLDER}/github_runner/work:${APPFOLDER}/github_runner/work:rw
       - ${APPFOLDER}/github_runner/persistent_files:/runner/persistent_files:rw
       - /var/run/docker.sock:/var/run/docker.sock:rw
 networks:
