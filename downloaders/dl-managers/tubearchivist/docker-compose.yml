@@ -5,19 +5,30 @@ services:
     container_name: tubearchivist
     image: bbilly1/tubearchivist:latest
     restart: unless-stopped
+    depends_on:
+      tubearchivist-elasticsearch:
+        condition: service_healthy
+      tubearchivist-redis:
+        condition: service_healthy
     environment:
       - PGID=${PGID:-1000}
       - PUID=${PUID:-1000}
-      - TZ=America/New_York
+      - TZ=${TZ:-UTC}
+      - ES_URL=http://tubearchivist-elasticsearch:9200
+      - REDIS_CON=redis://tubearchivist-redis:6379
+      - TA_HOST=${TA_HOST}
+      - TA_USERNAME=tubearchivist
+      - TA_PASSWORD=${TUBEARCHIVIST_ADMIN_PASSWORD}
+      - ELASTIC_PASSWORD=${TUBEARCHIVIST_DB_PASSWORD}
     ports:
       - 8000:8000/tcp
     networks:
       - proxy
     volumes:
-      - /youtube:/youtube:rw
-      - /cache:/cache:rw
+      - ${POOL_ROOT:-/mnt}/data/tubearchivist/youtube:/youtube:rw
+      - ${APPFOLDER}/tubearchivist/cache:/cache:rw
     healthcheck:
-      test: ["CMD-SHELL", "curl -fsS -o /dev/null 'http://127.0.0.1:8000/' || exit 1"]
+      test: ["CMD-SHELL", "curl -fsS -o /dev/null 'http://127.0.0.1:8000/api/health/' || exit 1"]
       interval: 30s
       timeout: 10s
       retries: 3
@@ -32,7 +43,48 @@ services:
       - "traefik.http.routers.tubearchivist-rtr.middlewares=chain-authelia@file"
       - "traefik.http.routers.tubearchivist-rtr.service=tubearchivist-svc"
       - "traefik.http.services.tubearchivist-svc.loadbalancer.server.port=8000"
+  tubearchivist-elasticsearch:
+    hostname: tubearchivist-elasticsearch
+    container_name: tubearchivist-elasticsearch
+    image: bbilly1/tubearchivist-es:latest
+    restart: unless-stopped
+    environment:
+      - ELASTIC_PASSWORD=${TUBEARCHIVIST_DB_PASSWORD}
+      - ES_JAVA_OPTS=-Xms1g -Xmx1g
+      - ES_SETTING_XPACK_SECURITY_ENABLED=true
+      - ES_SETTING_DISCOVERY_TYPE=single-node
+      - ES_SETTING_PATH_REPO=/usr/share/elasticsearch/data/snapshot
+    ulimits:
+      memlock:
+        soft: -1
+        hard: -1
+    networks:
+      - proxy
+    volumes:
+      - tubearchivist_es:/usr/share/elasticsearch/data
+    healthcheck:
+      test: ["CMD-SHELL", "curl -fsS -u elastic:$$ELASTIC_PASSWORD http://127.0.0.1:9200/_cluster/health || exit 1"]
+      interval: 30s
+      timeout: 10s
+      retries: 10
+      start_period: 60s
+  tubearchivist-redis:
+    hostname: tubearchivist-redis
+    container_name: tubearchivist-redis
+    image: redis:7-alpine
+    restart: unless-stopped
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/tubearchivist/redis:/data:rw
+    healthcheck:
+      test: ["CMD-SHELL", "redis-cli ping | grep -q PONG"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
 networks:
   proxy:
     driver: bridge
     external: true
+volumes:
+  tubearchivist_es:
