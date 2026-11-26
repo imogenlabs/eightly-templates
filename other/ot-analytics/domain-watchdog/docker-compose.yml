@@ -20,7 +20,7 @@ services:
       - HTTP_SECURE_COOKIE=false
       - APP_ENV=prod
       - APP_SECRET=${DOMAIN_WATCHDOG_APP_SECRET}
-      - DATABASE_URL=postgresql://app:${DOMAIN_WATCHDOG_DB_PASSWORD}@domain-watchdog-db:5432/app?serverVersion=17&charset=utf8
+      - DATABASE_URL=postgresql://app:${DOMAIN_WATCHDOG_DB_PASSWORD}@domain-watchdog-db:5432/app?serverVersion=18&charset=utf8
       - LOCK_DSN=redis://domain-watchdog-valkey:6379
       - MESSENGER_ASYNC_TRANSPORT_DSN=redis://domain-watchdog-valkey:6379/messages
       - MESSENGER_RDAP_LOW_TRANSPORT_DSN=redis://domain-watchdog-valkey:6379/messages-rdap-low
@@ -62,7 +62,7 @@ services:
       - MESSENGER_CONSUMER_NAME=worker
       - APP_ENV=prod
       - APP_SECRET=${DOMAIN_WATCHDOG_APP_SECRET}
-      - DATABASE_URL=postgresql://app:${DOMAIN_WATCHDOG_DB_PASSWORD}@domain-watchdog-db:5432/app?serverVersion=17&charset=utf8
+      - DATABASE_URL=postgresql://app:${DOMAIN_WATCHDOG_DB_PASSWORD}@domain-watchdog-db:5432/app?serverVersion=18&charset=utf8
       - LOCK_DSN=redis://domain-watchdog-valkey:6379
       - MESSENGER_ASYNC_TRANSPORT_DSN=redis://domain-watchdog-valkey:6379/messages
       - MESSENGER_RDAP_LOW_TRANSPORT_DSN=redis://domain-watchdog-valkey:6379/messages-rdap-low
@@ -74,7 +74,7 @@ services:
   domain-watchdog-db:
     hostname: domain-watchdog-db
     container_name: domain-watchdog-db
-    image: postgres:17-alpine
+    image: postgres:alpine
     restart: unless-stopped
     environment:
       - POSTGRES_DB=app
@@ -83,7 +83,7 @@ services:
     networks:
       - proxy
     volumes:
-      - ${APPFOLDER}/domain-watchdog/db:/var/lib/postgresql/data:rw
+      - ${APPFOLDER}/domain-watchdog/db:/var/lib/postgresql:rw
     healthcheck:
       test: ["CMD-SHELL", "pg_isready -U app -d app"]
       interval: 10s
@@ -93,7 +93,7 @@ services:
   domain-watchdog-valkey:
     hostname: domain-watchdog-valkey
     container_name: domain-watchdog-valkey
-    image: valkey/valkey:8-alpine
+    image: valkey/valkey:alpine
     restart: unless-stopped
     networks:
       - proxy

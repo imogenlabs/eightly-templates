@@ -48,7 +48,7 @@ services:
   libredesk-db:
     hostname: libredesk-db
     container_name: libredesk-db
-    image: postgres:17-alpine
+    image: postgres:alpine
     restart: unless-stopped
     environment:
       - POSTGRES_USER=libredesk
@@ -57,7 +57,7 @@ services:
     networks:
       - proxy
     volumes:
-      - ${APPFOLDER}/libredesk/db:/var/lib/postgresql/data:rw
+      - ${APPFOLDER}/libredesk/db:/var/lib/postgresql:rw
     healthcheck:
       test: ["CMD-SHELL", "pg_isready -U libredesk -d libredesk"]
       interval: 10s
@@ -66,7 +66,7 @@ services:
   libredesk-redis:
     hostname: libredesk-redis
     container_name: libredesk-redis
-    image: redis:7-alpine
+    image: redis:alpine
     restart: unless-stopped
     networks:
       - proxy

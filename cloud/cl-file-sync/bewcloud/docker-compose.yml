@@ -47,7 +47,7 @@ services:
   bewcloud-db:
     hostname: bewcloud-db
     container_name: bewcloud-db
-    image: postgres:17-alpine
+    image: postgres:alpine
     restart: unless-stopped
     environment:
       - POSTGRES_USER=postgres
@@ -56,7 +56,7 @@ services:
     networks:
       - proxy
     volumes:
-      - ${APPFOLDER}/bewcloud/db:/var/lib/postgresql/data
+      - ${APPFOLDER}/bewcloud/db:/var/lib/postgresql
     healthcheck:
       test: ["CMD-SHELL", "pg_isready -U postgres -d bewcloud"]
       interval: 10s
