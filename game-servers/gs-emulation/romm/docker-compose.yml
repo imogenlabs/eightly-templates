@@ -5,15 +5,20 @@ services:
     container_name: romm
     image: rommapp/romm:latest
     restart: unless-stopped
+    depends_on:
+      romm-db:
+        condition: service_healthy
     environment:
       - PGID=${PGID:-1000}
       - PUID=${PUID:-1000}
       - TZ=${TZ:-UTC}
       - ROMM_DB_DRIVER=mariadb
-      - DB_HOST=mariadb
+      - DB_HOST=romm-db
       - DB_PORT=3306
       - DB_NAME=romm
       - DB_USER=romm
+      - DB_PASSWD=${ROMM_DB_PASSWORD}
+      - ROMM_AUTH_SECRET_KEY=${ROMM_AUTH_SECRET_KEY}
       - DISABLE_CSRF_PROTECTION=false
       - DISABLE_DOWNLOAD_ENDPOINT_AUTH=false
       - DISABLE_USERPASS_LOGIN=false
@@ -37,7 +42,7 @@ services:
     networks:
       - proxy
     volumes:
-      - /romm/library:/romm/library/:rw
+      - ${POOL_ROOT:-/mnt}/data/romm/library:/romm/library/:rw
       - ${APPFOLDER}/romm/romm/resources/:/romm/resources/:rw
       - ${APPFOLDER}/romm/romm/assets/:/romm/assets/:rw
       - ${APPFOLDER}/romm/romm/config/:/romm/config/:rw
@@ -58,6 +63,27 @@ services:
       - "traefik.http.routers.romm-rtr.middlewares=chain-authelia@file"
       - "traefik.http.routers.romm-rtr.service=romm-svc"
       - "traefik.http.services.romm-svc.loadbalancer.server.port=8080"
+  romm-db:
+    hostname: romm-db
+    container_name: romm-db
+    image: mariadb:11
+    restart: unless-stopped
+    environment:
+      - MARIADB_ROOT_PASSWORD=${ROMM_DB_ROOT_PASSWORD}
+      - MARIADB_DATABASE=romm
+      - MARIADB_USER=romm
+      - MARIADB_PASSWORD=${ROMM_DB_PASSWORD}
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/romm/db:/var/lib/mysql:rw
+    healthcheck:
+      test: ["CMD", "healthcheck.sh", "--connect", "--innodb_initialized"]
+      start_period: 30s
+      start_interval: 10s
+      interval: 10s
+      timeout: 5s
+      retries: 5
 networks:
   proxy:
     driver: bridge
