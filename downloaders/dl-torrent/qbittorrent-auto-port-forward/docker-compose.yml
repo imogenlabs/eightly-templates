@@ -13,12 +13,12 @@ services:
       # Was the literal `adminadmin`: one credential shared by every install of
       # this template, and the first guess on any wordlist (EOS-1137).
       - QBT_PASSWORD=${QBITTORRENT_AUTO_PORT_FORWARD_QBT_PASSWORD}
-      - QBT_ADDR=http://localhost:8080
-      - PORT_FILE=/config/forwarded_port.txt
+      - QBT_ADDR=http://qbittorrent:8080
+      - PORT_FILE=/config/forwarded_port
     networks:
       - proxy
     volumes:
-      - /config/forwarded_port.txt:/config/forwarded_port.txt:ro
+      - ${APPFOLDER}/gluetun:/config:ro
 networks:
   proxy:
     driver: bridge
