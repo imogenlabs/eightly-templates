@@ -17,6 +17,9 @@ services:
       - PGID=${PGID:-1000}
       - TZ=${TZ}
       - LIBREDESK_APP__ENCRYPTION_KEY=${LIBREDESK_APP_SECRET_KEY}
+      # Read on first install only. Sign in as "System" with it; it needs an
+      # upper- and lower-case letter, a digit and a symbol (EOS-2983).
+      - LIBREDESK_SYSTEM_USER_PASSWORD=${LIBREDESK_SYSTEM_USER_PASSWORD}
       - LIBREDESK_APP__SERVER__ADDRESS=0.0.0.0:9000
       - LIBREDESK_DB__HOST=libredesk-db
       - LIBREDESK_DB__PORT=5432
