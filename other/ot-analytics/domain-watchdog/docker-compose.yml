@@ -4,19 +4,34 @@ services:
     image: maelgangloff/domain-watchdog:latest
     container_name: domain-watchdog
     restart: unless-stopped
+    depends_on:
+      domain-watchdog-db:
+        condition: service_healthy
+      domain-watchdog-valkey:
+        condition: service_healthy
     ports:
-      - 1:8080
-      - 1:8086
+      - 8104:80
     environment:
       - PUID=${PUID:-1000}
       - PGID=${PGID:-1000}
       - TZ=${TZ}
+      - SERVER_NAME=:80
+      # The Open link is plain http, and a secure cookie is never sent back over it.
+      - HTTP_SECURE_COOKIE=false
+      - APP_ENV=prod
+      - APP_SECRET=${DOMAIN_WATCHDOG_APP_SECRET}
+      - DATABASE_URL=postgresql://app:${DOMAIN_WATCHDOG_DB_PASSWORD}@domain-watchdog-db:5432/app?serverVersion=17&charset=utf8
+      - LOCK_DSN=redis://domain-watchdog-valkey:6379
+      - MESSENGER_ASYNC_TRANSPORT_DSN=redis://domain-watchdog-valkey:6379/messages
+      - MESSENGER_RDAP_LOW_TRANSPORT_DSN=redis://domain-watchdog-valkey:6379/messages-rdap-low
+      - MESSENGER_RDAP_HIGH_TRANSPORT_DSN=redis://domain-watchdog-valkey:6379/messages-rdap-high
     volumes:
-      - ${APPFOLDER}/domain-watchdog:/config
+      - ${APPFOLDER}/domain-watchdog/caddy/data:/data
+      - ${APPFOLDER}/domain-watchdog/caddy/config:/config
     networks:
       - proxy
     healthcheck:
-      test: ["CMD-SHELL", "curl -fsS -o /dev/null 'http://127.0.0.1:8080/' || exit 1"]
+      test: ["CMD-SHELL", "curl -fsS -o /dev/null 'http://127.0.0.1:80/' || exit 1"]
       interval: 30s
       timeout: 10s
       retries: 3
@@ -30,7 +45,65 @@ services:
       - "traefik.http.routers.domain-watchdog-rtr.tls.certresolver=cloudflare"
       - "traefik.http.routers.domain-watchdog-rtr.middlewares=chain-authelia@file"
       - "traefik.http.routers.domain-watchdog-rtr.service=domain-watchdog-svc"
-      - "traefik.http.services.domain-watchdog-svc.loadbalancer.server.port=8080"
+      - "traefik.http.services.domain-watchdog-svc.loadbalancer.server.port=80"
+  domain-watchdog-worker:
+    hostname: domain-watchdog-worker
+    container_name: domain-watchdog-worker
+    image: maelgangloff/domain-watchdog:latest
+    restart: unless-stopped
+    command: php /app/bin/console messenger:consume --all --time-limit=3600 -vvv
+    depends_on:
+      domain-watchdog-db:
+        condition: service_healthy
+      domain-watchdog-valkey:
+        condition: service_healthy
+    environment:
+      - TZ=${TZ}
+      - MESSENGER_CONSUMER_NAME=worker
+      - APP_ENV=prod
+      - APP_SECRET=${DOMAIN_WATCHDOG_APP_SECRET}
+      - DATABASE_URL=postgresql://app:${DOMAIN_WATCHDOG_DB_PASSWORD}@domain-watchdog-db:5432/app?serverVersion=17&charset=utf8
+      - LOCK_DSN=redis://domain-watchdog-valkey:6379
+      - MESSENGER_ASYNC_TRANSPORT_DSN=redis://domain-watchdog-valkey:6379/messages
+      - MESSENGER_RDAP_LOW_TRANSPORT_DSN=redis://domain-watchdog-valkey:6379/messages-rdap-low
+      - MESSENGER_RDAP_HIGH_TRANSPORT_DSN=redis://domain-watchdog-valkey:6379/messages-rdap-high
+    networks:
+      - proxy
+    healthcheck:
+      disable: true
+  domain-watchdog-db:
+    hostname: domain-watchdog-db
+    container_name: domain-watchdog-db
+    image: postgres:17-alpine
+    restart: unless-stopped
+    environment:
+      - POSTGRES_DB=app
+      - POSTGRES_USER=app
+      - POSTGRES_PASSWORD=${DOMAIN_WATCHDOG_DB_PASSWORD}
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/domain-watchdog/db:/var/lib/postgresql/data:rw
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U app -d app"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 30s
+  domain-watchdog-valkey:
+    hostname: domain-watchdog-valkey
+    container_name: domain-watchdog-valkey
+    image: valkey/valkey:8-alpine
+    restart: unless-stopped
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/domain-watchdog/valkey:/data:rw
+    healthcheck:
+      test: ["CMD-SHELL", "valkey-cli ping | grep -q PONG"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
 networks:
   proxy:
     driver: bridge
