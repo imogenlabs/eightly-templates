@@ -6,6 +6,7 @@ services:
     image: maxmindinc/geoipupdate
     restart: unless-stopped
     environment:
+      - GEOIPUPDATE_LICENSE_KEY=${MAXMIND_LICENSE_KEY}
       - PGID=${PGID:-1000}
       - PUID=${PUID:-1000}
       - TZ=${TZ:-UTC}
