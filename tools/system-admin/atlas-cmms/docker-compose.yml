@@ -1,7 +1,7 @@
 version: "3"
 services:
   atlas-cmms:
-    image: intelloop/atlas-cmms-frontend:v1.7.0
+    image: intelloop/atlas-cmms-frontend:latest
     container_name: atlas-cmms
     restart: unless-stopped
     ports:
@@ -16,6 +16,7 @@ services:
       - INVITATION_VIA_EMAIL=${INVITATION_VIA_EMAIL:-false}
       - CLOUD_VERSION=${CLOUD_VERSION:-false}
       - LDAP_ENABLED=${LDAP_ENABLED:-false}
+      - GOOGLE_TRACKING_ID=
     volumes:
       - ${APPFOLDER}/atlas-cmms:/config
     networks:
