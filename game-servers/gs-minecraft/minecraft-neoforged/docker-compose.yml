@@ -9,8 +9,9 @@ services:
       - PGID=${PGID:-1000}
       - PUID=${PUID:-1000}
       - TZ=${TZ:-UTC}
-      - ACCEPT_EULA=false
+      - EULA=${EULA}
+      - TYPE=NEOFORGE
+      - MEMORY=4G
     network_mode: host
     volumes:
-      - ${APPFOLDER}/minecraft-neoforged/MCserver/backups/:/MCserver/backups/:rw,slave
-      - ${APPFOLDER}/minecraft-server:/MCserver:rw
+      - ${APPFOLDER}/minecraft-neoforged/data:/data:rw

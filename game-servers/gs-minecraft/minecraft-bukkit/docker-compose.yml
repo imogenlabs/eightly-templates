@@ -9,12 +9,9 @@ services:
       - PGID=${PGID:-1000}
       - PUID=${PUID:-1000}
       - TZ=${TZ:-UTC}
-      - GAME_PORT=25565
-      - ACCEPT_EULA=false
-      - XMX_SIZE=4G
-      - XMS_SIZE=2G
-      - XMN_SIZE=1G
+      - EULA=${EULA}
+      - TYPE=BUKKIT
+      - MEMORY=4G
     network_mode: host
     volumes:
-      - ${APPFOLDER}/minecraft-bukkit/MCserver/backups/:/MCserver/backups/:rw
-      - ${APPFOLDER}/minecraft-bukkit-server:/MCserver:rw
+      - ${APPFOLDER}/minecraft-bukkit/data:/data:rw
