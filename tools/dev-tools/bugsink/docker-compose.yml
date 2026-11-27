@@ -13,7 +13,9 @@ services:
       - BEHIND_HTTPS_PROXY=false
       - BASE_URL=http://localhost:8000
       - PORT=8000
-      - SECRET_KEY=${BUGSINK_SECRET_KEY}
+      # Bugsink's start check refuses a key under 50 characters; two made-up
+      # secrets side by side give 64.
+      - SECRET_KEY=${BUGSINK_SECRET_KEY}${BUGSINK_SECOND_SECRET}
     ports:
       - 8000:8000/tcp
     networks:
