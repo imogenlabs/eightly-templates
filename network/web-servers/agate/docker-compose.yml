@@ -5,6 +5,7 @@ services:
     container_name: agate
     image: ghcr.io/mbrubeck/agate:latest
     restart: unless-stopped
+    command: ["--hostname", "${AGATE_HOSTNAME}"]
     environment:
       - PGID=${PGID:-1000}
       - PUID=${PUID:-1000}

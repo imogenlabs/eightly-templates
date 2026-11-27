@@ -9,6 +9,8 @@ services:
       - PGID=${PGID:-1000}
       - PUID=${PUID:-1000}
       - TZ=${TZ:-UTC}
+      # Any 32-character key, or base64: followed by a base64-encoded 32-byte key.
+      - APP_KEY=${CACHET_APP_KEY}
     ports:
       - 8000:8000/tcp
     networks:
