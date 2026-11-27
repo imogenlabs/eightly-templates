@@ -52,7 +52,12 @@ services:
     image: maelgangloff/domain-watchdog:latest
     restart: unless-stopped
     command: php /app/bin/console messenger:consume --all --time-limit=3600 -vvv
+    # The image's start script applies the database schema in every container that
+    # runs it. Started together, app and worker both create it and one exits; the
+    # worker starts once the app has finished.
     depends_on:
+      domain-watchdog:
+        condition: service_healthy
       domain-watchdog-db:
         condition: service_healthy
       domain-watchdog-valkey:
