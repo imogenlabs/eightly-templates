@@ -14,7 +14,7 @@ services:
     networks:
       - proxy
     volumes:
-      - /tmp:/tmp:rw
+      - ${APPFOLDER}/morphos/tmp:/tmp:rw
     healthcheck:
       test: ["CMD-SHELL", "for f in /proc/net/tcp /proc/net/tcp6; do [ -r $$f ] || continue; while read -r n a b s r; do case \"$$a/$$s\" in *:1F90/0A) exit 0;; esac; done < $$f; done; exit 1 # port 8080 listening"]
       interval: 30s
