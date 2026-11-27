@@ -12,7 +12,7 @@ services:
     networks:
       - proxy
     volumes:
-      - /opt/data:/opt/data:ro
+      - ${POOL_ROOT:-/mnt}/data/resticprofile:/opt/data:ro
       - ${APPFOLDER}/resticprofile/profiles:/resticprofile:ro
       - ${APPFOLDER}/resticprofile/pass:/pass:ro
       - ${APPFOLDER}/resticprofile/crontab:/crontab:ro

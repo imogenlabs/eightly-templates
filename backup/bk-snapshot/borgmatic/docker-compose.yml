@@ -12,10 +12,9 @@ services:
     networks:
       - proxy
     volumes:
-      - /opt/data:/opt/data:ro
-      - /boot:/boot:ro
-      - /opt/data/borg_backup/repo:/opt/borg-repository:rw,slave
-      - /opt/data/borg_backup/cache:/root/.cache/borg:rw,slave
+      - ${POOL_ROOT:-/mnt}/data/borgmatic/source:/opt/data:ro
+      - ${POOL_ROOT:-/mnt}/data/borgmatic/repository:/opt/borg-repository:rw
+      - ${APPFOLDER}/borgmatic/cache:/root/.cache/borg:rw
       - ${APPFOLDER}/borgmatic/config:/etc/borgmatic.d:rw
       - ${APPFOLDER}/borgmatic/borg_keys:/root/.config/borg:rw
       - ${APPFOLDER}/borgmatic/state:/root/.local/state/borgmatic:rw

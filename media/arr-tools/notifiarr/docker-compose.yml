@@ -16,9 +16,8 @@ services:
     networks:
       - proxy
     volumes:
-      - /opt/disk1:/storage/1:ro
-      - ${APPFOLDER}/Notifiarr/:/config:rw
-      - /var/run/utmp:/var/run/utmp:ro
+      - ${POOL_ROOT:-/mnt}/data/notifiarr:/storage/1:ro
+      - ${APPFOLDER}/notifiarr/:/config:rw
       - /etc/machine-id:/etc/machine-id:ro
     privileged: true
     healthcheck:

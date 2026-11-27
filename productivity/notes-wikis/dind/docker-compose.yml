@@ -15,10 +15,10 @@ services:
     networks:
       - proxy
     volumes:
-      - /opt/system/dind/certs:/certs:rw
-      - /opt/system/dind/var/:/var/lib/docker:rw
-      - /opt/system/dind/etc:/etc/docker:rw
-      - ${APPFOLDER}/dind/mnt:/mnt:rw
+      - ${APPFOLDER}/dind/certs:/certs:rw
+      - ${APPFOLDER}/dind/var:/var/lib/docker:rw
+      - ${APPFOLDER}/dind/etc:/etc/docker:rw
+      - ${POOL_ROOT:-/mnt}/data/dind:/mnt:rw
     privileged: true
 networks:
   proxy:

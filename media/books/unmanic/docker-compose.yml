@@ -17,7 +17,7 @@ services:
     volumes:
       - "${APPFOLDER}/unmanic:/config:rw"
       - "${APPFOLDER}/unmanic/tmp:/tmp/unmanic:rw"
-      - "unionfs:/mnt"
+      - "${POOL_ROOT:-/mnt}/data/unmanic:/mnt:rw"
     labels:
       - "traefik.enable=true"
       - "traefik.docker.network=proxy"
@@ -33,10 +33,3 @@ networks:
   proxy:
     driver: bridge
     external: true
-volumes:
-  unionfs:
-    driver: local
-    driver_opts:
-      type: none
-      o: bind
-      device: ${POOL_ROOT:-/mnt}

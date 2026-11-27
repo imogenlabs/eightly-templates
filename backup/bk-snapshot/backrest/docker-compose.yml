@@ -20,8 +20,8 @@ services:
       - ${APPFOLDER}/backrest/config:/config:rw
       - ${APPFOLDER}/backrest/cache:/cache:rw
       - ${APPFOLDER}/backrest/data:/data:rw
-      - ${APPFOLDER}/backrest/repos:/repos:rw
-      - /opt/backup:/backup:ro
+      - ${POOL_ROOT:-/mnt}/data/backrest/repos:/repos:rw
+      - ${POOL_ROOT:-/mnt}/data/backrest/source:/backup:ro
     healthcheck:
       test: ["CMD-SHELL", "wget --no-verbose --tries=1 --spider http://127.0.0.1:9898/ || exit 1"]
       interval: 30s

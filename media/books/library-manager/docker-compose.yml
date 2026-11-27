@@ -14,7 +14,7 @@ services:
     networks:
       - proxy
     volumes:
-      - /opt/media/audiobooks:/audiobooks:rw
+      - ${POOL_ROOT:-/mnt}/data/library-manager:/audiobooks:rw
       - ${APPFOLDER}/library-manager:/data:rw
     healthcheck:
       test: ["CMD-SHELL", "curl -fsS -o /dev/null 'http://127.0.0.1:5757/' || exit 1"]

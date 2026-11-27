@@ -18,8 +18,8 @@ services:
       - OPT_LIRC=N
     network_mode: host
     volumes:
-      - ${APPFOLDER}/sagetv/:/opt/sagetv:rw
-      - /opt/media/sagetv/:/var/media:rw
-      - /opt/media/videos/:/var/mediaext:rw
-      - /opt/data:/data:rw
+      - ${APPFOLDER}/sagetvopen-sagetv-server-java8/:/opt/sagetv:rw
+      - ${POOL_ROOT:-/mnt}/data/sagetvopen-sagetv-server-java8/recordings:/var/media:rw
+      - ${POOL_ROOT:-/mnt}/data/sagetvopen-sagetv-server-java8/imports:/var/mediaext:ro
+      - ${POOL_ROOT:-/mnt}/data/sagetvopen-sagetv-server-java8/library:/data:ro
     privileged: true

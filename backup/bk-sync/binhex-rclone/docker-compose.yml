@@ -28,7 +28,7 @@ services:
       - proxy
     volumes:
       - ${APPFOLDER}/rclone:/config:rw
-      - /opt/data:/media:rw
+      - ${POOL_ROOT:-/mnt}/data/binhex-rclone:/media:rw
     healthcheck:
       test: ["CMD-SHELL", "curl -fsS -o /dev/null 'http://127.0.0.1:5572/' || exit 1"]
       interval: 30s

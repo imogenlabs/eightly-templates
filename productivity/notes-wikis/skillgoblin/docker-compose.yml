@@ -19,7 +19,7 @@ services:
       - proxy
     volumes:
       - ${APPFOLDER}/skillgoblin/:/app/data/database:rw
-      - /opt/tutorials/:/app/data/content:rw
+      - ${POOL_ROOT:-/mnt}/data/skillgoblin:/app/data/content:ro
     healthcheck:
       test: ["CMD-SHELL", "wget --no-verbose --tries=1 --spider http://127.0.0.1:3000/ || exit 1"]
       interval: 30s

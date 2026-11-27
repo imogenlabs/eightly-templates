@@ -15,9 +15,8 @@ services:
     networks:
       - proxy
     volumes:
-      - /opt/data/SSD/www/:/web:rw
-      - /opt/data/SSD/appdata/apache-php/logs/:/logs:rw
-      - /etc/localtime:/etc/localtime:ro
+      - ${POOL_ROOT:-/mnt}/data/apache-php:/web:rw
+      - ${APPFOLDER}/apache-php/logs:/logs:rw
       - ${APPFOLDER}/Apache-PHP:/config:rw
     healthcheck:
       test: ["CMD-SHELL", "curl -fsS -o /dev/null 'http://127.0.0.1:80/' || exit 1"]

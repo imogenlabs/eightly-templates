@@ -9,6 +9,9 @@ services:
       - PGID=${PGID:-1000}
       - PUID=${PUID:-1000}
       - TZ=${TZ:-UTC}
+      # Base64-encoded 32-byte key (openssl rand -base64 32).
+      - DATA_KEY=${DATA_KEY}
+      - SESSION_SECRET=${SESSION_SECRET}
       - DATABASE_URL=postgres://POSTGRES_USER:POSTGRES_PASSWORD@POSTGRES_IP:5432/AuthPortaldb?sslmode=disable
       - APP_BASE_URL=http://IP_ADDRESS:PORT
       - MEDIA_SERVER=${MEDIA_SERVER:-plex}

@@ -23,7 +23,7 @@ services:
       - proxy
     volumes:
       - ${APPFOLDER}/krusader:/config:rw
-      - /opt/data:/media:rw
+      - ${POOL_ROOT:-/mnt}/data/binhex-krusader:/media:rw
     privileged: true
     healthcheck:
       test: ["CMD-SHELL", "curl -fsS -o /dev/null 'http://127.0.0.1:6080/' || exit 1"]
