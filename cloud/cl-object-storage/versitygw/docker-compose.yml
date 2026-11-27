@@ -8,5 +8,12 @@ services:
       - PUID=${PUID:-1000}
       - PGID=${PGID:-1000}
       - TZ=${TZ}
+      # An S3 gateway over a plain folder: buckets are directories under /data.
+      - VGW_BACKEND=posix
+      - VGW_BACKEND_ARG=/data
+      - ROOT_ACCESS_KEY=admin
+      - ROOT_SECRET_KEY=${ROOT_SECRET_KEY}
+    ports:
+      - 7071:7070
     volumes:
-      - ${APPFOLDER}/versitygw:/config
+      - ${APPFOLDER}/versitygw/data:/data
