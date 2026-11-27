@@ -9,7 +9,9 @@ services:
       - PGID=${PGID:-1000}
       - PUID=${PUID:-1000}
       - TZ=${TZ:-UTC}
-      - JWT_SECRET=${NOTEMARK_JWT_SECRET}
+      # Base64 that must decode to at least 32 bytes: two made-up secrets side by
+      # side are 64 base64 characters, 48 bytes.
+      - JWT_SECRET=${NOTEMARK_JWT_SECRET}${NOTEMARK_SECOND_SECRET}
       - PUBLIC_URL=${NOTEMARK_URL}
     ports:
       - 8000:8000/tcp
