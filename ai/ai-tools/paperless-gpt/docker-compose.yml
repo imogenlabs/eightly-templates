@@ -9,7 +9,7 @@ services:
       - PGID=${PGID:-1000}
       - PUID=${PUID:-1000}
       - TZ=${TZ:-UTC}
-      - PAPERLESS_BASE_URL=http://localhost:8080
+      - PAPERLESS_BASE_URL=${PAPERLESS_BASE_URL}
       - MANUAL_TAG=paperless-gpt
       - AUTO_TAG=paperless-gpt-auto
       - LLM_LANGUAGE=English
@@ -26,6 +26,7 @@ services:
       - AUTO_GENERATE_CORRESPONDENTS=true
       - AUTO_GENERATE_CREATED_DATE=true
       - OCR_LIMIT_PAGES=5
+      - PAPERLESS_API_TOKEN=${PAPERLESS_API_TOKEN}
     ports:
       - 8080:8080/tcp
     networks:
