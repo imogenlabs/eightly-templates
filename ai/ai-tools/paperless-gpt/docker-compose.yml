@@ -9,7 +9,7 @@ services:
       - PGID=${PGID:-1000}
       - PUID=${PUID:-1000}
       - TZ=${TZ:-UTC}
-      - PAPERLESS_BASE_URL=http://localhost:8080
+      - PAPERLESS_BASE_URL=${PAPERLESS_BASE_URL}
       - MANUAL_TAG=paperless-gpt
       - AUTO_TAG=paperless-gpt-auto
       - LLM_LANGUAGE=English
@@ -26,6 +26,13 @@ services:
       - AUTO_GENERATE_CORRESPONDENTS=true
       - AUTO_GENERATE_CREATED_DATE=true
       - OCR_LIMIT_PAGES=5
+      - PAPERLESS_API_TOKEN=${PAPERLESS_API_TOKEN}
+      # The image will not start without a provider and model. OpenAI, as the OCR
+      # settings above already use; for a local Ollama set LLM_PROVIDER=ollama,
+      # LLM_MODEL to its model and OLLAMA_HOST to its address.
+      - LLM_PROVIDER=openai
+      - LLM_MODEL=gpt-4o
+      - OPENAI_API_KEY=${OPENAI_API_KEY}
     ports:
       - 8080:8080/tcp
     networks:

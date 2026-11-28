@@ -9,6 +9,21 @@ services:
       - PGID=${PGID:-1000}
       - PUID=${PUID:-1000}
       - TZ=${TZ:-UTC}
+      - SLACK_END_POINT=${SLACK_END_POINT}
+      - SLACK_TOKEN=${SLACK_TOKEN}
+      - SLACK_CHANNEL=${SLACK_CHANNEL}
+      - MAIL_MAILSERVER=${MAIL_MAILSERVER}
+      - MAIL_MAIL_LOGIN=${MAIL_MAIL_LOGIN}
+      - MAIL_MAIL_PW=${MAIL_MAIL_PW}
+      - MAIL_FOLDER=INBOX
+      - GENERAL_LOG_LEVEL=INFO
+      - SLACK_SLACK_SENDER=Mail2Slack
+      - SLACK_SLACK_FALLBACK=New mail
+      - MAIL_AUTHOR_LINK=https://github.com/corgan2222/mail2slack
+      - MAIL_TITLE_LINK=https://github.com/corgan2222/mail2slack
+      - MAIL_FOOTER=mail2slack
+      - MAIL_FOOTER_ICON=https://raw.githubusercontent.com/corgan2222/mail2slack/master/docs/logo.png
+      - SLACK_ICON_URL=https://raw.githubusercontent.com/corgan2222/mail2slack/master/docs/logo.png
     networks:
       - proxy
 networks:
