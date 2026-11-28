@@ -8,5 +8,13 @@ services:
       - PUID=${PUID:-1000}
       - PGID=${PGID:-1000}
       - TZ=${TZ}
+      # First start creates the CA; the provisioner password is generated into
+      # /home/step/secrets/password.
+      - DOCKER_STEPCA_INIT_NAME=Home CA
+      # The names this CA answers on, comma-separated (for example the box's
+      # hostname and address); certificates are issued only for clients that reach it by one.
+      - DOCKER_STEPCA_INIT_DNS_NAMES=${STEPCA_DNS_NAMES}
+    ports:
+      - 9043:9000
     volumes:
-      - ${APPFOLDER}/step-ca:/config
+      - ${APPFOLDER}/step-ca/data:/home/step
