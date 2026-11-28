@@ -9,7 +9,7 @@ services:
       - PGID=${PGID:-1000}
       - PUID=${PUID:-1000}
       - TZ=${TZ:-UTC}
-      - APP_URL=http://localhost
+      - APP_URL=${POCKET_ID_URL}
       - TRUST_PROXY=false
       - UI_CONFIG_DISABLED=false
       - DB_PROVIDER=${DB_PROVIDER:-sqlite}
@@ -20,6 +20,7 @@ services:
       - GEOLITE_DB_URL=https://download.maxmind.com/app/geoip_download?edition_id=GeoLite2-City&license_key=%s&suffix=tar.gz
       - PORT=1411
       - HOST=0.0.0.0
+      - ENCRYPTION_KEY=${POCKET_ID_ENCRYPTION_KEY}
     ports:
       - 1411:1411/tcp
     networks:

@@ -1,19 +1,31 @@
 version: "3"
 services:
   bewcloud:
-    image: ghcr.io/bewcloud/bewcloud:v4.2.0
+    image: ghcr.io/bewcloud/bewcloud:latest
     container_name: bewcloud
     restart: unless-stopped
+    # The database starts empty, and the app does not create its own tables.
+    entrypoint: ["/bin/sh", "-ec"]
+    command: ["deno task migrate-db && exec deno task preview"]
+    depends_on:
+      bewcloud-db:
+        condition: service_healthy
     ports:
-      - 1:8000
-      - 1:5432
-      - 1:5232
+      - 8000:8000
     environment:
       - PUID=${PUID:-1000}
       - PGID=${PGID:-1000}
       - TZ=${TZ}
+      - PORT=8000
+      - POSTGRESQL_HOST=bewcloud-db
+      - POSTGRESQL_PORT=5432
+      - POSTGRESQL_USER=postgres
+      - POSTGRESQL_PASSWORD=${BEWCLOUD_DB_PASSWORD}
+      - POSTGRESQL_DBNAME=bewcloud
+      - JWT_SECRET=${BEWCLOUD_JWT_SECRET}
+      - PASSWORD_SALT=${BEWCLOUD_PASSWORD_SECRET}
     volumes:
-      - ${APPFOLDER}/bewcloud:/config
+      - ${APPFOLDER}/bewcloud/data-files:/app/data-files
     networks:
       - proxy
     healthcheck:
@@ -32,6 +44,24 @@ services:
       - "traefik.http.routers.bewcloud-rtr.middlewares=chain-authelia@file"
       - "traefik.http.routers.bewcloud-rtr.service=bewcloud-svc"
       - "traefik.http.services.bewcloud-svc.loadbalancer.server.port=8000"
+  bewcloud-db:
+    hostname: bewcloud-db
+    container_name: bewcloud-db
+    image: postgres:alpine
+    restart: unless-stopped
+    environment:
+      - POSTGRES_USER=postgres
+      - POSTGRES_PASSWORD=${BEWCLOUD_DB_PASSWORD}
+      - POSTGRES_DB=bewcloud
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/bewcloud/db:/var/lib/postgresql
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres -d bewcloud"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
 networks:
   proxy:
     driver: bridge

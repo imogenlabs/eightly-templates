@@ -4,16 +4,29 @@ services:
     image: libredesk/libredesk:latest
     container_name: libredesk
     restart: unless-stopped
+    command: ["sh", "-c", "./libredesk --install --idempotent-install --yes && ./libredesk --upgrade --yes && ./libredesk"]
+    depends_on:
+      libredesk-db:
+        condition: service_healthy
+      libredesk-redis:
+        condition: service_healthy
     ports:
       - 9000:9000
-      - 1:5432
-      - 1:6379
     environment:
       - PUID=${PUID:-1000}
       - PGID=${PGID:-1000}
       - TZ=${TZ}
+      - LIBREDESK_APP__ENCRYPTION_KEY=${LIBREDESK_APP_SECRET_KEY}
+      - LIBREDESK_APP__SERVER__ADDRESS=0.0.0.0:9000
+      - LIBREDESK_DB__HOST=libredesk-db
+      - LIBREDESK_DB__PORT=5432
+      - LIBREDESK_DB__USER=libredesk
+      - LIBREDESK_DB__PASSWORD=${LIBREDESK_DB_PASSWORD}
+      - LIBREDESK_DB__DATABASE=libredesk
+      - LIBREDESK_DB__SSL_MODE=disable
+      - LIBREDESK_REDIS__ADDRESS=libredesk-redis:6379
     volumes:
-      - ${APPFOLDER}/libredesk:/config
+      - ${APPFOLDER}/libredesk/uploads:/libredesk/uploads:rw
     networks:
       - proxy
     healthcheck:
@@ -32,6 +45,38 @@ services:
       - "traefik.http.routers.libredesk-rtr.middlewares=chain-authelia@file"
       - "traefik.http.routers.libredesk-rtr.service=libredesk-svc"
       - "traefik.http.services.libredesk-svc.loadbalancer.server.port=9000"
+  libredesk-db:
+    hostname: libredesk-db
+    container_name: libredesk-db
+    image: postgres:alpine
+    restart: unless-stopped
+    environment:
+      - POSTGRES_USER=libredesk
+      - POSTGRES_PASSWORD=${LIBREDESK_DB_PASSWORD}
+      - POSTGRES_DB=libredesk
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/libredesk/db:/var/lib/postgresql:rw
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U libredesk -d libredesk"]
+      interval: 10s
+      timeout: 5s
+      retries: 6
+  libredesk-redis:
+    hostname: libredesk-redis
+    container_name: libredesk-redis
+    image: redis:alpine
+    restart: unless-stopped
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/libredesk/redis:/data:rw
+    healthcheck:
+      test: ["CMD-SHELL", "redis-cli ping | grep -q PONG"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
 networks:
   proxy:
     driver: bridge

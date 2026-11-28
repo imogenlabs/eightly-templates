@@ -6,10 +6,12 @@ services:
     image: waazaafr/garage-s3-simple:latest
     restart: unless-stopped
     environment:
+      - NODE_IP=${GARAGE_NODE_IP}
       - PGID=${PGID:-1000}
       - PUID=${PUID:-1000}
       - TZ=${TZ:-UTC}
       - GATEWAY=0.0.0.0
+      - ADMIN_TOKEN=${GARAGE_ADMIN_TOKEN}
     ports:
       - 9000:9000/tcp
       - 3901:3901/tcp

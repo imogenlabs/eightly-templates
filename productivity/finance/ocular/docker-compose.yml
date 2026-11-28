@@ -8,5 +8,13 @@ services:
       - PUID=${PUID:-1000}
       - PGID=${PGID:-1000}
       - TZ=${TZ}
+      - GENESIS_JWT_SECRET=${OCULAR_JWT_SECRET}
+      - GENESIS_JWT_TOKEN_EXPIRATION=60
+      # The first account; the trailing ! makes it the admin.
+      - GENESIS_CREATE_USERS=admin!:${OCULAR_ADMIN_PASSWORD}
+      # The Open link is plain http, and a Secure cookie is never sent back over it.
+      - GENESIS_JWT_COOKIE_ALLOW_HTTP=true
+    ports:
+      - 3037:80
     volumes:
-      - ${APPFOLDER}/ocular:/config
+      - ${APPFOLDER}/ocular/data:/data/genesis
