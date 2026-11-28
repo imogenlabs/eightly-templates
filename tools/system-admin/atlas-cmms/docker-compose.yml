@@ -16,23 +16,24 @@ services:
       - INVITATION_VIA_EMAIL=${INVITATION_VIA_EMAIL:-false}
       - CLOUD_VERSION=${CLOUD_VERSION:-false}
       - LDAP_ENABLED=${LDAP_ENABLED:-false}
-      # The front end's start script fails on any name from upstream's .env that is
-      # not defined, even when it is meant to be empty.
-      - GOOGLE_TRACKING_ID=
-      - HOME_URL=
-      - GOOGLE_KEY=
-      - OAUTH2_PROVIDER=
-      - LOGO_PATHS=
-      - CUSTOM_COLORS=
-      - BRAND_CONFIG=
-      - DEMO_LINK=
-      - PADDLE_SECRET_TOKEN=
+      # The front end's start script (runtime-env-cra) fails on any name from the
+      # image's .env that is unset or empty, so "nothing" is a single space, as in
+      # upstream's compose file.
+      - "GOOGLE_TRACKING_ID= "
+      - HOME_URL=https://atlas-cmms.com
+      - "GOOGLE_KEY= "
+      - "OAUTH2_PROVIDER= "
+      - "LOGO_PATHS= "
+      - "CUSTOM_COLORS= "
+      - "BRAND_CONFIG= "
+      - "DEMO_LINK= "
+      - "PADDLE_SECRET_TOKEN= "
       - PADDLE_ENVIRONMENT=production
-      - RECAPTCHA_SITE_KEY=
-      - CLARITY_ID=
-      - SENTRY_DSN=
+      - "RECAPTCHA_SITE_KEY= "
+      - "CLARITY_ID= "
+      - "SENTRY_DSN= "
       - SENTRY_ENVIRONMENT=production
-      - SENTRY_RELEASE=
+      - "SENTRY_RELEASE= "
     volumes:
       - ${APPFOLDER}/atlas-cmms:/config
     networks:
