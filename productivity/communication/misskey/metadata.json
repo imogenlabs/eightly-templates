@@ -1,11 +1,22 @@
 {
   "name": "misskey",
   "displayName": "Misskey",
-  "description": "Misskey is an open source, decentralized social media platform that's free forever! **Notice:** This template is experimental, I'm not sure if everything is configured correctly. If you notice some...",
+  "description": "Open-source, decentralized social media platform that federates with Mastodon and other fediverse servers. Installs with its own database and cache. The address it is first started on is its permanent identity, so choose it before you install.",
   "projectUrl": "https://misskey-hub.net/en/",
   "iconUrl": "https://raw.githubusercontent.com/b42n1/unraid-templates/main/logos/logo-misskey.png",
   "author": "b4rny",
   "publisher": "misskey",
   "iconSource": "https://raw.githubusercontent.com/b42n1/unraid-templates/main/logos/logo-misskey.png",
-  "iconSha256": "c4973b6e2abeca322390493ee56acf56ba6f8fe7135962179eff6b257f01a0d4"
+  "iconSha256": "c4973b6e2abeca322390493ee56acf56ba6f8fe7135962179eff6b257f01a0d4",
+  "requiredEnv": [
+    "MISSKEY_DB_PASSWORD"
+  ],
+  "configFiles": [
+    {
+      "path": "/misskey/.config/default.yml",
+      "seed": "seed/default.yml",
+      "reason": "Misskey exits at start-up when /misskey/.config/default.yml is missing; it holds the database and Redis hosts.",
+      "docs": "https://misskey-hub.net/en/docs/for-admin/install/guides/docker/"
+    }
+  ]
 }

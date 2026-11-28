@@ -5,12 +5,49 @@ services:
     container_name: gathio
     image: ghcr.io/lowercasename/gathio:latest
     restart: unless-stopped
+    depends_on:
+      gathio-db:
+        condition: service_healthy
     environment:
       - PGID=${PGID:-1000}
       - PUID=${PUID:-1000}
       - TZ=${TZ:-UTC}
+      - NODE_ENV=production
+      - GATHIO_DOMAIN=gathio.${DOMAIN:-localhost}
+      - GATHIO_CONTACT_EMAIL=contact@gathio.${DOMAIN:-localhost}
+    ports:
+      - 3000:3000/tcp
     networks:
       - proxy
+    volumes:
+      - ${APPFOLDER}/gathio/config/config.toml:/app/config/config.toml:rw
+      - ${APPFOLDER}/gathio/static:/app/static:rw
+      - ${APPFOLDER}/gathio/events:/app/public/events:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.gathio-rtr.entrypoints=https"
+      - "traefik.http.routers.gathio-rtr.rule=Host(`gathio.${DOMAIN}`)"
+      - "traefik.http.routers.gathio-rtr.tls=true"
+      - "traefik.http.routers.gathio-rtr.tls.certresolver=cloudflare"
+      - "traefik.http.routers.gathio-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.gathio-rtr.service=gathio-svc"
+      - "traefik.http.services.gathio-svc.loadbalancer.server.port=3000"
+  gathio-db:
+    hostname: gathio-db
+    container_name: gathio-db
+    image: mongo:7
+    restart: unless-stopped
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/gathio/db:/data/db:rw
+    healthcheck:
+      test: ["CMD-SHELL", "mongosh --quiet --eval 'db.adminCommand(\"ping\")' || exit 1"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 30s
 networks:
   proxy:
     driver: bridge

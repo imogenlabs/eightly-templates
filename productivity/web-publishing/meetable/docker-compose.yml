@@ -1,12 +1,128 @@
-version: "3"
+---
 services:
   meetable:
-    image: ghcr.io/aaronpk/meetable:latest
+    hostname: meetable
     container_name: meetable
+    image: ghcr.io/aaronpk/meetable:latest
+    restart: unless-stopped
+    depends_on:
+      meetable-db:
+        condition: service_healthy
+      meetable-redis:
+        condition: service_healthy
+    environment:
+      - TZ=${TZ:-UTC}
+      - APP_NAME=Meetable
+      - APP_URL=https://meetable.${DOMAIN:-localhost}
+      - APP_KEY=base64:${MEETABLE_APP_KEY}
+      - DB_CONNECTION=mysql
+      - DB_HOST=meetable-db
+      - DB_PORT=3306
+      - DB_DATABASE=laravel
+      - DB_USERNAME=meetable
+      - DB_PASSWORD=${MEETABLE_DB_PASSWORD}
+      - REDIS_HOST=meetable-redis
+      - REDIS_PASSWORD=${MEETABLE_REDIS_PASSWORD}
+      - CACHE_DRIVER=redis
+      - QUEUE_CONNECTION=redis
+      - SESSION_DRIVER=redis
+      - FILESYSTEM_DRIVER=local
+      - AUTH_METHOD=session
+      - ALLOW_MANAGE_EVENTS=users
+      - ALLOW_MANAGE_SITE=admins
+    ports:
+      - 8187:80/tcp
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/meetable/storage:/var/www/html/storage/app:rw
+    healthcheck:
+      test: ["CMD-SHELL", "curl -fsS -o /dev/null 'http://127.0.0.1:80/' || exit 1"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 60s
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.meetable-rtr.entrypoints=https"
+      - "traefik.http.routers.meetable-rtr.rule=Host(`meetable.${DOMAIN}`)"
+      - "traefik.http.routers.meetable-rtr.tls=true"
+      - "traefik.http.routers.meetable-rtr.tls.certresolver=cloudflare"
+      - "traefik.http.routers.meetable-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.meetable-rtr.service=meetable-svc"
+      - "traefik.http.services.meetable-svc.loadbalancer.server.port=80"
+  meetable-worker:
+    hostname: meetable-worker
+    container_name: meetable-worker
+    image: ghcr.io/aaronpk/meetable:latest
+    restart: unless-stopped
+    command: ["php", "artisan", "queue:work"]
+    depends_on:
+      meetable-db:
+        condition: service_healthy
+      meetable-redis:
+        condition: service_healthy
+    environment:
+      - TZ=${TZ:-UTC}
+      - APP_NAME=Meetable
+      - APP_URL=https://meetable.${DOMAIN:-localhost}
+      - APP_KEY=base64:${MEETABLE_APP_KEY}
+      - DB_CONNECTION=mysql
+      - DB_HOST=meetable-db
+      - DB_PORT=3306
+      - DB_DATABASE=laravel
+      - DB_USERNAME=meetable
+      - DB_PASSWORD=${MEETABLE_DB_PASSWORD}
+      - REDIS_HOST=meetable-redis
+      - REDIS_PASSWORD=${MEETABLE_REDIS_PASSWORD}
+      - CACHE_DRIVER=redis
+      - QUEUE_CONNECTION=redis
+      - SESSION_DRIVER=redis
+      - FILESYSTEM_DRIVER=local
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/meetable/storage:/var/www/html/storage/app:rw
+  meetable-db:
+    hostname: meetable-db
+    container_name: meetable-db
+    image: mariadb:11.8
     restart: unless-stopped
     environment:
-      - PUID=${PUID:-1000}
-      - PGID=${PGID:-1000}
-      - TZ=${TZ}
+      - MARIADB_AUTO_UPGRADE=1
+      - MYSQL_DATABASE=laravel
+      - MYSQL_USER=meetable
+      - MYSQL_PASSWORD=${MEETABLE_DB_PASSWORD}
+      - MYSQL_ROOT_PASSWORD=${MEETABLE_DB_ROOT_PASSWORD}
+    networks:
+      - proxy
     volumes:
-      - ${APPFOLDER}/meetable:/config
+      - ${APPFOLDER}/meetable/db:/var/lib/mysql:rw
+    healthcheck:
+      test: ["CMD-SHELL", "mariadb-admin ping -h 127.0.0.1 -u root -p$$MYSQL_ROOT_PASSWORD --silent"]
+      interval: 10s
+      timeout: 10s
+      retries: 5
+      start_period: 30s
+  meetable-redis:
+    hostname: meetable-redis
+    container_name: meetable-redis
+    image: redis:8-alpine
+    restart: unless-stopped
+    command: ["redis-server", "--requirepass", "${MEETABLE_REDIS_PASSWORD}"]
+    environment:
+      - REDIS_PASSWORD=${MEETABLE_REDIS_PASSWORD}
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/meetable/redis:/data:rw
+    healthcheck:
+      test: ["CMD-SHELL", "redis-cli -a $$REDIS_PASSWORD ping | grep -q PONG"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+networks:
+  proxy:
+    driver: bridge
+    external: true

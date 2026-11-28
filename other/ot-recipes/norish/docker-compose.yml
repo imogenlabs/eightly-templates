@@ -9,10 +9,16 @@ services:
       - PGID=${PGID:-1000}
       - PUID=${PUID:-1000}
       - TZ=${TZ:-UTC}
-      - AUTH_URL=${AUTH_URL}
-      - DATABASE_URL=postgresql://user:password@host:port/database
-      - CHROME_WS_ENDPOINT=ws://IP_ADDRESS:PORT
-      - RECIPES_DISK_DIR=/app/uploads
+      - AUTH_URL=https://norish.${DOMAIN}
+      - DATABASE_URL=postgres://postgres:${NORISH_DB_PASSWORD}@norish-db:5432/norish
+      - MASTER_KEY=${NORISH_MASTER_KEY}
+      - VALKEY_URL=valkey://:${NORISH_REDIS_PASSWORD}@norish-valkey:6379
+      - UPLOADS_DIR=/app/uploads
+    depends_on:
+      norish-db:
+        condition: service_healthy
+      norish-valkey:
+        condition: service_healthy
     ports:
       - 3000:3000/tcp
     networks:
@@ -20,11 +26,11 @@ services:
     volumes:
       - ${APPFOLDER}/norish/uploads:/app/uploads:rw
     healthcheck:
-      test: ["CMD-SHELL", "wget --no-verbose --tries=1 --spider http://127.0.0.1:3000/ || exit 1"]
+      test: ["CMD-SHELL", 'node -e "require(''http'').get(''http://127.0.0.1:3000/api/v1/health/live'', r => process.exit(r.statusCode===200?0:1))"']
       interval: 30s
-      timeout: 10s
+      timeout: 15s
       retries: 3
-      start_period: 30s
+      start_period: 60s
     labels:
       - "traefik.enable=true"
       - "traefik.docker.network=proxy"
@@ -35,6 +41,41 @@ services:
       - "traefik.http.routers.norish-rtr.middlewares=chain-authelia@file"
       - "traefik.http.routers.norish-rtr.service=norish-svc"
       - "traefik.http.services.norish-svc.loadbalancer.server.port=3000"
+  norish-db:
+    hostname: norish-db
+    container_name: norish-db
+    image: postgres:17-alpine
+    restart: unless-stopped
+    environment:
+      - POSTGRES_USER=postgres
+      - POSTGRES_PASSWORD=${NORISH_DB_PASSWORD}
+      - POSTGRES_DB=norish
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/norish/db:/var/lib/postgresql/data:rw
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres -d norish"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+  norish-valkey:
+    hostname: norish-valkey
+    container_name: norish-valkey
+    image: valkey/valkey:9
+    restart: unless-stopped
+    command: ["valkey-server", "--requirepass", "${NORISH_REDIS_PASSWORD}"]
+    environment:
+      - REDIS_PASSWORD=${NORISH_REDIS_PASSWORD}
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/norish/valkey:/data:rw
+    healthcheck:
+      test: ["CMD-SHELL", "valkey-cli -a $$REDIS_PASSWORD ping | grep -q PONG"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
 networks:
   proxy:
     driver: bridge

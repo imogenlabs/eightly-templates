@@ -16,11 +16,11 @@ services:
       - proxy
     volumes:
       - ${APPFOLDER}/uglyfeed/config.yaml:/app/config.yaml:rw
-      - ${APPFOLDER}/uglyfeed/input:/app/input:rw
+      - ${APPFOLDER}/uglyfeed/input/feeds.txt:/app/input/feeds.txt:rw
       - ${APPFOLDER}/uglyfeed/output:/app/output:rw
       - ${APPFOLDER}/uglyfeed/rewritten:/app/rewritten:rw
     healthcheck:
-      test: ["CMD-SHELL", "wget --no-verbose --tries=1 --spider http://127.0.0.1:8501/ || exit 1"]
+      test: ["CMD-SHELL", "curl -fs http://127.0.0.1:8501/_stcore/health || exit 1"]
       interval: 30s
       timeout: 10s
       retries: 3

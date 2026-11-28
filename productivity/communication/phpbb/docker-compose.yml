@@ -3,34 +3,27 @@ services:
   phpbb:
     hostname: phpbb
     container_name: phpbb
-    image: ergril/phpbb:latest
+    image: evandarwin/phpbb:latest
     restart: unless-stopped
+    # The image refuses to run as root; upstream says to run it as the owner of the app folder.
+    user: "${PUID:-1000}:${PGID:-1000}"
     environment:
-      - PGID=${PGID:-1000}
-      - PUID=${PUID:-1000}
       - TZ=${TZ:-UTC}
-      - ALLOW_EMPTY_PASSWORD=${ALLOW_EMPTY_PASSWORD:-no}
-      - PHPBB_DATABASE_HOST=mariadb
-      - PHPBB_DATABASE_PORT_NUMBER=3306
-      - PHPBB_DATABASE_USER=bn_phpbb
-      # Was the literal `password`: one credential shared by every install of
-      # this template, and the first guess on any wordlist (EOS-1137).
-      - PHPBB_DATABASE_PASSWORD=${PHPBB_DATABASE_PASSWORD}
-      - PHPBB_DATABASE_NAME=bitnami_phpbb
-      - PHPBB_USERNAME=user
-      - PHPBB_PASSWORD=bitnami
-      - PHPBB_EMAIL=user@example.com
       - PHPBB_FORUM_NAME=Phpbb
       - PHPBB_FORUM_DESCRIPTION=A little text to describe your forum
+      - PHPBB_USERNAME=admin
+      - PHPBB_EMAIL=${PHPBB_ADMIN_EMAIL}
+      - PHPBB_DATABASE_DRIVER=sqlite3
+      - SERVER_PORT=8080
       - PHP_MEMORY_LIMIT=256M
     ports:
-      - 8080:8080/tcp
+      - 8281:8080/tcp
     networks:
       - proxy
     volumes:
-      - ${APPFOLDER}/phpbb/:/bitnami/phpbb:rw
+      - ${APPFOLDER}/phpbb:/opt/phpbb:rw
     healthcheck:
-      test: ["CMD-SHELL", "curl -fsS -o /dev/null 'http://127.0.0.1:8080/' || exit 1"]
+      test: ["CMD-SHELL", "curl -fs --unix-socket /run/nginx/health.sock http://127.0.0.1/fpm-ping || exit 1"]
       interval: 30s
       timeout: 10s
       retries: 3

@@ -1,0 +1,16 @@
+server:
+  http_listen_port: 9080
+  grpc_listen_port: 0
+
+positions:
+  filename: /positions/positions.yaml
+
+# The Loki address comes from the install setting, passed as -client.url.
+scrape_configs:
+  - job_name: logs
+    static_configs:
+      - targets:
+          - localhost
+        labels:
+          job: promtail-logs
+          __path__: /logs/*.log

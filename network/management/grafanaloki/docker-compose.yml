@@ -3,8 +3,10 @@ services:
   grafanaloki:
     hostname: grafanaloki
     container_name: grafanaloki
-    image: grafana/loki:master
+    image: grafana/loki:latest
     restart: unless-stopped
+    # Loki's image runs as uid 10001; a folder Docker creates for the bind mount is root-owned.
+    user: "0:0"
     environment:
       - PGID=${PGID:-1000}
       - PUID=${PUID:-1000}
@@ -14,14 +16,8 @@ services:
     networks:
       - proxy
     volumes:
-      - ${APPFOLDER}/grafanaloki/etc/loki:/etc/loki:rw
+      - ${APPFOLDER}/grafanaloki/etc/loki/local-config.yaml:/etc/loki/local-config.yaml:rw
       - ${APPFOLDER}/grafanaloki/loki:/loki:rw
-    healthcheck:
-      test: ["CMD-SHELL", "wget -q -O /dev/null 'http://127.0.0.1:3100/api/health' || exit 1"]
-      interval: 30s
-      timeout: 10s
-      retries: 3
-      start_period: 30s
     labels:
       - "traefik.enable=true"
       - "traefik.docker.network=proxy"

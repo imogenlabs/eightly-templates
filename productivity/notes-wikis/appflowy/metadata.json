@@ -6,5 +6,23 @@
   "publisher": "appflowyinc",
   "iconSource": "https://avatars.githubusercontent.com/u/81710027?s=200&v=4",
   "iconSha256": "2856bace4590217120de935ef126068a2ee282f752dc2f6a0d21d91f616d2ace",
-  "iconSourceKind": "unraid-feed"
+  "iconSourceKind": "unraid-feed",
+  "projectUrl": "https://github.com/AppFlowy-IO/AppFlowy-Cloud",
+  "requiredEnv": [
+    "APPFLOWY_ADMIN_EMAIL",
+    "APPFLOWY_ADMIN_PASSWORD",
+    "APPFLOWY_DB_PASSWORD",
+    "APPFLOWY_REDIS_PASSWORD",
+    "APPFLOWY_JWT_SECRET",
+    "APPFLOWY_S3_SECRET_KEY"
+  ],
+  "configFiles": [
+    {
+      "path": "/etc/nginx/nginx.conf",
+      "seed": "seed/nginx.conf",
+      "reason": "The AppFlowy apps reach sign-in, sync and file storage through one web address; nginx has no routes to them without this file.",
+      "docs": "https://github.com/AppFlowy-IO/AppFlowy-Cloud/blob/main/nginx/nginx.conf"
+    }
+  ],
+  "description": "AppFlowy Cloud: a self-hosted workspace for notes, docs and projects that the AppFlowy desktop and mobile apps sync with. Open the address, then point the AppFlowy app's self-hosted server setting at it."
 }

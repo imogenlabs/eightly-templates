@@ -1,22 +1,33 @@
 ---
+# AFFiNE needs PostgreSQL with pgvector and Redis, and a one-shot migration
+# container (it exits by design) that prepares the schema before the server starts.
 services:
   affine:
     hostname: affine
     container_name: affine
-    image: ghcr.io/toeverything/affine:0.27.3
+    image: ghcr.io/toeverything/affine:stable
     restart: unless-stopped
+    depends_on:
+      affine-db:
+        condition: service_healthy
+      affine-redis:
+        condition: service_healthy
+      affine-migration:
+        condition: service_completed_successfully
     environment:
-      - PGID=${PGID:-1000}
-      - PUID=${PUID:-1000}
       - TZ=${TZ:-UTC}
-      - AFFINE_SERVER_HTTPS=false
+      - DEPLOYMENT_TYPE=selfhosted
+      - REDIS_SERVER_HOST=affine-redis
+      - REDIS_SERVER_PASSWORD=${AFFINE_REDIS_PASSWORD}
+      - DATABASE_URL=postgresql://affine:${AFFINE_DB_PASSWORD}@affine-db:5432/affine
       - TELEMETRY_ENABLE=false
     ports:
       - 3010:3010/tcp
     networks:
       - proxy
     volumes:
-      - ${APPFOLDER}/affine/root/.affine:/root/.affine:rw
+      - ${APPFOLDER}/affine/storage:/root/.affine/storage:rw
+      - ${APPFOLDER}/affine/config:/root/.affine/config:rw
     healthcheck:
       test: ["CMD-SHELL", "for f in /proc/net/tcp /proc/net/tcp6; do [ -r $$f ] || continue; while read -r n a b s r; do case \"$$a/$$s\" in *:0BC2/0A) exit 0;; esac; done < $$f; done; exit 1 # port 3010 listening"]
       interval: 30s
@@ -33,6 +44,64 @@ services:
       - "traefik.http.routers.affine-rtr.middlewares=chain-authelia@file"
       - "traefik.http.routers.affine-rtr.service=affine-svc"
       - "traefik.http.services.affine-svc.loadbalancer.server.port=3010"
+  affine-migration:
+    hostname: affine-migration
+    container_name: affine-migration
+    image: ghcr.io/toeverything/affine:stable
+    restart: "no"
+    command: ["sh", "-c", "node ./scripts/self-host-predeploy.js"]
+    depends_on:
+      affine-db:
+        condition: service_healthy
+      affine-redis:
+        condition: service_healthy
+    environment:
+      - DEPLOYMENT_TYPE=selfhosted
+      - REDIS_SERVER_HOST=affine-redis
+      - REDIS_SERVER_PASSWORD=${AFFINE_REDIS_PASSWORD}
+      - DATABASE_URL=postgresql://affine:${AFFINE_DB_PASSWORD}@affine-db:5432/affine
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/affine/storage:/root/.affine/storage:rw
+      - ${APPFOLDER}/affine/config:/root/.affine/config:rw
+  affine-db:
+    hostname: affine-db
+    container_name: affine-db
+    image: pgvector/pgvector:pg16
+    restart: unless-stopped
+    environment:
+      - POSTGRES_USER=affine
+      - POSTGRES_PASSWORD=${AFFINE_DB_PASSWORD}
+      - POSTGRES_DB=affine
+      - POSTGRES_INITDB_ARGS=--data-checksums
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/affine/db:/var/lib/postgresql/data:rw
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U affine -d affine"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 30s
+  affine-redis:
+    hostname: affine-redis
+    container_name: affine-redis
+    image: redis:7-alpine
+    restart: unless-stopped
+    command: ["redis-server", "--requirepass", "${AFFINE_REDIS_PASSWORD}"]
+    environment:
+      - REDIS_PASSWORD=${AFFINE_REDIS_PASSWORD}
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/affine/redis:/data:rw
+    healthcheck:
+      test: ["CMD-SHELL", "redis-cli -a $$REDIS_PASSWORD ping | grep -q PONG"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
 networks:
   proxy:
     driver: bridge

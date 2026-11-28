@@ -10,8 +10,18 @@ services:
       - PUID=${PUID:-1000}
       - TZ=${TZ:-UTC}
       - VIEWTUBE_BASE_DIR=/home/app
+      - VIEWTUBE_DATABASE_HOST=viewtube-db
+      - VIEWTUBE_DATABASE_PORT=27017
+      - VIEWTUBE_REDIS_HOST=viewtube-redis
+      - VIEWTUBE_REDIS_PORT=6379
+      - VIEWTUBE_REDIS_PASSWORD=${VIEWTUBE_REDIS_PASSWORD}
     ports:
       - 8066:8066/tcp
+    depends_on:
+      viewtube-db:
+        condition: service_healthy
+      viewtube-redis:
+        condition: service_healthy
     networks:
       - proxy
     volumes:
@@ -33,6 +43,38 @@ services:
       - "traefik.http.routers.viewtube-rtr.middlewares=chain-authelia@file"
       - "traefik.http.routers.viewtube-rtr.service=viewtube-svc"
       - "traefik.http.services.viewtube-svc.loadbalancer.server.port=8066"
+  viewtube-db:
+    hostname: viewtube-db
+    container_name: viewtube-db
+    image: mongo:7
+    restart: unless-stopped
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/viewtube/db:/data/db:rw
+    healthcheck:
+      test: ["CMD-SHELL", "mongosh --quiet --eval 'db.adminCommand(\"ping\")'"]
+      interval: 10s
+      timeout: 10s
+      retries: 5
+      start_period: 30s
+  viewtube-redis:
+    hostname: viewtube-redis
+    container_name: viewtube-redis
+    image: redis:7-alpine
+    restart: unless-stopped
+    command: ["redis-server", "--requirepass", "${VIEWTUBE_REDIS_PASSWORD}"]
+    environment:
+      - VIEWTUBE_REDIS_PASSWORD=${VIEWTUBE_REDIS_PASSWORD}
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/viewtube/redis:/data:rw
+    healthcheck:
+      test: ["CMD-SHELL", "redis-cli -a $$VIEWTUBE_REDIS_PASSWORD ping | grep -q PONG"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
 networks:
   proxy:
     driver: bridge

@@ -9,6 +9,18 @@ services:
       - PGID=${PGID:-1000}
       - PUID=${PUID:-1000}
       - TZ=${TZ:-UTC}
+      - PICSUR_HOST=0.0.0.0
+      - PICSUR_PORT=8080
+      - PICSUR_DB_HOST=picsur-db
+      - PICSUR_DB_PORT=5432
+      - PICSUR_DB_USERNAME=picsur
+      - PICSUR_DB_PASSWORD=${PICSUR_DB_PASSWORD}
+      - PICSUR_DB_DATABASE=picsur
+      - PICSUR_ADMIN_PASSWORD=${PICSUR_ADMIN_PASSWORD}
+      - PICSUR_JWT_SECRET=${PICSUR_JWT_SECRET}
+    depends_on:
+      picsur-db:
+        condition: service_healthy
     ports:
       - 8080:8080/tcp
     networks:
@@ -29,6 +41,25 @@ services:
       - "traefik.http.routers.picsur-rtr.middlewares=chain-authelia@file"
       - "traefik.http.routers.picsur-rtr.service=picsur-svc"
       - "traefik.http.services.picsur-svc.loadbalancer.server.port=8080"
+  picsur-db:
+    hostname: picsur-db
+    container_name: picsur-db
+    image: postgres:17-alpine
+    restart: unless-stopped
+    environment:
+      - POSTGRES_USER=picsur
+      - POSTGRES_PASSWORD=${PICSUR_DB_PASSWORD}
+      - POSTGRES_DB=picsur
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/picsur/db:/var/lib/postgresql/data:rw
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U picsur -d picsur"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 15s
 networks:
   proxy:
     driver: bridge

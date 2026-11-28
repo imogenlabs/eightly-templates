@@ -5,27 +5,33 @@ services:
     container_name: mediafusion
     image: mhdzumair/mediafusion:latest
     restart: unless-stopped
+    depends_on:
+      mediafusion-db:
+        condition: service_healthy
+      mediafusion-redis:
+        condition: service_healthy
     environment:
       - PGID=${PGID:-1000}
       - PUID=${PUID:-1000}
       - TZ=${TZ:-UTC}
-      - HOST_URL=https://mediafusion.local
-      - POSTER_HOST_URL=https://mediafusion.local
+      - HOST_URL=https://mediafusion.${DOMAIN:-localhost}
+      - POSTER_HOST_URL=https://mediafusion.${DOMAIN:-localhost}
       - CONTACT_EMAIL=${CONTACT_EMAIL}
-      - POSTGRES_URI=postgresql+asyncpg://mediafusion:mediafusion@postgres:5432/mediafusion
-      - REDIS_URL=redis://redis:6379
-      - PROWLARR_URL=http://prowlarr:9696
-      - SCRAPLING_CDP_URL=ws://browserless:3000
+      - SECRET_KEY=${MEDIAFUSION_SECRET_KEY}
+      - API_PASSWORD=${MEDIAFUSION_API_PASSWORD}
+      - POSTGRES_URI=postgresql://mediafusion:${MEDIAFUSION_DB_PASSWORD}@mediafusion-db:5432/mediafusion
+      - REDIS_URL=redis://:${MEDIAFUSION_REDIS_PASSWORD}@mediafusion-redis:6379
+      - STREAM_RS_PORT=8000
       - TASKIQ_SINGLE_WORKER_MODE=true
     ports:
       - 8000:8000/tcp
     networks:
       - proxy
     healthcheck:
-      test: ["CMD-SHELL", "curl -fsS -o /dev/null 'http://127.0.0.1:8000/' || exit 1"]
+      test: ["CMD-SHELL", "curl -fsS -o /dev/null 'http://127.0.0.1:8000/health' || exit 1"]
       interval: 30s
       timeout: 10s
-      retries: 3
+      retries: 5
       start_period: 30s
     labels:
       - "traefik.enable=true"
@@ -37,6 +43,70 @@ services:
       - "traefik.http.routers.mediafusion-rtr.middlewares=chain-authelia@file"
       - "traefik.http.routers.mediafusion-rtr.service=mediafusion-svc"
       - "traefik.http.services.mediafusion-svc.loadbalancer.server.port=8000"
+  mediafusion-worker:
+    hostname: mediafusion-worker
+    container_name: mediafusion-worker
+    image: mhdzumair/mediafusion:latest
+    restart: unless-stopped
+    command: ["/usr/local/bin/mediafusion-worker"]
+    depends_on:
+      # Both programs run the database migrations at start; together they deadlock on the migration lock.
+      # The worker waits until the web app (which migrates first) answers its health check.
+      mediafusion:
+        condition: service_healthy
+      mediafusion-db:
+        condition: service_healthy
+      mediafusion-redis:
+        condition: service_healthy
+    environment:
+      - TZ=${TZ:-UTC}
+      - HOST_URL=https://mediafusion.${DOMAIN:-localhost}
+      - POSTER_HOST_URL=https://mediafusion.${DOMAIN:-localhost}
+      - CONTACT_EMAIL=${CONTACT_EMAIL}
+      - SECRET_KEY=${MEDIAFUSION_SECRET_KEY}
+      - API_PASSWORD=${MEDIAFUSION_API_PASSWORD}
+      - POSTGRES_URI=postgresql://mediafusion:${MEDIAFUSION_DB_PASSWORD}@mediafusion-db:5432/mediafusion
+      - REDIS_URL=redis://:${MEDIAFUSION_REDIS_PASSWORD}@mediafusion-redis:6379
+      - TASKIQ_SINGLE_WORKER_MODE=true
+    networks:
+      - proxy
+  mediafusion-db:
+    hostname: mediafusion-db
+    container_name: mediafusion-db
+    image: postgres:18-alpine
+    restart: unless-stopped
+    shm_size: 512mb
+    environment:
+      - POSTGRES_USER=mediafusion
+      - POSTGRES_PASSWORD=${MEDIAFUSION_DB_PASSWORD}
+      - POSTGRES_DB=mediafusion
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/mediafusion/db:/var/lib/postgresql:rw
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U mediafusion -d mediafusion"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 30s
+  mediafusion-redis:
+    hostname: mediafusion-redis
+    container_name: mediafusion-redis
+    image: redis:7-alpine
+    restart: unless-stopped
+    command: ["redis-server", "--requirepass", "${MEDIAFUSION_REDIS_PASSWORD}"]
+    environment:
+      - REDIS_PASSWORD=${MEDIAFUSION_REDIS_PASSWORD}
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/mediafusion/redis:/data:rw
+    healthcheck:
+      test: ["CMD-SHELL", "redis-cli -a $$REDIS_PASSWORD ping | grep -q PONG"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
 networks:
   proxy:
     driver: bridge

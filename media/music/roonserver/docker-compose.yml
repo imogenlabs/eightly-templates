@@ -3,18 +3,20 @@ services:
   roonserver:
     hostname: roonserver
     container_name: roonserver
-    image: steefdebruijn/docker-roonserver
+    image: ghcr.io/roonlabs/roonserver:latest
     restart: unless-stopped
     environment:
       - PGID=${PGID:-1000}
       - PUID=${PUID:-1000}
       - TZ=${TZ:-UTC}
     network_mode: host
+    # host network: the box reads this port for the Open link and probe; Roon also uses 9100-9200 and 9330-9339 (tcp)
+    ports:
+      - 9330:9330/tcp
     volumes:
-      - ${APPFOLDER}/roonserver/app/:/app:rw
-      - ${APPFOLDER}/roonserver/data/:/data:rw
-      - array_music:/music:rw
-      - ${APPFOLDER}/roonserver/backup:/backup:rw
+      - ${APPFOLDER}/roonserver/Roon:/Roon:rw
+      - array_music:/Music:rw
+      - ${APPFOLDER}/roonserver/backup:/RoonBackups:rw
 
 volumes:
   array_music:

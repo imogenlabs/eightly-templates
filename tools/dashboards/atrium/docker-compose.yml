@@ -9,8 +9,14 @@ services:
       - PGID=${PGID:-1000}
       - PUID=${PUID:-1000}
       - TZ=${TZ:-UTC}
-      - DATABASE_URL=postgresql://atrium:atrium@localhost:5432/atrium
+      - DATABASE_URL=postgresql://atrium:${ATRIUM_DB_PASSWORD}@atrium-db:5432/atrium
+      - BETTER_AUTH_SECRET=${ATRIUM_BETTER_AUTH_SECRET}
+      # The address people open Atrium at; sign-in fails with "Invalid origin" without it.
+      - WEB_URL=${ATRIUM_WEB_URL:-http://localhost:8080}
       - STORAGE_PROVIDER=local
+    depends_on:
+      atrium-db:
+        condition: service_healthy
     ports:
       - 8080:8080/tcp
     networks:
@@ -33,6 +39,25 @@ services:
       - "traefik.http.routers.atrium-rtr.middlewares=chain-authelia@file"
       - "traefik.http.routers.atrium-rtr.service=atrium-svc"
       - "traefik.http.services.atrium-svc.loadbalancer.server.port=8080"
+  atrium-db:
+    hostname: atrium-db
+    container_name: atrium-db
+    image: postgres:16-alpine
+    restart: unless-stopped
+    environment:
+      - POSTGRES_USER=atrium
+      - POSTGRES_PASSWORD=${ATRIUM_DB_PASSWORD}
+      - POSTGRES_DB=atrium
+      - TZ=${TZ:-UTC}
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/atrium/db:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U atrium -d atrium"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
 networks:
   proxy:
     driver: bridge

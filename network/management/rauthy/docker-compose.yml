@@ -9,12 +9,32 @@ services:
       - PGID=${PGID:-1000}
       - PUID=${PUID:-1000}
       - TZ=${TZ:-UTC}
+      # Everything Rauthy needs is passed as settings; it reads a config file only if one exists.
+      - HQL_NODE_ID=1
+      - HQL_NODES=1 localhost:8100 localhost:8200
+      - HQL_SECRET_RAFT=${RAUTHY_RAFT_SECRET}
+      - HQL_SECRET_API=${RAUTHY_API_SECRET}
+      - ENC_KEYS=rauthy1/${RAUTHY_ENCRYPTION_KEY}
+      - ENC_KEY_ACTIVE=rauthy1
+      - LISTEN_SCHEME=http
+      - PROXY_MODE=true
+      - TRUSTED_PROXIES=172.16.0.0/12
+      - PUB_URL=rauthy.${DOMAIN:-localhost}
+      - RP_ID=rauthy.${DOMAIN:-localhost}
+      # Rauthy refuses an origin without a port, even the standard one.
+      - RP_ORIGIN=https://rauthy.${DOMAIN:-localhost}:443
+      - RAUTHY_ADMIN_EMAIL=${RAUTHY_ADMIN_EMAIL:-admin@localhost}
+      - BOOTSTRAP_ADMIN_EMAIL=${RAUTHY_ADMIN_EMAIL:-admin@localhost}
+      - BOOTSTRAP_ADMIN_PASSWORD_PLAIN=${RAUTHY_ADMIN_PASSWORD}
+      - METRICS_ENABLE=false
+      - HTTP_WORKERS=1
+    # The image runs as 10001:10001 and writes its database to /app/data.
+    user: "10001:10001"
     ports:
-      - 8443:8443/tcp
+      - 8484:8080/tcp
     networks:
       - proxy
     volumes:
-      - ${APPFOLDER}/rauthy/config.toml:/app/config.toml:rw
       - ${APPFOLDER}/rauthy/data:/app/data:rw
     # EOS-2715: no health check on purpose; the image has no shell and no health check of its own, so nothing can be run inside it to check the app.
     healthcheck:
@@ -28,7 +48,7 @@ services:
       - "traefik.http.routers.rauthy-rtr.tls.certresolver=cloudflare"
       - "traefik.http.routers.rauthy-rtr.middlewares=chain-authelia@file"
       - "traefik.http.routers.rauthy-rtr.service=rauthy-svc"
-      - "traefik.http.services.rauthy-svc.loadbalancer.server.port=8443"
+      - "traefik.http.services.rauthy-svc.loadbalancer.server.port=8080"
 networks:
   proxy:
     driver: bridge

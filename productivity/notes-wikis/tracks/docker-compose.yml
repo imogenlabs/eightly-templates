@@ -3,32 +3,37 @@ services:
   tracks:
     hostname: tracks
     container_name: tracks
-    image: tracksapp/tracks
+    image: tracksapp/tracks:latest
     restart: unless-stopped
+    depends_on:
+      tracks-db:
+        condition: service_healthy
+    # The image only starts the web server; the tables are created on first start.
+    command: ["bash", "-c", "./bin/rake db:migrate && exec ./bin/rails server -b 0.0.0.0"]
     environment:
       - PGID=${PGID:-1000}
       - PUID=${PUID:-1000}
       - TZ=${TZ:-UTC}
       - DATABASE_NAME=tracks
-      - DATABASE_HOST=10.0.0.10
+      - DATABASE_HOST=tracks-db
       - DATABASE_PORT=3306
       - DATABASE_USERNAME=tracks
-      # Was the literal `password`: one credential shared by every install of
-      # this template, and the first guess on any wordlist (EOS-1137).
-      - DATABASE_PASSWORD=${TRACKS_DATABASE_PASSWORD}
+      - DATABASE_PASSWORD=${TRACKS_DB_PASSWORD}
       - DATABASE_TYPE=mysql2
       - DATABASE_ENCODING=utf8
       - RAILS_ENV=production
+      # Rails 7.2 no longer reads config/secrets.yml; production refuses to boot without this
+      - SECRET_KEY_BASE=${TRACKS_SECRET_KEY}
     ports:
       - 3000:3000/tcp
     networks:
       - proxy
     healthcheck:
-      test: ["CMD-SHELL", "wget --no-verbose --tries=1 --spider http://127.0.0.1:3000/ || exit 1"]
+      test: ["CMD-SHELL", "curl -fsS -o /dev/null http://127.0.0.1:3000/login || exit 1"]
       interval: 30s
       timeout: 10s
-      retries: 3
-      start_period: 30s
+      retries: 5
+      start_period: 90s
     labels:
       - "traefik.enable=true"
       - "traefik.docker.network=proxy"
@@ -39,6 +44,26 @@ services:
       - "traefik.http.routers.tracks-rtr.middlewares=chain-authelia@file"
       - "traefik.http.routers.tracks-rtr.service=tracks-svc"
       - "traefik.http.services.tracks-svc.loadbalancer.server.port=3000"
+  tracks-db:
+    hostname: tracks-db
+    container_name: tracks-db
+    image: mariadb:lts
+    restart: unless-stopped
+    environment:
+      - MARIADB_DATABASE=tracks
+      - MARIADB_USER=tracks
+      - MARIADB_PASSWORD=${TRACKS_DB_PASSWORD}
+      - MARIADB_RANDOM_ROOT_PASSWORD=1
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/tracks/db:/var/lib/mysql:rw
+    healthcheck:
+      test: ["CMD-SHELL", "healthcheck.sh --connect --innodb_initialized"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+      start_period: 30s
 networks:
   proxy:
     driver: bridge

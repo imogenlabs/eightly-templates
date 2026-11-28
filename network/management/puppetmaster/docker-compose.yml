@@ -5,6 +5,12 @@ services:
     container_name: puppetmaster
     image: deasmi/docker-puppetmaster
     restart: unless-stopped
+    # The image's entrypoint drops to its puppet user (uid/gid 5200) with su, which only works from root
+    # (running as 5200 gave "su: Authentication failure"). Hand the host folders to that user first.
+    entrypoint:
+      - /bin/sh
+      - -c
+      - mkdir -p /etc/puppetlabs/code/environments/production && chown -R 5200:5200 /etc/puppetlabs/puppet /etc/puppetlabs/code && exec /opt/puppetlabs/bin/puppetserver foreground
     environment:
       - PGID=${PGID:-1000}
       - PUID=${PUID:-1000}
@@ -15,15 +21,17 @@ services:
     networks:
       - proxy
     volumes:
+      # Upstream wants both folders mapped to the host and says they start empty; Puppet Server runs on its
+      # defaults with an empty config folder and creates its own ssl folder inside it.
       - ${APPFOLDER}/puppetmaster/etc/puppetlabs/puppet:/etc/puppetlabs/puppet:rw
-      - ${APPFOLDER}/puppetmaster/etc/puppetlabs/puppet/ssl:/etc/puppetlabs/puppet/ssl:rw
       - ${APPFOLDER}/puppetmaster/etc/puppetlabs/code:/etc/puppetlabs/code:rw
     healthcheck:
-      test: ["CMD-SHELL", "curl -fsS -o /dev/null 'http://127.0.0.1:8140/' || exit 1"]
+      # Puppet Server speaks TLS only on 8140; its status endpoint answers without a client certificate.
+      test: ["CMD-SHELL", "curl -fsSk -o /dev/null 'https://127.0.0.1:8140/status/v1/simple' || exit 1"]
       interval: 30s
       timeout: 10s
-      retries: 3
-      start_period: 30s
+      retries: 5
+      start_period: 180s
     labels:
       - "traefik.enable=true"
       - "traefik.docker.network=proxy"

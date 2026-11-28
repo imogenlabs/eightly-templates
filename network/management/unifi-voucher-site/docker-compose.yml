@@ -9,9 +9,12 @@ services:
       - PGID=${PGID:-1000}
       - PUID=${PUID:-1000}
       - TZ=${TZ:-UTC}
+      - UNIFI_IP=${UNIFI_VOUCHER_SITE_UNIFI_IP}
       - UNIFI_PORT=443
+      - UNIFI_TOKEN=${UNIFI_VOUCHER_SITE_UNIFI_TOKEN}
       - UNIFI_SITE_ID=default
       - AUTH_INTERNAL_ENABLED=true
+      - AUTH_INTERNAL_PASSWORD=${UNIFI_VOUCHER_SITE_ADMIN_PASSWORD}
       - AUTH_OIDC_ENABLED=false
       - PIN_OIDC_USER_TO_OWN_DOMAIN=false
       - VOUCHER_TYPES=480,1,,,;
@@ -36,8 +39,6 @@ services:
       - 3000:3000/tcp
     networks:
       - proxy
-    volumes:
-      - ${APPFOLDER}/unifi_voucher_site/options.json:/data/options.json:rw
     healthcheck:
       test: ["CMD-SHELL", "wget --no-verbose --tries=1 --spider http://127.0.0.1:3000/ || exit 1"]
       interval: 30s

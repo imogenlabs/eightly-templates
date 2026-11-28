@@ -11,6 +11,8 @@ services:
       - TZ=${TZ:-UTC}
       - FOURGET_PROTO=${FOURGET_PROTO:-http}
     network_mode: host
+    ports:
+      - 80:80/tcp
     volumes:
       - ${APPFOLDER}/4get/var/www/html/4get/data/captcha:/var/www/html/4get/data/captcha:rw
       - ${APPFOLDER}/4get/etc/4get/certs:/etc/4get/certs:rw

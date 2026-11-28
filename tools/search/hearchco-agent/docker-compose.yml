@@ -5,13 +5,18 @@ services:
     container_name: hearchco-agent
     image: ghcr.io/hearchco/agent:latest
     restart: unless-stopped
+    depends_on:
+      hearchco-agent-redis:
+        condition: service_healthy
     environment:
       - HEARCHCO_SERVER_IMAGEPROXY_SECRETKEY=${HEARCHCO_IMAGEPROXY_SECRET}
       - PGID=${PGID:-1000}
       - PUID=${PUID:-1000}
       - TZ=${TZ:-UTC}
       - HEARCHCO_SERVER_FRONTENDURLS=http://localhost:3000
+      - HEARCHCO_SERVER_CACHE_REDIS_HOST=hearchco-agent-redis
       - HEARCHCO_SERVER_CACHE_REDIS_PORT=6379
+      - HEARCHCO_SERVER_CACHE_REDIS_PASSWORD=${HEARCHCO_AGENT_REDIS_PASSWORD}
       - HEARCHCO_SERVER_CACHE_TYPE=${HEARCHCO_SERVER_CACHE_TYPE:-redis}
     ports:
       - 8000:8000/tcp
@@ -30,6 +35,23 @@ services:
       - "traefik.http.routers.hearchco-agent-rtr.middlewares=chain-authelia@file"
       - "traefik.http.routers.hearchco-agent-rtr.service=hearchco-agent-svc"
       - "traefik.http.services.hearchco-agent-svc.loadbalancer.server.port=8000"
+  hearchco-agent-redis:
+    hostname: hearchco-agent-redis
+    container_name: hearchco-agent-redis
+    image: redis:7-alpine
+    restart: unless-stopped
+    command: ["redis-server", "--requirepass", "${HEARCHCO_AGENT_REDIS_PASSWORD}"]
+    environment:
+      - REDIS_PASSWORD=${HEARCHCO_AGENT_REDIS_PASSWORD}
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/hearchco-agent/redis:/data:rw
+    healthcheck:
+      test: ["CMD-SHELL", "redis-cli -a $$REDIS_PASSWORD ping | grep -q PONG"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
 networks:
   proxy:
     driver: bridge

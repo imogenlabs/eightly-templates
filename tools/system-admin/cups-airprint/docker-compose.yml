@@ -14,6 +14,8 @@ services:
       # this template, and the first guess on any wordlist (EOS-1137).
       - CUPSPASSWORD=${CUPS_AIRPRINT_CUPSPASSWORD}
     network_mode: host
+    ports:
+      - "631:631"
     volumes:
       - ${APPFOLDER}/cups-airprint/services:/services:rw
       - ${APPFOLDER}/cups-airprint/config:/config:rw

@@ -15,7 +15,7 @@ services:
     networks:
       - proxy
     volumes:
-      - /opt/dvr/viniplay/dvr:/dvr:rw
+      - ${POOL_ROOT:-/mnt}/data/dvr/viniplay:/dvr:rw
       - ${APPFOLDER}/viniplay/data:/data:rw
     healthcheck:
       test: ["CMD-SHELL", "curl -fsS -o /dev/null 'http://127.0.0.1:8998/' || exit 1"]

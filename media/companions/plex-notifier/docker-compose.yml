@@ -8,8 +8,17 @@ services:
     environment:
       - PGID=${PGID:-1000}
       - PUID=${PUID:-1000}
-      - TZ=America/Chicago
-      - SECRET_KEY=${NOTIFIER_SESSION_SECRET}
-    network_mode: host
+      - TZ=${TZ:-America/Chicago}
+      - SECRET_KEY=${PLEX_NOTIFIER_SECRET_KEY}
+      - WEBUI_USER=admin
+      - WEBUI_PASS=${PLEX_NOTIFIER_ADMIN_PASSWORD}
+    ports:
+      - 5000:5000/tcp
+    networks:
+      - proxy
     volumes:
       - ${APPFOLDER}/plex-notifier:/app/instance:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

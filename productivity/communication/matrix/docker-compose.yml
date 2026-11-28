@@ -5,17 +5,22 @@ services:
     container_name: matrix
     image: avhost/docker-matrix:latest
     restart: unless-stopped
+    # Synapse's generator puts the database, media and logs next to the working folder (the image's "/"), which its non-root user cannot write; start in /data instead.
+    working_dir: /data
+    # The image's first start only writes homeserver.yaml and exits, so write it, then start synapse in the same run.
+    entrypoint: ["/bin/sh", "-c", "[ -f /data/homeserver.yaml ] || /start.sh autostart; exec /start.sh autostart"]
     environment:
       - PGID=${PGID:-1000}
       - PUID=${PUID:-1000}
       - TZ=${TZ:-UTC}
       - SYNAPSE_CACHE_FACTOR=0.5
-      - SERVER_NAME=${MATRIX_SERVER_NAME}
+      - SERVER_NAME=${MATRIX_SERVER_NAME:-${DOMAIN:-localhost}}
+      - REPORT_STATS=no
+      # The bundled TURN relay cannot write its pid file as the image's non-root user and takes the container down with it.
+      - COTURN_ENABLE=false
     ports:
       - 8008:8008/tcp
       - 8448:8448/tcp
-      - 3478:3478/tcp
-      - 3478:3478/udp
     networks:
       - proxy
     volumes:

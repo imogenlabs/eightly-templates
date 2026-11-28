@@ -9,6 +9,10 @@ services:
       - PGID=${PGID:-1000}
       - PUID=${PUID:-1000}
       - TZ=${TZ:-UTC}
+    ports:
+      - "1935:1935"
+      # 8080 is taken by the box itself, so the HLS/DASH web port is published on 8193.
+      - "8193:8080"
     networks:
       - proxy
 networks:

@@ -9,15 +9,18 @@ services:
       - PGID=${PGID:-1000}
       - PUID=${PUID:-1000}
       - TZ=${TZ:-UTC}
-      - America/New_York=America/New_York
+    # --rc-web-gui is gone: `rclone gui` serves the web app on --addr and its API on --api-addr
+    # (the browser talks to the API directly, so both ports are published).
+    command: ["gui", "--addr", ":5572", "--api-addr", ":5573", "--user", "rclone", "--pass", "${NACHO_RCLONE_NATIVE_GUI_PASSWORD}", "--no-open-browser"]
     ports:
       - 5572:5572/tcp
+      - 5573:5573/tcp
     networks:
       - proxy
     volumes:
       - ${APPFOLDER}/rclone:/config/rclone:rw
     healthcheck:
-      test: ["CMD-SHELL", "wget --no-verbose --tries=1 --spider http://127.0.0.1:5572/ || exit 1"]
+      test: ["CMD-SHELL", "nc -z 127.0.0.1 5572 || exit 1"]
       interval: 30s
       timeout: 10s
       retries: 3

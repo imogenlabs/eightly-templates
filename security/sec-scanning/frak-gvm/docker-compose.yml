@@ -3,14 +3,25 @@ services:
   frak-gvm:
     hostname: frak-gvm
     container_name: frak-gvm
-    image: securecompliance/gvm:11.0.1-r3
+    image: securecompliance/gvm:latest
     restart: unless-stopped
     environment:
-      - PGID=${PGID:-1000}
-      - PUID=${PUID:-1000}
       - TZ=${TZ:-UTC}
+      - USERNAME=admin
+      - PASSWORD=${FRAK_GVM_ADMIN_PASSWORD}
+      - DB_PASSWORD=${FRAK_GVM_DB_PASSWORD}
+      - AUTO_SYNC=true
+      - HTTPS=false
+      - SSHD=false
+    # upstream maps 8080:9392; host 8080 belongs to the box
+    ports:
+      - 9392:9392/tcp
     networks:
       - proxy
+    volumes:
+      - ${APPFOLDER}/frak-gvm/database:/opt/database
+      - ${APPFOLDER}/frak-gvm/gvm:/var/lib/gvm
+      - ${APPFOLDER}/frak-gvm/plugins:/var/lib/openvas/plugins
 networks:
   proxy:
     driver: bridge

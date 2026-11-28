@@ -1,12 +1,78 @@
-version: "3"
+---
 services:
   patchmon:
-    image: ghcr.io/patchmon/patchmon-server:latest
+    hostname: patchmon
     container_name: patchmon
+    image: ghcr.io/patchmon/patchmon-server:latest
+    restart: unless-stopped
+    depends_on:
+      patchmon-db:
+        condition: service_healthy
+      patchmon-redis:
+        condition: service_healthy
+    environment:
+      - TZ=${TZ:-UTC}
+      - PORT=3000
+      - CORS_ORIGIN=https://patchmon.${DOMAIN:-localhost},http://localhost:3000
+      - JWT_SECRET=${PATCHMON_JWT_SECRET}
+      - SESSION_SECRET=${PATCHMON_SESSION_SECRET}
+      - DATABASE_URL=postgresql://patchmon:${PATCHMON_DB_PASSWORD}@patchmon-db:5432/patchmon
+      - REDIS_HOST=patchmon-redis
+      - REDIS_PORT=6379
+      - REDIS_PASSWORD=${PATCHMON_REDIS_PASSWORD}
+      - REDIS_DB=0
+      - TRUST_PROXY=true
+    ports:
+      - 3000:3000/tcp
+    networks:
+      - proxy
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.patchmon-rtr.entrypoints=https"
+      - "traefik.http.routers.patchmon-rtr.rule=Host(`patchmon.${DOMAIN}`)"
+      - "traefik.http.routers.patchmon-rtr.tls=true"
+      - "traefik.http.routers.patchmon-rtr.tls.certresolver=cloudflare"
+      - "traefik.http.routers.patchmon-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.patchmon-rtr.service=patchmon-svc"
+      - "traefik.http.services.patchmon-svc.loadbalancer.server.port=3000"
+  patchmon-db:
+    hostname: patchmon-db
+    container_name: patchmon-db
+    image: postgres:17-alpine
     restart: unless-stopped
     environment:
-      - PUID=${PUID:-1000}
-      - PGID=${PGID:-1000}
-      - TZ=${TZ}
+      - POSTGRES_USER=patchmon
+      - POSTGRES_PASSWORD=${PATCHMON_DB_PASSWORD}
+      - POSTGRES_DB=patchmon
+    networks:
+      - proxy
     volumes:
-      - ${APPFOLDER}/patchmon:/config
+      - ${APPFOLDER}/patchmon/db:/var/lib/postgresql/data:rw
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U patchmon -d patchmon"]
+      interval: 10s
+      timeout: 5s
+      retries: 7
+      start_period: 15s
+  patchmon-redis:
+    hostname: patchmon-redis
+    container_name: patchmon-redis
+    image: redis:7-alpine
+    restart: unless-stopped
+    command: ["redis-server", "--requirepass", "${PATCHMON_REDIS_PASSWORD}"]
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/patchmon/redis:/data:rw
+    healthcheck:
+      test: ["CMD-SHELL", "redis-cli -a $$REDIS_PASSWORD ping | grep -q PONG"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    environment:
+      - REDIS_PASSWORD=${PATCHMON_REDIS_PASSWORD}
+networks:
+  proxy:
+    driver: bridge
+    external: true

@@ -3,18 +3,29 @@ services:
   mailgun-logger:
     hostname: mailgun-logger
     container_name: mailgun-logger
-    image: jackjoe/mailgun_logger
+    image: jackjoe/mailgun_logger:latest
     restart: unless-stopped
+    depends_on:
+      mailgun-logger-db:
+        condition: service_healthy
     environment:
       - PGID=${PGID:-1000}
       - PUID=${PUID:-1000}
       - TZ=${TZ:-UTC}
+      - ML_DB_USER=mailgun_logger
+      - ML_DB_PASSWORD=${MAILGUN_LOGGER_DB_PASSWORD}
+      - ML_DB_NAME=mailgun_logger
+      - ML_DB_HOST=mailgun-logger-db
+      # Phoenix refuses a secret_key_base under 64 bytes, so two generated keys are joined.
+      - SECRET_KEY_BASE=${MAILGUN_LOGGER_SECRET_KEY}${MAILGUN_LOGGER_SESSION_SECRET}
+      - HOST=mailgun-logger.${DOMAIN}
+      - PORT=5050
     ports:
       - 5050:5050/tcp
     networks:
       - proxy
     healthcheck:
-      test: ["CMD-SHELL", "wget --no-verbose --tries=1 --spider http://127.0.0.1:5050/ || exit 1"]
+      test: ["CMD-SHELL", "curl --fail -s http://127.0.0.1:5050/health || exit 1"]
       interval: 30s
       timeout: 10s
       retries: 3
@@ -29,6 +40,25 @@ services:
       - "traefik.http.routers.mailgun-logger-rtr.middlewares=chain-authelia@file"
       - "traefik.http.routers.mailgun-logger-rtr.service=mailgun-logger-svc"
       - "traefik.http.services.mailgun-logger-svc.loadbalancer.server.port=5050"
+  mailgun-logger-db:
+    hostname: mailgun-logger-db
+    container_name: mailgun-logger-db
+    image: postgres:17-alpine
+    restart: unless-stopped
+    environment:
+      - POSTGRES_USER=mailgun_logger
+      - POSTGRES_PASSWORD=${MAILGUN_LOGGER_DB_PASSWORD}
+      - POSTGRES_DB=mailgun_logger
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/mailgun-logger/db:/var/lib/postgresql/data:rw
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U mailgun_logger -d mailgun_logger"]
+      interval: 10s
+      timeout: 10s
+      retries: 5
+      start_period: 30s
 networks:
   proxy:
     driver: bridge

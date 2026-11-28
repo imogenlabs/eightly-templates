@@ -1,12 +1,83 @@
-version: "3"
+---
 services:
   teable:
-    image: ghcr.io/teableio/teable:latest
+    hostname: teable
     container_name: teable
+    image: ghcr.io/teableio/teable:latest
+    restart: unless-stopped
+    depends_on:
+      teable-db:
+        condition: service_healthy
+      teable-redis:
+        condition: service_healthy
+    environment:
+      - TZ=${TZ:-UTC}
+      - SECRET_KEY=${TEABLE_SECRET_KEY}
+      - PUBLIC_ORIGIN=${TEABLE_PUBLIC_ORIGIN:-http://localhost:3010}
+      - POSTGRES_HOST=teable-db
+      - POSTGRES_PORT=5432
+      - POSTGRES_DB=teable
+      - POSTGRES_USER=teable
+      - POSTGRES_PASSWORD=${TEABLE_DB_PASSWORD}
+      - PRISMA_DATABASE_URL=postgresql://teable:${TEABLE_DB_PASSWORD}@teable-db:5432/teable
+      - REDIS_HOST=teable-redis
+      - REDIS_PORT=6379
+      - REDIS_DB=0
+      - REDIS_PASSWORD=${TEABLE_REDIS_PASSWORD}
+      - BACKEND_CACHE_REDIS_URI=redis://default:${TEABLE_REDIS_PASSWORD}@teable-redis:6379/0
+    ports:
+      - 3010:3000/tcp
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/teable/assets:/app/.assets:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.teable-rtr.entrypoints=https"
+      - "traefik.http.routers.teable-rtr.rule=Host(`teable.${DOMAIN}`)"
+      - "traefik.http.routers.teable-rtr.tls=true"
+      - "traefik.http.routers.teable-rtr.tls.certresolver=cloudflare"
+      - "traefik.http.routers.teable-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.teable-rtr.service=teable-svc"
+      - "traefik.http.services.teable-svc.loadbalancer.server.port=3000"
+  teable-db:
+    hostname: teable-db
+    container_name: teable-db
+    image: postgres:15-alpine
     restart: unless-stopped
     environment:
-      - PUID=${PUID:-1000}
-      - PGID=${PGID:-1000}
-      - TZ=${TZ}
+      - POSTGRES_DB=teable
+      - POSTGRES_USER=teable
+      - POSTGRES_PASSWORD=${TEABLE_DB_PASSWORD}
+    networks:
+      - proxy
     volumes:
-      - ${APPFOLDER}/teable:/config
+      - ${APPFOLDER}/teable/db:/var/lib/postgresql/data:rw
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U teable -d teable"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 30s
+  teable-redis:
+    hostname: teable-redis
+    container_name: teable-redis
+    image: redis:7-alpine
+    restart: unless-stopped
+    command: ["redis-server", "--appendonly", "yes", "--requirepass", "${TEABLE_REDIS_PASSWORD}"]
+    environment:
+      - REDIS_PASSWORD=${TEABLE_REDIS_PASSWORD}
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/teable/redis:/data:rw
+    healthcheck:
+      test: ["CMD-SHELL", "redis-cli -a $$REDIS_PASSWORD ping | grep -q PONG"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+networks:
+  proxy:
+    driver: bridge
+    external: true

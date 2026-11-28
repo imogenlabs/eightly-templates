@@ -10,7 +10,18 @@ services:
       - PUID=${PUID:-1000}
       - TZ=${TZ:-UTC}
       - UMASK=022
-    network_mode: host
+    ports:
+      - 1883:1883
+      - 8083:8083
+      - 8084:8084
+      - 8883:8883
+      - 18083:18083
+    networks:
+      - proxy
     volumes:
       - ${APPFOLDER}/emqx/opt/emqx/data:/opt/emqx/data:rw
       - ${APPFOLDER}/emqx/opt/emqx/log:/opt/emqx/log:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

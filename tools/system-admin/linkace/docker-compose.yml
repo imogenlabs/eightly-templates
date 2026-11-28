@@ -3,25 +3,42 @@ services:
   linkace:
     hostname: linkace
     container_name: linkace
-    image: linkace/linkace:simple
+    image: linkace/linkace:latest
     restart: unless-stopped
+    depends_on:
+      linkace-db:
+        condition: service_healthy
+      linkace-redis:
+        condition: service_healthy
     environment:
       - PGID=${PGID:-1000}
       - PUID=${PUID:-1000}
       - TZ=${TZ:-UTC}
+      - APP_KEY=base64:${LINKACE_APP_KEY}
+      - APP_URL=https://linkace.${DOMAIN}
+      - TRUSTED_PROXIES=*
+      - DB_CONNECTION=mysql
+      - DB_HOST=linkace-db
+      - DB_PORT=3306
+      - DB_DATABASE=linkace
+      - DB_USERNAME=linkace
+      - DB_PASSWORD=${LINKACE_DB_PASSWORD}
+      - REDIS_HOST=linkace-redis
+      - REDIS_PORT=6379
+      - REDIS_PASSWORD=${LINKACE_REDIS_PASSWORD}
+      - APP_SEARCH_DRIVER=database
     ports:
       - 4256:80/tcp
     networks:
       - proxy
     volumes:
-      - ${APPFOLDER}/linkace/logs/:/app/storage/logs:rw
-      - ${APPFOLDER}/linkace/.env:/app/.env:rw
+      - ${APPFOLDER}/linkace/logs:/app/storage/logs:rw
     healthcheck:
       test: ["CMD-SHELL", "wget --no-verbose --tries=1 --spider http://127.0.0.1:80/ || exit 1"]
       interval: 30s
       timeout: 10s
       retries: 3
-      start_period: 30s
+      start_period: 60s
     labels:
       - "traefik.enable=true"
       - "traefik.docker.network=proxy"
@@ -32,6 +49,43 @@ services:
       - "traefik.http.routers.linkace-rtr.middlewares=chain-authelia@file"
       - "traefik.http.routers.linkace-rtr.service=linkace-svc"
       - "traefik.http.services.linkace-svc.loadbalancer.server.port=80"
+  linkace-db:
+    hostname: linkace-db
+    container_name: linkace-db
+    image: mariadb:12.0
+    restart: unless-stopped
+    environment:
+      - MYSQL_ROOT_PASSWORD=${LINKACE_DB_PASSWORD}
+      - MYSQL_USER=linkace
+      - MYSQL_PASSWORD=${LINKACE_DB_PASSWORD}
+      - MYSQL_DATABASE=linkace
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/linkace/db:/var/lib/mysql:rw
+    healthcheck:
+      test: ["CMD-SHELL", "mariadb-admin ping -h 127.0.0.1 -u root -p$$MYSQL_ROOT_PASSWORD"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+      start_period: 30s
+  linkace-redis:
+    hostname: linkace-redis
+    container_name: linkace-redis
+    image: redis:8.2
+    restart: unless-stopped
+    command: ["redis-server", "--requirepass", "${LINKACE_REDIS_PASSWORD}"]
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/linkace/redis:/data:rw
+    healthcheck:
+      test: ["CMD-SHELL", "redis-cli -a $$REDIS_PASSWORD ping | grep -q PONG"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    environment:
+      - REDIS_PASSWORD=${LINKACE_REDIS_PASSWORD}
 networks:
   proxy:
     driver: bridge

@@ -1,9 +1,28 @@
 {
   "name": "lemmy",
   "displayName": "Lemmy",
-  "image": "dessalines/lemmy:0.19.20",
+  "image": "dessalines/lemmy:0.19.21",
   "publisher": "dessalines",
   "iconSource": "https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons@main/webp/lemmy.webp",
   "iconSha256": "46f4b12802fda02bc1aeaddce891c4a7adf7c3f4084fb72b73372c3fe844f79b",
-  "iconSourceKind": "dashboard-icons"
+  "iconSourceKind": "dashboard-icons",
+  "description": "Lemmy is a self-hosted link aggregator and discussion forum for the fediverse, a federated alternative to Reddit. Installs with its web interface, image server (pict-rs) and database; open port 1236 and create the admin account on the first screen. Edit hostname in the config folder's config.hjson to your own address before federating.",
+  "projectUrl": "https://join-lemmy.org",
+  "requiredEnv": [
+    "LEMMY_DB_PASSWORD"
+  ],
+  "configFiles": [
+    {
+      "path": "/config/config.hjson",
+      "seed": "seed/config.hjson",
+      "reason": "lemmy_server stops with 'Failed to load settings file' when /config/config.hjson is missing.",
+      "docs": "https://join-lemmy.org/docs/en/administration/configuration.html"
+    },
+    {
+      "path": "/etc/nginx/nginx.conf",
+      "seed": "seed/nginx.conf",
+      "reason": "Lemmy's web interface and API are served together by this reverse proxy; without it the page cannot reach the backend.",
+      "docs": "https://github.com/LemmyNet/lemmy/blob/main/docker/nginx.conf"
+    }
+  ]
 }

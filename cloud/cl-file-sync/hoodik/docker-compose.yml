@@ -9,24 +9,16 @@ services:
       - PGID=${PGID:-1000}
       - PUID=${PUID:-1000}
       - TZ=${TZ:-UTC}
-      - SMTP_ADDRESS=smtp.gmail.com
-      - SMTP_USERNAME=username@gmail.com
-      - SMTP_PASSWORD=GOOGLE-APP-PASSWORD
-      - SMTP_PORT=465
-      - SMTP_DEFAULT_FROM_NAME=HoodikDrive - Unraid
-      - SMTP_DEFAULT_FROM_EMAIL=test@gmail.com
+      - DATA_DIR=/data
+      # Hoodik serves its own self-signed TLS certificate on 5443.
+      - APP_URL=https://${HOST_IP:-localhost}:4554
+      - JWT_SECRET=${HOODIK_JWT_SECRET}
     ports:
       - 4554:5443/tcp
     networks:
       - proxy
     volumes:
-      - /opt/hoodik/:/data:rw
-    healthcheck:
-      test: ["CMD-SHELL", "wget --no-verbose --tries=1 --spider http://127.0.0.1:5443/ || exit 1"]
-      interval: 30s
-      timeout: 10s
-      retries: 3
-      start_period: 30s
+      - ${APPFOLDER}/hoodik:/data:rw
     labels:
       - "traefik.enable=true"
       - "traefik.docker.network=proxy"
@@ -37,6 +29,7 @@ services:
       - "traefik.http.routers.hoodik-rtr.middlewares=chain-authelia@file"
       - "traefik.http.routers.hoodik-rtr.service=hoodik-svc"
       - "traefik.http.services.hoodik-svc.loadbalancer.server.port=5443"
+      - "traefik.http.services.hoodik-svc.loadbalancer.server.scheme=https"
 networks:
   proxy:
     driver: bridge

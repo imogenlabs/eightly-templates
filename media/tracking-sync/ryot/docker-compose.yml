@@ -5,38 +5,16 @@ services:
     container_name: ryot
     image: ignisda/ryot:latest
     restart: unless-stopped
+    depends_on:
+      ryot-db:
+        condition: service_healthy
     environment:
       - PGID=${PGID:-1000}
       - PUID=${PUID:-1000}
       - TZ=${TZ:-UTC}
-      - SERVER_SMTP_MAILBOX=Ryot no-reply@ryot.io
-      - FRONTEND_URL=http://localhost:8000
-      - USERS_ALLOW_REGISTRATION=true
-      - USERS_DISABLE_LOCAL_AUTH=false
-      - DATABASE_URL=postgres://USERNAME:PASSWORD@HOST:5432/DATABASE_NAME
-      - MEDIA_MONITORING_REMOVE_AFTER_DAYS=30
-      - ANIME_AND_MANGA_ANILIST_PREFERRED_LANGUAGE=native
-      - AUDIO_BOOKS_AUDIBLE_LOCALE=us
-      - BOOKS_GOOGLE_BOOKS_PASS_RAW_QUERY=false
-      - BOOKS_OPENLIBRARY_COVER_IMAGE_SIZE=M
-      - MOVIES_AND_SHOWS_TMDB_LOCALE=en
-      - PODCASTS_ITUNES_LOCALE=en_us
-      - VIDEO_GAMES_IGDB_IMAGE_SIZE=t_original
-      - PORT=8000
-      - SERVER_BACKEND_HOST=0.0.0.0
-      - SERVER_BACKEND_PORT=5000
-      - SERVER_DISABLE_BACKGROUND_JOBS=false
-      - SERVER_PROGRESS_UPDATE_THRESHOLD=2
-      - SERVER_GRAPHQL_PLAYGROUND_ENABLED=true
-      - SERVER_IS_DEMO_INSTANCE=false
-      - SERVER_MAX_FILE_SIZE_MB=70
-      - SERVER_SLEEP_BEFORE_STARTUP_SECONDS=0
-      - FRONTEND_OIDC_BUTTON_LABEL=Continue with OpenID Connect
-      - USERS_TOKEN_VALID_FOR_DAYS=90
+      - DATABASE_URL=postgres://postgres:${RYOT_DB_PASSWORD}@ryot-db:5432/ryot
+      - SERVER_ADMIN_ACCESS_TOKEN=${RYOT_ADMIN_ACCESS_TOKEN}
       - DISABLE_TELEMETRY=true
-      - SCHEDULER_FREQUENT_CRON_JOBS_SCHEDULE=every 5 minutes
-      - SCHEDULER_INFREQUENT_CRON_JOBS_SCHEDULE=every midnight
-      - INTEGRATION_SYNC_EVERY_MINUTES=5
     ports:
       - 8000:8000/tcp
     networks:
@@ -57,6 +35,25 @@ services:
       - "traefik.http.routers.ryot-rtr.middlewares=chain-authelia@file"
       - "traefik.http.routers.ryot-rtr.service=ryot-svc"
       - "traefik.http.services.ryot-svc.loadbalancer.server.port=8000"
+  ryot-db:
+    hostname: ryot-db
+    container_name: ryot-db
+    image: postgres:18-alpine
+    restart: unless-stopped
+    environment:
+      - POSTGRES_USER=postgres
+      - POSTGRES_PASSWORD=${RYOT_DB_PASSWORD}
+      - POSTGRES_DB=ryot
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/ryot/db:/var/lib/postgresql:rw
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres -d ryot"]
+      interval: 10s
+      timeout: 10s
+      retries: 5
+      start_period: 30s
 networks:
   proxy:
     driver: bridge

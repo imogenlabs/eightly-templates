@@ -6,9 +6,14 @@ services:
     image: ghcr.io/ich777/steamcmd:tf
     restart: unless-stopped
     environment:
-      - PGID=${PGID:-1000}
-      - PUID=${PUID:-1000}
       - TZ=${TZ:-UTC}
+      - UID=${PUID:-1000}
+      - GID=${PGID:-1000}
+      - GAME_ID=90
+      - GAME_MOD=90 mod tfc
+      - GAME_NAME=tfc
+      - GAME_PORT=27015
+      - GAME_PARAMS=-secure +maxplayers 32 +map 2fort
     ports:
       - 27015:27015/tcp
       - 27015:27015/udp
@@ -22,7 +27,7 @@ services:
       interval: 30s
       timeout: 10s
       retries: 3
-      start_period: 30s
+      start_period: 30m
 networks:
   proxy:
     driver: bridge

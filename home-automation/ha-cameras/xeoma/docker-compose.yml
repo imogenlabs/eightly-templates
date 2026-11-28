@@ -9,8 +9,17 @@ services:
       - PGID=${PGID:-1000}
       - PUID=${PUID:-1000}
       - TZ=${TZ:-UTC}
+      - UMASK=022
+      - VERSION=latest
+      - PASSWORD=${XEOMA_PASSWORD}
+    ports:
+      - 8090:8090/tcp
+      - 10090:10090/tcp
     networks:
       - proxy
+    volumes:
+      - ${APPFOLDER}/xeoma/config:/config:rw
+      - ${APPFOLDER}/xeoma/archive:/archive:rw
 networks:
   proxy:
     driver: bridge

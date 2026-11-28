@@ -5,15 +5,15 @@ services:
     container_name: cloudreve
     image: cloudreve/cloudreve:latest
     restart: unless-stopped
+    depends_on:
+      cloudreve-db:
+        condition: service_healthy
+      cloudreve-redis:
+        condition: service_healthy
     environment:
       - PGID=${PGID:-1000}
       - PUID=${PUID:-1000}
       - TZ=${TZ:-UTC}
-      - CR_CONF_Database.Port=5432
-      - CR_CONF_Database.Name=cloudreve
-      - CR_CONF_Redis.Server=localhost:6379
-      - CR_CONF_Redis.DB=0
-      - CR_CONF_Database.Type=postgres
     ports:
       - 5212:5212/tcp
       - 6888:6888/tcp
@@ -22,6 +22,7 @@ services:
       - proxy
     volumes:
       - ${APPFOLDER}/cloudreve/data:/cloudreve/data:rw
+      - ${APPFOLDER}/cloudreve/conf.ini:/cloudreve/data/conf.ini:rw
     healthcheck:
       test: ["CMD-SHELL", "wget --no-verbose --tries=1 --spider http://127.0.0.1:5212/ || exit 1"]
       interval: 30s
@@ -38,6 +39,40 @@ services:
       - "traefik.http.routers.cloudreve-rtr.middlewares=chain-authelia@file"
       - "traefik.http.routers.cloudreve-rtr.service=cloudreve-svc"
       - "traefik.http.services.cloudreve-svc.loadbalancer.server.port=5212"
+  cloudreve-db:
+    hostname: cloudreve-db
+    container_name: cloudreve-db
+    image: postgres:17-alpine
+    restart: unless-stopped
+    environment:
+      - POSTGRES_USER=cloudreve
+      - POSTGRES_DB=cloudreve
+      # reachable only from the proxy network, as in upstream's own compose
+      - POSTGRES_HOST_AUTH_METHOD=trust
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/cloudreve/db:/var/lib/postgresql/data:rw
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U cloudreve -d cloudreve"]
+      interval: 10s
+      timeout: 10s
+      retries: 5
+      start_period: 30s
+  cloudreve-redis:
+    hostname: cloudreve-redis
+    container_name: cloudreve-redis
+    image: redis:7-alpine
+    restart: unless-stopped
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/cloudreve/redis:/data:rw
+    healthcheck:
+      test: ["CMD-SHELL", "redis-cli ping | grep -q PONG"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
 networks:
   proxy:
     driver: bridge

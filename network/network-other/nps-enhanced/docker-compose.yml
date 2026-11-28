@@ -1,12 +1,23 @@
-version: "3"
+---
 services:
   nps-enhanced:
-    image: ghcr.io/djylb/nps:latest
+    hostname: nps-enhanced
     container_name: nps-enhanced
+    image: ghcr.io/djylb/nps:latest
     restart: unless-stopped
     environment:
       - PUID=${PUID:-1000}
       - PGID=${PGID:-1000}
-      - TZ=${TZ}
+      - TZ=${TZ:-UTC}
+    ports:
+      - 8081:8081/tcp
+      - 8024:8024/tcp
+      - 8024:8024/udp
+    networks:
+      - proxy
     volumes:
-      - ${APPFOLDER}/nps-enhanced:/config
+      - ${APPFOLDER}/nps-enhanced:/conf:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

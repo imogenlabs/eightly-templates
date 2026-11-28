@@ -1,12 +1,61 @@
-version: "3"
+---
 services:
   excalidash:
-    image: zimengxiong/excalidash-frontend:latest
+    hostname: excalidash
     container_name: excalidash
+    image: zimengxiong/excalidash-frontend:latest
     restart: unless-stopped
+    depends_on:
+      excalidash-backend:
+        condition: service_healthy
     environment:
-      - PUID=${PUID:-1000}
-      - PGID=${PGID:-1000}
-      - TZ=${TZ}
+      - BACKEND_URL=excalidash-backend:8000
+    ports:
+      - 6767:8080/tcp
+    networks:
+      - proxy
+    healthcheck:
+      test: ["CMD-SHELL", "wget --quiet --tries=1 --spider http://127.0.0.1:8080 || exit 1"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 30s
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.excalidash-rtr.entrypoints=https"
+      - "traefik.http.routers.excalidash-rtr.rule=Host(`excalidash.${DOMAIN}`)"
+      - "traefik.http.routers.excalidash-rtr.tls=true"
+      - "traefik.http.routers.excalidash-rtr.tls.certresolver=cloudflare"
+      - "traefik.http.routers.excalidash-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.excalidash-rtr.service=excalidash-svc"
+      - "traefik.http.services.excalidash-svc.loadbalancer.server.port=8080"
+  excalidash-backend:
+    hostname: excalidash-backend
+    container_name: excalidash-backend
+    image: zimengxiong/excalidash-backend:latest
+    restart: unless-stopped
+    init: true
+    # root lets upstream's entrypoint hand the bound folder to its own user, then drop privileges
+    user: "0:0"
+    environment:
+      - DATABASE_PROVIDER=sqlite
+      - DATABASE_URL=file:/app/prisma/dev.db
+      - PORT=8000
+      - NODE_ENV=production
+      - AUTH_MODE=local
+      - TRUST_PROXY=false
+    networks:
+      - proxy
     volumes:
-      - ${APPFOLDER}/excalidash:/config
+      - ${APPFOLDER}/excalidash/data:/app/prisma:rw
+    healthcheck:
+      test: ["CMD", "node", "-e", "require('http').get('http://127.0.0.1:8000/health', (r) => process.exit(r.statusCode === 200 ? 0 : 1))"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 60s
+networks:
+  proxy:
+    driver: bridge
+    external: true

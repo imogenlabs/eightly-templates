@@ -5,17 +5,24 @@ services:
     container_name: odoo17
     image: odoo:17
     restart: unless-stopped
+    depends_on:
+      odoo17-db:
+        condition: service_healthy
     environment:
       - PGID=${PGID:-1000}
       - PUID=${PUID:-1000}
       - TZ=${TZ:-UTC}
+      - HOST=odoo17-db
+      - PORT=5432
+      - USER=odoo
+      - PASSWORD=${ODOO17_DB_PASSWORD}
     ports:
       - 8069:8069/tcp
     networks:
       - proxy
     volumes:
+      - ${APPFOLDER}/odoo17/var/lib/odoo:/var/lib/odoo:rw
       - ${APPFOLDER}/odoo17/opt/extra-addons:/opt/extra-addons:rw
-      - ${APPFOLDER}/odoo17/etc/odoo:/etc/odoo:rw
     healthcheck:
       test: ["CMD-SHELL", "curl -fsS -o /dev/null 'http://127.0.0.1:8069/' || exit 1"]
       interval: 30s
@@ -32,6 +39,25 @@ services:
       - "traefik.http.routers.odoo17-rtr.middlewares=chain-authelia@file"
       - "traefik.http.routers.odoo17-rtr.service=odoo17-svc"
       - "traefik.http.services.odoo17-svc.loadbalancer.server.port=8069"
+  odoo17-db:
+    hostname: odoo17-db
+    container_name: odoo17-db
+    image: postgres:16-alpine
+    restart: unless-stopped
+    environment:
+      - POSTGRES_USER=odoo
+      - POSTGRES_PASSWORD=${ODOO17_DB_PASSWORD}
+      - POSTGRES_DB=postgres
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/odoo17/db:/var/lib/postgresql/data:rw
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U odoo -d postgres"]
+      interval: 10s
+      timeout: 10s
+      retries: 5
+      start_period: 30s
 networks:
   proxy:
     driver: bridge

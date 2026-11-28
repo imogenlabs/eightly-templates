@@ -10,6 +10,8 @@ services:
       - PUID=${PUID:-1000}
       - TZ=${TZ:-UTC}
       - DECONZ_VNC_MODE=${DECONZ_VNC_MODE:-0}
+      - DECONZ_WEB_PORT=80
+      - DECONZ_WS_PORT=443
       - DECONZ_NOVNC_PORT=6080
       - DEBUG_INFO=1
       - DEBUG_APS=0
@@ -21,6 +23,10 @@ services:
       - DEBUG_ERROR=0
       - DEBUG_HTTP=0
       - DECONZ_UPNP=${DECONZ_UPNP:-1}
+    ports:
+      # 80 and 443 are taken by the box itself, so the web UI and the WebSocket API are published on 8194 and 8195.
+      - "8194:80"
+      - "8195:443"
     networks:
       - proxy
     volumes:

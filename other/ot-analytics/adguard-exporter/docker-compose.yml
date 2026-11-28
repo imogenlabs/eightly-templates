@@ -9,12 +9,12 @@ services:
       - PGID=${PGID:-1000}
       - PUID=${PUID:-1000}
       - TZ=${TZ:-UTC}
-      - adguard_protocol=http
-      - adguard_hostname=${ADGUARD_EXPORTER_UPSTREAM_HOSTNAME}
-      - adguard_username=${ADGUARD_EXPORTER_UPSTREAM_USERNAME}
-      - adguard_password=${ADGUARD_EXPORTER_UPSTREAM_PASSWORD}
-      - interval=30s
-      - server_port=9618
+      # Current releases read these names; the AdGuard Home address needs its scheme and port.
+      - ADGUARD_SERVERS=http://${ADGUARD_EXPORTER_UPSTREAM_HOSTNAME}
+      - ADGUARD_USERNAMES=${ADGUARD_EXPORTER_UPSTREAM_USERNAME}
+      - ADGUARD_PASSWORDS=${ADGUARD_EXPORTER_UPSTREAM_PASSWORD}
+      - INTERVAL=30s
+      - BIND_ADDR=:9618
     ports:
       - 9618:9618/tcp
     networks:

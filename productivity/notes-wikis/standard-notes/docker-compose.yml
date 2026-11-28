@@ -1,12 +1,130 @@
-version: "3"
+---
 services:
   standard-notes:
-    image: standardnotes/server:latest
+    hostname: standard-notes
     container_name: standard-notes
+    image: standardnotes/server:latest
     restart: unless-stopped
+    depends_on:
+      standard-notes-db:
+        condition: service_healthy
+      standard-notes-redis:
+        condition: service_healthy
+      standard-notes-localstack:
+        condition: service_healthy
     environment:
       - PUID=${PUID:-1000}
       - PGID=${PGID:-1000}
-      - TZ=${TZ}
+      - TZ=${TZ:-UTC}
+      - DB_HOST=standard-notes-db
+      - DB_PORT=3306
+      - DB_USERNAME=std_notes_user
+      - DB_PASSWORD=${STANDARD_NOTES_DB_PASSWORD}
+      - DB_DATABASE=standard_notes_db
+      - DB_TYPE=mysql
+      - REDIS_HOST=standard-notes-redis
+      - REDIS_PORT=6379
+      - REDIS_URL=redis://:${STANDARD_NOTES_REDIS_PASSWORD}@standard-notes-redis:6379
+      - CACHE_TYPE=redis
+      - AUTH_JWT_SECRET=${STANDARD_NOTES_JWT_SECRET}
+      - VALET_TOKEN_SECRET=${STANDARD_NOTES_VALET_TOKEN_SECRET}
+      - AUTH_SERVER_ENCRYPTION_SERVER_KEY=${STANDARD_NOTES_ENCRYPTION_KEY}
+      - AUTH_SERVER_ADMIN_KEY=${STANDARD_NOTES_ADMIN_KEY}
+      # The image's own defaults point at a host called "localstack"; this one is named after the app.
+      - AUTH_SERVER_SNS_ENDPOINT=http://standard-notes-localstack:4566
+      - AUTH_SERVER_SQS_ENDPOINT=http://standard-notes-localstack:4566
+      - AUTH_SERVER_SQS_QUEUE_URL=http://standard-notes-localstack:4566/000000000000/auth-local-queue
+      - SYNCING_SERVER_SNS_ENDPOINT=http://standard-notes-localstack:4566
+      - SYNCING_SERVER_SQS_ENDPOINT=http://standard-notes-localstack:4566
+      - SYNCING_SERVER_SQS_QUEUE_URL=http://standard-notes-localstack:4566/000000000000/syncing-server-local-queue
+      - FILES_SERVER_SNS_ENDPOINT=http://standard-notes-localstack:4566
+      - FILES_SERVER_SQS_ENDPOINT=http://standard-notes-localstack:4566
+      - FILES_SERVER_SQS_QUEUE_URL=http://standard-notes-localstack:4566/000000000000/files-local-queue
+      - REVISIONS_SERVER_SNS_ENDPOINT=http://standard-notes-localstack:4566
+      - REVISIONS_SERVER_SQS_ENDPOINT=http://standard-notes-localstack:4566
+      - REVISIONS_SERVER_SQS_QUEUE_URL=http://standard-notes-localstack:4566/000000000000/revisions-server-local-queue
+    ports:
+      - 3000:3000/tcp
+      - 3125:3104/tcp
+    networks:
+      - proxy
     volumes:
-      - ${APPFOLDER}/standard-notes:/config
+      - ${APPFOLDER}/standard-notes/logs:/var/lib/server/logs:rw
+      - ${APPFOLDER}/standard-notes/uploads:/opt/server/packages/files/dist/uploads:rw
+    healthcheck:
+      test: ["CMD-SHELL", "bash -c 'exec 3<>/dev/tcp/127.0.0.1/3000' || exit 1"]
+      interval: 30s
+      timeout: 10s
+      retries: 5
+      start_period: 120s
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.standard-notes-rtr.entrypoints=https"
+      - "traefik.http.routers.standard-notes-rtr.rule=Host(`standard-notes.${DOMAIN}`)"
+      - "traefik.http.routers.standard-notes-rtr.tls=true"
+      - "traefik.http.routers.standard-notes-rtr.tls.certresolver=cloudflare"
+      - "traefik.http.routers.standard-notes-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.standard-notes-rtr.service=standard-notes-svc"
+      - "traefik.http.services.standard-notes-svc.loadbalancer.server.port=3000"
+  standard-notes-db:
+    hostname: standard-notes-db
+    container_name: standard-notes-db
+    image: mysql:8
+    restart: unless-stopped
+    environment:
+      - MYSQL_DATABASE=standard_notes_db
+      - MYSQL_USER=std_notes_user
+      - MYSQL_PASSWORD=${STANDARD_NOTES_DB_PASSWORD}
+      - MYSQL_ROOT_PASSWORD=${STANDARD_NOTES_DB_ROOT_PASSWORD}
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/standard-notes/db:/var/lib/mysql:rw
+    healthcheck:
+      test: ["CMD-SHELL", "mysqladmin ping -h 127.0.0.1 -u root -p$$MYSQL_ROOT_PASSWORD"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+      start_period: 30s
+  standard-notes-redis:
+    hostname: standard-notes-redis
+    container_name: standard-notes-redis
+    image: redis:7-alpine
+    restart: unless-stopped
+    command: ["redis-server", "--requirepass", "${STANDARD_NOTES_REDIS_PASSWORD}"]
+    environment:
+      - REDIS_PASSWORD=${STANDARD_NOTES_REDIS_PASSWORD}
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/standard-notes/redis:/data:rw
+    healthcheck:
+      test: ["CMD-SHELL", "redis-cli -a $$REDIS_PASSWORD ping | grep -q PONG"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+  standard-notes-localstack:
+    hostname: standard-notes-localstack
+    container_name: standard-notes-localstack
+    image: localstack/localstack:3.0
+    restart: unless-stopped
+    # LocalStack only runs scripts that are executable; a seed file may not keep its mode, so copy and mark it first.
+    entrypoint: ["/bin/sh", "-c", "mkdir -p /etc/localstack/init/ready.d && cp /seed/localstack_bootstrap.sh /etc/localstack/init/ready.d/localstack_bootstrap.sh && chmod +x /etc/localstack/init/ready.d/localstack_bootstrap.sh && exec docker-entrypoint.sh"]
+    environment:
+      - SERVICES=sns,sqs
+      - LS_LOG=warn
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/standard-notes/localstack_bootstrap.sh:/seed/localstack_bootstrap.sh:ro
+    healthcheck:
+      test: ["CMD-SHELL", "curl -sf http://127.0.0.1:4566/_localstack/health || exit 1"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+      start_period: 20s
+networks:
+  proxy:
+    driver: bridge
+    external: true

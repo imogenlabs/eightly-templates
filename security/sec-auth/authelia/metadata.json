@@ -8,5 +8,29 @@
   "author": "ibracorp",
   "publisher": "authelia",
   "iconSource": "https://raw.githubusercontent.com/ibracorp/app-logos/main/authelia/authelia.png",
-  "iconSha256": "e144eb099261d37947747718079210a5d048c72fe6194068f5a10340a4bb1acd"
+  "iconSha256": "e144eb099261d37947747718079210a5d048c72fe6194068f5a10340a4bb1acd",
+  "requiredEnv": [
+    "AUTHELIA_JWT_SECRET",
+    "AUTHELIA_SESSION_SECRET",
+    "AUTHELIA_STORAGE_KEY"
+  ],
+  "configFiles": [
+    {
+      "path": "/config/configuration.yml",
+      "seed": "seed/configuration.yml",
+      "reason": "Authelia writes a sample configuration.yml and exits with \"configuration created\" when /config has none.",
+      "docs": "https://www.authelia.com/configuration/prologue/introduction/"
+    },
+    {
+      "path": "/config/users_database.yml",
+      "seed": "seed/users_database.yml",
+      "reason": "Authelia stops with \"user authentication database file doesn't exist\" on first start when /config has no users_database.yml.",
+      "docs": "https://www.authelia.com/reference/guides/passwords/"
+    }
+  ],
+  "secretFormats": {
+    "AUTHELIA_JWT_SECRET": "base64-32",
+    "AUTHELIA_SESSION_SECRET": "base64-32",
+    "AUTHELIA_STORAGE_KEY": "base64-32"
+  }
 }

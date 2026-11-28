@@ -3,10 +3,21 @@ services:
   bookheaven:
     image: ghcr.io/bookheaven/bookheaven-server:latest
     container_name: bookheaven
+    hostname: bookheaven
     restart: unless-stopped
+    user: "${PUID:-1000}:${PGID:-1000}"
     environment:
-      - PUID=${PUID:-1000}
-      - PGID=${PGID:-1000}
       - TZ=${TZ}
+    ports:
+      # 8080 is taken by the box itself, so the web UI is published on 8086
+      - 8086:8080/tcp
+    networks:
+      - proxy
     volumes:
-      - ${APPFOLDER}/bookheaven:/config
+      # books, covers, fonts and the SQLite database (must not be a network share)
+      - ${APPFOLDER}/bookheaven/data:/app/data
+      - ${APPFOLDER}/bookheaven/import:/app/import
+networks:
+  proxy:
+    driver: bridge
+    external: true

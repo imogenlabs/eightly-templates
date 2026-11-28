@@ -5,18 +5,23 @@ services:
     container_name: scraperr
     image: jpyles0524/scraperr:latest
     restart: unless-stopped
+    # the web image ships no start command; upstream's own compose passes this one
+    command: ["npm", "run", "start"]
+    depends_on:
+      scraperr-api:
+        condition: service_healthy
     environment:
       - PGID=${PGID:-1000}
       - PUID=${PUID:-1000}
       - TZ=${TZ:-UTC}
-      - NEXT_PUBLIC_API_URL=http://IP_ADDRESS:8000
-      - SERVER_URL=http://IP_ADDRESS:8000
+      - NEXT_PUBLIC_API_URL=http://scraperr-api:8000
+      - SERVER_URL=http://scraperr-api:8000
     ports:
       - 3000:3000/tcp
     networks:
       - proxy
     healthcheck:
-      test: ["CMD-SHELL", "wget --no-verbose --tries=1 --spider http://127.0.0.1:3000/ || exit 1"]
+      test: ["CMD", "node", "-e", "fetch('http://127.0.0.1:3000/').then(r => process.exit(r.ok ? 0 : 1)).catch(() => process.exit(1))"]
       interval: 30s
       timeout: 10s
       retries: 3
@@ -31,6 +36,32 @@ services:
       - "traefik.http.routers.scraperr-rtr.middlewares=chain-authelia@file"
       - "traefik.http.routers.scraperr-rtr.service=scraperr-svc"
       - "traefik.http.services.scraperr-svc.loadbalancer.server.port=3000"
+  scraperr-api:
+    hostname: scraperr-api
+    container_name: scraperr-api
+    image: jpyles0524/scraperr_api:latest
+    restart: unless-stopped
+    init: true
+    environment:
+      - PGID=${PGID:-1000}
+      - PUID=${PUID:-1000}
+      - TZ=${TZ:-UTC}
+      - LOG_LEVEL=INFO
+      - SECRET_KEY=${SCRAPERR_SECRET_KEY}
+      - REGISTRATION_ENABLED=true
+      # skips the virtual screen and VNC server used to record scrapes
+      - RECORDINGS_ENABLED=false
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/scraperr/data:/project/app/data:rw
+      - ${APPFOLDER}/scraperr/media:/project/app/media:rw
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/docs', timeout=5)"]
+      interval: 30s
+      timeout: 10s
+      retries: 5
+      start_period: 90s
 networks:
   proxy:
     driver: bridge

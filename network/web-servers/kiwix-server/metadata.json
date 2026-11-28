@@ -1,12 +1,20 @@
 {
   "name": "kiwix-server",
   "displayName": "Kiwix Server",
-  "description": "Kiwix Server is a .zim compatible web server: it allows you to deliver .zim files over the HTTP protocol within your local network. Simply start the server on your machine, and your content will be available for anybody through their web browser.\n\nZIM files can be downloaded here: https://wiki.kiwix.org/wiki/Content",
+  "description": "Kiwix Server is a .zim compatible web server: it allows you to deliver .zim files over the HTTP protocol within your local network. Simply start the server on your machine, and your content will be available for anybody through their web browser.\n\nZIM files can be downloaded here: https://wiki.kiwix.org/wiki/Content\n\nIt starts with a small sample ZIM (Wikipedia in Bambara, CC BY-SA); drop your own .zim files into the data folder and restart to serve them.",
   "projectUrl": "https://kiwix.org",
   "supportUrl": "https://library.kiwix.org",
   "iconUrl": "https://raw.githubusercontent.com/nwithan8/unraid_templates/master/images/kiwix-icon.png",
   "author": "grtgbln",
   "publisher": "kiwix",
   "iconSource": "https://raw.githubusercontent.com/nwithan8/unraid_templates/master/images/kiwix-icon.png",
-  "iconSha256": "a0a74ae2e8cb1aead3ce64c5a368ae3763ea638f647f81b915be33bc23fd90f1"
+  "iconSha256": "a0a74ae2e8cb1aead3ce64c5a368ae3763ea638f647f81b915be33bc23fd90f1",
+  "configFiles": [
+    {
+      "path": "/data/wikipedia_bm_all_nopic.zim",
+      "seed": "seed/wikipedia_bm_all_nopic.zim",
+      "reason": "kiwix-serve exits with its usage text when /data holds no .zim file to serve.",
+      "docs": "https://github.com/kiwix/kiwix-tools/blob/main/docker/server/README.md"
+    }
+  ]
 }

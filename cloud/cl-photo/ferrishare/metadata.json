@@ -1,9 +1,31 @@
 {
   "name": "ferrishare",
   "displayName": "Ferrishare",
+  "description": "FerriShare is a small self-hosted file sharing service. Files are encrypted in the browser before upload, and links can expire. The admin page stays off until you set a password with the setup wizard.",
+  "projectUrl": "https://github.com/TobiasMarschner/ferrishare",
   "image": "ghcr.io/tobiasmarschner/ferrishare:1",
   "publisher": "tobiasmarschner",
   "iconSource": "https://cdn.jsdelivr.net/gh/selfhst/icons@main/webp/ferrishare.webp",
   "iconSha256": "7b12899104a36237030f856ce450bdecfd0b12a6106242c8bc43198079309963",
-  "iconSourceKind": "selfh.st"
+  "iconSourceKind": "selfh.st",
+  "configFiles": [
+    {
+      "path": "/app/data/config.toml",
+      "seed": "seed/config.toml",
+      "reason": "FerriShare stops with \"Failed to open configuration file at ./data/config.toml\" until the setup wizard has written it.",
+      "docs": "https://github.com/TobiasMarschner/ferrishare#with-docker-recommended"
+    },
+    {
+      "path": "/app/data/user_templates/privacy_policy.html",
+      "seed": "seed/privacy_policy.html",
+      "reason": "FerriShare loads both page templates at start and stops with \"Couldn't open template ./data/user_templates/privacy_policy.html\" when the file is missing.",
+      "docs": "https://github.com/TobiasMarschner/ferrishare#with-docker-recommended"
+    },
+    {
+      "path": "/app/data/user_templates/legal_notice.html",
+      "seed": "seed/legal_notice.html",
+      "reason": "FerriShare loads both page templates at start and stops with \"Couldn't open template ./data/user_templates/legal_notice.html\" when the file is missing.",
+      "docs": "https://github.com/TobiasMarschner/ferrishare#with-docker-recommended"
+    }
+  ]
 }

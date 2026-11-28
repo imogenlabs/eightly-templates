@@ -3,10 +3,61 @@ services:
   infisical:
     image: infisical/infisical:latest
     container_name: infisical
+    hostname: infisical
+    restart: unless-stopped
+    depends_on:
+      infisical-db:
+        condition: service_healthy
+      infisical-redis:
+        condition: service_healthy
+    environment:
+      - TZ=${TZ:-UTC}
+      - NODE_ENV=production
+      - ENCRYPTION_KEY=${INFISICAL_ENCRYPTION_KEY}
+      - AUTH_SECRET=${INFISICAL_AUTH_SECRET}
+      - DB_CONNECTION_URI=postgres://infisical:${INFISICAL_DB_PASSWORD}@infisical-db:5432/infisical
+      - REDIS_URL=redis://:${INFISICAL_REDIS_PASSWORD}@infisical-redis:6379
+      - SITE_URL=http://localhost:8087
+    ports:
+      - 8087:8080/tcp
+    networks:
+      - proxy
+  infisical-db:
+    image: postgres:14-alpine
+    container_name: infisical-db
+    hostname: infisical-db
     restart: unless-stopped
     environment:
-      - PUID=${PUID:-1000}
-      - PGID=${PGID:-1000}
-      - TZ=${TZ}
+      - POSTGRES_USER=infisical
+      - POSTGRES_PASSWORD=${INFISICAL_DB_PASSWORD}
+      - POSTGRES_DB=infisical
+    networks:
+      - proxy
     volumes:
-      - ${APPFOLDER}/infisical:/config
+      - ${APPFOLDER}/infisical/db:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U infisical -d infisical"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+  infisical-redis:
+    image: redis:7-alpine
+    container_name: infisical-redis
+    hostname: infisical-redis
+    restart: unless-stopped
+    command: ["redis-server", "--requirepass", "${INFISICAL_REDIS_PASSWORD}"]
+    environment:
+      - REDIS_PASSWORD=${INFISICAL_REDIS_PASSWORD}
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/infisical/redis:/data
+    healthcheck:
+      test: ["CMD-SHELL", "redis-cli -a $$REDIS_PASSWORD ping | grep -q PONG"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+networks:
+  proxy:
+    driver: bridge
+    external: true

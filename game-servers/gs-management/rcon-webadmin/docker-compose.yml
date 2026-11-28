@@ -9,6 +9,10 @@ services:
       - PGID=${PGID:-1000}
       - PUID=${PUID:-1000}
       - TZ=${TZ:-UTC}
+      # RWA_ENV=TRUE is preset in the image and it exits unless RWA_PASSWORD is set
+      - RWA_USERNAME=admin
+      - RWA_PASSWORD=${RCON_WEBADMIN_PASSWORD}
+      - RWA_ADMIN=TRUE
     ports:
       - 4326:4326/tcp
       - 4327:4327/tcp
@@ -21,7 +25,7 @@ services:
       interval: 30s
       timeout: 10s
       retries: 3
-      start_period: 30s
+      start_period: 60s
     labels:
       - "traefik.enable=true"
       - "traefik.docker.network=proxy"

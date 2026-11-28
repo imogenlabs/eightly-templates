@@ -5,30 +5,28 @@ services:
     container_name: commento
     image: registry.gitlab.com/commento/commento
     restart: unless-stopped
+    depends_on:
+      commento-db:
+        condition: service_healthy
     environment:
       - PGID=${PGID:-1000}
       - PUID=${PUID:-1000}
       - TZ=${TZ:-UTC}
-      - COMMENTO_ORIGIN=https://commento.example.com
-      - COMMENTO_POSTGRES=postgres://postgres:mysupersecurepassword@db:5432/commento?sslmode=disable
-      - COMMENTO_SMTP_HOST=example.com
-      - COMMENTO_SMTP_PORT=587
-      - COMMENTO_SMTP_USERNAME=user@example.com
-      # Was the literal `smtppassword`: one credential shared by every install of
-      # this template, and the first guess on any wordlist (EOS-1137).
-      - COMMENTO_SMTP_PASSWORD=${COMMENTO_SMTP_PASSWORD}
-      - COMMENTO_SMTP_FROM_ADDRESS=fromaddress@example.com
+      - COMMENTO_ORIGIN=https://commento.${DOMAIN:-localhost}
+      - COMMENTO_POSTGRES=postgres://commento:${COMMENTO_DB_PASSWORD}@commento-db:5432/commento?sslmode=disable
+      # Email (SMTP) is optional: leave COMMENTO_SMTP_* unset and Commento runs without
+      # confirmation and notification mails. Add the SMTP settings later to turn them on.
       - COMMENTO_PORT=8080
     ports:
       - 8080:8080/tcp
     networks:
       - proxy
     healthcheck:
-      test: ["CMD", "curl", "-f", "http://127.0.0.1:8080/-/health"]
+      test: ["CMD-SHELL", "wget --no-verbose --tries=1 --spider http://127.0.0.1:8080/ || exit 1"]
       interval: 60s
       timeout: 10s
       retries: 5
-      start_period: 300s
+      start_period: 60s
     labels:
       - "traefik.enable=true"
       - "traefik.docker.network=proxy"
@@ -39,6 +37,25 @@ services:
       - "traefik.http.routers.commento-rtr.middlewares=chain-authelia@file"
       - "traefik.http.routers.commento-rtr.service=commento-svc"
       - "traefik.http.services.commento-svc.loadbalancer.server.port=8080"
+  commento-db:
+    hostname: commento-db
+    container_name: commento-db
+    image: postgres:17-alpine
+    restart: unless-stopped
+    environment:
+      - POSTGRES_USER=commento
+      - POSTGRES_PASSWORD=${COMMENTO_DB_PASSWORD}
+      - POSTGRES_DB=commento
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/commento/db:/var/lib/postgresql/data:rw
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U commento -d commento"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 20s
 networks:
   proxy:
     driver: bridge

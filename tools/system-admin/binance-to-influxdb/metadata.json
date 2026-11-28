@@ -1,7 +1,20 @@
 {
   "name": "binance-to-influxdb",
   "displayName": "Binance To Influxdb",
-  "description": "Binance to Influx is a container designed to be run (https://www.your server.net/) server via Docker. The purpose of the container is to simplify the ingestion of cryptocurrency market dat...",
+  "description": "Binance to InfluxDB collects cryptocurrency candles (klines) from the Binance API into an InfluxDB. An InfluxDB is installed beside it; edit config.yaml in the app folder to choose the symbols and intervals.",
   "author": "nixoninnes",
-  "publisher": "nixoninnes"
+  "publisher": "nixoninnes",
+  "projectUrl": "https://hub.docker.com/r/nixoninnes/binance-to-influxdb",
+  "requiredEnv": [
+    "BINANCE_TO_INFLUXDB_DB_PASSWORD",
+    "BINANCE_TO_INFLUXDB_DB_TOKEN"
+  ],
+  "configFiles": [
+    {
+      "path": "/config/config.yaml",
+      "seed": "seed/config.yaml",
+      "reason": "Without a config file the container writes a sample that points at influxdb.nixserver.io, a server that is not yours.",
+      "docs": "https://hub.docker.com/r/nixoninnes/binance-to-influxdb"
+    }
+  ]
 }

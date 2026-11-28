@@ -5,17 +5,21 @@ services:
     container_name: emailengine
     image: postalsys/emailengine:latest
     restart: unless-stopped
+    depends_on:
+      emailengine-redis:
+        condition: service_healthy
     environment:
       - PGID=${PGID:-1000}
       - PUID=${PUID:-1000}
       - TZ=${TZ:-UTC}
-      - EENGINE_REDIS=redis://localhost:6379/7
+      - EENGINE_REDIS=redis://:${EMAILENGINE_REDIS_PASSWORD}@emailengine-redis:6379/7
+      - EENGINE_SECRET=${EMAILENGINE_SECRET_KEY}
     ports:
       - 3000:3000/tcp
     networks:
       - proxy
     healthcheck:
-      test: ["CMD-SHELL", "wget --no-verbose --tries=1 --spider http://127.0.0.1:3000/ || exit 1"]
+      test: ["CMD-SHELL", "wget --no-verbose --tries=1 --spider http://127.0.0.1:3000/health || exit 1"]
       interval: 30s
       timeout: 10s
       retries: 3
@@ -30,6 +34,25 @@ services:
       - "traefik.http.routers.emailengine-rtr.middlewares=chain-authelia@file"
       - "traefik.http.routers.emailengine-rtr.service=emailengine-svc"
       - "traefik.http.services.emailengine-svc.loadbalancer.server.port=3000"
+  emailengine-redis:
+    hostname: emailengine-redis
+    container_name: emailengine-redis
+    image: redis:7-alpine
+    restart: unless-stopped
+    # EmailEngine keeps its data in Redis, so nothing may be evicted.
+    command: ["redis-server", "--requirepass", "${EMAILENGINE_REDIS_PASSWORD}", "--maxmemory-policy", "noeviction"]
+    environment:
+      - REDIS_PASSWORD=${EMAILENGINE_REDIS_PASSWORD}
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/emailengine/redis:/data:rw
+    healthcheck:
+      test: ["CMD-SHELL", "redis-cli -a $$REDIS_PASSWORD ping | grep -q PONG"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 30s
 networks:
   proxy:
     driver: bridge

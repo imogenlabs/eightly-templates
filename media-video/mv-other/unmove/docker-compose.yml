@@ -17,7 +17,7 @@ services:
     networks:
       - proxy
     volumes:
-      - /opt/data:/data:rw
+      - unionfs_data:/data
       - ${APPFOLDER}/unmove:/config:rw
     healthcheck:
       test: ["CMD-SHELL", "wget --no-verbose --tries=1 --spider http://127.0.0.1:3000/ || exit 1"]
@@ -35,6 +35,13 @@ services:
       - "traefik.http.routers.unmove-rtr.middlewares=chain-authelia@file"
       - "traefik.http.routers.unmove-rtr.service=unmove-svc"
       - "traefik.http.services.unmove-svc.loadbalancer.server.port=3000"
+volumes:
+  unionfs_data:
+    driver: local
+    driver_opts:
+      type: none
+      o: bind
+      device: ${POOL_ROOT:-/mnt}/data
 networks:
   proxy:
     driver: bridge

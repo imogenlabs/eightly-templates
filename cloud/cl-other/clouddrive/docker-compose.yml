@@ -10,6 +10,9 @@ services:
       - PUID=${PUID:-1000}
       - TZ=${TZ:-UTC}
     network_mode: host
+    # web UI on 19798
+    ports:
+      - 19798:19798
     volumes:
       - ${APPFOLDER}/clouddrive/CloudNAS:/CloudNAS:rw,shared
       - ${APPFOLDER}/clouddrive/Config:/Config:rw

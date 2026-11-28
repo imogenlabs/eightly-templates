@@ -1,29 +1,21 @@
 version: "3"
 services:
   keeper:
-    image: ghcr.io/ridafkih/keeper-standalone:2.13.5
+    image: ghcr.io/ridafkih/keeper-standalone:latest
     container_name: keeper
+    hostname: keeper
     restart: unless-stopped
     ports:
       - 8090:80
     environment:
-      - PUID=${PUID:-1000}
-      - PGID=${PGID:-1000}
-      - TZ=${TZ}
-      - BETTER_AUTH_SECRET=${BETTER_AUTH_SECRET:-changeme-openssl-rand-base64-32}
-      - ENCRYPTION_KEY=${ENCRYPTION_KEY:-changeme-openssl-rand-base64-32}
-      - TRUSTED_ORIGINS=${TRUSTED_ORIGINS:-http://localhost:80}
-      - POSTGRES_PASSWORD=${POSTGRES_PASSWORD:-keeper}
+      - TZ=${TZ:-UTC}
+      - BETTER_AUTH_SECRET=${KEEPER_AUTH_SECRET}
+      - ENCRYPTION_KEY=${KEEPER_ENCRYPTION_KEY}
+      - TRUSTED_ORIGINS=http://localhost:8090,https://keeper.${DOMAIN:-localhost}
     volumes:
-      - ${APPFOLDER}/keeper:/config
+      - ${APPFOLDER}/keeper:/var/lib/postgresql/data:rw
     networks:
       - proxy
-    healthcheck:
-      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-postgres}"]
-      interval: 10s
-      timeout: 5s
-      retries: 5
-      start_period: 30s
     labels:
       - "traefik.enable=true"
       - "traefik.docker.network=proxy"

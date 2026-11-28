@@ -5,10 +5,18 @@ services:
     container_name: docmost
     image: docmost/docmost:latest
     restart: unless-stopped
+    user: "0:0"
+    depends_on:
+      docmost-db:
+        condition: service_healthy
+      docmost-redis:
+        condition: service_healthy
     environment:
-      - PGID=${PGID:-1000}
-      - PUID=${PUID:-1000}
       - TZ=${TZ:-UTC}
+      - APP_URL=https://docmost.${DOMAIN}
+      - APP_SECRET=${DOCMOST_SECRET_KEY}
+      - DATABASE_URL=postgresql://docmost:${DOCMOST_DB_PASSWORD}@docmost-db:5432/docmost
+      - REDIS_URL=redis://:${DOCMOST_REDIS_PASSWORD}@docmost-redis:6379
     ports:
       - 3000:3000/tcp
     networks:
@@ -31,6 +39,42 @@ services:
       - "traefik.http.routers.docmost-rtr.middlewares=chain-authelia@file"
       - "traefik.http.routers.docmost-rtr.service=docmost-svc"
       - "traefik.http.services.docmost-svc.loadbalancer.server.port=3000"
+  docmost-db:
+    hostname: docmost-db
+    container_name: docmost-db
+    image: postgres:18
+    restart: unless-stopped
+    environment:
+      - POSTGRES_DB=docmost
+      - POSTGRES_USER=docmost
+      - POSTGRES_PASSWORD=${DOCMOST_DB_PASSWORD}
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/docmost/db:/var/lib/postgresql:rw
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U docmost -d docmost"]
+      interval: 10s
+      timeout: 10s
+      retries: 5
+      start_period: 30s
+  docmost-redis:
+    hostname: docmost-redis
+    container_name: docmost-redis
+    image: redis:8
+    restart: unless-stopped
+    command: ["redis-server", "--requirepass", "${DOCMOST_REDIS_PASSWORD}", "--appendonly", "yes", "--maxmemory-policy", "noeviction"]
+    environment:
+      - REDIS_PASSWORD=${DOCMOST_REDIS_PASSWORD}
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/docmost/redis:/data:rw
+    healthcheck:
+      test: ["CMD-SHELL", "redis-cli -a $$REDIS_PASSWORD ping | grep -q PONG"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
 networks:
   proxy:
     driver: bridge

@@ -5,16 +5,19 @@ services:
     container_name: rsync-server
     image: eeacms/rsync
     restart: unless-stopped
+    command: ["server"]
     environment:
+      - SSH_AUTH_KEY_1=${RSYNC_SERVER_AUTHORIZED_SSH}
       - PGID=${PGID:-1000}
       - PUID=${PUID:-1000}
       - TZ=${TZ:-UTC}
     ports:
-      - 22:22/tcp
+      - 2222:22/tcp
     networks:
       - proxy
     volumes:
-      - ${APPFOLDER}/rsync-server/opt/:/opt/:ro
+      - ${APPFOLDER}/rsync-server/opt/:/opt/:rw
+      - ${APPFOLDER}/rsync-server/ssh_host_keys:/ssh_host_keys:rw
 networks:
   proxy:
     driver: bridge

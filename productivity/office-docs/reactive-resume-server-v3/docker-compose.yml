@@ -5,20 +5,38 @@ services:
     container_name: reactive-resume-server-v3
     image: amruthpillai/reactive-resume:server-3.8.4
     restart: unless-stopped
+    depends_on:
+      reactive-resume-server-v3-db:
+        condition: service_healthy
     environment:
       - PGID=${PGID:-1000}
       - PUID=${PUID:-1000}
       - TZ=${TZ:-UTC}
+      - PORT=3100
+      - NODE_ENV=production
+      - PUBLIC_URL=https://reactive-resume-client-v3.${DOMAIN}
+      - PUBLIC_SERVER_URL=https://reactive-resume-server-v3.${DOMAIN}
+      - POSTGRES_HOST=reactive-resume-server-v3-db
+      - POSTGRES_PORT=5432
+      - POSTGRES_DB=reactive_resume
+      - POSTGRES_USER=postgres
+      - POSTGRES_PASSWORD=${REACTIVE_RESUME_SERVER_V3_DB_PASSWORD}
+      - SECRET_KEY=${REACTIVE_RESUME_SERVER_V3_SECRET_KEY}
+      - JWT_SECRET=${REACTIVE_RESUME_SERVER_V3_JWT_SECRET}
+      - JWT_EXPIRY_TIME=604800
     ports:
       - 3100:3100/tcp
+    volumes:
+      - ${APPFOLDER}/reactive-resume-server-v3/uploads:/app/server/dist/assets/uploads:rw
+      - ${APPFOLDER}/reactive-resume-server-v3/exports:/app/server/dist/assets/exports:rw
     networks:
       - proxy
     healthcheck:
-      test: ["CMD-SHELL", "wget --no-verbose --tries=1 --spider http://127.0.0.1:3100/ || exit 1"]
+      test: ["CMD-SHELL", "for f in /proc/net/tcp /proc/net/tcp6; do [ -r $$f ] || continue; while read -r n a b s r; do case \"$$a/$$s\" in *:0C1C/0A) exit 0;; esac; done < $$f; done; exit 1 # port 3100 listening"]
       interval: 30s
       timeout: 10s
       retries: 3
-      start_period: 30s
+      start_period: 60s
     labels:
       - "traefik.enable=true"
       - "traefik.docker.network=proxy"
@@ -29,6 +47,25 @@ services:
       - "traefik.http.routers.reactive-resume-server-v3-rtr.middlewares=chain-authelia@file"
       - "traefik.http.routers.reactive-resume-server-v3-rtr.service=reactive-resume-server-v3-svc"
       - "traefik.http.services.reactive-resume-server-v3-svc.loadbalancer.server.port=3100"
+  reactive-resume-server-v3-db:
+    hostname: reactive-resume-server-v3-db
+    container_name: reactive-resume-server-v3-db
+    image: postgres:17-alpine
+    restart: unless-stopped
+    environment:
+      - POSTGRES_USER=postgres
+      - POSTGRES_PASSWORD=${REACTIVE_RESUME_SERVER_V3_DB_PASSWORD}
+      - POSTGRES_DB=reactive_resume
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/reactive-resume-server-v3/db:/var/lib/postgresql/data:rw
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres -d reactive_resume"]
+      interval: 10s
+      timeout: 10s
+      retries: 5
+      start_period: 30s
 networks:
   proxy:
     driver: bridge

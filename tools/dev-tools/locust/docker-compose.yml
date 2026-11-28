@@ -4,6 +4,7 @@ services:
     hostname: locust
     container_name: locust
     image: locustio/locust
+    command: ["-f", "/mnt/locust/locustfile.py"]
     restart: unless-stopped
     environment:
       - PGID=${PGID:-1000}
@@ -14,7 +15,7 @@ services:
     networks:
       - proxy
     volumes:
-      - ${APPFOLDER}/locust/opt/locust:/opt/locust:rw
+      - ${APPFOLDER}/locust/mnt/locust:/mnt/locust:rw
     healthcheck:
       test: ["CMD-SHELL", "for f in /proc/net/tcp /proc/net/tcp6; do [ -r $$f ] || continue; while read -r n a b s r; do case \"$$a/$$s\" in *:1F99/0A) exit 0;; esac; done < $$f; done; exit 1 # port 8089 listening"]
       interval: 30s

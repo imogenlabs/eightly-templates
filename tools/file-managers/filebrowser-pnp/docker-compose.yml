@@ -9,7 +9,7 @@ services:
       - PGID=${PGID:-1000}
       - PUID=${PUID:-1000}
       - TZ=${TZ:-UTC}
-      - FB_DATABASE=/database.db
+      - FB_DATABASE=/config/filebrowser.db
     ports:
       - 8080:80/tcp
     networks:
@@ -17,7 +17,6 @@ services:
     volumes:
       - ${POOL_ROOT:-/mnt}/data/filebrowser-pnp:/srv:rw
       - ${APPFOLDER}/FileBrowser-PNP:/config:rw
-      - ${APPFOLDER}/FileBrowser-PNP/filebrowser.db:/database.db:rw
     healthcheck:
       test: ["CMD", "wget", "-q", "--spider", "http://127.0.0.1:80/health"]
       interval: 30s

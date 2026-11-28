@@ -1,53 +1,26 @@
----
 services:
   surfsense-backend:
     hostname: surfsense-backend
     container_name: surfsense-backend
-    image: ghcr.io/modsetter/surfsense-backend:latest
+    image: ghcr.io/modsetter/surfsense:latest
     restart: unless-stopped
+    user: "1000:1000"
+    stop_grace_period: 30s
     environment:
-      - PGID=${PGID:-1000}
-      - PUID=${PUID:-1000}
       - TZ=${TZ:-UTC}
-      - DATABASE_URL=postgresql+asyncpg://USERNAME:PASSWORD@IP_ADDRESS:5432/surfsense
-      - NEXT_FRONTEND_URL=http://MY_IP_ADDRESS:3000
-      - AUTH_TYPE=${AUTH_TYPE:-LOCAL}
-      - GOOGLE_CALENDAR_REDIRECT_URI=http://MY_IP_ADDRESS:8000/api/v1/auth/google/calendar/connector/callback
-      - GOOGLE_GMAIL_REDIRECT_URI=http://MY_IP_ADDRESS:8000/api/v1/auth/google/gmail/connector/callback
-      - AIRTABLE_REDIRECT_URI=http://MY_IP_ADDRESS:8000/api/v1/auth/airtable/connector/callback
-      - EMBEDDING_MODEL=mixedbread-ai/mxbai-embed-large-v1
-      - RERANKERS_MODEL_NAME=ms-marco-MiniLM-L-12-v2
-      - RERANKERS_MODEL_TYPE=flashrank
-      - TTS_SERVICE=openai/tts-1
-      - STT_SERVICE=openai/whisper-1
-      - LOCAL_STT_MODEL=${LOCAL_STT_MODEL:-base}
-      - ETL_SERVICE=${ETL_SERVICE:-UNSTRUCTURED}
-      - CELERY_BROKER_URL=redis://MY_IP_ADDRESS:6379/0
-      - CELERY_RESULT_BACKEND=redis://MY_IP_ADDRESS:6379/0
-      - ELECTRIC_DB_USER=electric
-      - ELECTRIC_DB_PASSWORD=electric_password
-      - LANGSMITH_TRACING=false
-      - LANGSMITH_ENDPOINT=https://api.smith.langchain.com
-      - UVICORN_HOST=0.0.0.0
-      - UVICORN_PORT=8000
-      - UVICORN_LOG_LEVEL=info
-      - UVICORN_LOOP=asyncio
-      - PYTHONPATH=/app
-      - UNSTRUCTURED_HAS_PATCHED_LOOP=1
-      - LANGCHAIN_TRACING_V2=false
+      - SURFSENSE_LOCAL_PUBLIC_PORT=3001
     ports:
-      - 3001:8000/tcp
+      - 3001:80/tcp
     networks:
       - proxy
     volumes:
-      - ${APPFOLDER}/surfsense/backend/data:/app:rw
-      - ${APPFOLDER}/surfsense/shared/tmp:/tmp:rw
+      - ${APPFOLDER}/surfsense-backend/data:/data:rw
     healthcheck:
-      test: ["CMD-SHELL", "wget --no-verbose --tries=1 --spider http://127.0.0.1:8000/ || exit 1"]
+      test: ["CMD", "node", "-e", "fetch('http://127.0.0.1/api/health').then((r) => process.exit(r.ok ? 0 : 1), () => process.exit(1))"]
       interval: 30s
-      timeout: 10s
+      timeout: 5s
       retries: 3
-      start_period: 30s
+      start_period: 120s
     labels:
       - "traefik.enable=true"
       - "traefik.docker.network=proxy"
@@ -57,7 +30,7 @@ services:
       - "traefik.http.routers.surfsense-backend-rtr.tls.certresolver=cloudflare"
       - "traefik.http.routers.surfsense-backend-rtr.middlewares=chain-authelia@file"
       - "traefik.http.routers.surfsense-backend-rtr.service=surfsense-backend-svc"
-      - "traefik.http.services.surfsense-backend-svc.loadbalancer.server.port=8000"
+      - "traefik.http.services.surfsense-backend-svc.loadbalancer.server.port=80"
 networks:
   proxy:
     driver: bridge

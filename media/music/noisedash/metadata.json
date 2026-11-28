@@ -1,12 +1,20 @@
 {
   "name": "noisedash",
   "displayName": "Noisedash",
-  "description": "Self-hostable web tool for generating ambient noises. README: Run this container first then stop it, it'll error for missing config. Copy this file https://raw.githubusercontent.com/kaythomas0/nois...",
+  "description": "Self-hostable web tool for generating ambient noises. Register your first user at the web address after install.",
   "projectUrl": "https://github.com/kaythomas0/noisedash",
   "supportUrl": "https://github.com/kaythomas0/noisedash/issues",
   "iconUrl": "https://raw.githubusercontent.com/xavier-hernandez/unraid-templates/master/resources/noise.png",
   "author": "xavierh",
   "publisher": "noisedash",
   "iconSource": "https://raw.githubusercontent.com/xavier-hernandez/unraid-templates/master/resources/noise.png",
-  "iconSha256": "a361c65bcb91c0b77f6d090eb12a5eb1bc4bcb63931d0b7bca9493a5431e7f21"
+  "iconSha256": "a361c65bcb91c0b77f6d090eb12a5eb1bc4bcb63931d0b7bca9493a5431e7f21",
+  "configFiles": [
+    {
+      "path": "/var/noisedash/config/default.json",
+      "seed": "seed/default.json",
+      "reason": "Noisedash exits with 'Server.logFile is not defined' unless config/default.json exists; upstream's own default is shipped.",
+      "docs": "https://github.com/kaythomas0/noisedash#docker"
+    }
+  ]
 }

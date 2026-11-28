@@ -13,5 +13,11 @@ services:
       - WAS_LOG_LEVEL=${WAS_LOG_LEVEL:-info}
     network_mode: host
     volumes:
-      - ${APPFOLDER}/willow_application_server/app:/app:rw
-      - ${APPFOLDER}/willow_application_server/storage:/app/storage:rw
+      # only /app/storage is state; binding /app would hide the image's own code and entrypoint.sh
+      - ${APPFOLDER}/willow-application-server/storage:/app/storage:rw
+    healthcheck:
+      test: ["CMD-SHELL", "wget --no-verbose --tries=1 --spider http://127.0.0.1:8502/ || exit 1"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 60s

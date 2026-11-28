@@ -5,21 +5,20 @@ services:
     container_name: unifi-to-discord-webhook
     image: redzguilt/unifi-webhook-to-discord:latest
     restart: unless-stopped
+    user: "${PUID:-1000}:${PGID:-1000}"
     environment:
       - PGID=${PGID:-1000}
       - PUID=${PUID:-1000}
       - TZ=${TZ:-UTC}
-      - webhook=https://discord.com/api/webhooks/1234567890/abcdefghijklmno
-      - MA:CA:DD:RR:EE:S1=MA:CA:DD:RR:EE:S1
-      - MA:CA:DD:RR:EE:S2=MA:CA:DD:RR:EE:S2
     ports:
-      - 8080:8080/tcp
+      - 45462:45462/tcp
+      - 7019:8080/tcp
     networks:
       - proxy
     volumes:
-      - ${APPFOLDER}/unifi-to-discord-webhook/var/:/var/:rw
+      - ${APPFOLDER}/unifi-to-discord-webhook:/config:rw
     healthcheck:
-      test: ["CMD-SHELL", "wget --no-verbose --tries=1 --spider http://127.0.0.1:8080/ || exit 1"]
+      test: ["CMD-SHELL", "for f in /proc/net/tcp /proc/net/tcp6; do [ -r $$f ] || continue; while read -r n a b s r; do case \"$$a/$$s\" in *:B196/0A) exit 0;; esac; done < $$f; done; exit 1 # port 45462 listening"]
       interval: 30s
       timeout: 10s
       retries: 3
@@ -33,7 +32,7 @@ services:
       - "traefik.http.routers.unifi-to-discord-webhook-rtr.tls.certresolver=cloudflare"
       - "traefik.http.routers.unifi-to-discord-webhook-rtr.middlewares=chain-authelia@file"
       - "traefik.http.routers.unifi-to-discord-webhook-rtr.service=unifi-to-discord-webhook-svc"
-      - "traefik.http.services.unifi-to-discord-webhook-svc.loadbalancer.server.port=8080"
+      - "traefik.http.services.unifi-to-discord-webhook-svc.loadbalancer.server.port=45462"
 networks:
   proxy:
     driver: bridge

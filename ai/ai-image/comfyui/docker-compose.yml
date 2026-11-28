@@ -1,38 +1,29 @@
 # Node-based Stable Diffusion GUI for advanced image generation workflows
-# GPU Required | HomelabARR AI Category
-
+# CPU image: the box has no GPU. Generation is slow without one.
 services:
   comfyui:
-    hostname: "comfyui"
-    container_name: "comfyui"
+    hostname: comfyui
+    container_name: comfyui
+    image: ghcr.io/ai-dock/comfyui:latest-cpu
+    restart: unless-stopped
     environment:
-      - "TZ=${TZ}"
-      - "NVIDIA_VISIBLE_DEVICES=all"
-    image: "ghcr.io/ai-dock/comfyui:latest"
-    restart: "${RESTARTAPP}"
+      - TZ=${TZ:-UTC}
+      - WEB_ENABLE_AUTH=true
+      - WEB_USER=admin
+      - WEB_PASSWORD=${COMFYUI_WEB_PASSWORD}
     networks:
-      - ${DOCKERNETWORK}
-    security_opt:
-      - "${SECURITYOPS}:${SECURITYOPSSET}"
+      - proxy
     ports:
-      - "8188:8188"
+      - 8188:8188
     volumes:
-      - "${APPFOLDER}/comfyui/output:/opt/ComfyUI/output:rw"
-      - "${APPFOLDER}/comfyui/models:/opt/ComfyUI/models:rw"
-      - "${APPFOLDER}/comfyui/input:/opt/ComfyUI/input:rw"
-    deploy:
-      resources:
-        reservations:
-          devices:
-            - driver: nvidia
-              count: all
-              capabilities: [gpu]
+      # ai-dock keeps ComfyUI, its models, inputs and outputs under /workspace
+      - ${APPFOLDER}/comfyui/workspace:/workspace:rw
     healthcheck:
-      test: ["CMD-SHELL", "curl -f http://127.0.0.1:8188/system_stats || exit 1"]
+      test: ["CMD-SHELL", "curl -fsS -o /dev/null -u admin:$$WEB_PASSWORD http://127.0.0.1:8188/system_stats || exit 1"]
       interval: 30s
       timeout: 10s
-      retries: 3
-      start_period: 120s
+      retries: 5
+      start_period: 10m
     labels:
       - "traefik.enable=true"
       - "traefik.docker.network=proxy"

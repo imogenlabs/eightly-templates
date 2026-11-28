@@ -1,12 +1,50 @@
-version: "3"
+---
 services:
   cypht:
-    image: cypht/cypht:latest
+    hostname: cypht
     container_name: cypht
+    image: cypht/cypht:latest
+    restart: unless-stopped
+    depends_on:
+      cypht-db:
+        condition: service_healthy
+    environment:
+      - TZ=${TZ:-UTC}
+      - AUTH_USERNAME=admin
+      - AUTH_PASSWORD=${CYPHT_ADMIN_PASSWORD}
+      - DB_CONNECTION_TYPE=host
+      - DB_DRIVER=mysql
+      - DB_HOST=cypht-db
+      - DB_NAME=cypht
+      - DB_USER=cypht
+      - DB_PASS=${CYPHT_DB_PASSWORD}
+      - SESSION_TYPE=DB
+      - USER_CONFIG_TYPE=DB
+    ports:
+      - 8180:80/tcp
+    networks:
+      - proxy
+  cypht-db:
+    hostname: cypht-db
+    container_name: cypht-db
+    image: mariadb:10
     restart: unless-stopped
     environment:
-      - PUID=${PUID:-1000}
-      - PGID=${PGID:-1000}
-      - TZ=${TZ}
+      - MYSQL_ROOT_PASSWORD=${CYPHT_DB_ROOT_PASSWORD}
+      - MYSQL_DATABASE=cypht
+      - MYSQL_USER=cypht
+      - MYSQL_PASSWORD=${CYPHT_DB_PASSWORD}
+    networks:
+      - proxy
     volumes:
-      - ${APPFOLDER}/cypht:/config
+      - ${APPFOLDER}/cypht/db:/var/lib/mysql:rw
+    healthcheck:
+      test: ["CMD-SHELL", "mysqladmin ping -h 127.0.0.1 -u root -p$$MYSQL_ROOT_PASSWORD"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 30s
+networks:
+  proxy:
+    driver: bridge
+    external: true

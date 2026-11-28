@@ -3,10 +3,91 @@ services:
   discourse:
     image: discourse/discourse:latest
     container_name: discourse
+    hostname: discourse
     restart: unless-stopped
+    depends_on:
+      discourse-db:
+        condition: service_healthy
+      discourse-redis:
+        condition: service_healthy
+    ports:
+      - 8180:80
     environment:
       - PUID=${PUID:-1000}
       - PGID=${PGID:-1000}
       - TZ=${TZ}
+      - LANG=en_US.UTF-8
+      - DISCOURSE_HOSTNAME=discourse.${DOMAIN:-localhost}
+      - DISCOURSE_DEVELOPER_EMAILS=${DISCOURSE_DEVELOPER_EMAILS}
+      - DISCOURSE_DB_HOST=discourse-db
+      - DISCOURSE_DB_PORT=5432
+      - DISCOURSE_DB_NAME=discourse
+      - DISCOURSE_DB_USERNAME=discourse
+      - DISCOURSE_DB_PASSWORD=${DISCOURSE_DB_PASSWORD}
+      - DISCOURSE_REDIS_HOST=discourse-redis
+      - DISCOURSE_REDIS_PORT=6379
+      - DISCOURSE_REDIS_PASSWORD=${DISCOURSE_REDIS_PASSWORD}
+      - DISCOURSE_SMTP_ADDRESS=${DISCOURSE_SMTP_ADDRESS}
+      - DISCOURSE_SMTP_PORT=587
+      - DISCOURSE_SMTP_USER_NAME=${DISCOURSE_SMTP_USER_NAME:-}
+      - DISCOURSE_SMTP_PASSWORD=${DISCOURSE_SMTP_PASSWORD:-}
+    networks:
+      - proxy
     volumes:
-      - ${APPFOLDER}/discourse:/config
+      - ${APPFOLDER}/discourse/shared:/shared
+    healthcheck:
+      test: ["CMD-SHELL", "curl -fsS http://127.0.0.1:80/srv/status || exit 1"]
+      interval: 30s
+      timeout: 10s
+      retries: 10
+      start_period: 600s
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.discourse-rtr.entrypoints=https"
+      - "traefik.http.routers.discourse-rtr.rule=Host(`discourse.${DOMAIN}`)"
+      - "traefik.http.routers.discourse-rtr.tls=true"
+      - "traefik.http.routers.discourse-rtr.tls.certresolver=cloudflare"
+      - "traefik.http.routers.discourse-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.discourse-rtr.service=discourse-svc"
+      - "traefik.http.services.discourse-svc.loadbalancer.server.port=80"
+  discourse-db:
+    image: discourse/postgres:latest
+    container_name: discourse-db
+    hostname: discourse-db
+    restart: unless-stopped
+    environment:
+      - DB_USER=discourse
+      - DB_PASSWORD=${DISCOURSE_DB_PASSWORD}
+      - POSTGRES_DB=discourse
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/discourse/db:/var/lib/postgresql
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U discourse -d discourse"]
+      interval: 10s
+      timeout: 10s
+      retries: 10
+      start_period: 30s
+  discourse-redis:
+    image: redis:7-alpine
+    container_name: discourse-redis
+    hostname: discourse-redis
+    restart: unless-stopped
+    command: ["redis-server", "--requirepass", "${DISCOURSE_REDIS_PASSWORD}"]
+    environment:
+      - REDIS_PASSWORD=${DISCOURSE_REDIS_PASSWORD}
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/discourse/redis:/data
+    healthcheck:
+      test: ["CMD-SHELL", "redis-cli -a $$REDIS_PASSWORD ping | grep -q PONG"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+networks:
+  proxy:
+    driver: bridge
+    external: true

@@ -3,28 +3,26 @@ services:
   pelican-panel:
     hostname: pelican-panel
     container_name: pelican-panel
-    image: ghcr.io/pelican-dev/panel:latest
+    image: ghcr.io/pelican/panel:latest
     restart: unless-stopped
+    # upstream runs the bind-mount layout as root so it can write to the app folder
+    user: "0:0"
     environment:
       - PGID=${PGID:-1000}
       - PUID=${PUID:-1000}
       - TZ=${TZ:-UTC}
       - APP_URL=http://localhost
-      - BEHIND_PROXY=false
+      - BEHIND_PROXY=true
+      - XDG_DATA_HOME=/pelican-data
     ports:
-      - 80:80/tcp
-      - 443:443/tcp
+      - 81:80/tcp
     networks:
       - proxy
     volumes:
       - ${APPFOLDER}/pelican-panel/pelican-data:/pelican-data:rw
       - ${APPFOLDER}/pelican-panel/pelican-log:/var/www/html/storage/logs:rw
-    healthcheck:
-      test: ["CMD-SHELL", "wget --no-verbose --tries=1 --spider http://127.0.0.1:80/ || exit 1"]
-      interval: 30s
-      timeout: 10s
-      retries: 3
-      start_period: 30s
+      - ${APPFOLDER}/pelican-panel/pelican-plugins:/var/www/html/plugins:rw
+    # no healthcheck here: the image ships its own (checks /up and php-fpm)
     labels:
       - "traefik.enable=true"
       - "traefik.docker.network=proxy"

@@ -5,5 +5,31 @@
   "publisher": "plausible",
   "iconSource": "https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons@main/webp/plausible.webp",
   "iconSha256": "4b3ba9af2610cc4928102690bf55d3389a3a5f7fc21b578060d4386da1d1d3aa",
-  "iconSourceKind": "dashboard-icons"
+  "iconSourceKind": "dashboard-icons",
+  "description": "Plausible is a lightweight, privacy-friendly web analytics tool and an open-source alternative to Google Analytics. Registration is invite only: the first visitor creates the admin account.",
+  "projectUrl": "https://github.com/plausible/community-edition",
+  "requiredEnv": [
+    "PLAUSIBLE_DB_PASSWORD",
+    "PLAUSIBLE_SECRET_KEY",
+    "PLAUSIBLE_SESSION_KEY",
+    "PLAUSIBLE_TOTP_VAULT_KEY"
+  ],
+  "secretFormats": {
+    "PLAUSIBLE_SECRET_KEY": "base64-32",
+    "PLAUSIBLE_TOTP_VAULT_KEY": "base64-32"
+  },
+  "configFiles": [
+    {
+      "path": "/etc/clickhouse-server/config.d/plausible.xml",
+      "seed": "seed/clickhouse-plausible.xml",
+      "reason": "Keeps ClickHouse on IPv4, quiets its logs and caps the mark cache so the events database fits a small box.",
+      "docs": "https://github.com/plausible/community-edition/tree/main/clickhouse"
+    },
+    {
+      "path": "/etc/clickhouse-server/users.d/low-resources.xml",
+      "seed": "seed/clickhouse-low-resources.xml",
+      "reason": "Plausible's own low-resource ClickHouse profile; without it ClickHouse uses all cores and a lot of memory.",
+      "docs": "https://clickhouse.com/docs/en/operations/tips#using-less-than-16gb-of-ram"
+    }
+  ]
 }

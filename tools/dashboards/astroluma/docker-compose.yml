@@ -5,8 +5,47 @@ services:
     container_name: astroluma
     image: sanjeet990/astroluma:latest
     restart: unless-stopped
+    depends_on:
+      astroluma-db:
+        condition: service_healthy
     environment:
       - PGID=${PGID:-1000}
       - PUID=${PUID:-1000}
       - TZ=${TZ:-UTC}
-    network_mode: host
+      - PORT=8000
+      - NODE_ENV=production
+      - SECRET_KEY=${ASTROLUMA_SECRET_KEY}
+      - MONGODB_URI=mongodb://astroluma-db:27017/astroluma
+    ports:
+      - 8000:8000/tcp
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/astroluma/uploads:/app/storage/uploads:rw
+      - ${APPFOLDER}/astroluma/apps:/app/storage/apps:rw
+    healthcheck:
+      test: ["CMD-SHELL", "curl -fsS -o /dev/null http://127.0.0.1:8000/"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 60s
+  astroluma-db:
+    hostname: astroluma-db
+    container_name: astroluma-db
+    # upstream's own compose pins 4.0: newer MongoDB needs AVX2
+    image: mongo:4.0
+    restart: unless-stopped
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/astroluma/db:/data/db:rw
+    healthcheck:
+      test: ["CMD-SHELL", "mongo --quiet --eval 'db.adminCommand(\"ping\")'"]
+      interval: 10s
+      timeout: 10s
+      retries: 5
+      start_period: 20s
+networks:
+  proxy:
+    driver: bridge
+    external: true

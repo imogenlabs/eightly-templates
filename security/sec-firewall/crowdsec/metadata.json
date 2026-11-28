@@ -8,9 +8,10 @@
   "author": "ibracorp",
   "configFiles": [
     {
-      "path": "/var/log/auth.log",
-      "reason": "CrowdSec's SSH bruteforce scenarios have nothing to read unless this path is the real auth log of the machine you want protected; pointed at an empty file under appdata it parses zero lines and detects zero attacks.",
-      "docs": "https://docs.crowdsec.net/docs/v1.6/log_processor/data_sources/intro/"
+      "path": "/etc/crowdsec/acquis.d/syslog.yaml",
+      "seed": "seed/syslog.yaml",
+      "reason": "CrowdSec exits with \"no datasource enabled\" when it has no log source to read; this one listens for syslog on port 4242.",
+      "docs": "https://docs.crowdsec.net/docs/data_sources/syslog_service"
     }
   ],
   "publisher": "crowdsecurity",

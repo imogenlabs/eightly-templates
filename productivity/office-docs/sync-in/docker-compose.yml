@@ -3,23 +3,30 @@ services:
   sync-in:
     hostname: sync-in
     container_name: sync-in
-    image: syncin/server:1
+    image: syncin/server:latest
     restart: unless-stopped
+    depends_on:
+      sync-in-db:
+        condition: service_healthy
     environment:
       - PGID=${PGID:-1000}
       - PUID=${PUID:-1000}
       - TZ=${TZ:-UTC}
       - INIT_ADMIN=true
+      - INIT_ADMIN_PASSWORD=${SYNC_IN_ADMIN_PASSWORD}
+      # Sync-in reads its settings from SYNCIN_* variables when there is no environment.yaml
+      - SYNCIN_MYSQL_URL=mysql://root:${SYNC_IN_DB_PASSWORD}@sync-in-db:3306/sync_in
+      - SYNCIN_AUTH_ENCRYPTIONKEY=${SYNC_IN_ENCRYPTION_KEY}
+      - SYNCIN_AUTH_TOKEN_ACCESS_SECRET=${SYNC_IN_ACCESS_SECRET}
+      - SYNCIN_AUTH_TOKEN_REFRESH_SECRET=${SYNC_IN_REFRESH_SECRET}
     ports:
       - 8080:8080/tcp
     networks:
       - proxy
     volumes:
-      - ${APPFOLDER}/sync_in/environment.yaml:/app/environment/environment.yaml:rw
-      - ${APPFOLDER}/sync_in/data:/app/data:rw
-      - ${APPFOLDER}/sync_in/releases:/app/static/releases:ro
+      - ${APPFOLDER}/sync-in/data:/app/data:rw
     healthcheck:
-      test: ["CMD-SHELL", "wget --no-verbose --tries=1 --spider http://127.0.0.1:8080/ || exit 1"]
+      test: ["CMD-SHELL", "wget --no-verbose --tries=1 --spider http://127.0.0.1:8080/healthz/ready || exit 1"]
       interval: 30s
       timeout: 10s
       retries: 3
@@ -34,6 +41,30 @@ services:
       - "traefik.http.routers.sync-in-rtr.middlewares=chain-authelia@file"
       - "traefik.http.routers.sync-in-rtr.service=sync-in-svc"
       - "traefik.http.services.sync-in-svc.loadbalancer.server.port=8080"
+  sync-in-db:
+    hostname: sync-in-db
+    container_name: sync-in-db
+    image: mariadb:11
+    restart: unless-stopped
+    command:
+      - --event-scheduler=ON
+      - --innodb_ft_cache_size=16000000
+      - --max-allowed-packet=1G
+      - --character-set-server=utf8mb4
+      - --collation-server=utf8mb4_uca1400_ai_ci
+    environment:
+      - MYSQL_ROOT_PASSWORD=${SYNC_IN_DB_PASSWORD}
+      - MYSQL_DATABASE=sync_in
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/sync-in/db:/var/lib/mysql:rw
+    healthcheck:
+      test: ["CMD", "healthcheck.sh", "--connect", "--innodb_initialized"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 30s
 networks:
   proxy:
     driver: bridge

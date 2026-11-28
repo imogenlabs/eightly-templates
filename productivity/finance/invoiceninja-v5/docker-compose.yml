@@ -3,48 +3,70 @@ services:
   invoiceninja-v5:
     hostname: invoiceninja-v5
     container_name: invoiceninja-v5
-    image: maihai/invoiceninja_v5
+    image: invoiceninja/invoiceninja-debian:latest
     restart: unless-stopped
+    depends_on:
+      invoiceninja-v5-db:
+        condition: service_healthy
+      invoiceninja-v5-redis:
+        condition: service_healthy
     environment:
-      - PGID=${PGID:-1000}
-      - PUID=${PUID:-1000}
       - TZ=${TZ:-UTC}
       - APP_ENV=production
-      - APP_DEBUG=0
-      - DB_HOST=${HOST_IP:-localhost}
-      - DB_PORT=3306
-      - DB_DATABASE=ninjav5
-      - DB_USERNAME=ninjav5
-      - DB_PASSWORD=ninja
-      - APP_URL=https://${HOST_IP:-localhost}:port
-      - SNAPPDF_EXECUTABLE_PATH=/usr/bin/chromium-browser
-      - PHANTOMJS_PDF_GENERATION=false
-      - QUEUE_CONNECTION=database
-      - MAIL_MAILER=log
-      - MAIL_PORT=587
-      - MAIL_ENCRYPTION=tls
-      - MAIL_HOST=${MAIL_HOST}
-      - MAIL_USERNAME=null
-      - MAIL_FROM_ADDRESS=null
-      - MAIL_FROM_NAME=Invoice Department
-      - MAIL_PASSWORD=SUPERSECRETEMAILPASSWORD
-      - MEMORY_LIMIT=256M
+      - APP_DEBUG=false
+      - APP_URL=http://${HOST_IP:-localhost}:8000
+      - APP_KEY=base64:${INVOICENINJA_V5_SECRET_KEY}
       - REQUIRE_HTTPS=false
-      - SSL_HOSTNAME=tower
-    ports:
-      - 8000:80/tcp
-      - 8443:443/tcp
+      - TRUSTED_PROXIES=*
+      - PDF_GENERATOR=snappdf
+      - PHANTOMJS_PDF_GENERATION=false
+      - CACHE_DRIVER=redis
+      - QUEUE_CONNECTION=redis
+      - SESSION_DRIVER=redis
+      - REDIS_HOST=invoiceninja-v5-redis
+      - REDIS_PORT=6379
+      - REDIS_PASSWORD=${INVOICENINJA_V5_REDIS_PASSWORD}
+      - FILESYSTEM_DISK=debian_docker
+      - DB_CONNECTION=mysql
+      - DB_HOST=invoiceninja-v5-db
+      - DB_PORT=3306
+      - DB_DATABASE=ninja
+      - DB_USERNAME=ninja
+      - DB_PASSWORD=${INVOICENINJA_V5_DB_PASSWORD}
+      - IN_USER_EMAIL=${INVOICENINJA_V5_ADMIN_EMAIL}
+      - IN_PASSWORD=${INVOICENINJA_V5_ADMIN_PASSWORD}
+      - MAIL_MAILER=log
+      - MAIL_FROM_NAME=Invoice Department
+      - IS_DOCKER=true
+      - SCOUT_DRIVER=null
     networks:
       - proxy
     volumes:
-      - ${APPFOLDER}/invoiceninjav5/storage:/var/www/app/storage:rw
-      - ${APPFOLDER}/invoiceninjav5/logo:/var/www/app/public/storage:rw
+      - ${APPFOLDER}/invoiceninja-v5/public:/var/www/html/public:rw
+      - ${APPFOLDER}/invoiceninja-v5/storage:/var/www/html/storage:rw
+    # No health check here: the image carries its own (a FastCGI call to /health, 100 s start period).
+  invoiceninja-v5-nginx:
+    hostname: invoiceninja-v5-nginx
+    container_name: invoiceninja-v5-nginx
+    image: nginx:alpine
+    restart: unless-stopped
+    depends_on:
+      invoiceninja-v5:
+        condition: service_healthy
+    ports:
+      - 8000:80/tcp
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/invoiceninja-v5/nginx/default.conf:/etc/nginx/conf.d/default.conf:ro
+      - ${APPFOLDER}/invoiceninja-v5/public:/var/www/html/public:ro
+      - ${APPFOLDER}/invoiceninja-v5/storage:/var/www/html/storage:ro
     healthcheck:
       test: ["CMD-SHELL", "wget --no-verbose --tries=1 --spider http://127.0.0.1:80/ || exit 1"]
       interval: 30s
       timeout: 10s
       retries: 3
-      start_period: 30s
+      start_period: 60s
     labels:
       - "traefik.enable=true"
       - "traefik.docker.network=proxy"
@@ -55,6 +77,43 @@ services:
       - "traefik.http.routers.invoiceninja-v5-rtr.middlewares=chain-authelia@file"
       - "traefik.http.routers.invoiceninja-v5-rtr.service=invoiceninja-v5-svc"
       - "traefik.http.services.invoiceninja-v5-svc.loadbalancer.server.port=80"
+  invoiceninja-v5-db:
+    hostname: invoiceninja-v5-db
+    container_name: invoiceninja-v5-db
+    image: mysql:8
+    restart: unless-stopped
+    environment:
+      - MYSQL_DATABASE=ninja
+      - MYSQL_USER=ninja
+      - MYSQL_PASSWORD=${INVOICENINJA_V5_DB_PASSWORD}
+      - MYSQL_RANDOM_ROOT_PASSWORD=yes
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/invoiceninja-v5/db:/var/lib/mysql:rw
+    healthcheck:
+      test: ["CMD-SHELL", "mysqladmin ping -h 127.0.0.1 -u ninja -p$$MYSQL_PASSWORD"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+      start_period: 30s
+  invoiceninja-v5-redis:
+    hostname: invoiceninja-v5-redis
+    container_name: invoiceninja-v5-redis
+    image: redis:alpine
+    restart: unless-stopped
+    command: ["redis-server", "--requirepass", "${INVOICENINJA_V5_REDIS_PASSWORD}"]
+    environment:
+      - REDIS_PASSWORD=${INVOICENINJA_V5_REDIS_PASSWORD}
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/invoiceninja-v5/redis:/data:rw
+    healthcheck:
+      test: ["CMD-SHELL", "redis-cli -a $$REDIS_PASSWORD ping | grep -q PONG"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
 networks:
   proxy:
     driver: bridge

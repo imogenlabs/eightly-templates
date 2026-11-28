@@ -1,12 +1,81 @@
-version: "3"
+---
 services:
   colanode:
-    image: ghcr.io/colanode/server:latest
+    hostname: colanode
     container_name: colanode
+    image: ghcr.io/colanode/server:latest
+    restart: unless-stopped
+    depends_on:
+      colanode-db:
+        condition: service_healthy
+      colanode-redis:
+        condition: service_healthy
+    environment:
+      - TZ=${TZ:-UTC}
+      - NODE_ENV=production
+      - POSTGRES_URL=postgres://colanode:${COLANODE_DB_PASSWORD}@colanode-db:5432/colanode
+      - REDIS_URL=redis://:${COLANODE_REDIS_PASSWORD}@colanode-redis:6379/0
+    ports:
+      - 3000:3000
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/colanode/storage:/app/data
+    healthcheck:
+      test: ["CMD-SHELL", "wget --no-verbose --tries=1 -O /dev/null http://127.0.0.1:3000/ || exit 1"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 30s
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.colanode-rtr.entrypoints=https"
+      - "traefik.http.routers.colanode-rtr.rule=Host(`colanode.${DOMAIN}`)"
+      - "traefik.http.routers.colanode-rtr.tls=true"
+      - "traefik.http.routers.colanode-rtr.tls.certresolver=cloudflare"
+      - "traefik.http.routers.colanode-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.colanode-rtr.service=colanode-svc"
+      - "traefik.http.services.colanode-svc.loadbalancer.server.port=3000"
+
+  colanode-db:
+    hostname: colanode-db
+    container_name: colanode-db
+    image: pgvector/pgvector:pg17
     restart: unless-stopped
     environment:
-      - PUID=${PUID:-1000}
-      - PGID=${PGID:-1000}
-      - TZ=${TZ}
+      - POSTGRES_USER=colanode
+      - POSTGRES_PASSWORD=${COLANODE_DB_PASSWORD}
+      - POSTGRES_DB=colanode
+    networks:
+      - proxy
     volumes:
-      - ${APPFOLDER}/colanode:/config
+      - ${APPFOLDER}/colanode/db:/var/lib/postgresql/data:rw
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U colanode -d colanode"]
+      interval: 10s
+      timeout: 10s
+      retries: 5
+      start_period: 30s
+
+  colanode-redis:
+    hostname: colanode-redis
+    container_name: colanode-redis
+    image: valkey/valkey:8.1
+    restart: unless-stopped
+    command: ["valkey-server", "--requirepass", "${COLANODE_REDIS_PASSWORD}"]
+    environment:
+      - COLANODE_REDIS_PASSWORD=${COLANODE_REDIS_PASSWORD}
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/colanode/redis:/data:rw
+    healthcheck:
+      test: ["CMD-SHELL", "valkey-cli -a $$COLANODE_REDIS_PASSWORD ping | grep -q PONG"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+networks:
+  proxy:
+    driver: bridge
+    external: true

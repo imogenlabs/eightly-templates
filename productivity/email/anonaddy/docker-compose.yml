@@ -5,22 +5,28 @@ services:
     container_name: anonaddy
     image: anonaddy/anonaddy:latest
     restart: unless-stopped
+    depends_on:
+      anonaddy-db:
+        condition: service_healthy
+      anonaddy-redis:
+        condition: service_healthy
     environment:
       - PGID=${PGID:-1000}
       - PUID=${PUID:-1000}
       - TZ=${TZ:-UTC}
       - APP_URL=http://localhost:8000/
-      - DB_HOST=localhost
+      - DB_HOST=anonaddy-db
       - DB_PORT=3306
       - DB_USERNAME=anonaddy
       - DB_DATABASE=anonaddy
-      - REDIS_HOST=localhost
+      - DB_PASSWORD=${ANONADDY_DB_PASSWORD}
+      - REDIS_HOST=anonaddy-redis
       - REDIS_PORT=6379
-      - REDIS_PASSWORD=null
+      - REDIS_PASSWORD=${ANONADDY_REDIS_PASSWORD}
+      - APP_KEY=base64:${ANONADDY_APP_KEY}
+      - ANONADDY_SECRET=${ANONADDY_SECRET_KEY}
+      - ANONADDY_DOMAIN=${ANONADDY_DOMAIN}
       - MAIL_FROM_NAME=AnonAddy
-      - MAIL_PORT=25
-      - MAIL_ENCRYPTION=tls
-      - MAIL_VERIFY_PEER=true
       - ANONADDY_ENABLE_REGISTRATION=true
       - ANONADDY_DNS_RESOLVER=127.0.0.1
       - ANONADDY_LIMIT=200
@@ -34,7 +40,6 @@ services:
       - LOG_CHANNEL=stack
       - DB_CONNECTION=mysql
       - REDIS_CLIENT=phpredis
-      - MAIL_DRIVER=smtp
       - ANONADDY_DKIM_SELECTOR=default
     ports:
       - 8000:8000/tcp
@@ -42,13 +47,13 @@ services:
     networks:
       - proxy
     volumes:
-      - ${APPFOLDER}/anon_addy/data:/data:rw
+      - ${APPFOLDER}/anonaddy/data:/data:rw
     healthcheck:
       test: ["CMD-SHELL", "wget --no-verbose --tries=1 --spider http://127.0.0.1:8000/ || exit 1"]
       interval: 30s
       timeout: 10s
       retries: 3
-      start_period: 30s
+      start_period: 90s
     labels:
       - "traefik.enable=true"
       - "traefik.docker.network=proxy"
@@ -59,6 +64,47 @@ services:
       - "traefik.http.routers.anonaddy-rtr.middlewares=chain-authelia@file"
       - "traefik.http.routers.anonaddy-rtr.service=anonaddy-svc"
       - "traefik.http.services.anonaddy-svc.loadbalancer.server.port=8000"
+  anonaddy-db:
+    hostname: anonaddy-db
+    container_name: anonaddy-db
+    image: mariadb:12
+    restart: unless-stopped
+    command:
+      - mariadbd
+      - --character-set-server=utf8mb4
+      - --collation-server=utf8mb4_unicode_ci
+    environment:
+      - MARIADB_RANDOM_ROOT_PASSWORD=yes
+      - MYSQL_DATABASE=anonaddy
+      - MYSQL_USER=anonaddy
+      - MYSQL_PASSWORD=${ANONADDY_DB_PASSWORD}
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/anonaddy/db:/var/lib/mysql:rw
+    healthcheck:
+      test: ["CMD", "healthcheck.sh", "--connect", "--innodb_initialized"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+      start_period: 30s
+  anonaddy-redis:
+    hostname: anonaddy-redis
+    container_name: anonaddy-redis
+    image: redis:8-alpine
+    restart: unless-stopped
+    command: ["redis-server", "--appendonly", "yes", "--requirepass", "${ANONADDY_REDIS_PASSWORD}"]
+    environment:
+      - REDIS_PASSWORD=${ANONADDY_REDIS_PASSWORD}
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/anonaddy/redis:/data:rw
+    healthcheck:
+      test: ["CMD-SHELL", "redis-cli -a $$REDIS_PASSWORD ping | grep -q PONG"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
 networks:
   proxy:
     driver: bridge

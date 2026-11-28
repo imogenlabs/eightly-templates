@@ -1,19 +1,16 @@
 {
   "name": "nitter",
   "displayName": "Nitter",
-  "description": "A free and open source alternative Twitter front-end focused on privacy and performance.",
+  "description": "A free and open source alternative Twitter front-end focused on privacy and performance. Brings its own Redis cache; add your Twitter session to the sessions folder to load timelines.",
   "projectUrl": "https://nitter.net",
   "supportUrl": "https://github.com/zedeus/nitter/issues",
   "iconUrl": "https://raw.githubusercontent.com/nwithan8/unraid_templates/master/images/nitter-icon.png",
   "author": "grtgbln",
-  "configFiles": [
-    {
-      "path": "/src/nitter.conf",
-      "reason": "nitter.conf carries the hostname Nitter builds every link from, the address of the Redis/Valkey instance it caches in, and an hmacKey that signs media URLs - upstream's example marks it 'CHANGE THIS to a unique random value'. None of those can be guessed for your host, and Nitter will not serve pages without a reachable Redis.",
-      "docs": "https://github.com/zedeus/nitter#configuration"
-    }
-  ],
   "publisher": "zedeus",
   "iconSource": "https://raw.githubusercontent.com/nwithan8/unraid_templates/master/images/nitter-icon.png",
-  "iconSha256": "719582d5d37c7ed4860ef0d87cbc8b7958a338713eddd73095d8b978d095b874"
+  "iconSha256": "719582d5d37c7ed4860ef0d87cbc8b7958a338713eddd73095d8b978d095b874",
+  "requiredEnv": [
+    "NITTER_HMAC_KEY",
+    "NITTER_REDIS_PASSWORD"
+  ]
 }

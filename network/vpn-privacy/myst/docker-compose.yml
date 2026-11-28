@@ -9,6 +9,12 @@ services:
       - PGID=${PGID:-1000}
       - PUID=${PUID:-1000}
       - TZ=${TZ:-UTC}
+    command: ["service", "--agreed-terms-and-conditions"]
+    cap_add:
+      - NET_ADMIN
     network_mode: host
+    # host network: the box opens and probes the node UI on the port declared here
+    ports:
+      - "4449:4449"
     volumes:
       - ${APPFOLDER}/myst/var/lib/mysterium-node:/var/lib/mysterium-node:rw

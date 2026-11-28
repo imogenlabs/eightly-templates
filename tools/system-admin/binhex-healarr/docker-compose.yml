@@ -5,23 +5,43 @@ services:
     container_name: binhex-healarr
     image: ghcr.io/binhex/arch-healarr
     restart: unless-stopped
+    # Upstream's recommended way to reach Docker (README, "Method 2: Docker Socket Proxy"): the app talks to
+    # a small proxy that only allows the calls it needs, so it runs as the image's normal user, not root.
+    depends_on:
+      - binhex-healarr-socket-proxy
     environment:
-      - PGID=${PGID:-1000}
-      - PUID=${PUID:-1000}
+      - PGID=${PGID:-100}
+      - PUID=${PUID:-99}
       - TZ=${TZ:-UTC}
+      - DOCKER_HOST=tcp://binhex-healarr-socket-proxy:2375
       - MONITOR_INTERVAL=60
       - RETRY_COUNT=3
       - RETRY_DELAY=10
       - ACTION=${ACTION:-restart}
       - LOG_LEVEL=1
-      - ENABLE_HEALTHCHECK=${ENABLE_HEALTHCHECK:-yes}
+      - ENABLE_HEALTHCHECK=${ENABLE_HEALTHCHECK:-no}
       - HEALTHCHECK_HOSTNAME=google.com
       - UMASK=000
     networks:
       - proxy
     volumes:
       - ${APPFOLDER}/healarr:/config:rw
-      - /var/run/docker.sock:/var/run/docker.sock:rw
+  binhex-healarr-socket-proxy:
+    hostname: binhex-healarr-socket-proxy
+    container_name: binhex-healarr-socket-proxy
+    image: lscr.io/linuxserver/socket-proxy:latest
+    restart: unless-stopped
+    environment:
+      - TZ=${TZ:-UTC}
+      - CONTAINERS=1
+      - POST=1
+      - ALLOW_RESTARTS=1
+      - ALLOW_STOP=1
+      - ALLOW_START=1
+    networks:
+      - proxy
+    volumes:
+      - /var/run/docker.sock:/var/run/docker.sock:ro
 networks:
   proxy:
     driver: bridge

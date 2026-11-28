@@ -5,6 +5,8 @@ services:
     container_name: wishlist
     image: charmcli/wishlist:latest
     restart: unless-stopped
+    # the bare image starts the local TUI, which needs a cache folder a distroless root user does not have; `serve` is the SSH server
+    command: ["serve"]
     environment:
       - PGID=${PGID:-1000}
       - PUID=${PUID:-1000}

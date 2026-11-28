@@ -10,22 +10,16 @@ services:
       - PUID=${PUID:-1000}
       - TZ=${TZ:-UTC}
       - OPENSEARCH_JAVA_OPTS=-Xms1g -Xmx1g
-      - bootstrap.memory_lock=true
-      - discovery.type=single-node
-      - action.auto_create_index=false
-      - plugins.security.ssl.http.enabled=false
-      - plugins.security.disabled=true
-      # OpenSearch 2.12+ refuses to bootstrap without this, and the value the
-      # template shipped is the one printed in OpenSearch's own docs — a real
-      # password shared by every install (EOS-1104). It must contain upper,
-      # lower, digit and symbol or the bootstrap check rejects it.
-      - OPENSEARCH_INITIAL_ADMIN_PASSWORD=${OPENSEARCH_INITIAL_ADMIN_PASSWORD}
+      # The demo security setup is off and the node settings come from the seeded opensearch.yml:
+      # the box refuses dotted environment names.
+      - DISABLE_INSTALL_DEMO_CONFIG=true
     ports:
       - 9200:9200/tcp
     networks:
       - proxy
     volumes:
       - ${APPFOLDER}/opensearch/usr/share/opensearch/data:/usr/share/opensearch/data:rw
+      - ${APPFOLDER}/opensearch/opensearch.yml:/usr/share/opensearch/config/opensearch.yml:rw
     healthcheck:
       test: ["CMD-SHELL", "curl -fsS -o /dev/null 'http://127.0.0.1:9200/' || exit 1"]
       interval: 30s

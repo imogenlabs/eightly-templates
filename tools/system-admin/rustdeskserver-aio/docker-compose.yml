@@ -16,24 +16,9 @@ services:
       - 21116:21116/udp
     networks:
       - proxy
+    # hbbs/hbbr speak RustDesk's own protocol, not HTTP, so there is no web route and no HTTP healthcheck.
     volumes:
       - ${APPFOLDER}/rustdeskserver-aio/rustdesk-server:/rustdesk-server:rw
-    healthcheck:
-      test: ["CMD-SHELL", "wget --no-verbose --tries=1 --spider http://127.0.0.1:21115/ || exit 1"]
-      interval: 30s
-      timeout: 10s
-      retries: 3
-      start_period: 30s
-    labels:
-      - "traefik.enable=true"
-      - "traefik.docker.network=proxy"
-      - "traefik.http.routers.rustdeskserver-aio-rtr.entrypoints=https"
-      - "traefik.http.routers.rustdeskserver-aio-rtr.rule=Host(`rustdeskserver-aio.${DOMAIN}`)"
-      - "traefik.http.routers.rustdeskserver-aio-rtr.tls=true"
-      - "traefik.http.routers.rustdeskserver-aio-rtr.tls.certresolver=cloudflare"
-      - "traefik.http.routers.rustdeskserver-aio-rtr.middlewares=chain-authelia@file"
-      - "traefik.http.routers.rustdeskserver-aio-rtr.service=rustdeskserver-aio-svc"
-      - "traefik.http.services.rustdeskserver-aio-svc.loadbalancer.server.port=21115"
 networks:
   proxy:
     driver: bridge

@@ -5,6 +5,7 @@ services:
     container_name: grafanapromtail
     image: grafana/promtail
     restart: unless-stopped
+    command: ["-config.file=/etc/promtail/config.yml", "-client.url=${GRAFANAPROMTAIL_LOKI_URL}"]
     environment:
       - PGID=${PGID:-1000}
       - PUID=${PUID:-1000}
@@ -14,7 +15,9 @@ services:
     networks:
       - proxy
     volumes:
-      - ${APPFOLDER}/grafanapromtail/etc/promtail:/etc/promtail:rw
+      - ${APPFOLDER}/grafanapromtail/etc/promtail/config.yml:/etc/promtail/config.yml:rw
+      # Put or link the *.log files you want shipped in this folder (the box does not allow binding /var/log).
+      - ${APPFOLDER}/grafanapromtail/logs:/logs:ro
       - ${APPFOLDER}/grafanapromtail/positions:/positions:rw
     healthcheck:
       test: ["CMD-SHELL", "for f in /proc/net/tcp /proc/net/tcp6; do [ -r $$f ] || continue; while read -r n a b s r; do case \"$$a/$$s\" in *:2378/0A) exit 0;; esac; done < $$f; done; exit 1 # port 9080 listening"]

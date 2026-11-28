@@ -4,14 +4,15 @@ services:
     image: orhunp/rustypaste:${IMAGE_TAG:-latest}
     container_name: rustypaste
     restart: unless-stopped
+    # runs as root so rustypaste can write uploads into the root-owned app folder
+    user: "0:0"
     ports:
       - 8000:8000
     environment:
-      - PUID=${PUID:-1000}
-      - PGID=${PGID:-1000}
-      - TZ=${TZ}
+      - TZ=${TZ:-UTC}
     volumes:
-      - ${APPFOLDER}/rustypaste:/config
+      - ${APPFOLDER}/rustypaste/upload:/app/upload:rw
+      - ${APPFOLDER}/rustypaste/config.toml:/app/config.toml:rw
     networks:
       - proxy
     # EOS-2715: no health check on purpose; the image has no shell and no health check of its own, so nothing can be run inside it to check the app.

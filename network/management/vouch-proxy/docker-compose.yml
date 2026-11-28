@@ -9,12 +9,16 @@ services:
       - PGID=${PGID:-1000}
       - PUID=${PUID:-1000}
       - TZ=${TZ:-UTC}
+      - VOUCH_DOMAINS=${DOMAIN:-localhost}
+      - VOUCH_JWT_SECRET=${VOUCH_PROXY_JWT_SECRET}
+      - OAUTH_PROVIDER=${VOUCH_PROXY_OAUTH_PROVIDER:-google}
+      - OAUTH_CLIENT_ID=${VOUCH_PROXY_CLIENT_ID}
+      - OAUTH_CLIENT_SECRET=${VOUCH_PROXY_CLIENT_SECRET_VALUE}
+      - OAUTH_CALLBACK_URL=https://vouch-proxy.${DOMAIN:-localhost}/auth
     ports:
       - 9090:9090/tcp
     networks:
       - proxy
-    volumes:
-      - ${APPFOLDER}/vouch-proxy/config/config.yml:/config/config.yml:rw
     # EOS-2715: no health check on purpose; the image has no shell and no health check of its own, so nothing can be run inside it to check the app.
     healthcheck:
       disable: true

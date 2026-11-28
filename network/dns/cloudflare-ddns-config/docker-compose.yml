@@ -9,10 +9,11 @@ services:
       - PGID=${PGID:-1000}
       - PUID=${PUID:-1000}
       - TZ=${TZ:-UTC}
+      - CLOUDFLARE_API_TOKEN=${CLOUDFLARE_DDNS_CONFIG_API_TOKEN}
+      - DOMAINS=${CLOUDFLARE_DDNS_CONFIG_DOMAINS}
+      - IP6_PROVIDER=none
     networks:
       - proxy
-    volumes:
-      - ${APPFOLDER}/cloudflare-ddns-config/config.json:/config.json:rw
 networks:
   proxy:
     driver: bridge

@@ -9,17 +9,18 @@ services:
       - PGID=${PGID:-1000}
       - PUID=${PUID:-1000}
       - TZ=${TZ:-UTC}
-      - NVIDIA_VISIBLE_DEVICES=0
-      - NVIDIA_DRIVER_CAPABILITIES=all
+      # No GPU on the box: software encoding (upstream DOCKER.md, "Without NVIDIA hardware").
+      - VIDEO_CODEC=libx264
+      - VIDEO_PRESET=veryfast
     ports:
       - 12121:12121/tcp
     networks:
       - proxy
     volumes:
       - ${APPFOLDER}/broadcaster:/data:rw
-      - /opt/media:/media:ro
+      - ${POOL_ROOT:-/mnt}/data/media:/media:ro
     healthcheck:
-      test: ["CMD-SHELL", "wget --no-verbose --tries=1 --spider http://127.0.0.1:12121/ || exit 1"]
+      test: ["CMD-SHELL", "curl -fsS http://127.0.0.1:12121/healthz || exit 1"]
       interval: 30s
       timeout: 10s
       retries: 3

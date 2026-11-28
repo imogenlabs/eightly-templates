@@ -3,23 +3,60 @@ services:
   drivebase:
     image: ghcr.io/drivebase/drivebase:v4.0.0
     container_name: drivebase
+    hostname: drivebase
     restart: unless-stopped
+    depends_on:
+      drivebase-db:
+        condition: service_healthy
+      drivebase-redis:
+        condition: service_healthy
     ports:
       - 3000:3000
     environment:
       - PUID=${PUID:-1000}
       - PGID=${PGID:-1000}
       - TZ=${TZ}
-    volumes:
-      - ${APPFOLDER}/drivebase:/config
+      - DRIVEBASE_DB_PASSWORD=${DRIVEBASE_DB_PASSWORD}
+      - DRIVEBASE_REDIS_PASSWORD=${DRIVEBASE_REDIS_PASSWORD}
+      - DRIVEBASE_MASTER_KEY=${DRIVEBASE_MASTER_KEY}
+      - DRIVEBASE_SECRET_KEY=${DRIVEBASE_SECRET_KEY}
+      - DRIVEBASE_BASE_URL=${DRIVEBASE_BASE_URL:-http://localhost:3000}
+    # Drivebase reads only a config.toml (no env settings), so the container writes one from the
+    # settings above and then hands over to the image's own entrypoint.
+    entrypoint: ["/bin/sh", "-c"]
+    command:
+      - |
+        cat > /app/data/config.toml <<TOML
+        [server]
+        env = "prod"
+        port = 4000
+        host = "0.0.0.0"
+        [db]
+        url = "postgres://drivebase:$$DRIVEBASE_DB_PASSWORD@drivebase-db:5432/drivebase?sslmode=disable"
+        [redis]
+        url = "redis://:$$DRIVEBASE_REDIS_PASSWORD@drivebase-redis:6379/0"
+        [crypto]
+        masterKeyBase64 = "$$DRIVEBASE_MASTER_KEY"
+        [auth]
+        betterAuthSecret = "$$DRIVEBASE_SECRET_KEY"
+        baseUrl = "$$DRIVEBASE_BASE_URL"
+        [uploads]
+        stagingDir = "/app/data/uploads"
+        [preview]
+        cachePath = "/app/data/previews"
+        TOML
+        export DRIVEBASE_CONFIG=/app/data/config.toml
+        exec /entrypoint.sh
     networks:
       - proxy
+    volumes:
+      - ${APPFOLDER}/drivebase/data:/app/data
     healthcheck:
-      test: ["CMD-SHELL", "wget --no-verbose --tries=1 --spider http://127.0.0.1:3000/ || exit 1"]
+      test: ["CMD-SHELL", "wget --no-verbose --tries=1 --spider http://127.0.0.1:3000/healthz || exit 1"]
       interval: 30s
       timeout: 10s
       retries: 3
-      start_period: 30s
+      start_period: 60s
     labels:
       - "traefik.enable=true"
       - "traefik.docker.network=proxy"
@@ -30,6 +67,42 @@ services:
       - "traefik.http.routers.drivebase-rtr.middlewares=chain-authelia@file"
       - "traefik.http.routers.drivebase-rtr.service=drivebase-svc"
       - "traefik.http.services.drivebase-svc.loadbalancer.server.port=3000"
+  drivebase-db:
+    image: pgvector/pgvector:pg17
+    container_name: drivebase-db
+    hostname: drivebase-db
+    restart: unless-stopped
+    environment:
+      - POSTGRES_USER=drivebase
+      - POSTGRES_PASSWORD=${DRIVEBASE_DB_PASSWORD}
+      - POSTGRES_DB=drivebase
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/drivebase/db:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U drivebase -d drivebase"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+      start_period: 20s
+  drivebase-redis:
+    image: redis:7-alpine
+    container_name: drivebase-redis
+    hostname: drivebase-redis
+    restart: unless-stopped
+    command: ["redis-server", "--requirepass", "${DRIVEBASE_REDIS_PASSWORD}"]
+    environment:
+      - REDIS_PASSWORD=${DRIVEBASE_REDIS_PASSWORD}
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/drivebase/redis:/data
+    healthcheck:
+      test: ["CMD-SHELL", "redis-cli -a $$REDIS_PASSWORD ping | grep -q PONG"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
 networks:
   proxy:
     driver: bridge

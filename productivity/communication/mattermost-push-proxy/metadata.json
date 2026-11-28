@@ -1,12 +1,20 @@
 {
   "name": "mattermost-push-proxy",
   "displayName": "Mattermost Push Proxy",
-  "description": "Mattermost Push Notification Service. after starting mkdir /mnt/user/appdata/mattermost-push-proxy/config cd /mnt/user/appdata/mattermost-push-proxy/config wget https://raw.githubusercontent.com/ma...",
+  "description": "Mattermost's push notification service: relays your Mattermost server's mobile alerts to Apple and Google. It starts with the stock settings; add your own Apple and Android credentials to the config file to switch delivery on.",
   "projectUrl": "https://github.com/mattermost/mattermost-push-proxy",
   "supportUrl": "https://github.com/mattermost/mattermost-push-proxy/issues",
   "iconUrl": "https://raw.githubusercontent.com/A75G/docker-templates/master/templates/icons/mattermost-push-proxy.png",
   "author": "a75g",
   "publisher": "mattermost",
   "iconSource": "https://raw.githubusercontent.com/A75G/docker-templates/master/templates/icons/mattermost-push-proxy.png",
-  "iconSha256": "80f6e722dad64e5c0092a8d91354f549f36d58e72b669a9356037725a7e229a0"
+  "iconSha256": "80f6e722dad64e5c0092a8d91354f549f36d58e72b669a9356037725a7e229a0",
+  "configFiles": [
+    {
+      "path": "/mattermost-push-proxy/config/mattermost-push-proxy.json",
+      "seed": "seed/mattermost-push-proxy.json",
+      "reason": "The push proxy reads its settings from mattermost-push-proxy.json and exits when the file is missing.",
+      "docs": "https://github.com/mattermost/mattermost-push-proxy#readme"
+    }
+  ]
 }

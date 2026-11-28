@@ -9,8 +9,14 @@ services:
       - PGID=${PGID:-1000}
       - PUID=${PUID:-1000}
       - TZ=${TZ:-UTC}
+      - COUCHDB_USER=admin
+      - COUCHDB_PASSWORD=${COUCHDB_OFFICAL_DOCKER_V1_X_ADMIN_PASSWORD}
+    ports:
+      - 5984:5984/tcp
     networks:
       - proxy
+    volumes:
+      - ${APPFOLDER}/couchdb-offical-docker-v1-x/data:/opt/couchdb/data:rw
 networks:
   proxy:
     driver: bridge

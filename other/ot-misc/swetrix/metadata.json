@@ -1,9 +1,24 @@
 {
   "name": "swetrix",
   "displayName": "Swetrix",
-  "image": "swetrix/swetrix-api:latest",
+  "image": "swetrix/swetrix-fe:latest",
   "publisher": "swetrix",
   "iconSource": "https://cdn.jsdelivr.net/gh/selfhst/icons@main/webp/swetrix.webp",
   "iconSha256": "aac56ed67c1e69434265c11a59efc7a6d91acb0dff32778c9b22e560ba525359",
-  "iconSourceKind": "selfh.st"
+  "iconSourceKind": "selfh.st",
+  "description": "Privacy-friendly web analytics: traffic, events, sessions, funnels and errors without cookies. Runs the web app, its API, a proxy on port 8097, ClickHouse and Redis. The first account you register becomes the administrator.",
+  "projectUrl": "https://github.com/Swetrix/swetrix",
+  "requiredEnv": [
+    "SWETRIX_CLICKHOUSE_PASSWORD",
+    "SWETRIX_REDIS_PASSWORD",
+    "SWETRIX_SECRET_KEY"
+  ],
+  "configFiles": [
+    {
+      "path": "/etc/nginx/conf.d/default.conf",
+      "seed": "seed/nginx.conf",
+      "reason": "The proxy sends the web app and the API (/backend/) through one address; without this file nginx serves its welcome page and the app cannot reach its API.",
+      "docs": "https://swetrix.com/docs/selfhosting/how-to"
+    }
+  ]
 }

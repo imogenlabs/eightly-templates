@@ -9,8 +9,12 @@ services:
       - PGID=${PGID:-1000}
       - PUID=${PUID:-1000}
       - TZ=${TZ:-UTC}
-      - MM_SQLSETTINGS_DATASOURCE=MM_USERNAME:MM_PASSWORD@tcp(DB_HOST:DB_PORT_NUMBER)/MM_DBNAME?charset=utf8mb4,utf8&amp;readTimeout=30s&amp;writeTimeout=30s
-      - MM_SERVICESETTINGS_SITEURL=http://192.168.100.100:8065
+      - MM_SQLSETTINGS_DRIVERNAME=postgres
+      - MM_SQLSETTINGS_DATASOURCE=postgres://mmuser:${MATTERMOST_DB_PASSWORD}@mattermost-db:5432/mattermost?sslmode=disable&connect_timeout=10
+      - MM_SERVICESETTINGS_SITEURL=https://mattermost.${DOMAIN}
+    depends_on:
+      mattermost-db:
+        condition: service_healthy
     ports:
       - 8065:8065/tcp
     networks:
@@ -35,6 +39,25 @@ services:
       - "traefik.http.routers.mattermost-rtr.middlewares=chain-authelia@file"
       - "traefik.http.routers.mattermost-rtr.service=mattermost-svc"
       - "traefik.http.services.mattermost-svc.loadbalancer.server.port=8065"
+  mattermost-db:
+    hostname: mattermost-db
+    container_name: mattermost-db
+    image: postgres:18-alpine
+    restart: unless-stopped
+    environment:
+      - POSTGRES_USER=mmuser
+      - POSTGRES_PASSWORD=${MATTERMOST_DB_PASSWORD}
+      - POSTGRES_DB=mattermost
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/mattermost/db:/var/lib/postgresql:rw
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U mmuser -d mattermost"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 30s
 networks:
   proxy:
     driver: bridge

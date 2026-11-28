@@ -5,5 +5,18 @@
   "publisher": "nosduco",
   "iconSource": "https://cdn.jsdelivr.net/gh/selfhst/icons@main/webp/nforwardauth.webp",
   "iconSha256": "f679e72ff66348ac277a178e6061a85e8ce2dca19e29fa9801bee3709a4d2dbe",
-  "iconSourceKind": "selfh.st"
+  "iconSourceKind": "selfh.st",
+  "description": "A lightweight forward-auth login for your reverse proxy: one sign-in protects every site behind it. Add your users to the passwd file in the app folder before signing in.",
+  "projectUrl": "https://github.com/nosduco/nforwardauth",
+  "requiredEnv": [
+    "NFORWARDAUTH_TOKEN_SECRET"
+  ],
+  "configFiles": [
+    {
+      "path": "/passwd",
+      "seed": "seed/passwd",
+      "reason": "nforwardauth looks up logins in /passwd and nobody can sign in without it",
+      "docs": "https://github.com/nosduco/nforwardauth#how-the-passwd-file-works"
+    }
+  ]
 }

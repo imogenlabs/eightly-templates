@@ -6,11 +6,15 @@ services:
     image: ghcr.io/ich777/steamcmd:ohds
     restart: unless-stopped
     environment:
-      - PGID=${PGID:-1000}
-      - PUID=${PUID:-1000}
       - TZ=${TZ:-UTC}
+      - UID=${PUID:-1000}
+      - GID=${PGID:-1000}
+      - GAME_ID=950900
+      - GAME_PARAMS=LamDong?MaxPlayers=34?AutoAssignHuman=1?bBotAutofill?bBalanceTeams=1?BluforNumBots=6?Game.AutoBalanceTeamsOverride=1
+      - GAME_PARAMS_EXTRA=-server -log -SteamServerName="Docker OHDs"
     ports:
-      - 7777-7778:7777-7778/udp
+      - 7777:7777/udp
+      - 7778:7778/udp
       - 27005:27005/udp
       - 7779:7779/tcp
     networks:
@@ -23,7 +27,7 @@ services:
       interval: 30s
       timeout: 10s
       retries: 3
-      start_period: 30s
+      start_period: 30m
 networks:
   proxy:
     driver: bridge

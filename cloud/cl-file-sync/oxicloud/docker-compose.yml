@@ -1,28 +1,32 @@
-version: "3"
+---
 services:
   oxicloud:
-    image: diocrafts/oxicloud:0.8.6
+    image: diocrafts/oxicloud:latest
+    hostname: oxicloud
     container_name: oxicloud
     restart: unless-stopped
     ports:
       - 8086:8086
+    depends_on:
+      oxicloud-db:
+        condition: service_healthy
     environment:
       - PUID=${PUID:-1000}
       - PGID=${PGID:-1000}
-      - TZ=${TZ}
-      - OXICLOUD_SERVER_HOST=${OXICLOUD_SERVER_HOST:-0.0.0.0}
-      - OXICLOUD_SERVER_PORT=${OXICLOUD_SERVER_PORT:-8086}
-      - OXICLOUD_STORAGE_PATH=${OXICLOUD_STORAGE_PATH:-/app/storage}
-      - OXICLOUD_DB_CONNECTION_STRING=${OXICLOUD_DB_CONNECTION_STRING:-postgres://postgres:postgres@postgres/oxicloud}
+      - TZ=${TZ:-UTC}
+      - OXICLOUD_SERVER_HOST=0.0.0.0
+      - OXICLOUD_SERVER_PORT=8086
+      - OXICLOUD_STORAGE_PATH=/app/storage
+      - OXICLOUD_DB_CONNECTION_STRING=postgres://postgres:${OXICLOUD_DB_PASSWORD}@oxicloud-db:5432/oxicloud
     volumes:
-      - ${APPFOLDER}/oxicloud:/config
+      - ${APPFOLDER}/oxicloud/storage:/app/storage:rw
     networks:
       - proxy
     healthcheck:
-      test: ["CMD-SHELL", "wget -qO- http://127.0.0.1:8086/health || exit 1"]
-      interval: 10s
+      test: ["CMD-SHELL", "wget -qO- http://127.0.0.1:8086/ready || exit 1"]
+      interval: 30s
       timeout: 5s
-      retries: 5
+      retries: 3
       start_period: 30s
     labels:
       - "traefik.enable=true"
@@ -34,6 +38,25 @@ services:
       - "traefik.http.routers.oxicloud-rtr.middlewares=chain-authelia@file"
       - "traefik.http.routers.oxicloud-rtr.service=oxicloud-svc"
       - "traefik.http.services.oxicloud-svc.loadbalancer.server.port=8086"
+  oxicloud-db:
+    hostname: oxicloud-db
+    container_name: oxicloud-db
+    image: postgres:18-alpine
+    restart: unless-stopped
+    environment:
+      - POSTGRES_USER=postgres
+      - POSTGRES_PASSWORD=${OXICLOUD_DB_PASSWORD}
+      - POSTGRES_DB=oxicloud
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/oxicloud/db:/var/lib/postgresql:rw
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres -d oxicloud"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 30s
 networks:
   proxy:
     driver: bridge

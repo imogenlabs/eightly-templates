@@ -5,10 +5,20 @@ services:
     container_name: jellyhub
     image: zigleur/jellyhub:latest
     restart: unless-stopped
+    user: "${PUID:-1000}:${PGID:-1000}"
     environment:
-      - PGID=${PGID:-1000}
-      - PUID=${PUID:-1000}
       - TZ=${TZ:-UTC}
-      - JWT_SECRET=your-very-long-and-mysterious-secret
-      - DATABASE_URL=postgresql://jellyhub:jellyhub@localhost:5432/jellyhub?schema=prisma
-    network_mode: host
+      - ALLOW_SIGNUP=false
+      - APP_URL=http://${DOMAIN:-localhost}:3000
+      - AUTH_SECRET=${JELLYHUB_AUTH_SECRET}
+      - SECRET_KEY=${JELLYHUB_SECRET_KEY}
+    networks:
+      - proxy
+    ports:
+      - 3000:3000
+    volumes:
+      - ${APPFOLDER}/jellyhub/data:/app/data:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

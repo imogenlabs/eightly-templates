@@ -12,9 +12,11 @@ services:
       - QBT_CONFIG_DIR=/config
       - QBT_LOGFILE=qbit_manage.log
       - QBT_RUN=${QBT_RUN:-False}
-      - QBT_SCHEDULE=30
-      - QBT_WEB_SERVER=${QBT_WEB_SERVER:-True}
-      - QBT_PORT=8080
+      - QBT_SCHEDULE=1440
+      - QBT_WEB_SERVER=True
+      - QBT_WEB_USERNAME=admin
+      - QBT_WEB_PASSWORD=${QBIT_MANAGE_WEB_PASSWORD}
+      - QBT_PORT=8181
       - QBT_RECHECK=${QBT_RECHECK:-False}
       - QBT_CAT_UPDATE=${QBT_CAT_UPDATE:-False}
       - QBT_TAG_UPDATE=${QBT_TAG_UPDATE:-False}
@@ -29,14 +31,14 @@ services:
       - QBT_DIVIDER==
       - QBT_WIDTH=100
     ports:
-      - 8080:8080/tcp
+      - 8181:8181/tcp
     networks:
       - proxy
     volumes:
-      - /opt/data:/Same/path/as/qbittorrent/downloads/:rw
+      - unionfs_data:/data:rw
       - ${APPFOLDER}/qbit_manage:/config:rw
     healthcheck:
-      test: ["CMD-SHELL", "wget --no-verbose --tries=1 --spider http://127.0.0.1:8080/ || exit 1"]
+      test: ["CMD-SHELL", "wget -q -O /dev/null http://127.0.0.1:8181/api/health || exit 1"]
       interval: 30s
       timeout: 10s
       retries: 3
@@ -50,8 +52,15 @@ services:
       - "traefik.http.routers.qbit-manage-rtr.tls.certresolver=cloudflare"
       - "traefik.http.routers.qbit-manage-rtr.middlewares=chain-authelia@file"
       - "traefik.http.routers.qbit-manage-rtr.service=qbit-manage-svc"
-      - "traefik.http.services.qbit-manage-svc.loadbalancer.server.port=8080"
+      - "traefik.http.services.qbit-manage-svc.loadbalancer.server.port=8181"
 networks:
   proxy:
     driver: bridge
     external: true
+volumes:
+  unionfs_data:
+    driver: local
+    driver_opts:
+      type: none
+      o: bind
+      device: ${POOL_ROOT:-/mnt}/data

@@ -3,7 +3,7 @@ services:
   virtual-dsm:
     hostname: virtual-dsm
     container_name: virtual-dsm
-    image: vdsm/virtual-dsm:latest
+    image: ghcr.io/vdsm/virtual-dsm:latest
     restart: unless-stopped
     environment:
       - PGID=${PGID:-1000}
@@ -17,9 +17,14 @@ services:
       - DISK_FMT=raw
     ports:
       - 5000:5000/tcp
-      - 5001:5001/tcp
     networks:
       - proxy
+    devices:
+      - /dev/kvm
+      - /dev/net/tun
+    cap_add:
+      - NET_ADMIN
+    stop_grace_period: 2m
     volumes:
       - ${APPFOLDER}/virtual-dsm/storage:/storage:rw
     healthcheck:
@@ -27,7 +32,7 @@ services:
       interval: 30s
       timeout: 10s
       retries: 3
-      start_period: 30s
+      start_period: 10m
     labels:
       - "traefik.enable=true"
       - "traefik.docker.network=proxy"

@@ -5,13 +5,17 @@ services:
     container_name: openstreetmap-tile-server
     image: overv/openstreetmap-tile-server
     restart: unless-stopped
+    # First start downloads and imports a small sample map (Luxembourg); later starts only serve tiles.
+    # To serve another region, set DOWNLOAD_PBF to its Geofabrik .osm.pbf address and clear the database folder.
+    # The image's entrypoint is /run.sh and it wants exactly one argument (import or run), so the two steps are chained here.
+    entrypoint: ["bash", "-c", "[ -f /data/database/planet-import-complete ] || /run.sh import; exec /run.sh run"]
     environment:
       - PGID=${PGID:-1000}
       - PUID=${PUID:-1000}
       - TZ=${TZ:-UTC}
       - THREADS=4
       - UPDATES=disabled
-      - ALLOW_CORS=1
+      - ALLOW_CORS=enabled
     ports:
       - 8080:80/tcp
     networks:
@@ -19,7 +23,6 @@ services:
     volumes:
       - ${APPFOLDER}/osm-tile-server/database:/data/database/:rw
       - ${APPFOLDER}/osm-tile-server/tiles:/data/tiles/:rw
-      - ${APPFOLDER}/osm-tile-server/data/region.osm.pbf:/data/region.osm.pbf:ro
       - ${APPFOLDER}/osm-tile-server/style:/data/style/:rw
       - ${APPFOLDER}/osm-tile-server/osmosis:/data/osmosis/:rw
     healthcheck:
@@ -27,7 +30,7 @@ services:
       interval: 30s
       timeout: 10s
       retries: 3
-      start_period: 30s
+      start_period: 600s
     labels:
       - "traefik.enable=true"
       - "traefik.docker.network=proxy"

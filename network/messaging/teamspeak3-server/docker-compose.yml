@@ -10,5 +10,9 @@ services:
       - PUID=${PUID:-1000}
       - TZ=${TZ:-UTC}
     network_mode: host
+    ports:
+      - 10011:10011/tcp
+      - 30033:30033/tcp
+      - 9987:9987/udp
     volumes:
       - ${APPFOLDER}/teamspeak-server:/ts3server:rw

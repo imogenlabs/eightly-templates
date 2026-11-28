@@ -14,8 +14,8 @@ services:
       - 53:53/udp
     networks:
       - proxy
-    volumes:
-      - ${APPFOLDER}/unbound/opt/unbound/etc/unbound/:/opt/unbound/etc/unbound/:rw
+    # No bind on /opt/unbound/etc/unbound: an empty folder there hides the image's own unbound.conf,
+    # and unbound exits. Unbound keeps no state; to add records, mount a-records.conf into that folder.
 networks:
   proxy:
     driver: bridge

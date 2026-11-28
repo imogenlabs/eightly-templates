@@ -5,10 +5,16 @@ services:
     container_name: agendav
     image: vilhjalmr26/agendav
     restart: unless-stopped
+    depends_on:
+      agendav-db:
+        condition: service_healthy
     environment:
       - PGID=${PGID:-1000}
       - PUID=${PUID:-1000}
       - TZ=${TZ:-UTC}
+      - AGENDAV_DB_PASSWORD=${AGENDAV_DB_PASSWORD}
+      - AGENDAV_CSRF_SECRET=${AGENDAV_CSRF_SECRET}
+      - AGENDAV_CALDAV_URL=${AGENDAV_CALDAV_URL}
     ports:
       - 80:80/tcp
     networks:
@@ -31,6 +37,26 @@ services:
       - "traefik.http.routers.agendav-rtr.middlewares=chain-authelia@file"
       - "traefik.http.routers.agendav-rtr.service=agendav-svc"
       - "traefik.http.services.agendav-svc.loadbalancer.server.port=80"
+  agendav-db:
+    hostname: agendav-db
+    container_name: agendav-db
+    image: mariadb:11
+    restart: unless-stopped
+    environment:
+      - MARIADB_ROOT_PASSWORD=${AGENDAV_DB_PASSWORD}
+      - MARIADB_DATABASE=agendav
+      - MARIADB_USER=agendav
+      - MARIADB_PASSWORD=${AGENDAV_DB_PASSWORD}
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/agendav/db:/var/lib/mysql:rw
+    healthcheck:
+      test: ["CMD-SHELL", "healthcheck.sh --connect --innodb_initialized"]
+      interval: 30s
+      timeout: 10s
+      retries: 5
+      start_period: 30s
 networks:
   proxy:
     driver: bridge

@@ -1,28 +1,36 @@
-version: "3"
+---
 services:
   workout-challenge:
-    image: vanalmsick/workout_challenge:0.4.0
+    hostname: workout-challenge
     container_name: workout-challenge
+    image: vanalmsick/workout_challenge:latest
     restart: unless-stopped
-    ports:
-      - 8090:80
+    depends_on:
+      workout-challenge-db:
+        condition: service_healthy
     environment:
-      - PUID=${PUID:-1000}
-      - PGID=${PGID:-1000}
-      - TZ=${TZ}
-      - ALLOW_ALL_HOSTS=${ALLOW_ALL_HOSTS:-true}
-      - SECRET_KEY=${SECRET_KEY:-changeme-django-secret-key}
-      - TIME_ZONE=${TIME_ZONE:-UTC}
-    volumes:
-      - ${APPFOLDER}/workout-challenge:/config
+      - TZ=${TZ:-UTC}
+      - TIME_ZONE=${TZ:-UTC}
+      - ALLOW_ALL_HOSTS=true
+      - MAIN_HOST=http://${DOMAIN:-localhost}
+      - SECRET_KEY=${WORKOUT_CHALLENGE_SECRET_KEY}
+      - POSTGRES_HOST=workout-challenge-db
+      - POSTGRES_PORT=5432
+      - POSTGRES_DB=workoutchallenge
+      - POSTGRES_USER=postgres
+      - POSTGRES_PASSWORD=${WORKOUT_CHALLENGE_DB_PASSWORD}
+    ports:
+      - 8090:80/tcp
     networks:
       - proxy
+    volumes:
+      - ${APPFOLDER}/workout-challenge/data:/workout_challenge/src-backend/data:rw
     healthcheck:
-      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-postgres}"]
-      interval: 10s
+      test: ["CMD-SHELL", "wget -q -O /dev/null http://127.0.0.1/healthz || exit 1"]
+      interval: 30s
       timeout: 5s
-      retries: 5
-      start_period: 30s
+      retries: 3
+      start_period: 90s
     labels:
       - "traefik.enable=true"
       - "traefik.docker.network=proxy"
@@ -33,6 +41,25 @@ services:
       - "traefik.http.routers.workout-challenge-rtr.middlewares=chain-authelia@file"
       - "traefik.http.routers.workout-challenge-rtr.service=workout-challenge-svc"
       - "traefik.http.services.workout-challenge-svc.loadbalancer.server.port=80"
+  workout-challenge-db:
+    hostname: workout-challenge-db
+    container_name: workout-challenge-db
+    image: postgres:15
+    restart: unless-stopped
+    environment:
+      - POSTGRES_USER=postgres
+      - POSTGRES_PASSWORD=${WORKOUT_CHALLENGE_DB_PASSWORD}
+      - POSTGRES_DB=workoutchallenge
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/workout-challenge/db:/var/lib/postgresql/data:rw
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres -d workoutchallenge"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 30s
 networks:
   proxy:
     driver: bridge

@@ -1,25 +1,40 @@
-version: "3"
+---
 services:
   mediacms:
-    image: mediacms/mediacms:latest
+    hostname: mediacms
     container_name: mediacms
+    image: mediacms/mediacms:latest
     restart: unless-stopped
-    ports:
-      - 80:80
+    depends_on:
+      mediacms-db:
+        condition: service_healthy
+      mediacms-redis:
+        condition: service_healthy
     environment:
-      - PUID=${PUID:-1000}
-      - PGID=${PGID:-1000}
-      - TZ=${TZ}
-    volumes:
-      - ${APPFOLDER}/mediacms:/config
+      - TZ=${TZ:-UTC}
+      - FRONTEND_HOST=https://mediacms.${DOMAIN:-localhost}
+      - POSTGRES_HOST=mediacms-db
+      - POSTGRES_PORT=5432
+      - POSTGRES_NAME=mediacms
+      - POSTGRES_USER=mediacms
+      - POSTGRES_PASSWORD=${MEDIACMS_DB_PASSWORD}
+      - REDIS_LOCATION=redis://:${MEDIACMS_REDIS_PASSWORD}@mediacms-redis:6379/1
+      - SECRET_KEY=${MEDIACMS_SECRET_KEY}
+      - ADMIN_USER=admin
+      - ADMIN_EMAIL=admin@localhost
+      - ADMIN_PASSWORD=${MEDIACMS_ADMIN_PASSWORD}
+    ports:
+      - 8199:80/tcp
     networks:
       - proxy
+    volumes:
+      - ${APPFOLDER}/mediacms/media_files:/home/mediacms.io/mediacms/media_files:rw
     healthcheck:
       test: ["CMD-SHELL", "for f in /proc/net/tcp /proc/net/tcp6; do [ -r $$f ] || continue; while read -r n a b s r; do case \"$$a/$$s\" in *:0050/0A) exit 0;; esac; done < $$f; done; exit 1 # port 80 listening"]
       interval: 30s
       timeout: 10s
       retries: 3
-      start_period: 30s
+      start_period: 120s
     labels:
       - "traefik.enable=true"
       - "traefik.docker.network=proxy"
@@ -30,6 +45,42 @@ services:
       - "traefik.http.routers.mediacms-rtr.middlewares=chain-authelia@file"
       - "traefik.http.routers.mediacms-rtr.service=mediacms-svc"
       - "traefik.http.services.mediacms-svc.loadbalancer.server.port=80"
+  mediacms-db:
+    hostname: mediacms-db
+    container_name: mediacms-db
+    image: postgres:17-alpine
+    restart: unless-stopped
+    environment:
+      - POSTGRES_USER=mediacms
+      - POSTGRES_PASSWORD=${MEDIACMS_DB_PASSWORD}
+      - POSTGRES_DB=mediacms
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/mediacms/db:/var/lib/postgresql/data:rw
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U mediacms -d mediacms"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 20s
+  mediacms-redis:
+    hostname: mediacms-redis
+    container_name: mediacms-redis
+    image: redis:7-alpine
+    restart: unless-stopped
+    command: ["redis-server", "--requirepass", "${MEDIACMS_REDIS_PASSWORD}"]
+    environment:
+      - MEDIACMS_REDIS_PASSWORD=${MEDIACMS_REDIS_PASSWORD}
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/mediacms/redis:/data:rw
+    healthcheck:
+      test: ["CMD-SHELL", "redis-cli -a $$MEDIACMS_REDIS_PASSWORD ping | grep -q PONG"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
 networks:
   proxy:
     driver: bridge

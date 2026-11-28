@@ -1,12 +1,47 @@
-version: "3"
+---
 services:
-  kanidm:
+  kanidm-certs:
+    hostname: kanidm-certs
+    container_name: kanidm-certs
     image: kanidm/server:latest
-    container_name: kanidm
-    restart: unless-stopped
+    # kanidm refuses to start without a TLS key and chain; this makes them once
+    # (kanidmd leaves existing ones alone) and exits
+    command: ["/sbin/kanidmd", "cert-generate"]
+    restart: "no"
     environment:
-      - PUID=${PUID:-1000}
-      - PGID=${PGID:-1000}
-      - TZ=${TZ}
+      - KANIDM_DOMAIN=kanidm.${DOMAIN}
+      - KANIDM_ORIGIN=https://kanidm.${DOMAIN}:8443
+      - KANIDM_DB_PATH=/data/kanidm.db
+      - KANIDM_TLS_CHAIN=/data/chain.pem
+      - KANIDM_TLS_KEY=/data/key.pem
+    networks:
+      - proxy
     volumes:
-      - ${APPFOLDER}/kanidm:/config
+      - ${APPFOLDER}/kanidm:/data:rw
+  kanidm:
+    hostname: kanidm
+    container_name: kanidm
+    image: kanidm/server:latest
+    restart: unless-stopped
+    depends_on:
+      kanidm-certs:
+        condition: service_completed_successfully
+    environment:
+      - TZ=${TZ:-UTC}
+      # the server reads its whole configuration from these, no server.toml needed
+      - KANIDM_DOMAIN=kanidm.${DOMAIN}
+      - KANIDM_ORIGIN=https://kanidm.${DOMAIN}:8443
+      - KANIDM_DB_PATH=/data/kanidm.db
+      - KANIDM_TLS_CHAIN=/data/chain.pem
+      - KANIDM_TLS_KEY=/data/key.pem
+      - KANIDM_BINDADDRESS=0.0.0.0:8443
+    ports:
+      - 8443:8443/tcp
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/kanidm:/data:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

@@ -3,10 +3,18 @@ services:
   gravity:
     image: ghcr.io/beryju/gravity:stable
     container_name: gravity
+    hostname: gravity
     restart: unless-stopped
     environment:
-      - PUID=${PUID:-1000}
-      - PGID=${PGID:-1000}
-      - TZ=${TZ}
+      - TZ=${TZ:-UTC}
+      - INSTANCE_LISTEN=0.0.0.0
+    ports:
+      - 8008:8008/tcp
+    networks:
+      - proxy
     volumes:
-      - ${APPFOLDER}/gravity:/config
+      - ${APPFOLDER}/gravity:/data
+networks:
+  proxy:
+    driver: bridge
+    external: true

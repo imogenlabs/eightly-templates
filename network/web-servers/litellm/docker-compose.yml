@@ -5,22 +5,30 @@ services:
     container_name: litellm
     image: ghcr.io/berriai/litellm:main-latest
     restart: unless-stopped
+    depends_on:
+      litellm-db:
+        condition: service_healthy
     environment:
-      - PGID=${PGID:-1000}
-      - PUID=${PUID:-1000}
       - TZ=${TZ:-UTC}
+      - LITELLM_MASTER_KEY=sk-${LITELLM_MASTER_SECRET}
+      - LITELLM_SALT_KEY=sk-${LITELLM_SALT_SECRET}
+      - LITELLM_MIGRATION_DIR=/tmp/litellm-migrations
+      - DATABASE_HOST=litellm-db
+      - DATABASE_PORT=5432
+      - DATABASE_USERNAME=litellm
+      - DATABASE_PASSWORD=${LITELLM_DB_PASSWORD}
+      - DATABASE_NAME=litellm
+      - STORE_MODEL_IN_DB=True
     ports:
       - 4000:4000/tcp
     networks:
       - proxy
-    volumes:
-      - ${APPFOLDER}/litellm:/app:rw
     healthcheck:
-      test: ["CMD-SHELL", "for f in /proc/net/tcp /proc/net/tcp6; do [ -r $$f ] || continue; while read -r n a b s r; do case \"$$a/$$s\" in *:0FA0/0A) exit 0;; esac; done < $$f; done; exit 1 # port 4000 listening"]
+      test: ["CMD-SHELL", "python3 -c \"import urllib.request; urllib.request.urlopen('http://127.0.0.1:4000/health/liveliness')\""]
       interval: 30s
       timeout: 10s
       retries: 3
-      start_period: 30s
+      start_period: 60s
     labels:
       - "traefik.enable=true"
       - "traefik.docker.network=proxy"
@@ -31,6 +39,25 @@ services:
       - "traefik.http.routers.litellm-rtr.middlewares=chain-authelia@file"
       - "traefik.http.routers.litellm-rtr.service=litellm-svc"
       - "traefik.http.services.litellm-svc.loadbalancer.server.port=4000"
+  litellm-db:
+    hostname: litellm-db
+    container_name: litellm-db
+    image: postgres:16
+    restart: unless-stopped
+    environment:
+      - POSTGRES_USER=litellm
+      - POSTGRES_PASSWORD=${LITELLM_DB_PASSWORD}
+      - POSTGRES_DB=litellm
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/litellm/db:/var/lib/postgresql/data:rw
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U litellm -d litellm"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+      start_period: 20s
 networks:
   proxy:
     driver: bridge

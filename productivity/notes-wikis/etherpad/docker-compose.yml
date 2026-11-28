@@ -1,26 +1,42 @@
-version: "3"
+---
 services:
   etherpad:
-    image: etherpad/etherpad:latest
+    hostname: etherpad
     container_name: etherpad
+    image: etherpad/etherpad:latest
     restart: unless-stopped
-    ports:
-      - 5001:0
-      - 5432:5432
+    # The image runs as uid 5001 (gid 0); keep it so the data folder is writable.
+    user: "5001:0"
+    depends_on:
+      etherpad-db:
+        condition: service_healthy
     environment:
-      - PUID=${PUID:-1000}
-      - PGID=${PGID:-1000}
-      - TZ=${TZ}
-    volumes:
-      - ${APPFOLDER}/etherpad:/config
+      - TZ=${TZ:-UTC}
+      - NODE_ENV=production
+      - ADMIN_PASSWORD=${ETHERPAD_ADMIN_PASSWORD}
+      - DB_TYPE=postgres
+      - DB_HOST=etherpad-db
+      - DB_PORT=5432
+      - DB_NAME=etherpad
+      - DB_USER=etherpad
+      - DB_PASS=${ETHERPAD_DB_PASSWORD}
+      - DB_CHARSET=utf8mb4
+      - DISABLE_IP_LOGGING=false
+      - SOFFICE=null
+      # Traefik sets the X-Forwarded-* headers in front of the app.
+      - TRUST_PROXY=true
+    ports:
+      - 9001:9001/tcp
     networks:
       - proxy
+    volumes:
+      - ${APPFOLDER}/etherpad/var:/opt/etherpad-lite/var:rw
     healthcheck:
-      test: ["CMD-SHELL", "wget --no-verbose --tries=1 --spider http://127.0.0.1:300060/ || exit 1"]
+      test: ["CMD-SHELL", "wget -qO- http://127.0.0.1:9001/health | grep -E 'pass|ok|up' > /dev/null || exit 1"]
       interval: 30s
       timeout: 10s
       retries: 3
-      start_period: 30s
+      start_period: 60s
     labels:
       - "traefik.enable=true"
       - "traefik.docker.network=proxy"
@@ -30,7 +46,27 @@ services:
       - "traefik.http.routers.etherpad-rtr.tls.certresolver=cloudflare"
       - "traefik.http.routers.etherpad-rtr.middlewares=chain-authelia@file"
       - "traefik.http.routers.etherpad-rtr.service=etherpad-svc"
-      - "traefik.http.services.etherpad-svc.loadbalancer.server.port=0"
+      - "traefik.http.services.etherpad-svc.loadbalancer.server.port=9001"
+  etherpad-db:
+    hostname: etherpad-db
+    container_name: etherpad-db
+    image: postgres:15-alpine
+    restart: unless-stopped
+    environment:
+      - POSTGRES_USER=etherpad
+      - POSTGRES_PASSWORD=${ETHERPAD_DB_PASSWORD}
+      - POSTGRES_DB=etherpad
+      - PGDATA=/var/lib/postgresql/data/pgdata
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/etherpad/db:/var/lib/postgresql/data:rw
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U etherpad -d etherpad"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 20s
 networks:
   proxy:
     driver: bridge

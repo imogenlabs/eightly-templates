@@ -5,24 +5,19 @@ services:
     container_name: mail-archiver
     image: s1t5/mailarchiver
     restart: unless-stopped
+    depends_on:
+      mail-archiver-db:
+        condition: service_healthy
     environment:
       - PGID=${PGID:-1000}
       - PUID=${PUID:-1000}
       - TZ=${TZ:-UTC}
-      - ConnectionStrings__DefaultConnection=Host=postgres-ip-address;Port=5432;Database=MailArchiver;Username=mailuser;Password=masterkey;
+      - ConnectionStrings__DefaultConnection=Host=mail-archiver-db;Port=5432;Database=MailArchiver;Username=mailuser;Password=${MAIL_ARCHIVER_DB_PASSWORD};
       - Authentication__Username=admin
       # Was the literal `secure123!`: one credential shared by every install of
       # this template, and the first guess on any wordlist (EOS-1137).
       - Authentication__Password=${MAIL_ARCHIVER_AUTHENTICATION__PASSWORD}
       - TimeZone__DisplayTimeZoneId=Etc/UTC
-      - OAuth__Enabled=false
-      - OAuth__Authority=https://auth.example.com/
-      - OAuth__ClientId=mail-archiver
-      - OAuth__DisablePasswordLogin=false
-      - OAuth__AutoApproveUsers=false
-      - OAuth__ClientScopes__0=openid
-      - OAuth__ClientScopes__1=profile
-      - OAuth__ClientScopes__2=email
       - Authentication__SessionTimeoutMinutes=60
       - Authentication__CookieName=MailArchiverAuth
       - MailSync__IntervalMinutes=15
@@ -66,6 +61,25 @@ services:
       - "traefik.http.routers.mail-archiver-rtr.middlewares=chain-authelia@file"
       - "traefik.http.routers.mail-archiver-rtr.service=mail-archiver-svc"
       - "traefik.http.services.mail-archiver-svc.loadbalancer.server.port=5000"
+  mail-archiver-db:
+    hostname: mail-archiver-db
+    container_name: mail-archiver-db
+    image: postgres:17-alpine
+    restart: unless-stopped
+    environment:
+      - POSTGRES_DB=MailArchiver
+      - POSTGRES_USER=mailuser
+      - POSTGRES_PASSWORD=${MAIL_ARCHIVER_DB_PASSWORD}
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/mailarchiver/db:/var/lib/postgresql/data:rw
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U mailuser -d MailArchiver"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 10s
 networks:
   proxy:
     driver: bridge

@@ -5,17 +5,23 @@ services:
     container_name: snapcrescent
     image: snapcrescent/snapcrescent
     restart: unless-stopped
+    depends_on:
+      snapcrescent-db:
+        condition: service_healthy
     environment:
       - PGID=${PGID:-1000}
       - PUID=${PUID:-1000}
       - TZ=${TZ:-UTC}
+      - SQL_URL=jdbc:mysql://snapcrescent-db:3306/snap-crescent?allowPublicKeyRetrieval=true&useSSL=false
+      - SQL_USER=snapcrescent
+      - SQL_PASSWORD=${SNAPCRESCENT_DB_PASSWORD}
+      - ADMIN_PASSWORD=${SNAPCRESCENT_ADMIN_PASSWORD}
     ports:
       - 8080:8080/tcp
     networks:
       - proxy
     volumes:
       - array_media:/media:rw
-      - ${APPFOLDER}/snapcrescent/db:/db:rw
       - ${APPFOLDER}/snapcrescent/mnt:/mnt:rw
     healthcheck:
       test: ["CMD-SHELL", "for f in /proc/net/tcp /proc/net/tcp6; do [ -r $$f ] || continue; while read -r n a b s r; do case \"$$a/$$s\" in *:1F90/0A) exit 0;; esac; done < $$f; done; exit 1 # port 8080 listening"]
@@ -33,6 +39,28 @@ services:
       - "traefik.http.routers.snapcrescent-rtr.middlewares=chain-authelia@file"
       - "traefik.http.routers.snapcrescent-rtr.service=snapcrescent-svc"
       - "traefik.http.services.snapcrescent-svc.loadbalancer.server.port=8080"
+  snapcrescent-db:
+    hostname: snapcrescent-db
+    container_name: snapcrescent-db
+    image: mysql:8
+    restart: unless-stopped
+    # upstream needs ONLY_FULL_GROUP_BY off: an empty sql-mode does that
+    command: ["--sql-mode="]
+    environment:
+      - MYSQL_ROOT_PASSWORD=${SNAPCRESCENT_DB_PASSWORD}
+      - MYSQL_DATABASE=snap-crescent
+      - MYSQL_USER=snapcrescent
+      - MYSQL_PASSWORD=${SNAPCRESCENT_DB_PASSWORD}
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/snapcrescent/mysql:/var/lib/mysql:rw
+    healthcheck:
+      test: ["CMD-SHELL", "mysqladmin ping -h 127.0.0.1 -u root -p$$MYSQL_ROOT_PASSWORD --silent"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+      start_period: 60s
 networks:
   proxy:
     driver: bridge

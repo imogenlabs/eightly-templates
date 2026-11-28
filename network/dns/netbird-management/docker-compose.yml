@@ -3,18 +3,22 @@ services:
   netbird-management:
     hostname: netbird-management
     container_name: netbird-management
-    image: netbirdio/management
+    image: netbirdio/netbird-server
     restart: unless-stopped
     environment:
       - PGID=${PGID:-1000}
       - PUID=${PUID:-1000}
       - TZ=${TZ:-UTC}
+      - NB_AUTH_SECRET=${NETBIRD_MANAGEMENT_AUTH_SECRET}
+      - NB_STORE_ENCRYPTION_KEY=${NETBIRD_MANAGEMENT_ENCRYPTION_KEY}
+      - NB_IDP_SESSION_COOKIE_ENCRYPTION_KEY=${NETBIRD_MANAGEMENT_SESSION_COOKIE_KEY}
     ports:
-      - 443:443/tcp
+      - 33073:80/tcp
+      - 3478:3478/udp
     networks:
       - proxy
     volumes:
-      - ${APPFOLDER}/netbird-management/etc/netbird/management.json:/etc/netbird/management.json:rw
+      - ${APPFOLDER}/netbird-management/etc/netbird/config.yaml:/etc/netbird/config.yaml:rw
       - ${APPFOLDER}/netbird-management/var/lib/netbird:/var/lib/netbird:rw
     labels:
       - "traefik.enable=true"
@@ -25,7 +29,7 @@ services:
       - "traefik.http.routers.netbird-management-rtr.tls.certresolver=cloudflare"
       - "traefik.http.routers.netbird-management-rtr.middlewares=chain-authelia@file"
       - "traefik.http.routers.netbird-management-rtr.service=netbird-management-svc"
-      - "traefik.http.services.netbird-management-svc.loadbalancer.server.port=443"
+      - "traefik.http.services.netbird-management-svc.loadbalancer.server.port=80"
 networks:
   proxy:
     driver: bridge

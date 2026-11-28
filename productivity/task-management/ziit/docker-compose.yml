@@ -1,26 +1,27 @@
-version: "3"
 services:
   ziit:
-    image: ghcr.io/0pandadev/ziit:v1.1.1
+    image: ghcr.io/0pandadev/ziit:latest
     container_name: ziit
+    hostname: ziit
     restart: unless-stopped
+    depends_on:
+      ziit-db:
+        condition: service_healthy
     ports:
       - 3000:3000
-      - 1000:1000
     environment:
-      - PUID=${PUID:-1000}
-      - PGID=${PGID:-1000}
-      - TZ=${TZ}
-    volumes:
-      - ${APPFOLDER}/ziit:/config
+      - TZ=${TZ:-UTC}
+      - ZIIT_DATABASE_URL=postgresql://postgres:${ZIIT_DB_PASSWORD}@ziit-db:5432/ziit
+      - ZIIT_PASETO_KEY=k4.local.${ZIIT_PASETO_SECRET_KEY}
+      - ZIIT_ADMIN_KEY=${ZIIT_ADMIN_KEY}
+      - ZIIT_BASE_URL=http://localhost:3000
+      - ZIIT_DISABLE_REGISTRATION=false
+      - ZIIT_TRUST_PROXY=0
     networks:
       - proxy
+    # No health check on purpose: the image is distroless, nothing can be run inside it.
     healthcheck:
-      test: ["CMD-SHELL", "wget --no-verbose --tries=1 --spider http://127.0.0.1:3000/ || exit 1"]
-      interval: 30s
-      timeout: 10s
-      retries: 3
-      start_period: 30s
+      disable: true
     labels:
       - "traefik.enable=true"
       - "traefik.docker.network=proxy"
@@ -31,6 +32,26 @@ services:
       - "traefik.http.routers.ziit-rtr.middlewares=chain-authelia@file"
       - "traefik.http.routers.ziit-rtr.service=ziit-svc"
       - "traefik.http.services.ziit-svc.loadbalancer.server.port=3000"
+  ziit-db:
+    # Ziit stores its data in TimescaleDB hypertables, so plain PostgreSQL will not do.
+    image: timescale/timescaledb:latest-pg17
+    container_name: ziit-db
+    hostname: ziit-db
+    restart: unless-stopped
+    environment:
+      - POSTGRES_USER=postgres
+      - POSTGRES_PASSWORD=${ZIIT_DB_PASSWORD}
+      - POSTGRES_DB=ziit
+    volumes:
+      - ${APPFOLDER}/ziit/db:/var/lib/postgresql/data
+    networks:
+      - proxy
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres -d ziit"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 10s
 networks:
   proxy:
     driver: bridge

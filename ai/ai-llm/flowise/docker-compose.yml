@@ -5,16 +5,30 @@ services:
     container_name: flowise
     image: flowiseai/flowise
     restart: unless-stopped
+    depends_on:
+      flowise-db:
+        condition: service_healthy
+    # The image runs as the unprivileged node user, which cannot write to the bind folder; root can.
+    user: "0:0"
     environment:
       - PGID=${PGID:-1000}
       - PUID=${PUID:-1000}
       - TZ=${TZ:-UTC}
-      - DATABASE_TYPE=sqlite
+      # Flowise's SQLite login-session store crashes on startup (this.db.exec is not a function), so the
+      # database is PostgreSQL, which is also what upstream recommends for production.
+      - DATABASE_TYPE=postgres
+      - DATABASE_HOST=flowise-db
+      - DATABASE_PORT=5432
+      - DATABASE_NAME=flowise
+      - DATABASE_USER=flowise
+      - DATABASE_PASSWORD=${FLOWISE_DB_PASSWORD}
       - DATABASE_SSL=false
       - STORAGE_TYPE=local
       - BLOB_STORAGE_PATH=/root/.flowise/storage
       - DISABLE_FLOWISE_TELEMETRY=true
-      - APIKEY_PATH=Flowise/packages/server
+      - SECRETKEY_PATH=/root/.flowise
+      - LOG_PATH=/root/.flowise/logs
+      - APIKEY_PATH=/root/.flowise
       - FLOWISE_FILE_SIZE_LIMIT=50mb
       - MODEL_LIST_CONFIG_JSON=https://raw.githubusercontent.com/FlowiseAI/Flowise/main/packages/components/models.json
     ports:
@@ -22,15 +36,13 @@ services:
     networks:
       - proxy
     volumes:
-      - ${APPFOLDER}/flowise/root/.flowise/storage:/root/.flowise/storage:rw
-      - ${APPFOLDER}/flowise/root/.flowise/secrets:/root/.flowise/secrets:rw
-      - ${APPFOLDER}/flowise/root/.flowise/keys:/root/.flowise/keys:rw
+      - ${APPFOLDER}/flowise/root/.flowise:/root/.flowise:rw
     healthcheck:
       test: ["CMD-SHELL", "wget --no-verbose --tries=1 --spider http://127.0.0.1:3000/ || exit 1"]
       interval: 30s
       timeout: 10s
       retries: 3
-      start_period: 30s
+      start_period: 90s
     labels:
       - "traefik.enable=true"
       - "traefik.docker.network=proxy"
@@ -41,6 +53,25 @@ services:
       - "traefik.http.routers.flowise-rtr.middlewares=chain-authelia@file"
       - "traefik.http.routers.flowise-rtr.service=flowise-svc"
       - "traefik.http.services.flowise-svc.loadbalancer.server.port=3000"
+  flowise-db:
+    hostname: flowise-db
+    container_name: flowise-db
+    image: postgres:17-alpine
+    restart: unless-stopped
+    environment:
+      - POSTGRES_USER=flowise
+      - POSTGRES_PASSWORD=${FLOWISE_DB_PASSWORD}
+      - POSTGRES_DB=flowise
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/flowise/db:/var/lib/postgresql/data:rw
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U flowise -d flowise"]
+      interval: 10s
+      timeout: 10s
+      retries: 5
+      start_period: 30s
 networks:
   proxy:
     driver: bridge

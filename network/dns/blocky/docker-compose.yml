@@ -8,17 +8,16 @@ services:
     environment:
       - PGID=${PGID:-1000}
       - PUID=${PUID:-1000}
-      - TZ=America/Toronto
-      - BLOCKY_CONFIG_FILE=/app/config/config.yml
+      - TZ=${TZ:-UTC}
+      - BLOCKY_CONFIG_FILE=/app/config.yml
     ports:
       - 53:53/tcp
       - 53:53/udp
+      - 4000:4000/tcp
     networks:
       - proxy
     volumes:
-      - /etc/localtime:/etc/localtime:ro
-      - ${APPFOLDER}/blocky/app/config:/app/config:rw
-      - ${APPFOLDER}/blocky/logs:/logs:rw
+      - ${APPFOLDER}/blocky/config.yml:/app/config.yml:ro
 networks:
   proxy:
     driver: bridge

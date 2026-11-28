@@ -1,0 +1,79 @@
+{
+  "logToFile": false,
+  "user": {
+    "id": null,
+    "name": "NOALBSbot",
+    "passwordHash": null
+  },
+  "switcher": {
+    "bitrateSwitcherEnabled": true,
+    "onlySwitchWhenStreaming": false,
+    "instantlySwitchOnRecover": true,
+    "autoSwitchNotification": true,
+    "retryAttempts": 5,
+    "triggers": {
+      "low": 450,
+      "rtt": 1500,
+      "offline": 400
+    },
+    "switchingScenes": {
+      "normal": "LIVE",
+      "low": "LOW",
+      "offline": "BRB"
+    },
+    "streamServers": [
+      {
+        "streamServer": {
+          "type": "SrtLiveServer",
+          "statsUrl": "http://127.0.0.1:8181/stats",
+          "publisher": "live/stream/belabox"
+        },
+        "name": "SRT Server",
+        "priority": 0,
+        "overrideScenes": null,
+        "dependsOn": null,
+        "enabled": true
+      }
+    ]
+  },
+  "software": {
+    "type": "Obs",
+    "host": "localhost",
+    "password": "",
+    "port": 4455,
+    "collections": {
+      "twitch": {
+        "profile": "twitch_profile",
+        "collection": "twitch_scenes"
+      }
+    }
+  },
+  "chat": {
+    "platform": "Twitch",
+    "username": "NOALBSbot",
+    "admins": [],
+    "ignoreUsers": [],
+    "language": "EN",
+    "prefix": "!",
+    "enablePublicCommands": true,
+    "enableModCommands": true,
+    "enableAutoStopStreamOnHostOrRaid": true,
+    "announceRaidOnAutoStop": true,
+    "commands": {}
+  },
+  "optionalScenes": {
+    "starting": "STARTING",
+    "ending": "ENDING",
+    "privacy": "PRIVACY",
+    "refresh": "REFRESH"
+  },
+  "optionalOptions": {
+    "twitchTranscodingCheck": false,
+    "twitchTranscodingRetries": 5,
+    "twitchTranscodingDelaySeconds": 15,
+    "offlineTimeout": null,
+    "recordWhileStreaming": false,
+    "switchToStartingSceneOnStreamStart": false,
+    "switchFromStartingSceneToLiveScene": false
+  }
+}

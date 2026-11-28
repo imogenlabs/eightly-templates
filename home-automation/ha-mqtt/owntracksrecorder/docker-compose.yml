@@ -9,7 +9,8 @@ services:
       - PGID=${PGID:-1000}
       - PUID=${PUID:-1000}
       - TZ=${TZ:-UTC}
-      - OTR_PORT=1883
+      # 0 turns MQTT off: locations arrive over HTTP at /pub. With no broker at localhost:1883 the recorder exits.
+      - OTR_PORT=0
     ports:
       - 8083:8083/tcp
     networks:

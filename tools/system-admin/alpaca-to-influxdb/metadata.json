@@ -1,7 +1,22 @@
 {
   "name": "alpaca-to-influxdb",
   "displayName": "Alpaca To Influxdb",
-  "description": "Ingests data from the Alpaca API into an Influxdb",
+  "description": "Ingests one-minute stock candles from the Alpaca market data API into an InfluxDB, which is installed beside it. A free Alpaca account and its API key are enough. Edit config.yaml in the app folder to change the tickers or the account type.",
   "author": "nixoninnes",
-  "publisher": "nixoninnes"
+  "publisher": "nixoninnes",
+  "requiredEnv": [
+    "ALPACA_ACCOUNT_KEY_ID",
+    "ALPACA_ACCOUNT_SECRET_VALUE",
+    "ALPACA_TO_INFLUXDB_INFLUX_TOKEN",
+    "ALPACA_TO_INFLUXDB_INFLUX_PASSWORD"
+  ],
+  "configFiles": [
+    {
+      "path": "/config/config.yaml",
+      "seed": "seed/config.yaml",
+      "reason": "the app reads its InfluxDB address, organisation, bucket and tickers from /config/config.yaml; the sample it would copy points at the author's own server.",
+      "docs": "https://hub.docker.com/r/nixoninnes/alpaca-to-influxdb"
+    }
+  ],
+  "projectUrl": "https://hub.docker.com/r/nixoninnes/alpaca-to-influxdb"
 }

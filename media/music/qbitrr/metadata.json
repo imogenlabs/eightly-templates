@@ -1,21 +1,17 @@
 {
   "name": "qbitrr",
   "displayName": "Qbitrr",
-  "description": "A simple script to monitor qBit and communicate with Radarr and Sonarr",
-  "projectUrl": "https://github.com/Feramance/Qbitrr",
+  "description": "Links qBittorrent to Radarr, Sonarr and Lidarr: watches torrent health, triggers imports and automates upgrades. Open the WebUI on port 6969 (/ui) and enter your qBittorrent and Arr details.",
+  "projectUrl": "https://github.com/Feramance/qBitrr",
   "supportUrl": "https://hub.docker.com/r/feramance/qbitrr/",
   "author": "selfhosters-discord",
+  "publisher": "feramance",
   "configFiles": [
     {
-      "path": "/radarr.db",
-      "reason": "qbitrr reads Radarr's own SQLite database directly to decide which downloads to cull, so this has to be the operator's live radarr.db from their Radarr install and cannot be created for them.",
-      "docs": "https://github.com/Feramance/Qbitrr#readme"
-    },
-    {
-      "path": "/sonarr.db",
-      "reason": "qbitrr reads Sonarr's own SQLite database directly to decide which downloads to cull, so this has to be the operator's live sonarr.db from their Sonarr install and cannot be created for them.",
-      "docs": "https://github.com/Feramance/Qbitrr#readme"
+      "path": "/config/config.toml",
+      "seed": "seed/config.toml",
+      "reason": "qBitrr writes a default config.toml and exits on first start when none exists, so it never serves the WebUI.",
+      "docs": "https://github.com/Feramance/qBitrr/blob/master/config.example.toml"
     }
-  ],
-  "publisher": "feramance"
+  ]
 }

@@ -1,12 +1,137 @@
-version: "3"
 services:
   journiv:
-    image: swalabtech/journiv-app:${APP_VERSION:-latest}
+    hostname: journiv
     container_name: journiv
+    image: swalabtech/journiv-app:${APP_VERSION:-latest}
+    restart: unless-stopped
+    depends_on:
+      journiv-db:
+        condition: service_healthy
+      journiv-valkey:
+        condition: service_healthy
+    environment:
+      - TZ=${TZ:-UTC}
+      - SERVICE_ROLE=app
+      - ENVIRONMENT=production
+      - SECRET_KEY=${JOURNIV_SECRET_KEY}
+      - DOMAIN_NAME=journiv.${DOMAIN:-localhost}
+      # the page is opened on a plain address and port on the home network, not through https
+      - ALLOW_INSECURE_COOKIE_AUTH_OVER_HTTP=true
+      - DB_DRIVER=postgres
+      - POSTGRES_HOST=journiv-db
+      - POSTGRES_USER=journiv
+      - POSTGRES_PASSWORD=${JOURNIV_DB_PASSWORD}
+      - POSTGRES_DB=journiv
+      - REDIS_URL=redis://journiv-valkey:6379/0
+      - CELERY_BROKER_URL=redis://journiv-valkey:6379/0
+      - CELERY_RESULT_BACKEND=redis://journiv-valkey:6379/0
+      - RATE_LIMIT_STORAGE_URI=redis://journiv-valkey:6379/1
+    ports:
+      - 8000:8000/tcp
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/journiv/data:/data
+    healthcheck:
+      test: ["CMD-SHELL", "curl -fsS http://127.0.0.1:8000/api/v1/health || exit 1"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 60s
+  journiv-worker:
+    hostname: journiv-worker
+    container_name: journiv-worker
+    image: swalabtech/journiv-app:${APP_VERSION:-latest}
+    restart: unless-stopped
+    depends_on:
+      journiv-db:
+        condition: service_healthy
+      journiv-valkey:
+        condition: service_healthy
+    environment:
+      - TZ=${TZ:-UTC}
+      - SERVICE_ROLE=celery-worker
+      - ENVIRONMENT=production
+      - DOMAIN_NAME=journiv.${DOMAIN:-localhost}
+      - ALLOW_INSECURE_COOKIE_AUTH_OVER_HTTP=true
+      - SECRET_KEY=${JOURNIV_SECRET_KEY}
+      - DB_DRIVER=postgres
+      - POSTGRES_HOST=journiv-db
+      - POSTGRES_USER=journiv
+      - POSTGRES_PASSWORD=${JOURNIV_DB_PASSWORD}
+      - POSTGRES_DB=journiv
+      - REDIS_URL=redis://journiv-valkey:6379/0
+      - CELERY_BROKER_URL=redis://journiv-valkey:6379/0
+      - CELERY_RESULT_BACKEND=redis://journiv-valkey:6379/0
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/journiv/data:/data
+  journiv-beat:
+    hostname: journiv-beat
+    container_name: journiv-beat
+    image: swalabtech/journiv-app:${APP_VERSION:-latest}
+    restart: unless-stopped
+    depends_on:
+      journiv-db:
+        condition: service_healthy
+      journiv-valkey:
+        condition: service_healthy
+    environment:
+      - TZ=${TZ:-UTC}
+      - SERVICE_ROLE=celery-beat
+      - ENVIRONMENT=production
+      - DOMAIN_NAME=journiv.${DOMAIN:-localhost}
+      - ALLOW_INSECURE_COOKIE_AUTH_OVER_HTTP=true
+      - SECRET_KEY=${JOURNIV_SECRET_KEY}
+      - DB_DRIVER=postgres
+      - POSTGRES_HOST=journiv-db
+      - POSTGRES_USER=journiv
+      - POSTGRES_PASSWORD=${JOURNIV_DB_PASSWORD}
+      - POSTGRES_DB=journiv
+      - REDIS_URL=redis://journiv-valkey:6379/0
+      - CELERY_BROKER_URL=redis://journiv-valkey:6379/0
+      - CELERY_RESULT_BACKEND=redis://journiv-valkey:6379/0
+      - REDBEAT_REDIS_URL=redis://journiv-valkey:6379/2
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/journiv/data:/data
+  journiv-db:
+    hostname: journiv-db
+    container_name: journiv-db
+    image: postgres:18-alpine
     restart: unless-stopped
     environment:
-      - PUID=${PUID:-1000}
-      - PGID=${PGID:-1000}
-      - TZ=${TZ}
+      - POSTGRES_USER=journiv
+      - POSTGRES_PASSWORD=${JOURNIV_DB_PASSWORD}
+      - POSTGRES_DB=journiv
+    networks:
+      - proxy
     volumes:
-      - ${APPFOLDER}/journiv:/config
+      - ${APPFOLDER}/journiv/db:/var/lib/postgresql
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U journiv -d journiv"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 10s
+  journiv-valkey:
+    hostname: journiv-valkey
+    container_name: journiv-valkey
+    image: valkey/valkey:9.0-alpine
+    restart: unless-stopped
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/journiv/valkey:/data
+    healthcheck:
+      test: ["CMD", "valkey-cli", "ping"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 10s
+networks:
+  proxy:
+    driver: bridge
+    external: true

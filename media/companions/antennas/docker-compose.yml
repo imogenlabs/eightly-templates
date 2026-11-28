@@ -9,12 +9,14 @@ services:
       - PGID=${PGID:-1000}
       - PUID=${PUID:-1000}
       - TZ=${TZ:-UTC}
+      # Settings come from the environment; an empty config folder would hide the config.yml the image ships.
+      - TVHEADEND_URL=${ANTENNAS_TVHEADEND_URL}
+      - ANTENNAS_URL=${ANTENNAS_URL}
+      - TUNER_COUNT=${ANTENNAS_TUNER_COUNT:-2}
     ports:
       - 5004:5004/tcp
     networks:
       - proxy
-    volumes:
-      - ${APPFOLDER}/antennas/antennas/config:/antennas/config:rw
     healthcheck:
       test: ["CMD-SHELL", "wget --no-verbose --tries=1 --spider http://127.0.0.1:5004/ || exit 1"]
       interval: 30s

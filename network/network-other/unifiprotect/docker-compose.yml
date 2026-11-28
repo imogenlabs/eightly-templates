@@ -5,11 +5,28 @@ services:
     container_name: unifiprotect
     image: markdegroot/unifi-protect-x86
     restart: unless-stopped
+    # An empty host folder is owned by root, and the image's initdb (run as postgres) cannot take it over.
+    # Hand it to postgres first, then run the image's own entrypoint and start script unchanged.
+    entrypoint: ["/bin/bash", "-c", "chown postgres:postgres /var/lib/postgresql/10/main && exec /docker-entrypoint.sh /protect.sh"]
     environment:
       - PGID=${PGID:-1000}
       - PUID=${PUID:-1000}
       - TZ=${TZ:-UTC}
-    network_mode: host
+    ports:
+      - 7080:7080/tcp
+      - 7443:7443/tcp
+      - 7444:7444/tcp
+      - 7447:7447/tcp
+      - 7550:7550/tcp
+      - 7442:7442/tcp
+    networks:
+      - proxy
+    tmpfs:
+      - /srv/unifi-protect/temp
     volumes:
       - ${APPFOLDER}/unifiprotect/data:/srv/unifi-protect:rw
       - ${APPFOLDER}/unifiprotect/database:/var/lib/postgresql/10/main:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

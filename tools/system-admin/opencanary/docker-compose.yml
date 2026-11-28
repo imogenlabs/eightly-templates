@@ -10,5 +10,11 @@ services:
       - PUID=${PUID:-1000}
       - TZ=${TZ:-UTC}
     network_mode: host
+    # host network: these are the decoy ports from the seeded opencanary.conf
+    ports:
+      - "8880:8880"
+      - "2121:2121"
+      - "2222:2222"
+      - "2323:2323"
     volumes:
-      - ${APPFOLDER}/opencanary:/etc/opencanaryd/:rw
+      - ${APPFOLDER}/opencanary/etc/opencanaryd/opencanary.conf:/etc/opencanaryd/opencanary.conf:rw

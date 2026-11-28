@@ -3,19 +3,32 @@ services:
   bracket:
     image: ghcr.io/evroon/bracket
     container_name: bracket
+    hostname: bracket
     restart: unless-stopped
+    depends_on:
+      bracket-db:
+        condition: service_healthy
     ports:
       - 8400:8400
     environment:
-      - PUID=${PUID:-1000}
-      - PGID=${PGID:-1000}
-      - TZ=${TZ}
-    volumes:
-      - ${APPFOLDER}/bracket:/config
+      - TZ=${TZ:-UTC}
+      - ENVIRONMENT=PRODUCTION
+      - JWT_SECRET=${BRACKET_JWT_SECRET}
+      - PG_DSN=postgresql://bracket:${BRACKET_DB_PASSWORD}@bracket-db:5432/bracket
+      # Without an admin account the image never creates its tables and the first migration fails.
+      - ADMIN_EMAIL=${BRACKET_ADMIN_EMAIL}
+      - ADMIN_PASSWORD=${BRACKET_ADMIN_PASSWORD}
+      - ALLOW_USER_REGISTRATION=false
+      - SERVE_FRONTEND=true
+      - API_PREFIX=/api
+      - BASE_URL=http://localhost:8400
+    # Uploaded team logos live in /app/static inside the container. The image
+    # runs as its own non-root user, so a host folder there would not be
+    # writable; it is left unmounted rather than switched to a named volume.
     networks:
       - proxy
     healthcheck:
-      test: ["CMD-SHELL", "wget --no-verbose --tries=1 --spider http://127.0.0.1:8400/ || exit 1"]
+      test: ["CMD-SHELL", "wget --no-verbose --tries=1 -O /dev/null http://127.0.0.1:8400/ping || exit 1"]
       interval: 30s
       timeout: 10s
       retries: 3
@@ -30,6 +43,25 @@ services:
       - "traefik.http.routers.bracket-rtr.middlewares=chain-authelia@file"
       - "traefik.http.routers.bracket-rtr.service=bracket-svc"
       - "traefik.http.services.bracket-svc.loadbalancer.server.port=8400"
+  bracket-db:
+    image: postgres:18-alpine
+    container_name: bracket-db
+    hostname: bracket-db
+    restart: unless-stopped
+    environment:
+      - POSTGRES_USER=bracket
+      - POSTGRES_PASSWORD=${BRACKET_DB_PASSWORD}
+      - POSTGRES_DB=bracket
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/bracket/db:/var/lib/postgresql
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U bracket -d bracket"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 30s
 networks:
   proxy:
     driver: bridge

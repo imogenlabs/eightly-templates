@@ -9,6 +9,16 @@ services:
       - PGID=${PGID:-1000}
       - PUID=${PUID:-1000}
       - TZ=${TZ:-UTC}
+      - VPN_SERVICE_PROVIDER=${VPN_SERVICE_PROVIDER:-private internet access}
+      - VPN_TYPE=${VPN_TYPE:-openvpn}
+      - OPENVPN_USER=${VPN_PROVIDER_USERNAME}
+      - OPENVPN_PASSWORD=${VPN_PROVIDER_PASSWORD}
+      - HTTPPROXY=on
+      - SHADOWSOCKS=on
+    cap_add:
+      - NET_ADMIN
+    devices:
+      - /dev/net/tun:/dev/net/tun
     ports:
       - 8888:8888/tcp
       - 8388:8388/tcp
@@ -18,7 +28,7 @@ services:
     volumes:
       - ${APPFOLDER}/gluetun/data:/gluetun:rw
     healthcheck:
-      test: ["CMD-SHELL", "wget --no-verbose --tries=1 --spider http://127.0.0.1:8888/ || exit 1"]
+      test: ["CMD", "/gluetun-entrypoint", "healthcheck"]
       interval: 30s
       timeout: 10s
       retries: 3

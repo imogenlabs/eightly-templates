@@ -9,15 +9,16 @@ services:
       - PGID=${PGID:-1000}
       - PUID=${PUID:-1000}
       - TZ=${TZ:-UTC}
+      - BASE_URL=:80
     ports:
       - 80:80/tcp
     networks:
       - proxy
     volumes:
-      - ${APPFOLDER}/chibisafe-caddy/etc/caddy/Caddyfile:/etc/caddy/Caddyfile:ro
-      - ${APPFOLDER}/chibisafe-caddy/app/uploads:/app/uploads:ro
+      - ${APPFOLDER}/chibisafe-caddy/Caddyfile:/etc/caddy/Caddyfile:ro
+      - ${APPFOLDER}/chibisafe-server/app/uploads:/app/uploads:ro
     healthcheck:
-      test: ["CMD-SHELL", "curl -f http://127.0.0.1:80/config/ || exit 1"]
+      test: ["CMD-SHELL", "wget -qO- http://127.0.0.1:80/health | grep -q ok"]
       interval: 30s
       timeout: 10s
       retries: 3

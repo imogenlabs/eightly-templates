@@ -3,10 +3,45 @@ services:
   cannery:
     image: shibaobun/cannery:latest
     container_name: cannery
+    hostname: cannery
+    restart: unless-stopped
+    depends_on:
+      cannery-db:
+        condition: service_healthy
+    ports:
+      - 4000:4000
+    environment:
+      - TZ=${TZ:-UTC}
+      - HOST=cannery.${DOMAIN:-localhost}
+      - DATABASE_URL=ecto://postgres:${CANNERY_DB_PASSWORD}@cannery-db/cannery
+      # Phoenix wants a signing key of at least 64 characters: two 32-character secrets joined.
+      - SECRET_KEY_BASE=${CANNERY_SECRET_KEY}${CANNERY_SESSION_SECRET}
+      - CLOAK_KEY=${CANNERY_CLOAK_KEY}
+      - REGISTRATION=invite
+    volumes:
+      - ${APPFOLDER}/cannery/uploads:/var/cannery/uploads
+    networks:
+      - proxy
+  cannery-db:
+    image: postgres:17-alpine
+    container_name: cannery-db
+    hostname: cannery-db
     restart: unless-stopped
     environment:
-      - PUID=${PUID:-1000}
-      - PGID=${PGID:-1000}
-      - TZ=${TZ}
+      - POSTGRES_USER=postgres
+      - POSTGRES_PASSWORD=${CANNERY_DB_PASSWORD}
+      - POSTGRES_DB=cannery
     volumes:
-      - ${APPFOLDER}/cannery:/config
+      - ${APPFOLDER}/cannery/db:/var/lib/postgresql/data
+    networks:
+      - proxy
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres -d cannery"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 20s
+networks:
+  proxy:
+    driver: bridge
+    external: true

@@ -5,12 +5,15 @@ services:
     container_name: homechart
     image: ghcr.io/candiddev/homechart:latest
     restart: unless-stopped
+    depends_on:
+      homechart-db:
+        condition: service_healthy
     environment:
       - PGID=${PGID:-1000}
       - PUID=${PUID:-1000}
       - TZ=${TZ:-UTC}
       - homechart_app_signupDisabled=false
-      - homechart_database_uri=postgresql://homechart:homechart@postgresql/homechart
+      - homechart_database_uri=postgresql://homechart:${HOMECHART_DB_PASSWORD}@homechart-db:5432/homechart
     ports:
       - 3000:3000/tcp
     networks:
@@ -28,6 +31,25 @@ services:
       - "traefik.http.routers.homechart-rtr.middlewares=chain-authelia@file"
       - "traefik.http.routers.homechart-rtr.service=homechart-svc"
       - "traefik.http.services.homechart-svc.loadbalancer.server.port=3000"
+  homechart-db:
+    hostname: homechart-db
+    container_name: homechart-db
+    image: postgres:16-alpine
+    restart: unless-stopped
+    environment:
+      - POSTGRES_USER=homechart
+      - POSTGRES_PASSWORD=${HOMECHART_DB_PASSWORD}
+      - POSTGRES_DB=homechart
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/homechart/db:/var/lib/postgresql/data:rw
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U homechart -d homechart"]
+      interval: 10s
+      timeout: 10s
+      retries: 5
+      start_period: 30s
 networks:
   proxy:
     driver: bridge

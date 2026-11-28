@@ -5,17 +5,37 @@ services:
     container_name: akaunting
     image: akaunting/akaunting
     restart: unless-stopped
+    # The image installs the app on start when AKAUNTING_SETUP is true. Install only once:
+    # a second install against the finished database fails and the container would loop.
+    # /var/www/html is the app itself, so only storage and modules are host folders; the .env the install writes
+    # is kept inside storage and put back on a recreated container, so a restart never installs twice.
+    entrypoint: ["/bin/bash", "-c", "S=/var/www/html/storage/app/env.saved; [ -f $$S ] && cp $$S /var/www/html/.env; [ -f /var/www/html/.env ] && unset AKAUNTING_SETUP; (while true; do sleep 20; [ -f /var/www/html/.env ] && ! cmp -s /var/www/html/.env $$S && mkdir -p /var/www/html/storage/app && cp /var/www/html/.env $$S; done) & exec /usr/local/bin/akaunting.sh --start"]
+    depends_on:
+      akaunting-db:
+        condition: service_healthy
     environment:
       - PGID=${PGID:-1000}
       - PUID=${PUID:-1000}
       - TZ=${TZ:-UTC}
       - AKAUNTING_SETUP=true
+      - DB_HOST=akaunting-db
+      - DB_PORT=3306
+      - DB_NAME=akaunting
+      - DB_USERNAME=admin
+      - DB_PASSWORD=${AKAUNTING_DB_PASSWORD}
+      - DB_PREFIX=asd_
       - COMPANY_NAME=personal
-      - LOCALE=US_EN
+      - COMPANY_EMAIL=${AKAUNTING_ADMIN_EMAIL}
+      - ADMIN_EMAIL=${AKAUNTING_ADMIN_EMAIL}
+      - ADMIN_PASSWORD=${AKAUNTING_ADMIN_PASSWORD}
+      - LOCALE=en-US
     ports:
       - 80:80/tcp
     networks:
       - proxy
+    volumes:
+      - ${APPFOLDER}/akaunting/storage:/var/www/html/storage:rw
+      - ${APPFOLDER}/akaunting/modules:/var/www/html/modules:rw
     healthcheck:
       test: ["CMD-SHELL", "curl -fsS -o /dev/null 'http://127.0.0.1:80/' || exit 1"]
       interval: 30s
@@ -32,6 +52,26 @@ services:
       - "traefik.http.routers.akaunting-rtr.middlewares=chain-authelia@file"
       - "traefik.http.routers.akaunting-rtr.service=akaunting-svc"
       - "traefik.http.services.akaunting-svc.loadbalancer.server.port=80"
+  akaunting-db:
+    hostname: akaunting-db
+    container_name: akaunting-db
+    image: mariadb:11
+    restart: unless-stopped
+    environment:
+      - MYSQL_DATABASE=akaunting
+      - MYSQL_USER=admin
+      - MYSQL_PASSWORD=${AKAUNTING_DB_PASSWORD}
+      - MYSQL_ROOT_PASSWORD=${AKAUNTING_DB_PASSWORD}
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/akaunting/db:/var/lib/mysql:rw
+    healthcheck:
+      test: ["CMD-SHELL", "mariadb-admin ping -h 127.0.0.1 -u root -p$$MYSQL_ROOT_PASSWORD --silent"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 30s
 networks:
   proxy:
     driver: bridge

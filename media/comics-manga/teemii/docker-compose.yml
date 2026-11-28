@@ -1,6 +1,7 @@
-version: "3"
+---
 services:
   teemii:
+    hostname: teemii
     image: dokkaner/teemii-frontend:latest
     container_name: teemii
     restart: unless-stopped
@@ -9,9 +10,11 @@ services:
     environment:
       - PUID=${PUID:-1000}
       - PGID=${PGID:-1000}
-      - TZ=${TZ}
-    volumes:
-      - ${APPFOLDER}/teemii:/config
+      - TZ=${TZ:-UTC}
+      - VITE_APP_TITLE=Teemii
+      - VITE_APP_PORT=80
+    depends_on:
+      - teemii-backend
     networks:
       - proxy
     healthcheck:
@@ -30,6 +33,20 @@ services:
       - "traefik.http.routers.teemii-rtr.middlewares=chain-authelia@file"
       - "traefik.http.routers.teemii-rtr.service=teemii-svc"
       - "traefik.http.services.teemii-svc.loadbalancer.server.port=80"
+  # The frontend's nginx forwards /api and /socket.io to a host named teemii-backend.
+  teemii-backend:
+    hostname: teemii-backend
+    container_name: teemii-backend
+    image: dokkaner/teemii-backend:latest
+    restart: unless-stopped
+    environment:
+      - TZ=${TZ:-UTC}
+      - EXPRESS_PORT=3000
+      - SOCKET_IO_PORT=1555
+    volumes:
+      - ${APPFOLDER}/teemii/data:/data:rw
+    networks:
+      - proxy
 networks:
   proxy:
     driver: bridge

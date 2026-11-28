@@ -6,15 +6,16 @@ services:
     image: sportarr/sportarr:latest
     restart: unless-stopped
     environment:
-      - PGID=users
-      - PUID=nobody
+      - PGID=${PGID:-1000}
+      - PUID=${PUID:-1000}
+      - UMASK=022
       - TZ=${TZ:-UTC}
     ports:
       - 1867:1867/tcp
     networks:
       - proxy
     volumes:
-      - ${APPFOLDER}/sportarr/sports:/sports:rw
+      - unionfs_data:/data
       - ${APPFOLDER}/sportarr/config:/config:rw
     healthcheck:
       test: ["CMD-SHELL", "curl -fsS -o /dev/null 'http://127.0.0.1:1867/' || exit 1"]
@@ -36,3 +37,10 @@ networks:
   proxy:
     driver: bridge
     external: true
+volumes:
+  unionfs_data:
+    driver: local
+    driver_opts:
+      type: none
+      o: bind
+      device: ${POOL_ROOT:-/mnt}/data

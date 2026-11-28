@@ -3,10 +3,23 @@ services:
   feedbase:
     image: chroxify/feedbase:latest
     container_name: feedbase
+    hostname: feedbase
     restart: unless-stopped
     environment:
       - PUID=${PUID:-1000}
       - PGID=${PGID:-1000}
       - TZ=${TZ}
+      - NEXT_PUBLIC_SUPABASE_URL=${FEEDBASE_SUPABASE_URL}
+      - NEXT_PUBLIC_SUPABASE_ANON_KEY=${FEEDBASE_SUPABASE_ANON_KEY}
+      - SUPABASE_SERVICE_ROLE_KEY=${FEEDBASE_SUPABASE_SERVICE_ROLE_KEY}
+      - NEXT_PUBLIC_ROOT_DOMAIN=${DOMAIN:-localhost}
+    ports:
+      - 3000:3000/tcp
+    networks:
+      - proxy
     volumes:
       - ${APPFOLDER}/feedbase:/config
+networks:
+  proxy:
+    driver: bridge
+    external: true

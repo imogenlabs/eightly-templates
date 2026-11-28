@@ -5,19 +5,30 @@ services:
     container_name: skyfactoryone
     image: goobaroo/skyfactoryone:latest
     restart: unless-stopped
+    # The image's own user (uid 99) cannot write the app folder the host creates, so install and start run as root.
+    user: "0:0"
+    # The image's launch.sh is replaced by a seeded copy (see metadata configFiles): its download host answers 403.
+    command: ["bash", "/launch.sh"]
     environment:
       - PGID=${PGID:-1000}
       - PUID=${PUID:-1000}
       - TZ=${TZ:-UTC}
       - EULA=${EULA}
-      - JVM_OPTS=-Xms2048m -Xmx2048m
+      - JVM_OPTS=-Xms1024m -Xmx1280m
       - LEVEL=world
     ports:
       - 25565:25565/tcp
     networks:
       - proxy
     volumes:
-      - ${APPFOLDER}/skyfactoryone/:/data:rw
+      - ${APPFOLDER}/skyfactoryone/data:/data:rw
+      - ${APPFOLDER}/skyfactoryone/launch.sh:/launch.sh:ro
+    healthcheck:
+      test: ["CMD-SHELL", "bash -c '</dev/tcp/127.0.0.1/25565'"]
+      interval: 60s
+      timeout: 10s
+      retries: 5
+      start_period: 30m
 networks:
   proxy:
     driver: bridge

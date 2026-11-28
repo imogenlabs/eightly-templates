@@ -3,13 +3,13 @@ services:
   daps-ui:
     hostname: daps-ui
     container_name: daps-ui
-    image: monster117/daps-ui:develop
+    image: ghcr.io/zarskie/postarr:develop
     restart: unless-stopped
     environment:
       - PGID=${PGID:-1000}
       - PUID=${PUID:-1000}
       - TZ=${TZ:-UTC}
-      - APP_MODE=web
+      - MAIN_LOG_LEVEL=INFO
     ports:
       - 8000:8000/tcp
     networks:

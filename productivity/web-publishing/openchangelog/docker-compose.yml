@@ -1,17 +1,19 @@
-version: "3"
+---
 services:
   openchangelog:
-    image: ghcr.io/jonashiltl/openchangelog:0.7.1
+    image: ghcr.io/jonashiltl/openchangelog:latest
+    hostname: openchangelog
     container_name: openchangelog
     restart: unless-stopped
     ports:
       - 6001:6001
+    command: ["-config", "/config/openchangelog.yml"]
     environment:
-      - PUID=${PUID:-1000}
-      - PGID=${PGID:-1000}
-      - TZ=${TZ}
+      - TZ=${TZ:-UTC}
     volumes:
-      - ${APPFOLDER}/openchangelog:/config
+      - ${APPFOLDER}/openchangelog/config/openchangelog.yml:/config/openchangelog.yml:ro
+      - ${APPFOLDER}/openchangelog/release-notes:/release-notes:ro
+      - ${APPFOLDER}/openchangelog/data:/data:rw
     networks:
       - proxy
     healthcheck:

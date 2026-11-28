@@ -1,42 +1,40 @@
-# oobabooga text generation web UI for running LLMs locally with GPU
-# GPU Required | HomelabARR AI Category
-
+---
+# CPU build: runs on any machine. For an Nvidia card, use the default-nvidia tag and add a gpu device reservation.
 services:
   text-generation-webui:
-    hostname: "text-generation-webui"
-    container_name: "text-generation-webui"
+    hostname: text-generation-webui
+    container_name: text-generation-webui
+    image: atinoda/text-generation-webui:default-cpu
+    restart: unless-stopped
+    init: true
     environment:
-      - "TZ=${TZ}"
-      - "NVIDIA_VISIBLE_DEVICES=all"
-      - "EXTRA_LAUNCH_ARGS=--listen --api"
-    image: "atinoda/text-generation-webui:default-nvidia"
-    restart: "${RESTARTAPP}"
-    networks:
-      - ${DOCKERNETWORK}
-    security_opt:
-      - "${SECURITYOPS}:${SECURITYOPSSET}"
+      - TZ=${TZ:-UTC}
+      - EXTRA_LAUNCH_ARGS=--listen --api
     ports:
-      - "7860:7860"
+      - 7860:7860/tcp
+      - 5000:5000/tcp
+    networks:
+      - proxy
     volumes:
-      - "${APPFOLDER}/text-gen-webui/characters:/app/characters:rw"
-      - "${APPFOLDER}/text-gen-webui/loras:/app/loras:rw"
-      - "${APPFOLDER}/text-gen-webui/models:/app/models:rw"
-      - "${APPFOLDER}/text-gen-webui/presets:/app/presets:rw"
-      - "${APPFOLDER}/text-gen-webui/prompts:/app/prompts:rw"
-      - "${APPFOLDER}/text-gen-webui/extensions:/app/extensions:rw"
-    deploy:
-      resources:
-        reservations:
-          devices:
-            - driver: nvidia
-              count: all
-              capabilities: [gpu]
+      - ${APPFOLDER}/text-generation-webui/cache:/root/.cache:rw
+      - ${APPFOLDER}/text-generation-webui/characters:/app/user_data/characters:rw
+      - ${APPFOLDER}/text-generation-webui/grammars:/app/user_data/grammars:rw
+      - ${APPFOLDER}/text-generation-webui/image_models:/app/user_data/image_models:rw
+      - ${APPFOLDER}/text-generation-webui/instruction-templates:/app/user_data/instruction-templates:rw
+      - ${APPFOLDER}/text-generation-webui/loras:/app/user_data/loras:rw
+      - ${APPFOLDER}/text-generation-webui/logs:/app/user_data/logs:rw
+      - ${APPFOLDER}/text-generation-webui/mmproj:/app/user_data/mmproj:rw
+      - ${APPFOLDER}/text-generation-webui/models:/app/user_data/models:rw
+      - ${APPFOLDER}/text-generation-webui/presets:/app/user_data/presets:rw
+      - ${APPFOLDER}/text-generation-webui/tools:/app/user_data/tools:rw
+      - ${APPFOLDER}/text-generation-webui/training:/app/user_data/training:rw
+      - ${APPFOLDER}/text-generation-webui/users:/app/user_data/users:rw
     healthcheck:
-      test: ["CMD-SHELL", "wget --no-verbose --tries=1 --spider http://127.0.0.1:7860/ || exit 1"]
+      test: ["CMD-SHELL", "python3 -c \"import urllib.request; urllib.request.urlopen('http://127.0.0.1:7860/', timeout=5)\" || exit 1"]
       interval: 30s
       timeout: 10s
       retries: 3
-      start_period: 30s
+      start_period: 120s
     labels:
       - "traefik.enable=true"
       - "traefik.docker.network=proxy"

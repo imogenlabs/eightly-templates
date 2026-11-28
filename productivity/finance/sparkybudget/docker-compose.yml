@@ -1,4 +1,4 @@
-version: "3"
+---
 services:
   sparkybudget:
     image: codewithcj/sparkybudget:latest
@@ -7,11 +7,17 @@ services:
     ports:
       - 5050:5000
     environment:
-      - PUID=${PUID:-1000}
-      - PGID=${PGID:-1000}
-      - TZ=${TZ}
+      - TZ=${TZ:-UTC}
+      - USE_INTERNAL_HTTPS=0
+      - USE_SECURE_SESSION_COOKIE=0
+      - SPARKY_USER=Sparky
+      - SPARKY_PASS=${SPARKYBUDGET_ADMIN_PASSWORD}
+      - FLASK_SECRET_KEY=${SPARKYBUDGET_SECRET_KEY}
+      - LOG_LEVEL=INFO
     volumes:
-      - ${APPFOLDER}/sparkybudget:/config
+      # /private holds the database and the SimpleFIN access file; the seeded database is already at the
+      # newest schema because upstream's own upgrade step fails on every start ("cannot commit - no transaction is active")
+      - ${APPFOLDER}/sparkybudget:/private
     networks:
       - proxy
     healthcheck:

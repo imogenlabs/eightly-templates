@@ -5,15 +5,25 @@ services:
     container_name: reitti
     image: dedicatedcode/reitti:latest
     restart: unless-stopped
+    depends_on:
+      reitti-db:
+        condition: service_healthy
+      reitti-redis:
+        condition: service_healthy
     environment:
       - PGID=${PGID:-1000}
       - PUID=${PUID:-1000}
       - TZ=${TZ:-UTC}
-      - PHOTON_BASE_URL=http://IP_ADDRESS:2322/
-      - POSTGIS_HOST=IP_ADDRESS
-      - POSTGIS_DB=reitti
+      # Empty turns the optional tile cache container off, as upstream's minimal compose does.
+      - TILES_CACHE=
+      - POSTGIS_HOST=reitti-db
+      - POSTGIS_PORT=5432
+      - POSTGIS_DB=reittidb
       - POSTGIS_USER=reitti
-      - POSTGIS_PASSWORD=reitti
+      - POSTGIS_PASSWORD=${REITTI_DB_PASSWORD}
+      - REDIS_HOST=reitti-redis
+      - REDIS_PORT=6379
+      - REDIS_PASSWORD=${REITTI_REDIS_PASSWORD}
     ports:
       - 8080:8080/tcp
     networks:
@@ -21,7 +31,7 @@ services:
     volumes:
       - ${APPFOLDER}/reitti/data:/data/:rw
     healthcheck:
-      test: ["CMD-SHELL", "wget --no-verbose --tries=1 --spider http://127.0.0.1:8080/ || exit 1"]
+      test: ["CMD-SHELL", "curl -fs http://127.0.0.1:8080/actuator/health || exit 1"]
       interval: 30s
       timeout: 10s
       retries: 3
@@ -36,6 +46,42 @@ services:
       - "traefik.http.routers.reitti-rtr.middlewares=chain-authelia@file"
       - "traefik.http.routers.reitti-rtr.service=reitti-svc"
       - "traefik.http.services.reitti-svc.loadbalancer.server.port=8080"
+  reitti-db:
+    hostname: reitti-db
+    container_name: reitti-db
+    image: postgis/postgis:17-3.5-alpine
+    restart: unless-stopped
+    environment:
+      - POSTGRES_USER=reitti
+      - POSTGRES_PASSWORD=${REITTI_DB_PASSWORD}
+      - POSTGRES_DB=reittidb
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/reitti/db:/var/lib/postgresql/data:rw
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U reitti -d reittidb"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 30s
+  reitti-redis:
+    hostname: reitti-redis
+    container_name: reitti-redis
+    image: redis:7-alpine
+    restart: unless-stopped
+    command: ["redis-server", "--requirepass", "${REITTI_REDIS_PASSWORD}"]
+    environment:
+      - REDIS_PASSWORD=${REITTI_REDIS_PASSWORD}
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/reitti/redis:/data:rw
+    healthcheck:
+      test: ["CMD-SHELL", "redis-cli -a $$REDIS_PASSWORD ping | grep -q PONG"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
 networks:
   proxy:
     driver: bridge

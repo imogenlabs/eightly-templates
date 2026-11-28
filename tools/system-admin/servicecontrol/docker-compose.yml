@@ -5,21 +5,26 @@ services:
     container_name: servicecontrol
     image: particular/servicecontrol:latest
     restart: unless-stopped
+    command: ["--setup-and-run"]
+    depends_on:
+      servicecontrol-db:
+        condition: service_healthy
+      servicecontrol-rabbitmq:
+        condition: service_healthy
     environment:
       - PGID=${PGID:-1000}
       - PUID=${PUID:-1000}
       - TZ=${TZ:-UTC}
+      - TRANSPORTTYPE=RabbitMQ.QuorumConventionalRouting
+      - CONNECTIONSTRING=host=servicecontrol-rabbitmq;username=servicecontrol;password=${SERVICECONTROL_RABBITMQ_PASSWORD}
       - RAVENDB_CONNECTIONSTRING=http://servicecontrol-db:8080
       - REMOTEINSTANCES=[{"api_uri":"http://servicecontrol-audit:44444/api"}]
+      - PARTICULARSOFTWARE_LICENSE=${SERVICECONTROL_LICENSE}
     ports:
       - 33333:33333/tcp
     networks:
       - proxy
-    volumes:
-      - ${APPFOLDER}/ParticularPlatform/:/usr/share/ParticularSoftware/:rw
-    # EOS-2715: no health check on purpose; the image has no shell and no health check of its own, so nothing can be run inside it to check the app.
-    healthcheck:
-      disable: true
+    # The image carries its own health check (/health on 33333), so none is written here.
     labels:
       - "traefik.enable=true"
       - "traefik.docker.network=proxy"
@@ -30,6 +35,57 @@ services:
       - "traefik.http.routers.servicecontrol-rtr.middlewares=chain-authelia@file"
       - "traefik.http.routers.servicecontrol-rtr.service=servicecontrol-svc"
       - "traefik.http.services.servicecontrol-svc.loadbalancer.server.port=33333"
+  servicecontrol-audit:
+    hostname: servicecontrol-audit
+    container_name: servicecontrol-audit
+    image: particular/servicecontrol-audit:latest
+    restart: unless-stopped
+    command: ["--setup-and-run"]
+    depends_on:
+      servicecontrol-db:
+        condition: service_healthy
+      servicecontrol-rabbitmq:
+        condition: service_healthy
+    environment:
+      - TRANSPORTTYPE=RabbitMQ.QuorumConventionalRouting
+      - CONNECTIONSTRING=host=servicecontrol-rabbitmq;username=servicecontrol;password=${SERVICECONTROL_RABBITMQ_PASSWORD}
+      - RAVENDB_CONNECTIONSTRING=http://servicecontrol-db:8080
+      - SERVICECONTROLQUEUEADDRESS=Particular.ServiceControl
+      - PARTICULARSOFTWARE_LICENSE=${SERVICECONTROL_LICENSE}
+    ports:
+      - 44444:44444/tcp
+    networks:
+      - proxy
+    # The image carries its own health check, so none is written here.
+  servicecontrol-db:
+    hostname: servicecontrol-db
+    container_name: servicecontrol-db
+    image: particular/servicecontrol-ravendb:latest
+    restart: unless-stopped
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/servicecontrol/db-config:/var/lib/ravendb/config:rw
+      - ${APPFOLDER}/servicecontrol/db-data:/var/lib/ravendb/data:rw
+    # The image carries its own health check, so none is written here.
+  servicecontrol-rabbitmq:
+    hostname: servicecontrol-rabbitmq
+    container_name: servicecontrol-rabbitmq
+    image: rabbitmq:3-management
+    restart: unless-stopped
+    environment:
+      - RABBITMQ_DEFAULT_USER=servicecontrol
+      - RABBITMQ_DEFAULT_PASS=${SERVICECONTROL_RABBITMQ_PASSWORD}
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/servicecontrol/rabbitmq:/var/lib/rabbitmq:rw
+    healthcheck:
+      test: ["CMD-SHELL", "rabbitmq-diagnostics check_port_connectivity"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 30s
 networks:
   proxy:
     driver: bridge

@@ -5,10 +5,34 @@ services:
     container_name: chimera
     image: ghcr.io/chimeraos/chimera:latest
     restart: unless-stopped
+    user: "${PUID:-1000}:${PGID:-1000}"
     environment:
-      - PGID=${PGID:-1000}
-      - PUID=${PUID:-1000}
       - TZ=${TZ:-UTC}
-    network_mode: host
+      # the image runs Chimera in its container mode: content sharing only
+      - CONTENT_SHARE_ONLY=true
+    ports:
+      - 8844:8844/tcp
+    networks:
+      - proxy
     volumes:
       - ${APPFOLDER}/chimera/data/chimera:/data/chimera:rw
+    healthcheck:
+      test: ["CMD-SHELL", "wget -q -O /dev/null http://127.0.0.1:8844/ || exit 1"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 30s
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.chimera-rtr.entrypoints=https"
+      - "traefik.http.routers.chimera-rtr.rule=Host(`chimera.${DOMAIN}`)"
+      - "traefik.http.routers.chimera-rtr.tls=true"
+      - "traefik.http.routers.chimera-rtr.tls.certresolver=cloudflare"
+      - "traefik.http.routers.chimera-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.chimera-rtr.service=chimera-svc"
+      - "traefik.http.services.chimera-svc.loadbalancer.server.port=8844"
+networks:
+  proxy:
+    driver: bridge
+    external: true

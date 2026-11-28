@@ -9,11 +9,16 @@ services:
       - PGID=${PGID:-1000}
       - PUID=${PUID:-1000}
       - TZ=${TZ:-UTC}
+      - DB_HOST=faridoon-db
       - DB_NAME=faridoon
       - DB_USER=faridoon
+      - DB_PASS=${FARIDOON_DB_PASSWORD}
       - SITE_TITLE=Faridoon
       - ENABLE_VOTING=${ENABLE_VOTING:-0}
       - ENABLE_SYNTAX_HIGHLIGHTING=${ENABLE_SYNTAX_HIGHLIGHTING:-0}
+    depends_on:
+      faridoon-db:
+        condition: service_healthy
     ports:
       - 8080:8080/tcp
     networks:
@@ -36,6 +41,26 @@ services:
       - "traefik.http.routers.faridoon-rtr.middlewares=chain-authelia@file"
       - "traefik.http.routers.faridoon-rtr.service=faridoon-svc"
       - "traefik.http.services.faridoon-svc.loadbalancer.server.port=8080"
+  faridoon-db:
+    hostname: faridoon-db
+    container_name: faridoon-db
+    image: mysql:8.4
+    restart: unless-stopped
+    environment:
+      - MYSQL_ROOT_PASSWORD=${FARIDOON_DB_ROOT_PASSWORD}
+      - MYSQL_DATABASE=faridoon
+      - MYSQL_USER=faridoon
+      - MYSQL_PASSWORD=${FARIDOON_DB_PASSWORD}
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/faridoon/db:/var/lib/mysql:rw
+    healthcheck:
+      test: ["CMD-SHELL", "mysqladmin ping -h 127.0.0.1 -u root -p$$MYSQL_ROOT_PASSWORD"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+      start_period: 30s
 networks:
   proxy:
     driver: bridge

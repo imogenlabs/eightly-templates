@@ -10,6 +10,14 @@ services:
       - PUID=${PUID:-1000}
       - TZ=${TZ:-UTC}
       - NEO4J_AUTH=none
-    network_mode: host
+    ports:
+      - 7474:7474
+      - 7687:7687
+    networks:
+      - proxy
     volumes:
       - ${APPFOLDER}/neo4j/data:/data:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

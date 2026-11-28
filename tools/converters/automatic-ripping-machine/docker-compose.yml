@@ -1,16 +1,31 @@
 ---
 services:
+  automatic-ripping-machine-init:
+    hostname: automatic-ripping-machine-init
+    container_name: automatic-ripping-machine-init
+    image: busybox:latest
+    # ARM stops at start-up unless /home/arm and /etc/arm/config belong to its own user (1000:1000);
+    # new app folders are made by root, so this hands them over once and exits
+    command: ["sh", "-c", "mkdir -p /arm/music /arm/config /arm/logs /arm/media && chown -R 1000:1000 /arm"]
+    restart: "no"
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/ARM:/arm:rw
   automatic-ripping-machine:
     hostname: automatic-ripping-machine
     container_name: automatic-ripping-machine
-    image: 1337server/automatic-ripping-machine:latest
+    image: automaticrippingmachine/automatic-ripping-machine:latest
     restart: unless-stopped
+    depends_on:
+      automatic-ripping-machine-init:
+        condition: service_completed_successfully
     environment:
       - PGID=${PGID:-1000}
       - PUID=${PUID:-1000}
       - TZ=${TZ:-UTC}
-      - ARM_UID=1001
-      - ARM_GID=1001
+      - ARM_UID=1000
+      - ARM_GID=1000
     ports:
       - 8080:8080/tcp
     networks:

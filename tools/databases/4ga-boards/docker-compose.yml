@@ -1,21 +1,29 @@
-version: "3"
+---
 services:
   4ga-boards:
-    image: ghcr.io/rargames/4gaboards:3.2.16
+    hostname: 4ga-boards
     container_name: 4ga-boards
+    image: ghcr.io/rargames/4gaboards:latest
     restart: unless-stopped
-    ports:
-      - 3000:1337
+    # starts as root so the image's start script can hand the data folders to PUID/PGID
+    user: "0:0"
+    depends_on:
+      4ga-boards-db:
+        condition: service_healthy
     environment:
       - PUID=${PUID:-1000}
       - PGID=${PGID:-1000}
-      - TZ=${TZ}
-      - BASE_URL=${BASE_URL:-http://localhost:1337}
-      - SECRET_KEY=${SECRET_KEY}
-      - DATABASE_URL=${DATABASE_URL:-postgresql://postgres:notpassword@db:5432/4gaBoards}
-      - NODE_ENV=${NODE_ENV:-production}
+      - TZ=${TZ:-UTC}
+      - BASE_URL=${BASE_URL:-http://localhost:3000}
+      - SECRET_KEY=${BOARDS_4GA_SECRET_KEY}
+      - DATABASE_URL=postgresql://postgres:${BOARDS_4GA_DB_PASSWORD}@4ga-boards-db:5432/4gaBoards
+      - NODE_ENV=production
+    ports:
+      - 3000:1337
     volumes:
-      - ${APPFOLDER}/4ga-boards:/config
+      - ${APPFOLDER}/4ga-boards/user-avatars:/app/public/user-avatars:rw
+      - ${APPFOLDER}/4ga-boards/project-background-images:/app/public/project-background-images:rw
+      - ${APPFOLDER}/4ga-boards/attachments:/app/private/attachments:rw
     networks:
       - proxy
     healthcheck:
@@ -34,6 +42,26 @@ services:
       - "traefik.http.routers.4ga-boards-rtr.middlewares=chain-authelia@file"
       - "traefik.http.routers.4ga-boards-rtr.service=4ga-boards-svc"
       - "traefik.http.services.4ga-boards-svc.loadbalancer.server.port=1337"
+  4ga-boards-db:
+    hostname: 4ga-boards-db
+    container_name: 4ga-boards-db
+    image: postgres:18-alpine
+    restart: unless-stopped
+    environment:
+      - POSTGRES_USER=postgres
+      - POSTGRES_PASSWORD=${BOARDS_4GA_DB_PASSWORD}
+      - POSTGRES_DB=4gaBoards
+      - POSTGRES_INITDB_ARGS=-A scram-sha-256
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/4ga-boards/db:/var/lib/postgresql:rw
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres -d 4gaBoards"]
+      interval: 10s
+      timeout: 5s
+      retries: 20
+      start_period: 10s
 networks:
   proxy:
     driver: bridge

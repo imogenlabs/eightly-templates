@@ -3,10 +3,19 @@ services:
   pigeonpod:
     image: ghcr.io/aizhimou/pigeon-pod:latest
     container_name: pigeonpod
+    hostname: pigeonpod
     restart: unless-stopped
     environment:
-      - PUID=${PUID:-1000}
-      - PGID=${PGID:-1000}
-      - TZ=${TZ}
+      - TZ=${TZ:-UTC}
+      - SPRING_DATASOURCE_URL=jdbc:sqlite:/data/pigeon-pod.db
+      - PIGEON_LOG_FILE=/data/logs/pigeon-pod.log
+    ports:
+      - 8834:8080/tcp
+    networks:
+      - proxy
     volumes:
-      - ${APPFOLDER}/pigeonpod:/config
+      - ${APPFOLDER}/pigeonpod:/data
+networks:
+  proxy:
+    driver: bridge
+    external: true

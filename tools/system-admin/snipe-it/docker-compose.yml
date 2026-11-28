@@ -5,11 +5,21 @@ services:
     container_name: snipe-it
     image: snipe/snipe-it
     restart: unless-stopped
+    depends_on:
+      snipe-it-db:
+        condition: service_healthy
     environment:
       - PGID=${PGID:-1000}
       - PUID=${PUID:-1000}
       - TZ=${TZ:-UTC}
-      - MYSQL_PORT_3306_TCP_PORT=3306
+      - APP_KEY=base64:${SNIPE_IT_APP_KEY}
+      - APP_URL=http://localhost:8087
+      - DB_CONNECTION=mariadb
+      - DB_HOST=snipe-it-db
+      - DB_PORT=3306
+      - DB_DATABASE=snipeit
+      - DB_USERNAME=snipeit
+      - DB_PASSWORD=${SNIPE_IT_DB_PASSWORD}
       - APP_LOCALE=en
       - APP_ENV=production
       - APP_DEBUG=false
@@ -18,14 +28,13 @@ services:
     networks:
       - proxy
     volumes:
-      - ${APPFOLDER}/snipe-it/config:/config:rw
-      - ${APPFOLDER}/snipeit/data:/var/lib/snipeit:rw
+      - ${APPFOLDER}/snipe-it/data:/var/lib/snipeit:rw
     healthcheck:
-      test: ["CMD-SHELL", "wget --no-verbose --tries=1 --spider http://127.0.0.1:80/ || exit 1"]
+      test: ["CMD-SHELL", "curl -fsS -o /dev/null http://127.0.0.1:80/ || exit 1"]
       interval: 30s
       timeout: 10s
       retries: 3
-      start_period: 30s
+      start_period: 90s
     labels:
       - "traefik.enable=true"
       - "traefik.docker.network=proxy"
@@ -36,6 +45,26 @@ services:
       - "traefik.http.routers.snipe-it-rtr.middlewares=chain-authelia@file"
       - "traefik.http.routers.snipe-it-rtr.service=snipe-it-svc"
       - "traefik.http.services.snipe-it-svc.loadbalancer.server.port=80"
+  snipe-it-db:
+    hostname: snipe-it-db
+    container_name: snipe-it-db
+    image: mariadb:13
+    restart: unless-stopped
+    environment:
+      - MYSQL_DATABASE=snipeit
+      - MYSQL_USER=snipeit
+      - MYSQL_PASSWORD=${SNIPE_IT_DB_PASSWORD}
+      - MYSQL_ROOT_PASSWORD=${SNIPE_IT_DB_ROOT_PASSWORD}
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/snipe-it/db:/var/lib/mysql:rw
+    healthcheck:
+      test: ["CMD", "healthcheck.sh", "--connect", "--innodb_initialized"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 30s
 networks:
   proxy:
     driver: bridge

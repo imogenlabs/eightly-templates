@@ -5,14 +5,33 @@ services:
     container_name: onetimesecret
     image: siw36/onetimesecret
     restart: unless-stopped
+    # The image runs as uid 1001 and rewrites /etc/onetime/config at start; group 0 owns it.
+    user: "1001:0"
+    depends_on:
+      onetimesecret-redis:
+        condition: service_healthy
     environment:
-      - PGID=${PGID:-1000}
-      - PUID=${PUID:-1000}
       - TZ=${TZ:-UTC}
-      - OTS_DOMAIN=onetime.domain.com
+      - OTS_DOMAIN=${DOMAIN:-localhost}
+      - OTS_MASTER_KEY=${ONETIMESECRET_MASTER_KEY}
+      - OTS_REDIS_HOST=onetimesecret-redis
       - OTS_REDIS_PORT=6379
+      - OTS_REDIS_PW=${ONETIMESECRET_REDIS_PASSWORD}
       - OTS_COLOR=#DD4A22
       - OTS_SSL=false
+      # Rate limits per period; the image leaves them empty unless set (defaults from its README).
+      - OTS_CREATE_SECRET=250
+      - OTS_CREATE_ACCOUNT=10
+      - OTS_UPDATE_ACCOUNT=10
+      - OTS_EMAIL_RECIPIENT=50
+      - OTS_SEND_FEEDBACK=10
+      - OTS_AUTHENTICATE_SESSION=5
+      - OTS_HOMEPAGE=500
+      - OTS_DASHBOARD=1000
+      - OTS_FAILED_PASSPHRASE=5
+      - OTS_SHOW_METADATA=1000
+      - OTS_SHOW_SECRET=1000
+      - OTS_BURN_SECRET=1000
     ports:
       - 7143:7143/tcp
     networks:
@@ -33,6 +52,23 @@ services:
       - "traefik.http.routers.onetimesecret-rtr.middlewares=chain-authelia@file"
       - "traefik.http.routers.onetimesecret-rtr.service=onetimesecret-svc"
       - "traefik.http.services.onetimesecret-svc.loadbalancer.server.port=7143"
+  onetimesecret-redis:
+    hostname: onetimesecret-redis
+    container_name: onetimesecret-redis
+    image: redis:7-alpine
+    restart: unless-stopped
+    command: ["redis-server", "--requirepass", "${ONETIMESECRET_REDIS_PASSWORD}"]
+    environment:
+      - REDIS_PASSWORD=${ONETIMESECRET_REDIS_PASSWORD}
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/onetimesecret/redis:/data:rw
+    healthcheck:
+      test: ["CMD-SHELL", "redis-cli -a $$REDIS_PASSWORD ping | grep -q PONG"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
 networks:
   proxy:
     driver: bridge

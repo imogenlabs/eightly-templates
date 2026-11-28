@@ -8,11 +8,16 @@
   "configFiles": [
     {
       "path": "/usr/src/app/docs-config.yaml",
-      "reason": "CodeX Docs reads its listen address, database and upload paths and its sign-in password from docs-config.yaml, and the sample config ships the publicly published values secretpassword and supersecret while binding to localhost only; until you write your own password, JWT secret and host, anyone who reaches the page can sign in and edit your docs.",
-      "docs": "https://github.com/codex-team/codex.docs/blob/main/docs-config.yaml"
+      "reason": "CodeX Docs does not start without a docs-config.yaml: it reads its listen address from it (the built-in default is localhost, which a container cannot be reached on). The sign-in password and JWT secret are not in the file; they come from the install settings, so nobody gets the published defaults secretpassword and supersecret.",
+      "docs": "https://github.com/codex-team/codex.docs/blob/main/docs-config.yaml",
+      "seed": "seed/docs-config.yaml"
     }
   ],
   "publisher": "codex-team",
   "iconSource": "https://raw.githubusercontent.com/b42n1/unraid-templates/main/logos/logo-codex-docs.png",
-  "iconSha256": "760d3284f1d254157fd2bbbd53b7c860a2bf78b37272d3bd180d666eb7c72887"
+  "iconSha256": "760d3284f1d254157fd2bbbd53b7c860a2bf78b37272d3bd180d666eb7c72887",
+  "requiredEnv": [
+    "CODEX_DOCS_ADMIN_PASSWORD",
+    "CODEX_DOCS_JWT_SECRET"
+  ]
 }

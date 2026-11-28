@@ -5,10 +5,18 @@ services:
     container_name: rallly
     image: lukevella/rallly:latest
     restart: unless-stopped
+    depends_on:
+      rallly-db:
+        condition: service_healthy
     environment:
       - PGID=${PGID:-1000}
       - PUID=${PUID:-1000}
       - TZ=${TZ:-UTC}
+      - DATABASE_URL=postgres://postgres:${RALLLY_DB_PASSWORD}@rallly-db:5432/rallly
+      - SECRET_PASSWORD=${RALLLY_SECRET_PASSWORD}
+      - NEXT_PUBLIC_BASE_URL=https://rallly.${DOMAIN}
+      - NEXT_PUBLIC_SELF_HOSTED=true
+      - SUPPORT_EMAIL=${RALLLY_SUPPORT_EMAIL}
     ports:
       - 3000:3000/tcp
     networks:
@@ -29,6 +37,25 @@ services:
       - "traefik.http.routers.rallly-rtr.middlewares=chain-authelia@file"
       - "traefik.http.routers.rallly-rtr.service=rallly-svc"
       - "traefik.http.services.rallly-svc.loadbalancer.server.port=3000"
+  rallly-db:
+    hostname: rallly-db
+    container_name: rallly-db
+    image: postgres:18-alpine
+    restart: unless-stopped
+    environment:
+      - POSTGRES_USER=postgres
+      - POSTGRES_PASSWORD=${RALLLY_DB_PASSWORD}
+      - POSTGRES_DB=rallly
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/rallly/db:/var/lib/postgresql:rw
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres -d rallly"]
+      interval: 10s
+      timeout: 10s
+      retries: 5
+      start_period: 30s
 networks:
   proxy:
     driver: bridge

@@ -3,10 +3,20 @@ services:
   argus:
     image: ghcr.io/release-argus/argus:latest
     container_name: argus
+    hostname: argus
     restart: unless-stopped
     environment:
-      - PUID=${PUID:-1000}
-      - PGID=${PGID:-1000}
       - TZ=${TZ}
+      - ARGUS_CONFIG_FILE=/app/data/config.yml
+      # 8080 is taken by the box itself
+      - ARGUS_WEB_LISTEN_PORT=8085
+    ports:
+      - 8085:8085/tcp
+    networks:
+      - proxy
     volumes:
-      - ${APPFOLDER}/argus:/config
+      - ${APPFOLDER}/argus:/app/data
+networks:
+  proxy:
+    driver: bridge
+    external: true

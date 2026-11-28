@@ -5,15 +5,40 @@ services:
     container_name: ferretdb
     image: ghcr.io/ferretdb/ferretdb:2
     restart: unless-stopped
+    depends_on:
+      ferretdb-db:
+        condition: service_healthy
     environment:
       - PGID=${PGID:-1000}
       - PUID=${PUID:-1000}
       - TZ=${TZ:-UTC}
-      - FERRETDB_POSTGRESQL_URL=postgres://ferretdb:password@127.0.0.1:5432/ferretdb
+      - FERRETDB_POSTGRESQL_URL=postgres://ferretdb:${FERRETDB_DB_PASSWORD}@ferretdb-db:5432/postgres
     ports:
       - 27017:27017/tcp
     networks:
       - proxy
+
+  # PostgreSQL with the DocumentDB extension FerretDB 2 stores its data in. The tag is the pair
+  # upstream publishes for FerretDB 2.7 (the newest release); move both together.
+  ferretdb-db:
+    hostname: ferretdb-db
+    container_name: ferretdb-db
+    image: ghcr.io/ferretdb/postgres-documentdb:17-0.107.0-ferretdb-2.7.0
+    restart: unless-stopped
+    environment:
+      - POSTGRES_USER=ferretdb
+      - POSTGRES_PASSWORD=${FERRETDB_DB_PASSWORD}
+      - POSTGRES_DB=postgres
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/ferretdb/db:/var/lib/postgresql/data:rw
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ferretdb -d postgres"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+      start_period: 30s
 networks:
   proxy:
     driver: bridge

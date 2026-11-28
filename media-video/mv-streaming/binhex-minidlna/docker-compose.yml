@@ -16,6 +16,15 @@ services:
       - HEALTHCHECK_HOSTNAME=google.com
       - UMASK=000
     network_mode: host
+    ports:
+      - 8200:8200/tcp
     volumes:
       - ${APPFOLDER}/minidlna:/config:rw
-      - /opt/data:/media:rw
+      - unionfs_data:/media
+volumes:
+  unionfs_data:
+    driver: local
+    driver_opts:
+      type: none
+      o: bind
+      device: ${POOL_ROOT:-/mnt}/data

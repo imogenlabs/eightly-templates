@@ -5,11 +5,22 @@ services:
     container_name: picthor-io
     image: picthorio/picthor-io:latest
     restart: unless-stopped
+    depends_on:
+      picthor-io-db:
+        condition: service_healthy
     environment:
       - PGID=${PGID:-1000}
       - PUID=${PUID:-1000}
       - TZ=${TZ:-UTC}
+      # The image's old Java crashes reading this host's cgroup layout (CgroupInfo NullPointerException).
+      - JAVA_TOOL_OPTIONS=-XX:-UseContainerSupport
       - PICTHOR_CACHE_DIR=/root/picthor/cache
+      - PICTHOR_WEB_ADDRESS=${PICTHOR_WEB_ADDRESS:-http://localhost:5000}
+      - PICTHOR_POSTGRES_HOST=picthor-io-db
+      - PICTHOR_POSTGRES_PORT=5432
+      - PICTHOR_POSTGRES_USERNAME=picthor
+      - PICTHOR_POSTGRES_PASSWORD=${PICTHOR_DB_PASSWORD}
+      - PICTHOR_POSTGRES_DB=picthor
     ports:
       - 5000:5000/tcp
     networks:
@@ -33,6 +44,25 @@ services:
       - "traefik.http.routers.picthor-io-rtr.middlewares=chain-authelia@file"
       - "traefik.http.routers.picthor-io-rtr.service=picthor-io-svc"
       - "traefik.http.services.picthor-io-svc.loadbalancer.server.port=5000"
+  picthor-io-db:
+    hostname: picthor-io-db
+    container_name: picthor-io-db
+    image: postgres:18-alpine
+    restart: unless-stopped
+    environment:
+      - POSTGRES_USER=picthor
+      - POSTGRES_PASSWORD=${PICTHOR_DB_PASSWORD}
+      - POSTGRES_DB=picthor
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/picthor-io/db:/var/lib/postgresql:rw
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U picthor -d picthor"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 20s
 networks:
   proxy:
     driver: bridge

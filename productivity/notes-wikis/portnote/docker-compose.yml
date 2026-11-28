@@ -1,21 +1,26 @@
-version: "3"
+---
 services:
   portnote:
+    hostname: portnote
     image: haedlessdev/portnote:latest
     container_name: portnote
+    depends_on:
+      portnote-db:
+        condition: service_healthy
     restart: unless-stopped
     ports:
       - 3000:3000
     environment:
-      - PUID=${PUID:-1000}
-      - PGID=${PGID:-1000}
-      - TZ=${TZ}
-    volumes:
-      - ${APPFOLDER}/portnote:/config
+      - TZ=${TZ:-UTC}
+      - JWT_SECRET=${PORTNOTE_JWT_SECRET}
+      - USER_SECRET=${PORTNOTE_USER_SECRET}
+      - LOGIN_USERNAME=admin
+      - LOGIN_PASSWORD=${PORTNOTE_LOGIN_PASSWORD}
+      - DATABASE_URL=postgresql://postgres:${PORTNOTE_DB_PASSWORD}@portnote-db:5432/postgres
     networks:
       - proxy
     healthcheck:
-      test: ["CMD-SHELL", "wget --no-verbose --tries=1 --spider http://127.0.0.1:3000/ || exit 1"]
+      test: ["CMD-SHELL", "wget -q --spider http://127.0.0.1:3000/ || exit 1"]
       interval: 30s
       timeout: 10s
       retries: 3
@@ -30,6 +35,38 @@ services:
       - "traefik.http.routers.portnote-rtr.middlewares=chain-authelia@file"
       - "traefik.http.routers.portnote-rtr.service=portnote-svc"
       - "traefik.http.services.portnote-svc.loadbalancer.server.port=3000"
+  portnote-agent:
+    hostname: portnote-agent
+    container_name: portnote-agent
+    image: haedlessdev/portnote-agent:latest
+    restart: unless-stopped
+    depends_on:
+      portnote-db:
+        condition: service_healthy
+    environment:
+      - TZ=${TZ:-UTC}
+      - DATABASE_URL=postgresql://postgres:${PORTNOTE_DB_PASSWORD}@portnote-db:5432/postgres
+    networks:
+      - proxy
+  portnote-db:
+    hostname: portnote-db
+    container_name: portnote-db
+    image: postgres:17
+    restart: unless-stopped
+    environment:
+      - POSTGRES_USER=postgres
+      - POSTGRES_PASSWORD=${PORTNOTE_DB_PASSWORD}
+      - POSTGRES_DB=postgres
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/portnote/db:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres -d postgres"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 30s
 networks:
   proxy:
     driver: bridge

@@ -9,6 +9,16 @@ services:
       - PGID=${PGID:-1000}
       - PUID=${PUID:-1000}
       - TZ=${TZ:-UTC}
+      - SERVER_SECRET=${PANGOLIN_SERVER_SECRET}
+    # Pangolin refuses to start without config.yml. On first start write one from the installer's
+    # domain (https://docs.pangolin.net/self-host/advanced/config-file); gerbil.base_endpoint is required
+    # by the validator, and the secret comes from SERVER_SECRET.
+    command:
+      - sh
+      - -c
+      - |
+        [ -f /app/config/config.yml ] || printf 'gerbil:\n  base_endpoint: "pangolin.${DOMAIN:-localhost}"\napp:\n  dashboard_url: "https://pangolin.${DOMAIN:-localhost}"\ndomains:\n  domain1:\n    base_domain: "${DOMAIN:-localhost}"\n' > /app/config/config.yml
+        exec npm run start
     ports:
       - 3002:3002/tcp
       - 3000:3000/tcp
@@ -18,7 +28,7 @@ services:
     volumes:
       - ${APPFOLDER}/pangolin/app/config:/app/config:rw
     healthcheck:
-      test: ["CMD-SHELL", "curl -fsS -o /dev/null 'http://127.0.0.1:3002/' || exit 1"]
+      test: ["CMD-SHELL", "curl -fsS -o /dev/null 'http://127.0.0.1:3001/api/v1/' || exit 1"]
       interval: 30s
       timeout: 10s
       retries: 3

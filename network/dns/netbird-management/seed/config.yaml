@@ -1,0 +1,24 @@
+# NetBird combined server (management, signal, relay, STUN).
+# Secrets (relay auth secret, store encryption key, session cookie key) come from the
+# NB_AUTH_SECRET, NB_STORE_ENCRYPTION_KEY and NB_IDP_SESSION_COOKIE_ENCRYPTION_KEY settings.
+# To serve peers outside this box, change exposedAddress, issuer and the redirect URIs to your public address.
+server:
+  listenAddress: ":80"
+  exposedAddress: "http://127.0.0.1:33073"
+  stunPorts:
+    - 3478
+  metricsPort: 9090
+  healthcheckAddress: ":9000"
+  logLevel: "info"
+  logFile: "console"
+  dataDir: "/var/lib/netbird"
+  auth:
+    issuer: "http://127.0.0.1:33073/oauth2"
+    signKeyRefreshEnabled: true
+    dashboardRedirectURIs:
+      - "http://127.0.0.1:33073/nb-auth"
+      - "http://127.0.0.1:33073/nb-silent-auth"
+    cliRedirectURIs:
+      - "http://localhost:53000/"
+  store:
+    engine: "sqlite"

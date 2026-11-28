@@ -3,10 +3,49 @@ services:
   passbolt:
     image: passbolt/passbolt:latest
     container_name: passbolt
+    hostname: passbolt
+    restart: unless-stopped
+    depends_on:
+      passbolt-db:
+        condition: service_healthy
+    environment:
+      - TZ=${TZ:-UTC}
+      - APP_FULL_BASE_URL=https://${DOMAIN:-localhost}:8454
+      - DATASOURCES_DEFAULT_HOST=passbolt-db
+      - DATASOURCES_DEFAULT_USERNAME=passbolt
+      - DATASOURCES_DEFAULT_PASSWORD=${PASSBOLT_DB_PASSWORD}
+      - DATASOURCES_DEFAULT_DATABASE=passbolt
+    # The key folders are made on the host as root; the image writes the server key as www-data.
+    command: ["/bin/sh", "-c", "chown www-data:www-data /etc/passbolt/gpg && exec /docker-entrypoint.sh"]
+    ports:
+      - 8093:80/tcp
+      - 8454:443/tcp
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/passbolt/gpg:/etc/passbolt/gpg
+      - ${APPFOLDER}/passbolt/jwt:/etc/passbolt/jwt
+  passbolt-db:
+    image: mariadb:10.11
+    container_name: passbolt-db
+    hostname: passbolt-db
     restart: unless-stopped
     environment:
-      - PUID=${PUID:-1000}
-      - PGID=${PGID:-1000}
-      - TZ=${TZ}
+      - MYSQL_RANDOM_ROOT_PASSWORD=true
+      - MYSQL_DATABASE=passbolt
+      - MYSQL_USER=passbolt
+      - MYSQL_PASSWORD=${PASSBOLT_DB_PASSWORD}
+    networks:
+      - proxy
     volumes:
-      - ${APPFOLDER}/passbolt:/config
+      - ${APPFOLDER}/passbolt/db:/var/lib/mysql
+    healthcheck:
+      test: ["CMD", "healthcheck.sh", "--connect", "--innodb_initialized"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+      start_period: 1m
+networks:
+  proxy:
+    driver: bridge
+    external: true

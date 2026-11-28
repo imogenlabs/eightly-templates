@@ -5,23 +5,34 @@ services:
     container_name: tubearchivist-es
     image: bbilly1/tubearchivist-es:latest
     restart: unless-stopped
+    # Elasticsearch runs as uid 1000, group 0; the host folder must be writable by it
+    user: "1000:0"
     environment:
       - PGID=${PGID:-1000}
       - PUID=${PUID:-1000}
       - TZ=${TZ:-UTC}
-      - path.repo=/usr/share/elasticsearch/data/snapshot
+      - ELASTIC_PASSWORD=${TUBEARCHIVIST_ES_ELASTIC_PASSWORD}
+      - ES_JAVA_OPTS=-Xms1g -Xmx1g
+      # Dotted setting names are refused as environment variables; ES_SETTING_ is Elasticsearch's own form.
+      - ES_SETTING_XPACK_SECURITY_ENABLED=true
+      - ES_SETTING_DISCOVERY_TYPE=single-node
+      - ES_SETTING_PATH_REPO=/usr/share/elasticsearch/data/snapshot
+    ulimits:
+      memlock:
+        soft: -1
+        hard: -1
     ports:
       - 9200:9200/tcp
     networks:
       - proxy
     volumes:
-      - ${APPFOLDER}/tubearchivist-es/usr/share/elasticsearch/data:/usr/share/elasticsearch/data:rw
+      - ${APPFOLDER}/tubearchivist-es/data:/usr/share/elasticsearch/data:rw
     healthcheck:
-      test: ["CMD-SHELL", "curl -fsS -o /dev/null 'http://127.0.0.1:9200/' || exit 1"]
+      test: ["CMD-SHELL", "curl -fsS -o /dev/null -u \"elastic:$$ELASTIC_PASSWORD\" http://127.0.0.1:9200/ || exit 1"]
       interval: 30s
       timeout: 10s
       retries: 3
-      start_period: 30s
+      start_period: 90s
     labels:
       - "traefik.enable=true"
       - "traefik.docker.network=proxy"

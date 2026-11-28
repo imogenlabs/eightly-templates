@@ -5,16 +5,38 @@ services:
     container_name: mqttwarn
     image: ghcr.io/mqtt-tools/mqttwarn-full:latest
     restart: unless-stopped
+    depends_on:
+      mqttwarn-mosquitto:
+        condition: service_healthy
     environment:
       - PGID=${PGID:-1000}
       - PUID=${PUID:-1000}
       - TZ=${TZ:-UTC}
       - MQTTWARNINI=/etc/mqttwarn/mqttwarn.ini
+      # the broker to listen to; the one installed alongside, unless you point it at your own
+      - MQTTWARN_MQTT_HOST=${MQTTWARN_MQTT_HOST:-mqttwarn-mosquitto}
     networks:
       - proxy
     volumes:
-      - ${APPFOLDER}/mqttwarn/config:/etc/mqttwarn:rw
+      - ${APPFOLDER}/mqttwarn/config/mqttwarn.ini:/etc/mqttwarn/mqttwarn.ini:rw
       - /etc/localtime:/etc/localtime:ro
+  mqttwarn-mosquitto:
+    hostname: mqttwarn-mosquitto
+    container_name: mqttwarn-mosquitto
+    image: eclipse-mosquitto:2
+    restart: unless-stopped
+    # The image ships this config; it allows connections from the other containers without a login.
+    command: ["mosquitto", "-c", "/mosquitto-no-auth.conf"]
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/mqttwarn/mosquitto:/mosquitto/data:rw
+    healthcheck:
+      test: ["CMD-SHELL", "mosquitto_sub -h 127.0.0.1 -p 1883 -t '$$SYS/#' -C 1 -W 5 || exit 1"]
+      interval: 15s
+      timeout: 10s
+      retries: 5
+      start_period: 10s
 networks:
   proxy:
     driver: bridge

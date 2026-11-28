@@ -1,12 +1,23 @@
-version: "3"
+---
 services:
   nforwardauth:
-    image: nosduco/nforwardauth:latest
+    hostname: nforwardauth
     container_name: nforwardauth
+    image: nosduco/nforwardauth:latest
     restart: unless-stopped
     environment:
       - PUID=${PUID:-1000}
       - PGID=${PGID:-1000}
-      - TZ=${TZ}
+      - TZ=${TZ:-UTC}
+      - TOKEN_SECRET=${NFORWARDAUTH_TOKEN_SECRET}
+      - AUTH_HOST=nforwardauth.${DOMAIN:-localhost}
+    ports:
+      - 3000:3000/tcp
+    networks:
+      - proxy
     volumes:
-      - ${APPFOLDER}/nforwardauth:/config
+      - ${APPFOLDER}/nforwardauth/passwd:/passwd:ro
+networks:
+  proxy:
+    driver: bridge
+    external: true

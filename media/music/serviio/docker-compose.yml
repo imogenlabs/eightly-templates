@@ -11,15 +11,15 @@ services:
       - TZ=${TZ:-UTC}
     network_mode: host
     volumes:
-      - array_media_serviio:/media/serviio:rw
+      - unionfs_data:/data
       - ${APPFOLDER}/serviio/opt/serviio/library:/opt/serviio/library:rw
       - ${APPFOLDER}/serviio/opt/serviio/plugins:/opt/serviio/plugins:rw
       - ${APPFOLDER}/serviio/opt/serviio/log:/opt/serviio/log:rw
 
 volumes:
-  array_media_serviio:
+  unionfs_data:
     driver: local
     driver_opts:
       type: none
       o: bind
-      device: ${POOL_ROOT:-/mnt}/data/media/serviio
+      device: ${POOL_ROOT:-/mnt}/data

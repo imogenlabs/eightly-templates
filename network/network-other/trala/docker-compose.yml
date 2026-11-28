@@ -3,10 +3,24 @@ services:
   trala:
     image: ghcr.io/dannybouwers/trala:latest
     container_name: trala
+    hostname: trala
     restart: unless-stopped
     environment:
-      - PUID=${PUID:-1000}
-      - PGID=${PGID:-1000}
-      - TZ=${TZ}
+      - TZ=${TZ:-UTC}
+      - TRAEFIK_API_HOST=${TRALA_TRAEFIK_API_HOST}
+    ports:
+      - 8091:8080/tcp
+    networks:
+      - proxy
     volumes:
       - ${APPFOLDER}/trala:/config
+    healthcheck:
+      test: ["CMD-SHELL", "wget -qO- http://127.0.0.1:8080/api/health || exit 1"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 10s
+networks:
+  proxy:
+    driver: bridge
+    external: true

@@ -3,10 +3,46 @@ services:
   ticky:
     image: ghcr.io/dkorecko/ticky:latest
     container_name: ticky
+    hostname: ticky
+    restart: unless-stopped
+    depends_on:
+      ticky-db:
+        condition: service_healthy
+    environment:
+      - TZ=${TZ:-UTC}
+      - DB_HOST=ticky-db
+      - DB_NAME=ticky
+      - DB_USERNAME=ticky
+      - DB_PASSWORD=${TICKY_DB_PASSWORD}
+      - BASE_URL=http://localhost:4088
+      - SMTP_ENABLED=false
+    ports:
+      - 4088:8080/tcp
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/ticky/uploaded:/app/wwwroot/uploaded
+  ticky-db:
+    image: mysql:8
+    container_name: ticky-db
+    hostname: ticky-db
     restart: unless-stopped
     environment:
-      - PUID=${PUID:-1000}
-      - PGID=${PGID:-1000}
-      - TZ=${TZ}
+      - MYSQL_DATABASE=ticky
+      - MYSQL_USER=ticky
+      - MYSQL_PASSWORD=${TICKY_DB_PASSWORD}
+      - MYSQL_ROOT_PASSWORD=${TICKY_DB_PASSWORD}
+    networks:
+      - proxy
     volumes:
-      - ${APPFOLDER}/ticky:/config
+      - ${APPFOLDER}/ticky/mysql:/var/lib/mysql
+    healthcheck:
+      test: ["CMD-SHELL", "mysqladmin ping -h 127.0.0.1 -u root -p$$MYSQL_ROOT_PASSWORD"]
+      interval: 10s
+      timeout: 5s
+      retries: 30
+      start_period: 30s
+networks:
+  proxy:
+    driver: bridge
+    external: true

@@ -1,12 +1,102 @@
-version: "3"
+---
 services:
   gramps:
-    image: ghcr.io/gramps-project/grampsweb:latest
+    hostname: gramps
     container_name: gramps
+    image: ghcr.io/gramps-project/grampsweb:latest
     restart: unless-stopped
+    depends_on:
+      gramps-redis:
+        condition: service_healthy
     environment:
-      - PUID=${PUID:-1000}
       - PGID=${PGID:-1000}
-      - TZ=${TZ}
+      - PUID=${PUID:-1000}
+      - TZ=${TZ:-UTC}
+      - GRAMPSWEB_TREE=Gramps Web
+      - GRAMPSWEB_BASE_URL=https://gramps.${DOMAIN:-localhost}
+      - GRAMPSWEB_SECRET_KEY=${GRAMPS_SECRET_KEY}
+      - GRAMPSWEB_CELERY_CONFIG__broker_url=redis://:${GRAMPS_REDIS_PASSWORD}@gramps-redis:6379/0
+      - GRAMPSWEB_CELERY_CONFIG__result_backend=redis://:${GRAMPS_REDIS_PASSWORD}@gramps-redis:6379/0
+      - GRAMPSWEB_RATELIMIT_STORAGE_URI=redis://:${GRAMPS_REDIS_PASSWORD}@gramps-redis:6379/1
+    ports:
+      - 5000:5000/tcp
+    networks:
+      - proxy
     volumes:
-      - ${APPFOLDER}/gramps:/config
+      - ${APPFOLDER}/gramps/users:/app/users:rw
+      - ${APPFOLDER}/gramps/indexdir:/app/indexdir:rw
+      - ${APPFOLDER}/gramps/thumbnail_cache:/app/thumbnail_cache:rw
+      - ${APPFOLDER}/gramps/cache:/app/cache:rw
+      - ${APPFOLDER}/gramps/secret:/app/secret:rw
+      - ${APPFOLDER}/gramps/grampsdb:/root/.gramps/grampsdb:rw
+      - ${APPFOLDER}/gramps/media:/app/media:rw
+      - ${APPFOLDER}/gramps/tmp:/tmp:rw
+    healthcheck:
+      test: ["CMD-SHELL", "wget -q -O /dev/null http://127.0.0.1:5000/api/metadata/ || exit 1"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 60s
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.gramps-rtr.entrypoints=https"
+      - "traefik.http.routers.gramps-rtr.rule=Host(`gramps.${DOMAIN}`)"
+      - "traefik.http.routers.gramps-rtr.tls=true"
+      - "traefik.http.routers.gramps-rtr.tls.certresolver=cloudflare"
+      - "traefik.http.routers.gramps-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.gramps-rtr.service=gramps-svc"
+      - "traefik.http.services.gramps-svc.loadbalancer.server.port=5000"
+  gramps-celery:
+    hostname: gramps-celery
+    container_name: gramps-celery
+    image: ghcr.io/gramps-project/grampsweb:latest
+    restart: unless-stopped
+    command: celery -A gramps_webapi.celery worker --loglevel=INFO --concurrency=2
+    depends_on:
+      gramps:
+        condition: service_started
+      gramps-redis:
+        condition: service_healthy
+    environment:
+      - PGID=${PGID:-1000}
+      - PUID=${PUID:-1000}
+      - TZ=${TZ:-UTC}
+      - GRAMPSWEB_TREE=Gramps Web
+      - GRAMPSWEB_BASE_URL=https://gramps.${DOMAIN:-localhost}
+      - GRAMPSWEB_SECRET_KEY=${GRAMPS_SECRET_KEY}
+      - GRAMPSWEB_CELERY_CONFIG__broker_url=redis://:${GRAMPS_REDIS_PASSWORD}@gramps-redis:6379/0
+      - GRAMPSWEB_CELERY_CONFIG__result_backend=redis://:${GRAMPS_REDIS_PASSWORD}@gramps-redis:6379/0
+      - GRAMPSWEB_RATELIMIT_STORAGE_URI=redis://:${GRAMPS_REDIS_PASSWORD}@gramps-redis:6379/1
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/gramps/users:/app/users:rw
+      - ${APPFOLDER}/gramps/indexdir:/app/indexdir:rw
+      - ${APPFOLDER}/gramps/thumbnail_cache:/app/thumbnail_cache:rw
+      - ${APPFOLDER}/gramps/cache:/app/cache:rw
+      - ${APPFOLDER}/gramps/secret:/app/secret:rw
+      - ${APPFOLDER}/gramps/grampsdb:/root/.gramps/grampsdb:rw
+      - ${APPFOLDER}/gramps/media:/app/media:rw
+      - ${APPFOLDER}/gramps/tmp:/tmp:rw
+  gramps-redis:
+    hostname: gramps-redis
+    container_name: gramps-redis
+    image: redis:7-alpine
+    restart: unless-stopped
+    command: ["redis-server", "--requirepass", "${GRAMPS_REDIS_PASSWORD}"]
+    environment:
+      - REDIS_PASSWORD=${GRAMPS_REDIS_PASSWORD}
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/gramps/redis:/data:rw
+    healthcheck:
+      test: ["CMD-SHELL", "redis-cli -a $$REDIS_PASSWORD ping | grep -q PONG"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+networks:
+  proxy:
+    driver: bridge
+    external: true

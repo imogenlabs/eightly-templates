@@ -5,19 +5,20 @@ services:
     container_name: photoview
     image: viktorstrate/photoview
     restart: unless-stopped
+    user: "0:0"
     environment:
-      - PGID=${PGID:-1000}
-      - PUID=${PUID:-1000}
       - TZ=${TZ:-UTC}
-      - PHOTOVIEW_MYSQL_URL=uiser:pass@tcp(IP:PORT)/database
-      - PHOTOVIEW_PUBLIC_ENDPOINT=https://photos.domain.com/
-      - PHOTOVIEW_MEDIA_CACHE=/app/cache
+      - PHOTOVIEW_LISTEN_IP=0.0.0.0
+      - PHOTOVIEW_DATABASE_DRIVER=sqlite
+      - PHOTOVIEW_SQLITE_PATH=/home/photoview/database/photoview.db
+      - PHOTOVIEW_MEDIA_CACHE=/home/photoview/media-cache
     ports:
       - 8694:80/tcp
     networks:
       - proxy
     volumes:
-      - ${APPFOLDER}/photoview:/app/cache:rw
+      - ${APPFOLDER}/photoview/storage:/home/photoview/media-cache:rw
+      - ${APPFOLDER}/photoview/database:/home/photoview/database:rw
       - ${POOL_ROOT:-/mnt}/data/photoview:/photos:ro
     healthcheck:
       test: ["CMD-SHELL", "curl -fsS -o /dev/null 'http://127.0.0.1:80/' || exit 1"]

@@ -1,19 +1,21 @@
-version: "3"
+---
 services:
   geopulse:
-    image: tess1o/geopulse-ui:1.35.1
+    hostname: geopulse
     container_name: geopulse
+    image: tess1o/geopulse-ui:latest
     restart: unless-stopped
+    depends_on:
+      geopulse-backend:
+        condition: service_healthy
     ports:
       - 5555:80
     environment:
-      - PUID=${PUID:-1000}
       - PGID=${PGID:-1000}
-      - TZ=${TZ}
-      - GEOPULSE_BACKEND_URL=${GEOPULSE_BACKEND_URL}
+      - PUID=${PUID:-1000}
+      - TZ=${TZ:-UTC}
+      - GEOPULSE_BACKEND_URL=http://geopulse-backend:8080
       - CLIENT_MAX_BODY_SIZE=${CLIENT_MAX_BODY_SIZE:-1000M}
-    volumes:
-      - ${APPFOLDER}/geopulse:/config
     networks:
       - proxy
     healthcheck:
@@ -32,6 +34,77 @@ services:
       - "traefik.http.routers.geopulse-rtr.middlewares=chain-authelia@file"
       - "traefik.http.routers.geopulse-rtr.service=geopulse-svc"
       - "traefik.http.services.geopulse-svc.loadbalancer.server.port=80"
+  geopulse-backend:
+    hostname: geopulse-backend
+    container_name: geopulse-backend
+    image: tess1o/geopulse-backend:latest-native-compat
+    restart: unless-stopped
+    init: true
+    mem_limit: 512m
+    depends_on:
+      geopulse-keygen:
+        condition: service_completed_successfully
+      geopulse-db:
+        condition: service_healthy
+    environment:
+      - TZ=${TZ:-UTC}
+      - GEOPULSE_POSTGRES_URL=jdbc:postgresql://geopulse-db:5432/geopulse
+      - GEOPULSE_POSTGRES_USERNAME=geopulse
+      - GEOPULSE_POSTGRES_PASSWORD=${GEOPULSE_DB_PASSWORD}
+      - GEOPULSE_CORS_ENABLED=false
+      - GEOPULSE_AUTH_SECURE_COOKIES=false
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/geopulse/keys:/app/keys:rw
+      - ${APPFOLDER}/geopulse/import-drop:/data/geopulse-import:rw
+      - ${APPFOLDER}/geopulse/backups:/data/geopulse-backups:rw
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://127.0.0.1:8080/api/v1/system/health"]
+      interval: 10s
+      timeout: 5s
+      retries: 20
+      start_period: 20s
+  geopulse-keygen:
+    hostname: geopulse-keygen
+    container_name: geopulse-keygen
+    image: alpine:latest
+    restart: "no"
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/geopulse/keys:/keys:rw
+    command:
+      - sh
+      - -ec
+      - |
+        mkdir -p /keys
+        if [ ! -f /keys/ai-encryption-key.txt ]; then
+          command -v openssl >/dev/null 2>&1 || apk add --no-cache openssl
+          openssl rand -base64 32 > /keys/ai-encryption-key.txt
+          chmod 644 /keys/ai-encryption-key.txt
+        fi
+  geopulse-db:
+    hostname: geopulse-db
+    container_name: geopulse-db
+    image: postgis/postgis:18-3.6
+    restart: unless-stopped
+    shm_size: 256mb
+    environment:
+      - POSTGRES_USER=geopulse
+      - POSTGRES_PASSWORD=${GEOPULSE_DB_PASSWORD}
+      - POSTGRES_DB=geopulse
+    networks:
+      - proxy
+    volumes:
+      # PostgreSQL 18 keeps its data in a versioned folder under /var/lib/postgresql.
+      - ${APPFOLDER}/geopulse/db:/var/lib/postgresql:rw
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U geopulse -d geopulse"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 30s
 networks:
   proxy:
     driver: bridge

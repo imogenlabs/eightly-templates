@@ -9,7 +9,8 @@ services:
       - PGID=${PGID:-1000}
       - PUID=${PUID:-1000}
       - TZ=${TZ:-UTC}
-      - NAVIDROME_API_URL=http://IP_ADDRESS:4533
+      - DEFAULT_METADATA_PROVIDER=deezer
+      - DOWNLOAD_DIR=/app/downloads
       - NAVIDROME_SYNC_ENABLED=false
       - SPOTIFY_REDIRECT_URI=http://localhost:8000/callback
       - OUTPUT_FORMAT=mp3
@@ -20,7 +21,6 @@ services:
       - API_HOST=0.0.0.0
       - API_PORT=8000
       - NAVIDROME_MUSIC_PATH=/music
-      - YOUTUBE_COOKIES_PATH=/app/youtube_cookies.txt
       - CORS_ORIGINS=http://localhost:3000,http://127.0.0.1:3000
     ports:
       - 8000:8000/tcp
@@ -28,8 +28,7 @@ services:
       - proxy
     volumes:
       - array_music:/music:rw
-      - ${APPFOLDER}/music_downloader/downloads:/app/downloads:rw
-      - ${APPFOLDER}/music_downloader/youtube_cookies.txt:/app/youtube_cookies.txt:ro
+      - ${APPFOLDER}/musikat/downloads:/app/downloads:rw
     healthcheck:
       test: ["CMD-SHELL", "for f in /proc/net/tcp /proc/net/tcp6; do [ -r $$f ] || continue; while read -r n a b s r; do case \"$$a/$$s\" in *:1F40/0A) exit 0;; esac; done < $$f; done; exit 1 # port 8000 listening"]
       interval: 30s

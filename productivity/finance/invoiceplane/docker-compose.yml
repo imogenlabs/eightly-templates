@@ -1,13 +1,59 @@
-version: "3"
 services:
   invoiceplane:
-    image: c8n.io/mpldr/invoiceplane:latest
+    hostname: invoiceplane
     container_name: invoiceplane
+    image: c8n.io/mpldr/invoiceplane:latest
+    restart: unless-stopped
+    depends_on:
+      invoiceplane-db:
+        condition: service_healthy
+    environment:
+      - TZ=${TZ:-UTC}
+      - IP_URL=${INVOICEPLANE_URL:-http://localhost:4895}
+      - DB_HOSTNAME=invoiceplane-db
+      - DB_PORT=3306
+      - DB_USERNAME=invoiceplane
+      - DB_PASSWORD=${INVOICEPLANE_DB_PASSWORD}
+      - DB_DATABASE=invoiceplane
+      - ENCRYPTION_KEY=${INVOICEPLANE_ENCRYPTION_KEY}
+      - DEFAULT_ADMIN_EMAIL=${INVOICEPLANE_ADMIN_EMAIL:-admin@localhost}
+      - DEFAULT_ADMIN_PASSWORD=${INVOICEPLANE_ADMIN_PASSWORD}
+    ports:
+      - 4895:80/tcp
+    networks:
+      - proxy
+    volumes:
+      # only the customer files and archived PDFs are kept; binding the whole uploads or
+      # storage folder would hide the folders the image ships there and the app would not start
+      - ${APPFOLDER}/invoiceplane/customer_files:/var/www/html/uploads/customer_files
+      - ${APPFOLDER}/invoiceplane/archive:/var/www/html/uploads/archive
+    healthcheck:
+      test: ["CMD-SHELL", "curl -fsS -o /dev/null http://127.0.0.1:80/ || exit 1"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 60s
+  invoiceplane-db:
+    hostname: invoiceplane-db
+    container_name: invoiceplane-db
+    image: mariadb:11
     restart: unless-stopped
     environment:
-      - IP_URL=${INVOICEPLANE_URL}
-      - PUID=${PUID:-1000}
-      - PGID=${PGID:-1000}
-      - TZ=${TZ}
+      - MARIADB_ROOT_PASSWORD=${INVOICEPLANE_DB_PASSWORD}
+      - MARIADB_DATABASE=invoiceplane
+      - MARIADB_USER=invoiceplane
+      - MARIADB_PASSWORD=${INVOICEPLANE_DB_PASSWORD}
+    networks:
+      - proxy
     volumes:
-      - ${APPFOLDER}/invoiceplane:/config
+      - ${APPFOLDER}/invoiceplane/db:/var/lib/mysql
+    healthcheck:
+      test: ["CMD", "healthcheck.sh", "--connect", "--innodb_initialized"]
+      start_period: 10s
+      interval: 10s
+      timeout: 5s
+      retries: 5
+networks:
+  proxy:
+    driver: bridge
+    external: true

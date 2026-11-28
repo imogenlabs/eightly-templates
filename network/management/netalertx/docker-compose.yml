@@ -10,6 +10,10 @@ services:
       - PUID=${PUID:-1000}
       - TZ=${TZ:-UTC}
     network_mode: host
+    cap_add:
+      - NET_ADMIN
+    tmpfs:
+      - /tmp:mode=1700,uid=0,gid=0,rw,noexec,nosuid,nodev,async,noatime,nodiratime
     volumes:
       - ${APPFOLDER}/netalertx/data:/data:rw
       - /etc/localtime:/etc/localtime:ro

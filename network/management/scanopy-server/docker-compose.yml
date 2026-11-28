@@ -9,6 +9,13 @@ services:
       - PGID=${PGID:-1000}
       - PUID=${PUID:-1000}
       - TZ=${TZ:-UTC}
+      - SCANOPY_LOG_LEVEL=info
+      - SCANOPY_DATABASE_URL=postgresql://postgres:${SCANOPY_DB_PASSWORD}@scanopy-db:5432/scanopy
+      - SCANOPY_WEB_EXTERNAL_PATH=/app/static
+      - SCANOPY_PUBLIC_URL=${SCANOPY_PUBLIC_URL:-http://localhost:60072}
+    depends_on:
+      scanopy-db:
+        condition: service_healthy
     ports:
       - 60072:60072/tcp
     networks:
@@ -16,7 +23,7 @@ services:
     volumes:
       - ${APPFOLDER}/scanopy-server/data:/data:rw
     healthcheck:
-      test: ["CMD-SHELL", "curl -fsS -o /dev/null 'http://127.0.0.1:60072/' || exit 1"]
+      test: ["CMD-SHELL", "curl -fsS -o /dev/null http://127.0.0.1:60072/api/health || exit 1"]
       interval: 30s
       timeout: 10s
       retries: 3
@@ -31,6 +38,25 @@ services:
       - "traefik.http.routers.scanopy-server-rtr.middlewares=chain-authelia@file"
       - "traefik.http.routers.scanopy-server-rtr.service=scanopy-server-svc"
       - "traefik.http.services.scanopy-server-svc.loadbalancer.server.port=60072"
+  scanopy-db:
+    hostname: scanopy-db
+    container_name: scanopy-db
+    image: postgres:17-alpine
+    restart: unless-stopped
+    environment:
+      - POSTGRES_USER=postgres
+      - POSTGRES_PASSWORD=${SCANOPY_DB_PASSWORD}
+      - POSTGRES_DB=scanopy
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/scanopy-server/db:/var/lib/postgresql/data:rw
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres -d scanopy"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 20s
 networks:
   proxy:
     driver: bridge

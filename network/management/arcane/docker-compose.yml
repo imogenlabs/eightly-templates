@@ -3,13 +3,14 @@ services:
   arcane:
     hostname: arcane
     container_name: arcane
-    image: ghcr.io/getarcaneapp/arcane:latest
+    image: getarcaneapp/manager:latest
     restart: unless-stopped
     environment:
       - PGID=${PGID:-1000}
       - PUID=${PUID:-1000}
       - TZ=${TZ:-UTC}
-      - APP_URL=http://localhost:3552
+      - ARCANE_PROJECTS_DIRECTORY=${APPFOLDER}/arcane/projects
+      - ARCANE_ENCRYPTION_KEY=${ARCANE_ENCRYPTION_KEY}
     ports:
       - 3552:3552/tcp
     networks:
@@ -17,10 +18,14 @@ services:
     volumes:
       - ${APPFOLDER}/arcane:/app/data:rw
       - /var/run/docker.sock:/var/run/docker.sock:rw
-      - ${APPFOLDER}/arcane/projects:/app/data/projects:rw
-    # EOS-2715: no health check on purpose; the image has no shell and no health check of its own, so nothing can be run inside it to check the app.
+      # Compose projects keep the same path inside and outside, so their relative binds resolve on the host.
+      - ${APPFOLDER}/arcane/projects:${APPFOLDER}/arcane/projects:rw
     healthcheck:
-      disable: true
+      test: ["CMD", "./arcane", "health", "--timeout", "2s"]
+      interval: 10s
+      timeout: 3s
+      retries: 5
+      start_period: 15s
     labels:
       - "traefik.enable=true"
       - "traefik.docker.network=proxy"

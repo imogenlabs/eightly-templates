@@ -1,19 +1,18 @@
-version: "3"
+---
 services:
   priviblur:
     image: quay.io/syeopite/priviblur:latest
+    hostname: priviblur
     container_name: priviblur
     restart: unless-stopped
     ports:
-      - 1:8000
-      - 8000:8000
-      - 999:1000
+      - 8000:8000/tcp
     environment:
       - PUID=${PUID:-1000}
       - PGID=${PGID:-1000}
-      - TZ=${TZ}
+      - TZ=${TZ:-UTC}
     volumes:
-      - ${APPFOLDER}/priviblur:/config
+      - ${APPFOLDER}/priviblur/config.toml:/priviblur/config.toml:rw
     networks:
       - proxy
     healthcheck:

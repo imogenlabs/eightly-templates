@@ -1,0 +1,67 @@
+# Minimal maubot config, trimmed from upstream's example-config.yaml.
+database: sqlite:/data/maubot.db
+crypto_db_pickle_key: mau.crypto
+crypto_database: default
+
+plugin_directories:
+    upload: /data/plugins
+    load:
+    - /data/plugins
+    trash: /data/trash
+
+plugin_databases:
+    sqlite: /data/dbs
+    postgres: null
+    postgres_max_conns_per_plugin: 3
+    postgres_opts: {}
+
+server:
+    hostname: 0.0.0.0
+    port: 29316
+    public_url: http://localhost:29316
+    ui_base_path: /_matrix/maubot
+    plugin_base_path: /_matrix/maubot/plugin/
+    override_resource_path: /opt/maubot/frontend
+    unshared_secret: generate
+
+homeservers:
+    matrix.org:
+        url: https://matrix-client.matrix.org
+        secret: null
+
+# Plaintext passwords are bcrypted on startup. Add a line such as `admin: <password>`
+# to be able to sign in to the management page; an empty password prevents login.
+admins:
+    root: ""
+
+api_features:
+    login: true
+    plugin: true
+    plugin_upload: true
+    instance: true
+    instance_database: true
+    client: true
+    client_proxy: true
+    client_auth: true
+    dev_open: true
+    log: true
+
+logging:
+    version: 1
+    formatters:
+        normal:
+            format: "[%(asctime)s] [%(levelname)s@%(name)s] %(message)s"
+    handlers:
+        console:
+            class: logging.StreamHandler
+            formatter: normal
+    loggers:
+        maubot:
+            level: INFO
+        mau:
+            level: INFO
+        aiohttp:
+            level: INFO
+    root:
+        level: INFO
+        handlers: [console]

@@ -5,6 +5,7 @@ services:
     container_name: mailrise
     image: yoryan/mailrise
     restart: unless-stopped
+    command: ["/etc/mailrise/mailrise.conf"]
     environment:
       - PGID=${PGID:-1000}
       - PUID=${PUID:-1000}

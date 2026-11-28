@@ -19,6 +19,8 @@ services:
       timeout: 10s
       retries: 3
       start_period: 30s
+    depends_on:
+      - filemanagerui-api
     labels:
       - "traefik.enable=true"
       - "traefik.docker.network=proxy"
@@ -29,6 +31,23 @@ services:
       - "traefik.http.routers.filemanagerui-rtr.middlewares=chain-authelia@file"
       - "traefik.http.routers.filemanagerui-rtr.service=filemanagerui-svc"
       - "traefik.http.services.filemanagerui-svc.loadbalancer.server.port=8764"
+  # The web UI's nginx proxies to a host called file-manager-api on port 8000, so the API answers to that name too.
+  filemanagerui-api:
+    hostname: filemanagerui-api
+    container_name: filemanagerui-api
+    image: jandrop/file-manager-api:latest
+    restart: unless-stopped
+    environment:
+      - PGID=${PGID:-1000}
+      - PUID=${PUID:-1000}
+      - TZ=${TZ:-UTC}
+      - BASE_PATH=/mnt/user
+    networks:
+      proxy:
+        aliases:
+          - file-manager-api
+    volumes:
+      - ${POOL_ROOT:-/mnt}/data:/mnt/user:rw
 networks:
   proxy:
     driver: bridge

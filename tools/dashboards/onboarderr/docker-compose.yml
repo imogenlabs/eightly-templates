@@ -14,8 +14,12 @@ services:
     networks:
       - proxy
     volumes:
-      - ${APPFOLDER}/onboarderr:/app:rw
-      - ${APPFOLDER}/onboarderr/opt/disk1:/opt/disk1:ro
+      # The image keeps its code in /app, so only the owner's state is bound over it.
+      - ${APPFOLDER}/onboarderr/.env:/app/.env:rw
+      - ${APPFOLDER}/onboarderr/library_notes.json:/app/library_notes.json:rw
+      - ${APPFOLDER}/onboarderr/plex_submissions.json:/app/plex_submissions.json:rw
+      - ${APPFOLDER}/onboarderr/audiobookshelf_submissions.json:/app/audiobookshelf_submissions.json:rw
+      - ${APPFOLDER}/onboarderr/posters:/app/static/posters:rw
     healthcheck:
       test: ["CMD-SHELL", "for f in /proc/net/tcp /proc/net/tcp6; do [ -r $$f ] || continue; while read -r n a b s r; do case \"$$a/$$s\" in *:2710/0A) exit 0;; esac; done < $$f; done; exit 1 # port 10000 listening"]
       interval: 30s

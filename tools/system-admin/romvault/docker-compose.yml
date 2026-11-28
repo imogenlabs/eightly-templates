@@ -16,17 +16,14 @@ services:
       - DISPLAY_HEIGHT=768
       - SECURE_CONNECTION=0
       - DARK_MODE=0
-      - TAKE_CONFIG_OWNERSHIP=0
-      - IONICE_CLASS=0
-      - IONICE_LEVEL=4
     ports:
       - 8801:5800/tcp
       - 8901:5900/tcp
     networks:
       - proxy
     volumes:
-      - ${APPFOLDER}/ROMVault/DatRoot:/config/DatRoot:rw,slave
-      - ${APPFOLDER}/ROMVault/RomRoot:/config/RomRoot:rw,slave
+      - ${APPFOLDER}/ROMVault/DatRoot:/config/DatRoot:rw
+      - ${APPFOLDER}/ROMVault/RomRoot:/config/RomRoot:rw
       - ${APPFOLDER}/ROMVault/ToSort:/config/ToSort:rw
       - ${APPFOLDER}/ROMVault:/config:rw
     healthcheck:

@@ -15,14 +15,8 @@ services:
       - proxy
     volumes:
       - ${APPFOLDER}/trailarr:/config:rw
-      - ${APPFOLDER}/trailarrRADARR_ROOT_FOLDER:RADARR_ROOT_FOLDER:rw
-      - ${APPFOLDER}/trailarrSONARR_ROOT_FOLDER:SONARR_ROOT_FOLDER:rw
-    healthcheck:
-      test: ["CMD-SHELL", "curl -fsS -o /dev/null 'http://127.0.0.1:7889/' || exit 1"]
-      interval: 30s
-      timeout: 10s
-      retries: 3
-      start_period: 30s
+      # Same /data as Radarr and Sonarr, so Trailarr sees library paths exactly as they do
+      - unionfs_data:/data
     labels:
       - "traefik.enable=true"
       - "traefik.docker.network=proxy"
@@ -37,3 +31,10 @@ networks:
   proxy:
     driver: bridge
     external: true
+volumes:
+  unionfs_data:
+    driver: local
+    driver_opts:
+      type: none
+      o: bind
+      device: ${POOL_ROOT:-/mnt}/data

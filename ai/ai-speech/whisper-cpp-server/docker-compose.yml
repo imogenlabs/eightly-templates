@@ -3,7 +3,8 @@ services:
   whisper-cpp-server:
     hostname: whisper-cpp-server
     container_name: whisper-cpp-server
-    image: litongjava/whisper-cpp-server:1.0.0
+    # the -base-en tag is the same 1.0.0 release with the English base model built in
+    image: litongjava/whisper-cpp-server:1.0.0-base-en
     restart: unless-stopped
     environment:
       - PGID=${PGID:-1000}
@@ -13,8 +14,6 @@ services:
       - 8080:8080/tcp
     networks:
       - proxy
-    volumes:
-      - ${APPFOLDER}/whisper-cpp-server/models/model.bin:/models/model.bin:rw
     healthcheck:
       test: ["CMD-SHELL", "for f in /proc/net/tcp /proc/net/tcp6; do [ -r $$f ] || continue; while read -r n a b s r; do case \"$$a/$$s\" in *:1F90/0A) exit 0;; esac; done < $$f; done; exit 1 # port 8080 listening"]
       interval: 30s

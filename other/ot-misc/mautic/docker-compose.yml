@@ -1,12 +1,119 @@
-version: "3"
+---
 services:
   mautic:
-    image: mautic/mautic:latest
+    hostname: mautic
     container_name: mautic
+    image: mautic/mautic:latest
+    restart: unless-stopped
+    depends_on:
+      mautic-db:
+        condition: service_healthy
+    environment:
+      - TZ=${TZ:-UTC}
+      - DOCKER_MAUTIC_ROLE=mautic_web
+      - MAUTIC_DB_HOST=mautic-db
+      - MAUTIC_DB_PORT=3306
+      - MAUTIC_DB_DATABASE=mautic
+      - MAUTIC_DB_USER=mautic
+      - MAUTIC_DB_PASSWORD=${MAUTIC_DB_PASSWORD}
+      - MAUTIC_MESSENGER_DSN_EMAIL=doctrine://default
+      - MAUTIC_MESSENGER_DSN_HIT=doctrine://default
+    ports:
+      - 8088:80/tcp
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/mautic/config:/var/www/html/config:rw
+      - ${APPFOLDER}/mautic/logs:/var/www/html/var/logs:rw
+      - ${APPFOLDER}/mautic/media/files:/var/www/html/docroot/media/files:rw
+      - ${APPFOLDER}/mautic/media/images:/var/www/html/docroot/media/images:rw
+    healthcheck:
+      test: ["CMD-SHELL", "curl -fsS -o /dev/null http://127.0.0.1:80/ || exit 1"]
+      interval: 30s
+      timeout: 10s
+      retries: 5
+      start_period: 90s
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.mautic-rtr.entrypoints=https"
+      - "traefik.http.routers.mautic-rtr.rule=Host(`mautic.${DOMAIN}`)"
+      - "traefik.http.routers.mautic-rtr.tls=true"
+      - "traefik.http.routers.mautic-rtr.tls.certresolver=cloudflare"
+      - "traefik.http.routers.mautic-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.mautic-rtr.service=mautic-svc"
+      - "traefik.http.services.mautic-svc.loadbalancer.server.port=80"
+  mautic-cron:
+    hostname: mautic-cron
+    container_name: mautic-cron
+    image: mautic/mautic:latest
+    restart: unless-stopped
+    depends_on:
+      mautic-db:
+        condition: service_healthy
+    environment:
+      - TZ=${TZ:-UTC}
+      - DOCKER_MAUTIC_ROLE=mautic_cron
+      - MAUTIC_DB_HOST=mautic-db
+      - MAUTIC_DB_PORT=3306
+      - MAUTIC_DB_DATABASE=mautic
+      - MAUTIC_DB_USER=mautic
+      - MAUTIC_DB_PASSWORD=${MAUTIC_DB_PASSWORD}
+      - MAUTIC_MESSENGER_DSN_EMAIL=doctrine://default
+      - MAUTIC_MESSENGER_DSN_HIT=doctrine://default
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/mautic/config:/var/www/html/config:rw
+      - ${APPFOLDER}/mautic/logs:/var/www/html/var/logs:rw
+      - ${APPFOLDER}/mautic/media/files:/var/www/html/docroot/media/files:rw
+      - ${APPFOLDER}/mautic/media/images:/var/www/html/docroot/media/images:rw
+  mautic-worker:
+    hostname: mautic-worker
+    container_name: mautic-worker
+    image: mautic/mautic:latest
+    restart: unless-stopped
+    depends_on:
+      mautic-db:
+        condition: service_healthy
+    environment:
+      - TZ=${TZ:-UTC}
+      - DOCKER_MAUTIC_ROLE=mautic_worker
+      - MAUTIC_DB_HOST=mautic-db
+      - MAUTIC_DB_PORT=3306
+      - MAUTIC_DB_DATABASE=mautic
+      - MAUTIC_DB_USER=mautic
+      - MAUTIC_DB_PASSWORD=${MAUTIC_DB_PASSWORD}
+      - MAUTIC_MESSENGER_DSN_EMAIL=doctrine://default
+      - MAUTIC_MESSENGER_DSN_HIT=doctrine://default
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/mautic/config:/var/www/html/config:rw
+      - ${APPFOLDER}/mautic/logs:/var/www/html/var/logs:rw
+      - ${APPFOLDER}/mautic/media/files:/var/www/html/docroot/media/files:rw
+      - ${APPFOLDER}/mautic/media/images:/var/www/html/docroot/media/images:rw
+  mautic-db:
+    hostname: mautic-db
+    container_name: mautic-db
+    image: mysql:lts
     restart: unless-stopped
     environment:
-      - PUID=${PUID:-1000}
-      - PGID=${PGID:-1000}
-      - TZ=${TZ}
+      - MYSQL_ROOT_PASSWORD=${MAUTIC_DB_ROOT_PASSWORD}
+      - MYSQL_DATABASE=mautic
+      - MYSQL_USER=mautic
+      - MYSQL_PASSWORD=${MAUTIC_DB_PASSWORD}
+    networks:
+      - proxy
     volumes:
-      - ${APPFOLDER}/mautic:/config
+      - ${APPFOLDER}/mautic/db:/var/lib/mysql:rw
+    healthcheck:
+      test: ["CMD-SHELL", "mysqladmin ping -h 127.0.0.1 -u root -p$$MYSQL_ROOT_PASSWORD"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+      start_period: 30s
+networks:
+  proxy:
+    driver: bridge
+    external: true

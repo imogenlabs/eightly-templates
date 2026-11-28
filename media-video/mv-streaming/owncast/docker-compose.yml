@@ -3,8 +3,10 @@ services:
   owncast:
     hostname: owncast
     container_name: owncast
-    image: ghcr.io/ich777/owncast
+    image: owncast/owncast:latest
     restart: unless-stopped
+    # the bind folder is created root-owned; the image's own user (101) could not write its database there
+    user: "0:0"
     environment:
       - PGID=${PGID:-1000}
       - PUID=${PUID:-1000}
@@ -15,7 +17,7 @@ services:
     networks:
       - proxy
     volumes:
-      - ${APPFOLDER}/owncast/owncast:/owncast:rw
+      - ${APPFOLDER}/owncast/data:/app/data:rw
     healthcheck:
       test: ["CMD-SHELL", "wget --no-verbose --tries=1 --spider http://127.0.0.1:8080/ || exit 1"]
       interval: 30s

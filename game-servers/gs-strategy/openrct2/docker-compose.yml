@@ -6,9 +6,14 @@ services:
     image: ghcr.io/ich777/openrct2server
     restart: unless-stopped
     environment:
-      - PGID=${PGID:-1000}
-      - PUID=${PUID:-1000}
+      - UID=${PUID:-1000}
+      - GID=${PGID:-1000}
       - TZ=${TZ:-UTC}
+      - GAME_VERSION=latest
+      - GAME_PORT=11753
+      # The image ships GAME_CONFIG as the word "template" and passes it to the server as an argument
+      - GAME_CONFIG=--password ${OPENRCT2_SERVER_PASSWORD}
+      - GAME_SAVE_NAME=docker.sv6
     ports:
       - 11753:11753/tcp
     networks:
@@ -16,21 +21,11 @@ services:
     volumes:
       - ${APPFOLDER}/openrct2/serverdata/serverfiles:/serverdata/serverfiles:rw
     healthcheck:
-      test: ["CMD-SHELL", "wget --no-verbose --tries=1 --spider http://127.0.0.1:11753/ || exit 1"]
+      test: ["CMD-SHELL", "cat /proc/net/tcp /proc/net/tcp6 2>/dev/null | grep -qE '^ *[0-9]+: [0-9A-F]+:2DE9 [0-9A-F]+:[0-9A-F]+ 0A '"]
       interval: 30s
       timeout: 10s
       retries: 3
-      start_period: 30s
-    labels:
-      - "traefik.enable=true"
-      - "traefik.docker.network=proxy"
-      - "traefik.http.routers.openrct2-rtr.entrypoints=https"
-      - "traefik.http.routers.openrct2-rtr.rule=Host(`openrct2.${DOMAIN}`)"
-      - "traefik.http.routers.openrct2-rtr.tls=true"
-      - "traefik.http.routers.openrct2-rtr.tls.certresolver=cloudflare"
-      - "traefik.http.routers.openrct2-rtr.middlewares=chain-authelia@file"
-      - "traefik.http.routers.openrct2-rtr.service=openrct2-svc"
-      - "traefik.http.services.openrct2-svc.loadbalancer.server.port=11753"
+      start_period: 10m
 networks:
   proxy:
     driver: bridge

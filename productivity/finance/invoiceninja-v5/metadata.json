@@ -1,14 +1,29 @@
 {
   "name": "invoiceninja-v5",
   "displayName": "Invoiceninja V5",
-  "description": "Invoice Ninja v5: an open-source invoicing and time-tracking app built with Laravel https://www.invoiceninja.com. This container requires a separate MySQL running container and the credentials pass...",
+  "description": "Invoice Ninja v5: an open-source invoicing and time-tracking app. Installs with its own MySQL database, Redis and a small web server. Sign in with the admin email and password you set at install.",
   "projectUrl": "https://www.invoiceninja.com/",
   "iconUrl": "https://raw.githubusercontent.com/selfhosters/unRAID-CA-templates/master/templates/img/invoiceninja.png",
   "author": "mihai",
-  "publisher": "maihai",
+  "publisher": "invoiceninja",
   "iconSource": "https://raw.githubusercontent.com/selfhosters/unRAID-CA-templates/master/templates/img/invoiceninja.png",
   "iconSha256": "5cafcee289e461d056897b9bd9cbecdfd7ee53902df591c145fd6aa0184b6f3c",
   "requiredEnv": [
-    "MAIL_HOST"
+    "INVOICENINJA_V5_ADMIN_EMAIL",
+    "INVOICENINJA_V5_ADMIN_PASSWORD",
+    "INVOICENINJA_V5_DB_PASSWORD",
+    "INVOICENINJA_V5_REDIS_PASSWORD",
+    "INVOICENINJA_V5_SECRET_KEY"
+  ],
+  "secretFormats": {
+    "INVOICENINJA_V5_SECRET_KEY": "base64-32"
+  },
+  "configFiles": [
+    {
+      "path": "/etc/nginx/conf.d/default.conf",
+      "seed": "seed/default.conf",
+      "reason": "Invoice Ninja's app container speaks FastCGI only; nginx must serve the site's files and pass every PHP request to the app on port 9000.",
+      "docs": "https://github.com/invoiceninja/dockerfiles/tree/debian"
+    }
   ]
 }

@@ -5,19 +5,51 @@ services:
     container_name: fritzinfluxdb
     image: bbricardo/fritzinfluxdb:latest
     restart: unless-stopped
+    depends_on:
+      fritzinfluxdb-db:
+        condition: service_healthy
     environment:
-      - PGID=${PGID:-1000}
-      - PUID=${PUID:-1000}
-      - TZ=Europe/Berlin
+      - TZ=${TZ:-UTC}
+      # The Fritz!Box is the owner's own router: its address, and a Fritz!Box user with its password.
+      - FRITZBOX_HOSTNAME=${FRITZBOX_HOSTNAME:-192.168.178.1}
+      - FRITZBOX_USERNAME=${FRITZBOX_USERNAME}
+      - FRITZBOX_PASSWORD=${FRITZBOX_PASSWORD}
+      - FRITZBOX_TIMEZONE=${TZ:-Europe/Berlin}
       - INFLUXDB_VERSION=2
-      - INFLUXDB_TLS_ENABLED=true
+      - INFLUXDB_HOSTNAME=fritzinfluxdb-db
+      - INFLUXDB_PORT=8086
+      - INFLUXDB_TLS_ENABLED=false
+      - INFLUXDB_ORGANISATION=fritzinfluxdb
+      - INFLUXDB_BUCKET=fritzinfluxdb
+      - INFLUXDB_TOKEN=${FRITZINFLUXDB_DB_TOKEN}
+    networks:
+      - proxy
+    # EOS-2715: no health check on purpose; the image has no web port and no tool a shell check could use.
+    healthcheck:
+      disable: true
+  fritzinfluxdb-db:
+    hostname: fritzinfluxdb-db
+    container_name: fritzinfluxdb-db
+    image: influxdb:2
+    restart: unless-stopped
+    environment:
+      - DOCKER_INFLUXDB_INIT_MODE=setup
+      - DOCKER_INFLUXDB_INIT_USERNAME=admin
+      - DOCKER_INFLUXDB_INIT_PASSWORD=${FRITZINFLUXDB_DB_PASSWORD}
+      - DOCKER_INFLUXDB_INIT_ORG=fritzinfluxdb
+      - DOCKER_INFLUXDB_INIT_BUCKET=fritzinfluxdb
+      - DOCKER_INFLUXDB_INIT_ADMIN_TOKEN=${FRITZINFLUXDB_DB_TOKEN}
     networks:
       - proxy
     volumes:
-      - ${APPFOLDER}/fritzinfluxdb/data:/app/data:rw
-    # EOS-2715: no health check on purpose; the check ran a tool this image does not contain, and the template publishes no web port and names no process that a shell check could look for.
+      - ${APPFOLDER}/fritzinfluxdb/db:/var/lib/influxdb2
+      - ${APPFOLDER}/fritzinfluxdb/db-config:/etc/influxdb2
     healthcheck:
-      disable: true
+      test: ["CMD-SHELL", "influx ping --host http://127.0.0.1:8086"]
+      interval: 10s
+      timeout: 10s
+      retries: 5
+      start_period: 30s
 networks:
   proxy:
     driver: bridge

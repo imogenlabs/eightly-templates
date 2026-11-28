@@ -5,11 +5,20 @@ services:
     container_name: receipt-wrangler
     image: noah231515/receipt-wrangler:latest
     restart: unless-stopped
+    depends_on:
+      receipt-wrangler-redis:
+        condition: service_healthy
     environment:
       - PGID=${PGID:-1000}
       - PUID=${PUID:-1000}
       - TZ=${TZ:-UTC}
-      - DB_PORT=0
+      - DB_ENGINE=sqlite
+      - DB_FILENAME=wrangler.db
+      - ENCRYPTION_KEY=${RECEIPT_WRANGLER_ENCRYPTION_KEY}
+      - SECRET_KEY=${RECEIPT_WRANGLER_SECRET_KEY}
+      - REDIS_HOST=receipt-wrangler-redis
+      - REDIS_PORT=6379
+      - REDIS_PASSWORD=${RECEIPT_WRANGLER_REDIS_PASSWORD}
     ports:
       - 80:80/tcp
     networks:
@@ -34,6 +43,23 @@ services:
       - "traefik.http.routers.receipt-wrangler-rtr.middlewares=chain-authelia@file"
       - "traefik.http.routers.receipt-wrangler-rtr.service=receipt-wrangler-svc"
       - "traefik.http.services.receipt-wrangler-svc.loadbalancer.server.port=80"
+  receipt-wrangler-redis:
+    hostname: receipt-wrangler-redis
+    container_name: receipt-wrangler-redis
+    image: redis:7-alpine
+    restart: unless-stopped
+    command: ["redis-server", "--requirepass", "${RECEIPT_WRANGLER_REDIS_PASSWORD}"]
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/receipt-wrangler/redis:/data:rw
+    healthcheck:
+      test: ["CMD-SHELL", "redis-cli -a $$REDIS_PASSWORD ping | grep -q PONG"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    environment:
+      - REDIS_PASSWORD=${RECEIPT_WRANGLER_REDIS_PASSWORD}
 networks:
   proxy:
     driver: bridge

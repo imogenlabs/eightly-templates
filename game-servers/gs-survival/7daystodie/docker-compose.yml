@@ -6,9 +6,13 @@ services:
     image: ghcr.io/ich777/steamcmd:7dtd
     restart: unless-stopped
     environment:
-      - PGID=${PGID:-1000}
-      - PUID=${PUID:-1000}
       - TZ=${TZ:-UTC}
+      - UID=${PUID:-1000}
+      - GID=${PGID:-1000}
+      - GAME_ID=294420
+      - SERVERCONFIG=serverconfig.xml
+      - GAME_PARAMS=-logfile 7DaysToDie_Data/output_log.txt
+      - ENABLE_BEPINEX=false
     ports:
       - 26900:26900/tcp
       - 26900:26900/udp
@@ -28,7 +32,7 @@ services:
       interval: 30s
       timeout: 10s
       retries: 3
-      start_period: 30s
+      start_period: 30m
 
 networks:
   proxy:

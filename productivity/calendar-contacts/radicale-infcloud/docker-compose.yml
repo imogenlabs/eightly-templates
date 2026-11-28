@@ -9,15 +9,31 @@ services:
       - PGID=${PGID:-1000}
       - PUID=${PUID:-1000}
       - TZ=${TZ:-UTC}
+      # The image carries its own /config/config (listens on 0.0.0.0:5232, data in /data/collections);
+      # this turns on the InfCloud web interface in it. Binding an empty folder over /config hid that file.
+      - RADICALE_CONFIG_WEB_TYPE=radicale_infcloud
+      # The image ships with auth type none (anyone could log in), so switch to a password file that is
+      # written from the two settings below at every start.
+      - RADICALE_CONFIG_AUTH_TYPE=htpasswd
+      - RADICALE_CONFIG_AUTH_HTPASSWD_FILENAME=/config/users
+      - RADICALE_CONFIG_AUTH_HTPASSWD_ENCRYPTION=plain
+      - ADMIN_USER=${RADICALE_INFCLOUD_ADMIN_USER:-admin}
+      - ADMIN_PASSWORD=${RADICALE_INFCLOUD_ADMIN_PASSWORD}
+      # The entrypoint hands /data to the radicale user, so the empty app folder is writable.
+      - TAKE_FILE_OWNERSHIP=true
+    # Run as root first (to write the users file), then drop to radicale the way the image's entrypoint does.
+    command:
+      - sh
+      - -c
+      - printf '%s:%s\n' "$$ADMIN_USER" "$$ADMIN_PASSWORD" > /config/users && chown radicale:radicale /config/users && chmod 600 /config/users && exec su-exec radicale /venv/bin/radicale --config /config/config
     ports:
       - 5232:5232/tcp
     networks:
       - proxy
     volumes:
-      - ${APPFOLDER}/radicale/config:/config:ro
-      - ${APPFOLDER}/radicale/data:/data:rw
+      - ${APPFOLDER}/radicale-infcloud/data:/data:rw
     healthcheck:
-      test: ["CMD-SHELL", "wget --no-verbose --tries=1 --spider http://127.0.0.1:5232/ || exit 1"]
+      test: ["CMD-SHELL", "for f in /proc/net/tcp /proc/net/tcp6; do [ -r $$f ] || continue; while read -r n a b s r; do case \"$$a/$$s\" in *:1470/0A) exit 0;; esac; done < $$f; done; exit 1 # port 5232 listening"]
       interval: 30s
       timeout: 10s
       retries: 3

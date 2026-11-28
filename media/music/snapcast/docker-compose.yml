@@ -9,6 +9,10 @@ services:
       - PGID=${PGID:-1000}
       - PUID=${PUID:-1000}
       - TZ=${TZ:-UTC}
+    command: ["snapserver", "-s", "pipe:///data/snapfifo?name=Default&sampleformat=48000:16:2"]
+    ports:
+      - 1704:1704/tcp
+      - 1705:1705/tcp
     networks:
       - proxy
     volumes:

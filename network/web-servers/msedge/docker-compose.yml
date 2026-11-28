@@ -5,6 +5,7 @@ services:
     container_name: msedge
     image: lscr.io/linuxserver/msedge
     restart: unless-stopped
+    shm_size: 1gb # Edge will not launch without it (linuxserver docs)
     environment:
       - PGID=${PGID:-1000}
       - PUID=${PUID:-1000}

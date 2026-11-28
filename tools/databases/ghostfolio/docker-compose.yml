@@ -5,23 +5,33 @@ services:
     container_name: ghostfolio
     image: ghostfolio/ghostfolio
     restart: unless-stopped
+    depends_on:
+      ghostfolio-db:
+        condition: service_healthy
+      ghostfolio-redis:
+        condition: service_healthy
     environment:
       - PGID=${PGID:-1000}
       - PUID=${PUID:-1000}
       - TZ=${TZ:-UTC}
+      - REDIS_HOST=ghostfolio-redis
       - REDIS_PORT=6379
-      - DATABASE_URL=${GHOSTFOLIO_CONNECTION_URL}
+      - REDIS_PASSWORD=${GHOSTFOLIO_REDIS_PASSWORD}
+      - POSTGRES_DB=ghostfolio
+      - POSTGRES_USER=ghostfolio
+      - POSTGRES_PASSWORD=${GHOSTFOLIO_DB_PASSWORD}
+      - DATABASE_URL=postgresql://ghostfolio:${GHOSTFOLIO_DB_PASSWORD}@ghostfolio-db:5432/ghostfolio?connect_timeout=300
       # Was the literal `123456`: one credential shared by every install of
       # this template, and the first guess on any wordlist (EOS-1137).
       - JWT_SECRET_KEY=${GHOSTFOLIO_JWT_SECRET_KEY}
-      - ACCESS_TOKEN_SALT=GHOSTFOLIO
+      - ACCESS_TOKEN_SALT=${GHOSTFOLIO_ACCESS_TOKEN_SECRET}
       - NODE_ENV=production
     ports:
       - 3333:3333/tcp
     networks:
       - proxy
     healthcheck:
-      test: ["CMD", "curl", "-f", "http://127.0.0.1:3333/ghost/api/admin/site/"]
+      test: ["CMD", "curl", "-f", "http://127.0.0.1:3333/api/v1/health"]
       interval: 30s
       timeout: 10s
       retries: 3
@@ -36,6 +46,42 @@ services:
       - "traefik.http.routers.ghostfolio-rtr.middlewares=chain-authelia@file"
       - "traefik.http.routers.ghostfolio-rtr.service=ghostfolio-svc"
       - "traefik.http.services.ghostfolio-svc.loadbalancer.server.port=3333"
+  ghostfolio-db:
+    hostname: ghostfolio-db
+    container_name: ghostfolio-db
+    image: postgres:15-alpine
+    restart: unless-stopped
+    environment:
+      - POSTGRES_DB=ghostfolio
+      - POSTGRES_USER=ghostfolio
+      - POSTGRES_PASSWORD=${GHOSTFOLIO_DB_PASSWORD}
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/ghostfolio/db:/var/lib/postgresql/data:rw
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ghostfolio -d ghostfolio"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 30s
+  ghostfolio-redis:
+    hostname: ghostfolio-redis
+    container_name: ghostfolio-redis
+    image: redis:8-alpine
+    restart: unless-stopped
+    command: ["redis-server", "--requirepass", "${GHOSTFOLIO_REDIS_PASSWORD}"]
+    environment:
+      - REDIS_PASSWORD=${GHOSTFOLIO_REDIS_PASSWORD}
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/ghostfolio/redis:/data:rw
+    healthcheck:
+      test: ["CMD-SHELL", "redis-cli -a $$REDIS_PASSWORD ping | grep -q PONG"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
 networks:
   proxy:
     driver: bridge

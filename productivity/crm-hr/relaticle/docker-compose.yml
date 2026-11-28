@@ -3,10 +3,228 @@ services:
   relaticle:
     image: ghcr.io/relaticle/relaticle:latest
     container_name: relaticle
+    hostname: relaticle
     restart: unless-stopped
     environment:
       - PUID=${PUID:-1000}
       - PGID=${PGID:-1000}
-      - TZ=${TZ}
+      - TZ=${TZ:-UTC}
+      - APP_NAME=Relaticle
+      - APP_ENV=production
+      - APP_KEY=base64:${RELATICLE_APP_KEY}
+      - APP_DEBUG=false
+      - APP_TIMEZONE=${TZ:-UTC}
+      - APP_URL=${RELATICLE_APP_URL}
+      # the app answers only hosts it knows (APP_URL and these); the healthcheck calls 127.0.0.1
+      - TRUSTED_HOSTS=127.0.0.1,localhost
+      - REQUIRE_EMAIL_VERIFICATION=false
+      - LOG_CHANNEL=stderr
+      - LOG_LEVEL=warning
+      - DB_CONNECTION=pgsql
+      - DB_HOST=relaticle-db
+      - DB_PORT=5432
+      - DB_DATABASE=relaticle
+      - DB_USERNAME=relaticle
+      - DB_PASSWORD=${RELATICLE_DB_PASSWORD}
+      - REDIS_HOST=relaticle-redis
+      - REDIS_PASSWORD=${RELATICLE_REDIS_PASSWORD}
+      - REDIS_PORT=6379
+      - CACHE_STORE=redis
+      - SESSION_DRIVER=redis
+      - QUEUE_CONNECTION=redis
+      - BROADCAST_CONNECTION=reverb
+      - BROADCAST_REVERB_HOST=relaticle-reverb
+      - BROADCAST_REVERB_PORT=8080
+      - BROADCAST_REVERB_SCHEME=http
+      - MAIL_MAILER=log
+      - AUTORUN_ENABLED=true
+      - AUTORUN_LARAVEL_MIGRATION=true
+      - AUTORUN_LARAVEL_MIGRATION_ISOLATION=true
+    ports:
+      - 8214:8080/tcp
+    networks:
+      - proxy
     volumes:
-      - ${APPFOLDER}/relaticle:/config
+      - ${APPFOLDER}/relaticle/storage:/var/www/html/storage/app:rw
+    depends_on:
+      relaticle-db:
+        condition: service_healthy
+      relaticle-redis:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://127.0.0.1:8080/up"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 60s
+
+  relaticle-horizon:
+    image: ghcr.io/relaticle/relaticle:latest
+    container_name: relaticle-horizon
+    hostname: relaticle-horizon
+    restart: unless-stopped
+    command: ["php", "/var/www/html/artisan", "horizon"]
+    stop_signal: SIGTERM
+    environment:
+      - PUID=${PUID:-1000}
+      - PGID=${PGID:-1000}
+      - TZ=${TZ:-UTC}
+      - APP_NAME=Relaticle
+      - APP_ENV=production
+      - APP_KEY=base64:${RELATICLE_APP_KEY}
+      - APP_DEBUG=false
+      - APP_URL=${RELATICLE_APP_URL}
+      - REQUIRE_EMAIL_VERIFICATION=false
+      - LOG_CHANNEL=stderr
+      - DB_CONNECTION=pgsql
+      - DB_HOST=relaticle-db
+      - DB_PORT=5432
+      - DB_DATABASE=relaticle
+      - DB_USERNAME=relaticle
+      - DB_PASSWORD=${RELATICLE_DB_PASSWORD}
+      - REDIS_HOST=relaticle-redis
+      - REDIS_PASSWORD=${RELATICLE_REDIS_PASSWORD}
+      - REDIS_PORT=6379
+      - CACHE_STORE=redis
+      - QUEUE_CONNECTION=redis
+      - BROADCAST_CONNECTION=reverb
+      - BROADCAST_REVERB_HOST=relaticle-reverb
+      - BROADCAST_REVERB_PORT=8080
+      - BROADCAST_REVERB_SCHEME=http
+      - AUTORUN_ENABLED=false
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/relaticle/storage:/var/www/html/storage/app:rw
+    depends_on:
+      relaticle:
+        condition: service_healthy
+      relaticle-redis:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "healthcheck-horizon"]
+      start_period: 10s
+
+  relaticle-scheduler:
+    image: ghcr.io/relaticle/relaticle:latest
+    container_name: relaticle-scheduler
+    hostname: relaticle-scheduler
+    restart: unless-stopped
+    command: ["php", "/var/www/html/artisan", "schedule:work"]
+    stop_signal: SIGTERM
+    environment:
+      - PUID=${PUID:-1000}
+      - PGID=${PGID:-1000}
+      - TZ=${TZ:-UTC}
+      - APP_NAME=Relaticle
+      - APP_ENV=production
+      - APP_KEY=base64:${RELATICLE_APP_KEY}
+      - APP_DEBUG=false
+      - APP_URL=${RELATICLE_APP_URL}
+      - REQUIRE_EMAIL_VERIFICATION=false
+      - LOG_CHANNEL=stderr
+      - DB_CONNECTION=pgsql
+      - DB_HOST=relaticle-db
+      - DB_PORT=5432
+      - DB_DATABASE=relaticle
+      - DB_USERNAME=relaticle
+      - DB_PASSWORD=${RELATICLE_DB_PASSWORD}
+      - REDIS_HOST=relaticle-redis
+      - REDIS_PASSWORD=${RELATICLE_REDIS_PASSWORD}
+      - REDIS_PORT=6379
+      - CACHE_STORE=redis
+      - QUEUE_CONNECTION=redis
+      - BROADCAST_CONNECTION=reverb
+      - BROADCAST_REVERB_HOST=relaticle-reverb
+      - BROADCAST_REVERB_PORT=8080
+      - BROADCAST_REVERB_SCHEME=http
+      - AUTORUN_ENABLED=false
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/relaticle/storage:/var/www/html/storage/app:rw
+    depends_on:
+      relaticle:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "healthcheck-schedule"]
+      start_period: 10s
+
+  relaticle-reverb:
+    image: ghcr.io/relaticle/relaticle:latest
+    container_name: relaticle-reverb
+    hostname: relaticle-reverb
+    restart: unless-stopped
+    command: ["php", "/var/www/html/artisan", "reverb:start", "--host=0.0.0.0", "--port=8080"]
+    stop_signal: SIGTERM
+    environment:
+      - PUID=${PUID:-1000}
+      - PGID=${PGID:-1000}
+      - TZ=${TZ:-UTC}
+      - APP_NAME=Relaticle
+      - APP_ENV=production
+      - APP_KEY=base64:${RELATICLE_APP_KEY}
+      - APP_DEBUG=false
+      - APP_URL=${RELATICLE_APP_URL}
+      - LOG_CHANNEL=stderr
+      - DB_CONNECTION=pgsql
+      - DB_HOST=relaticle-db
+      - DB_PORT=5432
+      - DB_DATABASE=relaticle
+      - DB_USERNAME=relaticle
+      - DB_PASSWORD=${RELATICLE_DB_PASSWORD}
+      - REDIS_HOST=relaticle-redis
+      - REDIS_PASSWORD=${RELATICLE_REDIS_PASSWORD}
+      - REDIS_PORT=6379
+      - CACHE_STORE=redis
+      - BROADCAST_CONNECTION=reverb
+      - AUTORUN_ENABLED=false
+    networks:
+      - proxy
+    depends_on:
+      relaticle:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "healthcheck-reverb"]
+      start_period: 10s
+
+  relaticle-db:
+    image: postgres:17-alpine
+    container_name: relaticle-db
+    hostname: relaticle-db
+    restart: unless-stopped
+    environment:
+      - POSTGRES_DB=relaticle
+      - POSTGRES_USER=relaticle
+      - POSTGRES_PASSWORD=${RELATICLE_DB_PASSWORD}
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/relaticle/db:/var/lib/postgresql/data:rw
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U relaticle -d relaticle"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  relaticle-redis:
+    image: redis:7-alpine
+    container_name: relaticle-redis
+    hostname: relaticle-redis
+    restart: unless-stopped
+    command: ["redis-server", "--appendonly", "yes", "--requirepass", "${RELATICLE_REDIS_PASSWORD}"]
+    environment:
+      - REDIS_PASSWORD=${RELATICLE_REDIS_PASSWORD}
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/relaticle/redis:/data:rw
+    healthcheck:
+      test: ["CMD-SHELL", "redis-cli -a $$REDIS_PASSWORD ping | grep -q PONG"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+networks:
+  proxy:
+    external: true

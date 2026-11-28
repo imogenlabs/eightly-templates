@@ -1,27 +1,49 @@
 version: "3"
 services:
   chatwoot:
-    image: chatwoot/chatwoot:v4.16.2-ce
+    image: chatwoot/chatwoot:latest
     container_name: chatwoot
+    hostname: chatwoot
     restart: unless-stopped
+    entrypoint: docker/entrypoints/rails.sh
+    # First start creates and migrates the database (upstream: rails db:chatwoot_prepare), then serves.
+    command: ["sh", "-c", "bundle exec rails db:chatwoot_prepare && bundle exec rails s -p 3000 -b 0.0.0.0"]
+    depends_on:
+      chatwoot-db:
+        condition: service_healthy
+      chatwoot-redis:
+        condition: service_healthy
     ports:
       - 3000:3000
-      - 3036:3036
-      - 5432:5432
     environment:
-      - PUID=${PUID:-1000}
-      - PGID=${PGID:-1000}
-      - TZ=${TZ}
+      - TZ=${TZ:-UTC}
+      - NODE_ENV=production
+      - RAILS_ENV=production
+      - INSTALLATION_ENV=docker
+      - SECRET_KEY_BASE=${CHATWOOT_SECRET_KEY}
+      - FRONTEND_URL=https://chatwoot.${DOMAIN:-localhost}
+      - FORCE_SSL=false
+      - ENABLE_ACCOUNT_SIGNUP=false
+      - POSTGRES_HOST=chatwoot-db
+      - POSTGRES_PORT=5432
+      - POSTGRES_DATABASE=chatwoot
+      - POSTGRES_USERNAME=postgres
+      - POSTGRES_PASSWORD=${CHATWOOT_DB_PASSWORD}
+      - REDIS_URL=redis://chatwoot-redis:6379
+      - REDIS_PASSWORD=${CHATWOOT_REDIS_PASSWORD}
+      - ACTIVE_STORAGE_SERVICE=local
+      - RAILS_LOG_TO_STDOUT=true
+      - LOG_LEVEL=info
     volumes:
-      - ${APPFOLDER}/chatwoot:/config
+      - ${APPFOLDER}/chatwoot/storage:/app/storage
     networks:
       - proxy
     healthcheck:
-      test: ["CMD-SHELL", "wget --no-verbose --tries=1 --spider http://127.0.0.1:3000/ || exit 1"]
+      test: ["CMD-SHELL", "wget -q -O /dev/null http://127.0.0.1:3000/api || exit 1"]
       interval: 30s
       timeout: 10s
-      retries: 3
-      start_period: 30s
+      retries: 5
+      start_period: 180s
     labels:
       - "traefik.enable=true"
       - "traefik.docker.network=proxy"
@@ -32,6 +54,79 @@ services:
       - "traefik.http.routers.chatwoot-rtr.middlewares=chain-authelia@file"
       - "traefik.http.routers.chatwoot-rtr.service=chatwoot-svc"
       - "traefik.http.services.chatwoot-svc.loadbalancer.server.port=3000"
+  chatwoot-sidekiq:
+    image: chatwoot/chatwoot:latest
+    container_name: chatwoot-sidekiq
+    hostname: chatwoot-sidekiq
+    restart: unless-stopped
+    command: ["bundle", "exec", "sidekiq", "-C", "config/sidekiq.yml"]
+    depends_on:
+      # Sidekiq boots Rails, which reads tables the web container creates (db:chatwoot_prepare).
+      # Waiting for the web container to be healthy means the database is ready first.
+      chatwoot:
+        condition: service_healthy
+      chatwoot-db:
+        condition: service_healthy
+      chatwoot-redis:
+        condition: service_healthy
+    environment:
+      - TZ=${TZ:-UTC}
+      - NODE_ENV=production
+      - RAILS_ENV=production
+      - INSTALLATION_ENV=docker
+      - SECRET_KEY_BASE=${CHATWOOT_SECRET_KEY}
+      - FRONTEND_URL=https://chatwoot.${DOMAIN:-localhost}
+      - POSTGRES_HOST=chatwoot-db
+      - POSTGRES_PORT=5432
+      - POSTGRES_DATABASE=chatwoot
+      - POSTGRES_USERNAME=postgres
+      - POSTGRES_PASSWORD=${CHATWOOT_DB_PASSWORD}
+      - REDIS_URL=redis://chatwoot-redis:6379
+      - REDIS_PASSWORD=${CHATWOOT_REDIS_PASSWORD}
+      - ACTIVE_STORAGE_SERVICE=local
+      - RAILS_LOG_TO_STDOUT=true
+      - LOG_LEVEL=info
+    volumes:
+      - ${APPFOLDER}/chatwoot/storage:/app/storage
+    networks:
+      - proxy
+  chatwoot-db:
+    image: pgvector/pgvector:pg16
+    container_name: chatwoot-db
+    hostname: chatwoot-db
+    restart: unless-stopped
+    environment:
+      - POSTGRES_DB=chatwoot
+      - POSTGRES_USER=postgres
+      - POSTGRES_PASSWORD=${CHATWOOT_DB_PASSWORD}
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/chatwoot/db:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres -d chatwoot"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 30s
+  chatwoot-redis:
+    image: redis:7-alpine
+    container_name: chatwoot-redis
+    hostname: chatwoot-redis
+    restart: unless-stopped
+    command: ["redis-server", "--requirepass", "${CHATWOOT_REDIS_PASSWORD}"]
+    environment:
+      # redis-cli reads its password from here, so the health check can log in.
+      - REDISCLI_AUTH=${CHATWOOT_REDIS_PASSWORD}
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/chatwoot/redis:/data
+    healthcheck:
+      test: ["CMD-SHELL", "redis-cli ping | grep -q PONG"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
 networks:
   proxy:
     driver: bridge

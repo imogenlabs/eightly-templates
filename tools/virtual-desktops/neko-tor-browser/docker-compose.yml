@@ -9,13 +9,16 @@ services:
       - PGID=${PGID:-1000}
       - PUID=${PUID:-1000}
       - TZ=${TZ:-UTC}
+      - NEKO_WEBRTC_EPR=52000-52100
+      - NEKO_DESKTOP_SCREEN=1920x1080@30
+      - NEKO_MEMBER_MULTIUSER_USER_PASSWORD=${NEKO_TOR_BROWSER_USER_PASSWORD}
+      - NEKO_MEMBER_MULTIUSER_ADMIN_PASSWORD=${NEKO_TOR_BROWSER_ADMIN_PASSWORD}
+    shm_size: "2gb"
     ports:
       - 8080:8080/tcp
       - 52000-52100:52000-52100/udp
     networks:
       - proxy
-    volumes:
-      - ${APPFOLDER}/neko/config.yaml:/etc/neko/neko.yaml:rw
     healthcheck:
       test: ["CMD-SHELL", "wget --no-verbose --tries=1 --spider http://127.0.0.1:8080/ || exit 1"]
       interval: 30s

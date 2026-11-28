@@ -1,12 +1,22 @@
-version: "3"
 services:
   wastebin:
     image: quxfoo/wastebin:latest
     container_name: wastebin
+    hostname: wastebin
     restart: unless-stopped
+    # the image is built from scratch and runs as a numeric user, so state must be writable by it
+    user: "${PUID:-1000}:${PGID:-1000}"
     environment:
-      - PUID=${PUID:-1000}
-      - PGID=${PGID:-1000}
-      - TZ=${TZ}
+      - TZ=${TZ:-UTC}
+      - WASTEBIN_ADDRESS_PORT=0.0.0.0:8088
+      - WASTEBIN_DATABASE_PATH=/data/state.db
+    ports:
+      - "8088:8088"
     volumes:
-      - ${APPFOLDER}/wastebin:/config
+      - ${APPFOLDER}/wastebin:/data
+    networks:
+      - proxy
+networks:
+  proxy:
+    driver: bridge
+    external: true

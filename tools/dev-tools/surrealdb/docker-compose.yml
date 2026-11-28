@@ -5,10 +5,14 @@ services:
     container_name: surrealdb
     image: surrealdb/surrealdb:latest
     restart: unless-stopped
+    # the image runs as an unprivileged user that cannot write the app folder
+    user: "0:0"
+    command: ["start"]
     environment:
-      - PGID=${PGID:-1000}
-      - PUID=${PUID:-1000}
       - TZ=${TZ:-UTC}
+      - SURREAL_USER=root
+      - SURREAL_PASS=${SURREALDB_ROOT_PASSWORD}
+      - SURREAL_PATH=surrealkv:/mydata/mydatabase.db
     ports:
       - 8000:8000/tcp
     networks:

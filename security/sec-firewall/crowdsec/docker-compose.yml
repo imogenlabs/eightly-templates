@@ -9,6 +9,7 @@ services:
       - PGID=${PGID:-1000}
       - PUID=${PUID:-1000}
       - TZ=${TZ:-UTC}
+      - COLLECTIONS=crowdsecurity/linux
     ports:
       - 8080:8080/tcp
       - 6060:6060/tcp
@@ -17,9 +18,9 @@ services:
     volumes:
       - ${APPFOLDER}/crowdsec/var/lib/crowdsec/data:/var/lib/crowdsec/data:rw
       - ${APPFOLDER}/crowdsec/etc/crowdsec:/etc/crowdsec:rw
-      - ${APPFOLDER}/crowdsec/var/log/auth.log:/var/log/auth.log:rw
+      # syslog listener: the log source CrowdSec reads out of the box; point a host's rsyslog at port 4242
+      - ${APPFOLDER}/crowdsec/etc/crowdsec/acquis.d/syslog.yaml:/etc/crowdsec/acquis.d/syslog.yaml:rw
       - ${APPFOLDER}/crowdsec/var/log/crowdsec:/var/log/crowdsec:rw
-      - ${APPFOLDER}/crowdsec/syslog:/syslog:ro
     healthcheck:
       test: ["CMD", "cscli", "lapi", "status"]
       interval: 30s

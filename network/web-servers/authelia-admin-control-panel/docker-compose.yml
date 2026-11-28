@@ -10,21 +10,23 @@ services:
       - PUID=${PUID:-1000}
       - TZ=${TZ:-UTC}
       - TRUSTED_ORIGINS=${TRUSTED_ORIGINS}
-      - AAD_LOGLEVEL=${AAD_LOGLEVEL:-DEBUG}
+      - AAD_LOGLEVEL=${AAD_LOGLEVEL:-WARN}
+      - AAD_AUTHELIA_DOMAIN=${AUTHELIA_DOMAIN}
+      - AAD_DIRECTORY_TYPE=lldap-graphql
+      - AAD_DIRECTORY_LLDAP_GRAPHQL_ENDPOINT=${LLDAP_GRAPHQL_URL:-http://lldap:17170/api/graphql}
+      - AAD_DIRECTORY_LLDAP_GRAPHQL_USER=${LLDAP_GRAPHQL_USER:-admin}
+      - AAD_DIRECTORY_LLDAP_GRAPHQL_PASSWORD=${LLDAP_GRAPHQL_PASSWORD}
+      - AAD_DIRECTORY_LLDAP_GRAPHQL_LDAP_HOST=${LLDAP_LDAP_HOST:-lldap}
+      - AAD_DIRECTORY_LLDAP_GRAPHQL_LDAP_PORT=${LLDAP_LDAP_PORT:-3890}
+      - AAD_DIRECTORY_LLDAP_GRAPHQL_LDAP_BASE_DN=${LLDAP_BASE_DN}
     ports:
       - 9093:9093/tcp
     networks:
       - proxy
     volumes:
-      - ${APPFOLDER}/authelia-admin-control-panel/opt/authelia-admin/config.yml:/opt/authelia-admin/config.yml:ro
-      - ${APPFOLDER}/authelia_admin/config:/config:rw
-      - ${APPFOLDER}/authelia_admin/data:/data:rw
-    healthcheck:
-      test: ["CMD-SHELL", "curl -fsS -o /dev/null 'http://127.0.0.1:9093/api/health' || exit 1"]
-      interval: 30s
-      timeout: 10s
-      retries: 3
-      start_period: 30s
+      - ${APPFOLDER}/authelia-admin-control-panel/config:/config:rw
+      - ${APPFOLDER}/authelia-admin-control-panel/data:/data:rw
+    # no healthcheck: /auth-admin/health answers 500 until the owner's Authelia database is configured
     labels:
       - "traefik.enable=true"
       - "traefik.docker.network=proxy"

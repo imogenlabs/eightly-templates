@@ -1,21 +1,31 @@
-version: "3"
+---
 services:
   kyoo:
-    image: ghcr.io/zoriya/kyoo_transcoder:edge
+    hostname: kyoo
     container_name: kyoo
+    image: caddy:2-alpine
     restart: unless-stopped
-    ports:
-      - 8901:8901
+    depends_on:
+      kyoo-front:
+        condition: service_started
+      kyoo-auth:
+        condition: service_started
+      kyoo-api:
+        condition: service_started
+      kyoo-scanner:
+        condition: service_started
+      kyoo-transcoder:
+        condition: service_started
     environment:
-      - PUID=${PUID:-1000}
-      - PGID=${PGID:-1000}
-      - TZ=${TZ}
-    volumes:
-      - ${APPFOLDER}/kyoo:/config
+      - TZ=${TZ:-UTC}
+    ports:
+      - 8901:8901/tcp
     networks:
       - proxy
+    volumes:
+      - ${APPFOLDER}/kyoo/Caddyfile:/etc/caddy/Caddyfile:ro
     healthcheck:
-      test: ["CMD-SHELL", "for f in /proc/net/tcp /proc/net/tcp6; do [ -r $$f ] || continue; while read -r n a b s r; do case \"$$a/$$s\" in *:22C5/0A) exit 0;; esac; done < $$f; done; exit 1 # port 8901 listening"]
+      test: ["CMD-SHELL", "wget -qO- http://127.0.0.1:8901/health | grep -q ok"]
       interval: 30s
       timeout: 10s
       retries: 3
@@ -30,7 +40,166 @@ services:
       - "traefik.http.routers.kyoo-rtr.middlewares=chain-authelia@file"
       - "traefik.http.routers.kyoo-rtr.service=kyoo-svc"
       - "traefik.http.services.kyoo-svc.loadbalancer.server.port=8901"
+  kyoo-front:
+    hostname: kyoo-front
+    container_name: kyoo-front
+    image: ghcr.io/zoriya/kyoo_front:edge
+    restart: unless-stopped
+    environment:
+      - TZ=${TZ:-UTC}
+    networks:
+      - proxy
+    healthcheck:
+      test: ["CMD-SHELL", "for f in /proc/net/tcp /proc/net/tcp6; do [ -r $$f ] || continue; while read -r n a b s r; do case \"$$a/$$s\" in *:22C5/0A) exit 0;; esac; done < $$f; done; exit 1 # port 8901 listening"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 60s
+  kyoo-auth:
+    hostname: kyoo-auth
+    container_name: kyoo-auth
+    image: ghcr.io/zoriya/kyoo_auth:edge
+    restart: unless-stopped
+    user: "${PUID:-1000}:${PGID:-1000}"
+    depends_on:
+      kyoo-db:
+        condition: service_healthy
+    environment:
+      - TZ=${TZ:-UTC}
+      - PGHOST=kyoo-db
+      - PGPORT=5432
+      - PGUSER=kyoo
+      - PGPASSWORD=${KYOO_DB_PASSWORD}
+      - PGDATABASE=kyoo
+      - PUBLIC_URL=https://kyoo.${DOMAIN:-localhost}
+      - 'EXTRA_CLAIMS={"permissions": ["core.read", "core.play"], "verified": false}'
+      - 'FIRST_USER_CLAIMS={"permissions": ["users.read", "users.write", "users.delete", "apikeys.read", "apikeys.write", "core.read", "core.write", "core.play", "scanner.trigger", "scanner.guess", "scanner.search", "scanner.add"], "verified": true}'
+      - 'GUEST_CLAIMS={"permissions": ["core.read"], "verified": true}'
+      - PROTECTED_CLAIMS=permissions,verified
+      - KEIBI_APIKEY_SCANNER=lazy
+      - 'KEIBI_APIKEY_SCANNER_CLAIMS={"permissions": ["core.read", "core.write"]}'
+      - LAZY_APIKEYS_LOCAL_ONLY=true
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/kyoo/profile_pictures:/profile_pictures:rw
+  kyoo-api:
+    hostname: kyoo-api
+    container_name: kyoo-api
+    image: ghcr.io/zoriya/kyoo_api:edge
+    restart: unless-stopped
+    depends_on:
+      kyoo-db:
+        condition: service_healthy
+      kyoo-auth:
+        condition: service_started
+    environment:
+      - TZ=${TZ:-UTC}
+      - PGHOST=kyoo-db
+      - PGPORT=5432
+      - PGUSER=kyoo
+      - PGPASSWORD=${KYOO_DB_PASSWORD}
+      - PGDATABASE=kyoo
+      - JWT_ISSUER=https://kyoo.${DOMAIN:-localhost}
+      - IMAGES_PATH=/images
+      - AUTH_SERVER=http://kyoo-auth:4568
+      - TRANSCODER_SERVER=http://kyoo-transcoder:7666
+      - LIBRARY_IGNORE_PATTERN=.*/[dD]ownloads?/.*
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/kyoo/images:/images:rw
+    healthcheck:
+      test: ["CMD-SHELL", "for f in /proc/net/tcp /proc/net/tcp6; do [ -r $$f ] || continue; while read -r n a b s r; do case \"$$a/$$s\" in *:0DEF/0A) exit 0;; esac; done < $$f; done; exit 1 # port 3567 listening"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 60s
+  kyoo-scanner:
+    hostname: kyoo-scanner
+    container_name: kyoo-scanner
+    image: ghcr.io/zoriya/kyoo_scanner:edge
+    restart: unless-stopped
+    depends_on:
+      kyoo-db:
+        condition: service_healthy
+      kyoo-auth:
+        condition: service_started
+    environment:
+      - TZ=${TZ:-UTC}
+      - PGHOST=kyoo-db
+      - PGPORT=5432
+      - PGUSER=kyoo
+      - PGPASSWORD=${KYOO_DB_PASSWORD}
+      - PGDATABASE=kyoo
+      - KYOO_URL=http://kyoo:8901/api
+      - AUTH_SERVER=http://kyoo-auth:4568
+      - JWKS_URL=http://kyoo-auth:4568/.well-known/jwks.json
+      - JWT_ISSUER=https://kyoo.${DOMAIN:-localhost}
+      - LIBRARY_IGNORE_PATTERN=.*/[dD]ownloads?/.*
+    networks:
+      - proxy
+    volumes:
+      - array_media:/video:ro
+    healthcheck:
+      test: ["CMD-SHELL", "for f in /proc/net/tcp /proc/net/tcp6; do [ -r $$f ] || continue; while read -r n a b s r; do case \"$$a/$$s\" in *:1125/0A) exit 0;; esac; done < $$f; done; exit 1 # port 4389 listening"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 60s
+  kyoo-transcoder:
+    hostname: kyoo-transcoder
+    container_name: kyoo-transcoder
+    image: ghcr.io/zoriya/kyoo_transcoder:edge
+    restart: unless-stopped
+    depends_on:
+      kyoo-db:
+        condition: service_healthy
+      kyoo-auth:
+        condition: service_started
+    environment:
+      - TZ=${TZ:-UTC}
+      - PGHOST=kyoo-db
+      - PGPORT=5432
+      - PGUSER=kyoo
+      - PGPASSWORD=${KYOO_DB_PASSWORD}
+      - PGDATABASE=kyoo
+      - JWKS_URL=http://kyoo-auth:4568/.well-known/jwks.json
+      - GOCODER_PRESET=fast
+      - GOCODER_DOWNLOAD_CONCURRENCY=5
+    networks:
+      - proxy
+    volumes:
+      - array_media:/video:ro
+      - ${APPFOLDER}/kyoo/cache:/cache:rw
+      - ${APPFOLDER}/kyoo/metadata:/metadata:rw
+  kyoo-db:
+    hostname: kyoo-db
+    container_name: kyoo-db
+    image: postgres:18
+    restart: unless-stopped
+    environment:
+      - POSTGRES_USER=kyoo
+      - POSTGRES_PASSWORD=${KYOO_DB_PASSWORD}
+      - POSTGRES_DB=kyoo
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/kyoo/db:/var/lib/postgresql:rw
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U kyoo -d kyoo"]
+      interval: 10s
+      timeout: 10s
+      retries: 5
+      start_period: 30s
 networks:
   proxy:
     driver: bridge
     external: true
+volumes:
+  array_media:
+    driver: local
+    driver_opts:
+      type: none
+      o: bind
+      device: ${POOL_ROOT:-/mnt}/data/media

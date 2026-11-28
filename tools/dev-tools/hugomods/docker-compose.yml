@@ -5,18 +5,23 @@ services:
     container_name: hugomods
     image: hugomods/hugo:exts
     restart: unless-stopped
+    working_dir: /src
+    command:
+      - sh
+      - -c
+      - |
+        ls hugo.* config.* >/dev/null 2>&1 || hugo new site . --force
+        exec hugo server --bind 0.0.0.0 --port 1313 --appendPort=false --disableFastRender
+    ports:
+      - 1313:1313/tcp
     environment:
       - PGID=${PGID:-1000}
       - PUID=${PUID:-1000}
       - TZ=${TZ:-UTC}
-      - BASE_URL=/
-      - NODE_ENV=development
     networks:
       - proxy
     volumes:
       - ${APPFOLDER}/hugomods/src:/src:rw
-      - ${APPFOLDER}/hugomods/config:/src/config:rw
-      - ${APPFOLDER}/hugomods/node_modules:/src/node_modules:rw
 networks:
   proxy:
     driver: bridge

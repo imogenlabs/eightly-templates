@@ -9,13 +9,17 @@ services:
       - PGID=${PGID:-1000}
       - PUID=${PUID:-1000}
       - TZ=${TZ:-UTC}
-      - DATABASE_URL=mysql://USERNAME:PASSWORD@MYSQL_IP:3306/operational
-      - APP_URL=http://localhost:8080
+      - DATABASE_URL=mysql://operational:${OPERATIONAL_DB_PASSWORD}@operational-db:3306/operational
+      - SECRET=${OPERATIONAL_SECRET_KEY}
+      - APP_URL=http://${DOMAIN:-localhost}:8080
       - SMTP_PORT=587
       - REMOVE_TEST_EVENTS_AFTER=7
       - CORS=*
       - PORT=2000
-      - VITE_API_URL=http://localhost:4337
+      - VITE_API_URL=http://${DOMAIN:-localhost}:4337
+    depends_on:
+      operational-db:
+        condition: service_healthy
     ports:
       - 8080:80/tcp
       - 4337:4337/tcp
@@ -37,6 +41,26 @@ services:
       - "traefik.http.routers.operational-rtr.middlewares=chain-authelia@file"
       - "traefik.http.routers.operational-rtr.service=operational-svc"
       - "traefik.http.services.operational-svc.loadbalancer.server.port=80"
+  operational-db:
+    hostname: operational-db
+    container_name: operational-db
+    image: mysql:8
+    restart: unless-stopped
+    environment:
+      - MYSQL_ROOT_PASSWORD=${OPERATIONAL_DB_PASSWORD}
+      - MYSQL_DATABASE=operational
+      - MYSQL_USER=operational
+      - MYSQL_PASSWORD=${OPERATIONAL_DB_PASSWORD}
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/operational/db:/var/lib/mysql:rw
+    healthcheck:
+      test: ["CMD-SHELL", "mysqladmin ping -h 127.0.0.1 -u root -p$$MYSQL_ROOT_PASSWORD"]
+      interval: 10s
+      timeout: 10s
+      retries: 10
+      start_period: 30s
 networks:
   proxy:
     driver: bridge

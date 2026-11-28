@@ -1,12 +1,26 @@
-version: "3"
 services:
   nocodb:
     image: nocodb/nocodb:latest
     container_name: nocodb
+    hostname: nocodb
     restart: unless-stopped
     environment:
-      - PUID=${PUID:-1000}
-      - PGID=${PGID:-1000}
-      - TZ=${TZ}
+      - TZ=${TZ:-UTC}
+    ports:
+      # 8080 is taken by the box itself, so the web UI is published on 8190.
+      - "8190:8080"
     volumes:
-      - ${APPFOLDER}/nocodb:/config
+      # SQLite mode: upstream's README "Docker with SQLite" keeps its data at /usr/app/data.
+      - ${APPFOLDER}/nocodb:/usr/app/data
+    healthcheck:
+      test: ["CMD-SHELL", "wget -q --tries=1 --spider http://127.0.0.1:8080/api/v1/health || exit 1"]
+      interval: 30s
+      timeout: 5s
+      retries: 5
+      start_period: 60s
+    networks:
+      - proxy
+networks:
+  proxy:
+    driver: bridge
+    external: true

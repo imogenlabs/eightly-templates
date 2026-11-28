@@ -6,9 +6,12 @@ services:
     image: ghcr.io/ich777/steamcmd:projectzomboid
     restart: unless-stopped
     environment:
-      - PGID=${PGID:-1000}
-      - PUID=${PUID:-1000}
       - TZ=${TZ:-UTC}
+      - UID=${PUID:-1000}
+      - GID=${PGID:-1000}
+      - GAME_ID=380870
+      - GAME_PARAMS=
+      - ADMIN_PWD=${PROJECTZOMBOID_ADMIN_PASSWORD}
     ports:
       - 16261-16262:16261-16262/udp
       - 27015:27015/tcp
@@ -22,7 +25,7 @@ services:
       interval: 30s
       timeout: 10s
       retries: 3
-      start_period: 30s
+      start_period: 30m
 networks:
   proxy:
     driver: bridge

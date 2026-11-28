@@ -3,34 +3,44 @@ services:
   moodle:
     hostname: moodle
     container_name: moodle
-    image: bitnamilegacy/moodle:latest
+    image: erseco/alpine-moodle:latest
     restart: unless-stopped
+    # the image runs as nobody and must own /etc/nginx; any other user fails writing its config
+    user: "65534:65534"
+    depends_on:
+      moodle-db:
+        condition: service_healthy
     environment:
-      - PGID=${PGID:-1000}
-      - PUID=${PUID:-1000}
       - TZ=${TZ:-UTC}
-      - MOODLE_DATABASE_HOST=mariadb
-      - MOODLE_DATABASE_PORT_NUMBER=3306
-      - MOODLE_DATABASE_NAME=bitnami_moodle
-      - MOODLE_DATABASE_USER=bn_moodle
-      - MOODLE_USERNAME=user
-      - MOODLE_PASSWORD=bitnami
-      - PHP_MEMORY_LIMIT=256M
-      - ALLOW_EMPTY_PASSWORD=${ALLOW_EMPTY_PASSWORD:-no}
+      - SITE_URL=${MOODLE_SITE_URL}
+      - SSLPROXY=false
+      - REVERSEPROXY=false
+      - DB_TYPE=pgsql
+      - DB_HOST=moodle-db
+      - DB_PORT=5432
+      - DB_NAME=moodle
+      - DB_USER=moodle
+      - DB_PASS=${MOODLE_DB_PASSWORD}
+      - MOODLE_USERNAME=admin
+      - MOODLE_PASSWORD=${MOODLE_ADMIN_PASSWORD}
+      - MOODLE_EMAIL=${MOODLE_ADMIN_EMAIL}
+      - MOODLE_SITENAME=Moodle
+      - SMTP_HOST=
+      - MOODLE_MAIL_NOREPLY_ADDRESS=
+      - MOODLE_MAIL_PREFIX=
     ports:
-      - 8080:8080/tcp
-      - 8443:8443/tcp
+      - 8188:8080/tcp
     networks:
       - proxy
     volumes:
-      - ${APPFOLDER}/moodle/:/bitnami/moodle:rw
-      - ${APPFOLDER}/moodle/data/:/bitnami/moodledata:rw
+      - ${APPFOLDER}/moodle/html:/var/www/html:rw
+      - ${APPFOLDER}/moodle/data:/var/www/moodledata:rw
     healthcheck:
       test: ["CMD-SHELL", "for f in /proc/net/tcp /proc/net/tcp6; do [ -r $$f ] || continue; while read -r n a b s r; do case \"$$a/$$s\" in *:1F90/0A) exit 0;; esac; done < $$f; done; exit 1 # port 8080 listening"]
       interval: 30s
       timeout: 10s
-      retries: 3
-      start_period: 30s
+      retries: 5
+      start_period: 5m
     labels:
       - "traefik.enable=true"
       - "traefik.docker.network=proxy"
@@ -41,6 +51,25 @@ services:
       - "traefik.http.routers.moodle-rtr.middlewares=chain-authelia@file"
       - "traefik.http.routers.moodle-rtr.service=moodle-svc"
       - "traefik.http.services.moodle-svc.loadbalancer.server.port=8080"
+  moodle-db:
+    hostname: moodle-db
+    container_name: moodle-db
+    image: postgres:18-alpine
+    restart: unless-stopped
+    environment:
+      - POSTGRES_DB=moodle
+      - POSTGRES_USER=moodle
+      - POSTGRES_PASSWORD=${MOODLE_DB_PASSWORD}
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/moodle/db:/var/lib/postgresql:rw
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U moodle -d moodle"]
+      interval: 10s
+      timeout: 10s
+      retries: 5
+      start_period: 30s
 networks:
   proxy:
     driver: bridge

@@ -6,14 +6,14 @@
   "supportUrl": "https://sync-in.com/docs",
   "iconUrl": "https://raw.githubusercontent.com/nwithan8/unraid_templates/master/images/sync-in-icon.png",
   "author": "grtgbln",
-  "configFiles": [
-    {
-      "path": "/app/environment/environment.yaml",
-      "reason": "Sync-in needs a database before it can serve anything: environment.yaml must carry your MySQL/MariaDB connection URL, and the auth encryption key and access/refresh token secrets have to be values you generate, since shared defaults would let anyone forge a session.",
-      "docs": "https://sync-in.com/docs/setup-guide/server/"
-    }
-  ],
   "publisher": "syncin",
   "iconSource": "https://raw.githubusercontent.com/nwithan8/unraid_templates/master/images/sync-in-icon.png",
-  "iconSha256": "96a1f6f9bddb06dcbe75a2c6618dfa6ea430dc01601c523d53d8beda65b720bd"
+  "iconSha256": "96a1f6f9bddb06dcbe75a2c6618dfa6ea430dc01601c523d53d8beda65b720bd",
+  "requiredEnv": [
+    "SYNC_IN_ACCESS_SECRET",
+    "SYNC_IN_ADMIN_PASSWORD",
+    "SYNC_IN_DB_PASSWORD",
+    "SYNC_IN_ENCRYPTION_KEY",
+    "SYNC_IN_REFRESH_SECRET"
+  ]
 }

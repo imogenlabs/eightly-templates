@@ -9,12 +9,19 @@ services:
       - PGID=${PGID:-1000}
       - PUID=${PUID:-1000}
       - TZ=${TZ:-UTC}
+      - POSTGRES_USER=postgres
+      - POSTGRES_PASSWORD=${JELLYSTAT_DB_PASSWORD}
+      - POSTGRES_IP=jellystat-db
       - POSTGRES_PORT=5432
+      - JWT_SECRET=${JELLYSTAT_JWT_SECRET}
       - MINIMUM_SECONDS_TO_INCLUDE_PLAYBACK=1
       - IS_EMBY_API=false
       - JS_LISTEN_IP=0.0.0.0
       - JS_BASE_URL=/
       - REJECT_SELF_SIGNED_CERTIFICATES=true
+    depends_on:
+      jellystat-db:
+        condition: service_healthy
     ports:
       - 3000:3000/tcp
     networks:
@@ -22,7 +29,7 @@ services:
     volumes:
       - ${APPFOLDER}/jellystat/backup-data:/app/backend/backup-data:rw
     healthcheck:
-      test: ["CMD-SHELL", "wget --no-verbose --tries=1 --spider http://127.0.0.1:3000/ || exit 1"]
+      test: ["CMD-SHELL", "wget --no-verbose --tries=1 --spider http://127.0.0.1:3000/auth/isConfigured || exit 1"]
       interval: 30s
       timeout: 10s
       retries: 3
@@ -37,6 +44,26 @@ services:
       - "traefik.http.routers.jellystat-rtr.middlewares=chain-authelia@file"
       - "traefik.http.routers.jellystat-rtr.service=jellystat-svc"
       - "traefik.http.services.jellystat-svc.loadbalancer.server.port=3000"
+  jellystat-db:
+    hostname: jellystat-db
+    container_name: jellystat-db
+    image: postgres:18
+    restart: unless-stopped
+    shm_size: 1gb
+    environment:
+      - POSTGRES_USER=postgres
+      - POSTGRES_PASSWORD=${JELLYSTAT_DB_PASSWORD}
+      - POSTGRES_DB=jfstat
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/jellystat/db:/var/lib/postgresql:rw
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres -d jfstat"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 30s
 networks:
   proxy:
     driver: bridge

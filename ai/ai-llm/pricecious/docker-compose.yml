@@ -9,8 +9,15 @@ services:
       - PGID=${PGID:-1000}
       - PUID=${PUID:-1000}
       - TZ=${TZ:-UTC}
+      - DATABASE_URL=postgresql://pricecious:${PRICECIOUS_DB_PASSWORD}@pricecious-db:5432/pricecious
+      - BROWSERLESS_URL=ws://pricecious-browserless:3000
       - LOG_LEVEL=INFO
       - SQL_ECHO=false
+    depends_on:
+      pricecious-db:
+        condition: service_healthy
+      pricecious-browserless:
+        condition: service_started
     ports:
       - 8000:8000/tcp
     networks:
@@ -33,6 +40,34 @@ services:
       - "traefik.http.routers.pricecious-rtr.middlewares=chain-authelia@file"
       - "traefik.http.routers.pricecious-rtr.service=pricecious-svc"
       - "traefik.http.services.pricecious-svc.loadbalancer.server.port=8000"
+  pricecious-db:
+    hostname: pricecious-db
+    container_name: pricecious-db
+    image: postgres:15-alpine
+    restart: unless-stopped
+    environment:
+      - POSTGRES_USER=pricecious
+      - POSTGRES_PASSWORD=${PRICECIOUS_DB_PASSWORD}
+      - POSTGRES_DB=pricecious
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/pricecious/db:/var/lib/postgresql/data:rw
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U pricecious -d pricecious"]
+      interval: 10s
+      timeout: 10s
+      retries: 5
+      start_period: 30s
+  pricecious-browserless:
+    hostname: pricecious-browserless
+    container_name: pricecious-browserless
+    image: browserless/chrome:latest
+    restart: unless-stopped
+    environment:
+      - MAX_CONCURRENT_SESSIONS=10
+    networks:
+      - proxy
 networks:
   proxy:
     driver: bridge

@@ -10,6 +10,9 @@ services:
       - PUID=${PUID:-1000}
       - TZ=${TZ:-UTC}
     network_mode: host
+    ports:
+      # host network: web UI and API port (Dockerfile EXPOSE 8095)
+      - 8095:8095/tcp
     volumes:
       - ${APPFOLDER}/music-assistant:/data:rw
     privileged: true

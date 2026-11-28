@@ -1,12 +1,53 @@
-version: "3"
+---
 services:
   pg-back-web:
-    image: eduardolat/pgbackweb:latest
+    hostname: pg-back-web
     container_name: pg-back-web
+    image: eduardolat/pgbackweb:latest
+    restart: unless-stopped
+    depends_on:
+      pg-back-web-db:
+        condition: service_healthy
+    environment:
+      - TZ=${TZ:-UTC}
+      - PBW_ENCRYPTION_KEY=${PG_BACK_WEB_ENCRYPTION_KEY}
+      - PBW_POSTGRES_CONN_STRING=postgresql://postgres:${PG_BACK_WEB_DB_PASSWORD}@pg-back-web-db:5432/pgbackweb?sslmode=disable
+    ports:
+      - 8085:8085/tcp
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/pg-back-web/backups:/backups:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.pg-back-web-rtr.entrypoints=https"
+      - "traefik.http.routers.pg-back-web-rtr.rule=Host(`pg-back-web.${DOMAIN}`)"
+      - "traefik.http.routers.pg-back-web-rtr.tls=true"
+      - "traefik.http.routers.pg-back-web-rtr.tls.certresolver=cloudflare"
+      - "traefik.http.routers.pg-back-web-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.pg-back-web-rtr.service=pg-back-web-svc"
+      - "traefik.http.services.pg-back-web-svc.loadbalancer.server.port=8085"
+  pg-back-web-db:
+    hostname: pg-back-web-db
+    container_name: pg-back-web-db
+    image: postgres:18
     restart: unless-stopped
     environment:
-      - PUID=${PUID:-1000}
-      - PGID=${PGID:-1000}
-      - TZ=${TZ}
+      - POSTGRES_USER=postgres
+      - POSTGRES_PASSWORD=${PG_BACK_WEB_DB_PASSWORD}
+      - POSTGRES_DB=pgbackweb
+    networks:
+      - proxy
     volumes:
-      - ${APPFOLDER}/pg-back-web:/config
+      - ${APPFOLDER}/pg-back-web/db:/var/lib/postgresql:rw
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres -d pgbackweb"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 15s
+networks:
+  proxy:
+    driver: bridge
+    external: true

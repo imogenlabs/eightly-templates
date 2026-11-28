@@ -7,6 +7,11 @@ services:
     environment:
       - PUID=${PUID:-1000}
       - PGID=${PGID:-1000}
-      - TZ=${TZ}
+      - TZ=${TZ:-UTC}
+    ports:
+      - 8333:8333/tcp
+      - 9333:9333/tcp
+      - 8888:8888/tcp
+      - 12535:12535/tcp
     volumes:
-      - ${APPFOLDER}/seaweedfs:/config
+      - ${APPFOLDER}/seaweedfs:/data

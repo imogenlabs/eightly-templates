@@ -5,29 +5,39 @@ services:
     container_name: postiz
     image: ghcr.io/gitroomhq/postiz-app:latest
     restart: unless-stopped
+    depends_on:
+      postiz-db:
+        condition: service_healthy
+      postiz-redis:
+        condition: service_healthy
+      postiz-temporal:
+        condition: service_started
     environment:
       - PGID=${PGID:-1000}
       - PUID=${PUID:-1000}
       - TZ=${TZ:-UTC}
-      - MAIN_URL=https://SERVER_IP_ADDRESS:5000
-      - FRONTEND_URL=https://SERVER_IP_ADDRESS:5000
-      - NEXT_PUBLIC_BACKEND_URL=https://SERVER_IP_ADDRESS:5000/api
-      - DATABASE_URL=postgresql://USERNAME:PASSWORD@IP:5432/DATABASE_NAME
-      - REDIS_URL=redis://localhost:6379
+      - MAIN_URL=https://postiz.${DOMAIN:-localhost}
+      - FRONTEND_URL=https://postiz.${DOMAIN:-localhost}
+      - NEXT_PUBLIC_BACKEND_URL=https://postiz.${DOMAIN:-localhost}/api
+      - JWT_SECRET=${POSTIZ_JWT_SECRET}
+      - DATABASE_URL=postgresql://postiz:${POSTIZ_DB_PASSWORD}@postiz-db:5432/postiz
+      - REDIS_URL=redis://:${POSTIZ_REDIS_PASSWORD}@postiz-redis:6379
+      - TEMPORAL_ADDRESS=postiz-temporal:7233
       - STORAGE_PROVIDER=local
-      - CLOUDFLARE_BUCKETNAME=postiz
-      - CLOUDFLARE_REGION=auto
+      - UPLOAD_DIRECTORY=/uploads
+      - NEXT_PUBLIC_UPLOAD_DIRECTORY=/uploads
       - FEE_AMOUNT=0.05
       - NOT_SECURED=false
       - BACKEND_INTERNAL_URL=http://localhost:3000
-      - IS_GENERAL=${IS_GENERAL:-True}
-      - NEXT_PUBLIC_UPLOAD_DIRECTORY=/uploads
+      - IS_GENERAL=${IS_GENERAL:-true}
+      - DISABLE_REGISTRATION=false
     ports:
       - 5000:5000/tcp
     networks:
       - proxy
     volumes:
       - ${APPFOLDER}/postiz/config:/config:rw
+      - ${APPFOLDER}/postiz/uploads:/uploads:rw
     healthcheck:
       test: ["CMD-SHELL", "for f in /proc/net/tcp /proc/net/tcp6; do [ -r $$f ] || continue; while read -r n a b s r; do case \"$$a/$$s\" in *:1388/0A) exit 0;; esac; done < $$f; done; exit 1 # port 5000 listening"]
       interval: 30s
@@ -44,6 +54,108 @@ services:
       - "traefik.http.routers.postiz-rtr.middlewares=chain-authelia@file"
       - "traefik.http.routers.postiz-rtr.service=postiz-svc"
       - "traefik.http.services.postiz-svc.loadbalancer.server.port=5000"
+  postiz-db:
+    hostname: postiz-db
+    container_name: postiz-db
+    image: postgres:17-alpine
+    restart: unless-stopped
+    environment:
+      - POSTGRES_USER=postiz
+      - POSTGRES_PASSWORD=${POSTIZ_DB_PASSWORD}
+      - POSTGRES_DB=postiz
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/postiz/db:/var/lib/postgresql/data:rw
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postiz -d postiz"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 20s
+  postiz-redis:
+    hostname: postiz-redis
+    container_name: postiz-redis
+    image: redis:7-alpine
+    restart: unless-stopped
+    command: ["redis-server", "--requirepass", "${POSTIZ_REDIS_PASSWORD}"]
+    environment:
+      - REDIS_PASSWORD=${POSTIZ_REDIS_PASSWORD}
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/postiz/redis:/data:rw
+    healthcheck:
+      test: ["CMD-SHELL", "redis-cli -a $$REDIS_PASSWORD ping | grep -q PONG"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+  # Postiz schedules every post through Temporal; upstream's compose runs it with Postgres and Elasticsearch.
+  postiz-temporal-db:
+    hostname: postiz-temporal-db
+    container_name: postiz-temporal-db
+    image: postgres:16
+    restart: unless-stopped
+    environment:
+      - POSTGRES_USER=temporal
+      - POSTGRES_PASSWORD=${POSTIZ_TEMPORAL_DB_PASSWORD}
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/postiz/temporal-db:/var/lib/postgresql/data:rw
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U temporal"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 20s
+  postiz-elasticsearch:
+    hostname: postiz-elasticsearch
+    container_name: postiz-elasticsearch
+    image: elasticsearch:7.17.27
+    restart: unless-stopped
+    # Elasticsearch refuses to run as root; 1000:0 is the user and group the image runs as.
+    user: "1000:0"
+    environment:
+      - cluster.routing.allocation.disk.threshold_enabled=true
+      - cluster.routing.allocation.disk.watermark.low=512mb
+      - cluster.routing.allocation.disk.watermark.high=256mb
+      - cluster.routing.allocation.disk.watermark.flood_stage=128mb
+      - discovery.type=single-node
+      - ES_JAVA_OPTS=-Xms256m -Xmx256m
+      - xpack.security.enabled=false
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/postiz/elasticsearch:/usr/share/elasticsearch/data:rw
+    healthcheck:
+      test: ["CMD-SHELL", "curl -fsS http://127.0.0.1:9200/_cluster/health || exit 1"]
+      interval: 15s
+      timeout: 10s
+      retries: 10
+      start_period: 40s
+  postiz-temporal:
+    hostname: postiz-temporal
+    container_name: postiz-temporal
+    image: temporalio/auto-setup:1.28.1
+    restart: unless-stopped
+    depends_on:
+      postiz-temporal-db:
+        condition: service_healthy
+      postiz-elasticsearch:
+        condition: service_healthy
+    environment:
+      - DB=postgres12
+      - DB_PORT=5432
+      - POSTGRES_USER=temporal
+      - POSTGRES_PWD=${POSTIZ_TEMPORAL_DB_PASSWORD}
+      - POSTGRES_SEEDS=postiz-temporal-db
+      - ENABLE_ES=true
+      - ES_SEEDS=postiz-elasticsearch
+      - ES_VERSION=v7
+      - TEMPORAL_NAMESPACE=default
+    networks:
+      - proxy
 networks:
   proxy:
     driver: bridge

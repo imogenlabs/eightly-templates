@@ -14,8 +14,9 @@ services:
     networks:
       - proxy
     volumes:
-      - ${APPFOLDER}/checkrr/config/:/etc/checkrr/:rw
-      - /opt/data/media/:/media/:ro
+      - ${APPFOLDER}/checkrr/config/checkrr.yaml:/etc/checkrr/checkrr.yaml:rw
+      - ${APPFOLDER}/checkrr/db:/db:rw
+      - unionfs_data:/data:ro
     healthcheck:
       test: ["CMD-SHELL", "wget --no-verbose --tries=1 --spider http://127.0.0.1:8585/ || exit 1"]
       interval: 30s
@@ -36,3 +37,10 @@ networks:
   proxy:
     driver: bridge
     external: true
+volumes:
+  unionfs_data:
+    driver: local
+    driver_opts:
+      type: none
+      o: bind
+      device: ${POOL_ROOT:-/mnt}/data

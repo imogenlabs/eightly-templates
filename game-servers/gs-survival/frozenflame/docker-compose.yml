@@ -9,6 +9,10 @@ services:
       - PGID=${PGID:-1000}
       - PUID=${PUID:-1000}
       - TZ=${TZ:-UTC}
+      - UID=${PUID:-1000}
+      - GID=${PGID:-1000}
+      - GAME_ID=1348640
+      - GAME_PARAMS=-MetaGameServerName=FrozenFlame-Docker -RconPassword=${FROZENFLAME_RCON_PASSWORD}
     ports:
       - 7777:7777/tcp
       - 7777:7777/udp
@@ -25,7 +29,7 @@ services:
       interval: 30s
       timeout: 10s
       retries: 3
-      start_period: 10s
+      start_period: 30m
     labels:
       - "traefik.enable=true"
       - "traefik.docker.network=proxy"

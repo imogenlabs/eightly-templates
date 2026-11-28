@@ -3,26 +3,26 @@ services:
   pocketbase:
     hostname: pocketbase
     container_name: pocketbase
-    image: spectado/pocketbase:0.19.2
+    image: ghcr.io/muchobien/pocketbase:latest
     restart: unless-stopped
     environment:
       - PGID=${PGID:-1000}
       - PUID=${PUID:-1000}
       - TZ=${TZ:-UTC}
-      - ROOT_ADMIN_EMAIL=admin@grimoire.localhost
+      - PB_ADMIN_EMAIL=admin@grimoire.localhost
       # Was the literal `changeme`, which nothing made anyone change,
       # so every install of this template shared it (EOS-1137).
-      - ROOT_ADMIN_PASSWORD=${POCKETBASE_ROOT_ADMIN_PASSWORD}
+      - PB_ADMIN_PASSWORD=${POCKETBASE_ROOT_ADMIN_PASSWORD}
     ports:
-      - 80:80/tcp
+      - 8090:8090/tcp
     networks:
       - proxy
     volumes:
       - ${APPFOLDER}/pocketbase/pb_data:/pb_data:rw
-      - ${APPFOLDER}/pocketbase/pb_migrations/:/pb_migrations/:rw
       - ${APPFOLDER}/pocketbase/pb_public:/pb_public:rw
+      - ${APPFOLDER}/pocketbase/pb_hooks:/pb_hooks:rw
     healthcheck:
-      test: ["CMD-SHELL", "wget --no-verbose --tries=1 --spider http://127.0.0.1:80/ || exit 1"]
+      test: ["CMD-SHELL", "wget --no-verbose --tries=1 --spider http://127.0.0.1:8090/api/health || exit 1"]
       interval: 30s
       timeout: 10s
       retries: 3
@@ -36,7 +36,7 @@ services:
       - "traefik.http.routers.pocketbase-rtr.tls.certresolver=cloudflare"
       - "traefik.http.routers.pocketbase-rtr.middlewares=chain-authelia@file"
       - "traefik.http.routers.pocketbase-rtr.service=pocketbase-svc"
-      - "traefik.http.services.pocketbase-svc.loadbalancer.server.port=80"
+      - "traefik.http.services.pocketbase-svc.loadbalancer.server.port=8090"
 networks:
   proxy:
     driver: bridge

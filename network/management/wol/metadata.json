@@ -1,7 +1,7 @@
 {
   "name": "wol",
   "displayName": "Wol",
-  "description": "A CLI tool to send Wake-On-LAN (WOL) magic packets to wake up devices on your network. Features both CLI commands and a web interface. Requires a config file at the Config File path BEFORE app...",
+  "description": "A tool to send Wake-On-LAN (WOL) magic packets to wake up devices on your network, with a web interface on port 7777. Add your machines and their MAC addresses to config.yaml in the app folder and restart.",
   "projectUrl": "https://github.com/Trugamr/wol",
   "supportUrl": "https://github.com/Trugamr/wol/issues",
   "iconUrl": "https://raw.githubusercontent.com/nwithan8/unraid_templates/master/images/wol-icon.png",
@@ -9,8 +9,9 @@
   "configFiles": [
     {
       "path": "/etc/wol/config.yaml",
-      "reason": "wol can only wake machines it has been told about: config.yaml is the list of the operator's own machines and their MAC addresses, and a config with no machines gives a web UI with nothing in it.",
-      "docs": "https://github.com/Trugamr/wol#configuration"
+      "reason": "wol reads its list of machines from config.yaml; it starts with an empty list and the owner adds their own machines and MAC addresses to it, then restarts wol.",
+      "docs": "https://github.com/Trugamr/wol#configuration",
+      "seed": "seed/config.yaml"
     }
   ],
   "publisher": "trugamr",

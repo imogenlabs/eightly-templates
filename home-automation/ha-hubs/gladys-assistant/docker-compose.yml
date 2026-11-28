@@ -13,6 +13,9 @@ services:
       - SQLITE_FILE_PATH=/var/lib/gladysassistant/gladys-production.db
       - NODE_ENV=production
     network_mode: host
+    # host network ignores published ports; listed so the Open link and the box know the web port
+    ports:
+      - 80:80
     volumes:
       - ${APPFOLDER}/Gladys:/var/lib/gladysassistant:rw
       - /dev:/dev:rw

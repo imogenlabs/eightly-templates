@@ -5,10 +5,16 @@ services:
     container_name: binance-to-influxdb
     image: nixoninnes/binance-to-influxdb:latest
     restart: unless-stopped
+    depends_on:
+      binance-to-influxdb-db:
+        condition: service_healthy
     environment:
       - PGID=${PGID:-1000}
       - PUID=${PUID:-1000}
       - TZ=${TZ:-UTC}
+      # the image's README names INFLUX_TOKEN but its code reads INFLUXDB_TOKEN (KeyError on start); both carry the same token
+      - INFLUXDB_TOKEN=${BINANCE_TO_INFLUXDB_DB_TOKEN}
+      - INFLUX_TOKEN=${BINANCE_TO_INFLUXDB_DB_TOKEN}
     networks:
       - proxy
     volumes:
@@ -16,6 +22,29 @@ services:
     # EOS-2715: no health check on purpose; the check ran a tool this image does not contain, and the template publishes no web port and names no process that a shell check could look for.
     healthcheck:
       disable: true
+  binance-to-influxdb-db:
+    hostname: binance-to-influxdb-db
+    container_name: binance-to-influxdb-db
+    image: influxdb:2
+    restart: unless-stopped
+    environment:
+      - DOCKER_INFLUXDB_INIT_MODE=setup
+      - DOCKER_INFLUXDB_INIT_USERNAME=admin
+      - DOCKER_INFLUXDB_INIT_PASSWORD=${BINANCE_TO_INFLUXDB_DB_PASSWORD}
+      - DOCKER_INFLUXDB_INIT_ADMIN_TOKEN=${BINANCE_TO_INFLUXDB_DB_TOKEN}
+      - DOCKER_INFLUXDB_INIT_ORG=binance
+      - DOCKER_INFLUXDB_INIT_BUCKET=binance
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/binance-to-influxdb/db/data:/var/lib/influxdb2:rw
+      - ${APPFOLDER}/binance-to-influxdb/db/config:/etc/influxdb2:rw
+    healthcheck:
+      test: ["CMD-SHELL", "influx ping --host http://127.0.0.1:8086"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 30s
 networks:
   proxy:
     driver: bridge

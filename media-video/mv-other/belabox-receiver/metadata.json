@@ -8,13 +8,21 @@
   "configFiles": [
     {
       "path": "/app/config.json",
-      "reason": "the bundled NOALBS switcher reads this file for the operator's own OBS websocket address, stream service credentials and chat bot token, and it will not run against somebody else's stream.",
-      "docs": "https://github.com/715209/nginx-obs-automatic-low-bitrate-switching/wiki"
+      "seed": "seed/config.json",
+      "reason": "The bundled NOALBS switcher reads this file for the OBS websocket address, stream service and chat bot; the starter points it at the receiver's own SRT stream, and the operator edits OBS details in it.",
+      "docs": "https://github.com/NOALBS/nginx-obs-automatic-low-bitrate-switching#configure-noalbs"
+    },
+    {
+      "path": "/app/.env",
+      "seed": "seed/.env",
+      "reason": "NOALBS reads its Twitch chat bot name and token from this file; it ships empty and chat commands stay off until filled in.",
+      "docs": "https://github.com/NOALBS/nginx-obs-automatic-low-bitrate-switching#configure-noalbs"
     },
     {
       "path": "/etc/sls/sls.conf",
-      "reason": "srt-live-server takes the publish and play stream IDs from this file, and belabox-receiver has the operator generate a secret stream ID of their own before anything is allowed to publish to the receiver.",
-      "docs": "https://github.com/Edward-Wu/srt-live-server#configuration"
+      "seed": "seed/sls.conf",
+      "reason": "srt-live-server takes the publish and play stream IDs from this file; the seed is the image's own default, which the operator can replace with a secret stream ID.",
+      "docs": "https://github.com/kezzkezzkezz/belabox-receiver#security"
     }
   ],
   "publisher": "kezzkezz"

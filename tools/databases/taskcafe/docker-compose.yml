@@ -5,15 +5,25 @@ services:
     container_name: taskcafe
     image: taskcafe/taskcafe
     restart: unless-stopped
+    depends_on:
+      taskcafe-db:
+        condition: service_healthy
     environment:
       - PGID=${PGID:-1000}
       - PUID=${PUID:-1000}
       - TZ=${TZ:-UTC}
       - TASKCAFE_MIGRATE=true
+      - TASKCAFE_DATABASE_HOST=taskcafe-db
+      - TASKCAFE_DATABASE_PORT=5432
+      - TASKCAFE_DATABASE_NAME=taskcafe
+      - TASKCAFE_DATABASE_USER=taskcafe
+      - TASKCAFE_DATABASE_PASSWORD=${TASKCAFE_DB_PASSWORD}
     ports:
       - 3298:3333/tcp
     networks:
       - proxy
+    volumes:
+      - ${APPFOLDER}/taskcafe/uploads:/root/uploads:rw
     healthcheck:
       test: ["CMD-SHELL", "wget --no-verbose --tries=1 --spider http://127.0.0.1:3333/ || exit 1"]
       interval: 30s
@@ -30,6 +40,25 @@ services:
       - "traefik.http.routers.taskcafe-rtr.middlewares=chain-authelia@file"
       - "traefik.http.routers.taskcafe-rtr.service=taskcafe-svc"
       - "traefik.http.services.taskcafe-svc.loadbalancer.server.port=3333"
+  taskcafe-db:
+    hostname: taskcafe-db
+    container_name: taskcafe-db
+    image: postgres:17-alpine
+    restart: unless-stopped
+    environment:
+      - POSTGRES_USER=taskcafe
+      - POSTGRES_PASSWORD=${TASKCAFE_DB_PASSWORD}
+      - POSTGRES_DB=taskcafe
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/taskcafe/db:/var/lib/postgresql/data:rw
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U taskcafe -d taskcafe"]
+      interval: 10s
+      timeout: 10s
+      retries: 5
+      start_period: 30s
 networks:
   proxy:
     driver: bridge

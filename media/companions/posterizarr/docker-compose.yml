@@ -5,9 +5,9 @@ services:
     container_name: posterizarr
     image: ghcr.io/fscorrupt/posterizarr:latest
     restart: unless-stopped
+    # The image runs as "nobody" and cannot write the app folder otherwise; upstream's own compose sets user too.
+    user: "${PUID:-1000}:${PGID:-1000}"
     environment:
-      - PGID=${PGID:-1000}
-      - PUID=${PUID:-1000}
       - TZ=${TZ:-UTC}
       - RUN_TIME=disabled
       - UMASK=002
@@ -26,7 +26,7 @@ services:
       interval: 30s
       timeout: 10s
       retries: 3
-      start_period: 30s
+      start_period: 120s
     labels:
       - "traefik.enable=true"
       - "traefik.docker.network=proxy"

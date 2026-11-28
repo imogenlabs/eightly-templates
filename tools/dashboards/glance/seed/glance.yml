@@ -1,0 +1,29 @@
+# Installed by Eight.ly OS: a starter Glance page so the dashboard opens on first start.
+# Edit it in place (it is never overwritten) and Glance reloads it on the next page load.
+# Widgets: https://github.com/glanceapp/glance/blob/main/docs/configuration.md
+pages:
+  - name: Home
+    columns:
+      - size: small
+        widgets:
+          - type: calendar
+            first-day-of-week: monday
+
+          - type: releases
+            cache: 1d
+            repositories:
+              - glanceapp/glance
+
+      - size: full
+        widgets:
+          - type: hacker-news
+
+          - type: reddit
+            subreddit: selfhosted
+            show-thumbnails: true
+
+      - size: small
+        widgets:
+          - type: weather
+            location: London, United Kingdom
+            units: metric

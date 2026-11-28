@@ -5,10 +5,17 @@ services:
     container_name: rreading-glasses
     image: blampe/rreading-glasses:latest
     restart: unless-stopped
+    entrypoint: ["/main", "serve"]
+    depends_on:
+      rreading-glasses-db:
+        condition: service_healthy
     environment:
       - PGID=${PGID:-1000}
       - PUID=${PUID:-1000}
       - TZ=${TZ:-UTC}
+      - POSTGRES_HOST=rreading-glasses-db
+      - POSTGRES_USER=rreading-glasses
+      - POSTGRES_PASSWORD=${RREADING_GLASSES_DB_PASSWORD}
       - POSTGRES_DATABASE=rreading-glasses
       - POSTGRES_PORT=5432
       - UPSTREAM=www.goodreads.com
@@ -31,6 +38,25 @@ services:
       - "traefik.http.routers.rreading-glasses-rtr.middlewares=chain-authelia@file"
       - "traefik.http.routers.rreading-glasses-rtr.service=rreading-glasses-svc"
       - "traefik.http.services.rreading-glasses-svc.loadbalancer.server.port=8788"
+  rreading-glasses-db:
+    hostname: rreading-glasses-db
+    container_name: rreading-glasses-db
+    image: postgres:17-alpine
+    restart: unless-stopped
+    environment:
+      - POSTGRES_USER=rreading-glasses
+      - POSTGRES_PASSWORD=${RREADING_GLASSES_DB_PASSWORD}
+      - POSTGRES_DB=rreading-glasses
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/rreading-glasses/db:/var/lib/postgresql/data:rw
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U rreading-glasses -d rreading-glasses"]
+      interval: 10s
+      timeout: 10s
+      retries: 5
+      start_period: 30s
 networks:
   proxy:
     driver: bridge

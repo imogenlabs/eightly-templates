@@ -3,10 +3,22 @@ services:
   gomft:
     image: ghcr.io/starfleetcptn/gomft:latest
     container_name: gomft
+    hostname: gomft
     restart: unless-stopped
+    user: "${PUID:-1000}:${PGID:-1000}"
     environment:
-      - PUID=${PUID:-1000}
-      - PGID=${PGID:-1000}
-      - TZ=${TZ}
+      - TZ=${TZ:-UTC}
+      - DATA_DIR=/app/data
+      - BACKUP_DIR=/app/backups
+      - LOGS_DIR=/app/data/logs
+    ports:
+      - 8089:8080/tcp
+    networks:
+      - proxy
     volumes:
-      - ${APPFOLDER}/gomft:/config
+      - ${APPFOLDER}/gomft/data:/app/data
+      - ${APPFOLDER}/gomft/backups:/app/backups
+networks:
+  proxy:
+    driver: bridge
+    external: true

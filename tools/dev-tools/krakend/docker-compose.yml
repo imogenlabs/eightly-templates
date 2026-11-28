@@ -3,10 +3,23 @@ services:
   krakend:
     image: krakend:latest
     container_name: krakend
+    hostname: krakend
     restart: unless-stopped
     environment:
-      - PUID=${PUID:-1000}
-      - PGID=${PGID:-1000}
-      - TZ=${TZ}
+      - TZ=${TZ:-UTC}
+    ports:
+      - 8000:8000/tcp
+    networks:
+      - proxy
     volumes:
-      - ${APPFOLDER}/krakend:/config
+      - ${APPFOLDER}/krakend/etc/krakend/krakend.json:/etc/krakend/krakend.json:ro
+    healthcheck:
+      test: ["CMD-SHELL", "wget -q -O /dev/null http://127.0.0.1:8000/__health || exit 1"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 20s
+networks:
+  proxy:
+    driver: bridge
+    external: true

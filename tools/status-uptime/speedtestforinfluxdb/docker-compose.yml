@@ -5,6 +5,9 @@ services:
     container_name: speedtestforinfluxdb
     image: barrycarey/speedtest-for-influxdb-and-grafana
     restart: unless-stopped
+    depends_on:
+      speedtestforinfluxdb-influxdb:
+        condition: service_healthy
     environment:
       - PGID=${PGID:-1000}
       - PUID=${PUID:-1000}
@@ -12,10 +15,27 @@ services:
     networks:
       - proxy
     volumes:
-      - ${APPFOLDER}/speedtest-influxdb/config.ini:/src/config.ini:rw
+      - ${APPFOLDER}/speedtestforinfluxdb/config.ini:/src/config.ini:rw
     # EOS-2715: no health check on purpose; the check ran a tool this image does not contain, and the template publishes no web port and names no process that a shell check could look for.
     healthcheck:
       disable: true
+  speedtestforinfluxdb-influxdb:
+    hostname: speedtestforinfluxdb-influxdb
+    container_name: speedtestforinfluxdb-influxdb
+    image: influxdb:1.8
+    restart: unless-stopped
+    environment:
+      - INFLUXDB_DB=speedtests
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/speedtestforinfluxdb/influxdb:/var/lib/influxdb:rw
+    healthcheck:
+      test: ["CMD-SHELL", "curl -fsS http://127.0.0.1:8086/ping || exit 1"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 30s
 networks:
   proxy:
     driver: bridge

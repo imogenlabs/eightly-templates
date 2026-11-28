@@ -3,10 +3,21 @@ services:
   dagu:
     image: ghcr.io/dagucloud/dagu:latest
     container_name: dagu
+    hostname: dagu
     restart: unless-stopped
     environment:
       - PUID=${PUID:-1000}
       - PGID=${PGID:-1000}
-      - TZ=${TZ}
+      - DAGU_TZ=${TZ:-UTC}
+      # 8080 is taken by the box itself
+      - DAGU_PORT=8088
+    ports:
+      - 8088:8088/tcp
+    networks:
+      - proxy
     volumes:
-      - ${APPFOLDER}/dagu:/config
+      - ${APPFOLDER}/dagu:/var/lib/dagu
+networks:
+  proxy:
+    driver: bridge
+    external: true

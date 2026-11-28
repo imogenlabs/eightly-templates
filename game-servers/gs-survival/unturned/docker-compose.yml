@@ -6,9 +6,14 @@ services:
     image: ghcr.io/ich777/steamcmd:unturned
     restart: unless-stopped
     environment:
-      - PGID=${PGID:-1000}
-      - PUID=${PUID:-1000}
+      - UID=${PUID:-1000}
+      - GID=${PGID:-1000}
       - TZ=${TZ:-UTC}
+      # The image ships GAME_ID as the word "template"; these are the values ich777's own Unraid template sets.
+      - GAME_ID=1110390
+      - GAME_PARAMS=-pei -normal -nosync -pve
+      - GAME_PORT=27015
+      - ROCKET_MOD=false
     ports:
       - 27015:27015/tcp
       - 27015:27015/udp
@@ -26,7 +31,7 @@ services:
       interval: 30s
       timeout: 10s
       retries: 3
-      start_period: 30s
+      start_period: 30m
 networks:
   proxy:
     driver: bridge

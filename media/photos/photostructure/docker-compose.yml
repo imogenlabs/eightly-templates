@@ -16,13 +16,13 @@ services:
     networks:
       - proxy
     volumes:
-      - /opt/Photos:/ps/library:rw
+      - ${POOL_ROOT:-/mnt}/data/media/photos:/ps/library:rw
       - ${APPFOLDER}/photostructure/opt/to-import-photos:/opt/to-import-photos:rw
       - ${APPFOLDER}/photostructure/tmp:/ps/tmp:rw
       - ${APPFOLDER}/photostructure/logs:/ps/logs:rw
       - ${APPFOLDER}/photostructure/config:/ps/config:rw
     healthcheck:
-      test: ["CMD-SHELL", "wget --no-verbose --tries=1 --spider http://127.0.0.1:1787/ || exit 1"]
+      test: ["CMD-SHELL", "wget --no-verbose --tries=1 --spider http://127.0.0.1:1787/ping || exit 1"]
       interval: 30s
       timeout: 10s
       retries: 3

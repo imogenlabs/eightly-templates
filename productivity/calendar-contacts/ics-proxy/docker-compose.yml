@@ -5,19 +5,22 @@ services:
     container_name: ics-proxy
     image: ghcr.io/13hannes11/ics-proxy:latest
     restart: unless-stopped
+    # the app does not create its tables; the image ships a ready database in /app/db,
+    # so copy it into the empty app folder on first start
+    command: ["sh", "-c", "[ -f data/db.db ] || cp db/db.db data/db.db; exec ./ics-proxy"]
     environment:
       - PGID=${PGID:-1000}
       - PUID=${PUID:-1000}
       - TZ=${TZ:-UTC}
       - PROTOCOL=${PROTOCOL:-http}
-      - BASE_URL=IP_ADDRESS:8080
-      - DATABASE_URL=sqlite://db/db.db
+      - BASE_URL=${ICS_PROXY_BASE_URL:-localhost:8080}
+      - DATABASE_URL=sqlite://data/db.db
     ports:
       - 8080:8080/tcp
     networks:
       - proxy
     volumes:
-      - ${APPFOLDER}/ics_proxy/db:/app/db:rw
+      - ${APPFOLDER}/ics-proxy/data:/app/data:rw
     healthcheck:
       test: ["CMD-SHELL", "for f in /proc/net/tcp /proc/net/tcp6; do [ -r $$f ] || continue; while read -r n a b s r; do case \"$$a/$$s\" in *:1F90/0A) exit 0;; esac; done < $$f; done; exit 1 # port 8080 listening"]
       interval: 30s

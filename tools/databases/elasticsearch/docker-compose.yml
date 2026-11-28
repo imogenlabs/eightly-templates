@@ -3,13 +3,17 @@ services:
   elasticsearch:
     hostname: elasticsearch
     container_name: elasticsearch
-    image: elasticsearch:6.6.2
+    image: elasticsearch:9.5.7
     restart: unless-stopped
     environment:
       - PGID=${PGID:-1000}
       - PUID=${PUID:-1000}
       - TZ=${TZ:-UTC}
-      - discovery.type=single-node
+      - ES_JAVA_OPTS=-Xms512m -Xmx512m
+    # Settings with dots in their name are passed as flags: the box refuses
+    # dotted environment variable names. Security is off so the plain-HTTP
+    # health check and the Traefik route work; Authelia fronts the web route.
+    command: ["eswrapper", "-Ediscovery.type=single-node", "-Expack.security.enabled=false"]
     ports:
       - 9200:9200/tcp
       - 9300:9300/tcp

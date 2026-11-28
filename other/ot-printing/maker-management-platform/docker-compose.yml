@@ -3,10 +3,30 @@ services:
   maker-management-platform:
     image: ghcr.io/maker-management-platform/agent:latest
     container_name: maker-management-platform
+    hostname: maker-management-platform
+    restart: unless-stopped
+    networks:
+      - proxy
+    ports:
+      # the agent API; slicer integration reaches it here
+      - 8000:8000/tcp
+    volumes:
+      - ${POOL_ROOT:-/mnt}/data/maker-management-platform:/library
+      - ${APPFOLDER}/maker-management-platform:/data
+  maker-management-platform-ui:
+    image: ghcr.io/maker-management-platform/mmp-ui:latest
+    container_name: maker-management-platform-ui
+    hostname: maker-management-platform-ui
     restart: unless-stopped
     environment:
-      - PUID=${PUID:-1000}
-      - PGID=${PGID:-1000}
-      - TZ=${TZ}
-    volumes:
-      - ${APPFOLDER}/maker-management-platform:/config
+      - AGENT_ADDRESS=maker-management-platform:8000
+    networks:
+      - proxy
+    ports:
+      - 8081:8081/tcp
+    depends_on:
+      - maker-management-platform
+networks:
+  proxy:
+    driver: bridge
+    external: true

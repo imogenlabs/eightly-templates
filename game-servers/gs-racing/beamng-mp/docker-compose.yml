@@ -9,20 +9,21 @@ services:
       - PGID=${PGID:-1000}
       - PUID=${PUID:-1000}
       - TZ=${TZ:-UTC}
+      - BEAMMP_AUTH_KEY=${BEAMMP_AUTH_KEY}
     ports:
       - 30814:30814/tcp
       - 30814:30814/udp
-      - 8080:8080/tcp
+      - 9045:8080/tcp
     networks:
       - proxy
     volumes:
       - ${APPFOLDER}/beamng-mp/beamngmp:/beamngmp:rw
     healthcheck:
-      test: ["CMD-SHELL", "wget --no-verbose --tries=1 --spider http://127.0.0.1:30814/ || exit 1"]
+      test: ["CMD-SHELL", "bash -c '</dev/tcp/127.0.0.1/30814'"]
       interval: 30s
       timeout: 10s
       retries: 3
-      start_period: 30s
+      start_period: 5m
     labels:
       - "traefik.enable=true"
       - "traefik.docker.network=proxy"
@@ -32,7 +33,7 @@ services:
       - "traefik.http.routers.beamng-mp-rtr.tls.certresolver=cloudflare"
       - "traefik.http.routers.beamng-mp-rtr.middlewares=chain-authelia@file"
       - "traefik.http.routers.beamng-mp-rtr.service=beamng-mp-svc"
-      - "traefik.http.services.beamng-mp-svc.loadbalancer.server.port=30814"
+      - "traefik.http.services.beamng-mp-svc.loadbalancer.server.port=8080"
 networks:
   proxy:
     driver: bridge

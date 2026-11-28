@@ -1,6 +1,21 @@
 {
   "name": "rssnotipy",
   "displayName": "Rssnotipy",
-  "description": "RSS search an notification. Please Read Please read all information on GitHub https://github.com/maschhoff/RSSNotipy Please use the sample configuration and files on the GitHub Repo (https://github...",
-  "publisher": "knex666"
+  "description": "RSS Notipy watches movie RSS feeds for the films on your wish list and notifies you when one is out. Edit the feeds and optional Pushover, Pushbullet or openHAB keys in data/config.json in the app folder.",
+  "publisher": "knex666",
+  "configFiles": [
+    {
+      "path": "/source/data/config.json",
+      "seed": "seed/config.json",
+      "reason": "RSS Notipy fails with FileNotFoundError: './data/config.json' on start; push-service keys in it are optional and may stay empty.",
+      "docs": "https://github.com/maschhoff/RSSNotipy#sample-configuration"
+    },
+    {
+      "path": "/source/data/searchfile.json",
+      "seed": "seed/searchfile.json",
+      "reason": "The wish list file the app reads and writes next to config.json; an empty list is the starting state.",
+      "docs": "https://github.com/maschhoff/RSSNotipy"
+    }
+  ],
+  "projectUrl": "https://github.com/maschhoff/RSSNotipy"
 }

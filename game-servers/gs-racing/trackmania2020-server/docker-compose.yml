@@ -9,21 +9,28 @@ services:
       - PGID=${PGID:-1000}
       - PUID=${PUID:-1000}
       - TZ=${TZ:-UTC}
-      - XMLRPC_ALLOWREMOTE=false
+      - TM_SERVER_NAME=Trackmania Server
+      # EvoSC (its own app) reaches this port over the shared network, so remote XML-RPC is on; it is
+      # protected by the SuperAdmin password below and port 5000 is not published to the host.
+      - TM_SYSTEM_XMLRPC_ALLOWREMOTE=true
+      - TM_AUTHORIZATION_SUPERADMIN_PASSWORD=${TRACKMANIA2020_SERVER_SUPERADMIN_PASSWORD}
+      - TM_AUTHORIZATION_ADMIN_PASSWORD=${TRACKMANIA2020_SERVER_ADMIN_PASSWORD}
+      - TM_AUTHORIZATION_USER_PASSWORD=${TRACKMANIA2020_SERVER_USER_PASSWORD}
     ports:
       - 2350:2350/tcp
       - 2350:2350/udp
-      - 5000:5000/tcp
     networks:
       - proxy
     volumes:
-      - ${APPFOLDER}/TrackmaniaServer/:/server/UserData:rw
+      # Not all of /server/UserData: an empty bind there hides the default config and match
+      # settings the image ships in it, and the entrypoint stops with "can't stat dedicated_cfg.default.txt".
+      - ${APPFOLDER}/trackmania2020-server/Maps/Custom:/server/UserData/Maps/Custom:ro
     healthcheck:
-      test: ["CMD-SHELL", "wget --no-verbose --tries=1 --spider http://127.0.0.1:2350/ || exit 1"]
+      test: ["CMD-SHELL", "nc -z 127.0.0.1 5000 || exit 1"]
       interval: 30s
       timeout: 10s
       retries: 3
-      start_period: 30s
+      start_period: 2m
     labels:
       - "traefik.enable=true"
       - "traefik.docker.network=proxy"

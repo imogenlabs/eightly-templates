@@ -1,14 +1,15 @@
 {
   "name": "element-web",
   "displayName": "Element Web",
-  "description": "A glossy Matrix collaboration client for the web.",
+  "description": "A glossy Matrix collaboration client for the web. It starts connected to matrix.org; edit config.json to point it at your own homeserver.",
   "iconUrl": "https://raw.githubusercontent.com/A75G/docker-templates/master/templates/icons/element-web.png",
   "author": "a75g",
   "configFiles": [
     {
       "path": "/app/config.json",
-      "reason": "Element will not start until it is told which homeserver to connect to, so config.json has to carry your own Matrix homeserver URL (default_server_config, default_server_name or default_hs_url); without it the page loads to a misconfiguration error.",
-      "docs": "https://element-hq.github.io/element-web/config.html"
+      "reason": "Element will not start until config.json names a Matrix homeserver. The seed points at matrix.org so it opens at once; change default_server_config to your own homeserver to use it.",
+      "docs": "https://element-hq.github.io/element-web/config.html",
+      "seed": "seed/config.json"
     }
   ],
   "publisher": "vectorim",

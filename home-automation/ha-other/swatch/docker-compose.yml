@@ -5,6 +5,8 @@ services:
     container_name: swatch
     image: crzynik/swatch:latest
     restart: unless-stopped
+    # the image (last built Oct 2023) installed Flask 2.1 with an unpinned Werkzeug 3, which no longer has url_quote and crashes on import; install the Werkzeug that Flask 2.1 was written for. Its bundled nginx also needs libpcre3, which the image does not carry. Then start swatch as the image does.
+    command: ["sh", "-c", "apt-get update -qq && apt-get install -y -qq --no-install-recommends libpcre3 && pip install --no-cache-dir 'werkzeug<2.3' && exec python3 -u -m swatch"]
     environment:
       - PGID=${PGID:-1000}
       - PUID=${PUID:-1000}

@@ -9,11 +9,15 @@
   "configFiles": [
     {
       "path": "/app/config.yaml",
-      "reason": "autopulse requires a configuration file to run, and that file has to name the media server it should refresh with your Plex, Jellyfin or Emby URL and API token, plus the Sonarr or Radarr triggers allowed to call it; with none of those it accepts webhooks and updates nothing.",
+      "seed": "seed/config.yaml",
+      "reason": "autopulse reads its settings from a config file at start; this one sets the listen address and the admin user, and the password comes from the install settings. Add your Plex, Jellyfin or Emby targets and Sonarr or Radarr triggers to it afterwards.",
       "docs": "https://github.com/dan-online/autopulse/blob/main/example/config.yaml"
     }
   ],
   "publisher": "dan-online",
   "iconSource": "https://raw.githubusercontent.com/dan-online/autopulse/main/assets/logo.webp",
-  "iconSha256": "205bd9e8fa07dace48f78a800b2430572e79f5ac1c535ce13f06e070449031dd"
+  "iconSha256": "205bd9e8fa07dace48f78a800b2430572e79f5ac1c535ce13f06e070449031dd",
+  "requiredEnv": [
+    "AUTOPULSE_AUTH_PASSWORD"
+  ]
 }

@@ -1,30 +1,23 @@
 # Professional AI image generation with unified canvas, nodes, and model management
-# GPU Required | HomelabARR AI Category
+# Runs on CPU when the box has no GPU (upstream's "cpu" service uses this same image)
 
 services:
   invokeai:
     hostname: "invokeai"
     container_name: "invokeai"
     environment:
-      - "TZ=${TZ}"
-      - "NVIDIA_VISIBLE_DEVICES=all"
+      - "TZ=${TZ:-UTC}"
+      - "INVOKEAI_ROOT=/invokeai"
+      - "CONTAINER_UID=${PUID:-1000}"
+      - "CONTAINER_GID=${PGID:-1000}"
     image: "ghcr.io/invoke-ai/invokeai:latest"
-    restart: "${RESTARTAPP}"
+    restart: unless-stopped
     networks:
-      - ${DOCKERNETWORK}
-    security_opt:
-      - "${SECURITYOPS}:${SECURITYOPSSET}"
+      - proxy
     ports:
       - "9090:9090"
     volumes:
       - "${APPFOLDER}/invokeai:/invokeai:rw"
-    deploy:
-      resources:
-        reservations:
-          devices:
-            - driver: nvidia
-              count: all
-              capabilities: [gpu]
     healthcheck:
       test: ["CMD-SHELL", "for f in /proc/net/tcp /proc/net/tcp6; do [ -r $$f ] || continue; while read -r n a b s r; do case \"$$a/$$s\" in *:2382/0A) exit 0;; esac; done < $$f; done; exit 1 # port 9090 listening"]
       interval: 30s

@@ -15,7 +15,14 @@ services:
       - LOGGER_LEVEL=DEBUG
       - REDIS_SERVER_PORT=6379
       - AUTO_UPDATE=true
-    network_mode: host
+    ports:
+      - 4173:80
+    networks:
+      - proxy
     volumes:
       - ${APPFOLDER}/ptools-backend/ptools/db:/ptools/db:rw
       - ${APPFOLDER}/ptools-backend/ptools/logs:/ptools/logs:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

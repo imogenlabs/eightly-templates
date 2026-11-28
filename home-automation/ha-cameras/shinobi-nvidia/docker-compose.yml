@@ -19,7 +19,6 @@ services:
       - ${APPFOLDER}/shinobi/libs:/home/Shinobi/libs/customAutoLoad:rw
       - ${APPFOLDER}/shinobi/mysql:/var/lib/mysql:rw
       - ${APPFOLDER}/shinobi/plugins:/home/Shinobi/plugins:rw
-      - /etc/localtime:/etc/localtime:r
     healthcheck:
       test: ["CMD-SHELL", "wget --no-verbose --tries=1 --spider http://127.0.0.1:8080/ || exit 1"]
       interval: 30s

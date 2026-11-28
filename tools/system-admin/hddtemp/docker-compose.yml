@@ -8,10 +8,15 @@ services:
     environment:
       - PGID=${PGID:-1000}
       - PUID=${PUID:-1000}
-      - TZ=America/Denver
+      - TZ=${TZ:-UTC}
       - HDDTEMP_ARGS=-q -d -F /dev/sd*
-    network_mode: host
-    volumes:
-      - /var/run/docker.sock:/var/run/docker.sock:rw
-      - /dev:/dev:rw
+    # privileged already exposes the host's disks under /dev; hddtemp serves on 7634
+    ports:
+      - 7634:7634
+    networks:
+      - proxy
     privileged: true
+networks:
+  proxy:
+    driver: bridge
+    external: true

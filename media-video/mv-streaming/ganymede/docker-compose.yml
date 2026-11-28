@@ -5,13 +5,22 @@ services:
     container_name: ganymede
     image: ghcr.io/zibbp/ganymede:latest
     restart: unless-stopped
+    depends_on:
+      ganymede-db:
+        condition: service_healthy
     environment:
       - PGID=${PGID:-1000}
       - PUID=${PUID:-1000}
       - TZ=${TZ:-UTC}
+      - DB_HOST=ganymede-db
       - DB_PORT=5432
+      - DB_USER=ganymede
+      - DB_PASS=${GANYMEDE_DB_PASSWORD}
       - DB_NAME=ganymede
-      - DB_SSL=${DB_SSL:-disable}
+      - DB_SSL=disable
+      # The owner's own Twitch developer application (dev.twitch.tv/console).
+      - TWITCH_CLIENT_ID=${TWITCH_CLIENT_ID}
+      - TWITCH_CLIENT_SECRET=${TWITCH_CLIENT_SECRET_VALUE}
       - REQUIRE_LOGIN=false
       - OAUTH_ENABLED=false
       - SHOW_SSO_LOGIN_BUTTON=false
@@ -31,12 +40,12 @@ services:
     networks:
       - proxy
     volumes:
-      - ${APPFOLDER}/ganymede/data/videos:/data/videos:rw
+      - ${POOL_ROOT:-/mnt}/data/media/ganymede:/data/videos:rw
       - ${APPFOLDER}/ganymede/config:/data/config:rw
       - ${APPFOLDER}/ganymede/logs:/data/logs:rw
       - ${APPFOLDER}/ganymede/temp:/data/temp:rw
     healthcheck:
-      test: ["CMD-SHELL", "curl -fsS -o /dev/null 'http://127.0.0.1:4000/' || exit 1"]
+      test: ["CMD-SHELL", "curl -fsS -o /dev/null http://127.0.0.1:4000/health || exit 1"]
       interval: 30s
       timeout: 10s
       retries: 3
@@ -51,6 +60,25 @@ services:
       - "traefik.http.routers.ganymede-rtr.middlewares=chain-authelia@file"
       - "traefik.http.routers.ganymede-rtr.service=ganymede-svc"
       - "traefik.http.services.ganymede-svc.loadbalancer.server.port=4000"
+  ganymede-db:
+    hostname: ganymede-db
+    container_name: ganymede-db
+    image: postgres:14
+    restart: unless-stopped
+    environment:
+      - POSTGRES_USER=ganymede
+      - POSTGRES_PASSWORD=${GANYMEDE_DB_PASSWORD}
+      - POSTGRES_DB=ganymede
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/ganymede/db:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ganymede -d ganymede"]
+      interval: 10s
+      timeout: 10s
+      retries: 5
+      start_period: 30s
 networks:
   proxy:
     driver: bridge

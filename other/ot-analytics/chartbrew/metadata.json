@@ -5,5 +5,17 @@
   "publisher": "razvanilin",
   "iconSource": "https://cdn.jsdelivr.net/gh/selfhst/icons@main/webp/chartbrew.webp",
   "iconSha256": "89c661a23354414e7dea3723d694024fc2be0659980990d058a9c048ad5397b2",
-  "iconSourceKind": "selfh.st"
+  "iconSourceKind": "selfh.st",
+  "requiredEnv": [
+    "CHARTBREW_DB_PASSWORD",
+    "CHARTBREW_REDIS_PASSWORD"
+  ],
+  "configFiles": [
+    {
+      "path": "/code/.env",
+      "seed": "seed/env",
+      "reason": "Chartbrew generates its own encryption key on first start and writes it into this file; keeping the file on the app folder keeps the key (and everything encrypted with it) across recreates.",
+      "docs": "https://github.com/chartbrew/chartbrew#readme"
+    }
+  ]
 }
