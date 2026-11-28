@@ -5,6 +5,7 @@ services:
     container_name: jellyplist
     restart: unless-stopped
     environment:
+      - JELLYPLIST_DB_HOST=${JELLYPLIST_SQL_HOST}
       - PUID=${PUID:-1000}
       - PGID=${PGID:-1000}
       - TZ=${TZ}

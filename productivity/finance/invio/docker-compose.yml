@@ -1,12 +1,36 @@
 version: "3"
 services:
   invio:
-    image: ghcr.io/kittendevv/invio-backend:latest
+    image: ghcr.io/kittendevv/invio:latest
     container_name: invio
     restart: unless-stopped
+    ports:
+      - 8000:8000
     environment:
       - PUID=${PUID:-1000}
       - PGID=${PGID:-1000}
       - TZ=${TZ}
+      - ADMIN_USER=admin
+      - ADMIN_PASS=${INVIO_ADMIN_PASS}
+      - JWT_SECRET=${INVIO_JWT_SECRET}
+      # The address people open Invio at; its forms refuse posts from any other origin.
+      - ORIGIN=${INVIO_URL}
+      - DATABASE_PATH=/app/data/invio.db
     volumes:
-      - ${APPFOLDER}/invio:/config
+      - ${APPFOLDER}/invio/data:/app/data
+    networks:
+      - proxy
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.invio-rtr.entrypoints=https"
+      - "traefik.http.routers.invio-rtr.rule=Host(`invio.${DOMAIN}`)"
+      - "traefik.http.routers.invio-rtr.tls=true"
+      - "traefik.http.routers.invio-rtr.tls.certresolver=cloudflare"
+      - "traefik.http.routers.invio-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.invio-rtr.service=invio-svc"
+      - "traefik.http.services.invio-svc.loadbalancer.server.port=8000"
+networks:
+  proxy:
+    driver: bridge
+    external: true

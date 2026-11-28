@@ -11,28 +11,26 @@ services:
       - TZ=${TZ:-UTC}
       - PHP_TZ=Europe/Vienna
       - Laravel=Laravel
-      - APP_ENV=local
-      - APP_DEBUG=true
-      - DB_CONNECTION=mysql
-      - DB_PORT=3306
-      - DB_DATABASE=invoiceshelf
-      - DB_USERNAME=invoiceshelf
-      - CACHE_STORE=FILE
+      - APP_ENV=production
+      - APP_DEBUG=false
+      - DB_CONNECTION=sqlite
+      - DB_DATABASE=/var/www/html/storage/app/database.sqlite
+      - CACHE_STORE=file
       - SESSION_DRIVER=file
       - SESSION_LIFETIME=120
       - SESSION_ENCRYPT=false
       - SESSION_PATH=/
-      - SESSION_DOMAIN=localhost
-      - ANCTUM_STATEFUL_DOMAINS=localhost:90
     ports:
-      - 90:80/tcp
+      - 90:8080/tcp
     networks:
       - proxy
     volumes:
-      - ${APPFOLDER}/invoiceshelf/config:/config:rw
-      - ${APPFOLDER}/invoiceshelf/conf:/conf:rw
+      # Upstream keeps the database, uploads and keys here (its SQLite variant). A named
+      # volume, as upstream uses: Docker fills it from the image on first start, and an
+      # empty folder would hide the templates the image ships there.
+      - invoiceshelf-storage:/var/www/html/storage
     healthcheck:
-      test: ["CMD-SHELL", "wget --no-verbose --tries=1 --spider http://127.0.0.1:80/ || exit 1"]
+      test: ["CMD-SHELL", "wget --no-verbose --tries=1 --spider http://127.0.0.1:8080/ || exit 1"]
       interval: 30s
       timeout: 10s
       retries: 3
@@ -46,8 +44,10 @@ services:
       - "traefik.http.routers.invoiceshelf-rtr.tls.certresolver=cloudflare"
       - "traefik.http.routers.invoiceshelf-rtr.middlewares=chain-authelia@file"
       - "traefik.http.routers.invoiceshelf-rtr.service=invoiceshelf-svc"
-      - "traefik.http.services.invoiceshelf-svc.loadbalancer.server.port=80"
+      - "traefik.http.services.invoiceshelf-svc.loadbalancer.server.port=8080"
 networks:
   proxy:
     driver: bridge
     external: true
+volumes:
+  invoiceshelf-storage:

@@ -9,8 +9,10 @@ services:
       - PGID=${PGID:-1000}
       - PUID=${PUID:-1000}
       - TZ=${TZ:-UTC}
-      - ACCEPT_EULA=false
-    network_mode: host
+      - EULA=${EULA}
+      - TYPE=FORGE
+      - MEMORY=4G
+    ports:
+      - 25565:25565/tcp
     volumes:
-      - ${APPFOLDER}/minecraft-forge/MCserver/backups/:/MCserver/backups/:rw,slave
-      - ${APPFOLDER}/minecraft-forge-server:/MCserver:rw
+      - ${APPFOLDER}/minecraft-forge/data:/data:rw

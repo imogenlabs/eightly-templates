@@ -6,6 +6,7 @@ services:
     image: ghcr.io/hearchco/agent:latest
     restart: unless-stopped
     environment:
+      - HEARCHCO_SERVER_IMAGEPROXY_SECRETKEY=${HEARCHCO_IMAGEPROXY_SECRET}
       - PGID=${PGID:-1000}
       - PUID=${PUID:-1000}
       - TZ=${TZ:-UTC}

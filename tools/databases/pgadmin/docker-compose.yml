@@ -8,5 +8,9 @@ services:
       - PUID=${PUID:-1000}
       - PGID=${PGID:-1000}
       - TZ=${TZ}
+      - PGADMIN_DEFAULT_EMAIL=${PGADMIN_DEFAULT_EMAIL}
+      - PGADMIN_DEFAULT_PASSWORD=${PGADMIN_DEFAULT_PASSWORD}
+    ports:
+      - 5051:80
     volumes:
-      - ${APPFOLDER}/pgadmin:/config
+      - ${APPFOLDER}/pgadmin/data:/var/lib/pgadmin

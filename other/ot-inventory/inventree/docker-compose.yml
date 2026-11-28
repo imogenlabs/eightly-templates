@@ -5,8 +5,13 @@ services:
     container_name: inventree
     restart: unless-stopped
     environment:
+      # InvenTree's built-in SQLite database, kept in its data folder.
+      - INVENTREE_DB_ENGINE=sqlite3
+      - INVENTREE_DB_NAME=/home/inventree/data/database.sqlite3
       - PUID=${PUID:-1000}
       - PGID=${PGID:-1000}
       - TZ=${TZ}
+      - INVENTREE_SITE_URL=${INVENTREE_SITE_URL}
+      - INVENTREE_AUTO_UPDATE=True
     volumes:
-      - ${APPFOLDER}/inventree:/config
+      - ${APPFOLDER}/inventree:/home/inventree/data
