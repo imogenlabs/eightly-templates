@@ -9,7 +9,8 @@ services:
       - PGID=${PGID:-1000}
       - PUID=${PUID:-1000}
       - TZ=${TZ:-UTC}
-      - CREATE_SUPERUSER=admin:${BUGSINK_ADMIN_PASSWORD}
+      # Sign in with this email and password (the image refuses a login that is not an email).
+      - CREATE_SUPERUSER=${BUGSINK_ADMIN_EMAIL}:${BUGSINK_ADMIN_PASSWORD}
       - BEHIND_HTTPS_PROXY=false
       - BASE_URL=http://localhost:8000
       - PORT=8000
