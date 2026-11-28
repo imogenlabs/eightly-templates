@@ -10,6 +10,9 @@ services:
       - PUID=${PUID:-1000}
       - TZ=${TZ:-UTC}
       - DB_URL=postgres://user:password@host/database
+      - MAILER_SMTP_HOST=${SMTP_HOST}
+      - MAILER_SMTP_FROM_EMAIL=${SMTP_FROM_EMAIL}
+      - MAILER_SMTP_PASSWORD=${SMTP_PASSWORD}
     ports:
       - 4000:4000/tcp
     networks:

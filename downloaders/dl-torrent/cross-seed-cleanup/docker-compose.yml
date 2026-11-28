@@ -9,7 +9,7 @@ services:
       - PGID=${PGID:-1000}
       - PUID=${PUID:-1000}
       - TZ=${TZ:-UTC}
-      - QB_HOST=localhost
+      - QB_HOST=${QB_HOST}
       - QB_PORT=8080
       - QB_USERNAME=admin
       - TAG_REMOVABLE=cross-seed-only
@@ -17,6 +17,7 @@ services:
       - MIN_AGE_DAYS=0
       - RUN_ON_START=true
       - DRY_RUN=true
+      - QB_PASSWORD=${QB_PASSWORD}
     networks:
       - proxy
     volumes:

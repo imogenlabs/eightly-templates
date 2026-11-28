@@ -5,6 +5,10 @@ services:
     container_name: geoposler
     restart: unless-stopped
     environment:
+      - DB_HOST=${GEOPOSLER_SQL_HOST}
+      - DB_USER=${GEOPOSLER_SQL_USER}
+      - DB_PASSWORD=${EXTERNAL_SQL_PASSWORD}
+      - DB_NAME=${GEOPOSLER_SQL_NAME}
       - PUID=${PUID:-1000}
       - PGID=${PGID:-1000}
       - TZ=${TZ}

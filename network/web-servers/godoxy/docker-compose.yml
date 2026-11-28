@@ -13,12 +13,15 @@ services:
       - GODOXY_API_USER=admin
       - GODOXY_API_ADDR=127.0.0.1:8888
       - GODOXY_HTTP_ADDR=:80
-      - GODOXY_HTTPS_ADDR=:443
+      # GoDoxy stops on first start when HTTPS is on and it has no certificate yet;
+      # it runs HTTP-only until one is added (then set GODOXY_HTTPS_ADDR=:443).
+      - GODOXY_HTTPS_ADDR=
       - GODOXY_API_JWT_SECURE=true
       - SOCKET_PROXY_LISTEN_ADDR=127.0.0.1:2375
       - GODOXY_DEBUG=false
       - GODOXY_UID=99
       - GODOXY_GID=100
+      - GODOXY_API_PASSWORD=${GODOXY_API_PASSWORD}
     network_mode: host
     volumes:
       - ${APPFOLDER}/go_doxy/config:/app/config:rw
