@@ -6,6 +6,9 @@ services:
     image: salvoxia/immich-folder-album-creator
     restart: unless-stopped
     environment:
+      - ROOT_PATH=${IMMICH_PHOTO_PATH}
+      - API_URL=${IMMICH_API_URL}
+      - API_KEY=${IMMICH_API_KEY}
       - PGID=${PGID:-1000}
       - PUID=${PUID:-1000}
       - TZ=${TZ:-UTC}
