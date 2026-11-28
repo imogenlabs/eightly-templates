@@ -9,24 +9,22 @@ services:
       - PGID=${PGID:-1000}
       - PUID=${PUID:-1000}
       - TZ=${TZ:-UTC}
-      - SEMAPHORE_DB_DIALECT=bolt
+      # Semaphore dropped its bolt database; SQLite is its single-container choice.
+      - SEMAPHORE_DB_DIALECT=sqlite
+      - SEMAPHORE_DB_PATH=/var/lib/semaphore
+      - SEMAPHORE_PLAYBOOK_PATH=/tmp/semaphore/
       - SEMAPHORE_ADMIN=admin
       # Was the literal `password`: one credential shared by every install of
       # this template, and the first guess on any wordlist (EOS-1137).
       - SEMAPHORE_ADMIN_PASSWORD=${SEMAPHORE_ADMIN_PASSWORD}
-      - SEMAPHORE_ADMIN_NAME=John Doe
-      - SEMAPHORE_ADMIN_EMAIL=example@me.com
-      - SEMAPHORE_ACCESS_KEY_ENCRYPTION=admin
-      - SEMAPHORE_DB_HOST=192.168.1.x
-      - SEMAPHORE_DB_USER=semaphore
-      - SEMAPHORE_DB_PASS=semaphore
-      - SEMAPHORE_DB=semaphore
+      - SEMAPHORE_ADMIN_NAME=admin
+      - SEMAPHORE_ADMIN_EMAIL=${SEMAPHORE_ADMIN_EMAIL}
     ports:
       - 3000:3000/tcp
     networks:
       - proxy
     volumes:
-      - ${APPFOLDER}/semaphore:/etc/semaphore:rw
+      - ${APPFOLDER}/semaphore/data:/var/lib/semaphore:rw
     healthcheck:
       test: ["CMD-SHELL", "wget --no-verbose --tries=1 --spider http://127.0.0.1:3000/ || exit 1"]
       interval: 30s

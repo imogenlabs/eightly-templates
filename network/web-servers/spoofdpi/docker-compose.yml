@@ -12,12 +12,15 @@ services:
       - DEBUG=true
       - UMASK=022
       - DOH=true
+      - LOG_LEVEL=warn
     ports:
       - 8080:8080/tcp
     networks:
       - proxy
     healthcheck:
-      test: ["CMD-SHELL", "wget --no-verbose --tries=1 --spider http://127.0.0.1:8080/ || exit 1"]
+      # SpoofDPI is a proxy: an HTTP request to its own port is forwarded back to
+      # itself in a loop until it falls over, so check that the port is listening.
+      test: ["CMD-SHELL", "nc -z 127.0.0.1 8080 || exit 1"]
       interval: 30s
       timeout: 10s
       retries: 3
