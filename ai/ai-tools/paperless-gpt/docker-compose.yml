@@ -27,6 +27,12 @@ services:
       - AUTO_GENERATE_CREATED_DATE=true
       - OCR_LIMIT_PAGES=5
       - PAPERLESS_API_TOKEN=${PAPERLESS_API_TOKEN}
+      # The image will not start without a provider and model. OpenAI, as the OCR
+      # settings above already use; for a local Ollama set LLM_PROVIDER=ollama,
+      # LLM_MODEL to its model and OLLAMA_HOST to its address.
+      - LLM_PROVIDER=openai
+      - LLM_MODEL=gpt-4o
+      - OPENAI_API_KEY=${OPENAI_API_KEY}
     ports:
       - 8080:8080/tcp
     networks:
