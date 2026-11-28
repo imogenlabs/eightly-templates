@@ -3,24 +3,50 @@ services:
   psono:
     hostname: psono
     container_name: psono
-    image: psono/psono-server
+    image: psono/psono-combo:latest
     restart: unless-stopped
+    # First start writes the server keys to /keys; later starts reuse them.
+    command:
+      - /bin/sh
+      - -c
+      - |
+        set -e
+        K=/keys/server.env
+        if [ ! -s "$$K" ]; then
+          python3 /root/psono/generateserverkeys.py | sed -n -E "s/^(SECRET_KEY|ACTIVATION_LINK_SECRET|DB_SECRET|EMAIL_SECRET_SALT|PRIVATE_KEY|PUBLIC_KEY|ADMIN_RECOVERY_PUBLIC_KEY): (.*)$$/export PSONO_\1=\2/p" > "$$K.tmp"
+          mv "$$K.tmp" "$$K"
+        fi
+        . "$$K"
+        exec /bin/sh /root/configs/docker/cmd.sh
+    depends_on:
+      psono-db:
+        condition: service_healthy
     environment:
       - PGID=${PGID:-1000}
       - PUID=${PUID:-1000}
       - TZ=${TZ:-UTC}
+      - PSONO_HOST_URL=https://psono.${DOMAIN}/server
+      - PSONO_WEB_CLIENT_URL=https://psono.${DOMAIN}
+      - PSONO_ALLOWED_DOMAINS=${DOMAIN}
+      - PSONO_NUM_PROXIES=2
+      - PSONO_DATABASES_DEFAULT_HOST=psono-db
+      - PSONO_DATABASES_DEFAULT_PORT=5432
+      - PSONO_DATABASES_DEFAULT_NAME=psono
+      - PSONO_DATABASES_DEFAULT_USER=psono
+      - PSONO_DATABASES_DEFAULT_PASSWORD=${PSONO_DB_PASSWORD}
     ports:
       - 80:80/tcp
     networks:
       - proxy
     volumes:
-      - ${APPFOLDER}/psono:/var/lib/psono:rw
+      - ${APPFOLDER}/psono/keys:/keys:rw
+      - ${APPFOLDER}/psono/settings.yaml:/root/.psono_server/settings.yaml:ro
     healthcheck:
-      test: ["CMD-SHELL", "wget --no-verbose --tries=1 --spider http://127.0.0.1:80/ || exit 1"]
+      test: ["CMD-SHELL", "curl -fsS -o /dev/null http://127.0.0.1:80/server/healthcheck/ || exit 1"]
       interval: 30s
       timeout: 10s
       retries: 3
-      start_period: 30s
+      start_period: 90s
     labels:
       - "traefik.enable=true"
       - "traefik.docker.network=proxy"
@@ -31,6 +57,25 @@ services:
       - "traefik.http.routers.psono-rtr.middlewares=chain-authelia@file"
       - "traefik.http.routers.psono-rtr.service=psono-svc"
       - "traefik.http.services.psono-svc.loadbalancer.server.port=80"
+  psono-db:
+    hostname: psono-db
+    container_name: psono-db
+    image: postgres:17-alpine
+    restart: unless-stopped
+    environment:
+      - POSTGRES_USER=psono
+      - POSTGRES_PASSWORD=${PSONO_DB_PASSWORD}
+      - POSTGRES_DB=psono
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/psono/db:/var/lib/postgresql/data:rw
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U psono -d psono"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 30s
 networks:
   proxy:
     driver: bridge

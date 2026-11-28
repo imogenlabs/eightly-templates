@@ -5,5 +5,16 @@
   "publisher": "zoriya",
   "iconSource": "https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons@main/webp/kyoo.webp",
   "iconSha256": "d96d3d2d3b29f3ae405d9c60553a5d64d1e6867cf3615e32750cb3ee74392d38",
-  "iconSourceKind": "dashboard-icons"
+  "iconSourceKind": "dashboard-icons",
+  "requiredEnv": [
+    "KYOO_DB_PASSWORD"
+  ],
+  "configFiles": [
+    {
+      "path": "/etc/caddy/Caddyfile",
+      "seed": "seed/Caddyfile",
+      "reason": "Kyoo's services are told apart by web address path (/api, /auth, /video, /scanner) and its own compose file does that with a Traefik that reads the Docker socket. Caddy has no routes without this file, so the site would not load.",
+      "docs": "https://github.com/zoriya/Kyoo/blob/master/docker-compose.yml"
+    }
+  ]
 }

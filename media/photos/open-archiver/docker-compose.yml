@@ -5,13 +5,35 @@ services:
     container_name: open-archiver
     image: logiclabshq/open-archiver:latest
     restart: unless-stopped
+    depends_on:
+      open-archiver-db:
+        condition: service_healthy
+      open-archiver-redis:
+        condition: service_healthy
+      open-archiver-meilisearch:
+        condition: service_healthy
     environment:
       - PGID=${PGID:-1000}
       - PUID=${PUID:-1000}
       - TZ=${TZ:-UTC}
-      - REDIS_TLS_ENABLED=true
-      - STORAGE_TYPE=${STORAGE_TYPE:-local}
-      - STORAGE_S3_FORCE_PATH_STYLE=true
+      - NODE_ENV=production
+      - PORT_BACKEND=4000
+      - PORT_FRONTEND=3000
+      - APP_URL=https://open-archiver.${DOMAIN}
+      - ORIGIN=https://open-archiver.${DOMAIN}
+      - DATABASE_URL=postgresql://open_archiver:${OPEN_ARCHIVER_DB_PASSWORD}@open-archiver-db:5432/open_archiver
+      - MEILI_HOST=http://open-archiver-meilisearch:7700
+      - MEILI_MASTER_KEY=${OPEN_ARCHIVER_MEILI_MASTER_KEY}
+      - REDIS_HOST=open-archiver-redis
+      - REDIS_PORT=6379
+      - REDIS_PASSWORD=${OPEN_ARCHIVER_REDIS_PASSWORD}
+      - REDIS_TLS_ENABLED=false
+      - STORAGE_TYPE=local
+      - STORAGE_LOCAL_ROOT_PATH=/var/data/open-archiver
+      - BODY_SIZE_LIMIT=100M
+      - JWT_SECRET=${OPEN_ARCHIVER_JWT_SECRET}
+      - JWT_EXPIRES_IN=7d
+      - ENCRYPTION_KEY=${OPEN_ARCHIVER_ENCRYPTION_KEY}
     ports:
       - 3000:3000/tcp
     networks:
@@ -34,6 +56,60 @@ services:
       - "traefik.http.routers.open-archiver-rtr.middlewares=chain-authelia@file"
       - "traefik.http.routers.open-archiver-rtr.service=open-archiver-svc"
       - "traefik.http.services.open-archiver-svc.loadbalancer.server.port=3000"
+  open-archiver-db:
+    hostname: open-archiver-db
+    container_name: open-archiver-db
+    image: postgres:17-alpine
+    restart: unless-stopped
+    environment:
+      - POSTGRES_USER=open_archiver
+      - POSTGRES_PASSWORD=${OPEN_ARCHIVER_DB_PASSWORD}
+      - POSTGRES_DB=open_archiver
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/open-archiver/db:/var/lib/postgresql/data:rw
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U open_archiver -d open_archiver"]
+      interval: 10s
+      timeout: 10s
+      retries: 5
+      start_period: 30s
+  open-archiver-redis:
+    hostname: open-archiver-redis
+    container_name: open-archiver-redis
+    image: valkey/valkey:8-alpine
+    restart: unless-stopped
+    command: ["valkey-server", "--requirepass", "${OPEN_ARCHIVER_REDIS_PASSWORD}"]
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/open-archiver/redis:/data:rw
+    healthcheck:
+      test: ["CMD-SHELL", "valkey-cli -a $$REDIS_PASSWORD ping 2>/dev/null | grep -q PONG"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    environment:
+      - REDIS_PASSWORD=${OPEN_ARCHIVER_REDIS_PASSWORD}
+  open-archiver-meilisearch:
+    hostname: open-archiver-meilisearch
+    container_name: open-archiver-meilisearch
+    image: getmeili/meilisearch:v1.38
+    restart: unless-stopped
+    environment:
+      - MEILI_MASTER_KEY=${OPEN_ARCHIVER_MEILI_MASTER_KEY}
+      - MEILI_ENV=production
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/open-archiver/meili:/meili_data:rw
+    healthcheck:
+      test: ["CMD-SHELL", "curl -fsS http://127.0.0.1:7700/health || exit 1"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 20s
 networks:
   proxy:
     driver: bridge

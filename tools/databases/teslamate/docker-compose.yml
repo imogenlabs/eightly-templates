@@ -5,11 +5,21 @@ services:
     container_name: teslamate
     image: teslamate/teslamate:latest
     restart: unless-stopped
+    depends_on:
+      teslamate-db:
+        condition: service_healthy
+      teslamate-mqtt:
+        condition: service_started
     environment:
       - PGID=${PGID:-1000}
       - PUID=${PUID:-1000}
       - TZ=${TZ:-UTC}
-      - DISABLE_MQTT=false
+      - ENCRYPTION_KEY=${TESLAMATE_ENCRYPTION_KEY}
+      - DATABASE_USER=teslamate
+      - DATABASE_PASS=${TESLAMATE_DB_PASSWORD}
+      - DATABASE_NAME=teslamate
+      - DATABASE_HOST=teslamate-db
+      - MQTT_HOST=teslamate-mqtt
     ports:
       - 4000:4000/tcp
     networks:
@@ -30,6 +40,36 @@ services:
       - "traefik.http.routers.teslamate-rtr.middlewares=chain-authelia@file"
       - "traefik.http.routers.teslamate-rtr.service=teslamate-svc"
       - "traefik.http.services.teslamate-svc.loadbalancer.server.port=4000"
+  teslamate-db:
+    hostname: teslamate-db
+    container_name: teslamate-db
+    image: postgres:19-trixie
+    restart: unless-stopped
+    environment:
+      - POSTGRES_USER=teslamate
+      - POSTGRES_PASSWORD=${TESLAMATE_DB_PASSWORD}
+      - POSTGRES_DB=teslamate
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/teslamate/db:/var/lib/postgresql:rw
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U teslamate -d teslamate"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 30s
+  teslamate-mqtt:
+    hostname: teslamate-mqtt
+    container_name: teslamate-mqtt
+    image: eclipse-mosquitto:2
+    restart: unless-stopped
+    # The image ships this config; it allows connections from the other containers without a login.
+    command: ["mosquitto", "-c", "/mosquitto-no-auth.conf"]
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/teslamate/mqtt:/mosquitto/data:rw
 networks:
   proxy:
     driver: bridge

@@ -1,12 +1,100 @@
-version: "3"
+---
 services:
   stormkit:
-    image: ghcr.io/stormkit-io/hosting:latest
+    hostname: stormkit
     container_name: stormkit
+    image: ghcr.io/stormkit-io/hosting:latest
+    restart: unless-stopped
+    depends_on:
+      stormkit-db:
+        condition: service_healthy
+      stormkit-redis:
+        condition: service_healthy
+    environment:
+      - TZ=${TZ:-UTC}
+      - NODE_VERSION=24
+      - STORMKIT_HTTP_PORT=8080
+      - STORMKIT_HTTPS_PORT=8443
+      - STORMKIT_DOMAIN=${DOMAIN:-localhost}
+      - STORMKIT_APP_SECRET=${STORMKIT_APP_SECRET}
+      - STORMKIT_DEPLOYER_SERVICE=local
+      - POSTGRES_HOST=stormkit-db
+      - POSTGRES_PORT=5432
+      - POSTGRES_DB=stormkit_db
+      - POSTGRES_USER=stormkit_admin
+      - POSTGRES_PASSWORD=${STORMKIT_DB_PASSWORD}
+      - POSTGRES_SSL=disable
+      - REDIS_ADDR=stormkit-redis:6379
+    ports:
+      - 8080:8080/tcp
+      - 8443:8443/tcp
+    networks:
+      - proxy
+    volumes:
+      # deployments the workerserver builds, served from here
+      - ${APPFOLDER}/stormkit/shared:/shared:rw
+  stormkit-workerserver:
+    hostname: stormkit-workerserver
+    container_name: stormkit-workerserver
+    image: ghcr.io/stormkit-io/workerserver:latest
+    restart: unless-stopped
+    depends_on:
+      stormkit-db:
+        condition: service_healthy
+      stormkit-redis:
+        condition: service_healthy
+    environment:
+      - TZ=${TZ:-UTC}
+      - NODE_VERSION=24
+      - STORMKIT_RUNNER_CONCURRENCY=1
+      - STORMKIT_DOMAIN=${DOMAIN:-localhost}
+      - STORMKIT_APP_SECRET=${STORMKIT_APP_SECRET}
+      - STORMKIT_DEPLOYER_SERVICE=local
+      - POSTGRES_HOST=stormkit-db
+      - POSTGRES_PORT=5432
+      - POSTGRES_DB=stormkit_db
+      - POSTGRES_USER=stormkit_admin
+      - POSTGRES_PASSWORD=${STORMKIT_DB_PASSWORD}
+      - POSTGRES_SSL=disable
+      - REDIS_ADDR=stormkit-redis:6379
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/stormkit/shared:/shared:rw
+  stormkit-db:
+    hostname: stormkit-db
+    container_name: stormkit-db
+    image: postgres:17-alpine
     restart: unless-stopped
     environment:
-      - PUID=${PUID:-1000}
-      - PGID=${PGID:-1000}
-      - TZ=${TZ}
+      - POSTGRES_DB=stormkit_db
+      - POSTGRES_USER=stormkit_admin
+      - POSTGRES_PASSWORD=${STORMKIT_DB_PASSWORD}
+    networks:
+      - proxy
     volumes:
-      - ${APPFOLDER}/stormkit:/config
+      - ${APPFOLDER}/stormkit/db:/var/lib/postgresql/data:rw
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U stormkit_admin -d stormkit_db"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 30s
+  stormkit-redis:
+    hostname: stormkit-redis
+    container_name: stormkit-redis
+    image: redis:7-alpine
+    restart: unless-stopped
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/stormkit/redis:/data:rw
+    healthcheck:
+      test: ["CMD-SHELL", "redis-cli ping | grep -q PONG"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+networks:
+  proxy:
+    driver: bridge
+    external: true

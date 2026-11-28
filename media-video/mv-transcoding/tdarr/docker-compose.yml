@@ -3,34 +3,37 @@ services:
   tdarr:
     container_name: "tdarr"
     hostname: "tdarr"
-    image: "ghcr.io/haveagitgat/tdarr:2.25.01"
-    restart: "${RESTARTAPP}"
+    image: "ghcr.io/haveagitgat/tdarr:latest"
+    restart: unless-stopped
     networks:
       - "proxy"
     ports:
-      - "${PORTBLOCK}:8265:8265"
-      - "${PORTBLOCK}:8266:8266"
-      - "${PORTBLOCK}:8267:8267"
+      - "8265:8265"
+      - "8266:8266"
     environment:
-      - "TZ=${TZ}"
+      - "TZ=${TZ:-UTC}"
       - "PUID=${PUID:-1000}"
       - "PGID=${PGID:-1000}"
-      - "UMASK_SET=002"
-      - "serverIP=${PORTBLOCK}"
+      - "UMASK=002"
+      - "serverIP=0.0.0.0"
       - "serverPort=8266"
       - "webUIPort=8265"
+      - "internalNode=true"
+      - "inContainer=true"
+      - "ffmpegVersion=7"
+      - "nodeName=MainNode"
     volumes:
       - "${APPFOLDER}/tdarr/server:/app/server"
       - "${APPFOLDER}/tdarr/configs:/app/configs"
       - "${APPFOLDER}/tdarr/logs:/app/logs"
-      - "${APPFOLDER}/tdarr/encoders:/app/encoders"
-      - "unionfs:/mnt"
+      - "${APPFOLDER}/tdarr/transcode_cache:/temp"
+      - "unionfs_data:/data"
     healthcheck:
       test: ["CMD-SHELL", "wget --no-verbose --tries=1 --spider http://127.0.0.1:8265/ || exit 1"]
       interval: 30s
       timeout: 10s
-      retries: 3
-      start_period: 30s
+      retries: 5
+      start_period: 180s
     labels:
       - "traefik.enable=true"
       - "traefik.docker.network=proxy"
@@ -42,36 +45,14 @@ services:
       - "traefik.http.routers.tdarr-rtr.middlewares=chain-authelia@file"
       - "traefik.http.routers.tdarr-rtr.service=tdarr-svc"
       - "traefik.http.services.tdarr-svc.loadbalancer.server.port=8265"
-  tdarr-node:
-    container_name: "tdarr-node"
-    image: "ghcr.io/haveagitgat/tdarr_node:2.25.01"
-    restart: "${RESTARTAPP}"
-    depends_on:
-      - "tdarr"
-    networks:
-      - "proxy"
-    environment:
-      - "TZ=${TZ}"
-      - "PUID=${PUID:-1000}"
-      - "PGID=${PGID:-1000}"
-      - "UMASK_SET=002"
-      - "nodeID=MainNode"
-      - "nodeIP=127.0.0.1"
-      - "nodePort=8267"
-      - "serverIP=127.0.0.1"
-      - "serverPort=8266"
-    volumes:
-      - "${APPFOLDER}/tdarr/configs:/app/configs"
-      - "${APPFOLDER}/tdarr/logs:/app/logs"
-      - "unionfs:/mnt"
 networks:
   proxy:
     driver: bridge
     external: true
 volumes:
-  unionfs:
+  unionfs_data:
     driver: local
     driver_opts:
       type: none
       o: bind
-      device: ${POOL_ROOT:-/mnt}
+      device: ${POOL_ROOT:-/mnt}/data

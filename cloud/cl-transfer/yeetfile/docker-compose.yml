@@ -1,12 +1,73 @@
-version: "3"
+---
 services:
   yeetfile:
-    image: ghcr.io/benbusby/yeetfile:latest
+    hostname: yeetfile
     container_name: yeetfile
+    image: ghcr.io/benbusby/yeetfile:latest
+    restart: unless-stopped
+    depends_on:
+      yeetfile-db:
+        condition: service_healthy
+    environment:
+      - TZ=${TZ:-UTC}
+      - YEETFILE_DEBUG=0
+      - YEETFILE_STORAGE=local
+      - YEETFILE_LOCAL_STORAGE_PATH=/app/uploads
+      - YEETFILE_DEFAULT_USER_STORAGE=-1
+      - YEETFILE_DEFAULT_USER_SEND=-1
+      - YEETFILE_HOST=0.0.0.0
+      - YEETFILE_PORT=8090
+      - YEETFILE_DOMAIN=https://yeetfile.${DOMAIN:-localhost}
+      - YEETFILE_DB_HOST=yeetfile-db
+      - YEETFILE_DB_PORT=5432
+      - YEETFILE_DB_USER=postgres
+      - YEETFILE_DB_PASS=${YEETFILE_DB_PASSWORD}
+      - YEETFILE_DB_NAME=yeetfile
+      - YEETFILE_SERVER_SECRET=${YEETFILE_SERVER_SECRET}
+      - YEETFILE_SESSION_AUTH_KEY=${YEETFILE_SESSION_AUTH_KEY}
+      - YEETFILE_SESSION_ENC_KEY=${YEETFILE_SESSION_ENC_KEY}
+    ports:
+      - 8090:8090/tcp
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/yeetfile/uploads:/app/uploads:rw
+    healthcheck:
+      test: ["CMD-SHELL", "wget --no-verbose --tries=1 --spider http://127.0.0.1:8090/ || exit 1"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 30s
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.yeetfile-rtr.entrypoints=https"
+      - "traefik.http.routers.yeetfile-rtr.rule=Host(`yeetfile.${DOMAIN}`)"
+      - "traefik.http.routers.yeetfile-rtr.tls=true"
+      - "traefik.http.routers.yeetfile-rtr.tls.certresolver=cloudflare"
+      - "traefik.http.routers.yeetfile-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.yeetfile-rtr.service=yeetfile-svc"
+      - "traefik.http.services.yeetfile-svc.loadbalancer.server.port=8090"
+  yeetfile-db:
+    hostname: yeetfile-db
+    container_name: yeetfile-db
+    image: postgres:16-alpine
     restart: unless-stopped
     environment:
-      - PUID=${PUID:-1000}
-      - PGID=${PGID:-1000}
-      - TZ=${TZ}
+      - POSTGRES_USER=postgres
+      - POSTGRES_PASSWORD=${YEETFILE_DB_PASSWORD}
+      - POSTGRES_DB=yeetfile
+    networks:
+      - proxy
     volumes:
-      - ${APPFOLDER}/yeetfile:/config
+      - ${APPFOLDER}/yeetfile/db:/var/lib/postgresql/data:rw
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres -d yeetfile"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 30s
+networks:
+  proxy:
+    driver: bridge
+    external: true

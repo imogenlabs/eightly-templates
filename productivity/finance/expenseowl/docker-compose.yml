@@ -1,12 +1,29 @@
-version: "3"
+---
 services:
   expenseowl:
-    image: tanq16/expenseowl:main
+    hostname: expenseowl
     container_name: expenseowl
+    image: tanq16/expenseowl:main
     restart: unless-stopped
     environment:
-      - PUID=${PUID:-1000}
-      - PGID=${PGID:-1000}
-      - TZ=${TZ}
+      - TZ=${TZ:-UTC}
+    ports:
+      - 5006:8080/tcp
+    networks:
+      - proxy
     volumes:
-      - ${APPFOLDER}/expenseowl:/config
+      - ${APPFOLDER}/expenseowl:/app/data:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.expenseowl-rtr.entrypoints=https"
+      - "traefik.http.routers.expenseowl-rtr.rule=Host(`expenseowl.${DOMAIN}`)"
+      - "traefik.http.routers.expenseowl-rtr.tls=true"
+      - "traefik.http.routers.expenseowl-rtr.tls.certresolver=cloudflare"
+      - "traefik.http.routers.expenseowl-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.expenseowl-rtr.service=expenseowl-svc"
+      - "traefik.http.services.expenseowl-svc.loadbalancer.server.port=8080"
+networks:
+  proxy:
+    driver: bridge
+    external: true

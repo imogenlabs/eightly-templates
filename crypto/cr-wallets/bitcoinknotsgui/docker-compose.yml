@@ -3,26 +3,23 @@ services:
   bitcoinknotsgui:
     hostname: bitcoinknotsgui
     container_name: bitcoinknotsgui
-    image: bmmbmm01/bitcoin-knots-gui:latest
+    image: bmmbmm01/bitcoinknotsgui:latest
     restart: unless-stopped
     environment:
-      - PGID=${PGID:-1000}
-      - PUID=${PUID:-1000}
+      - USER_ID=${PUID:-1000}
+      - GROUP_ID=${PGID:-1000}
       - TZ=${TZ:-UTC}
-      - AUTOUPDATE=true
+      - SECURE_CONNECTION=1
+      - WEB_AUTHENTICATION=1
+      - WEB_AUTHENTICATION_USERNAME=bitcoin
+      - WEB_AUTHENTICATION_PASSWORD=${BITCOINKNOTSGUI_PASSWORD}
+      - BITCOIN_PROFILE=standalone
     ports:
-      - 5900:5900/tcp
       - 5800:5800/tcp
     networks:
       - proxy
     volumes:
-      - ${APPFOLDER}/bitcoinknots:/config:rw
-    healthcheck:
-      test: ["CMD-SHELL", "curl -fsS -o /dev/null 'http://127.0.0.1:5800/' || exit 1"]
-      interval: 30s
-      timeout: 10s
-      retries: 3
-      start_period: 30s
+      - ${APPFOLDER}/bitcoinknotsgui:/config:rw
     labels:
       - "traefik.enable=true"
       - "traefik.docker.network=proxy"
@@ -32,6 +29,7 @@ services:
       - "traefik.http.routers.bitcoinknotsgui-rtr.tls.certresolver=cloudflare"
       - "traefik.http.routers.bitcoinknotsgui-rtr.middlewares=chain-authelia@file"
       - "traefik.http.routers.bitcoinknotsgui-rtr.service=bitcoinknotsgui-svc"
+      - "traefik.http.services.bitcoinknotsgui-svc.loadbalancer.server.scheme=https"
       - "traefik.http.services.bitcoinknotsgui-svc.loadbalancer.server.port=5800"
 networks:
   proxy:

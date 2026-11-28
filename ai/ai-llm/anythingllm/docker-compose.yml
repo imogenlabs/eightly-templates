@@ -5,9 +5,8 @@ services:
     container_name: anythingllm
     image: mintplexlabs/anythingllm:latest
     restart: unless-stopped
+    user: "0:0"
     environment:
-      - PGID=${PGID:-1000}
-      - PUID=${PUID:-1000}
       - TZ=${TZ:-UTC}
       - STORAGE_DIR=/app/server/storage
     ports:
@@ -15,7 +14,6 @@ services:
     networks:
       - proxy
     volumes:
-      - ${APPFOLDER}/anythingllm/.env:/app/server/.env:rw
       - ${APPFOLDER}/anythingllm:/app/server/storage:rw
     healthcheck:
       test: ["CMD-SHELL", "curl -f http://127.0.0.1:3001/identity || exit 1"]

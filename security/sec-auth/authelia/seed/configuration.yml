@@ -1,0 +1,29 @@
+# Minimal Authelia configuration. Secrets come from the container's AUTHELIA_* environment;
+# the domain is filled in from DOMAIN through the template filter.
+server:
+  address: 'tcp://:9091/'
+
+log:
+  level: 'info'
+
+authentication_backend:
+  file:
+    path: '/config/users_database.yml'
+
+access_control:
+  default_policy: 'one_factor'
+
+session:
+  cookies:
+    # Authelia refuses a cookie domain without a period, which is what DOMAIN is on a box with
+    # no real domain set ("localhost"); an IP address is accepted, so fall back to loopback there.
+    - domain: '{{ if or (eq (env "DOMAIN") "localhost") (eq (env "DOMAIN") "") }}127.0.0.1{{ else }}{{ env "DOMAIN" }}{{ end }}'
+      authelia_url: '{{ if or (eq (env "DOMAIN") "localhost") (eq (env "DOMAIN") "") }}https://127.0.0.1:9091{{ else }}https://authelia.{{ env "DOMAIN" }}{{ end }}'
+
+storage:
+  local:
+    path: '/config/db.sqlite3'
+
+notifier:
+  filesystem:
+    filename: '/config/notification.txt'

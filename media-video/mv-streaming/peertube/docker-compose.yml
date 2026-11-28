@@ -5,21 +5,30 @@ services:
     container_name: peertube
     image: chocobozzz/peertube:production-bookworm
     restart: unless-stopped
+    depends_on:
+      peertube-db:
+        condition: service_healthy
+      peertube-redis:
+        condition: service_healthy
     environment:
       - PGID=${PGID:-1000}
       - PUID=${PUID:-1000}
       - TZ=${TZ:-UTC}
+      - PEERTUBE_SECRET=${PEERTUBE_SECRET}
+      - PEERTUBE_DB_HOSTNAME=peertube-db
       - PEERTUBE_DB_PORT=5432
       - PEERTUBE_DB_NAME=peertube
       - PEERTUBE_DB_USERNAME=peertube
+      - PEERTUBE_DB_PASSWORD=${PEERTUBE_DB_PASSWORD}
       - PEERTUBE_DB_SSL=false
+      - PEERTUBE_REDIS_HOSTNAME=peertube-redis
       - PEERTUBE_REDIS_PORT=6379
-      - PEERTUBE_SMTP_PORT=25
-      - PEERTUBE_SMTP_TLS=false
-      - PEERTUBE_SMTP_DISABLE_STARTTLS=false
-      - PEERTUBE_WEBSERVER_PORT=9000
-      - PEERTUBE_WEBSERVER_HTTPS=false
-      - PEERTUBE_TRUST_PROXY=['127.0.0.1', 'loopback']
+      - PEERTUBE_REDIS_AUTH=${PEERTUBE_REDIS_PASSWORD}
+      - PEERTUBE_WEBSERVER_HOSTNAME=peertube.${DOMAIN:-localhost}
+      - PEERTUBE_WEBSERVER_PORT=443
+      - PEERTUBE_WEBSERVER_HTTPS=true
+      - PEERTUBE_ADMIN_EMAIL=${PEERTUBE_ADMIN_EMAIL}
+      - PEERTUBE_TRUST_PROXY=["127.0.0.1", "loopback", "10.0.0.0/8", "172.16.0.0/12", "192.168.0.0/16"]
     ports:
       - 1935:1935/tcp
       - 9000:9000/tcp
@@ -33,7 +42,7 @@ services:
       interval: 30s
       timeout: 10s
       retries: 3
-      start_period: 30s
+      start_period: 90s
     labels:
       - "traefik.enable=true"
       - "traefik.docker.network=proxy"
@@ -44,6 +53,42 @@ services:
       - "traefik.http.routers.peertube-rtr.middlewares=chain-authelia@file"
       - "traefik.http.routers.peertube-rtr.service=peertube-svc"
       - "traefik.http.services.peertube-svc.loadbalancer.server.port=9000"
+  peertube-db:
+    hostname: peertube-db
+    container_name: peertube-db
+    image: postgres:17-alpine
+    restart: unless-stopped
+    environment:
+      - POSTGRES_USER=peertube
+      - POSTGRES_PASSWORD=${PEERTUBE_DB_PASSWORD}
+      - POSTGRES_DB=peertube
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/peertube/db:/var/lib/postgresql/data:rw
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U peertube -d peertube"]
+      interval: 10s
+      timeout: 10s
+      retries: 5
+      start_period: 30s
+  peertube-redis:
+    hostname: peertube-redis
+    container_name: peertube-redis
+    image: redis:8-alpine
+    restart: unless-stopped
+    command: ["redis-server", "--requirepass", "${PEERTUBE_REDIS_PASSWORD}"]
+    environment:
+      - REDISCLI_AUTH=${PEERTUBE_REDIS_PASSWORD}
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/peertube/redis:/data:rw
+    healthcheck:
+      test: ["CMD-SHELL", "redis-cli ping | grep -q PONG"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
 networks:
   proxy:
     driver: bridge

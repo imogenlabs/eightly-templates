@@ -1,25 +1,26 @@
-version: "3"
+---
 services:
   pastefy:
-    image: interaapps/pastefy:7.2.6
+    hostname: pastefy
     container_name: pastefy
+    image: interaapps/pastefy:latest
     restart: unless-stopped
+    depends_on:
+      pastefy-db:
+        condition: service_healthy
     ports:
       - 9999:80
     environment:
-      - PUID=${PUID:-1000}
-      - PGID=${PGID:-1000}
-      - TZ=${TZ}
-      - HTTP_SERVER_PORT=${HTTP_SERVER_PORT:-80}
-      - DATABASE_DRIVER=${DATABASE_DRIVER:-mysql}
-      - DATABASE_HOST=${DATABASE_HOST:-pastefy-db}
-      - DATABASE_PORT=${DATABASE_PORT:-3306}
-      - DATABASE_NAME=${DATABASE_NAME:-pastefy}
-      - DATABASE_USER=${DATABASE_USER:-pastefy}
-      - DATABASE_PASSWORD=${DATABASE_PASSWORD:-pastefy}
-      - SERVER_NAME=${SERVER_NAME:-http://localhost:80}
-    volumes:
-      - ${APPFOLDER}/pastefy:/config
+      - TZ=${TZ:-UTC}
+      - HTTP_SERVER_PORT=80
+      - HTTP_SERVER_CORS=*
+      - DATABASE_DRIVER=mysql
+      - DATABASE_HOST=pastefy-db
+      - DATABASE_PORT=3306
+      - DATABASE_NAME=pastefy
+      - DATABASE_USER=pastefy
+      - DATABASE_PASSWORD=${PASTEFY_DB_PASSWORD}
+      - SERVER_NAME=https://pastefy.${DOMAIN:-localhost}
     networks:
       - proxy
     healthcheck:
@@ -38,6 +39,27 @@ services:
       - "traefik.http.routers.pastefy-rtr.middlewares=chain-authelia@file"
       - "traefik.http.routers.pastefy-rtr.service=pastefy-svc"
       - "traefik.http.services.pastefy-svc.loadbalancer.server.port=80"
+  pastefy-db:
+    hostname: pastefy-db
+    container_name: pastefy-db
+    image: mariadb:10.11
+    restart: unless-stopped
+    environment:
+      - TZ=${TZ:-UTC}
+      - MYSQL_ROOT_PASSWORD=${PASTEFY_DB_ROOT_PASSWORD}
+      - MYSQL_DATABASE=pastefy
+      - MYSQL_USER=pastefy
+      - MYSQL_PASSWORD=${PASTEFY_DB_PASSWORD}
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/pastefy/db:/var/lib/mysql:rw
+    healthcheck:
+      test: ["CMD-SHELL", "mysqladmin ping -h 127.0.0.1 -u root -p$$MYSQL_ROOT_PASSWORD"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+      start_period: 30s
 networks:
   proxy:
     driver: bridge

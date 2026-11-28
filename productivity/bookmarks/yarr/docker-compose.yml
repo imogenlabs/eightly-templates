@@ -1,12 +1,36 @@
-version: "3"
+---
 services:
   yarr:
-    image: ghcr.io/nkanaev/yarr:latest
+    hostname: yarr
     container_name: yarr
+    image: ghcr.io/nkanaev/yarr:latest
     restart: unless-stopped
     environment:
-      - PUID=${PUID:-1000}
-      - PGID=${PGID:-1000}
-      - TZ=${TZ}
+      - TZ=${TZ:-UTC}
+    ports:
+      - 7070:7070/tcp
+    networks:
+      - proxy
     volumes:
-      - ${APPFOLDER}/yarr:/config
+      # the image starts yarr with -db /data/yarr.db, so /data must exist and be writable
+      - ${APPFOLDER}/yarr:/data:rw
+    healthcheck:
+      test: ["CMD-SHELL", "wget --no-verbose --tries=1 --spider http://127.0.0.1:7070/ || exit 1"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 30s
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.yarr-rtr.entrypoints=https"
+      - "traefik.http.routers.yarr-rtr.rule=Host(`yarr.${DOMAIN}`)"
+      - "traefik.http.routers.yarr-rtr.tls=true"
+      - "traefik.http.routers.yarr-rtr.tls.certresolver=cloudflare"
+      - "traefik.http.routers.yarr-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.yarr-rtr.service=yarr-svc"
+      - "traefik.http.services.yarr-svc.loadbalancer.server.port=7070"
+networks:
+  proxy:
+    driver: bridge
+    external: true

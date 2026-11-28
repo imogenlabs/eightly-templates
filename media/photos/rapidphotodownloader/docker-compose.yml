@@ -10,19 +10,19 @@ services:
       - PUID=${PUID:-1000}
       - TZ=${TZ:-UTC}
     ports:
-      - 8080:8080/tcp
+      - 8467:8080/tcp
     networks:
       - proxy
     volumes:
       - ${APPFOLDER}/rapidphotodownloader/rapidphotodownloader:/rapidphotodownloader:rw
-      - array_media_source:/media/source:rw
-      - array_media_destination:/media/destination:rw
+      - ${POOL_ROOT:-/mnt}/data/media/source:/media/source:rw
+      - ${POOL_ROOT:-/mnt}/data/media/destination:/media/destination:rw
     healthcheck:
       test: ["CMD-SHELL", "wget --no-verbose --tries=1 --spider http://127.0.0.1:8080/ || exit 1"]
       interval: 30s
       timeout: 10s
       retries: 3
-      start_period: 30s
+      start_period: 15m
     labels:
       - "traefik.enable=true"
       - "traefik.docker.network=proxy"
@@ -37,17 +37,3 @@ networks:
   proxy:
     driver: bridge
     external: true
-
-volumes:
-  array_media_destination:
-    driver: local
-    driver_opts:
-      type: none
-      o: bind
-      device: ${POOL_ROOT:-/mnt}/data/media/destination
-  array_media_source:
-    driver: local
-    driver_opts:
-      type: none
-      o: bind
-      device: ${POOL_ROOT:-/mnt}/data/media/source

@@ -5,6 +5,9 @@ services:
     container_name: hydroxide
     image: heywoodlh/hydroxide
     restart: unless-stopped
+    # The image's entrypoint is the hydroxide binary; with no argument it only prints help and exits.
+    # `serve` runs SMTP, IMAP and CardDAV; the hosts default to 127.0.0.1, so bind them for the published ports.
+    command: ["-smtp-host", "0.0.0.0", "-imap-host", "0.0.0.0", "-carddav-host", "0.0.0.0", "serve"]
     environment:
       - PGID=${PGID:-1000}
       - PUID=${PUID:-1000}
@@ -12,7 +15,7 @@ services:
     ports:
       - 1025:1025/tcp
       - 1143:1143/tcp
-      - 8080:8080/tcp
+      - 8085:8080/tcp
     networks:
       - proxy
     volumes:
@@ -32,7 +35,7 @@ services:
       - "traefik.http.routers.hydroxide-rtr.tls.certresolver=cloudflare"
       - "traefik.http.routers.hydroxide-rtr.middlewares=chain-authelia@file"
       - "traefik.http.routers.hydroxide-rtr.service=hydroxide-svc"
-      - "traefik.http.services.hydroxide-svc.loadbalancer.server.port=1025"
+      - "traefik.http.services.hydroxide-svc.loadbalancer.server.port=8080"
 networks:
   proxy:
     driver: bridge

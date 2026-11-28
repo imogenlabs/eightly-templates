@@ -5,12 +5,19 @@ services:
     container_name: ghost
     image: ghost:latest
     restart: unless-stopped
+    depends_on:
+      ghost-db:
+        condition: service_healthy
     environment:
       - PGID=${PGID:-1000}
       - PUID=${PUID:-1000}
       - TZ=${TZ:-UTC}
-      - url=http://localhost:2368
+      - url=https://ghost.${DOMAIN}
+      - database__connection__host=ghost-db
       - database__connection__port=3306
+      - database__connection__user=root
+      - database__connection__password=${GHOST_DB_PASSWORD}
+      - database__connection__database=ghost
       - NODE_ENV=${NODE_ENV:-production}
       - database__client=mysql
     ports:
@@ -35,6 +42,24 @@ services:
       - "traefik.http.routers.ghost-rtr.middlewares=chain-authelia@file"
       - "traefik.http.routers.ghost-rtr.service=ghost-svc"
       - "traefik.http.services.ghost-svc.loadbalancer.server.port=2368"
+  ghost-db:
+    hostname: ghost-db
+    container_name: ghost-db
+    image: mysql:8.4
+    restart: unless-stopped
+    environment:
+      - MYSQL_ROOT_PASSWORD=${GHOST_DB_PASSWORD}
+      - MYSQL_DATABASE=ghost
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/ghost/db:/var/lib/mysql:rw
+    healthcheck:
+      test: ["CMD-SHELL", "mysqladmin ping -h 127.0.0.1 -u root -p$$MYSQL_ROOT_PASSWORD"]
+      interval: 10s
+      timeout: 10s
+      retries: 10
+      start_period: 30s
 networks:
   proxy:
     driver: bridge

@@ -15,10 +15,8 @@ services:
     networks:
       - proxy
     volumes:
-      - /:/rootfs:ro
       - /var/run/docker.sock:/var/run/docker.sock:ro
       - ${APPFOLDER}/glances/etc/glances:/etc/glances:rw
-      - ${APPFOLDER}/glances/etc/os-release:/etc/os-release:ro
     healthcheck:
       test: ["CMD-SHELL", "wget --no-verbose --tries=1 --spider http://127.0.0.1:61208/ || exit 1"]
       interval: 30s

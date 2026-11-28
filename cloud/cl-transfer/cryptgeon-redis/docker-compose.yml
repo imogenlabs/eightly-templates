@@ -9,17 +9,22 @@ services:
       - PGID=${PGID:-1000}
       - PUID=${PUID:-1000}
       - TZ=${TZ:-UTC}
-      - REDIS=redis://serverip:6379
-      - SIZE_LIMIT=1 KiB
+      # 2.x reads REDIS (what `latest` is today); 3.x renamed it CACHE.
+      - REDIS=redis://:${CRYPTGEON_REDIS_PASSWORD}@cryptgeon-redis-cache:6379/
+      - CACHE=redis://:${CRYPTGEON_REDIS_PASSWORD}@cryptgeon-redis-cache:6379/
+      - SIZE_LIMIT=4 MiB
       - MAX_VIEWS=100
       - MAX_EXPIRATION=360
       - ALLOW_ADVANCED=true
+    depends_on:
+      cryptgeon-redis-cache:
+        condition: service_healthy
     ports:
-      - 5000:5000/tcp
+      - 8000:8000/tcp
     networks:
       - proxy
     healthcheck:
-      test: ["CMD-SHELL", "for f in /proc/net/tcp /proc/net/tcp6; do [ -r $$f ] || continue; while read -r n a b s r; do case \"$$a/$$s\" in *:1388/0A) exit 0;; esac; done < $$f; done; exit 1 # port 5000 listening"]
+      test: ["CMD", "curl", "--fail", "http://127.0.0.1:8000/healthz"]
       interval: 30s
       timeout: 10s
       retries: 3
@@ -33,7 +38,23 @@ services:
       - "traefik.http.routers.cryptgeon-redis-rtr.tls.certresolver=cloudflare"
       - "traefik.http.routers.cryptgeon-redis-rtr.middlewares=chain-authelia@file"
       - "traefik.http.routers.cryptgeon-redis-rtr.service=cryptgeon-redis-svc"
-      - "traefik.http.services.cryptgeon-redis-svc.loadbalancer.server.port=5000"
+      - "traefik.http.services.cryptgeon-redis-svc.loadbalancer.server.port=8000"
+  cryptgeon-redis-cache:
+    hostname: cryptgeon-redis-cache
+    container_name: cryptgeon-redis-cache
+    image: redis:7-alpine
+    restart: unless-stopped
+    # Notes live in memory only, by design: no snapshots, no append file.
+    command: ["redis-server", "--requirepass", "${CRYPTGEON_REDIS_PASSWORD}", "--save", "", "--appendonly", "no"]
+    environment:
+      - CRYPTGEON_REDIS_PASSWORD=${CRYPTGEON_REDIS_PASSWORD}
+    networks:
+      - proxy
+    healthcheck:
+      test: ["CMD-SHELL", "redis-cli -a $$CRYPTGEON_REDIS_PASSWORD ping | grep -q PONG"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
 networks:
   proxy:
     driver: bridge

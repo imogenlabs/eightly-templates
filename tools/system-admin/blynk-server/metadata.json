@@ -1,11 +1,19 @@
 {
   "name": "blynk-server",
   "displayName": "Blynk Server",
-  "description": "Template to setup a Blynk server There is an issue where this Docker doesn't seem to create the server.properties file in the config directory, located at appdata/blynk-server/config by d...",
+  "description": "Blynk is an IoT app builder for Arduino, Raspberry Pi and ESP boards. This runs your own Blynk server so your devices and apps do not depend on a public one.",
   "supportUrl": "https://community.blynk.cc/",
   "iconUrl": "https://lh3.googleusercontent.com/rTRWfl713otPTrmafsJ3OLb7I30XS1iBSZyP1WXYXKAlwkTMhihdMw_gDv5ogjEtQ1P6",
   "author": "bluegizmo83",
   "publisher": "mpherg",
   "iconSource": "https://lh3.googleusercontent.com/rTRWfl713otPTrmafsJ3OLb7I30XS1iBSZyP1WXYXKAlwkTMhihdMw_gDv5ogjEtQ1P6",
-  "iconSha256": "afaf3135ea1e4ed674ebe14f9f5b6572dad412f7a9d839ea839da43c213f3f0e"
+  "iconSha256": "afaf3135ea1e4ed674ebe14f9f5b6572dad412f7a9d839ea839da43c213f3f0e",
+  "configFiles": [
+    {
+      "path": "/config/server.properties",
+      "seed": "seed/server.properties",
+      "reason": "The container starts with -serverConfig /config/server.properties and exits with 'Path /config/server.properties not found' when the mounted config folder is empty.",
+      "docs": "https://github.com/mpherg/blynk-server"
+    }
+  ]
 }

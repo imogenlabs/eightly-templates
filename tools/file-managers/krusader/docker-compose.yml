@@ -3,25 +3,31 @@ services:
   krusader:
     hostname: "krusader"
     container_name: "krusader"
+    image: "ghcr.io/binhex/arch-krusader"
+    restart: unless-stopped
     environment:
       - "PGID=${PGID:-1000}"
       - "PUID=${PUID:-1000}"
-      - "TZ=${TZ}"
-      - "UMASK=${UMASK}"
+      - "TZ=${TZ:-UTC}"
+      - "UMASK=000"
       - "VNC_PASSWORD=${KRUSADER_PASSWORD}"
-      - "WEBPAGE_TITLE=${KRUSADER_WEBPAGE_TITLE}"
-      - "TEMP_FOLDER=/config/krusader/tmp"
-    image: "binhex/arch-krusader"
-    restart: "${RESTARTAPP}"
+      - "WEBPAGE_TITLE=Krusader"
+      - "WEBUI_PORT=6080"
+      - "TEMP_FOLDER=/config/home/.config/krusader/tmp"
     networks:
-      - ${DOCKERNETWORK}
-    privileged: "true"
+      - proxy
+    ports:
+      - "6081:6080"
+      - "5902:5900"
     volumes:
       - "${APPFOLDER}/krusader:/config"
-      - "/etc/localtime:/etc/localtime:ro"
-      - "${APPFOLDER}/krusader/data:/data"
-      - "/:/SERVER"
-      - "unionfs:/mnt"
+      - "unionfs_data:/data"
+    healthcheck:
+      test: ["CMD-SHELL", "curl -fsS -o /dev/null http://127.0.0.1:6080/ || exit 1"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 60s
     labels:
       - "traefik.enable=true"
       - "traefik.docker.network=proxy"
@@ -38,9 +44,9 @@ networks:
     driver: bridge
     external: true
 volumes:
-  unionfs:
+  unionfs_data:
     driver: local
     driver_opts:
       type: none
       o: bind
-      device: ${POOL_ROOT:-/mnt}
+      device: ${POOL_ROOT:-/mnt}/data

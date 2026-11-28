@@ -5,18 +5,19 @@ services:
     container_name: croniclev2
     image: ghcr.io/cronicle-edge/cronicle-edge:latest
     restart: unless-stopped
+    command: manager
     environment:
       - PGID=${PGID:-1000}
       - PUID=${PUID:-1000}
       - TZ=${TZ:-UTC}
+      - CRONICLE_manager=1
+      - CRONICLE_secret_key=${CRONICLEV2_SECRET_KEY}
     ports:
       - 3012:3012/tcp
     networks:
       - proxy
     volumes:
       - ${APPFOLDER}/cronicle/data:/opt/cronicle/data:rw
-      - ${APPFOLDER}/cronicle/logs:/opt/cronicle/logs:rw
-      - ${APPFOLDER}/cronicle/plugins:/opt/cronicle/plugins:rw
     healthcheck:
       test: ["CMD-SHELL", "wget --no-verbose --tries=1 --spider http://127.0.0.1:3012/ || exit 1"]
       interval: 30s

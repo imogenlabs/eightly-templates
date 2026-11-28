@@ -11,6 +11,9 @@ services:
       - TZ=${TZ:-UTC}
       - HTTP_PORT=8685
     network_mode: host
+    # vnstati image/JSON page on 8685 (HTTP_PORT)
+    ports:
+      - 8685:8685
     volumes:
       - ${APPFOLDER}/vnstat/:/var/lib/vnstat:rw
       - /etc/localtime:/etc/localtime:rw

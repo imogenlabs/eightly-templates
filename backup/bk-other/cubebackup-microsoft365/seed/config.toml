@@ -1,0 +1,54 @@
+# Configuration file for CubeBackup. Lines beginning with '#' are comments and will be ignored.
+
+# Set http proxy for outbound requests
+# HttpProxy = "http://0.0.0.0:8080"
+
+
+# --- Backup settings ---
+[Backup]
+
+# Number of backup threads. The default value is decided automatically by CubeBackup depending on your hardware and storage type.  For more information, please visit https://www.cubebackup.com/docs/ms365/tutorials365/concurrent-backup-accounts/
+# WorkerCount = 4
+
+# Whether or not to compress the backup data. Default value: true (recommended).
+
+# Compress = true
+
+# --- Web console settings ---
+[Web]
+
+# Web server port. Default value ":80"
+Bind = ":80"
+
+# HTTPS/SSL settings. For detailed instructions, please refer to https://www.cubebackup.com/docs/ms365/tutorials365/enable-https-for-the-cubebackup-web-console/
+# HTTPSEnabled = true
+# Domains  = [""]
+# CertFile = ""
+# KeyFile = ""
+
+# Whether or not to hide the subject of emails in the web console. Default value: false.  Please set this option based on the privacy policy of your own organization.
+HideEmailSubject = false
+
+# Whether or not to hide the body of emails in the web console. Default value: true.  Please set this option based on the privacy policy of your own organization.
+HideEmailBody = true
+
+# Enable gzip compress.  Default value: true
+GzipEnabled = true
+
+# To enable two-factor authentication, change the value of 'TwoFactorAuthEnabled' to true.
+TwoFactorAuthEnabled = false
+
+# To enable OAuth login, change the value of 'EnableOAuthLogin' to true.
+EnableOAuthLogin = false
+
+# --- Export settings ---
+# To enable the data export function, change the value of 'Enabled' to true.
+# Please restart the CubeBackup service after changing this value in order for the change to take effect.
+# For more information, please refer to https://www.cubebackup.com/docs/ms365/tutorials365/data-export-in-cubebackup-for-microsoft-365/
+[Export]
+SiteExportable = true
+UserExportable = false
+TeamExportable = true
+
+[Debug]
+Debug = false

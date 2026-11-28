@@ -1,12 +1,36 @@
-version: "3"
+---
 services:
   mkdocs:
-    image: minidocks/mkdocs:latest
+    hostname: mkdocs
     container_name: mkdocs
+    image: minidocks/mkdocs:latest
     restart: unless-stopped
+    working_dir: /docs
     environment:
-      - PUID=${PUID:-1000}
-      - PGID=${PGID:-1000}
-      - TZ=${TZ}
+      - TZ=${TZ:-UTC}
+    ports:
+      - 8000:8000/tcp
+    networks:
+      - proxy
     volumes:
-      - ${APPFOLDER}/mkdocs:/config
+      - ${APPFOLDER}/mkdocs:/docs:rw
+    healthcheck:
+      test: ["CMD-SHELL", "wget -q -O /dev/null http://127.0.0.1:8000/ || exit 1"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 30s
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.mkdocs-rtr.entrypoints=https"
+      - "traefik.http.routers.mkdocs-rtr.rule=Host(`mkdocs.${DOMAIN}`)"
+      - "traefik.http.routers.mkdocs-rtr.tls=true"
+      - "traefik.http.routers.mkdocs-rtr.tls.certresolver=cloudflare"
+      - "traefik.http.routers.mkdocs-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.mkdocs-rtr.service=mkdocs-svc"
+      - "traefik.http.services.mkdocs-svc.loadbalancer.server.port=8000"
+networks:
+  proxy:
+    driver: bridge
+    external: true

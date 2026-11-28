@@ -5,28 +5,25 @@ services:
     container_name: komf
     image: sndxr/komf:latest
     restart: unless-stopped
+    # upstream runs it as 1000:1000; the sqlite database is written into the owner's app folder
+    user: "${PUID:-1000}:${PGID:-1000}"
     environment:
       - PGID=${PGID:-1000}
       - PUID=${PUID:-1000}
       - TZ=${TZ:-UTC}
       # Was the literal `pw`: one credential shared by every install of
       # this template, and the first guess on any wordlist (EOS-1137).
-      - KOMF_KOMGA_PASSWORD=${KOMF_KOMGA_PASSWORD}
+      # The owner's own Komga server and login; komf only talks to its API.
+      - KOMF_KOMGA_BASE_URI=${KOMGA_BASE_URI}
+      - KOMF_KOMGA_USER=${KOMGA_USER}
+      - KOMF_KOMGA_PASSWORD=${KOMGA_PASSWORD}
       - KOMF_LOG_LEVEL=INFO
     ports:
       - 8085:8085/tcp
     networks:
       - proxy
     volumes:
-      - /opt/media/books:/books:rw
-      - /opt/media/books:/library:rw
       - ${APPFOLDER}/komf:/config:rw
-    healthcheck:
-      test: ["CMD-SHELL", "wget --no-verbose --tries=1 --spider http://127.0.0.1:8085/ || exit 1"]
-      interval: 30s
-      timeout: 10s
-      retries: 3
-      start_period: 30s
     labels:
       - "traefik.enable=true"
       - "traefik.docker.network=proxy"

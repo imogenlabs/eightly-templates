@@ -4,10 +4,10 @@ services:
     command: "serve"
     hostname: "diun"
     container_name: "diun"
-    image: "ghcr.io/crazy-max/diun:4.28.0"
-    restart: "${RESTARTAPP}"
+    image: "ghcr.io/crazy-max/diun:latest"
+    restart: unless-stopped
     environment:
-      - "TZ=${TZ}"
+      - "TZ=${TZ:-UTC}"
       - "LOG_LEVEL=info"
       - "LOG_JSON=false"
       - "DIUN_WATCH_WORKERS=20"
@@ -17,7 +17,7 @@ services:
       - "${APPFOLDER}/diun:/data"
       - "/var/run/docker.sock:/var/run/docker.sock:ro"
     networks:
-      - ${DOCKERNETWORK}
+      - proxy
     labels:
       - "diun.enable=true"
       - "diun.watch_repo=true"

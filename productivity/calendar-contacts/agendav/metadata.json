@@ -1,12 +1,31 @@
 {
   "name": "agendav",
   "displayName": "Agendav",
-  "description": "Image contains AgenDAV, php 7.4.28 and Apache2, setup for external MySQL database and DAV server",
+  "description": "AgenDAV is a web calendar client for CalDAV servers. This image brings its own MariaDB; you give it the address of the CalDAV server you already run (Baikal, Radicale, Nextcloud and the like).",
   "projectUrl": "https://github.com/agendav/agendav",
   "supportUrl": "https://github.com/agendav/agendav/issues",
   "iconUrl": "https://raw.githubusercontent.com/Vilhjalmr26/unraid_icons/main/agendav.png",
   "author": "vilhjalmr",
   "publisher": "vilhjalmr26",
   "iconSource": "https://raw.githubusercontent.com/Vilhjalmr26/unraid_icons/main/agendav.png",
-  "iconSha256": "ba6cc3be9a53b855b68f1696b571b165032531599f9cdc854b2bbf6c80fe87e3"
+  "iconSha256": "ba6cc3be9a53b855b68f1696b571b165032531599f9cdc854b2bbf6c80fe87e3",
+  "requiredEnv": [
+    "AGENDAV_DB_PASSWORD",
+    "AGENDAV_CSRF_SECRET",
+    "AGENDAV_CALDAV_URL"
+  ],
+  "configFiles": [
+    {
+      "path": "/config/settings.php",
+      "seed": "seed/settings.php",
+      "reason": "AgenDAV prints \"Please create /config/settings.php\" and does not start Apache without it.",
+      "docs": "https://github.com/agendav/agendav/blob/2.4.0/web/config/default.settings.php"
+    },
+    {
+      "path": "/config/timezone.ini",
+      "seed": "seed/timezone.ini",
+      "reason": "The image prints \"Please create /config/timezone.ini\" and does not start Apache without it.",
+      "docs": "https://hub.docker.com/r/vilhjalmr26/agendav"
+    }
+  ]
 }

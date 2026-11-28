@@ -9,11 +9,17 @@ services:
       - PGID=${PGID:-1000}
       - PUID=${PUID:-1000}
       - TZ=${TZ:-UTC}
-      - DB_HOST=127.0.0.1
+      # 32 letters and digits, which is the form the install screen makes up.
+      - APP_KEY=${NETWORKMANAGER_APP_KEY}
+      - DB_HOST=networkmanager-db
       - DB_PORT=3306
       - DB_USERNAME=root
+      - DB_PASSWORD=${NETWORKMANAGER_DB_PASSWORD}
       - DB_DATABASE=network_manager
       - OCTANE_HTTPS=false
+    depends_on:
+      networkmanager-db:
+        condition: service_healthy
     ports:
       - 9000:9000/tcp
     networks:
@@ -34,6 +40,25 @@ services:
       - "traefik.http.routers.networkmanager-rtr.middlewares=chain-authelia@file"
       - "traefik.http.routers.networkmanager-rtr.service=networkmanager-svc"
       - "traefik.http.services.networkmanager-svc.loadbalancer.server.port=9000"
+  networkmanager-db:
+    hostname: networkmanager-db
+    container_name: networkmanager-db
+    image: mysql:8.0
+    restart: unless-stopped
+    environment:
+      - MYSQL_ROOT_PASSWORD=${NETWORKMANAGER_DB_PASSWORD}
+      - MYSQL_DATABASE=network_manager
+      - TZ=${TZ:-UTC}
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/networkmanager/db:/var/lib/mysql
+    healthcheck:
+      test: ["CMD-SHELL", "mysqladmin ping -h 127.0.0.1 -u root -p$$MYSQL_ROOT_PASSWORD"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+      start_period: 30s
 networks:
   proxy:
     driver: bridge

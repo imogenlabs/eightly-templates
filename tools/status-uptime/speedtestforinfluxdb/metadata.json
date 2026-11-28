@@ -1,14 +1,15 @@
 {
   "name": "speedtestforinfluxdb",
   "displayName": "Speedtestforinfluxdb",
-  "description": "A speedtest docker container that forwards the data to influxDB. Download the config.ini file from https://github.com/barrycarey/Speedtest-for-InfluxDB-and-Grafana/blob/master/config.ini before you start the container.",
+  "description": "A speedtest docker container that forwards the data to influxDB. Comes with its own InfluxDB, so results are stored as soon as it starts; point Grafana at the speedtests database.",
   "projectUrl": "https://github.com/barrycarey/speedtest-for-influxdb-and-grafana",
   "supportUrl": "https://github.com/barrycarey/speedtest-for-influxdb-and-grafana/issues",
   "author": "atribe",
   "configFiles": [
     {
       "path": "/src/config.ini",
-      "reason": "This container does nothing but write speed-test results into your InfluxDB, so config.ini has to carry that server's address, database name and credentials; the upstream file ships those fields blank because only you know them.",
+      "seed": "seed/config.ini",
+      "reason": "The collector reads its InfluxDB address and database name from config.ini and exits without it; this one points at the bundled InfluxDB.",
       "docs": "https://github.com/barrycarey/Speedtest-for-InfluxDB-and-Grafana"
     }
   ],

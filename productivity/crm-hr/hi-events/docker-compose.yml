@@ -1,12 +1,89 @@
-version: "3"
+---
 services:
   hi-events:
-    image: daveearley/hi.events-all-in-one:latest
+    hostname: hi-events
     container_name: hi-events
+    image: daveearley/hi.events-all-in-one:latest
+    restart: unless-stopped
+    depends_on:
+      hi-events-db:
+        condition: service_healthy
+      hi-events-redis:
+        condition: service_healthy
+    environment:
+      - TZ=${TZ:-UTC}
+      - VITE_FRONTEND_URL=${HI_EVENTS_PUBLIC_URL:-http://localhost:8123}
+      - VITE_API_URL_CLIENT=${HI_EVENTS_PUBLIC_URL:-http://localhost:8123}/api
+      - VITE_API_URL_SERVER=http://localhost:80/api
+      - VITE_APP_NAME=Hi.Events
+      - LOG_CHANNEL=stderr
+      - QUEUE_CONNECTION=redis
+      - APP_KEY=base64:${HI_EVENTS_APP_KEY}
+      - JWT_SECRET=${HI_EVENTS_JWT_SECRET}
+      - APP_CDN_URL=${HI_EVENTS_PUBLIC_URL:-http://localhost:8123}/storage
+      - APP_FRONTEND_URL=${HI_EVENTS_PUBLIC_URL:-http://localhost:8123}
+      - APP_DISABLE_REGISTRATION=false
+      - APP_SAAS_MODE_ENABLED=false
+      - MAIL_MAILER=log
+      - MAIL_FROM_ADDRESS=hello@hi-events.local
+      - MAIL_FROM_NAME=Hi Events
+      - FILESYSTEM_PUBLIC_DISK=public
+      - FILESYSTEM_PRIVATE_DISK=local
+      - DB_CONNECTION=pgsql
+      - DATABASE_URL=postgresql://hievents:${HI_EVENTS_DB_PASSWORD}@hi-events-db:5432/hi-events
+      - REDIS_HOST=hi-events-redis
+      - REDIS_PASSWORD=${HI_EVENTS_REDIS_PASSWORD}
+      - REDIS_PORT=6379
+      - WEBHOOK_QUEUE_NAME=webhook-queue
+    ports:
+      - 8123:80/tcp
+    networks:
+      - proxy
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.hi-events-rtr.entrypoints=https"
+      - "traefik.http.routers.hi-events-rtr.rule=Host(`hi-events.${DOMAIN}`)"
+      - "traefik.http.routers.hi-events-rtr.tls=true"
+      - "traefik.http.routers.hi-events-rtr.tls.certresolver=cloudflare"
+      - "traefik.http.routers.hi-events-rtr.service=hi-events-svc"
+      - "traefik.http.services.hi-events-svc.loadbalancer.server.port=80"
+  hi-events-db:
+    hostname: hi-events-db
+    container_name: hi-events-db
+    image: postgres:17-alpine
     restart: unless-stopped
     environment:
-      - PUID=${PUID:-1000}
-      - PGID=${PGID:-1000}
-      - TZ=${TZ}
+      - POSTGRES_DB=hi-events
+      - POSTGRES_USER=hievents
+      - POSTGRES_PASSWORD=${HI_EVENTS_DB_PASSWORD}
+    networks:
+      - proxy
     volumes:
-      - ${APPFOLDER}/hi-events:/config
+      - ${APPFOLDER}/hi-events/db:/var/lib/postgresql/data:rw
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U hievents -d hi-events"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+  hi-events-redis:
+    hostname: hi-events-redis
+    container_name: hi-events-redis
+    image: redis:7-alpine
+    restart: unless-stopped
+    command: ["redis-server", "--requirepass", "${HI_EVENTS_REDIS_PASSWORD}"]
+    environment:
+      - REDIS_PASSWORD=${HI_EVENTS_REDIS_PASSWORD}
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/hi-events/redis:/data:rw
+    healthcheck:
+      test: ["CMD-SHELL", "redis-cli -a $$REDIS_PASSWORD ping | grep -q PONG"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+networks:
+  proxy:
+    driver: bridge
+    external: true

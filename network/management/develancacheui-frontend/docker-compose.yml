@@ -14,7 +14,13 @@ services:
     ports:
       - 7302:80/tcp
     networks:
-      - proxy
+      proxy:
+        # the image's nginx.conf hardcodes an upstream named develancacheui_backend and refuses to start when the name does not resolve; the page itself reaches the backend through BACKENDURL
+        aliases:
+          - develancacheui_backend
+    volumes:
+      # the image's own copy of this start-up script fails with ": not found" (stray carriage returns); this one writes the same environment.js
+      - ${APPFOLDER}/develancacheui/frontend/30-setupenvironmentvariables.sh:/docker-entrypoint.d/30-setupenvironmentvariables.sh:ro
     healthcheck:
       test: ["CMD-SHELL", "wget --no-verbose --tries=1 --spider http://127.0.0.1:80/ || exit 1"]
       interval: 30s

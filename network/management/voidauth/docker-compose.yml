@@ -5,6 +5,9 @@ services:
     container_name: voidauth
     image: voidauth/voidauth:latest
     restart: unless-stopped
+    depends_on:
+      voidauth-db:
+        condition: service_healthy
     environment:
       - PGID=${PGID:-1000}
       - PUID=${PUID:-1000}
@@ -14,13 +17,16 @@ services:
       - EMAIL_VERIFICATION=false
       - APP_TITLE=VoidAuth
       - APP_COLOR=#906bc7
+      - APP_URL=https://voidauth.${DOMAIN}
+      - STORAGE_KEY=${VOIDAUTH_STORAGE_KEY}
+      - DB_HOST=voidauth-db
+      - DB_PASSWORD=${VOIDAUTH_DB_PASSWORD}
       - DB_PORT=5432
       - DB_NAME=postgres
       - DB_USER=postgres
       - SMTP_PORT=587
       - SMTP_SECURE=false
       - PASSWORD_STRENGTH=3
-      - ADMIN_EMAILS=hourly
       - APP_PORT=3000
     ports:
       - 3000:3000/tcp
@@ -29,7 +35,7 @@ services:
     volumes:
       - ${APPFOLDER}/voidauth/config:/app/config:rw
     healthcheck:
-      test: ["CMD", "node", "-e", "\"fetch('http://127.0.0.1:'+(process.env.APP_PORT||3000)+'/healthcheck').then(r=>process.exit(r.status===200?0:1)).catch(e=>process.exit(1))\""]
+      test: ["CMD", "node", "-e", "fetch('http://127.0.0.1:'+(process.env.APP_PORT||3000)+'/healthcheck').then(r=>process.exit(r.status===200?0:1)).catch(e=>process.exit(1))"]
       interval: 30s
       timeout: 10s
       retries: 3
@@ -44,6 +50,23 @@ services:
       - "traefik.http.routers.voidauth-rtr.middlewares=chain-authelia@file"
       - "traefik.http.routers.voidauth-rtr.service=voidauth-svc"
       - "traefik.http.services.voidauth-svc.loadbalancer.server.port=3000"
+  voidauth-db:
+    hostname: voidauth-db
+    container_name: voidauth-db
+    image: postgres:18
+    restart: unless-stopped
+    environment:
+      - POSTGRES_PASSWORD=${VOIDAUTH_DB_PASSWORD}
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/voidauth/db:/var/lib/postgresql:rw
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres -d postgres -h 127.0.0.1"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 20s
 networks:
   proxy:
     driver: bridge

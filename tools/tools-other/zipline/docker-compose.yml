@@ -5,12 +5,19 @@ services:
     container_name: zipline
     image: ghcr.io/diced/zipline:latest
     restart: unless-stopped
+    depends_on:
+      zipline-db:
+        condition: service_healthy
     environment:
       - PGID=${PGID:-1000}
       - PUID=${PUID:-1000}
       - TZ=${TZ:-UTC}
-      - CORE_SECRET=RANDOM_LONG_STRING_HERE
-      - DATABASE_URL=postgresql://USERNAME:PASSWORD@HOSTNAME:PORT/DATABASE
+      - CORE_SECRET=${ZIPLINE_SECRET_KEY}
+      - DATABASE_HOST=zipline-db
+      - DATABASE_PORT=5432
+      - DATABASE_NAME=zipline
+      - DATABASE_USERNAME=zipline
+      - DATABASE_PASSWORD=${ZIPLINE_DB_PASSWORD}
     ports:
       - 8092:3000/tcp
     networks:
@@ -20,7 +27,7 @@ services:
       - ${APPFOLDER}/zipline/public:/zipline/public:rw
       - ${APPFOLDER}/zipline/themes:/zipline/themes:rw
     healthcheck:
-      test: ["CMD-SHELL", "wget --no-verbose --tries=1 --spider http://127.0.0.1:3000/ || exit 1"]
+      test: ["CMD-SHELL", "wget --no-verbose --tries=1 --spider http://127.0.0.1:3000/api/healthcheck || exit 1"]
       interval: 30s
       timeout: 10s
       retries: 3
@@ -35,6 +42,25 @@ services:
       - "traefik.http.routers.zipline-rtr.middlewares=chain-authelia@file"
       - "traefik.http.routers.zipline-rtr.service=zipline-svc"
       - "traefik.http.services.zipline-svc.loadbalancer.server.port=3000"
+  zipline-db:
+    hostname: zipline-db
+    container_name: zipline-db
+    image: postgres:16
+    restart: unless-stopped
+    environment:
+      - POSTGRES_USER=zipline
+      - POSTGRES_PASSWORD=${ZIPLINE_DB_PASSWORD}
+      - POSTGRES_DB=zipline
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/zipline/db:/var/lib/postgresql/data:rw
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U zipline -d zipline"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 20s
 networks:
   proxy:
     driver: bridge

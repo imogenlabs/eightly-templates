@@ -5,10 +5,24 @@ services:
     container_name: serveo
     image: taichunmin/serveo-server:latest
     restart: unless-stopped
+    # Serveo's HTTPS listener needs a certificate to start. The first start makes a self-signed one for
+    # your domain in the certs folder; replace letsencrypt.crt and .key there with a real one and
+    # restart, and it is never overwritten. Then it hands over to the image's own start script.
+    entrypoint:
+      - /bin/sh
+      - -c
+      - |
+        if [ ! -s /certs/letsencrypt.crt ] || [ ! -s /certs/letsencrypt.key ]; then
+          apk add --no-cache openssl >/dev/null
+          openssl req -x509 -newkey rsa:2048 -nodes -days 3650 -subj "/CN=$$SERVEO_DOMAIN" -addext "subjectAltName=DNS:$$SERVEO_DOMAIN,DNS:*.$$SERVEO_DOMAIN" -keyout /certs/letsencrypt.key -out /certs/letsencrypt.crt
+        fi
+        exec docker-entrypoint.sh serveo -port=22 -http_port=80 -https_port=443 -private_key_path=/root/.ssh/id_ed25519 -cert_dir=/certs -domain "$$SERVEO_DOMAIN"
     environment:
       - PGID=${PGID:-1000}
       - PUID=${PUID:-1000}
       - TZ=${TZ:-UTC}
+      # the domain you point at this host (its wildcard too) for tunnels
+      - SERVEO_DOMAIN=${SERVEO_DOMAIN}
     ports:
       - 1080:80/tcp
       - 10443:443/tcp
@@ -16,11 +30,10 @@ services:
     networks:
       - proxy
     volumes:
-      - ${APPFOLDER}/serveo/certs/letsencrypt.crt:/certs/letsencrypt.crt:rw
-      - ${APPFOLDER}/serveo/certs/letsencrypt.key:/certs/letsencrypt.key:rw
+      - ${APPFOLDER}/serveo/certs:/certs:rw
       - ${APPFOLDER}/serveo/root/.ssh:/root/.ssh:rw
     healthcheck:
-      test: ["CMD-SHELL", "wget --no-verbose --tries=1 --spider http://127.0.0.1:80/ || exit 1"]
+      test: ["CMD-SHELL", "for f in /proc/net/tcp /proc/net/tcp6; do [ -r $$f ] || continue; while read -r n a b s r; do case \"$$a/$$s\" in *:0050/0A) exit 0;; esac; done < $$f; done; exit 1 # port 80 listening"]
       interval: 30s
       timeout: 10s
       retries: 3

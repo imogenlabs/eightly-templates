@@ -5,11 +5,22 @@ services:
     container_name: firefly-iii
     image: fireflyiii/core:latest
     restart: unless-stopped
+    depends_on:
+      firefly-iii-db:
+        condition: service_healthy
     environment:
       - PGID=${PGID:-1000}
       - PUID=${PUID:-1000}
       - TZ=${TZ:-UTC}
       - TRUSTED_PROXIES=**
+      # Laravel key: base64: followed by 32 random bytes in base64.
+      - APP_KEY=base64:${FIREFLY_III_APP_KEY}
+      - DB_CONNECTION=pgsql
+      - DB_HOST=firefly-iii-db
+      - DB_PORT=5432
+      - DB_DATABASE=firefly
+      - DB_USERNAME=firefly
+      - DB_PASSWORD=${FIREFLY_III_DB_PASSWORD}
     ports:
       - 8080:8080/tcp
     networks:
@@ -21,7 +32,7 @@ services:
       interval: 30s
       timeout: 10s
       retries: 3
-      start_period: 30s
+      start_period: 90s
     labels:
       - "traefik.enable=true"
       - "traefik.docker.network=proxy"
@@ -32,6 +43,25 @@ services:
       - "traefik.http.routers.firefly-iii-rtr.middlewares=chain-authelia@file"
       - "traefik.http.routers.firefly-iii-rtr.service=firefly-iii-svc"
       - "traefik.http.services.firefly-iii-svc.loadbalancer.server.port=8080"
+  firefly-iii-db:
+    hostname: firefly-iii-db
+    container_name: firefly-iii-db
+    image: postgres:17-alpine
+    restart: unless-stopped
+    environment:
+      - POSTGRES_USER=firefly
+      - POSTGRES_PASSWORD=${FIREFLY_III_DB_PASSWORD}
+      - POSTGRES_DB=firefly
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/firefly-iii/db:/var/lib/postgresql/data:rw
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U firefly -d firefly"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 30s
 networks:
   proxy:
     driver: bridge

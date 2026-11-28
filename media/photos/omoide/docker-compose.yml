@@ -1,12 +1,39 @@
-version: "3"
+---
 services:
   omoide:
-    image: einaeffchen/omoide:latest
+    hostname: omoide
     container_name: omoide
+    image: einaeffchen/omoide:latest
     restart: unless-stopped
+    # The image runs as uid 1000 and the app folder the installer creates is owned by root,
+    # so the database could not be written ("Permission denied: /app/data/database").
+    user: "0:0"
     environment:
-      - PUID=${PUID:-1000}
-      - PGID=${PGID:-1000}
-      - TZ=${TZ}
+      - TZ=${TZ:-UTC}
+    ports:
+      - 8123:8123/tcp
+    networks:
+      - proxy
     volumes:
-      - ${APPFOLDER}/omoide:/config
+      - ${APPFOLDER}/omoide/data:/app/data:rw
+      - ${POOL_ROOT:-/mnt}/data/media/photos:/app/media:ro
+    healthcheck:
+      test: ["CMD-SHELL", "python -c \"import socket; socket.create_connection(('127.0.0.1', 8123), 3)\""]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 90s
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.omoide-rtr.entrypoints=https"
+      - "traefik.http.routers.omoide-rtr.rule=Host(`omoide.${DOMAIN}`)"
+      - "traefik.http.routers.omoide-rtr.tls=true"
+      - "traefik.http.routers.omoide-rtr.tls.certresolver=cloudflare"
+      - "traefik.http.routers.omoide-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.omoide-rtr.service=omoide-svc"
+      - "traefik.http.services.omoide-svc.loadbalancer.server.port=8123"
+networks:
+  proxy:
+    driver: bridge
+    external: true

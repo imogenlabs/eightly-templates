@@ -1,38 +1,28 @@
-# AUTOMATIC1111 Stable Diffusion web interface for AI image generation
-# GPU Required | HomelabARR AI Category
-
+---
+# CPU build: runs on any machine, slowly. For an Nvidia card, use the latest-cuda tag and add a gpu device reservation.
 services:
   stable-diffusion-webui:
-    hostname: "stable-diffusion-webui"
-    container_name: "stable-diffusion-webui"
+    hostname: stable-diffusion-webui
+    container_name: stable-diffusion-webui
+    image: ghcr.io/ai-dock/stable-diffusion-webui:latest-cpu
+    restart: unless-stopped
     environment:
-      - "TZ=${TZ}"
-      - "NVIDIA_VISIBLE_DEVICES=all"
-      - "CLI_ARGS=--xformers --api"
-    image: "ghcr.io/ai-dock/stable-diffusion-webui:latest"
-    restart: "${RESTARTAPP}"
-    networks:
-      - ${DOCKERNETWORK}
-    security_opt:
-      - "${SECURITYOPS}:${SECURITYOPSSET}"
+      - TZ=${TZ:-UTC}
+      - WEB_ENABLE_AUTH=false
+      - CF_QUICK_TUNNELS=false
+      - WEBUI_ARGS=--api
     ports:
-      - "7860:7860"
+      - 7860:7860/tcp
+    networks:
+      - proxy
     volumes:
-      - "${APPFOLDER}/sd-webui/models:/opt/stable-diffusion-webui/models:rw"
-      - "${APPFOLDER}/sd-webui/outputs:/opt/stable-diffusion-webui/outputs:rw"
-    deploy:
-      resources:
-        reservations:
-          devices:
-            - driver: nvidia
-              count: all
-              capabilities: [gpu]
+      - ${APPFOLDER}/stable-diffusion-webui/workspace:/workspace:rw
     healthcheck:
-      test: ["CMD-SHELL", "wget --no-verbose --tries=1 --spider http://127.0.0.1:7860/ || exit 1"]
+      test: ["CMD-SHELL", "curl -fsS -o /dev/null http://127.0.0.1:7860/ || exit 1"]
       interval: 30s
       timeout: 10s
-      retries: 3
-      start_period: 30s
+      retries: 5
+      start_period: 300s
     labels:
       - "traefik.enable=true"
       - "traefik.docker.network=proxy"

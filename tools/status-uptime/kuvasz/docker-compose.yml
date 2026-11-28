@@ -5,22 +5,32 @@ services:
     container_name: kuvasz
     image: kuvaszmonitoring/kuvasz:latest
     restart: unless-stopped
+    depends_on:
+      kuvasz-db:
+        condition: service_healthy
     environment:
       - PGID=${PGID:-1000}
       - PUID=${PUID:-1000}
       - TZ=${TZ:-UTC}
+      - DATABASE_HOST=kuvasz-db
+      - DATABASE_NAME=kuvasz
+      - DATABASE_USER=kuvasz
+      - DATABASE_PASSWORD=${KUVASZ_DB_PASSWORD}
+      - ADMIN_USER=admin
+      - ADMIN_PASSWORD=${KUVASZ_ADMIN_PASSWORD}
     ports:
-      - 8080:8080/tcp
+      # 8080 is taken by the box itself, so the web UI is published on 8091
+      - 8091:8080/tcp
     networks:
       - proxy
     volumes:
-      - ${APPFOLDER}/kuvasz/config/kuvasz.yml:/config/kuvasz.yml:rw
+      - ${APPFOLDER}/kuvasz/config:/config:rw
     healthcheck:
-      test: ["CMD-SHELL", "wget --no-verbose --tries=1 --spider http://127.0.0.1:8080/ || exit 1"]
+      test: ["CMD-SHELL", "wget --quiet --tries=1 --spider http://127.0.0.1:8080/api/v2/health || exit 1"]
       interval: 30s
       timeout: 10s
       retries: 3
-      start_period: 30s
+      start_period: 60s
     labels:
       - "traefik.enable=true"
       - "traefik.docker.network=proxy"
@@ -31,6 +41,26 @@ services:
       - "traefik.http.routers.kuvasz-rtr.middlewares=chain-authelia@file"
       - "traefik.http.routers.kuvasz-rtr.service=kuvasz-svc"
       - "traefik.http.services.kuvasz-svc.loadbalancer.server.port=8080"
+  kuvasz-db:
+    hostname: kuvasz-db
+    container_name: kuvasz-db
+    image: postgres:18-alpine
+    restart: unless-stopped
+    environment:
+      - POSTGRES_USER=kuvasz
+      - POSTGRES_PASSWORD=${KUVASZ_DB_PASSWORD}
+      - POSTGRES_DB=kuvasz
+      - TZ=${TZ:-UTC}
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/kuvasz/db:/var/lib/postgresql:rw
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U kuvasz -d kuvasz"]
+      interval: 10s
+      timeout: 10s
+      retries: 5
+      start_period: 30s
 networks:
   proxy:
     driver: bridge

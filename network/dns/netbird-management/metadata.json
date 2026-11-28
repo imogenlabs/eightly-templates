@@ -1,18 +1,28 @@
 {
   "name": "netbird-management",
   "displayName": "Netbird Management",
-  "description": "NetBird is an open-source VPN management platform built on top of WireGuard® making it easy to create secure private networks for your organization or home. The Management service is the central co...",
+  "description": "NetBird is an open-source VPN management platform built on top of WireGuard making it easy to create secure private networks for your organization or home. This runs the combined NetBird server: management, signal, relay, STUN and the built-in sign-in.",
   "projectUrl": "https://netbird.io",
   "iconUrl": "https://raw.githubusercontent.com/dannymate/unraid-templates/master/icons/netbird-management-icon-256px.png",
   "author": "jimrummy101",
   "configFiles": [
     {
-      "path": "/etc/netbird/management.json",
-      "reason": "The NetBird management service will not come up without management.json, which carries your public domain, your identity provider's OIDC endpoints and client id, the TURN server credentials and the datastore encryption key -- none of which exist until you have chosen them.",
-      "docs": "https://docs.netbird.io/selfhosted/selfhosted-guide"
+      "path": "/etc/netbird/config.yaml",
+      "seed": "seed/config.yaml",
+      "reason": "The NetBird server will not start without config.yaml, which names the address peers reach it on and the sign-in endpoints; the seed starts it on this box's own address and takes its secrets from the install settings.",
+      "docs": "https://docs.netbird.io/selfhosted/selfhosted-quickstart"
     }
   ],
   "publisher": "netbirdio",
   "iconSource": "https://raw.githubusercontent.com/dannymate/unraid-templates/master/icons/netbird-management-icon-256px.png",
-  "iconSha256": "77abb0aa5d62faa7f363e4e6bfbe7e6717a1d64ae3813203ac9aa20b19062f14"
+  "iconSha256": "77abb0aa5d62faa7f363e4e6bfbe7e6717a1d64ae3813203ac9aa20b19062f14",
+  "requiredEnv": [
+    "NETBIRD_MANAGEMENT_AUTH_SECRET",
+    "NETBIRD_MANAGEMENT_ENCRYPTION_KEY",
+    "NETBIRD_MANAGEMENT_SESSION_COOKIE_KEY"
+  ],
+  "secretFormats": {
+    "NETBIRD_MANAGEMENT_ENCRYPTION_KEY": "base64-32",
+    "NETBIRD_MANAGEMENT_SESSION_COOKIE_KEY": "base64-32"
+  }
 }

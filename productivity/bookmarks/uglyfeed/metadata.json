@@ -9,8 +9,15 @@
   "configFiles": [
     {
       "path": "/app/config.yaml",
-      "reason": "UglyFeed reads config.yaml for the RSS sources it aggregates and for the language model it rewrites them with. Every provider in the shipped example is a placeholder such as 'your_groq_api_key', so it cannot rewrite a single feed until you put your own API key, or a local Ollama endpoint, in it.",
+      "seed": "seed/config.yaml",
+      "reason": "UglyFeed reads config.yaml at startup and the empty file the folder bind would otherwise create hides the one the image ships; this is upstream's own default, so the web page comes up on port 8501 and the owner enters their language-model API key, or a local Ollama address, on the page or in this file.",
       "docs": "https://github.com/fabriziosalmi/UglyFeed/blob/main/config.yaml"
+    },
+    {
+      "path": "/app/input/feeds.txt",
+      "seed": "seed/feeds.txt",
+      "reason": "The list of RSS feeds UglyFeed aggregates, one address per line; binding the folder would hide the three example feeds the image ships, so they are seeded here for the owner to replace with their own.",
+      "docs": "https://github.com/fabriziosalmi/UglyFeed#readme"
     }
   ],
   "publisher": "fabriziosalmi",

@@ -5,12 +5,19 @@ services:
     container_name: aperture
     image: ghcr.io/dgruhin-hrizn/aperture:latest
     restart: unless-stopped
+    # Upstream runs as root so the bind folders stay writable on NAS-style hosts.
+    user: root
+    depends_on:
+      aperture-db:
+        condition: service_healthy
     environment:
       - PGID=${PGID:-1000}
       - PUID=${PUID:-1000}
       - TZ=${TZ:-UTC}
-      - DATABASE_URL=postgresql://aperture:password@IP_ADDRESS:5432/aperture
-      - APP_BASE_URL=http://IP_ADDRESS:3456
+      - DATABASE_URL=postgres://app:${APERTURE_DB_PASSWORD}@aperture-db:5432/aperture
+      - SESSION_SECRET=${APERTURE_SESSION_SECRET}
+      # The address you open Aperture at; change it to this server's address if sign-in redirects fail.
+      - APP_BASE_URL=${APERTURE_APP_BASE_URL:-http://localhost:3456}
       - RUN_MIGRATIONS_ON_START=true
       - NODE_ENV=production
       - PORT=3456
@@ -20,10 +27,10 @@ services:
       - proxy
     volumes:
       - ${APPFOLDER}/aperture/aperture-libraries:/aperture-libraries:rw
-      - ${APPFOLDER}/aperture/media:/media:ro
+      - ${POOL_ROOT:-/mnt}/data/media:/media:ro
       - ${APPFOLDER}/aperture/backups:/backups:rw
     healthcheck:
-      test: ["CMD-SHELL", "wget --no-verbose --tries=1 --spider http://127.0.0.1:3456/ || exit 1"]
+      test: ["CMD-SHELL", "wget --no-verbose --tries=1 --spider http://127.0.0.1:3456/health || exit 1"]
       interval: 30s
       timeout: 10s
       retries: 3
@@ -38,6 +45,25 @@ services:
       - "traefik.http.routers.aperture-rtr.middlewares=chain-authelia@file"
       - "traefik.http.routers.aperture-rtr.service=aperture-svc"
       - "traefik.http.services.aperture-svc.loadbalancer.server.port=3456"
+  aperture-db:
+    hostname: aperture-db
+    container_name: aperture-db
+    image: pgvector/pgvector:pg16
+    restart: unless-stopped
+    environment:
+      - POSTGRES_USER=app
+      - POSTGRES_PASSWORD=${APERTURE_DB_PASSWORD}
+      - POSTGRES_DB=aperture
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/aperture/db:/var/lib/postgresql/data:rw
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U app -d aperture"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 30s
 networks:
   proxy:
     driver: bridge

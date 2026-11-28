@@ -1,12 +1,19 @@
-version: "3"
+---
 services:
   haproxy:
-    image: haproxy:latest
+    hostname: haproxy
     container_name: haproxy
+    image: haproxy:latest
     restart: unless-stopped
     environment:
-      - PUID=${PUID:-1000}
-      - PGID=${PGID:-1000}
-      - TZ=${TZ}
+      - TZ=${TZ:-UTC}
+    ports:
+      - 8404:8404/tcp
+    networks:
+      - proxy
     volumes:
-      - ${APPFOLDER}/haproxy:/config
+      - ${APPFOLDER}/haproxy/haproxy.cfg:/usr/local/etc/haproxy/haproxy.cfg:ro
+networks:
+  proxy:
+    driver: bridge
+    external: true

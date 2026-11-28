@@ -5,28 +5,28 @@ services:
     container_name: readmeabook
     image: ghcr.io/kikootwo/readmeabook:latest
     restart: unless-stopped
+    stop_grace_period: 90s
     environment:
       - PGID=${PGID:-1000}
       - PUID=${PUID:-1000}
       - TZ=${TZ:-UTC}
-      - PUBLIC_URL=${PUBLIC_URL}
+      - PUBLIC_URL=http://${HOST_IP:-localhost}:3030
     ports:
       - 3030:3030/tcp
     networks:
       - proxy
     volumes:
       - ${APPFOLDER}/readmeabook/config:/app/config:rw
-      - /opt/data/downloads:/downloads:rw
-      - /opt/data/media/audiobooks:/media:rw
+      - unionfs_data:/data:rw
       - ${APPFOLDER}/readmeabook/pgdata:/var/lib/postgresql/data:rw
       - ${APPFOLDER}/readmeabook/redis:/var/lib/redis:rw
       - ${APPFOLDER}/readmeabook/cache:/app/cache:rw
     healthcheck:
-      test: ["CMD-SHELL", "wget --no-verbose --tries=1 --spider http://127.0.0.1:3030/ || exit 1"]
+      test: ["CMD-SHELL", "curl -fsS -o /dev/null http://127.0.0.1:3030/api/health || exit 1"]
       interval: 30s
       timeout: 10s
       retries: 3
-      start_period: 30s
+      start_period: 60s
     labels:
       - "traefik.enable=true"
       - "traefik.docker.network=proxy"
@@ -41,3 +41,10 @@ networks:
   proxy:
     driver: bridge
     external: true
+volumes:
+  unionfs_data:
+    driver: local
+    driver_opts:
+      type: none
+      o: bind
+      device: ${POOL_ROOT:-/mnt}/data

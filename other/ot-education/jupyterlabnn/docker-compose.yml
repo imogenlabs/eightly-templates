@@ -14,9 +14,10 @@ services:
     networks:
       - proxy
     volumes:
-      - ${APPFOLDER}/JupyterLabNN:/app:rw
+      # not /app itself: the image keeps its Python environment (and jupyter) under /app/venv, and an empty folder there hides it
+      - ${APPFOLDER}/JupyterLabNN:/app/data:rw
     healthcheck:
-      test: ["CMD-SHELL", "wget --no-verbose --tries=1 --spider http://127.0.0.1:8888/ || exit 1"]
+      test: ["CMD-SHELL", "python -c \"import urllib.request; urllib.request.urlopen('http://127.0.0.1:8888/api', timeout=5)\" || exit 1"]
       interval: 30s
       timeout: 10s
       retries: 3

@@ -1,32 +1,38 @@
 version: "3"
 services:
   fittrackee:
-    image: ghcr.io/samr1/fittrackee:v1.3.3
+    hostname: fittrackee
     container_name: fittrackee
+    image: fittrackee/fittrackee:latest
     restart: unless-stopped
+    command: sh docker-entrypoint.sh
+    depends_on:
+      fittrackee-db:
+        condition: service_healthy
     ports:
       - 5000:5000
     environment:
-      - PUID=${PUID:-1000}
-      - PGID=${PGID:-1000}
-      - TZ=${TZ}
-      - FLASK_APP=${FLASK_APP:-fittrackee}
-      - FLASK_SKIP_DOTENV=${FLASK_SKIP_DOTENV:-1}
-      - APP_SETTINGS=${APP_SETTINGS:-fittrackee.config.ProductionConfig}
-      - APP_SECRET_KEY=${APP_SECRET_KEY}
+      - TZ=${TZ:-UTC}
+      - FLASK_APP=fittrackee
+      - FLASK_SKIP_DOTENV=1
+      - APP_SECRET_KEY=${FITTRACKEE_SECRET_KEY}
       - APP_WORKERS=${APP_WORKERS:-2}
-      - UPLOAD_FOLDER=${UPLOAD_FOLDER:-/uploads}
-      - DATABASE_URL=${DATABASE_URL:-postgresql://fittrackee:fittrackee@fittrackee-db:5432/fittrackee}
+      - UPLOAD_FOLDER=/usr/src/app/uploads
+      - STATICMAP_CACHE_DIR=/usr/src/app/.staticmap_cache
+      - GUNICORN_LOG=-
+      - UI_URL=${UI_URL:-http://localhost:5000}
+      - DATABASE_URL=postgresql://fittrackee:${FITTRACKEE_DB_PASSWORD}@fittrackee-db:5432/fittrackee
     volumes:
-      - ${APPFOLDER}/fittrackee:/config
+      - ${APPFOLDER}/fittrackee/uploads:/usr/src/app/uploads
+      - ${APPFOLDER}/fittrackee/staticmap_cache:/usr/src/app/.staticmap_cache
     networks:
       - proxy
     healthcheck:
-      test: ["CMD-SHELL", "wget --no-verbose --tries=1 --spider http://127.0.0.1:5000/ || exit 1"]
+      test: ["CMD-SHELL", "wget -q --spider http://127.0.0.1:5000/api/check-db || exit 1"]
       interval: 30s
       timeout: 10s
       retries: 3
-      start_period: 30s
+      start_period: 60s
     labels:
       - "traefik.enable=true"
       - "traefik.docker.network=proxy"
@@ -37,6 +43,25 @@ services:
       - "traefik.http.routers.fittrackee-rtr.middlewares=chain-authelia@file"
       - "traefik.http.routers.fittrackee-rtr.service=fittrackee-svc"
       - "traefik.http.services.fittrackee-svc.loadbalancer.server.port=5000"
+  fittrackee-db:
+    hostname: fittrackee-db
+    container_name: fittrackee-db
+    image: postgis/postgis:18-3.6-alpine
+    restart: unless-stopped
+    environment:
+      - POSTGRES_USER=fittrackee
+      - POSTGRES_PASSWORD=${FITTRACKEE_DB_PASSWORD}
+      - POSTGRES_DB=fittrackee
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/fittrackee/db:/var/lib/postgresql
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U fittrackee -d fittrackee"]
+      interval: 10s
+      timeout: 10s
+      retries: 5
+      start_period: 30s
 networks:
   proxy:
     driver: bridge

@@ -3,14 +3,16 @@ services:
   bacula-server:
     hostname: bacula-server
     container_name: bacula-server
-    image: pwa666/bacula-server:13-sqlite3-latest
+    image: pwa666/bacula-server:15-sqlite3-latest
     restart: unless-stopped
     environment:
       - PGID=${PGID:-1000}
       - PUID=${PUID:-1000}
-      - TZ=Europe/Warsaw
+      - TZ=${TZ:-UTC}
+      # The address clients and other computers reach this server on; the image refuses to start without it.
+      - SD_Host=${HOST_IP:-localhost}
       - WEB_User=admin
-      - WEB_Password=difficult
+      - WEB_Password=${BACULA_SERVER_WEB_PASSWORD}
       - EMAIL_Recipient=root
       - SMTP_Port=587
       - SMTP_User=root
@@ -20,18 +22,19 @@ services:
     networks:
       - proxy
     volumes:
-      - ${APPFOLDER}/bacula-server/opt/bacula:/opt/bacula:rw
-      - ${APPFOLDER}/bacula-server/working:/opt/bacula/working:rw
       - ${APPFOLDER}/bacula-server/etc:/opt/bacula/etc:rw
+      - ${APPFOLDER}/bacula-server/working:/opt/bacula/working:rw
       - ${APPFOLDER}/bacula-server/log/bacula:/opt/bacula/log:rw
       - ${APPFOLDER}/bacula-server/log/apache2:/var/log/apache2:rw
       - ${APPFOLDER}/bacula-server/bacularis:/etc/bacularis:rw
+      - ${POOL_ROOT:-/mnt}/bacula:/mnt/bacula:rw
     healthcheck:
-      test: ["CMD-SHELL", "curl -fsS -o /dev/null 'http://127.0.0.1:9103/' || exit 1"]
+      # the image has bash but not curl: open the Bacularis port
+      test: ["CMD-SHELL", "bash -c 'exec 3<>/dev/tcp/127.0.0.1/9097' || exit 1"]
       interval: 30s
       timeout: 10s
       retries: 3
-      start_period: 30s
+      start_period: 60s
     labels:
       - "traefik.enable=true"
       - "traefik.docker.network=proxy"
@@ -41,7 +44,7 @@ services:
       - "traefik.http.routers.bacula-server-rtr.tls.certresolver=cloudflare"
       - "traefik.http.routers.bacula-server-rtr.middlewares=chain-authelia@file"
       - "traefik.http.routers.bacula-server-rtr.service=bacula-server-svc"
-      - "traefik.http.services.bacula-server-svc.loadbalancer.server.port=9103"
+      - "traefik.http.services.bacula-server-svc.loadbalancer.server.port=9097"
 networks:
   proxy:
     driver: bridge

@@ -74,7 +74,7 @@ services:
   oneuptime:
     hostname: oneuptime
     container_name: oneuptime
-    image: oneuptime/app:${APP_TAG:-14.0.38}
+    image: oneuptime/app:${APP_TAG:-release}
     restart: unless-stopped
     depends_on:
       oneuptime-postgres:
@@ -184,9 +184,13 @@ services:
   oneuptime-ingress:
     hostname: oneuptime-ingress
     container_name: oneuptime-ingress
-    image: oneuptime/nginx:${APP_TAG:-14.0.38}
+    image: oneuptime/nginx:${APP_TAG:-release}
     restart: unless-stopped
     depends_on:
+      # nginx resolves the app's name when it loads its config and exits if it
+      # cannot: the app container has to exist first.
+      oneuptime:
+        condition: service_started
       oneuptime-postgres:
         condition: service_healthy
       oneuptime-valkey:
@@ -270,7 +274,11 @@ services:
       - INBOUND_EMAIL_PROVIDER=SendGrid
       - ENABLE_QUEUE_DASHBOARD=false
       - ONEUPTIME_HTTP_PORT=7849
+      - NGINX_LISTEN_ADDRESS=
+      - NGINX_LISTEN_OPTIONS=
+      - NGINX_HTTP2=on
       - NGINX_INGEST_ACCESS_LOG=on
+      - RUN_DATABASE_MIGRATIONS_ON_BOOT=false
       - DISABLE_TELEMETRY=true
     ports:
       - 7849:7849
@@ -289,7 +297,7 @@ services:
   oneuptime-probe:
     hostname: oneuptime-probe
     container_name: oneuptime-probe
-    image: oneuptime/probe:${APP_TAG:-14.0.38}
+    image: oneuptime/probe:${APP_TAG:-release}
     restart: unless-stopped
     depends_on:
       - oneuptime-ingress

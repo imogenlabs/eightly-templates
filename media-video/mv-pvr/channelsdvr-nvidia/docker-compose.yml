@@ -12,6 +12,8 @@ services:
       - NVIDIA_DRIVER_CAPABILITIES=compute,utility,video
       - NVIDIA_VISIBLE_DEVICES=all
     network_mode: host
+    ports:
+      - "8089:8089"
     volumes:
       - ${POOL_ROOT:-/mnt}/data/channelsdvr-nvidia:/shares/DVR:rw
       - ${APPFOLDER}/channels-dvr:/channels-dvr:rw

@@ -5,11 +5,16 @@ services:
     container_name: copyparty
     image: copyparty/ac:latest
     restart: unless-stopped
+    # without these the image shares /w read-write with anyone; this makes the shared folder admin-only
+    command:
+      - -a
+      - admin:${COPYPARTY_ADMIN_PASSWORD}
+      - -v
+      - /w::A,admin
     environment:
       - PGID=${PGID:-1000}
       - PUID=${PUID:-1000}
       - TZ=${TZ:-UTC}
-      - LD_PRELOAD=${LD_PRELOAD:-/usr/lib/libmimalloc-secure.so.2}
       - PYTHONUNBUFFERED=1
     ports:
       - 3923:3923/tcp
@@ -18,8 +23,9 @@ services:
     volumes:
       - ${APPFOLDER}/copyparty/files:/w:rw
       - ${APPFOLDER}/copyparty/config:/cfg:rw
+    # a plain port check: the root page answers anonymous visitors with an access-denied status
     healthcheck:
-      test: ["CMD-SHELL", "wget --no-verbose --tries=1 --spider http://127.0.0.1:3923/ || exit 1"]
+      test: ["CMD-SHELL", "nc -z 127.0.0.1 3923 || exit 1"]
       interval: 30s
       timeout: 10s
       retries: 3

@@ -3,14 +3,18 @@ services:
   proxy-wol-redirect:
     hostname: proxy-wol-redirect
     container_name: proxy-wol-redirect
-    image: waaman/proxy-wol-redirect:latest
+    image: waazaafr/proxy-wol-redirect:latest
     restart: unless-stopped
     environment:
       - PGID=${PGID:-1000}
       - PUID=${PUID:-1000}
       - TZ=${TZ:-UTC}
-      - 8565=8565
+      - SERVER_PORT=8565
       - TIMEOUT=120
-      - MAC=52:54:00:42:35:5C
-      - REDIRECT=https://google.fr
+      - MAC=${PROXY_WOL_REDIRECT_MAC}
+      - REDIRECT=${PROXY_WOL_REDIRECT_URL}
+      - SSL_VERIFY=true
+    # must run on the host network so the Wake-on-LAN magic packet reaches the LAN
     network_mode: host
+    ports:
+      - "8565:8565"

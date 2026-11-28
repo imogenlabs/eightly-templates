@@ -1,12 +1,54 @@
-version: "3"
 services:
   movim:
-    image: ghcr.io/movim/movim:latest
+    # Movim's own release workflow builds this container (the old ghcr.io/movim/movim is no longer updated)
+    image: ghcr.io/delonium/movim-container:latest
     container_name: movim
+    hostname: movim
+    restart: unless-stopped
+    depends_on:
+      movim-db:
+        condition: service_healthy
+    environment:
+      - TZ=${TZ:-UTC}
+      - DB_HOST=movim-db
+      - DB_PORT=5432
+      - DB_DATABASE=movim
+      - DB_USERNAME=movim
+      - DB_PASSWORD=${MOVIM_DB_PASSWORD}
+      - DAEMON_URL=${MOVIM_DAEMON_URL:-http://localhost:8094}
+    ports:
+      # production mode serves the web app on 80, which the box itself uses
+      - 8094:80/tcp
+    volumes:
+      - ${APPFOLDER}/movim/cache:/var/www/movim/cache
+      - ${APPFOLDER}/movim/log:/var/www/movim/log
+      - ${APPFOLDER}/movim/public-cache:/var/www/movim/public/cache
+      - ${APPFOLDER}/movim/images:/var/www/movim/public/images
+      - ${APPFOLDER}/movim/emojis:/var/www/movim/public/emojis
+      - ${APPFOLDER}/movim/picture-proxy:/var/cache/picture_proxy
+    networks:
+      - proxy
+  movim-db:
+    image: postgres:18
+    container_name: movim-db
+    hostname: movim-db
     restart: unless-stopped
     environment:
-      - PUID=${PUID:-1000}
-      - PGID=${PGID:-1000}
-      - TZ=${TZ}
+      - TZ=${TZ:-UTC}
+      - POSTGRES_USER=movim
+      - POSTGRES_PASSWORD=${MOVIM_DB_PASSWORD}
+      - POSTGRES_DB=movim
     volumes:
-      - ${APPFOLDER}/movim:/config
+      - ${APPFOLDER}/movim/db:/var/lib/postgresql
+    networks:
+      - proxy
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U movim -d movim"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 20s
+networks:
+  proxy:
+    driver: bridge
+    external: true

@@ -6,6 +6,8 @@ services:
     image: michuelnik/mediathekview-web:latest
     restart: unless-stopped
     environment:
+      - USER_ID=${PUID:-1000}
+      - GROUP_ID=${PGID:-1000}
       - PGID=${PGID:-1000}
       - PUID=${PUID:-1000}
       - TZ=Etc/UTC
@@ -18,9 +20,8 @@ services:
     networks:
       - proxy
     volumes:
-      - ${APPFOLDER}/mediathekview5900:5900:rw
-      - ${APPFOLDER}/Mediathekview/config:/config:rw
-      - ${APPFOLDER}/mediathekview/output:/output:rw
+      - ${APPFOLDER}/mediathekview/config:/config:rw
+      - unionfs_data:/data
     healthcheck:
       test: ["CMD-SHELL", "wget --no-verbose --tries=1 --spider http://127.0.0.1:5800/ || exit 1"]
       interval: 30s
@@ -41,3 +42,10 @@ networks:
   proxy:
     driver: bridge
     external: true
+volumes:
+  unionfs_data:
+    driver: local
+    driver_opts:
+      type: none
+      o: bind
+      device: ${POOL_ROOT:-/mnt}/data

@@ -5,10 +5,18 @@ services:
     container_name: evershop
     image: evershop/evershop:latest
     restart: unless-stopped
+    depends_on:
+      evershop-db:
+        condition: service_healthy
     environment:
       - PGID=${PGID:-1000}
       - PUID=${PUID:-1000}
       - TZ=${TZ:-UTC}
+      - DB_HOST=evershop-db
+      - DB_PORT=5432
+      - DB_USER=postgres
+      - DB_PASSWORD=${EVERSHOP_DB_PASSWORD}
+      - DB_NAME=evershop
     ports:
       - 3000:3000/tcp
     networks:
@@ -18,7 +26,7 @@ services:
       interval: 30s
       timeout: 10s
       retries: 3
-      start_period: 30s
+      start_period: 60s
     labels:
       - "traefik.enable=true"
       - "traefik.docker.network=proxy"
@@ -29,6 +37,25 @@ services:
       - "traefik.http.routers.evershop-rtr.middlewares=chain-authelia@file"
       - "traefik.http.routers.evershop-rtr.service=evershop-svc"
       - "traefik.http.services.evershop-svc.loadbalancer.server.port=3000"
+  evershop-db:
+    hostname: evershop-db
+    container_name: evershop-db
+    image: postgres:16
+    restart: unless-stopped
+    environment:
+      - POSTGRES_USER=postgres
+      - POSTGRES_PASSWORD=${EVERSHOP_DB_PASSWORD}
+      - POSTGRES_DB=evershop
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/evershop/db:/var/lib/postgresql/data:rw
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres -d evershop"]
+      interval: 10s
+      timeout: 10s
+      retries: 5
+      start_period: 30s
 networks:
   proxy:
     driver: bridge

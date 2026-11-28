@@ -1,12 +1,188 @@
-version: "3"
+---
 services:
   appflowy:
-    image: appflowyinc/appflowy_cloud:latest
+    hostname: appflowy
     container_name: appflowy
+    image: appflowyinc/appflowy_cloud:latest
+    restart: unless-stopped
+    depends_on:
+      appflowy-gotrue:
+        condition: service_healthy
+      appflowy-redis:
+        condition: service_healthy
+      appflowy-s3:
+        condition: service_healthy
+    environment:
+      - PGID=${PGID:-1000}
+      - PUID=${PUID:-1000}
+      - TZ=${TZ:-UTC}
+      - RUST_LOG=info
+      - APPFLOWY_ENVIRONMENT=production
+      - APPFLOWY_DATABASE_URL=postgres://postgres:${APPFLOWY_DB_PASSWORD}@appflowy-db:5432/postgres
+      - APPFLOWY_REDIS_URI=redis://:${APPFLOWY_REDIS_PASSWORD}@appflowy-redis:6379
+      - APPFLOWY_GOTRUE_JWT_SECRET=${APPFLOWY_JWT_SECRET}
+      - APPFLOWY_GOTRUE_BASE_URL=http://appflowy-gotrue:9999
+      - APPFLOWY_S3_CREATE_BUCKET=true
+      - APPFLOWY_S3_USE_MINIO=true
+      - APPFLOWY_S3_MINIO_URL=http://appflowy-s3:9000
+      - APPFLOWY_S3_ACCESS_KEY=appflowy
+      - APPFLOWY_S3_SECRET_KEY=${APPFLOWY_S3_SECRET_KEY}
+      - APPFLOWY_S3_BUCKET=appflowy
+      - APPFLOWY_S3_PRESIGNED_URL_ENDPOINT=https://appflowy.${DOMAIN:-localhost}/minio-api
+      - APPFLOWY_ACCESS_CONTROL=true
+      - APPFLOWY_DATABASE_MAX_CONNECTIONS=40
+      - APPFLOWY_BASE_URL=https://appflowy.${DOMAIN:-localhost}
+      - APPFLOWY_WEB_URL=https://appflowy.${DOMAIN:-localhost}
+      # The AI service is a separate, OpenAI-backed container that is not part of this template.
+      - AI_ENABLED=false
+    networks:
+      - proxy
+    healthcheck:
+      test: ["CMD-SHELL", "curl --fail http://127.0.0.1:8000/api/health || exit 1"]
+      interval: 10s
+      timeout: 5s
+      retries: 12
+      start_period: 40s
+  appflowy-gotrue:
+    hostname: appflowy-gotrue
+    container_name: appflowy-gotrue
+    image: appflowyinc/gotrue:latest
+    restart: unless-stopped
+    depends_on:
+      appflowy-db:
+        condition: service_healthy
+    environment:
+      - GOTRUE_ADMIN_EMAIL=${APPFLOWY_ADMIN_EMAIL}
+      - GOTRUE_ADMIN_PASSWORD=${APPFLOWY_ADMIN_PASSWORD}
+      - GOTRUE_DISABLE_SIGNUP=false
+      - GOTRUE_SITE_URL=appflowy-flutter://
+      - GOTRUE_URI_ALLOW_LIST=**
+      - GOTRUE_JWT_SECRET=${APPFLOWY_JWT_SECRET}
+      - GOTRUE_JWT_EXP=604800
+      - GOTRUE_JWT_ADMIN_GROUP_NAME=supabase_admin
+      - GOTRUE_DB_DRIVER=postgres
+      - API_EXTERNAL_URL=https://appflowy.${DOMAIN:-localhost}/gotrue
+      - DATABASE_URL=postgres://postgres:${APPFLOWY_DB_PASSWORD}@appflowy-db:5432/postgres?search_path=auth
+      - PORT=9999
+      - GOTRUE_MAILER_URLPATHS_CONFIRMATION=/gotrue/verify
+      - GOTRUE_MAILER_URLPATHS_INVITE=/gotrue/verify
+      - GOTRUE_MAILER_URLPATHS_RECOVERY=/gotrue/verify
+      - GOTRUE_MAILER_URLPATHS_EMAIL_CHANGE=/gotrue/verify
+      # No mail server is set up, so sign-ups are confirmed straight away.
+      - GOTRUE_MAILER_AUTOCONFIRM=true
+      - GOTRUE_SMTP_MAX_FREQUENCY=1ns
+      - GOTRUE_RATE_LIMIT_EMAIL_SENT=100
+    networks:
+      - proxy
+    healthcheck:
+      test: ["CMD-SHELL", "curl --fail http://127.0.0.1:9999/health || exit 1"]
+      interval: 10s
+      timeout: 5s
+      retries: 12
+      start_period: 40s
+  appflowy-web:
+    hostname: appflowy-web
+    container_name: appflowy-web
+    image: appflowyinc/appflowy_web:latest
+    restart: unless-stopped
+    depends_on:
+      appflowy:
+        condition: service_healthy
+    environment:
+      - APPFLOWY_BASE_URL=https://appflowy.${DOMAIN:-localhost}
+      - APPFLOWY_GOTRUE_BASE_URL=https://appflowy.${DOMAIN:-localhost}/gotrue
+      - APPFLOWY_WS_BASE_URL=wss://appflowy.${DOMAIN:-localhost}/ws/v2
+    networks:
+      - proxy
+  appflowy-nginx:
+    hostname: appflowy-nginx
+    container_name: appflowy-nginx
+    image: nginx:alpine
+    restart: unless-stopped
+    depends_on:
+      appflowy:
+        condition: service_healthy
+    ports:
+      - 8271:80/tcp
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/appflowy/nginx/nginx.conf:/etc/nginx/nginx.conf:ro
+    healthcheck:
+      test: ["CMD-SHELL", "wget --no-verbose --tries=1 --spider http://127.0.0.1:80/api/health || exit 1"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 30s
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.appflowy-rtr.entrypoints=https"
+      - "traefik.http.routers.appflowy-rtr.rule=Host(`appflowy.${DOMAIN}`)"
+      - "traefik.http.routers.appflowy-rtr.tls=true"
+      - "traefik.http.routers.appflowy-rtr.tls.certresolver=cloudflare"
+      - "traefik.http.routers.appflowy-rtr.service=appflowy-svc"
+      - "traefik.http.services.appflowy-svc.loadbalancer.server.port=80"
+  appflowy-db:
+    hostname: appflowy-db
+    container_name: appflowy-db
+    image: pgvector/pgvector:pg16
     restart: unless-stopped
     environment:
-      - PUID=${PUID:-1000}
-      - PGID=${PGID:-1000}
-      - TZ=${TZ}
+      - POSTGRES_USER=postgres
+      - POSTGRES_PASSWORD=${APPFLOWY_DB_PASSWORD}
+      - POSTGRES_DB=postgres
+    networks:
+      - proxy
     volumes:
-      - ${APPFOLDER}/appflowy:/config
+      - ${APPFOLDER}/appflowy/db:/var/lib/postgresql/data:rw
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres -d postgres"]
+      interval: 5s
+      timeout: 5s
+      retries: 12
+  appflowy-redis:
+    hostname: appflowy-redis
+    container_name: appflowy-redis
+    image: redis:7-alpine
+    restart: unless-stopped
+    command: ["redis-server", "--requirepass", "${APPFLOWY_REDIS_PASSWORD}"]
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/appflowy/redis:/data:rw
+    healthcheck:
+      test: ["CMD-SHELL", "redis-cli -a $$REDIS_PASSWORD ping | grep -q PONG"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    environment:
+      - REDIS_PASSWORD=${APPFLOWY_REDIS_PASSWORD}
+  appflowy-s3:
+    hostname: appflowy-s3
+    container_name: appflowy-s3
+    # MinIO no longer publishes free images, so file storage is RustFS, an S3-compatible
+    # server with the same access-key setup. AppFlowy talks to it as a "MinIO" (path-style) store.
+    image: rustfs/rustfs:latest
+    restart: unless-stopped
+    user: "${PUID:-1000}:${PGID:-1000}"
+    environment:
+      - RUSTFS_VOLUMES=/data
+      - RUSTFS_ADDRESS=0.0.0.0:9000
+      - RUSTFS_CONSOLE_ENABLE=false
+      - RUSTFS_ACCESS_KEY=appflowy
+      - RUSTFS_SECRET_KEY=${APPFLOWY_S3_SECRET_KEY}
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/appflowy/s3:/data:rw
+    healthcheck:
+      test: ["CMD-SHELL", "curl -fs http://127.0.0.1:9000/health || exit 1"]
+      interval: 10s
+      timeout: 5s
+      retries: 6
+      start_period: 20s
+networks:
+  proxy:
+    driver: bridge
+    external: true

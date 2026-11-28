@@ -9,8 +9,11 @@ services:
       - PGID=${PGID:-1000}
       - PUID=${PUID:-1000}
       - TZ=${TZ:-UTC}
+      - SFTP_USER=${TAILVAULT_SFTP_USER:-tailvault}
+      - SFTP_PASS=${TAILVAULT_SFTP_PASSWORD}
     ports:
-      - 22:22/tcp
+      # 2222 on the host: the box's own SSH already holds port 22.
+      - 2222:22/tcp
     networks:
       - proxy
     volumes:

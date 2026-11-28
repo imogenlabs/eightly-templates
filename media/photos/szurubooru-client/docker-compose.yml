@@ -5,7 +5,11 @@ services:
     container_name: szurubooru-client
     image: szurubooru/client:latest
     restart: unless-stopped
+    depends_on:
+      szurubooru-client-server:
+        condition: service_healthy
     environment:
+      - BACKEND_HOST=szurubooru-client-server
       - PGID=${PGID:-1000}
       - PUID=${PUID:-1000}
       - TZ=${TZ:-UTC}
@@ -15,7 +19,7 @@ services:
     networks:
       - proxy
     volumes:
-      - ${APPFOLDER}/szurubooru/data:/data:ro
+      - ${APPFOLDER}/szurubooru-client/data:/data:ro
     healthcheck:
       test: ["CMD-SHELL", "wget --no-verbose --tries=1 --spider http://127.0.0.1:80/ || exit 1"]
       interval: 30s
@@ -32,6 +36,50 @@ services:
       - "traefik.http.routers.szurubooru-client-rtr.middlewares=chain-authelia@file"
       - "traefik.http.routers.szurubooru-client-rtr.service=szurubooru-client-svc"
       - "traefik.http.services.szurubooru-client-svc.loadbalancer.server.port=80"
+  szurubooru-client-server:
+    hostname: szurubooru-client-server
+    container_name: szurubooru-client-server
+    image: szurubooru/server:latest
+    restart: unless-stopped
+    depends_on:
+      szurubooru-client-db:
+        condition: service_healthy
+    environment:
+      - POSTGRES_HOST=szurubooru-client-db
+      - POSTGRES_PORT=5432
+      - POSTGRES_USER=szuru
+      - POSTGRES_PASSWORD=${SZURUBOORU_CLIENT_DB_PASSWORD}
+      - POSTGRES_DB=szuru
+      - THREADS=4
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/szurubooru-client/data:/data:rw
+    healthcheck:
+      test: ["CMD-SHELL", "nc -z 127.0.0.1 6666 || exit 1"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 60s
+  szurubooru-client-db:
+    hostname: szurubooru-client-db
+    container_name: szurubooru-client-db
+    image: postgres:17-alpine
+    restart: unless-stopped
+    environment:
+      - POSTGRES_USER=szuru
+      - POSTGRES_PASSWORD=${SZURUBOORU_CLIENT_DB_PASSWORD}
+      - POSTGRES_DB=szuru
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/szurubooru-client/db:/var/lib/postgresql/data:rw
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U szuru -d szuru"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 20s
 networks:
   proxy:
     driver: bridge

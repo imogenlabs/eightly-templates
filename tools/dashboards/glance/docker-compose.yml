@@ -15,7 +15,7 @@ services:
       - proxy
     volumes:
       - /etc/localtime:/etc/localtime:ro
-      - ${APPFOLDER}/glance/config:/app/config/:rw
+      - ${APPFOLDER}/glance/config/glance.yml:/app/config/glance.yml:rw
       - ${APPFOLDER}/glance/assets:/app/assets:rw
     healthcheck:
       test: ["CMD-SHELL", "wget --no-verbose --tries=1 --spider http://127.0.0.1:8080/ || exit 1"]

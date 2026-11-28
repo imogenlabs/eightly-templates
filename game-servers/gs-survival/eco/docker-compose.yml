@@ -9,6 +9,8 @@ services:
       - PGID=${PGID:-1000}
       - PUID=${PUID:-1000}
       - TZ=${TZ:-UTC}
+      - GAME_ID=739590
+      - GAME_PARAMS=
       - UMASK=000
     ports:
       - 3000:3000/udp
@@ -23,7 +25,7 @@ services:
       interval: 30s
       timeout: 10s
       retries: 3
-      start_period: 30s
+      start_period: 30m
     labels:
       - "traefik.enable=true"
       - "traefik.docker.network=proxy"

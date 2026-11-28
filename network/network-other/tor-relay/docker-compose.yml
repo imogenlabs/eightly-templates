@@ -3,36 +3,25 @@ services:
   tor-relay:
     hostname: tor-relay
     container_name: tor-relay
-    image: doudou34/tor-server
+    image: doudou34/tor-server:latest
     restart: unless-stopped
     environment:
-      - PGID=${PGID:-1000}
-      - PUID=${PUID:-1000}
       - TZ=${TZ:-UTC}
+      - TOR_NICKNAME=Tor4
     ports:
-      - 9030:9030/tcp
       - 9001:9001/tcp
     networks:
       - proxy
     volumes:
-      - /etc/localtime:/etc/localtime:ro
-      - ${APPFOLDER}/tor-relay/etc/tor/:/etc/tor/:ro
+      # Only the relay's keys and state are kept. /etc/tor is not bound: the image writes its own torrc
+      # there on first start, and an empty folder hid it ("No such file: /etc/tor/torrc").
+      - ${APPFOLDER}/tor-relay/lib/:/var/lib/tor/:rw
     healthcheck:
-      test: ["CMD-SHELL", "wget --no-verbose --tries=1 --spider http://127.0.0.1:9030/ || exit 1"]
+      test: ["CMD-SHELL", "bash -c 'exec 3<>/dev/tcp/127.0.0.1/9001' || exit 1"]
       interval: 30s
       timeout: 10s
       retries: 3
-      start_period: 30s
-    labels:
-      - "traefik.enable=true"
-      - "traefik.docker.network=proxy"
-      - "traefik.http.routers.tor-relay-rtr.entrypoints=https"
-      - "traefik.http.routers.tor-relay-rtr.rule=Host(`tor-relay.${DOMAIN}`)"
-      - "traefik.http.routers.tor-relay-rtr.tls=true"
-      - "traefik.http.routers.tor-relay-rtr.tls.certresolver=cloudflare"
-      - "traefik.http.routers.tor-relay-rtr.middlewares=chain-authelia@file"
-      - "traefik.http.routers.tor-relay-rtr.service=tor-relay-svc"
-      - "traefik.http.services.tor-relay-svc.loadbalancer.server.port=9030"
+      start_period: 60s
 networks:
   proxy:
     driver: bridge

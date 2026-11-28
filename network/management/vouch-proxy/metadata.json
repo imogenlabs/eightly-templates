@@ -1,19 +1,20 @@
 {
   "name": "vouch-proxy",
   "displayName": "Vouch Proxy",
-  "description": "An SSO solution for Nginx using the auth_request module. Vouch Proxy can protect all of your websites at once.",
+  "description": "An SSO solution for Nginx using the auth_request module. Vouch Proxy can protect all of your websites at once. Sign-in uses your own OAuth app (Google by default; client ID and client secret come from your identity provider, with the callback https://vouch-proxy.<your domain>/auth).",
   "projectUrl": "https://github.com/vouch/vouch-proxy",
   "supportUrl": "https://github.com/vouch/vouch-proxy/issues",
   "iconUrl": "https://raw.githubusercontent.com/nwithan8/unraid_templates/master/images/vouch-proxy-icon.png",
   "author": "grtgbln",
-  "configFiles": [
-    {
-      "path": "/config/config.yml",
-      "reason": "Vouch Proxy has no identity provider to authenticate against until config.yml names your OAuth client_id and client_secret, the callback URL that points back at Vouch, and the vouch.domains its cookie may be shared with; without them it protects nothing and no one can sign in.",
-      "docs": "https://github.com/vouch/vouch-proxy/blob/master/config/config.yml_example"
-    }
-  ],
   "publisher": "vouch",
   "iconSource": "https://raw.githubusercontent.com/nwithan8/unraid_templates/master/images/vouch-proxy-icon.png",
-  "iconSha256": "577a4c50a47eb9e44aa33f7bf860823936a4f902ce85032eb446c3d060d3a338"
+  "iconSha256": "577a4c50a47eb9e44aa33f7bf860823936a4f902ce85032eb446c3d060d3a338",
+  "requiredEnv": [
+    "VOUCH_PROXY_CLIENT_ID",
+    "VOUCH_PROXY_CLIENT_SECRET_VALUE",
+    "VOUCH_PROXY_JWT_SECRET"
+  ],
+  "secretFormats": {
+    "VOUCH_PROXY_JWT_SECRET": "base64-32"
+  }
 }

@@ -5,9 +5,9 @@ services:
     container_name: peergos-ui
     image: ghcr.io/peergos/web-ui:latest
     restart: unless-stopped
+    # Without a command the image starts Peergos with no subcommand and stops.
+    command: ["daemon", "-domain", "0.0.0.0", "-public-domain", "peergos-ui.${DOMAIN:-localhost}", "-log-to-console", "true"]
     environment:
-      - PGID=${PGID:-1000}
-      - PUID=${PUID:-1000}
       - TZ=${TZ:-UTC}
     ports:
       - 8000:8000/tcp

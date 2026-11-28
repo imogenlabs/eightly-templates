@@ -1,94 +1,41 @@
 ---
 services:
-  db_recipes:
-    container_name: db_recipes
-    environment:
-      - "POSTGRES_HOST_AUTH_METHOD=trust"
-      - "ALLOWED_HOSTS=recipes.${DOMAIN}"
-      - "COMMENT_PREF_DEFAULT=1"
-      - "DB_ENGINE=django.db.backends.postgresql"
-      - "DEBUG=0"
-      - "FRACTION_PREF_DEFAULT=0"
-      - "GUNICORN_MEDIA=0"
-      - "POSTGRES_DB=djangodb"
-      - "POSTGRES_HOST=db_recipes"
-      - "POSTGRES_PASSWORD=djangouser"
-      - "POSTGRES_PORT=5432"
-      - "POSTGRES_USER=djangouser"
-      - "REVERSE_PROXY_AUTH=0"
-      - "SECRET_KEY=radnomkey"
-      - "SHOPPING_MIN_AUTOSYNC_INTERVAL=5"
-      - "TIMEZONE=${TZ}"
-    image: "postgres:17-alpine"
-    networks:
-      - default
-    restart: "always"
-    volumes:
-      - "${APPFOLDER}/recipes/postgresql:/var/lib/postgresql/data"
-  web_recipes:
-    container_name: web_recipes
+  recipes:
+    hostname: recipes
+    container_name: recipes
+    image: vabene1111/recipes:latest
+    restart: unless-stopped
     depends_on:
-      - db_recipes
-    networks:
-      - default
+      recipes-db:
+        condition: service_healthy
     environment:
-      - "POSTGRES_HOST_AUTH_METHOD=trust"
-      - "ALLOWED_HOSTS=recipes.${DOMAIN}"
-      - "COMMENT_PREF_DEFAULT=1"
-      - "DB_ENGINE=django.db.backends.postgresql"
-      - "DEBUG=0"
-      - "FRACTION_PREF_DEFAULT=0"
-      - "GUNICORN_MEDIA=0"
-      - "POSTGRES_DB=djangodb"
-      - "POSTGRES_HOST=db_recipes"
-      - "POSTGRES_PASSWORD=djangouser"
-      - "POSTGRES_PORT=5432"
-      - "POSTGRES_USER=djangouser"
-      - "REVERSE_PROXY_AUTH=0"
-      - "SECRET_KEY=radnomkey"
-      - "SHOPPING_MIN_AUTOSYNC_INTERVAL=5"
-      - "TIMEZONE=${TZ}"
-    image: "vabene1111/recipes:1.5.19"
-    restart: "always"
+      - TZ=${TZ:-UTC}
+      - SECRET_KEY=${RECIPES_SECRET_KEY}
+      - ALLOWED_HOSTS=*
+      - DB_ENGINE=django.db.backends.postgresql
+      - POSTGRES_HOST=recipes-db
+      - POSTGRES_PORT=5432
+      - POSTGRES_DB=djangodb
+      - POSTGRES_USER=djangouser
+      - POSTGRES_PASSWORD=${RECIPES_DB_PASSWORD}
+      - DEBUG=0
+      - GUNICORN_MEDIA=0
+    ports:
+      - 8080:80/tcp
+    networks:
+      - proxy
     volumes:
-      - "staticfiles:/opt/recipes/staticfiles"
-      - "nginx_config:/opt/recipes/nginx/conf.d"
-      - "${APPFOLDER}/recipes/mediafiles:/opt/recipes/mediafiles"
-  nginx_recipes:
-    container_name: nginx_recipes
-    depends_on:
-      - web_recipes
-    networks:
-      - ${DOCKERNETWORK}
-      - default
-    environment:
-      - "POSTGRES_HOST_AUTH_METHOD=trust"
-      - "ALLOWED_HOSTS=recipes.${DOMAIN}"
-      - "COMMENT_PREF_DEFAULT=1"
-      - "DB_ENGINE=django.db.backends.postgresql"
-      - "DEBUG=0"
-      - "FRACTION_PREF_DEFAULT=0"
-      - "GUNICORN_MEDIA=0"
-      - "POSTGRES_DB=djangodb"
-      - "POSTGRES_HOST=db_recipes"
-      - "POSTGRES_PASSWORD=djangouser"
-      - "POSTGRES_PORT=5432"
-      - "POSTGRES_USER=djangouser"
-      - "REVERSE_PROXY_AUTH=0"
-      - "SECRET_KEY=radnomkey"
-      - "SHOPPING_MIN_AUTOSYNC_INTERVAL=5"
-      - "TIMEZONE=${TZ}"
-    image: "nginx:1.27-alpine"
+      - staticfiles:/opt/recipes/staticfiles
+      - ${APPFOLDER}/recipes/mediafiles:/opt/recipes/mediafiles:rw
     healthcheck:
       test: ["CMD-SHELL", "for f in /proc/net/tcp /proc/net/tcp6; do [ -r $$f ] || continue; while read -r n a b s r; do case \"$$a/$$s\" in *:0050/0A) exit 0;; esac; done < $$f; done; exit 1 # port 80 listening"]
-      interval: 10s
-      timeout: 5s
-      retries: 5
-      start_period: 30s
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 60s
     labels:
       - "traefik.enable=true"
       - "traefik.docker.network=proxy"
-      - "dockupdater.enable=true"
       - "traefik.http.routers.recipes-rtr.entrypoints=https"
       - "traefik.http.routers.recipes-rtr.rule=Host(`recipes.${DOMAIN}`)"
       - "traefik.http.routers.recipes-rtr.tls=true"
@@ -96,27 +43,28 @@ services:
       - "traefik.http.routers.recipes-rtr.middlewares=chain-authelia@file"
       - "traefik.http.routers.recipes-rtr.service=recipes-svc"
       - "traefik.http.services.recipes-svc.loadbalancer.server.port=80"
-    restart: "always"
+  recipes-db:
+    hostname: recipes-db
+    container_name: recipes-db
+    image: postgres:17-alpine
+    restart: unless-stopped
+    environment:
+      - POSTGRES_USER=djangouser
+      - POSTGRES_PASSWORD=${RECIPES_DB_PASSWORD}
+      - POSTGRES_DB=djangodb
+    networks:
+      - proxy
     volumes:
-      - "nginx_config:/etc/nginx/conf.d:ro"
-      - "staticfiles:/static"
-      - "${APPFOLDER}/recipes/mediafiles:/media"
+      - ${APPFOLDER}/recipes/db:/var/lib/postgresql/data:rw
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U djangouser -d djangodb"]
+      interval: 10s
+      timeout: 10s
+      retries: 5
+      start_period: 30s
 networks:
   proxy:
     driver: bridge
     external: true
-    name: proxy
-  default:
 volumes:
   staticfiles:
-    driver: local
-    driver_opts:
-      type: none
-      o: bind
-      device: "${APPFOLDER}/recipes/staticfiles"
-  nginx_config:
-    driver: local
-    driver_opts:
-      type: none
-      o: bind
-      device: "${APPFOLDER}/recipes/nginx_config"

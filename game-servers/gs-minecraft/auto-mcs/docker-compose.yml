@@ -1,12 +1,27 @@
-version: "3"
+---
 services:
   auto-mcs:
-    image: macarooniman/auto-mcs:latest
+    hostname: auto-mcs
     container_name: auto-mcs
+    image: macarooniman/auto-mcs:latest
     restart: unless-stopped
+    stdin_open: true
+    tty: true
     environment:
-      - PUID=${PUID:-1000}
-      - PGID=${PGID:-1000}
-      - TZ=${TZ}
+      # The web terminal listens on WEB_PORT; 8080 is the box's own port, so it moves to 8280.
+      - WEB_PORT=8280
+      - WEB_USERNAME=admin
+      - WEB_PASSWORD=${AUTO_MCS_WEB_PASSWORD}
+      - TZ=${TZ:-UTC}
+    ports:
+      - 8280:8280/tcp
+      - 7001:7001/tcp
+      - 25565:25565/tcp
+    networks:
+      - proxy
     volumes:
-      - ${APPFOLDER}/auto-mcs:/config
+      - ${APPFOLDER}/auto-mcs:/root/.auto-mcs:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

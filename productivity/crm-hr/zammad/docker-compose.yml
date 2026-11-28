@@ -1,12 +1,225 @@
-version: "3"
+---
 services:
   zammad:
-    image: ghcr.io/zammad/zammad:latest
+    hostname: zammad
     container_name: zammad
+    image: ghcr.io/zammad/zammad:latest
     restart: unless-stopped
+    command: ["zammad-nginx"]
+    depends_on:
+      zammad-railsserver:
+        condition: service_healthy
     environment:
-      - PUID=${PUID:-1000}
-      - PGID=${PGID:-1000}
-      - TZ=${TZ}
+      - TZ=${TZ:-UTC}
+      - NGINX_PORT=8080
+      - ZAMMAD_RAILSSERVER_HOST=zammad-railsserver
+      - ZAMMAD_WEBSOCKET_HOST=zammad-websocket
+    ports:
+      - 8080:8080/tcp
+    networks:
+      - proxy
+    healthcheck:
+      test: ["CMD", "curl", "-sf", "http://127.0.0.1:8080/"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 60s
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.zammad-rtr.entrypoints=https"
+      - "traefik.http.routers.zammad-rtr.rule=Host(`zammad.${DOMAIN}`)"
+      - "traefik.http.routers.zammad-rtr.tls=true"
+      - "traefik.http.routers.zammad-rtr.tls.certresolver=cloudflare"
+      - "traefik.http.routers.zammad-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.zammad-rtr.service=zammad-svc"
+      - "traefik.http.services.zammad-svc.loadbalancer.server.port=8080"
+  zammad-init:
+    hostname: zammad-init
+    container_name: zammad-init
+    image: ghcr.io/zammad/zammad:latest
+    restart: on-failure
+    init: true
+    command: ["zammad-init"]
+    depends_on:
+      zammad-db:
+        condition: service_healthy
+      zammad-redis:
+        condition: service_healthy
+      zammad-memcached:
+        condition: service_healthy
+    environment:
+      - TZ=${TZ:-UTC}
+      - MEMCACHE_SERVERS=zammad-memcached:11211
+      - POSTGRESQL_DB=zammad_production
+      - POSTGRESQL_HOST=zammad-db
+      - POSTGRESQL_USER=zammad
+      - POSTGRESQL_PASS=${ZAMMAD_DB_PASSWORD}
+      - POSTGRESQL_PORT=5432
+      - POSTGRESQL_OPTIONS=?pool=50
+      - POSTGRESQL_DB_CREATE=false
+      - REDIS_URL=redis://:${ZAMMAD_REDIS_PASSWORD}@zammad-redis:6379
+      - ELASTICSEARCH_ENABLED=false
+      - ZAMMAD_RAILSSERVER_HOST=zammad-railsserver
+      - ZAMMAD_WEBSOCKET_HOST=zammad-websocket
+    networks:
+      - proxy
     volumes:
-      - ${APPFOLDER}/zammad:/config
+      - ${APPFOLDER}/zammad/storage:/opt/zammad/storage:rw
+  zammad-railsserver:
+    hostname: zammad-railsserver
+    container_name: zammad-railsserver
+    image: ghcr.io/zammad/zammad:latest
+    restart: unless-stopped
+    init: true
+    command: ["zammad-railsserver"]
+    depends_on:
+      zammad-db:
+        condition: service_healthy
+      zammad-redis:
+        condition: service_healthy
+      zammad-memcached:
+        condition: service_healthy
+    environment:
+      - TZ=${TZ:-UTC}
+      - MEMCACHE_SERVERS=zammad-memcached:11211
+      - POSTGRESQL_DB=zammad_production
+      - POSTGRESQL_HOST=zammad-db
+      - POSTGRESQL_USER=zammad
+      - POSTGRESQL_PASS=${ZAMMAD_DB_PASSWORD}
+      - POSTGRESQL_PORT=5432
+      - POSTGRESQL_OPTIONS=?pool=50
+      - POSTGRESQL_DB_CREATE=false
+      - REDIS_URL=redis://:${ZAMMAD_REDIS_PASSWORD}@zammad-redis:6379
+      - ELASTICSEARCH_ENABLED=false
+      - ZAMMAD_RAILSSERVER_HOST=zammad-railsserver
+      - ZAMMAD_WEBSOCKET_HOST=zammad-websocket
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/zammad/storage:/opt/zammad/storage:rw
+    healthcheck:
+      test: ["CMD", "curl", "-sf", "http://127.0.0.1:3000"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 120s
+  zammad-scheduler:
+    hostname: zammad-scheduler
+    container_name: zammad-scheduler
+    image: ghcr.io/zammad/zammad:latest
+    restart: unless-stopped
+    init: true
+    command: ["zammad-scheduler"]
+    depends_on:
+      zammad-db:
+        condition: service_healthy
+      zammad-redis:
+        condition: service_healthy
+      zammad-memcached:
+        condition: service_healthy
+    environment:
+      - TZ=${TZ:-UTC}
+      - MEMCACHE_SERVERS=zammad-memcached:11211
+      - POSTGRESQL_DB=zammad_production
+      - POSTGRESQL_HOST=zammad-db
+      - POSTGRESQL_USER=zammad
+      - POSTGRESQL_PASS=${ZAMMAD_DB_PASSWORD}
+      - POSTGRESQL_PORT=5432
+      - POSTGRESQL_OPTIONS=?pool=50
+      - POSTGRESQL_DB_CREATE=false
+      - REDIS_URL=redis://:${ZAMMAD_REDIS_PASSWORD}@zammad-redis:6379
+      - ELASTICSEARCH_ENABLED=false
+      - ZAMMAD_RAILSSERVER_HOST=zammad-railsserver
+      - ZAMMAD_WEBSOCKET_HOST=zammad-websocket
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/zammad/storage:/opt/zammad/storage:rw
+  zammad-websocket:
+    hostname: zammad-websocket
+    container_name: zammad-websocket
+    image: ghcr.io/zammad/zammad:latest
+    restart: unless-stopped
+    init: true
+    command: ["zammad-websocket"]
+    depends_on:
+      zammad-db:
+        condition: service_healthy
+      zammad-redis:
+        condition: service_healthy
+      zammad-memcached:
+        condition: service_healthy
+    environment:
+      - TZ=${TZ:-UTC}
+      - MEMCACHE_SERVERS=zammad-memcached:11211
+      - POSTGRESQL_DB=zammad_production
+      - POSTGRESQL_HOST=zammad-db
+      - POSTGRESQL_USER=zammad
+      - POSTGRESQL_PASS=${ZAMMAD_DB_PASSWORD}
+      - POSTGRESQL_PORT=5432
+      - POSTGRESQL_OPTIONS=?pool=50
+      - POSTGRESQL_DB_CREATE=false
+      - REDIS_URL=redis://:${ZAMMAD_REDIS_PASSWORD}@zammad-redis:6379
+      - ELASTICSEARCH_ENABLED=false
+      - ZAMMAD_RAILSSERVER_HOST=zammad-railsserver
+      - ZAMMAD_WEBSOCKET_HOST=zammad-websocket
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/zammad/storage:/opt/zammad/storage:rw
+  zammad-db:
+    hostname: zammad-db
+    container_name: zammad-db
+    image: postgres:17-alpine
+    restart: unless-stopped
+    shm_size: 256m
+    environment:
+      - POSTGRES_USER=zammad
+      - POSTGRES_PASSWORD=${ZAMMAD_DB_PASSWORD}
+      - POSTGRES_DB=zammad_production
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/zammad/db:/var/lib/postgresql/data:rw
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U zammad -d zammad_production"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 30s
+  zammad-redis:
+    hostname: zammad-redis
+    container_name: zammad-redis
+    image: redis:8-alpine
+    restart: unless-stopped
+    command: ["redis-server", "--requirepass", "${ZAMMAD_REDIS_PASSWORD}"]
+    environment:
+      - REDIS_PASSWORD=${ZAMMAD_REDIS_PASSWORD}
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/zammad/redis:/data:rw
+    healthcheck:
+      test: ["CMD-SHELL", "redis-cli -a $$REDIS_PASSWORD ping | grep -q PONG"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+  zammad-memcached:
+    hostname: zammad-memcached
+    container_name: zammad-memcached
+    image: memcached:1.6-alpine
+    restart: unless-stopped
+    command: ["memcached", "-m", "256M"]
+    networks:
+      - proxy
+    healthcheck:
+      test: ["CMD", "nc", "-z", "127.0.0.1", "11211"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 10s
+networks:
+  proxy:
+    driver: bridge
+    external: true

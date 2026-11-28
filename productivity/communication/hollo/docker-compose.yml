@@ -1,26 +1,34 @@
-version: "3"
+---
 services:
   hollo:
-    image: ghcr.io/fedify-dev/hollo:canary
+    hostname: hollo
     container_name: hollo
+    image: ghcr.io/fedify-dev/hollo:canary
     restart: unless-stopped
-    ports:
-      - 3000:3000
-      - 9000:9000
+    depends_on:
+      hollo-db:
+        condition: service_healthy
     environment:
-      - PUID=${PUID:-1000}
-      - PGID=${PGID:-1000}
-      - TZ=${TZ}
-    volumes:
-      - ${APPFOLDER}/hollo:/config
+      - TZ=${TZ:-UTC}
+      - DATABASE_URL=postgres://hollo:${HOLLO_DB_PASSWORD}@hollo-db:5432/hollo
+      - SECRET_KEY=${HOLLO_SECRET_KEY}
+      - LOG_LEVEL=info
+      - BEHIND_PROXY=false
+      - DRIVE_DISK=fs
+      - FS_STORAGE_PATH=/var/lib/hollo
+      - STORAGE_URL_BASE=http://localhost:3000/assets/
+    ports:
+      - 3000:3000/tcp
     networks:
       - proxy
+    volumes:
+      - ${APPFOLDER}/hollo/assets:/var/lib/hollo:rw
     healthcheck:
       test: ["CMD-SHELL", "wget --no-verbose --tries=1 --spider http://127.0.0.1:3000/ || exit 1"]
       interval: 30s
       timeout: 10s
       retries: 3
-      start_period: 30s
+      start_period: 60s
     labels:
       - "traefik.enable=true"
       - "traefik.docker.network=proxy"
@@ -31,6 +39,24 @@ services:
       - "traefik.http.routers.hollo-rtr.middlewares=chain-authelia@file"
       - "traefik.http.routers.hollo-rtr.service=hollo-svc"
       - "traefik.http.services.hollo-svc.loadbalancer.server.port=3000"
+  hollo-db:
+    hostname: hollo-db
+    container_name: hollo-db
+    image: postgres:17-alpine
+    restart: unless-stopped
+    environment:
+      - POSTGRES_USER=hollo
+      - POSTGRES_PASSWORD=${HOLLO_DB_PASSWORD}
+      - POSTGRES_DB=hollo
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/hollo/db:/var/lib/postgresql/data:rw
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U hollo -d hollo"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
 networks:
   proxy:
     driver: bridge

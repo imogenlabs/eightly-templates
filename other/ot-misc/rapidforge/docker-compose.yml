@@ -3,10 +3,28 @@ services:
   rapidforge:
     image: celdem/rapidforge:latest
     container_name: rapidforge
+    hostname: rapidforge
     restart: unless-stopped
     environment:
-      - PUID=${PUID:-1000}
-      - PGID=${PGID:-1000}
-      - TZ=${TZ}
+      - TZ=${TZ:-UTC}
+      - RF_ENV=production
+      - RF_DATABASE_URL=/data/rapidforge.sqlite3
+      - RF_KV_URL=/data/rapidforgekv.sqlite3
+      - RF_DOMAIN=${RAPIDFORGE_DOMAIN:-localhost}
+      - RF_LB=false
+    ports:
+      - 8213:8080/tcp
+    networks:
+      - proxy
     volumes:
-      - ${APPFOLDER}/rapidforge:/config
+      - ${APPFOLDER}/rapidforge:/data:rw
+    healthcheck:
+      test: ["CMD-SHELL", "curl -s -o /dev/null http://127.0.0.1:8080/"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 30s
+
+networks:
+  proxy:
+    external: true

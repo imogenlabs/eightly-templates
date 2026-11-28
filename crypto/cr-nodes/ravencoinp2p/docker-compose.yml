@@ -9,8 +9,8 @@ services:
       - PGID=${PGID:-1000}
       - PUID=${PUID:-1000}
       - TZ=${TZ:-UTC}
-      - USER_ID=99
-      - GROUP_ID=100
+      - USER_ID=${PUID:-1000}
+      - GROUP_ID=${PGID:-1000}
       - UMASK=000
       - BOOTSTRAP=0
     ports:
@@ -18,23 +18,13 @@ services:
     networks:
       - proxy
     volumes:
-      - ${APPFOLDER}/RavencoinP2P/:/storage/.raven/:rw
+      - ${APPFOLDER}/ravencoinp2p:/storage/.raven:rw
     healthcheck:
-      test: ["CMD-SHELL", "wget --no-verbose --tries=1 --spider http://127.0.0.1:8767/ || exit 1"]
-      interval: 30s
-      timeout: 10s
-      retries: 3
-      start_period: 30s
-    labels:
-      - "traefik.enable=true"
-      - "traefik.docker.network=proxy"
-      - "traefik.http.routers.ravencoinp2p-rtr.entrypoints=https"
-      - "traefik.http.routers.ravencoinp2p-rtr.rule=Host(`ravencoinp2p.${DOMAIN}`)"
-      - "traefik.http.routers.ravencoinp2p-rtr.tls=true"
-      - "traefik.http.routers.ravencoinp2p-rtr.tls.certresolver=cloudflare"
-      - "traefik.http.routers.ravencoinp2p-rtr.middlewares=chain-authelia@file"
-      - "traefik.http.routers.ravencoinp2p-rtr.service=ravencoinp2p-svc"
-      - "traefik.http.services.ravencoinp2p-svc.loadbalancer.server.port=8767"
+      test: ["CMD-SHELL", "raven-cli -datadir=/storage/.raven getblockcount || exit 1"]
+      interval: 60s
+      timeout: 20s
+      retries: 5
+      start_period: 120s
 networks:
   proxy:
     driver: bridge

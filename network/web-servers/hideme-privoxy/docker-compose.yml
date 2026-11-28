@@ -5,10 +5,24 @@ services:
     container_name: hideme-privoxy
     image: alturismo/wg_hideme_privoxy
     restart: unless-stopped
+    cap_add:
+      - NET_ADMIN
+    devices:
+      - /dev/net/tun:/dev/net/tun
+    sysctls:
+      - net.ipv6.conf.all.disable_ipv6=1
     environment:
-      - PGID=${PGID:-1000}
-      - PUID=${PUID:-1000}
       - TZ=${TZ:-UTC}
+      - LOCAL_NET=${LOCAL_NET:-192.168.0.0/16,172.16.0.0/12,10.0.0.0/8}
+      - HIDEME_SERVER=${HIDEME_SERVER}
+      - HIDEME_USER=${HIDEME_USER}
+      - HIDEME_PASS=${HIDEME_PASS}
+      - HIDEME_SOCKS=on
+      - HIDEME_PRIVOXY=on
+    ports:
+      # Privoxy listens on 8080 inside; the host's 8080 is the box's own, so it is published on 8480.
+      - 8480:8080/tcp
+      - 1080:1080/tcp
     networks:
       - proxy
     volumes:

@@ -1,12 +1,53 @@
 version: "3"
 services:
   davis:
-    image: ghcr.io/tchapi/davis:latest
+    image: ghcr.io/tchapi/davis-standalone:latest
     container_name: davis
+    hostname: davis
+    restart: unless-stopped
+    depends_on:
+      davis-db:
+        condition: service_healthy
+    # upstream: the tables are created by running the migrations on first start; running them again is harmless
+    command:
+      - sh
+      - -c
+      - "cd /var/www/davis && APP_ENV=prod bin/console doctrine:migrations:migrate --no-interaction --allow-no-migration; chown -R www-data:www-data var; exec /usr/bin/supervisord -c /etc/supervisord.conf"
+    environment:
+      - TZ=${TZ}
+      - APP_ENV=prod
+      - APP_SECRET=${DAVIS_APP_SECRET}
+      - APP_TIMEZONE=${TZ:-UTC}
+      - DATABASE_DRIVER=mysql
+      - DATABASE_URL=mysql://davis:${DAVIS_DB_PASSWORD}@davis-db:3306/davis?serverVersion=mariadb-10.11.0&charset=utf8mb4
+      - ADMIN_LOGIN=admin
+      - ADMIN_PASSWORD=${DAVIS_ADMIN_PASSWORD}
+    ports:
+      # Caddy inside the standalone image; the CalDAV/CardDAV endpoints and admin dashboard are served here
+      - 9001:9000/tcp
+    networks:
+      - proxy
+  davis-db:
+    image: mariadb:10.11
+    container_name: davis-db
+    hostname: davis-db
     restart: unless-stopped
     environment:
-      - PUID=${PUID:-1000}
-      - PGID=${PGID:-1000}
-      - TZ=${TZ}
+      - MYSQL_ROOT_PASSWORD=${DAVIS_DB_ROOT_PASSWORD}
+      - MYSQL_DATABASE=davis
+      - MYSQL_USER=davis
+      - MYSQL_PASSWORD=${DAVIS_DB_PASSWORD}
+    networks:
+      - proxy
     volumes:
-      - ${APPFOLDER}/davis:/config
+      - ${APPFOLDER}/davis/db:/var/lib/mysql
+    healthcheck:
+      test: ["CMD-SHELL", "mysqladmin ping -h 127.0.0.1 -u root -p$$MYSQL_ROOT_PASSWORD"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+      start_period: 30s
+networks:
+  proxy:
+    driver: bridge
+    external: true

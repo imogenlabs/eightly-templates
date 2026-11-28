@@ -1,23 +1,39 @@
-version: "3"
+---
+# Ackify keeps its documents and signatures in PostgreSQL. A one-shot migrate
+# container prepares the schema and the ackify_app role, then exits by design.
+# Sign-in needs the owner's own OAuth app (Google, GitHub or GitLab).
 services:
   ackify:
-    image: kolapsis/ackify
+    hostname: ackify
     container_name: ackify
+    image: kolapsis/ackify
     restart: unless-stopped
-    ports:
-      - 8080:8080
+    depends_on:
+      ackify-migrate:
+        condition: service_completed_successfully
+      ackify-db:
+        condition: service_healthy
     environment:
-      - PUID=${PUID:-1000}
-      - PGID=${PGID:-1000}
-      - TZ=${TZ}
+      - TZ=${TZ:-UTC}
       - ACKIFY_BASE_URL=${ACKIFY_BASE_URL}
-    volumes:
-      - ${APPFOLDER}/ackify:/config
+      - ACKIFY_ORGANISATION=${ACKIFY_ORGANISATION}
+      - ACKIFY_DB_DSN=postgres://ackify_app:${ACKIFY_APP_PASSWORD}@ackify-db:5432/ackify?sslmode=disable
+      - ACKIFY_OAUTH_PROVIDER=${ACKIFY_OAUTH_PROVIDER:-google}
+      - ACKIFY_OAUTH_CLIENT_ID=${ACKIFY_OAUTH_CLIENT_ID}
+      - ACKIFY_OAUTH_CLIENT_SECRET=${ACKIFY_OAUTH_CLIENT_SECRET}
+      - ACKIFY_OAUTH_COOKIE_SECRET=${ACKIFY_COOKIE_SECRET}
+      - ACKIFY_LISTEN_ADDR=:8080
+      - ACKIFY_TELEMETRY=false
+    ports:
+      - 8080:8080/tcp
     networks:
       - proxy
-    # EOS-2715: no health check on purpose; the image has no shell and no health check of its own, so nothing can be run inside it to check the app.
     healthcheck:
-      disable: true
+      test: ["CMD", "/app/ackify", "health"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 10s
     labels:
       - "traefik.enable=true"
       - "traefik.docker.network=proxy"
@@ -28,6 +44,40 @@ services:
       - "traefik.http.routers.ackify-rtr.middlewares=chain-authelia@file"
       - "traefik.http.routers.ackify-rtr.service=ackify-svc"
       - "traefik.http.services.ackify-svc.loadbalancer.server.port=8080"
+  ackify-migrate:
+    hostname: ackify-migrate
+    container_name: ackify-migrate
+    image: kolapsis/ackify
+    restart: "no"
+    entrypoint: []
+    command: ["/app/migrate", "up"]
+    depends_on:
+      ackify-db:
+        condition: service_healthy
+    environment:
+      - ACKIFY_DB_DSN=postgres://postgres:${ACKIFY_DB_PASSWORD}@ackify-db:5432/ackify?sslmode=disable
+      - ACKIFY_APP_PASSWORD=${ACKIFY_APP_PASSWORD}
+    networks:
+      - proxy
+  ackify-db:
+    hostname: ackify-db
+    container_name: ackify-db
+    image: postgres:16-alpine
+    restart: unless-stopped
+    environment:
+      - POSTGRES_USER=postgres
+      - POSTGRES_PASSWORD=${ACKIFY_DB_PASSWORD}
+      - POSTGRES_DB=ackify
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/ackify/db:/var/lib/postgresql/data:rw
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres -d ackify"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 30s
 networks:
   proxy:
     driver: bridge

@@ -1,0 +1,52 @@
+# Installed by Eight.ly OS. This is chibisafe's own Caddyfile
+# (https://github.com/chibisafe/chibisafe/blob/main/Caddyfile) with the
+# addresses of the Eight.ly templates: chibisafe-server (API) and chibisafe (web).
+# Edit it in place; Eight.ly OS never overwrites it once it exists.
+{
+	servers {
+		trusted_proxies static private_ranges
+		client_ip_headers X-Forwarded-For X-Real-IP
+	}
+}
+
+{$BASE_URL} {
+	route {
+		handle /health {
+			respond "ok" 200
+		}
+
+		# Uploaded files are served straight from disk, sandboxed so they cannot run scripts.
+		@uploadedFile file {
+			root /app/uploads
+			try_files {path} {path}/index.html {path}/index.txt
+		}
+		handle @uploadedFile {
+			header {
+				Content-Security-Policy "sandbox; script-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'"
+				X-Content-Type-Options nosniff
+				Access-Control-Allow-Origin *
+			}
+			file_server {
+				root /app/uploads
+				pass_thru
+			}
+		}
+
+		@api path /api/*
+		reverse_proxy @api http://chibisafe-server:8000 {
+			header_up Host {http.reverse_proxy.upstream.hostport}
+			header_up X-Real-IP {http.request.header.X-Real-IP}
+		}
+
+		@docs path /docs*
+		reverse_proxy @docs http://chibisafe-server:8000 {
+			header_up Host {http.reverse_proxy.upstream.hostport}
+			header_up X-Real-IP {http.request.header.X-Real-IP}
+		}
+
+		reverse_proxy http://chibisafe:8001 {
+			header_up Host {http.reverse_proxy.upstream.hostport}
+			header_up X-Real-IP {http.request.header.X-Real-IP}
+		}
+	}
+}

@@ -6,9 +6,11 @@ services:
     image: ghcr.io/ich777/steamcmd:craftopia
     restart: unless-stopped
     environment:
-      - PGID=${PGID:-1000}
-      - PUID=${PUID:-1000}
       - TZ=${TZ:-UTC}
+      - UID=${PUID:-1000}
+      - GID=${PGID:-1000}
+      - GAME_ID=1670340
+      - GAME_PARAMS=
     ports:
       - 8787:8787/tcp
       - 8787:8787/udp
@@ -18,21 +20,11 @@ services:
       - ${APPFOLDER}/craftopia/serverdata/steamcmd:/serverdata/steamcmd:rw
       - ${APPFOLDER}/craftopia/serverdata/serverfiles:/serverdata/serverfiles:rw
     healthcheck:
-      test: ["CMD-SHELL", "wget --no-verbose --tries=1 --spider http://127.0.0.1:8787/ || exit 1"]
+      test: ["CMD-SHELL", "cat /proc/net/tcp /proc/net/tcp6 2>/dev/null | grep -qE '^ *[0-9]+: [0-9A-F]+:2253 [0-9A-F]+:[0-9A-F]+ 0A ' || cat /proc/net/udp /proc/net/udp6 2>/dev/null | grep -qE '^ *[0-9]+: [0-9A-F]+:2253 [0-9A-F]+:[0-9A-F]+ 07 ' # port 8787 listening"]
       interval: 30s
       timeout: 10s
       retries: 3
-      start_period: 30s
-    labels:
-      - "traefik.enable=true"
-      - "traefik.docker.network=proxy"
-      - "traefik.http.routers.craftopia-rtr.entrypoints=https"
-      - "traefik.http.routers.craftopia-rtr.rule=Host(`craftopia.${DOMAIN}`)"
-      - "traefik.http.routers.craftopia-rtr.tls=true"
-      - "traefik.http.routers.craftopia-rtr.tls.certresolver=cloudflare"
-      - "traefik.http.routers.craftopia-rtr.middlewares=chain-authelia@file"
-      - "traefik.http.routers.craftopia-rtr.service=craftopia-svc"
-      - "traefik.http.services.craftopia-svc.loadbalancer.server.port=8787"
+      start_period: 30m
 networks:
   proxy:
     driver: bridge

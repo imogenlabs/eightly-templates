@@ -3,7 +3,7 @@ services:
   satisfactory-server:
     hostname: satisfactory-server
     container_name: satisfactory-server
-    image: wolveix/satisfactory-server
+    image: robtme/satisfactory-server
     restart: unless-stopped
     environment:
       - PGID=${PGID:-1000}
@@ -11,9 +11,6 @@ services:
       - TZ=${TZ:-UTC}
       - MAXPLAYERS=4
       - STEAMBETA=false
-      - memory=6G
-      - memory-reservation=4G
-      - AUTOPAUSE=true
     ports:
       - 7777:7777/udp
       - 7777:7777/tcp
@@ -21,23 +18,13 @@ services:
     networks:
       - proxy
     volumes:
-      - ${APPFOLDER}/satisfactory-customer:/config:rw
+      - ${APPFOLDER}/satisfactory-server:/config:rw
     healthcheck:
       test: ["CMD-SHELL", "bash /home/steam/healthcheck.sh"]
       interval: 30s
       timeout: 10s
       retries: 3
-      start_period: 30s
-    labels:
-      - "traefik.enable=true"
-      - "traefik.docker.network=proxy"
-      - "traefik.http.routers.satisfactory-server-rtr.entrypoints=https"
-      - "traefik.http.routers.satisfactory-server-rtr.rule=Host(`satisfactory-server.${DOMAIN}`)"
-      - "traefik.http.routers.satisfactory-server-rtr.tls=true"
-      - "traefik.http.routers.satisfactory-server-rtr.tls.certresolver=cloudflare"
-      - "traefik.http.routers.satisfactory-server-rtr.middlewares=chain-authelia@file"
-      - "traefik.http.routers.satisfactory-server-rtr.service=satisfactory-server-svc"
-      - "traefik.http.services.satisfactory-server-svc.loadbalancer.server.port=7777"
+      start_period: 30m
 networks:
   proxy:
     driver: bridge

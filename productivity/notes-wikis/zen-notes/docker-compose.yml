@@ -1,12 +1,23 @@
-version: "3"
 services:
   zen-notes:
     image: ghcr.io/sheshbabu/zen/zen:latest
     container_name: zen-notes
+    hostname: zen-notes
     restart: unless-stopped
     environment:
-      - PUID=${PUID:-1000}
-      - PGID=${PGID:-1000}
-      - TZ=${TZ}
+      - TZ=${TZ:-UTC}
+      # upstream defaults to 8080, which the box itself uses
+      - PORT=8095
+      - DATA_FOLDER=/data
+      - IMAGES_FOLDER=/images
+    ports:
+      - "8095:8095"
     volumes:
-      - ${APPFOLDER}/zen-notes:/config
+      - ${APPFOLDER}/zen-notes/data:/data
+      - ${APPFOLDER}/zen-notes/images:/images
+    networks:
+      - proxy
+networks:
+  proxy:
+    driver: bridge
+    external: true

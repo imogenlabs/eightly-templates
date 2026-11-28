@@ -4,19 +4,18 @@ services:
     image: ghcr.io/rhee876527/chiyogami
     container_name: chiyogami
     restart: unless-stopped
+    hostname: chiyogami
     ports:
-      - 1000:1000
-      - 1:8000
+      - 8000:8000
     environment:
-      - PUID=${PUID:-1000}
-      - PGID=${PGID:-1000}
-      - TZ=${TZ}
+      - TZ=${TZ:-UTC}
+      - SECRET_KEY=${CHIYOGAMI_SECRET_KEY}
     volumes:
-      - ${APPFOLDER}/chiyogami:/config
+      - ${APPFOLDER}/chiyogami:/pastes
     networks:
       - proxy
     healthcheck:
-      test: ["CMD-SHELL", "wget --no-verbose --tries=1 --spider http://127.0.0.1:1000/ || exit 1"]
+      test: ["CMD-SHELL", "wget --no-verbose --tries=1 -O /dev/null http://127.0.0.1:8000/health || exit 1"]
       interval: 30s
       timeout: 10s
       retries: 3
@@ -30,7 +29,7 @@ services:
       - "traefik.http.routers.chiyogami-rtr.tls.certresolver=cloudflare"
       - "traefik.http.routers.chiyogami-rtr.middlewares=chain-authelia@file"
       - "traefik.http.routers.chiyogami-rtr.service=chiyogami-svc"
-      - "traefik.http.services.chiyogami-svc.loadbalancer.server.port=1000"
+      - "traefik.http.services.chiyogami-svc.loadbalancer.server.port=8000"
 networks:
   proxy:
     driver: bridge

@@ -5,23 +5,32 @@ services:
     container_name: misskey
     image: misskey/misskey
     restart: unless-stopped
+    depends_on:
+      misskey-db:
+        condition: service_healthy
+      misskey-redis:
+        condition: service_healthy
     environment:
       - PGID=${PGID:-1000}
       - PUID=${PUID:-1000}
       - TZ=${TZ:-UTC}
+      - MISSKEY_URL=https://misskey.${DOMAIN}
+      - DATABASE_DB=misskey
+      - DATABASE_USER=misskey
+      - DATABASE_PASSWORD=${MISSKEY_DB_PASSWORD}
     ports:
       - 3000:3000/tcp
     networks:
       - proxy
     volumes:
       - ${APPFOLDER}/misskey/misskey/files:/misskey/files:rw
-      - ${APPFOLDER}/misskey/misskey/.config:/misskey/.config:rw
+      - ${APPFOLDER}/misskey/default.yml:/misskey/.config/default.yml:ro
     healthcheck:
       test: ["CMD-SHELL", "curl -fsS -o /dev/null 'http://127.0.0.1:3000/' || exit 1"]
       interval: 30s
       timeout: 10s
       retries: 3
-      start_period: 30s
+      start_period: 90s
     labels:
       - "traefik.enable=true"
       - "traefik.docker.network=proxy"
@@ -32,6 +41,39 @@ services:
       - "traefik.http.routers.misskey-rtr.middlewares=chain-authelia@file"
       - "traefik.http.routers.misskey-rtr.service=misskey-svc"
       - "traefik.http.services.misskey-svc.loadbalancer.server.port=3000"
+  misskey-db:
+    hostname: misskey-db
+    container_name: misskey-db
+    image: postgres:18-alpine
+    restart: unless-stopped
+    environment:
+      - POSTGRES_USER=misskey
+      - POSTGRES_PASSWORD=${MISSKEY_DB_PASSWORD}
+      - POSTGRES_DB=misskey
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/misskey/db:/var/lib/postgresql:rw
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U misskey -d misskey"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 30s
+  misskey-redis:
+    hostname: misskey-redis
+    container_name: misskey-redis
+    image: redis:7-alpine
+    restart: unless-stopped
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/misskey/redis:/data:rw
+    healthcheck:
+      test: ["CMD-SHELL", "redis-cli ping | grep -q PONG"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
 networks:
   proxy:
     driver: bridge

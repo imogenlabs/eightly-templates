@@ -16,6 +16,8 @@ services:
       - HEALTHCHECK_HOSTNAME=google.com
       - UMASK=000
     network_mode: host
+    ports:
+      - 32400:32400/tcp
     volumes:
       - ${APPFOLDER}/plex:/config:rw
-      - /opt/data:/media:rw
+      - ${POOL_ROOT:-/mnt}/data/media:/media:rw

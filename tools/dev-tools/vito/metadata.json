@@ -5,5 +5,21 @@
   "publisher": "vitodeploy",
   "iconSource": "https://cdn.jsdelivr.net/gh/selfhst/icons@main/webp/vito.webp",
   "iconSha256": "36668c0b2c50fdc8905e4353ef2fb5f9ff73b124ed9fee31be6223b30128ee2a",
-  "iconSourceKind": "selfh.st"
+  "iconSourceKind": "selfh.st",
+  "requiredEnv": [
+    "VITO_APP_KEY",
+    "VITO_ADMIN_PASSWORD",
+    "VITO_WS_BROADCAST_SECRET"
+  ],
+  "secretFormats": {
+    "VITO_APP_KEY": "base64-32"
+  },
+  "configFiles": [
+    {
+      "path": "/var/www/html/storage/logs/.gitignore",
+      "seed": "seed/logs.gitignore",
+      "reason": "The empty app folder hides the image's storage/logs directory, and the supervisor program that starts the queue worker cannot open its log file there, so Vito never comes up.",
+      "docs": "https://vitodeploy.com/docs/getting-started/installation"
+    }
+  ]
 }

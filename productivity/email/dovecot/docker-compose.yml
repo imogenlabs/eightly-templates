@@ -1,12 +1,22 @@
-version: "3"
+---
 services:
   dovecot:
-    image: dovecot/dovecot:latest
+    hostname: dovecot
     container_name: dovecot
+    image: dovecot/dovecot:latest
     restart: unless-stopped
     environment:
-      - PUID=${PUID:-1000}
-      - PGID=${PGID:-1000}
-      - TZ=${TZ}
+      - TZ=${TZ:-UTC}
+    ports:
+      - 31143:31143/tcp
+      - 31993:31993/tcp
+      - 31587:31587/tcp
+    networks:
+      - proxy
     volumes:
-      - ${APPFOLDER}/dovecot:/config
+      # the image's mail user is uid/gid 1000
+      - ${APPFOLDER}/dovecot/vmail:/srv/vmail:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

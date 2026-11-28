@@ -9,6 +9,11 @@ services:
       - PGID=${PGID:-1000}
       - PUID=${PUID:-1000}
       - TZ=${TZ:-UTC}
+      - GAME_ID=90
+      - GAME_MOD=90 mod czero
+      - GAME_NAME=czero
+      - GAME_PARAMS=-secure +maxplayers 32 +map as_oilrig
+      - GAME_PORT=27015
     ports:
       - 27015:27015/udp
       - 27015:27015/tcp
@@ -22,7 +27,7 @@ services:
       interval: 30s
       timeout: 10s
       retries: 3
-      start_period: 30s
+      start_period: 30m
 networks:
   proxy:
     driver: bridge

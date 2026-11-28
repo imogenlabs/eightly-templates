@@ -1,12 +1,66 @@
-version: "3"
+---
 services:
   saltcorn:
-    image: saltcorn/saltcorn:latest
+    hostname: saltcorn
     container_name: saltcorn
+    image: saltcorn/saltcorn:latest
+    restart: unless-stopped
+    # --addschema creates the Saltcorn tables in an empty database on first start (saltcorn-cli serve flag)
+    command: ["serve", "--addschema"]
+    depends_on:
+      saltcorn-db:
+        condition: service_healthy
+    environment:
+      - TZ=${TZ:-UTC}
+      - SALTCORN_SESSION_SECRET=${SALTCORN_SESSION_SECRET}
+      - SALTCORN_FILE_STORE=/data/files
+      - PGHOST=saltcorn-db
+      - PGPORT=5432
+      - PGUSER=postgres
+      - PGDATABASE=saltcorn
+      - PGPASSWORD=${SALTCORN_DB_PASSWORD}
+    ports:
+      - 3000:3000/tcp
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/saltcorn/files:/data/files:rw
+    healthcheck:
+      test: ["CMD-SHELL", "wget --no-verbose --tries=1 --spider http://127.0.0.1:3000/ || exit 1"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 60s
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.saltcorn-rtr.entrypoints=https"
+      - "traefik.http.routers.saltcorn-rtr.rule=Host(`saltcorn.${DOMAIN}`)"
+      - "traefik.http.routers.saltcorn-rtr.tls=true"
+      - "traefik.http.routers.saltcorn-rtr.tls.certresolver=cloudflare"
+      - "traefik.http.routers.saltcorn-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.saltcorn-rtr.service=saltcorn-svc"
+      - "traefik.http.services.saltcorn-svc.loadbalancer.server.port=3000"
+  saltcorn-db:
+    hostname: saltcorn-db
+    container_name: saltcorn-db
+    image: postgres:17-alpine
     restart: unless-stopped
     environment:
-      - PUID=${PUID:-1000}
-      - PGID=${PGID:-1000}
-      - TZ=${TZ}
+      - POSTGRES_USER=postgres
+      - POSTGRES_PASSWORD=${SALTCORN_DB_PASSWORD}
+      - POSTGRES_DB=saltcorn
+    networks:
+      - proxy
     volumes:
-      - ${APPFOLDER}/saltcorn:/config
+      - ${APPFOLDER}/saltcorn/db:/var/lib/postgresql/data:rw
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres -d saltcorn"]
+      interval: 10s
+      timeout: 10s
+      retries: 5
+      start_period: 30s
+networks:
+  proxy:
+    driver: bridge
+    external: true

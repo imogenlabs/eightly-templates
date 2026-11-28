@@ -1,12 +1,19 @@
-version: "3"
 services:
   medama:
     image: ghcr.io/medama-io/medama:latest
     container_name: medama
+    hostname: medama
     restart: unless-stopped
     environment:
-      - PUID=${PUID:-1000}
-      - PGID=${PGID:-1000}
-      - TZ=${TZ}
+      - TZ=${TZ:-UTC}
+    ports:
+      # 8080 is taken by the box itself; the container listens on 8080
+      - 8093:8080/tcp
     volumes:
-      - ${APPFOLDER}/medama:/config
+      - ${APPFOLDER}/medama:/app/data
+    networks:
+      - proxy
+networks:
+  proxy:
+    driver: bridge
+    external: true

@@ -10,12 +10,18 @@ services:
       - PUID=${PUID:-1000}
       - TZ=${TZ:-UTC}
       - SYNCV3_BINDADDR=0.0.0.0:8009
+      - SYNCV3_SERVER=${MATRIX_SYNAPSE_SLIDINGSYNC_SERVER_URL}
+      - SYNCV3_SECRET=${MATRIX_SYNAPSE_SLIDINGSYNC_SECRET_KEY}
+      - SYNCV3_DB=host=matrix-synapse-slidingsync-db user=syncv3 dbname=syncv3 sslmode=disable password=${MATRIX_SYNAPSE_SLIDINGSYNC_DB_PASSWORD}
+    depends_on:
+      matrix-synapse-slidingsync-db:
+        condition: service_healthy
     ports:
       - 8009:8009/tcp
     networks:
       - proxy
     healthcheck:
-      test: ["CMD", "curl", "-fSs", "http://127.0.0.1:8009/health"]
+      test: ["CMD", "curl", "-fSs", "http://127.0.0.1:8009/client/server.json"]
       interval: 30s
       timeout: 10s
       retries: 3
@@ -30,6 +36,25 @@ services:
       - "traefik.http.routers.matrix-synapse-slidingsync-rtr.middlewares=chain-authelia@file"
       - "traefik.http.routers.matrix-synapse-slidingsync-rtr.service=matrix-synapse-slidingsync-svc"
       - "traefik.http.services.matrix-synapse-slidingsync-svc.loadbalancer.server.port=8009"
+  matrix-synapse-slidingsync-db:
+    hostname: matrix-synapse-slidingsync-db
+    container_name: matrix-synapse-slidingsync-db
+    image: postgres:17-alpine
+    restart: unless-stopped
+    environment:
+      - POSTGRES_USER=syncv3
+      - POSTGRES_PASSWORD=${MATRIX_SYNAPSE_SLIDINGSYNC_DB_PASSWORD}
+      - POSTGRES_DB=syncv3
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/matrix-synapse-slidingsync/db:/var/lib/postgresql/data:rw
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U syncv3 -d syncv3"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 30s
 networks:
   proxy:
     driver: bridge

@@ -5,5 +5,13 @@
   "publisher": "docker-official",
   "iconSource": "https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons@main/webp/krakend.webp",
   "iconSha256": "f67feb1a22693ec439698d333ddd75dfbe8fcff7421626d2e0ef98697aabc825",
-  "iconSourceKind": "dashboard-icons"
+  "iconSourceKind": "dashboard-icons",
+  "configFiles": [
+    {
+      "path": "/etc/krakend/krakend.json",
+      "seed": "seed/krakend.json",
+      "reason": "KrakenD reads its whole gateway from this file; the image's own copy is empty and listens on 8080, which the box already uses, so it needs a config that sets the port.",
+      "docs": "https://www.krakend.io/docs/configuration/"
+    }
+  ]
 }

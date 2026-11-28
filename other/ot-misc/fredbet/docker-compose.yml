@@ -5,17 +5,39 @@ services:
     container_name: fredbet
     image: fred4jupiter/fredbet:latest
     restart: unless-stopped
+    depends_on:
+      fredbet-db:
+        condition: service_healthy
     environment:
-      - PGID=${PGID:-1000}
-      - PUID=${PUID:-1000}
       - TZ=${TZ:-UTC}
-      - SPRING_PROFILES_ACTIVE=postgres
-      - SPRING_DATASOURCE_URL=jdbc:postgresql://postgres:5432/fredbetdb
+      - SPRING_DATASOURCE_URL=jdbc:postgresql://fredbet-db:5432/fredbetdb
       - SPRING_DATASOURCE_DRIVER_CLASS_NAME=org.postgresql.Driver
-      - SPRING_DATASOURCE_USERNAME=sa
-      # Was the literal `password`: one credential shared by every install of
-      # this template, and the first guess on any wordlist (EOS-1137).
-      - SPRING_DATASOURCE_PASSWORD=${FREDBET_SPRING_DATASOURCE_PASSWORD}
-    network_mode: host
+      - SPRING_DATASOURCE_USERNAME=fred
+      - SPRING_DATASOURCE_PASSWORD=${FREDBET_DB_PASSWORD}
+    ports:
+      - 8080:8080
+    networks:
+      - proxy
+  fredbet-db:
+    hostname: fredbet-db
+    container_name: fredbet-db
+    image: postgres:18-alpine
+    restart: unless-stopped
+    environment:
+      - POSTGRES_USER=fred
+      - POSTGRES_PASSWORD=${FREDBET_DB_PASSWORD}
+      - POSTGRES_DB=fredbetdb
+    networks:
+      - proxy
     volumes:
-      - ${APPFOLDER}/fredbet/logs:/logs:rw
+      - ${APPFOLDER}/fredbet/db:/var/lib/postgresql
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U fred -d fredbetdb"]
+      interval: 10s
+      timeout: 10s
+      retries: 5
+      start_period: 30s
+networks:
+  proxy:
+    driver: bridge
+    external: true

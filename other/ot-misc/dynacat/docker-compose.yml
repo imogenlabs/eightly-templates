@@ -1,12 +1,38 @@
-version: "3"
+---
 services:
   dynacat:
-    image: ghcr.io/panonim/dynacat:latest
+    hostname: dynacat
     container_name: dynacat
+    image: ghcr.io/panonim/dynacat:latest
     restart: unless-stopped
     environment:
       - PUID=${PUID:-1000}
       - PGID=${PGID:-1000}
-      - TZ=${TZ}
+      - TZ=${TZ:-UTC}
+    ports:
+      - 8085:8080/tcp
+    networks:
+      - proxy
     volumes:
-      - ${APPFOLDER}/dynacat:/config
+      - ${APPFOLDER}/dynacat/config:/app/config:rw
+      - ${APPFOLDER}/dynacat/assets:/app/assets:rw
+    healthcheck:
+      test: ["CMD-SHELL", "wget --no-verbose --tries=1 --spider http://127.0.0.1:8080/ || exit 1"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 30s
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.dynacat-rtr.entrypoints=https"
+      - "traefik.http.routers.dynacat-rtr.rule=Host(`dynacat.${DOMAIN}`)"
+      - "traefik.http.routers.dynacat-rtr.tls=true"
+      - "traefik.http.routers.dynacat-rtr.tls.certresolver=cloudflare"
+      - "traefik.http.routers.dynacat-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.dynacat-rtr.service=dynacat-svc"
+      - "traefik.http.services.dynacat-svc.loadbalancer.server.port=8080"
+networks:
+  proxy:
+    driver: bridge
+    external: true

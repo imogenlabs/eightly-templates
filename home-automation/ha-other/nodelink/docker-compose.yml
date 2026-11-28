@@ -9,8 +9,16 @@ services:
       - PGID=${PGID:-1000}
       - PUID=${PUID:-1000}
       - TZ=${TZ:-UTC}
+    # The image's start script ends in an interactive bash; without a terminal it exits and takes NodeLink with it.
+    stdin_open: true
+    tty: true
+    ports:
+      - 8090:8090/tcp
     networks:
       - proxy
+    volumes:
+      # NodeLink.exe is downloaded here on first start; its settings live beside it.
+      - ${APPFOLDER}/nodelink:/NodeLink:rw
 networks:
   proxy:
     driver: bridge

@@ -5,5 +5,15 @@
   "publisher": "docker-official",
   "iconSource": "https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons@main/webp/haproxy.webp",
   "iconSha256": "3680817c68c202ab89aa41ddf826c23af0f6ea6604ab742cfbf73a0fb59758a6",
-  "iconSourceKind": "dashboard-icons"
+  "iconSourceKind": "dashboard-icons",
+  "description": "HAProxy, the fast and reliable load balancer and reverse proxy. Starts with a status page on port 8404 (/stats); edit haproxy.cfg in the app folder to add your own frontends and backends.",
+  "projectUrl": "https://www.haproxy.org/",
+  "configFiles": [
+    {
+      "path": "/usr/local/etc/haproxy/haproxy.cfg",
+      "seed": "seed/haproxy.cfg",
+      "reason": "HAProxy exits at start when it cannot open its configuration file; this minimal one serves a status page and a health check.",
+      "docs": "https://www.haproxy.com/documentation/haproxy-configuration-tutorials/"
+    }
+  ]
 }

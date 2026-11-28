@@ -5,16 +5,46 @@ services:
     container_name: nitter
     image: zedeus/nitter:latest
     restart: unless-stopped
+    depends_on:
+      nitter-redis:
+        condition: service_healthy
     environment:
       - PGID=${PGID:-1000}
       - PUID=${PUID:-1000}
       - TZ=${TZ:-UTC}
+      - NITTER_HOSTNAME=nitter.${DOMAIN}
+      - NITTER_HMAC_KEY=${NITTER_HMAC_KEY}
+      - NITTER_REDIS_PASSWORD=${NITTER_REDIS_PASSWORD}
+    # Nitter reads only a config file, so the container writes one from the settings above on every start.
+    # Twitter sessions (sessions.jsonl, see the Nitter wiki) go in ${APPFOLDER}/nitter/sessions; until one is
+    # there Nitter runs with none and answers pages with an error.
+    command:
+      - sh
+      - -c
+      - |
+        S=/tmp/sessions.jsonl
+        if [ -s /sessions/sessions.jsonl ]; then S=/sessions/sessions.jsonl; else : > $$S; fi
+        cat > /tmp/nitter.conf <<EOF
+        [Server]
+        hostname = "$$NITTER_HOSTNAME"
+        address = "0.0.0.0"
+        port = 8080
+        https = false
+        staticDir = "./public"
+        [Cache]
+        redisHost = "nitter-redis"
+        redisPort = 6379
+        redisPassword = "$$NITTER_REDIS_PASSWORD"
+        [Config]
+        hmacKey = "$$NITTER_HMAC_KEY"
+        EOF
+        NITTER_CONF_FILE=/tmp/nitter.conf NITTER_SESSIONS_FILE=$$S exec ./nitter
     ports:
       - 8080:8080/tcp
     networks:
       - proxy
     volumes:
-      - ${APPFOLDER}/nitter/src/nitter.conf:/src/nitter.conf:ro
+      - ${APPFOLDER}/nitter/sessions:/sessions:ro
     healthcheck:
       test: ["CMD-SHELL", "wget --no-verbose --tries=1 --spider http://127.0.0.1:8080/ || exit 1"]
       interval: 30s
@@ -31,6 +61,23 @@ services:
       - "traefik.http.routers.nitter-rtr.middlewares=chain-authelia@file"
       - "traefik.http.routers.nitter-rtr.service=nitter-svc"
       - "traefik.http.services.nitter-svc.loadbalancer.server.port=8080"
+  nitter-redis:
+    hostname: nitter-redis
+    container_name: nitter-redis
+    image: redis:7-alpine
+    restart: unless-stopped
+    command: ["redis-server", "--requirepass", "${NITTER_REDIS_PASSWORD}", "--save", "60", "1"]
+    environment:
+      - REDISCLI_AUTH=${NITTER_REDIS_PASSWORD}
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/nitter/redis:/data:rw
+    healthcheck:
+      test: ["CMD-SHELL", "redis-cli ping | grep -q PONG"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
 networks:
   proxy:
     driver: bridge

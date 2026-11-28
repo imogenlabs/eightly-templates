@@ -14,9 +14,10 @@ services:
     networks:
       - proxy
     volumes:
-      - ${APPFOLDER}/mattermost-push-proxy/proxy/:/mattermost-push-proxy:rw
-      - ${APPFOLDER}/mattermost-push-proxy/config/:/config:rw
-      - ${APPFOLDER}/mattermost-push-proxy/certs:/certs:rw
+      # Only the config file and certs are mounted: the program itself lives in /mattermost-push-proxy/bin,
+      # so mounting a folder over /mattermost-push-proxy hides it and the container cannot start.
+      - ${APPFOLDER}/mattermost-push-proxy/config/mattermost-push-proxy.json:/mattermost-push-proxy/config/mattermost-push-proxy.json:ro
+      - ${APPFOLDER}/mattermost-push-proxy/certs:/mattermost-push-proxy/certs:rw
     healthcheck:
       test: ["CMD-SHELL", "for f in /proc/net/tcp /proc/net/tcp6; do [ -r $$f ] || continue; while read -r n a b s r; do case \"$$a/$$s\" in *:1F82/0A) exit 0;; esac; done < $$f; done; exit 1 # port 8066 listening"]
       interval: 30s

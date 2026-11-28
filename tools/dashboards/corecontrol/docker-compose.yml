@@ -1,12 +1,63 @@
-version: "3"
+---
 services:
   corecontrol:
     image: haedlessdev/corecontrol:latest
     container_name: corecontrol
+    hostname: corecontrol
+    restart: unless-stopped
+    # creates the tables (prisma migrate deploy) before it listens
+    depends_on:
+      corecontrol-db:
+        condition: service_healthy
+    environment:
+      - TZ=${TZ:-UTC}
+      - JWT_SECRET=${CORECONTROL_JWT_SECRET}
+      - DATABASE_URL=postgresql://postgres:${CORECONTROL_DB_PASSWORD}@corecontrol-db:5432/postgres
+    ports:
+      - 3000:3000/tcp
+    networks:
+      - proxy
+    healthcheck:
+      test: ["CMD-SHELL", "wget --no-verbose --tries=1 --spider http://127.0.0.1:3000/ || exit 1"]
+      interval: 10s
+      timeout: 5s
+      retries: 30
+      start_period: 60s
+  corecontrol-agent:
+    image: haedlessdev/corecontrol-agent:latest
+    container_name: corecontrol-agent
+    hostname: corecontrol-agent
+    restart: unless-stopped
+    # reads tables the web container creates on start, so it waits for it
+    depends_on:
+      corecontrol-db:
+        condition: service_healthy
+      corecontrol:
+        condition: service_healthy
+    environment:
+      - TZ=${TZ:-UTC}
+      - DATABASE_URL=postgresql://postgres:${CORECONTROL_DB_PASSWORD}@corecontrol-db:5432/postgres
+    networks:
+      - proxy
+  corecontrol-db:
+    image: postgres:17
+    container_name: corecontrol-db
+    hostname: corecontrol-db
     restart: unless-stopped
     environment:
-      - PUID=${PUID:-1000}
-      - PGID=${PGID:-1000}
-      - TZ=${TZ}
+      - POSTGRES_USER=postgres
+      - POSTGRES_PASSWORD=${CORECONTROL_DB_PASSWORD}
+      - POSTGRES_DB=postgres
+    networks:
+      - proxy
     volumes:
-      - ${APPFOLDER}/corecontrol:/config
+      - ${APPFOLDER}/corecontrol/db:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres -d postgres"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+networks:
+  proxy:
+    driver: bridge
+    external: true

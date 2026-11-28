@@ -1,7 +1,7 @@
 {
   "name": "documenso",
   "displayName": "Documenso",
-  "description": "Documenso \u2014 open-source e-signature platform (self-hosted DocuSign alternative). Exposes a web UI on the configured port (default 3000). Requires PostgreSQL and SMTP settings. If you use a reverse proxy, set NEXT_PUBLIC_WEBAPP_URL and NEXTAUTH_URL to your public HTTPS URL (no trailing slash).",
+  "description": "Documenso — open-source e-signature platform (self-hosted DocuSign alternative). Exposes a web UI on port 3000 and brings its own PostgreSQL. Needs an SMTP server you run or rent for the emails it sends. Signing documents also needs a signing certificate (cert.p12) added later; the app starts without one.",
   "projectUrl": "https://github.com/documenso/documenso",
   "supportUrl": "https://github.com/documenso/documenso/issues",
   "iconUrl": "https://raw.githubusercontent.com/Eurotimmy/unraid-templates/main/documenso/documenso.png",
@@ -10,8 +10,11 @@
   "iconSource": "https://raw.githubusercontent.com/Eurotimmy/unraid-templates/main/documenso/documenso.png",
   "iconSha256": "37d323b382cacae6c38f012e6e106c5ce00944b2f65ad54d0c7f2efc5000138d",
   "requiredEnv": [
-    "NEXT_PRIVATE_SMTP_FROM_ADDRESS",
-    "NEXT_PRIVATE_SMTP_HOST",
-    "NEXT_PUBLIC_WEBAPP_URL"
+    "DOCUMENSO_DB_PASSWORD",
+    "DOCUMENSO_NEXTAUTH_SECRET",
+    "DOCUMENSO_ENCRYPTION_KEY",
+    "DOCUMENSO_ENCRYPTION_SECONDARY_KEY",
+    "DOCUMENSO_SMTP_HOST",
+    "DOCUMENSO_SMTP_FROM_ADDRESS"
   ]
 }

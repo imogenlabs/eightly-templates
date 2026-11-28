@@ -5,40 +5,64 @@ services:
     container_name: maybe-worker
     image: ghcr.io/maybe-finance/maybe:latest
     restart: unless-stopped
+    command: ["bundle", "exec", "sidekiq"]
+    depends_on:
+      maybe-worker-db:
+        condition: service_healthy
+      maybe-worker-redis:
+        condition: service_healthy
     environment:
-      - PGID=${PGID:-1000}
-      - PUID=${PUID:-1000}
       - TZ=${TZ:-UTC}
-      - DB_PORT=5432
-      - POSTGRES_USER=maybe_user
-      - POSTGRES_DB=maybe_production
-      - REDIS_URL=127.0.0.1:6379/1
-      - SELF_HOSTING_ENABLED=true
+      - SELF_HOSTED=true
       - RAILS_FORCE_SSL=false
       - RAILS_ASSUME_SSL=false
-      - GOOD_JOB_EXECUTION_MODE=async
-    ports:
-      - 3000:3000/tcp
+      - SECRET_KEY_BASE=${MAYBE_WORKER_SECRET_KEY}
+      - DB_HOST=maybe-worker-db
+      - DB_PORT=5432
+      - POSTGRES_USER=maybe
+      - POSTGRES_PASSWORD=${MAYBE_WORKER_DB_PASSWORD}
+      - POSTGRES_DB=maybe_production
+      - REDIS_URL=redis://:${MAYBE_WORKER_REDIS_PASSWORD}@maybe-worker-redis:6379/1
     networks:
       - proxy
     volumes:
-      - ${APPFOLDER}/maybe/app-storage:/rails/storage:rw
+      - ${APPFOLDER}/maybe-worker/app-storage:/rails/storage:rw
+  maybe-worker-db:
+    hostname: maybe-worker-db
+    container_name: maybe-worker-db
+    image: postgres:16-alpine
+    restart: unless-stopped
+    environment:
+      - POSTGRES_USER=maybe
+      - POSTGRES_PASSWORD=${MAYBE_WORKER_DB_PASSWORD}
+      - POSTGRES_DB=maybe_production
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/maybe-worker/db:/var/lib/postgresql/data:rw
     healthcheck:
-      test: ["CMD-SHELL", "curl -fsS -o /dev/null 'http://127.0.0.1:3000/' || exit 1"]
-      interval: 30s
-      timeout: 10s
-      retries: 3
+      test: ["CMD-SHELL", "pg_isready -U maybe -d maybe_production"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
       start_period: 30s
-    labels:
-      - "traefik.enable=true"
-      - "traefik.docker.network=proxy"
-      - "traefik.http.routers.maybe-worker-rtr.entrypoints=https"
-      - "traefik.http.routers.maybe-worker-rtr.rule=Host(`maybe-worker.${DOMAIN}`)"
-      - "traefik.http.routers.maybe-worker-rtr.tls=true"
-      - "traefik.http.routers.maybe-worker-rtr.tls.certresolver=cloudflare"
-      - "traefik.http.routers.maybe-worker-rtr.middlewares=chain-authelia@file"
-      - "traefik.http.routers.maybe-worker-rtr.service=maybe-worker-svc"
-      - "traefik.http.services.maybe-worker-svc.loadbalancer.server.port=3000"
+  maybe-worker-redis:
+    hostname: maybe-worker-redis
+    container_name: maybe-worker-redis
+    image: redis:7-alpine
+    restart: unless-stopped
+    command: ["redis-server", "--requirepass", "${MAYBE_WORKER_REDIS_PASSWORD}"]
+    environment:
+      - REDIS_PASSWORD=${MAYBE_WORKER_REDIS_PASSWORD}
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/maybe-worker/redis:/data:rw
+    healthcheck:
+      test: ["CMD-SHELL", "redis-cli -a $$REDIS_PASSWORD ping | grep -q PONG"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
 networks:
   proxy:
     driver: bridge

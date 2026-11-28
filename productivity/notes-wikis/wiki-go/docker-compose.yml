@@ -3,10 +3,24 @@ services:
   wiki-go:
     image: leomoonstudios/wiki-go:latest
     container_name: wiki-go
+    hostname: wiki-go
     restart: unless-stopped
     environment:
-      - PUID=${PUID:-1000}
-      - PGID=${PGID:-1000}
-      - TZ=${TZ}
+      - TZ=${TZ:-UTC}
+    ports:
+      - 8087:8080
     volumes:
-      - ${APPFOLDER}/wiki-go:/config
+      - ${APPFOLDER}/wiki-go/data:/wiki/data:rw
+      - ${APPFOLDER}/wiki-go/data/config.yaml:/wiki/data/config.yaml:rw
+    networks:
+      - proxy
+    healthcheck:
+      test: ["CMD-SHELL", "curl -fsS http://127.0.0.1:8080/ || exit 1"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 30s
+networks:
+  proxy:
+    driver: bridge
+    external: true

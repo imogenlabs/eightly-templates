@@ -5,11 +5,14 @@ services:
     container_name: grimmory
     image: ghcr.io/grimmory-tools/grimmory:latest
     restart: unless-stopped
+    depends_on:
+      grimmory-db:
+        condition: service_healthy
     environment:
       - PGID=${PGID:-1000}
       - PUID=${PUID:-1000}
       - TZ=${TZ:-UTC}
-      - DATABASE_URL=jdbc:mariadb://localhost:3306/grimmory
+      - DATABASE_URL=jdbc:mariadb://grimmory-db:3306/grimmory
       - DATABASE_USERNAME=grimmory
       # Was the literal `password`: one credential shared by every install of
       # this template, and the first guess on any wordlist (EOS-1137).
@@ -21,7 +24,7 @@ services:
     networks:
       - proxy
     volumes:
-      - ${APPFOLDER}/grimmory:/app/data:rw
+      - ${APPFOLDER}/grimmory/data:/app/data:rw
       - ${POOL_ROOT:-/mnt}/data/grimmory/bookdrop:/bookdrop:rw
       - ${POOL_ROOT:-/mnt}/data/grimmory/books:/books:rw
     healthcheck:
@@ -40,6 +43,27 @@ services:
       - "traefik.http.routers.grimmory-rtr.middlewares=chain-authelia@file"
       - "traefik.http.routers.grimmory-rtr.service=grimmory-svc"
       - "traefik.http.services.grimmory-svc.loadbalancer.server.port=6060"
+  grimmory-db:
+    hostname: grimmory-db
+    container_name: grimmory-db
+    image: mariadb:11
+    restart: unless-stopped
+    environment:
+      - TZ=${TZ:-UTC}
+      - MARIADB_ROOT_PASSWORD=${GRIMMORY_DB_ROOT_PASSWORD}
+      - MARIADB_DATABASE=grimmory
+      - MARIADB_USER=grimmory
+      - MARIADB_PASSWORD=${GRIMMORY_DATABASE_PASSWORD}
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/grimmory/db:/var/lib/mysql:rw
+    healthcheck:
+      test: ["CMD", "healthcheck.sh", "--connect", "--innodb_initialized"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+      start_period: 30s
 networks:
   proxy:
     driver: bridge

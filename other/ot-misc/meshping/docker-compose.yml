@@ -3,10 +3,17 @@ services:
   meshping:
     image: svedrin/meshping:latest
     container_name: meshping
+    hostname: meshping
     restart: unless-stopped
     environment:
-      - PUID=${PUID:-1000}
-      - PGID=${PGID:-1000}
-      - TZ=${TZ}
+      - TZ=${TZ:-UTC}
+    networks:
+      - proxy
+    ports:
+      - 9922:9922/tcp
     volumes:
-      - ${APPFOLDER}/meshping:/config
+      - ${APPFOLDER}/meshping:/opt/meshping/db
+networks:
+  proxy:
+    driver: bridge
+    external: true

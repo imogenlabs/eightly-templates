@@ -1,17 +1,19 @@
-version: "3"
+---
 services:
   surmai:
     image: ghcr.io/rohitkumbhar/surmai:main
+    hostname: surmai
     container_name: surmai
     restart: unless-stopped
     ports:
       - 9090:8080
     environment:
-      - PUID=${PUID:-1000}
-      - PGID=${PGID:-1000}
-      - TZ=${TZ}
+      - TZ=${TZ:-UTC}
+      - PB_DATA_DIRECTORY=/pb_data
+      - SURMAI_ADMIN_EMAIL=${SURMAI_ADMIN_EMAIL}
+      - SURMAI_ADMIN_PASSWORD=${SURMAI_ADMIN_PASSWORD}
     volumes:
-      - ${APPFOLDER}/surmai:/config
+      - ${APPFOLDER}/surmai:/pb_data:rw
     networks:
       - proxy
     healthcheck:

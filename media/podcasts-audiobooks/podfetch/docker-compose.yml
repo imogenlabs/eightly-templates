@@ -9,8 +9,15 @@ services:
       - PGID=${PGID:-1000}
       - PUID=${PUID:-1000}
       - TZ=${TZ:-UTC}
+      - DATABASE_URL=sqlite:///app/db/podcast.db
+      - POLLING_INTERVAL=300
+      - PORT=8000
       - GPODDER_INTEGRATION_ENABLED=true
       - REVERSE_PROXY=false
+      # GPodder sync refuses to start without a login (upstream docs/src/AUTH.md).
+      - BASIC_AUTH=true
+      - USERNAME=admin
+      - PASSWORD=${PODFETCH_ADMIN_PASSWORD}
       - OIDC_SCOPE=openid profile email
     ports:
       - 8000:8000/tcp

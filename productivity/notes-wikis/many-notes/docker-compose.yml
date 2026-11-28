@@ -1,12 +1,26 @@
-version: "3"
 services:
   many-notes:
     image: brufdev/many-notes:latest
     container_name: many-notes
+    hostname: many-notes
     restart: unless-stopped
+    # runs as root so the bound appdata folders are writable (upstream's bind-mount guide
+    # builds a custom image with the host user id, which a template cannot do)
+    user: "0:0"
     environment:
-      - PUID=${PUID:-1000}
-      - PGID=${PGID:-1000}
-      - TZ=${TZ}
+      - TZ=${TZ:-UTC}
+      - APP_URL=${MANY_NOTES_APP_URL:-http://localhost:8092}
+    ports:
+      # 8080 is taken by the box itself; the container listens on 8080
+      - 8092:8080/tcp
     volumes:
-      - ${APPFOLDER}/many-notes:/config
+      - ${APPFOLDER}/many-notes/database:/var/www/html/database/sqlite
+      - ${APPFOLDER}/many-notes/logs:/var/www/html/storage/logs
+      - ${APPFOLDER}/many-notes/private:/var/www/html/storage/app/private
+      - ${APPFOLDER}/many-notes/typesense:/var/www/html/typesense
+    networks:
+      - proxy
+networks:
+  proxy:
+    driver: bridge
+    external: true

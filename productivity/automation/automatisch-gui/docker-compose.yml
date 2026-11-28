@@ -5,16 +5,27 @@ services:
     container_name: automatisch-gui
     image: automatischio/automatisch:latest
     restart: unless-stopped
+    depends_on:
+      automatisch-gui-db:
+        condition: service_healthy
+      automatisch-gui-redis:
+        condition: service_healthy
     environment:
       - PGID=${PGID:-1000}
       - PUID=${PUID:-1000}
       - TZ=${TZ:-UTC}
       - WEB_APP_URL=http://localhost:3000
-      - REDIS_HOST=localhost
+      - REDIS_HOST=automatisch-gui-redis
       - REDIS_PORT=6379
-      - POSTGRES_HOST=localhost
+      - REDIS_PASSWORD=${AUTOMATISCH_REDIS_PASSWORD}
+      - POSTGRES_HOST=automatisch-gui-db
       - POSTGRES_PORT=5432
       - POSTGRES_DATABASE=automatisch
+      - POSTGRES_USERNAME=automatisch_user
+      - POSTGRES_PASSWORD=${AUTOMATISCH_DB_PASSWORD}
+      - ENCRYPTION_KEY=${AUTOMATISCH_ENCRYPTION_KEY}
+      - WEBHOOK_SECRET_KEY=${AUTOMATISCH_WEBHOOK_SECRET_KEY}
+      - APP_SECRET_KEY=${AUTOMATISCH_APP_SECRET_KEY}
       - HOST=localhost
       - PORT=3000
       - PROTOCOL=http
@@ -41,6 +52,71 @@ services:
       - "traefik.http.routers.automatisch-gui-rtr.middlewares=chain-authelia@file"
       - "traefik.http.routers.automatisch-gui-rtr.service=automatisch-gui-svc"
       - "traefik.http.services.automatisch-gui-svc.loadbalancer.server.port=3000"
+  automatisch-gui-worker:
+    hostname: automatisch-gui-worker
+    container_name: automatisch-gui-worker
+    image: automatischio/automatisch:latest
+    restart: unless-stopped
+    depends_on:
+      automatisch-gui:
+        condition: service_healthy
+    environment:
+      - PGID=${PGID:-1000}
+      - PUID=${PUID:-1000}
+      - TZ=${TZ:-UTC}
+      - APP_ENV=production
+      - WORKER=true
+      - REDIS_HOST=automatisch-gui-redis
+      - REDIS_PORT=6379
+      - REDIS_PASSWORD=${AUTOMATISCH_REDIS_PASSWORD}
+      - POSTGRES_HOST=automatisch-gui-db
+      - POSTGRES_PORT=5432
+      - POSTGRES_DATABASE=automatisch
+      - POSTGRES_USERNAME=automatisch_user
+      - POSTGRES_PASSWORD=${AUTOMATISCH_DB_PASSWORD}
+      - ENCRYPTION_KEY=${AUTOMATISCH_ENCRYPTION_KEY}
+      - WEBHOOK_SECRET_KEY=${AUTOMATISCH_WEBHOOK_SECRET_KEY}
+      - APP_SECRET_KEY=${AUTOMATISCH_APP_SECRET_KEY}
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/automatisch/storage:/automatisch/storage:rw
+  automatisch-gui-db:
+    hostname: automatisch-gui-db
+    container_name: automatisch-gui-db
+    image: postgres:14-alpine
+    restart: unless-stopped
+    environment:
+      - POSTGRES_DB=automatisch
+      - POSTGRES_USER=automatisch_user
+      - POSTGRES_PASSWORD=${AUTOMATISCH_DB_PASSWORD}
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/automatisch/db:/var/lib/postgresql/data:rw
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U automatisch_user -d automatisch"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 30s
+  automatisch-gui-redis:
+    hostname: automatisch-gui-redis
+    container_name: automatisch-gui-redis
+    image: redis:7-alpine
+    restart: unless-stopped
+    command: ["redis-server", "--requirepass", "${AUTOMATISCH_REDIS_PASSWORD}"]
+    environment:
+      - REDIS_PASSWORD=${AUTOMATISCH_REDIS_PASSWORD}
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/automatisch/redis:/data:rw
+    healthcheck:
+      test: ["CMD-SHELL", "redis-cli -a $$REDIS_PASSWORD ping | grep -q PONG"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
 networks:
   proxy:
     driver: bridge

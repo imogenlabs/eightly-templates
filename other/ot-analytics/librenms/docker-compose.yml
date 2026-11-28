@@ -5,6 +5,13 @@ services:
     container_name: librenms
     image: librenms/librenms:latest
     restart: unless-stopped
+    cap_add:
+      - NET_ADMIN
+    depends_on:
+      librenms-db:
+        condition: service_healthy
+      librenms-redis:
+        condition: service_healthy
     environment:
       - PGID=${PGID:-1000}
       - PUID=${PUID:-1000}
@@ -16,8 +23,15 @@ services:
       - REAL_IP_FROM=0.0.0.0/32
       - REAL_IP_HEADER=X-Forwarded-For
       - LOG_IP_VAR=remote_addr
+      - DB_HOST=librenms-db
       - DB_PORT=3306
-      - DB_NAME=test
+      - DB_NAME=librenms
+      - DB_USER=librenms
+      - DB_PASSWORD=${LIBRENMS_DB_PASSWORD}
+      - CACHE_DRIVER=redis
+      - SESSION_DRIVER=redis
+      - REDIS_HOST=librenms-redis
+      - REDIS_PASSWORD=${LIBRENMS_REDIS_PASSWORD}
       - DB_TIMEOUT=60
       - LIBRENMS_BASE_URL=/
       - LIBRENMS_SNMP_COMMUNITY=public
@@ -27,7 +41,7 @@ services:
     networks:
       - proxy
     volumes:
-      - ${APPFOLDER}/librenms/:/data:rw
+      - ${APPFOLDER}/librenms/data:/data:rw
     healthcheck:
       test: ["CMD-SHELL", "wget --no-verbose --tries=1 --spider http://127.0.0.1:8000/ || exit 1"]
       interval: 30s
@@ -44,6 +58,50 @@ services:
       - "traefik.http.routers.librenms-rtr.middlewares=chain-authelia@file"
       - "traefik.http.routers.librenms-rtr.service=librenms-svc"
       - "traefik.http.services.librenms-svc.loadbalancer.server.port=8000"
+  librenms-db:
+    hostname: librenms-db
+    container_name: librenms-db
+    image: mariadb:11
+    restart: unless-stopped
+    command:
+      - mariadbd
+      - --innodb-file-per-table=1
+      - --lower-case-table-names=0
+      - --character-set-server=utf8mb4
+      - --collation-server=utf8mb4_unicode_ci
+    environment:
+      - TZ=${TZ:-UTC}
+      - MYSQL_ROOT_PASSWORD=${LIBRENMS_DB_PASSWORD}
+      - MYSQL_DATABASE=librenms
+      - MYSQL_USER=librenms
+      - MYSQL_PASSWORD=${LIBRENMS_DB_PASSWORD}
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/librenms/db:/var/lib/mysql:rw
+    healthcheck:
+      test: ["CMD-SHELL", "mariadb-admin ping -h 127.0.0.1 -u root -p$$MYSQL_ROOT_PASSWORD"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+      start_period: 30s
+  librenms-redis:
+    hostname: librenms-redis
+    container_name: librenms-redis
+    image: redis:7-alpine
+    restart: unless-stopped
+    command: ["redis-server", "--requirepass", "${LIBRENMS_REDIS_PASSWORD}"]
+    environment:
+      - REDIS_PASSWORD=${LIBRENMS_REDIS_PASSWORD}
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/librenms/redis:/data:rw
+    healthcheck:
+      test: ["CMD-SHELL", "redis-cli -a $$REDIS_PASSWORD ping | grep -q PONG"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
 networks:
   proxy:
     driver: bridge

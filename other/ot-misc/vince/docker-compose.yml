@@ -3,10 +3,34 @@ services:
   vince:
     image: ghcr.io/vinceanalytics/vince:latest
     container_name: vince
+    hostname: vince
     restart: unless-stopped
+    command: ["serve"]
     environment:
-      - PUID=${PUID:-1000}
-      - PGID=${PGID:-1000}
-      - TZ=${TZ}
+      - TZ=${TZ:-UTC}
+      - VINCE_LISTEN=:8080
+      - VINCE_DATA=/data
+      - VINCE_URL=${VINCE_URL:-http://localhost:8080}
+      - VINCE_ADMIN_NAME=admin
+      - VINCE_ADMIN_PASSWORD=${VINCE_ADMIN_PASSWORD}
+    ports:
+      - 8080:8080
     volumes:
-      - ${APPFOLDER}/vince:/config
+      - ${APPFOLDER}/vince:/data
+    networks:
+      - proxy
+    # No healthcheck: the image is built FROM scratch and holds only the vince binary (no shell, wget or curl).
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.vince-rtr.entrypoints=https"
+      - "traefik.http.routers.vince-rtr.rule=Host(`vince.${DOMAIN}`)"
+      - "traefik.http.routers.vince-rtr.tls=true"
+      - "traefik.http.routers.vince-rtr.tls.certresolver=cloudflare"
+      - "traefik.http.routers.vince-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.vince-rtr.service=vince-svc"
+      - "traefik.http.services.vince-svc.loadbalancer.server.port=8080"
+networks:
+  proxy:
+    driver: bridge
+    external: true

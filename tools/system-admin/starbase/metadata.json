@@ -1,24 +1,15 @@
 {
   "name": "starbase",
   "displayName": "Starbase",
-  "description": "A nice looking homepage for Docker containers or any services and links. Create a config.json file in the app data location, then copy and paste the following from https://github.com/notclickable-j...",
+  "description": "A nice looking homepage for Docker containers or any services and links. Edit config.json in the app data folder to list your own, then restart the container.",
   "projectUrl": "https://github.com/notclickable-jordan/starbase-80",
   "iconUrl": "https://i.imgur.com/dMTz5iU.png",
   "author": "ibracorp",
   "configFiles": [
     {
-      "path": "/app/public/favicon.ico",
-      "reason": "This is the browser-tab icon starbase serves at /favicon.ico. It is your own image file - the container already ships a default favicon and this mount exists only to replace it, so there is nothing that can be generated on your behalf.",
-      "docs": "https://github.com/notclickable-jordan/starbase-80#volumes-bind-mounts"
-    },
-    {
-      "path": "/app/public/logo.png",
-      "reason": "This is the logo starbase draws in the page header - the LOGO setting points at /logo.png by default. It is your own image file; the container ships a default logo and this mount exists only to replace it.",
-      "docs": "https://github.com/notclickable-jordan/starbase-80#volumes-bind-mounts"
-    },
-    {
-      "path": "/app/src/config.json",
-      "reason": "config.json is the list of your own services - the categories, names, URLs and icon paths starbase renders. The container validates it and stops on failure: 'ERROR: /app/src/config.json is not valid JSON. ... The container will stop instead of serving a broken page.' Nobody but you knows your service URLs.",
+      "path": "/app/src/config/config.json",
+      "seed": "seed/config.json",
+      "reason": "config.json is the list of services starbase renders; the container validates it and stops when it is missing or not valid JSON. The seed is a two-link starter you replace with your own.",
       "docs": "https://github.com/notclickable-jordan/starbase-80#sample-configjson"
     }
   ],

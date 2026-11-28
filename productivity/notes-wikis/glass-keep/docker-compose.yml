@@ -3,10 +3,25 @@ services:
   glass-keep:
     image: nikunjsingh/glass-keep:latest
     container_name: glass-keep
+    hostname: glass-keep
     restart: unless-stopped
     environment:
       - PUID=${PUID:-1000}
       - PGID=${PGID:-1000}
-      - TZ=${TZ}
+      - TZ=${TZ:-UTC}
+      - NODE_ENV=production
+      - API_PORT=8080
+      - DB_FILE=/app/data/notes.db
+      - INITIAL_ADMIN_USERNAME=admin
+      - INITIAL_ADMIN_PASSWORD=${GLASS_KEEP_ADMIN_PASSWORD}
+      - ALLOW_REGISTRATION=false
+    ports:
+      - 8085:8080/tcp
+    networks:
+      - proxy
     volumes:
-      - ${APPFOLDER}/glass-keep:/config
+      - ${APPFOLDER}/glass-keep:/app/data
+networks:
+  proxy:
+    driver: bridge
+    external: true

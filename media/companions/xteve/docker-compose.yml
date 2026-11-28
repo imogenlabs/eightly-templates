@@ -10,6 +10,9 @@ services:
       - PUID=${PUID:-1000}
       - TZ=${TZ:-UTC}
     network_mode: host
+    # host network ignores published ports; listed so the Open link and the box know the web port
+    ports:
+      - 34400:34400
     volumes:
       - ${APPFOLDER}/xteve/root/.xteve:/root/.xteve:rw
       - ${APPFOLDER}/xteve/config:/config:rw

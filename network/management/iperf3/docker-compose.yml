@@ -5,8 +5,16 @@ services:
     container_name: iperf3
     image: networkstatic/iperf3
     restart: unless-stopped
+    command: ["-s"]
     environment:
       - PGID=${PGID:-1000}
       - PUID=${PUID:-1000}
       - TZ=${TZ:-UTC}
-    network_mode: host
+    ports:
+      - 5201:5201
+    networks:
+      - proxy
+networks:
+  proxy:
+    driver: bridge
+    external: true

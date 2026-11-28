@@ -10,6 +10,10 @@ services:
       - PUID=${PUID:-1000}
       - TZ=America/Toronto
     network_mode: host
+    ports:
+      - "8007:8007"
+    tmpfs:
+      - /run
     volumes:
       - ${APPFOLDER}/pbs/etc:/etc/proxmox-backup:rw
       - ${APPFOLDER}/pbs/logs:/var/log/proxmox-backup:rw

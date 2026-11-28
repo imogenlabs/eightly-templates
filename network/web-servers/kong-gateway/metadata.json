@@ -8,5 +8,13 @@
   "author": "grtgbln",
   "publisher": "kong",
   "iconSource": "https://raw.githubusercontent.com/nwithan8/unraid_templates/master/images/kong-gateway-icon.png",
-  "iconSha256": "acde0bea9bdba20c91b309b17779f7f2302ddc9a59e3febfe9721b5c91208de9"
+  "iconSha256": "acde0bea9bdba20c91b309b17779f7f2302ddc9a59e3febfe9721b5c91208de9",
+  "configFiles": [
+    {
+      "path": "/kong/declarative/config.yml",
+      "seed": "seed/config.yml",
+      "reason": "Kong in DB-less mode stops at start-up with an error when KONG_DECLARATIVE_CONFIG names a file that does not exist; the seed is an empty, valid configuration.",
+      "docs": "https://developer.konghq.com/gateway/db-less-mode/"
+    }
+  ]
 }

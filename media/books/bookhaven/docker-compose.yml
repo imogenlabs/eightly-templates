@@ -1,12 +1,94 @@
-version: "3"
+---
 services:
   bookhaven:
-    image: hrbingr/bookhaven:latest
+    hostname: bookhaven
     container_name: bookhaven
+    image: hrbingr/bookhaven:latest
+    restart: unless-stopped
+    depends_on:
+      bookhaven-db:
+        condition: service_healthy
+      bookhaven-redis:
+        condition: service_healthy
+    environment:
+      - TZ=${TZ:-UTC}
+      - APP_PORT=5000
+      - BASE_DIRECTORY=/data/media/books
+      - BASE_URL=http://localhost:5000
+      - COVER_BASE_DIRECTORY=/cover_img
+      - SECRET_KEY=${BOOKHAVEN_SECRET_KEY}
+      - ADMIN_EMAIL=${BOOKHAVEN_ADMIN_EMAIL}
+      - ADMIN_PASS=${BOOKHAVEN_ADMIN_PASSWORD}
+      - DB_TYPE=postgres
+      - DB_HOST=bookhaven-db
+      - DB_PORT=5432
+      - DB_NAME=epub_library
+      - DB_USER=epub_user
+      - DB_PASSWORD=${BOOKHAVEN_DB_PASSWORD}
+      - REDIS_HOST=bookhaven-redis
+      - REDIS_PORT=6379
+      - REDIS_PASSWORD=${BOOKHAVEN_REDIS_PASSWORD}
+    ports:
+      - 5000:5000/tcp
+    networks:
+      - proxy
+    volumes:
+      - unionfs_data:/data
+      - ${APPFOLDER}/bookhaven/covers:/cover_img:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.bookhaven-rtr.entrypoints=https"
+      - "traefik.http.routers.bookhaven-rtr.rule=Host(`bookhaven.${DOMAIN}`)"
+      - "traefik.http.routers.bookhaven-rtr.tls=true"
+      - "traefik.http.routers.bookhaven-rtr.tls.certresolver=cloudflare"
+      - "traefik.http.routers.bookhaven-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.bookhaven-rtr.service=bookhaven-svc"
+      - "traefik.http.services.bookhaven-svc.loadbalancer.server.port=5000"
+  bookhaven-db:
+    hostname: bookhaven-db
+    container_name: bookhaven-db
+    image: postgres:17-alpine
     restart: unless-stopped
     environment:
-      - PUID=${PUID:-1000}
-      - PGID=${PGID:-1000}
-      - TZ=${TZ}
+      - POSTGRES_USER=epub_user
+      - POSTGRES_PASSWORD=${BOOKHAVEN_DB_PASSWORD}
+      - POSTGRES_DB=epub_library
+    networks:
+      - proxy
     volumes:
-      - ${APPFOLDER}/bookhaven:/config
+      - ${APPFOLDER}/bookhaven/db:/var/lib/postgresql/data:rw
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U epub_user -d epub_library"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 20s
+  bookhaven-redis:
+    hostname: bookhaven-redis
+    container_name: bookhaven-redis
+    image: redis:7-alpine
+    restart: unless-stopped
+    command: ["redis-server", "--requirepass", "${BOOKHAVEN_REDIS_PASSWORD}"]
+    environment:
+      - REDIS_PASSWORD=${BOOKHAVEN_REDIS_PASSWORD}
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/bookhaven/redis:/data:rw
+    healthcheck:
+      test: ["CMD-SHELL", "redis-cli -a $$REDIS_PASSWORD ping | grep -q PONG"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+networks:
+  proxy:
+    driver: bridge
+    external: true
+volumes:
+  unionfs_data:
+    driver: local
+    driver_opts:
+      type: none
+      o: bind
+      device: ${POOL_ROOT:-/mnt}/data

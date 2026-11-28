@@ -3,12 +3,16 @@ services:
   llama-cpp:
     hostname: llama-cpp
     container_name: llama-cpp
-    image: ghcr.io/ggml-org/llama.cpp:full
+    image: ghcr.io/ggml-org/llama.cpp:server
     restart: unless-stopped
     environment:
       - PGID=${PGID:-1000}
       - PUID=${PUID:-1000}
       - TZ=${TZ:-UTC}
+      - LLAMA_ARG_HOST=0.0.0.0
+      - LLAMA_ARG_PORT=8000
+      - LLAMA_ARG_HF_REPO=ggml-org/gemma-3-1b-it-GGUF:Q4_K_M
+      - LLAMA_CACHE=/models
     ports:
       - 8000:8000/tcp
     networks:
@@ -16,11 +20,11 @@ services:
     volumes:
       - ${APPFOLDER}/llama_cpp/model:/models:rw
     healthcheck:
-      test: ["CMD-SHELL", "curl -fsS -o /dev/null 'http://127.0.0.1:8000/' || exit 1"]
+      test: ["CMD-SHELL", "curl -fsS -o /dev/null http://127.0.0.1:8000/health || exit 1"]
       interval: 30s
       timeout: 10s
       retries: 3
-      start_period: 30s
+      start_period: 300s
     labels:
       - "traefik.enable=true"
       - "traefik.docker.network=proxy"

@@ -5,15 +5,30 @@ services:
     container_name: pinepods
     image: madeofpendletonwool/pinepods:latest
     restart: unless-stopped
+    # The current release (0.9.2) has no SQLite mode, so it brings its own PostgreSQL and Valkey,
+    # as upstream's PostgreSQL compose file does.
+    depends_on:
+      pinepods-db:
+        condition: service_healthy
+      pinepods-valkey:
+        condition: service_healthy
     environment:
       - PGID=${PGID:-1000}
       - PUID=${PUID:-1000}
       - TZ=${TZ:-UTC}
-      - DB_TYPE=${DB_TYPE:-mariadb}
+      - HOSTNAME=http://localhost:8040
+      - DB_TYPE=postgresql
+      - DB_HOST=pinepods-db
+      - DB_PORT=5432
+      - DB_USER=pinepods
+      - DB_PASSWORD=${PINEPODS_DB_PASSWORD}
+      - DB_NAME=pinepods
+      - VALKEY_HOST=pinepods-valkey
       - VALKEY_PORT=6379
+      - DEFAULT_LANGUAGE=en
       - SEARCH_API_URL=https://search.pinepods.online/api/search
       - PEOPLE_API_URL=https://people.pinepods.online
-      - DEBUG=${DEBUG:-False}
+      - DEBUG_MODE=false
     ports:
       - 8040:8040/tcp
     networks:
@@ -26,7 +41,7 @@ services:
       interval: 30s
       timeout: 10s
       retries: 3
-      start_period: 30s
+      start_period: 60s
     labels:
       - "traefik.enable=true"
       - "traefik.docker.network=proxy"
@@ -37,6 +52,40 @@ services:
       - "traefik.http.routers.pinepods-rtr.middlewares=chain-authelia@file"
       - "traefik.http.routers.pinepods-rtr.service=pinepods-svc"
       - "traefik.http.services.pinepods-svc.loadbalancer.server.port=8040"
+  pinepods-db:
+    hostname: pinepods-db
+    container_name: pinepods-db
+    image: postgres:18
+    restart: unless-stopped
+    environment:
+      - POSTGRES_DB=pinepods
+      - POSTGRES_USER=pinepods
+      - POSTGRES_PASSWORD=${PINEPODS_DB_PASSWORD}
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/pinepods/db:/var/lib/postgresql:rw
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U pinepods -d pinepods"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 30s
+  pinepods-valkey:
+    hostname: pinepods-valkey
+    container_name: pinepods-valkey
+    image: valkey/valkey:8-alpine
+    restart: unless-stopped
+    # Pinepods 0.9.2 cannot send a Valkey password, so this one is open to the proxy network only (no published port).
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/pinepods/valkey:/data:rw
+    healthcheck:
+      test: ["CMD-SHELL", "valkey-cli ping | grep -q PONG"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
 networks:
   proxy:
     driver: bridge

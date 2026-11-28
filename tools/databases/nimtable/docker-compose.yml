@@ -1,12 +1,98 @@
-version: "3"
+---
 services:
   nimtable:
-    image: nimtable/nimtable:latest
+    hostname: nimtable
     container_name: nimtable
+    image: ghcr.io/nimtable/nimtable-web:nightly
     restart: unless-stopped
+    depends_on:
+      nimtable-backend:
+        condition: service_started
+      nimtable-db:
+        condition: service_healthy
     environment:
       - PUID=${PUID:-1000}
       - PGID=${PGID:-1000}
-      - TZ=${TZ}
+      - TZ=${TZ:-UTC}
+      # the web server must listen on every address, not only the container's own
+      - HOSTNAME=0.0.0.0
+      - JAVA_API_URL=http://nimtable-backend:8182
+      - DATABASE_URL=postgresql://nimtable:${NIMTABLE_DB_PASSWORD}@nimtable-db:5432/nimtable
+      - JWT_SECRET=${NIMTABLE_JWT_SECRET}
+      - ADMIN_USERNAME=admin
+      - ADMIN_PASSWORD=${NIMTABLE_ADMIN_PASSWORD}
+    ports:
+      - 3000:3000/tcp
+    networks:
+      - proxy
+    healthcheck:
+      test: ["CMD-SHELL", "wget --no-verbose --tries=1 --spider http://127.0.0.1:3000/ || exit 1"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 60s
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.nimtable-rtr.entrypoints=https"
+      - "traefik.http.routers.nimtable-rtr.rule=Host(`nimtable.${DOMAIN}`)"
+      - "traefik.http.routers.nimtable-rtr.tls=true"
+      - "traefik.http.routers.nimtable-rtr.tls.certresolver=cloudflare"
+      - "traefik.http.routers.nimtable-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.nimtable-rtr.service=nimtable-svc"
+      - "traefik.http.services.nimtable-svc.loadbalancer.server.port=3000"
+  nimtable-backend:
+    hostname: nimtable-backend
+    container_name: nimtable-backend
+    image: ghcr.io/nimtable/nimtable:nightly
+    restart: unless-stopped
+    depends_on:
+      nimtable-db:
+        condition: service_healthy
+    # The backend reads only /nimtable/config.yaml, with the database password inside it, so the
+    # file is written from the environment each start and the image's own start command follows.
+    entrypoint:
+      - sh
+      - -c
+      - |
+        cat > /nimtable/config.yaml <<EOF
+        server:
+          port: 8182
+          host: 0.0.0.0
+        database:
+          url: jdbc:postgresql://nimtable-db:5432/nimtable
+          username: nimtable
+          password: "$$DATABASE_PASSWORD"
+        EOF
+        exec java $$JAVA_OPTS -jar /nimtable/nimtable.jar
+    environment:
+      - PUID=${PUID:-1000}
+      - PGID=${PGID:-1000}
+      - TZ=${TZ:-UTC}
+      - DATABASE_PASSWORD=${NIMTABLE_DB_PASSWORD}
+      - JAVA_OPTS=-Xmx1g -Xms256m --add-opens=java.base/java.lang=ALL-UNNAMED --add-opens=java.base/java.lang.invoke=ALL-UNNAMED --add-opens=java.base/java.lang.reflect=ALL-UNNAMED --add-opens=java.base/java.io=ALL-UNNAMED --add-opens=java.base/java.net=ALL-UNNAMED --add-opens=java.base/java.nio=ALL-UNNAMED --add-opens=java.base/java.util=ALL-UNNAMED --add-opens=java.base/java.util.concurrent=ALL-UNNAMED --add-opens=java.base/java.util.concurrent.atomic=ALL-UNNAMED --add-opens=java.base/sun.nio.ch=ALL-UNNAMED --add-opens=java.base/sun.nio.cs=ALL-UNNAMED --add-opens=java.base/sun.security.action=ALL-UNNAMED --add-opens=java.base/sun.util.calendar=ALL-UNNAMED --add-opens=java.security.jgss/sun.security.krb5=ALL-UNNAMED
+    networks:
+      - proxy
+  nimtable-db:
+    hostname: nimtable-db
+    container_name: nimtable-db
+    image: postgres:17-alpine
+    restart: unless-stopped
+    environment:
+      - POSTGRES_USER=nimtable
+      - POSTGRES_PASSWORD=${NIMTABLE_DB_PASSWORD}
+      - POSTGRES_DB=nimtable
+    networks:
+      - proxy
     volumes:
-      - ${APPFOLDER}/nimtable:/config
+      - ${APPFOLDER}/nimtable/db:/var/lib/postgresql/data:rw
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U nimtable -d nimtable"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 20s
+networks:
+  proxy:
+    driver: bridge
+    external: true

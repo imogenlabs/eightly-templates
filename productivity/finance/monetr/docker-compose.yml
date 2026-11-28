@@ -5,16 +5,30 @@ services:
     container_name: monetr
     image: monetr/monetr
     restart: unless-stopped
+    # Runs as root so it can write its certificates into the app folder bind.
+    user: "0:0"
+    command: ["serve", "--migrate", "--generate-certificates"]
+    depends_on:
+      monetr-db:
+        condition: service_healthy
     environment:
       - PGID=${PGID:-1000}
       - PUID=${PUID:-1000}
       - TZ=${TZ:-UTC}
+      - MONETR_PG_ADDRESS=monetr-db
+      - MONETR_PG_USERNAME=monetr
+      - MONETR_PG_PASSWORD=${MONETR_DB_PASSWORD}
+      - MONETR_PG_DATABASE=monetr
+      - MONETR_ALLOW_SIGN_UP=true
+      - MONETR_CACHE_KIND=memory
+      - MONETR_STORAGE_ENABLED=true
+      - MONETR_STORAGE_PROVIDER=filesystem
     ports:
       - 4000:4000/tcp
     networks:
       - proxy
     volumes:
-      - ${APPFOLDER}/monetr:/etc/monetr:rw
+      - ${APPFOLDER}/monetr/config:/etc/monetr:rw
     healthcheck:
       test: ["CMD-SHELL", "for f in /proc/net/tcp /proc/net/tcp6; do [ -r $$f ] || continue; while read -r n a b s r; do case \"$$a/$$s\" in *:0FA0/0A) exit 0;; esac; done < $$f; done; exit 1 # port 4000 listening"]
       interval: 30s
@@ -31,6 +45,25 @@ services:
       - "traefik.http.routers.monetr-rtr.middlewares=chain-authelia@file"
       - "traefik.http.routers.monetr-rtr.service=monetr-svc"
       - "traefik.http.services.monetr-svc.loadbalancer.server.port=4000"
+  monetr-db:
+    hostname: monetr-db
+    container_name: monetr-db
+    image: postgres:17-alpine
+    restart: unless-stopped
+    environment:
+      - POSTGRES_USER=monetr
+      - POSTGRES_PASSWORD=${MONETR_DB_PASSWORD}
+      - POSTGRES_DB=monetr
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/monetr/db:/var/lib/postgresql/data:rw
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U monetr -d monetr"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 20s
 networks:
   proxy:
     driver: bridge

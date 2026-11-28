@@ -5,49 +5,55 @@ services:
     container_name: mastodon
     image: lscr.io/linuxserver/mastodon
     restart: unless-stopped
+    depends_on:
+      mastodon-db:
+        condition: service_healthy
+      mastodon-redis:
+        condition: service_healthy
     environment:
       - PGID=${PGID:-1000}
       - PUID=${PUID:-1000}
       - TZ=${TZ:-UTC}
-      - LOCAL_DOMAIN=example.com
-      - REDIS_HOST=redis
+      # Accounts here look like @name@mastodon.<your domain>; it cannot be changed after the first start.
+      - LOCAL_DOMAIN=mastodon.${DOMAIN}
+      - WEB_DOMAIN=mastodon.${DOMAIN}
+      - REDIS_HOST=mastodon-redis
       - REDIS_PORT=6379
-      - DB_HOST=db
+      - REDIS_PASSWORD=${MASTODON_REDIS_PASSWORD}
+      - DB_HOST=mastodon-db
       - DB_USER=mastodon
       - DB_NAME=mastodon
-      - DB_PASS=mastodon
+      - DB_PASS=${MASTODON_DB_PASSWORD}
       - DB_PORT=5432
       - ES_ENABLED=false
-      - SMTP_SERVER=mail.example.com
-      - SMTP_PORT=25
-      - SMTP_FROM_ADDRESS=notifications@example.com
       - S3_ENABLED=false
-      - WEB_DOMAIN=mastodon.example.com
-      - ES_HOST=es
-      - ES_PORT=9200
-      - ES_USER=elastic
-      # Was the literal `elastic`: one credential shared by every install of
-      # this template, and the first guess on any wordlist (EOS-1137).
-      - ES_PASS=${MASTODON_ES_PASS}
+      - SECRET_KEY_BASE=${MASTODON_SECRET_KEY}
+      - OTP_SECRET=${MASTODON_OTP_SECRET}
+      - ACTIVE_RECORD_ENCRYPTION_PRIMARY_KEY=${MASTODON_ENCRYPTION_PRIMARY_KEY}
+      - ACTIVE_RECORD_ENCRYPTION_DETERMINISTIC_KEY=${MASTODON_ENCRYPTION_DETERMINISTIC_KEY}
+      - ACTIVE_RECORD_ENCRYPTION_KEY_DERIVATION_SALT=${MASTODON_ENCRYPTION_SALT_KEY}
+      # No mail server is set: sign-up emails need SMTP_SERVER, SMTP_PORT, SMTP_LOGIN, SMTP_PASSWORD and
+      # SMTP_FROM_ADDRESS added here. Push notifications need VAPID_PRIVATE_KEY and VAPID_PUBLIC_KEY from
+      # `rails mastodon:webpush:generate_vapid_key`. Neither is needed for the server to run.
       - SIDEKIQ_ONLY=false
       - SIDEKIQ_DEFAULT=false
       - SIDEKIQ_THREADS=5
       - DB_POOL=5
       - UMASK=022
     ports:
-      - 80:80/tcp
-      - 443:443/tcp
-      - 9394:9394/tcp
+      # Published on 8096 so it does not take the host's own web ports; traefik reaches port 80 directly.
+      - 8096:80/tcp
     networks:
       - proxy
     volumes:
       - ${APPFOLDER}/mastodon/config:/config:rw
     healthcheck:
-      test: ["CMD-SHELL", "wget --no-verbose --tries=1 --spider http://127.0.0.1:80/ || exit 1"]
+      # /health is the one path Rails answers on plain http without redirecting to https.
+      test: ["CMD-SHELL", "wget --no-verbose --tries=1 --spider http://127.0.0.1:80/health || exit 1"]
       interval: 30s
       timeout: 10s
-      retries: 3
-      start_period: 30s
+      retries: 5
+      start_period: 300s
     labels:
       - "traefik.enable=true"
       - "traefik.docker.network=proxy"
@@ -58,6 +64,43 @@ services:
       - "traefik.http.routers.mastodon-rtr.middlewares=chain-authelia@file"
       - "traefik.http.routers.mastodon-rtr.service=mastodon-svc"
       - "traefik.http.services.mastodon-svc.loadbalancer.server.port=80"
+  mastodon-db:
+    hostname: mastodon-db
+    container_name: mastodon-db
+    image: postgres:14-alpine
+    restart: unless-stopped
+    shm_size: 256mb
+    environment:
+      - POSTGRES_USER=mastodon
+      - POSTGRES_PASSWORD=${MASTODON_DB_PASSWORD}
+      - POSTGRES_DB=mastodon
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/mastodon/db:/var/lib/postgresql/data:rw
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U mastodon -d mastodon"]
+      interval: 10s
+      timeout: 10s
+      retries: 5
+      start_period: 30s
+  mastodon-redis:
+    hostname: mastodon-redis
+    container_name: mastodon-redis
+    image: redis:7-alpine
+    restart: unless-stopped
+    command: ["redis-server", "--requirepass", "${MASTODON_REDIS_PASSWORD}"]
+    environment:
+      - REDIS_PASSWORD=${MASTODON_REDIS_PASSWORD}
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/mastodon/redis:/data:rw
+    healthcheck:
+      test: ["CMD-SHELL", "redis-cli -a $$REDIS_PASSWORD ping | grep -q PONG"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
 networks:
   proxy:
     driver: bridge

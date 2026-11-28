@@ -3,10 +3,22 @@ services:
   goaway:
     image: pommee/goaway:latest
     container_name: goaway
+    hostname: goaway
     restart: unless-stopped
     environment:
-      - PUID=${PUID:-1000}
-      - PGID=${PGID:-1000}
-      - TZ=${TZ}
+      - TZ=${TZ:-UTC}
+      - DNS_PORT=53
+      - WEBSITE_PORT=8053
+    ports:
+      - 53:53/udp
+      - 53:53/tcp
+      - 8053:8053/tcp
+    networks:
+      - proxy
     volumes:
-      - ${APPFOLDER}/goaway:/config
+      - ${APPFOLDER}/goaway/config:/app/config
+      - ${APPFOLDER}/goaway/data:/app/data
+networks:
+  proxy:
+    driver: bridge
+    external: true

@@ -1,10 +1,40 @@
 ---
 services:
+  # The editor. The public view only starts once a database exists, and this is what writes it.
+  cv-manager-public-admin:
+    hostname: cv-manager-public-admin
+    container_name: cv-manager-public-admin
+    image: vincentmakes/cv-manager:latest
+    restart: unless-stopped
+    # the app runs as 99:100; the host folder must be writable by it
+    user: "99:100"
+    environment:
+      - PGID=${PGID:-1000}
+      - PUID=${PUID:-1000}
+      - TZ=${TZ:-UTC}
+      - NODE_ENV=production
+      - PORT=3000
+      - PUBLIC_PORT=3001
+      - DB_PATH=/app/data/cv.db
+    ports:
+      - 3000:3000/tcp
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/cv-manager-public/data:/app/data:rw
+    healthcheck:
+      test: ["CMD-SHELL", "curl -fsS -o /dev/null http://127.0.0.1:3001/api/profile || exit 1"]
+      interval: 15s
+      timeout: 10s
+      retries: 5
+      start_period: 30s
   cv-manager-public:
     hostname: cv-manager-public
     container_name: cv-manager-public
     image: vincentmakes/cv-manager:latest
     restart: unless-stopped
+    # the app runs as 99:100; the host folder must be writable by it
+    user: "99:100"
     environment:
       - PGID=${PGID:-1000}
       - PUID=${PUID:-1000}
@@ -15,8 +45,12 @@ services:
       - 3001:3001/tcp
     networks:
       - proxy
+    depends_on:
+      cv-manager-public-admin:
+        condition: service_healthy
     volumes:
-      - ${APPFOLDER}/cv-manager/data:/app/data:ro
+      # Read-only is what switches the image into its public-only mode; it needs the database the admin writes.
+      - ${APPFOLDER}/cv-manager-public/data:/app/data:ro
     healthcheck:
       test: ["CMD-SHELL", "wget --no-verbose --tries=1 --spider http://127.0.0.1:3001/ || exit 1"]
       interval: 30s

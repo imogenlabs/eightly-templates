@@ -9,8 +9,22 @@ services:
       - PGID=${PGID:-1000}
       - PUID=${PUID:-1000}
       - TZ=${TZ:-UTC}
+      - ES_JAVA_OPTS=-Xms512m -Xmx512m
+    # Dotted settings go in as flags (the box refuses dotted variable names). Single-node skips
+    # the production bootstrap checks; security is off so the plain-HTTP check works.
+    command: ["elasticsearch", "-Ediscovery.type=single-node", "-Expack.security.enabled=false"]
+    ports:
+      - 9200:9200/tcp
     networks:
       - proxy
+    volumes:
+      - ${APPFOLDER}/elasticsearch-5/data:/usr/share/elasticsearch/data:rw
+    healthcheck:
+      test: ["CMD-SHELL", "curl -f http://127.0.0.1:9200/_cluster/health || exit 1"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 60s
 networks:
   proxy:
     driver: bridge

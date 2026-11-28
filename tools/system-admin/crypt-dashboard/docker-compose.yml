@@ -8,9 +8,7 @@ services:
     environment:
       - PGID=${PGID:-1000}
       - PUID=${PUID:-1000}
-      - TZ=Europe/Berlin
-      - HOST_PROC=/host/proc
-      - HOST_SYS=/host/sys
+      - TZ=${TZ:-UTC}
     ports:
       - 3080:3000/tcp
     networks:
@@ -18,9 +16,9 @@ services:
     volumes:
       - /var/run/docker.sock:/var/run/docker.sock:ro
       - ${APPFOLDER}/crypt-dashboard:/appdata:rw
-      - /proc:/host/proc:ro
-      - /sys:/host/sys:ro
-      - ${APPFOLDER}/crypt-dashboard/data/npm.sqlite:/data/npm.sqlite:ro
+      # Not bound: /proc and /sys (host CPU, RAM and temperature charts) are outside the folders
+      # the box allows, and the dashboard works without them. The Nginx Proxy Manager database
+      # (/data/npm.sqlite) is optional upstream and is left out too.
     healthcheck:
       test: ["CMD-SHELL", "wget --no-verbose --tries=1 --spider http://127.0.0.1:3000/ || exit 1"]
       interval: 30s

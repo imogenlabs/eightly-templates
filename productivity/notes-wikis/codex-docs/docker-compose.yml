@@ -9,6 +9,8 @@ services:
       - PGID=${PGID:-1000}
       - PUID=${PUID:-1000}
       - TZ=${TZ:-UTC}
+      - APP_CONFIG_auth_password=${CODEX_DOCS_ADMIN_PASSWORD}
+      - APP_CONFIG_auth_secret=${CODEX_DOCS_JWT_SECRET}
     ports:
       - 3000:3000/tcp
     networks:

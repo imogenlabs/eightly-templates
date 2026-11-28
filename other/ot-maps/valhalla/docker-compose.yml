@@ -3,7 +3,7 @@ services:
   valhalla:
     hostname: valhalla
     container_name: valhalla
-    image: ghcr.io/valhalla/valhalla:latest
+    image: ghcr.io/valhalla/valhalla-scripted:latest
     restart: unless-stopped
     environment:
       - PGID=${PGID:-1000}
@@ -18,7 +18,6 @@ services:
       - build_time_zones=${build_time_zones:-False}
       - build_transit=${build_transit:-False}
       - tileset_name=valhalla_tiles
-      - traffic_name=traffic.tar
       - update_existing_config=${update_existing_config:-True}
       - use_default_speeds_config=${use_default_speeds_config:-False}
       - default_speeds_config_url=https://raw.githubusercontent.com/OpenStreetMapSpeeds/schema/master/default_speeds.json
@@ -32,11 +31,11 @@ services:
       - ${APPFOLDER}/valhalla/custom_files:/custom_files:rw
       - ${APPFOLDER}/valhalla/gtfs_feeds:/gtfs_feeds:rw
     healthcheck:
-      test: ["CMD-SHELL", "wget --no-verbose --tries=1 --spider http://127.0.0.1:8002/ || exit 1"]
+      test: ["CMD-SHELL", "curl -fs http://127.0.0.1:8002/status > /dev/null || exit 1"]
       interval: 30s
       timeout: 10s
-      retries: 3
-      start_period: 30s
+      retries: 5
+      start_period: 300s  # builds the routing tiles before it serves
     labels:
       - "traefik.enable=true"
       - "traefik.docker.network=proxy"

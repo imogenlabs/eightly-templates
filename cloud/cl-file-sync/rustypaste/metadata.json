@@ -2,5 +2,13 @@
   "name": "rustypaste",
   "displayName": "Rustypaste",
   "image": "orhunp/rustypaste:${IMAGE_TAG:-latest}",
-  "publisher": "orhunp"
+  "publisher": "orhunp",
+  "configFiles": [
+    {
+      "path": "/app/config.toml",
+      "seed": "seed/config.toml",
+      "reason": "rustypaste exits with 'config.toml is not found' without a configuration file; this one listens on 0.0.0.0:8000 and keeps uploads in /app/upload.",
+      "docs": "https://github.com/orhun/rustypaste#configuration"
+    }
+  ]
 }

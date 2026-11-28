@@ -10,5 +10,8 @@ services:
       - PUID=${PUID:-1000}
       - TZ=${TZ:-UTC}
     network_mode: host
+    # web UI and IPTV/EPG on 8409
+    ports:
+      - 8409:8409
     volumes:
       - ${APPFOLDER}/ErsatzTV:/root/.local/share/ersatztv:rw

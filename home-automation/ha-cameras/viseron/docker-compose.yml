@@ -5,6 +5,8 @@ services:
     container_name: viseron
     image: roflcoopter/viseron
     restart: unless-stopped
+    # Upstream's compose asks for 1 GB of shared memory for decoding and its database.
+    shm_size: "1024mb"
     environment:
       - PGID=0
       - PUID=0
@@ -15,12 +17,17 @@ services:
       - proxy
     volumes:
       - ${APPFOLDER}/viseron/config:/config:rw
+      - ${POOL_ROOT:-/mnt}/viseron/segments:/segments:rw
+      - ${POOL_ROOT:-/mnt}/viseron/snapshots:/snapshots:rw
+      - ${POOL_ROOT:-/mnt}/viseron/thumbnails:/thumbnails:rw
+      - ${POOL_ROOT:-/mnt}/viseron/event_clips:/event_clips:rw
+      - ${POOL_ROOT:-/mnt}/viseron/timelapse:/timelapse:rw
     healthcheck:
-      test: ["CMD-SHELL", "wget --no-verbose --tries=1 --spider http://127.0.0.1:8888/ || exit 1"]
+      test: ["CMD-SHELL", "curl -fs -o /dev/null http://127.0.0.1:8888/ || exit 1"]
       interval: 30s
       timeout: 10s
       retries: 3
-      start_period: 30s
+      start_period: 90s
     labels:
       - "traefik.enable=true"
       - "traefik.docker.network=proxy"

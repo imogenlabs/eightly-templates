@@ -1,0 +1,80 @@
+# Installed by Eight.ly OS. Kyoo's own compose file routes its services with a
+# Traefik that reads the Docker socket. This Caddyfile does the same job with
+# fixed addresses: the same paths go to the same services, and /api, /scanner
+# and /video check the login with kyoo-auth first (Kyoo's "phantom token").
+# https://github.com/zoriya/Kyoo/blob/master/docker-compose.yml
+# Edit it in place; Eight.ly OS never overwrites it once it exists.
+{
+	servers {
+		trusted_proxies static private_ranges
+	}
+}
+
+(cors) {
+	header Access-Control-Allow-Origin "*"
+	header Access-Control-Allow-Methods "GET,OPTIONS"
+	header Access-Control-Allow-Headers "Authorization,Content-Type,Range,X-Api-Key"
+	header Vary Origin
+}
+
+(phantom_token) {
+	forward_auth kyoo-auth:4568 {
+		uri /auth/jwt
+		copy_headers Authorization
+	}
+}
+
+:8901 {
+	handle /health {
+		respond "ok" 200
+	}
+
+	# Only the forward-auth call may set these; a client must not.
+	handle /auth/* {
+		reverse_proxy kyoo-auth:4568 {
+			header_up -X-Forwarded-Uri
+			header_up -X-Forwarded-Method
+		}
+	}
+	handle /.well-known/* {
+		reverse_proxy kyoo-auth:4568 {
+			header_up -X-Forwarded-Uri
+			header_up -X-Forwarded-Method
+		}
+	}
+
+	handle /swagger* {
+		reverse_proxy kyoo-api:3567
+	}
+
+	handle /api/* {
+		route {
+			import cors
+			@preflight method OPTIONS
+			respond @preflight 204
+			import phantom_token
+			reverse_proxy kyoo-api:3567
+		}
+	}
+
+	handle /scanner/* {
+		route {
+			import phantom_token
+			reverse_proxy kyoo-scanner:4389
+		}
+	}
+
+	handle /video* {
+		route {
+			import cors
+			@preflight method OPTIONS
+			respond @preflight 204
+			import phantom_token
+			reverse_proxy kyoo-transcoder:7666
+		}
+	}
+
+	handle {
+		reverse_proxy kyoo-front:8901
+	}
+}

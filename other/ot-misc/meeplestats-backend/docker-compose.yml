@@ -5,19 +5,25 @@ services:
     container_name: meeplestats-backend
     image: ghcr.io/tommythehuman/meeplestats/backend:latest
     restart: unless-stopped
+    depends_on:
+      meeplestats-backend-db:
+        condition: service_healthy
     environment:
       - PGID=${PGID:-1000}
       - PUID=${PUID:-1000}
       - TZ=${TZ:-UTC}
-      - MONGO_URI=mongodb://root:password@IP_ADDRESS:27017/meeplestats?authSource=admin
+      - MONGO_URI=mongodb://root:${MEEPLESTATS_BACKEND_DB_PASSWORD}@meeplestats-backend-db:27017/meeplestats?authSource=admin
       - DB_NAME=meeplestats
+      - SECRET_KEY=${MEEPLESTATS_BACKEND_SECRET_KEY}
+      - JWT_SECRET_KEY=${MEEPLESTATS_BACKEND_JWT_SECRET_KEY}
+      - JWT_TOKEN_LOCATION=headers
       - JWT_ACCESS_TOKEN_EXPIRES=28
       - JWT_STORAGE=${JWT_STORAGE:-localstorage}
       - JWT_COOKIE_SECURE=${JWT_COOKIE_SECURE:-True}
       - JWT_ACCESS_COOKIE_NAME=meeplestats
       - JWT_COOKIE_CSRF_PROTECT=${JWT_COOKIE_CSRF_PROTECT:-True}
       - STORAGE_TYPE=${STORAGE_TYPE:-local}
-      - ENABLE_RAG=${ENABLE_RAG:-True}
+      - ENABLE_RAG=${ENABLE_RAG:-False}
       - EMBEDDING_TYPE=${EMBEDDING_TYPE:-gemini}
       - PINECONE_DIMENSION=384
       - UPLOAD_FOLDER=/data
@@ -43,6 +49,25 @@ services:
       - "traefik.http.routers.meeplestats-backend-rtr.middlewares=chain-authelia@file"
       - "traefik.http.routers.meeplestats-backend-rtr.service=meeplestats-backend-svc"
       - "traefik.http.services.meeplestats-backend-svc.loadbalancer.server.port=5000"
+  meeplestats-backend-db:
+    hostname: meeplestats-backend-db
+    container_name: meeplestats-backend-db
+    image: mongo:4.4
+    restart: unless-stopped
+    environment:
+      - MONGO_INITDB_DATABASE=meeplestats
+      - MONGO_INITDB_ROOT_USERNAME=root
+      - MONGO_INITDB_ROOT_PASSWORD=${MEEPLESTATS_BACKEND_DB_PASSWORD}
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/meeplestats/backend/db:/data/db:rw
+    healthcheck:
+      test: ["CMD-SHELL", "mongo --quiet --eval 'db.adminCommand(\"ping\")'"]
+      interval: 10s
+      timeout: 10s
+      retries: 5
+      start_period: 30s
 networks:
   proxy:
     driver: bridge

@@ -18,7 +18,7 @@ services:
     volumes:
       - ${APPFOLDER}/soulsync/config:/app/config:rw
       - ${APPFOLDER}/soulsync/logs:/app/logs:rw
-      - /opt/media/music:/host/music:rw
+      - unionfs_data:/data
       - ${APPFOLDER}/soulsync/database:/app/data:rw
     healthcheck:
       test: ["CMD-SHELL", "curl -fsS -o /dev/null 'http://127.0.0.1:8008/' || exit 1"]
@@ -40,3 +40,10 @@ networks:
   proxy:
     driver: bridge
     external: true
+volumes:
+  unionfs_data:
+    driver: local
+    driver_opts:
+      type: none
+      o: bind
+      device: ${POOL_ROOT:-/mnt}/data

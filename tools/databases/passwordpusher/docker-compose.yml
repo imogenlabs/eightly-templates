@@ -3,23 +3,25 @@ services:
   passwordpusher:
     hostname: passwordpusher
     container_name: passwordpusher
-    image: pglombardo/pwpush-postgres
+    image: docker.io/pglombardo/pwpush:latest
     restart: unless-stopped
     environment:
       - PGID=${PGID:-1000}
       - PUID=${PUID:-1000}
       - TZ=${TZ:-UTC}
-      - DATABASE_URL=postgresql://pwpush_user:pwpush_pass@pgsql_server:5432/pwpush_db
+      - SECRET_KEY_BASE=${PASSWORDPUSHER_SECRET_KEY}
     ports:
       - 5100:5100/tcp
     networks:
       - proxy
+    volumes:
+      - ${APPFOLDER}/passwordpusher/storage:/opt/PasswordPusher/storage:rw
     healthcheck:
-      test: ["CMD-SHELL", "for f in /proc/net/tcp /proc/net/tcp6; do [ -r $$f ] || continue; while read -r n a b s r; do case \"$$a/$$s\" in *:13EC/0A) exit 0;; esac; done < $$f; done; exit 1 # port 5100 listening"]
+      test: ["CMD", "curl", "-f", "http://127.0.0.1:5100/up"]
       interval: 10s
       timeout: 5s
       retries: 5
-      start_period: 30s
+      start_period: 40s
     labels:
       - "traefik.enable=true"
       - "traefik.docker.network=proxy"

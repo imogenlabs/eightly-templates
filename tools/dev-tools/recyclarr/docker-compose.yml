@@ -3,24 +3,24 @@ services:
   recyclarr:
     hostname: recyclarr
     container_name: recyclarr
-    image: ghcr.io/recyclarr/recyclarr:latest
+    # upstream publishes no latest tag; 9 is the tag it documents, and it follows every 9.x release
+    image: ghcr.io/recyclarr/recyclarr:9
     restart: unless-stopped
     environment:
       - PGID=${PGID:-1000}
       - PUID=${PUID:-1000}
       - TZ=${TZ:-UTC}
-      - CRON_SCHEDULE=@daily
-      - RECYCLARR_CREATE_CONFIG=false
+      - RECYCLARR_API_KEY=${RECYCLARR_API_KEY}
     networks:
       - proxy
     volumes:
       - ${APPFOLDER}/recyclarr/config:/config:rw
     healthcheck:
-      test: ["CMD-SHELL", "test -f /app/recyclarr || exit 1"]
+      test: ["CMD-SHELL", "wget -q --spider http://127.0.0.1:7983/livez || exit 1"]
       interval: 60s
       timeout: 10s
       retries: 3
-      start_period: 10s
+      start_period: 60s
 networks:
   proxy:
     driver: bridge

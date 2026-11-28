@@ -5,19 +5,25 @@ services:
     container_name: koillection
     image: koillection/koillection
     restart: unless-stopped
+    depends_on:
+      koillection-db:
+        condition: service_healthy
     environment:
       - PGID=${PGID:-1000}
       - PUID=${PUID:-1000}
       - TZ=${TZ:-UTC}
       - PHP_TZ=America/Detroit
       - DB_DRIVER=pdo_pgsql
+      - APP_SECRET=${KOILLECTION_SECRET_KEY}
+      - JWT_PASSPHRASE=${KOILLECTION_JWT_SECRET_KEY}
+      - DB_HOST=koillection-db
       - DB_NAME=koillection
       - DB_PORT=5432
       - DB_USER=koillection
       # Was the literal `password`: one credential shared by every install of
       # this template, and the first guess on any wordlist (EOS-1137).
       - DB_PASSWORD=${KOILLECTION_DB_PASSWORD}
-      - DB_VERSION=14.4
+      - DB_VERSION=18
       - APP_DEBUG=0
     ports:
       - 8737:80/tcp
@@ -42,6 +48,25 @@ services:
       - "traefik.http.routers.koillection-rtr.middlewares=chain-authelia@file"
       - "traefik.http.routers.koillection-rtr.service=koillection-svc"
       - "traefik.http.services.koillection-svc.loadbalancer.server.port=80"
+  koillection-db:
+    hostname: koillection-db
+    container_name: koillection-db
+    image: postgres:18
+    restart: unless-stopped
+    environment:
+      - POSTGRES_USER=koillection
+      - POSTGRES_PASSWORD=${KOILLECTION_DB_PASSWORD}
+      - POSTGRES_DB=koillection
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/koillection/db:/var/lib/postgresql:rw
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U koillection -d koillection"]
+      interval: 10s
+      timeout: 10s
+      retries: 5
+      start_period: 30s
 networks:
   proxy:
     driver: bridge

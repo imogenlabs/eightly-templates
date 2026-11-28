@@ -1,12 +1,30 @@
-version: "3"
+---
 services:
   owncloud-infinite-scale:
-    image: owncloud/ocis:latest
+    hostname: owncloud-infinite-scale
     container_name: owncloud-infinite-scale
+    image: owncloud/ocis:latest
     restart: unless-stopped
+    user: "${PUID:-1000}:${PGID:-1000}"
+    # ocis init writes the config with random secrets on first start; it fails on later starts
+    # because the file exists, which is why the error is ignored before the server starts.
+    entrypoint:
+      - /bin/sh
+    command: ["-c", "ocis init || true; exec ocis server"]
     environment:
-      - PUID=${PUID:-1000}
-      - PGID=${PGID:-1000}
-      - TZ=${TZ}
+      - TZ=${TZ:-UTC}
+      - OCIS_URL=https://${DOMAIN:-localhost}:9200
+      - OCIS_INSECURE=true
+      - PROXY_HTTP_ADDR=0.0.0.0:9200
+      - IDM_ADMIN_PASSWORD=${OWNCLOUD_INFINITE_SCALE_ADMIN_PASSWORD}
+    ports:
+      - 9200:9200/tcp
+    networks:
+      - proxy
     volumes:
-      - ${APPFOLDER}/owncloud-infinite-scale:/config
+      - ${APPFOLDER}/owncloud-infinite-scale/config:/etc/ocis:rw
+      - ${APPFOLDER}/owncloud-infinite-scale/data:/var/lib/ocis:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

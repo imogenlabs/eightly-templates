@@ -1,12 +1,46 @@
-version: "3"
+---
 services:
   airtrail:
-    image: johly/airtrail:latest
+    hostname: airtrail
     container_name: airtrail
+    image: johly/airtrail:latest
     restart: unless-stopped
+    depends_on:
+      airtrail-db:
+        condition: service_healthy
     environment:
       - PUID=${PUID:-1000}
       - PGID=${PGID:-1000}
-      - TZ=${TZ}
+      - TZ=${TZ:-UTC}
+      - ORIGIN=http://${HOST_IP:-localhost}:3010
+      - DB_URL=postgres://airtrail:${AIRTRAIL_DB_PASSWORD}@airtrail-db:5432/airtrail
+      - UPLOAD_LOCATION=/app/uploads
+    ports:
+      - 3010:3000/tcp
+    networks:
+      - proxy
     volumes:
-      - ${APPFOLDER}/airtrail:/config
+      - ${APPFOLDER}/airtrail/uploads:/app/uploads:rw
+  airtrail-db:
+    hostname: airtrail-db
+    container_name: airtrail-db
+    image: postgres:16-alpine
+    restart: unless-stopped
+    environment:
+      - POSTGRES_DB=airtrail
+      - POSTGRES_USER=airtrail
+      - POSTGRES_PASSWORD=${AIRTRAIL_DB_PASSWORD}
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/airtrail/db:/var/lib/postgresql/data:rw
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U airtrail -d airtrail"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 20s
+networks:
+  proxy:
+    driver: bridge
+    external: true

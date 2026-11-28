@@ -3,10 +3,29 @@ services:
   shipshipship:
     image: nelkinsky/shipshipship:latest
     container_name: shipshipship
+    hostname: shipshipship
     restart: unless-stopped
     environment:
-      - PUID=${PUID:-1000}
-      - PGID=${PGID:-1000}
-      - TZ=${TZ}
+      - TZ=${TZ:-UTC}
+      - GIN_MODE=release
+      - PORT=8080
+      - DB_PATH=/app/data/changelog.db
+      - ADMIN_USERNAME=admin
+      - ADMIN_PASSWORD=${SHIPSHIPSHIP_ADMIN_PASSWORD}
+      - JWT_SECRET=${SHIPSHIPSHIP_JWT_SECRET}
+    ports:
+      - 8193:8080/tcp
+    networks:
+      - proxy
     volumes:
-      - ${APPFOLDER}/shipshipship:/config
+      - ${APPFOLDER}/shipshipship:/app/data
+    healthcheck:
+      test: ["CMD", "wget", "--no-verbose", "--tries=1", "--spider", "http://127.0.0.1:8080/api/events"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 40s
+networks:
+  proxy:
+    driver: bridge
+    external: true

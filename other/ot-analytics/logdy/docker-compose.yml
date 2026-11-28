@@ -8,5 +8,9 @@ services:
       - PUID=${PUID:-1000}
       - PGID=${PGID:-1000}
       - TZ=${TZ}
+      - LOGDY_PORT=8484
+    ports:
+      - 8484:8484
+      - 10800:10800
     volumes:
       - ${APPFOLDER}/logdy:/config

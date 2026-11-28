@@ -3,18 +3,19 @@ services:
   stackedit:
     hostname: stackedit
     container_name: stackedit
-    image: qmcgaw/stackedit:latest
+    image: benweet/stackedit:latest
     restart: unless-stopped
     environment:
       - PGID=${PGID:-1000}
       - PUID=${PUID:-1000}
       - TZ=${TZ:-UTC}
-      - ROOT_URL=/
+      # the image listens on 8080 by default, which the box keeps for itself
+      - PORT=8000
     ports:
       - 8000:8000/tcp
     networks:
       - proxy
-    # EOS-2715: no health check on purpose; the image has no shell and no health check of its own, so nothing can be run inside it to check the app.
+    # No health check on purpose: the image ships none and nothing in it is guaranteed to probe the port.
     healthcheck:
       disable: true
     labels:

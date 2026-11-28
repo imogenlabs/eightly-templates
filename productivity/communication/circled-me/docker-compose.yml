@@ -1,12 +1,26 @@
-version: "3"
+---
 services:
   circled-me:
     image: gubble/circled-server:latest
     container_name: circled-me
+    hostname: circled-me
     restart: unless-stopped
     environment:
-      - PUID=${PUID:-1000}
-      - PGID=${PGID:-1000}
-      - TZ=${TZ}
+      - TZ=${TZ:-UTC}
+      - SQLITE_FILE=/mnt/data1/circled.db
+      - BIND_ADDRESS=0.0.0.0:8080
+      - DEFAULT_BUCKET_DIR=/mnt/data1
+      # Face detection loads dlib models that crash on CPUs without the instructions dlib was built for
+      # (upstream: FACE_DETECT=no skips loading them). Photos, albums and calls work without it.
+      - FACE_DETECT=no
+    ports:
+      # 8080 is the box's own, so the app is published on 8426
+      - 8426:8080
     volumes:
-      - ${APPFOLDER}/circled-me:/config
+      - ${APPFOLDER}/circled-me:/mnt/data1
+    networks:
+      - proxy
+networks:
+  proxy:
+    driver: bridge
+    external: true

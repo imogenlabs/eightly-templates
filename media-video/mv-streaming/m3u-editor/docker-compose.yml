@@ -1,12 +1,42 @@
-version: "3"
 services:
   m3u-editor:
     image: sparkison/m3u-editor:latest
+    hostname: m3u-editor
     container_name: m3u-editor
     restart: unless-stopped
     environment:
-      - PUID=${PUID:-1000}
-      - PGID=${PGID:-1000}
-      - TZ=${TZ}
+      - TZ=${TZ:-UTC}
+      - APP_URL=http://localhost
+      - APP_PORT=36400
+      # SQLite database, embedded Redis and embedded m3u-proxy: the app's defaults, no companions needed.
+      - M3U_PROXY_ENABLED=true
+      - M3U_PROXY_PORT=38085
+      - M3U_PROXY_HOST=localhost
+      - M3U_PROXY_TOKEN=${M3U_EDITOR_PROXY_TOKEN}
+    ports:
+      - 36400:36400/tcp
+    networks:
+      - proxy
     volumes:
-      - ${APPFOLDER}/m3u-editor:/config
+      - ${APPFOLDER}/m3u-editor/config:/var/www/config:rw
+      - ${APPFOLDER}/m3u-editor/storage:/var/www/html/storage/app/public:rw
+    healthcheck:
+      test: ["CMD-SHELL", "curl -fsS -o /dev/null http://127.0.0.1:36400/up || exit 1"]
+      interval: 30s
+      timeout: 10s
+      retries: 5
+      start_period: 120s
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.m3u-editor-rtr.entrypoints=https"
+      - "traefik.http.routers.m3u-editor-rtr.rule=Host(`m3u-editor.${DOMAIN}`)"
+      - "traefik.http.routers.m3u-editor-rtr.tls=true"
+      - "traefik.http.routers.m3u-editor-rtr.tls.certresolver=cloudflare"
+      - "traefik.http.routers.m3u-editor-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.m3u-editor-rtr.service=m3u-editor-svc"
+      - "traefik.http.services.m3u-editor-svc.loadbalancer.server.port=36400"
+networks:
+  proxy:
+    driver: bridge
+    external: true

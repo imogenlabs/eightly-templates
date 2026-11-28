@@ -1,30 +1,37 @@
-version: "3"
+---
 services:
   usertour:
-    image: usertour/usertour:0.9.0
+    hostname: usertour
     container_name: usertour
+    image: usertour/usertour:latest
     restart: unless-stopped
-    ports:
-      - 8011:80
+    depends_on:
+      usertour-db:
+        condition: service_healthy
+      usertour-redis:
+        condition: service_healthy
     environment:
       - PUID=${PUID:-1000}
       - PGID=${PGID:-1000}
-      - TZ=${TZ}
-      - DATABASE_URL=${DATABASE_URL:-postgresql://postgres:postgres@usertour-postgres:5432/usertour?schema=usertour&sslmode=prefer}
-      - Redis_HOST=${Redis_HOST:-usertour-redis}
-      - Redis_PORT=${Redis_PORT:-6379}
-      - JWT_SECRET=${JWT_SECRET}
-      - APP_HOMEPAGE_URL=${APP_HOMEPAGE_URL:-http://localhost:80}
-    volumes:
-      - ${APPFOLDER}/usertour:/config
+      - TZ=${TZ:-UTC}
+      - NODE_ENV=production
+      - DATABASE_URL=postgresql://postgres:${USERTOUR_DB_PASSWORD}@usertour-db:5432/usertour?schema=usertour&sslmode=prefer
+      - DATABASE_DIRECT_URL=postgresql://postgres:${USERTOUR_DB_PASSWORD}@usertour-db:5432/usertour?schema=usertour&sslmode=prefer
+      - Redis_HOST=usertour-redis
+      - Redis_PORT=6379
+      - Redis_PASS=${USERTOUR_REDIS_PASSWORD}
+      - JWT_SECRET=${USERTOUR_JWT_SECRET}
+      - APP_HOMEPAGE_URL=http://localhost:8011
+    ports:
+      - "8011:80/tcp"
     networks:
       - proxy
     healthcheck:
-      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-postgres}"]
-      interval: 10s
-      timeout: 5s
+      test: ["CMD-SHELL", "for f in /proc/net/tcp /proc/net/tcp6; do [ -r $$f ] || continue; while read -r n a b s r; do case \"$$a/$$s\" in *:0050/0A) exit 0;; esac; done < $$f; done; exit 1 # port 80 listening"]
+      interval: 30s
+      timeout: 10s
       retries: 5
-      start_period: 30s
+      start_period: 120s
     labels:
       - "traefik.enable=true"
       - "traefik.docker.network=proxy"
@@ -35,6 +42,42 @@ services:
       - "traefik.http.routers.usertour-rtr.middlewares=chain-authelia@file"
       - "traefik.http.routers.usertour-rtr.service=usertour-svc"
       - "traefik.http.services.usertour-svc.loadbalancer.server.port=80"
+  usertour-db:
+    hostname: usertour-db
+    container_name: usertour-db
+    image: postgres:15-alpine
+    restart: unless-stopped
+    environment:
+      - POSTGRES_USER=postgres
+      - POSTGRES_PASSWORD=${USERTOUR_DB_PASSWORD}
+      - POSTGRES_DB=usertour
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/usertour/db:/var/lib/postgresql/data:rw
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres -d usertour"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 30s
+  usertour-redis:
+    hostname: usertour-redis
+    container_name: usertour-redis
+    image: redis:7-alpine
+    restart: unless-stopped
+    command: ["redis-server", "--requirepass", "${USERTOUR_REDIS_PASSWORD}"]
+    environment:
+      - REDISCLI_AUTH=${USERTOUR_REDIS_PASSWORD}
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/usertour/redis:/data:rw
+    healthcheck:
+      test: ["CMD-SHELL", "redis-cli ping | grep -q PONG"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
 networks:
   proxy:
     driver: bridge

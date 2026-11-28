@@ -9,9 +9,11 @@ services:
       - PGID=${PGID:-1000}
       - PUID=${PUID:-1000}
       - TZ=${TZ:-UTC}
-      - NEXTAUTH_SECRET=very_sensitive_secret
+      - NEXTAUTH_SECRET=${LINKWARDEN_SECRET_KEY}
       - NEXTAUTH_URL=http://localhost:3000/api/v1/auth
-      - DATABASE_URL=${LINKWARDEN_CONNECTION_URL}
+      - DATABASE_URL=postgresql://postgres:${LINKWARDEN_DB_PASSWORD}@linkwarden-db:5432/postgres
+      - MEILI_HOST=http://linkwarden-meilisearch:7700
+      - MEILI_MASTER_KEY=${LINKWARDEN_MEILI_MASTER_KEY}
       - PAGINATION_TAKE_COUNT=20
       - STORAGE_FOLDER=/data
       - AUTOSCROLL_TIMEOUT=30
@@ -20,6 +22,11 @@ services:
       - NEXT_PUBLIC_CREDENTIALS_ENABLED=true
       - DISABLE_NEW_SSO_USERS=false
       - NEXT_PUBLIC_EMAIL_PROVIDER=false
+    depends_on:
+      linkwarden-db:
+        condition: service_healthy
+      linkwarden-meilisearch:
+        condition: service_started
     ports:
       - 3000:3000/tcp
     networks:
@@ -42,6 +49,34 @@ services:
       - "traefik.http.routers.linkwarden-rtr.middlewares=chain-authelia@file"
       - "traefik.http.routers.linkwarden-rtr.service=linkwarden-svc"
       - "traefik.http.services.linkwarden-svc.loadbalancer.server.port=3000"
+  linkwarden-db:
+    hostname: linkwarden-db
+    container_name: linkwarden-db
+    image: postgres:16-alpine
+    restart: unless-stopped
+    environment:
+      - POSTGRES_PASSWORD=${LINKWARDEN_DB_PASSWORD}
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/linkwarden/db:/var/lib/postgresql/data:rw
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres -d postgres"]
+      interval: 10s
+      timeout: 10s
+      retries: 5
+      start_period: 30s
+  linkwarden-meilisearch:
+    hostname: linkwarden-meilisearch
+    container_name: linkwarden-meilisearch
+    image: getmeili/meilisearch:v1.13.3
+    restart: unless-stopped
+    environment:
+      - MEILI_MASTER_KEY=${LINKWARDEN_MEILI_MASTER_KEY}
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/linkwarden/meili:/meili_data:rw
 networks:
   proxy:
     driver: bridge

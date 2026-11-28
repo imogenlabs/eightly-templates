@@ -1,12 +1,40 @@
-version: "3"
+---
 services:
   parseable:
-    image: ghcr.io/parseablehq/parseable:latest
+    hostname: parseable
     container_name: parseable
+    image: ghcr.io/parseablehq/parseable:latest
     restart: unless-stopped
+    # The image starts with no storage mode and exits; local-store keeps events on this box.
+    command: ["/bin/parseable", "local-store"]
+    user: "${PUID:-1000}:${PGID:-1000}"
     environment:
-      - PUID=${PUID:-1000}
-      - PGID=${PGID:-1000}
-      - TZ=${TZ}
+      - TZ=${TZ:-UTC}
+      - P_USERNAME=admin
+      - P_PASSWORD=${PARSEABLE_ADMIN_PASSWORD}
+      - P_ADDR=0.0.0.0:8000
+      - P_FS_DIR=/parseable/data
+      - P_STAGING_DIR=/parseable/staging
+      - P_CHECK_UPDATE=false
+      - P_SEND_ANONYMOUS_USAGE_DATA=false
+    ports:
+      - 8000:8000/tcp
+    networks:
+      - proxy
     volumes:
-      - ${APPFOLDER}/parseable:/config
+      - ${APPFOLDER}/parseable/data:/parseable/data:rw
+      - ${APPFOLDER}/parseable/staging:/parseable/staging:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.parseable-rtr.entrypoints=https"
+      - "traefik.http.routers.parseable-rtr.rule=Host(`parseable.${DOMAIN}`)"
+      - "traefik.http.routers.parseable-rtr.tls=true"
+      - "traefik.http.routers.parseable-rtr.tls.certresolver=cloudflare"
+      - "traefik.http.routers.parseable-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.parseable-rtr.service=parseable-svc"
+      - "traefik.http.services.parseable-svc.loadbalancer.server.port=8000"
+networks:
+  proxy:
+    driver: bridge
+    external: true

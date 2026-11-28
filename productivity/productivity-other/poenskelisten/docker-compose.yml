@@ -3,10 +3,22 @@ services:
   poenskelisten:
     image: ghcr.io/aunefyren/poenskelisten:latest
     container_name: poenskelisten
+    hostname: poenskelisten
     restart: unless-stopped
     environment:
       - PUID=${PUID:-1000}
       - PGID=${PGID:-1000}
-      - TZ=${TZ}
+      - TZ=${TZ:-UTC}
+      - timezone=${TZ:-UTC}
+      - externalurl=${POENSKELISTEN_EXTERNAL_URL}
+    ports:
+      - 8201:8080/tcp
+    networks:
+      - proxy
     volumes:
-      - ${APPFOLDER}/poenskelisten:/config
+      - ${APPFOLDER}/poenskelisten/files:/app/files:rw
+      - ${APPFOLDER}/poenskelisten/images:/app/images:rw
+
+networks:
+  proxy:
+    external: true

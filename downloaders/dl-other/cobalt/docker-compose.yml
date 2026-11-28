@@ -3,11 +3,18 @@ services:
   cobalt:
     image: ghcr.io/imputnet/cobalt:latest
     container_name: cobalt
+    hostname: cobalt
     restart: unless-stopped
+    init: true
     environment:
-      - PUID=${PUID:-1000}
-      - PGID=${PGID:-1000}
       - TZ=${TZ}
-      - API_URL=${COBALT_API_URL}
-    volumes:
-      - ${APPFOLDER}/cobalt:/config
+      # the public address of this instance; tunnelling only works when it matches how you reach cobalt
+      - API_URL=${COBALT_API_URL:-http://localhost:9000/}
+    ports:
+      - 9000:9000/tcp
+    networks:
+      - proxy
+networks:
+  proxy:
+    driver: bridge
+    external: true

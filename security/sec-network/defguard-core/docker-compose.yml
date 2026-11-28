@@ -5,27 +5,20 @@ services:
     container_name: defguard-core
     image: ghcr.io/defguard/defguard:latest
     restart: unless-stopped
+    depends_on:
+      defguard-core-db:
+        condition: service_healthy
     environment:
       - PGID=${PGID:-1000}
       - PUID=${PUID:-1000}
       - TZ=${TZ:-UTC}
+      - DEFGUARD_DB_HOST=defguard-core-db
       - DEFGUARD_DB_PORT=5432
       - DEFGUARD_DB_NAME=defguard
-      - DEFGUARD_URL=http://localhost:8000
-      # Was the literal `pass123`: one credential shared by every install of
-      # this template, and the first guess on any wordlist (EOS-1137).
-      - DEFGUARD_DEFAULT_ADMIN_PASSWORD=${DEFGUARD_CORE_DEFGUARD_DEFAULT_ADMIN_PASSWORD}
-      - DEFGUARD_PROXY_URL=http://IP_ADDRESS:50051
-      - DEFGUARD_COOKIE_DOMAIN=localhost
-      - DEFGUARD_LDAP_URL=ldap://IP_ADDRESS:1389
-      - DEFGUARD_LDAP_BIND_USERNAME=cn=user,ou=users,dc=example,dc=org
-      # Was the literal `user`: one credential shared by every install of
-      # this template, and the first guess on any wordlist (EOS-1137).
-      - DEFGUARD_LDAP_BIND_PASSWORD=${DEFGUARD_CORE_DEFGUARD_LDAP_BIND_PASSWORD}
-      - DEFGUARD_LDAP_USER_SEARCH_BASE=ou=users,dc=example,dc=org
-      - DEFGUARD_LDAP_GROUP_SEARCH_BASE=ou=groups,dc=example,dc=org
-      - DEFGUARD_COOKIE_INSECURE=false
-      - RUST_BACKTRACE=1
+      - DEFGUARD_DB_USER=defguard
+      - DEFGUARD_DB_PASSWORD=${DEFGUARD_CORE_DB_PASSWORD}
+      # Plain HTTP on the first visit; turn on once it sits behind HTTPS.
+      - DEFGUARD_COOKIE_INSECURE=true
       - DEFGUARD_LOG_LEVEL=${DEFGUARD_LOG_LEVEL:-info}
     ports:
       - 8000:8000/tcp
@@ -48,6 +41,25 @@ services:
       - "traefik.http.routers.defguard-core-rtr.middlewares=chain-authelia@file"
       - "traefik.http.routers.defguard-core-rtr.service=defguard-core-svc"
       - "traefik.http.services.defguard-core-svc.loadbalancer.server.port=8000"
+  defguard-core-db:
+    hostname: defguard-core-db
+    container_name: defguard-core-db
+    image: postgres:18-alpine
+    restart: unless-stopped
+    environment:
+      - POSTGRES_DB=defguard
+      - POSTGRES_USER=defguard
+      - POSTGRES_PASSWORD=${DEFGUARD_CORE_DB_PASSWORD}
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/defguard-core/db:/var/lib/postgresql:rw
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U defguard -d defguard"]
+      interval: 10s
+      timeout: 10s
+      retries: 5
+      start_period: 30s
 networks:
   proxy:
     driver: bridge

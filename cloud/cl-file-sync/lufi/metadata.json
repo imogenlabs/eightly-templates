@@ -9,11 +9,17 @@
   "configFiles": [
     {
       "path": "/home/nonroot/lufi/lufi.conf",
-      "reason": "Lufi will not serve a usable instance until lufi.conf carries the contact and report values its own template marks MANDATORY, plus the secrets used to sign session cookies; the contact address, the abuse-report address and the secret are yours, and Lufi has no sane default for any of them.",
-      "docs": "https://framagit.org/fiat-tux/hat-softwares/lufi/-/blob/master/lufi.conf.template"
+      "reason": "Lufi will not serve a usable instance until lufi.conf carries the contact and report values its own template marks mandatory plus the secret that signs session cookies; this one reads all three from the install settings.",
+      "docs": "https://framagit.org/fiat-tux/hat-softwares/lufi/-/blob/master/lufi.conf.template",
+      "seed": "seed/lufi.conf"
     }
   ],
   "publisher": "megalis-bretagne",
   "iconSource": "https://framagit.org/uploads/-/system/project/avatar/1998/lufi.png",
-  "iconSha256": "2fffa481854634e7dd57d1ddb99a66c160bea2d6df15b360f46ba9e788d12112"
+  "iconSha256": "2fffa481854634e7dd57d1ddb99a66c160bea2d6df15b360f46ba9e788d12112",
+  "requiredEnv": [
+    "LUFI_CONTACT_EMAIL",
+    "LUFI_REPORT_EMAIL",
+    "LUFI_SECRET_KEY"
+  ]
 }

@@ -1,12 +1,77 @@
-version: "3"
+---
 services:
   meme-search:
-    image: ghcr.io/neonwatty/meme_search:latest
+    hostname: meme-search
     container_name: meme-search
+    image: ghcr.io/neonwatty/meme_search:latest
+    restart: unless-stopped
+    depends_on:
+      meme-search-db:
+        condition: service_healthy
+    environment:
+      - TZ=${TZ:-UTC}
+      - DATABASE_URL=postgres://postgres:${MEME_SEARCH_DB_PASSWORD}@meme-search-db:5432/meme_search
+      - IMAGE_DESCRIPTION_PROVIDER=local
+      - MEME_SEARCH_ALLOWED_HOSTS=meme-search.${DOMAIN:-localhost}
+    ports:
+      - 3000:3000/tcp
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/meme-search/memes:/rails/public/memes:rw
+    healthcheck:
+      test: ["CMD-SHELL", "curl -fsS -o /dev/null http://127.0.0.1:3000/up || exit 1"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 60s
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.meme-search-rtr.entrypoints=https"
+      - "traefik.http.routers.meme-search-rtr.rule=Host(`meme-search.${DOMAIN}`)"
+      - "traefik.http.routers.meme-search-rtr.tls=true"
+      - "traefik.http.routers.meme-search-rtr.tls.certresolver=cloudflare"
+      - "traefik.http.routers.meme-search-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.meme-search-rtr.service=meme-search-svc"
+      - "traefik.http.services.meme-search-svc.loadbalancer.server.port=3000"
+  meme-search-jobs:
+    hostname: meme-search-jobs
+    container_name: meme-search-jobs
+    image: ghcr.io/neonwatty/meme_search:latest
+    restart: unless-stopped
+    command: ["./bin/jobs"]
+    depends_on:
+      meme-search-db:
+        condition: service_healthy
+    environment:
+      - TZ=${TZ:-UTC}
+      - DATABASE_URL=postgres://postgres:${MEME_SEARCH_DB_PASSWORD}@meme-search-db:5432/meme_search
+      - IMAGE_DESCRIPTION_PROVIDER=local
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/meme-search/memes:/rails/public/memes:rw
+  meme-search-db:
+    hostname: meme-search-db
+    container_name: meme-search-db
+    image: pgvector/pgvector:pg17
     restart: unless-stopped
     environment:
-      - PUID=${PUID:-1000}
-      - PGID=${PGID:-1000}
-      - TZ=${TZ}
+      - POSTGRES_USER=postgres
+      - POSTGRES_PASSWORD=${MEME_SEARCH_DB_PASSWORD}
+      - POSTGRES_DB=meme_search
+    networks:
+      - proxy
     volumes:
-      - ${APPFOLDER}/meme-search:/config
+      - ${APPFOLDER}/meme-search/db:/var/lib/postgresql/data:rw
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres -d meme_search"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 15s
+networks:
+  proxy:
+    driver: bridge
+    external: true

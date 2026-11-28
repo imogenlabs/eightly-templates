@@ -9,10 +9,21 @@ services:
       - PGID=${PGID:-1000}
       - PUID=${PUID:-1000}
       - TZ=${TZ:-UTC}
-      - SONARR__ENABLED=false
+      # The app refuses to start unless at least one arr is switched on and answering (it checks for up to 3 minutes),
+      # so Sonarr is the owner's: its address and API key. Each arr needs a Host even while off, or start-up stops
+      # with "options could not be loaded". To use another arr, set its ENABLED to true and fill in its address and key.
+      - SONARR__ENABLED=true
+      - SONARR__HOST=${UMLAUTADAPTARR_SONARR_HOST}
+      - SONARR__APIKEY=${UMLAUTADAPTARR_SONARR_APIKEY}
       - RADARR__ENABLED=false
+      - RADARR__HOST=http://radarr:7878
+      - RADARR__APIKEY=
       - READARR__ENABLED=false
+      - READARR__HOST=http://readarr:8787
+      - READARR__APIKEY=
       - LIDARR__ENABLED=false
+      - LIDARR__HOST=http://lidarr:8686
+      - LIDARR__APIKEY=
     ports:
       - 5005:5005/tcp
       - 5006:5006/tcp

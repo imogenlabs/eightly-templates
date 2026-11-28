@@ -10,16 +10,27 @@ services:
       - PUID=${PUID:-1000}
       - TZ=${TZ:-UTC}
       - CONFIG_DIR=/app/config
+      - MEDIAMANAGER_DATABASE__HOST=mediamanager-db
+      - MEDIAMANAGER_DATABASE__PORT=5432
+      - MEDIAMANAGER_DATABASE__USER=mediamanager
+      - MEDIAMANAGER_DATABASE__PASSWORD=${MEDIAMANAGER_DB_PASSWORD}
+      - MEDIAMANAGER_DATABASE__DBNAME=mediamanager
+      - MEDIAMANAGER_AUTH__TOKEN_SECRET=${MEDIAMANAGER_SECRET_KEY}
+      - MEDIAMANAGER_MISC__FRONTEND_URL=https://mediamanager.${DOMAIN:-localhost}
+      - 'MEDIAMANAGER_MISC__CORS_URLS=["https://mediamanager.${DOMAIN:-localhost}","http://localhost:8000"]'
+    depends_on:
+      mediamanager-db:
+        condition: service_healthy
     ports:
       - 8000:8000/tcp
     networks:
       - proxy
     volumes:
-      - ${APPFOLDER}/media_manager/data:/data:rw
-      - ${APPFOLDER}/media_manager/data/images:/data/images:rw
-      - ${APPFOLDER}/media_manager/config:/app/config:rw
+      - unionfs_data:/data
+      - ${APPFOLDER}/mediamanager/images:/data/images:rw
+      - ${APPFOLDER}/mediamanager/config:/app/config:rw
     healthcheck:
-      test: ["CMD-SHELL", "curl -fsS -o /dev/null 'http://127.0.0.1:8000/' || exit 1"]
+      test: ["CMD-SHELL", "curl -fsS -o /dev/null http://127.0.0.1:8000/api/v1/health || exit 1"]
       interval: 30s
       timeout: 10s
       retries: 3
@@ -34,7 +45,33 @@ services:
       - "traefik.http.routers.mediamanager-rtr.middlewares=chain-authelia@file"
       - "traefik.http.routers.mediamanager-rtr.service=mediamanager-svc"
       - "traefik.http.services.mediamanager-svc.loadbalancer.server.port=8000"
+  mediamanager-db:
+    hostname: mediamanager-db
+    container_name: mediamanager-db
+    image: postgres:17
+    restart: unless-stopped
+    environment:
+      - POSTGRES_USER=mediamanager
+      - POSTGRES_PASSWORD=${MEDIAMANAGER_DB_PASSWORD}
+      - POSTGRES_DB=mediamanager
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/mediamanager/db:/var/lib/postgresql/data:rw
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U mediamanager -d mediamanager"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 15s
 networks:
   proxy:
     driver: bridge
     external: true
+volumes:
+  unionfs_data:
+    driver: local
+    driver_opts:
+      type: none
+      o: bind
+      device: ${POOL_ROOT:-/mnt}/data

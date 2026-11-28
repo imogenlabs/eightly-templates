@@ -9,9 +9,10 @@ services:
       - PGID=${PGID:-1000}
       - PUID=${PUID:-1000}
       - TZ=${TZ:-UTC}
-      - SLSKD_URL=http://IP_ADDRESS:5030
       - DOWNLOAD_PATH=/downloads
-      - BEETS_CONFIG=/config/config.yaml
+      # NAVIDROME_URL is left unset: Soulbeet then keeps its own accounts. Add it
+      # (and NAVIDROME_PUBLIC_URL) to sign in with a Navidrome server's accounts.
+      # BEETS_CONFIG is left unset: the image ships its own beets_config.yaml.
       - DATABASE_URL=sqlite:/data/soulbeet.db
     ports:
       - 9765:9765/tcp
@@ -20,7 +21,6 @@ services:
     volumes:
       - array_usenet:/downloads:rw
       - array_music:/music:rw
-      - ${APPFOLDER}/soulbeetNAVIDROME_URL:NAVIDROME_URL:rw
       - ${APPFOLDER}/soulbeet/data:/data:rw
     # EOS-2715: no health check on purpose; the image has no shell and no health check of its own, so nothing can be run inside it to check the app.
     healthcheck:

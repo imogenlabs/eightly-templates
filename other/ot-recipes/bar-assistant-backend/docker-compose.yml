@@ -3,29 +3,27 @@ services:
   bar-assistant-backend:
     hostname: bar-assistant-backend
     container_name: bar-assistant-backend
-    image: barassistant/server:v4
+    image: barassistant/server:v6
     restart: unless-stopped
+    depends_on:
+      bar-assistant-backend-meilisearch:
+        condition: service_healthy
     environment:
       - PGID=${PGID:-1000}
       - PUID=${PUID:-1000}
       - TZ=${TZ:-UTC}
-      - APP_URL=http://IP_ADDRESS:8080/bar
-      - MEILISEARCH_HOST=http://IP_ADDRESS:7700
+      - APP_URL=https://bar-assistant-backend.${DOMAIN}
+      - MEILISEARCH_HOST=http://bar-assistant-backend-meilisearch:7700
+      - MEILISEARCH_KEY=${BAR_ASSISTANT_BACKEND_MEILI_MASTER_KEY}
+      - ALLOW_REGISTRATION=true
       - CACHE_DRIVER=${CACHE_DRIVER:-file}
       - SESSION_DRIVER=${SESSION_DRIVER:-file}
-      - REDIS_HOST=localhost
     ports:
       - 8080:8080/tcp
     networks:
       - proxy
     volumes:
-      - ${APPFOLDER}/bar_assistant/data:/var/www/cocktails/storage/bar-assistant:rw
-    healthcheck:
-      test: ["CMD-SHELL", "curl -fsS -o /dev/null 'http://127.0.0.1:8080/' || exit 1"]
-      interval: 30s
-      timeout: 10s
-      retries: 3
-      start_period: 30s
+      - ${APPFOLDER}/bar-assistant-backend/data:/var/www/cocktails/storage/bar-assistant:rw
     labels:
       - "traefik.enable=true"
       - "traefik.docker.network=proxy"
@@ -36,6 +34,25 @@ services:
       - "traefik.http.routers.bar-assistant-backend-rtr.middlewares=chain-authelia@file"
       - "traefik.http.routers.bar-assistant-backend-rtr.service=bar-assistant-backend-svc"
       - "traefik.http.services.bar-assistant-backend-svc.loadbalancer.server.port=8080"
+  bar-assistant-backend-meilisearch:
+    hostname: bar-assistant-backend-meilisearch
+    container_name: bar-assistant-backend-meilisearch
+    image: getmeili/meilisearch:v1.50
+    restart: unless-stopped
+    environment:
+      - MEILI_NO_ANALYTICS=true
+      - MEILI_ENV=production
+      - MEILI_MASTER_KEY=${BAR_ASSISTANT_BACKEND_MEILI_MASTER_KEY}
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/bar-assistant-backend/meilisearch:/meili_data:rw
+    healthcheck:
+      test: ["CMD-SHELL", "curl -fsS http://127.0.0.1:7700/health || exit 1"]
+      interval: 10s
+      timeout: 10s
+      retries: 5
+      start_period: 20s
 networks:
   proxy:
     driver: bridge

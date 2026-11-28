@@ -9,30 +9,25 @@ services:
       - PGID=${PGID:-1000}
       - PUID=${PUID:-1000}
       - TZ=${TZ:-UTC}
-      - PYTHONPATH=/app:/app/api
       - PYTHONUNBUFFERED=1
       - REPO_ID=hexgrad/Kokoro-82M-v1.1-zh
-      - DEFAULT_VOICE=zf_001
+      - DEFAULT_VOICE=zf_094
       - DEFAULT_VOICE_CODE=z
       - KOKORO_V1_FILE=v1_1_zh/kokoro-v1_1-zh.pth
       - VOICES_DIR=/app/api/src/voices/v1_1_zh
-      - API_LOG_LEVEL=DEBUG
+      - API_LOG_LEVEL=INFO
       - USE_GPU=false
-      - NVIDIA_VISIBLE_DEVICES=all
-      - NVIDIA_DRIVER_CAPABILITIES=compute,utility
     ports:
       - 8880:8880/tcp
     networks:
       - proxy
-    volumes:
-      - ${APPFOLDER}/kokoro-fastapi-zh/models:/app/api/src/models:rw
-      - ${APPFOLDER}/kokoro-fastapi-zh/voices:/app/api/src/voices:rw
+    # the CPU model and voices are baked into the image; mounting folders over them hides them
     healthcheck:
-      test: ["CMD-SHELL", "curl -fsS -o /dev/null 'http://127.0.0.1:8880/' || exit 1"]
+      test: ["CMD-SHELL", "curl -fsS -o /dev/null 'http://127.0.0.1:8880/health' || exit 1"]
       interval: 30s
       timeout: 10s
       retries: 3
-      start_period: 30s
+      start_period: 120s
     labels:
       - "traefik.enable=true"
       - "traefik.docker.network=proxy"

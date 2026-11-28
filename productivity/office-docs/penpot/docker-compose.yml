@@ -3,10 +3,104 @@ services:
   penpot:
     image: penpotapp/frontend:latest
     container_name: penpot
+    hostname: penpot
     restart: unless-stopped
+    depends_on:
+      - penpot-backend
+      - penpot-exporter
     environment:
-      - PUID=${PUID:-1000}
-      - PGID=${PGID:-1000}
-      - TZ=${TZ}
+      - TZ=${TZ:-UTC}
+      - PENPOT_FLAGS=disable-email-verification disable-secure-session-cookies disable-admin-console enable-prepl-server
+      - PENPOT_PUBLIC_URI=${PENPOT_PUBLIC_URI:-http://localhost:8094}
+    ports:
+      - 8094:8080/tcp
+    networks:
+      - proxy
     volumes:
-      - ${APPFOLDER}/penpot:/config
+      - ${APPFOLDER}/penpot/assets:/opt/data/assets
+  penpot-backend:
+    image: penpotapp/backend:latest
+    container_name: penpot-backend
+    hostname: penpot-backend
+    restart: unless-stopped
+    # runs as root so it can write the assets folder on the app folder
+    user: "0:0"
+    depends_on:
+      penpot-postgres:
+        condition: service_healthy
+      penpot-valkey:
+        condition: service_healthy
+    environment:
+      - TZ=${TZ:-UTC}
+      - PENPOT_FLAGS=disable-email-verification disable-secure-session-cookies disable-admin-console enable-prepl-server
+      - PENPOT_PUBLIC_URI=${PENPOT_PUBLIC_URI:-http://localhost:8094}
+      - PENPOT_SECRET_KEY=${PENPOT_SECRET_KEY}
+      - PENPOT_DATABASE_URI=postgresql://penpot-postgres/penpot
+      - PENPOT_DATABASE_USERNAME=penpot
+      - PENPOT_DATABASE_PASSWORD=${PENPOT_DB_PASSWORD}
+      - PENPOT_REDIS_URI=redis://:${PENPOT_REDIS_PASSWORD}@penpot-valkey/0
+      - PENPOT_OBJECTS_STORAGE_BACKEND=fs
+      - PENPOT_OBJECTS_STORAGE_FS_DIRECTORY=/opt/data/assets
+      - PENPOT_TELEMETRY_ENABLED=false
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/penpot/assets:/opt/data/assets
+  penpot-exporter:
+    image: penpotapp/exporter:latest
+    container_name: penpot-exporter
+    hostname: penpot-exporter
+    restart: unless-stopped
+    depends_on:
+      penpot-valkey:
+        condition: service_healthy
+    environment:
+      - TZ=${TZ:-UTC}
+      - PENPOT_FLAGS=disable-email-verification disable-secure-session-cookies disable-admin-console enable-prepl-server
+      - PENPOT_PUBLIC_URI=${PENPOT_PUBLIC_URI:-http://localhost:8094}
+      - PENPOT_SECRET_KEY=${PENPOT_SECRET_KEY}
+      - PENPOT_INTERNAL_URI=http://penpot:8080
+      - PENPOT_REDIS_URI=redis://:${PENPOT_REDIS_PASSWORD}@penpot-valkey/0
+    networks:
+      - proxy
+  penpot-postgres:
+    image: postgres:15
+    container_name: penpot-postgres
+    hostname: penpot-postgres
+    restart: unless-stopped
+    stop_signal: SIGINT
+    environment:
+      - POSTGRES_INITDB_ARGS=--data-checksums
+      - POSTGRES_DB=penpot
+      - POSTGRES_USER=penpot
+      - POSTGRES_PASSWORD=${PENPOT_DB_PASSWORD}
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/penpot/postgres:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U penpot -d penpot"]
+      interval: 10s
+      timeout: 10s
+      retries: 5
+      start_period: 10s
+  penpot-valkey:
+    image: valkey/valkey:8.1
+    container_name: penpot-valkey
+    hostname: penpot-valkey
+    restart: unless-stopped
+    command: ["valkey-server", "--requirepass", "${PENPOT_REDIS_PASSWORD}", "--save", "", "--maxmemory", "128mb", "--maxmemory-policy", "volatile-lfu"]
+    environment:
+      - REDIS_PASSWORD=${PENPOT_REDIS_PASSWORD}
+    networks:
+      - proxy
+    healthcheck:
+      test: ["CMD-SHELL", "valkey-cli -a $$REDIS_PASSWORD ping | grep -q PONG"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 5s
+networks:
+  proxy:
+    driver: bridge
+    external: true

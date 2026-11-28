@@ -5,19 +5,30 @@ services:
     container_name: superstreamer-api
     image: superstreamerapp/api:latest
     restart: unless-stopped
+    depends_on:
+      superstreamer-api-db:
+        condition: service_healthy
+      superstreamer-api-redis:
+        condition: service_healthy
     environment:
       - PGID=${PGID:-1000}
       - PUID=${PUID:-1000}
       - TZ=${TZ:-UTC}
-      - REDIS_URI=redis://localhost:6379
-      - S3_REGION=us-east-1
-      - PORT=52001
+      - REDIS_URI=redis://:${SUPERSTREAMER_API_REDIS_PASSWORD}@superstreamer-api-redis:6379
+      - DATABASE_URI=postgresql://postgres:${SUPERSTREAMER_API_DB_PASSWORD}@superstreamer-api-db:5432/sprs
+      - SUPER_SECRET=${SUPERSTREAMER_API_SUPER_SECRET}
+      # the owner's own S3-compatible storage; the API refuses to start without these
+      - S3_ENDPOINT=${SUPERSTREAMER_API_S3_ENDPOINT}
+      - S3_REGION=${SUPERSTREAMER_API_S3_REGION:-us-east-1}
+      - S3_ACCESS_KEY=${SUPERSTREAMER_API_S3_ACCESS_ID}
+      - S3_SECRET_KEY=${SUPERSTREAMER_API_S3_ACCESS_KEY}
+      - S3_BUCKET=${SUPERSTREAMER_API_S3_BUCKET}
     ports:
-      - 52001:52001/tcp
+      - 52001:3000/tcp
     networks:
       - proxy
     healthcheck:
-      test: ["CMD-SHELL", "for f in /proc/net/tcp /proc/net/tcp6; do [ -r $$f ] || continue; while read -r n a b s r; do case \"$$a/$$s\" in *:CB21/0A) exit 0;; esac; done < $$f; done; exit 1 # port 52001 listening"]
+      test: ["CMD-SHELL", "for f in /proc/net/tcp /proc/net/tcp6; do [ -r $$f ] || continue; while read -r n a b s r; do case \"$$a/$$s\" in *:0BB8/0A) exit 0;; esac; done < $$f; done; exit 1 # port 3000 listening"]
       interval: 30s
       timeout: 10s
       retries: 3
@@ -31,7 +42,46 @@ services:
       - "traefik.http.routers.superstreamer-api-rtr.tls.certresolver=cloudflare"
       - "traefik.http.routers.superstreamer-api-rtr.middlewares=chain-authelia@file"
       - "traefik.http.routers.superstreamer-api-rtr.service=superstreamer-api-svc"
-      - "traefik.http.services.superstreamer-api-svc.loadbalancer.server.port=52001"
+      - "traefik.http.services.superstreamer-api-svc.loadbalancer.server.port=3000"
+  superstreamer-api-db:
+    hostname: superstreamer-api-db
+    container_name: superstreamer-api-db
+    image: postgres:18-alpine
+    restart: unless-stopped
+    stop_signal: SIGINT
+    environment:
+      - POSTGRES_INITDB_ARGS=--data-checksums
+      - POSTGRES_USER=postgres
+      - POSTGRES_PASSWORD=${SUPERSTREAMER_API_DB_PASSWORD}
+      - POSTGRES_DB=sprs
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/superstreamer-api/db:/var/lib/postgresql:rw
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres -d sprs"]
+      interval: 10s
+      timeout: 10s
+      retries: 5
+      start_period: 30s
+  superstreamer-api-redis:
+    hostname: superstreamer-api-redis
+    container_name: superstreamer-api-redis
+    image: redis/redis-stack-server:7.2.0-v6
+    restart: unless-stopped
+    environment:
+      - REDIS_PASSWORD=${SUPERSTREAMER_API_REDIS_PASSWORD}
+      - REDIS_ARGS=--requirepass ${SUPERSTREAMER_API_REDIS_PASSWORD}
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/superstreamer-api/redis:/data:rw
+    healthcheck:
+      test: ["CMD-SHELL", "redis-cli -a $$REDIS_PASSWORD ping | grep -q PONG"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 10s
 networks:
   proxy:
     driver: bridge

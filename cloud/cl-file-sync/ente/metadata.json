@@ -1,10 +1,23 @@
 {
   "name": "ente",
   "displayName": "Ente",
+  "description": "Ente is end-to-end encrypted photo and file storage you host yourself. This brings its own database and storage server; point the Ente apps at this box on port 8080.",
+  "projectUrl": "https://github.com/ente-io/ente",
   "author": "yoshiro-s",
   "image": "ghcr.io/ente/server:latest",
   "publisher": "ente",
   "iconSource": "https://raw.githubusercontent.com/YoshiroMaximus/unraid-templates/main/ente/ente.png",
   "iconSha256": "28689177189b1e7a81201ef450d5b9b3387cdbf33ed14a074cd83fb36356bd38",
-  "iconSourceKind": "unraid-feed"
+  "iconSourceKind": "unraid-feed",
+  "requiredEnv": [
+    "ENTE_DB_PASSWORD",
+    "ENTE_S3_PASSWORD",
+    "ENTE_ENCRYPTION_KEY",
+    "ENTE_HASH_KEY",
+    "ENTE_JWT_SECRET"
+  ],
+  "secretFormats": {
+    "ENTE_ENCRYPTION_KEY": "base64-32",
+    "ENTE_HASH_KEY": "base64-32"
+  }
 }

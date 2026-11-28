@@ -9,6 +9,10 @@ services:
       - PGID=${PGID:-1000}
       - PUID=${PUID:-1000}
       - TZ=${TZ:-UTC}
+    # the image's entrypoint is the wol CLI; serve starts the web interface on :7777
+    command: ["serve"]
     network_mode: host
+    ports:
+      - 7777:7777
     volumes:
       - ${APPFOLDER}/wol/config.yaml:/etc/wol/config.yaml:rw

@@ -1,17 +1,21 @@
-version: "3"
 services:
   frigate-notify:
+    hostname: frigate-notify
     image: ghcr.io/0x2142/frigate-notify:latest
     container_name: frigate-notify
     restart: unless-stopped
     ports:
       - 8000:8000
     environment:
-      - PUID=${PUID:-1000}
-      - PGID=${PGID:-1000}
-      - TZ=${TZ}
-    volumes:
-      - ${APPFOLDER}/frigate-notify:/config
+      - TZ=${TZ:-UTC}
+      - FN_APP__API__ENABLED=true
+      - FN_APP__API__PORT=8000
+      - FN_FRIGATE__SERVER=${FRIGATE_NOTIFY_FRIGATE_SERVER}
+      - FN_FRIGATE__WEBAPI__ENABLED=true
+      - FN_FRIGATE__WEBAPI__INTERVAL=30
+      - FN_ALERTS__NTFY__ENABLED=true
+      - FN_ALERTS__NTFY__SERVER=${FRIGATE_NOTIFY_NTFY_SERVER}
+      - FN_ALERTS__NTFY__TOPIC=${FRIGATE_NOTIFY_NTFY_TOPIC}
     networks:
       - proxy
     # EOS-2715: no health check on purpose; the image has no shell and no health check of its own, so nothing can be run inside it to check the app.

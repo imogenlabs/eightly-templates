@@ -3,10 +3,20 @@ services:
   statamic:
     image: shinsenter/statamic:latest
     container_name: statamic
+    hostname: statamic
     restart: unless-stopped
     environment:
-      - PUID=${PUID:-1000}
-      - PGID=${PGID:-1000}
-      - TZ=${TZ}
+      - TZ=${TZ:-UTC}
+      - APP_UID=${PUID:-1000}
+      - APP_GID=${PGID:-1000}
+    ports:
+      - 8192:80/tcp
+    networks:
+      - proxy
     volumes:
-      - ${APPFOLDER}/statamic:/config
+      # first start downloads Statamic into this folder (composer create-project), so allow a few minutes
+      - ${APPFOLDER}/statamic:/var/www/html
+networks:
+  proxy:
+    driver: bridge
+    external: true

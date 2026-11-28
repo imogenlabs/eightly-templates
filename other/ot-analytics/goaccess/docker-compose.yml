@@ -4,6 +4,17 @@ services:
     hostname: goaccess
     container_name: goaccess
     image: allinurl/goaccess
+    # The image's entrypoint is goaccess itself and with no arguments it only prints its help and exits.
+    # Read the access log in /var/log and write the live report; goaccess's own port 7890 is only the
+    # websocket that feeds it, so the companion goaccess-web (nginx) serves the page on 7891. The image has
+    # no web server (alpine's busybox httpd is a separate package). Point your web server or proxy at
+    # ${APPFOLDER}/goaccess/var/log/access.log (COMBINED log format).
+    entrypoint:
+      - sh
+      - -c
+      - |
+        touch /var/log/access.log
+        exec goaccess /var/log/access.log --log-format=COMBINED --real-time-html --port=7890 -o /var/www/goaccess/index.html
     restart: unless-stopped
     environment:
       - PGID=${PGID:-1000}
@@ -17,7 +28,26 @@ services:
       - ${APPFOLDER}/goaccess/var/log:/var/log:rw
       - ${APPFOLDER}/goaccess/var/www/goaccess:/var/www/goaccess:rw
     healthcheck:
-      test: ["CMD-SHELL", "wget --no-verbose --tries=1 --spider http://127.0.0.1:7890/ || exit 1"]
+      test: ["CMD-SHELL", "for f in /proc/net/tcp /proc/net/tcp6; do [ -r $$f ] || continue; while read -r n a b s r; do case \"$$a/$$s\" in *:1ED2/0A) exit 0;; esac; done < $$f; done; exit 1 # port 7890 listening"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 30s
+  goaccess-web:
+    hostname: goaccess-web
+    container_name: goaccess-web
+    image: nginx:alpine
+    restart: unless-stopped
+    depends_on:
+      - goaccess
+    ports:
+      - 7891:80/tcp
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/goaccess/var/www/goaccess:/usr/share/nginx/html:ro
+    healthcheck:
+      test: ["CMD-SHELL", "wget --no-verbose --tries=1 --spider http://127.0.0.1:80/ || exit 1"]
       interval: 30s
       timeout: 10s
       retries: 3
@@ -31,7 +61,7 @@ services:
       - "traefik.http.routers.goaccess-rtr.tls.certresolver=cloudflare"
       - "traefik.http.routers.goaccess-rtr.middlewares=chain-authelia@file"
       - "traefik.http.routers.goaccess-rtr.service=goaccess-svc"
-      - "traefik.http.services.goaccess-svc.loadbalancer.server.port=7890"
+      - "traefik.http.services.goaccess-svc.loadbalancer.server.port=80"
 networks:
   proxy:
     driver: bridge

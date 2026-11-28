@@ -1,7 +1,7 @@
 {
   "name": "pi-dash",
   "displayName": "Pi Dash",
-  "description": "Pi-Dash is a simple, lightweight dashboard for monitoring multiple Pi-hole instances. It provides a clean, at-a-glance, responsive view of your Pi-hole statistics. Before Installing: 1. create the ...",
+  "description": "Pi-Dash is a simple, lightweight dashboard for monitoring multiple Pi-hole instances, with a clean at-a-glance view of each one's statistics. After installing, add each Pi-hole's name, address and app password to config.json in the app folder and restart.",
   "projectUrl": "https://github.com/surajverma/pi-dash",
   "supportUrl": "https://github.com/surajverma/pi-dash/issues",
   "iconUrl": "https://raw.githubusercontent.com/Skylinar/unraid_templates/refs/heads/main/images/pi-dash.png?raw=true",
@@ -9,8 +9,9 @@
   "configFiles": [
     {
       "path": "/app/config.json",
-      "reason": "Pi-Dash has no Pi-hole instances to poll without config.json, so the dashboard loads empty; the file lists each Pi-hole's address together with its API token or app password.",
-      "docs": "https://github.com/surajverma/pi-dash"
+      "reason": "Pi-Dash exits at start-up with 'Config not found' without /app/config.json; the seed starts it with an empty list of Pi-holes, which the owner then fills in with their own Pi-hole addresses and app passwords.",
+      "docs": "https://github.com/surajverma/pi-dash",
+      "seed": "seed/config.json"
     }
   ],
   "publisher": "surajverma",

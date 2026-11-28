@@ -3,10 +3,21 @@ services:
   obskurnee:
     image: zblesk/obskurnee:latest
     container_name: obskurnee
+    hostname: obskurnee
     restart: unless-stopped
     environment:
-      - PUID=${PUID:-1000}
-      - PGID=${PGID:-1000}
-      - TZ=${TZ}
+      - TZ=${TZ:-UTC}
+      - SiteName=Obskurnee
+      - BaseUrl=http://localhost:8095
+      - DefaultCulture=en
+      - SymmetricSecurityKey=${OBSKURNEE_SECRET_KEY}
+    ports:
+      - 8095:8080/tcp
+    networks:
+      - proxy
     volumes:
-      - ${APPFOLDER}/obskurnee:/config
+      - ${APPFOLDER}/obskurnee:/obskurnee/data
+networks:
+  proxy:
+    driver: bridge
+    external: true

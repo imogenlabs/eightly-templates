@@ -1,27 +1,26 @@
 version: "3"
 services:
   fluxer:
-    image: valkey/valkey:8.0.6-alpine
+    image: ghcr.io/fluxerapp/fluxer:latest
     container_name: fluxer
+    hostname: fluxer
     restart: unless-stopped
-    ports:
-      - 1:8080
-      - 0:7700
-      - 1:7700
+    stop_grace_period: 130s
     environment:
-      - PUID=${PUID:-1000}
-      - PGID=${PGID:-1000}
-      - TZ=${TZ}
+      - TZ=${TZ:-UTC}
+      - FLUXER_INSTALL_METHOD=compose
+      - FLUXER_DOMAIN=${FLUXER_DOMAIN}
+      - FLUXER_SETUP_TOKEN=${FLUXER_SETUP_TOKEN}
+      # Plain HTTP on 8080 inside the container; the proxy in front handles HTTPS.
+      - FLUXER_EDGE_MODE=proxy
+    ports:
+      - 8088:8080
+      - 7881:7881/tcp
+      - 7882:7882/udp
     volumes:
-      - ${APPFOLDER}/fluxer:/config
+      - ${APPFOLDER}/fluxer:/var/lib/fluxer
     networks:
       - proxy
-    healthcheck:
-      test: ["CMD-SHELL", "wget --no-verbose --tries=1 --spider http://127.0.0.1:8080/ || exit 1"]
-      interval: 30s
-      timeout: 10s
-      retries: 3
-      start_period: 30s
     labels:
       - "traefik.enable=true"
       - "traefik.docker.network=proxy"

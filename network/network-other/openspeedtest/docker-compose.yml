@@ -7,6 +7,9 @@ services:
     environment:
       - PUID=${PUID:-1000}
       - PGID=${PGID:-1000}
-      - TZ=${TZ}
+      - TZ=${TZ:-UTC}
+    ports:
+      - 3000:3000/tcp
+      - 3443:3001/tcp
     volumes:
       - ${APPFOLDER}/openspeedtest:/config

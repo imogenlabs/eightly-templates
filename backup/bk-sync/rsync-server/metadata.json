@@ -1,10 +1,13 @@
 {
   "name": "rsync-server",
   "displayName": "Rsync Server",
-  "description": "Simple rsync server based on Alpine To be able to connect to this rsync server you need to add the SSH key of your client to the variable SSH_AUTH_KEY_1 How to create an SSH key? Log into your clie...",
+  "description": "Simple rsync server based on Alpine. Paste the public SSH key of the client that will connect (the line from its id_rsa.pub or id_ed25519.pub) into the install form; the server accepts only that key, on port 2222, and serves the folder it is given at /opt.",
   "projectUrl": "https://github.com/eea/eea.docker.rsync",
   "supportUrl": "https://github.com/eea/eea.docker.rsync/issues",
   "iconUrl": "https://upload.wikimedia.org/wikipedia/en/thumb/1/11/Newrsynclogo.png/220px-Newrsynclogo.png",
   "author": "mgutt",
-  "publisher": "eeacms"
+  "publisher": "eeacms",
+  "requiredEnv": [
+    "RSYNC_SERVER_AUTHORIZED_SSH"
+  ]
 }

@@ -1,27 +1,48 @@
 version: "3"
 services:
   dittofeed:
-    image: temporalio/auto-setup:1.18.5
+    image: dittofeed/dittofeed-lite:latest
     container_name: dittofeed
+    hostname: dittofeed
     restart: unless-stopped
+    depends_on:
+      dittofeed-db:
+        condition: service_healthy
+      dittofeed-temporal:
+        condition: service_started
+      dittofeed-clickhouse:
+        condition: service_healthy
     ports:
-      - 3000:3000
-      - 3001:3001
       - 3000:3000
     environment:
       - PUID=${PUID:-1000}
       - PGID=${PGID:-1000}
       - TZ=${TZ}
-    volumes:
-      - ${APPFOLDER}/dittofeed:/config
+      - NODE_ENV=production
+      - BOOTSTRAP=true
+      - WORKSPACE_NAME=Default
+      - AUTH_MODE=single-tenant
+      - DATABASE_HOST=dittofeed-db
+      - DATABASE_PORT=5432
+      - DATABASE_USER=postgres
+      - DATABASE_PASSWORD=${DITTOFEED_DB_PASSWORD}
+      - CLICKHOUSE_HOST=http://dittofeed-clickhouse:8123
+      - CLICKHOUSE_USER=dittofeed
+      - CLICKHOUSE_PASSWORD=${DITTOFEED_CLICKHOUSE_PASSWORD}
+      - TEMPORAL_ADDRESS=dittofeed-temporal:7233
+      - SECRET_KEY=${DITTOFEED_SECRET_KEY}
+      - PASSWORD=${DITTOFEED_ADMIN_PASSWORD}
+      - DASHBOARD_URL=${DITTOFEED_BASE_URL:-http://localhost:3000}
+      - DASHBOARD_API_BASE=${DITTOFEED_BASE_URL:-http://localhost:3000}
     networks:
       - proxy
+    # the image is node:slim, which has no wget or curl; node's own fetch does the check
     healthcheck:
-      test: ["CMD-SHELL", "wget --no-verbose --tries=1 --spider http://127.0.0.1:3000/ || exit 1"]
+      test: ["CMD", "node", "-e", "fetch('http://127.0.0.1:3000/').then(r=>process.exit(r.status<500?0:1)).catch(()=>process.exit(1))"]
       interval: 30s
       timeout: 10s
-      retries: 3
-      start_period: 30s
+      retries: 5
+      start_period: 120s
     labels:
       - "traefik.enable=true"
       - "traefik.docker.network=proxy"
@@ -32,6 +53,59 @@ services:
       - "traefik.http.routers.dittofeed-rtr.middlewares=chain-authelia@file"
       - "traefik.http.routers.dittofeed-rtr.service=dittofeed-svc"
       - "traefik.http.services.dittofeed-svc.loadbalancer.server.port=3000"
+  dittofeed-db:
+    image: postgres:15-alpine
+    container_name: dittofeed-db
+    hostname: dittofeed-db
+    restart: unless-stopped
+    environment:
+      - POSTGRES_USER=postgres
+      - POSTGRES_PASSWORD=${DITTOFEED_DB_PASSWORD}
+      - POSTGRES_DB=dittofeed
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/dittofeed/db:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres -d dittofeed"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+      start_period: 20s
+  dittofeed-temporal:
+    image: temporalio/auto-setup:1.22.4
+    container_name: dittofeed-temporal
+    hostname: dittofeed-temporal
+    restart: unless-stopped
+    depends_on:
+      dittofeed-db:
+        condition: service_healthy
+    environment:
+      - DB=postgresql
+      - DB_PORT=5432
+      - POSTGRES_USER=postgres
+      - POSTGRES_PWD=${DITTOFEED_DB_PASSWORD}
+      - POSTGRES_SEEDS=dittofeed-db
+    networks:
+      - proxy
+  dittofeed-clickhouse:
+    image: clickhouse/clickhouse-server:24.12.6.70-alpine
+    container_name: dittofeed-clickhouse
+    hostname: dittofeed-clickhouse
+    restart: unless-stopped
+    environment:
+      - CLICKHOUSE_USER=dittofeed
+      - CLICKHOUSE_PASSWORD=${DITTOFEED_CLICKHOUSE_PASSWORD}
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/dittofeed/clickhouse:/var/lib/clickhouse
+    healthcheck:
+      test: ["CMD-SHELL", "wget --no-verbose --tries=1 --spider http://127.0.0.1:8123/ping || exit 1"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+      start_period: 30s
 networks:
   proxy:
     driver: bridge

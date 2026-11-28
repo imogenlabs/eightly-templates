@@ -5,20 +5,26 @@ services:
     container_name: spotdl-webgui
     image: spotdl/spotify-downloader
     restart: unless-stopped
+    user: "${PUID:-1000}:${PGID:-1000}"
+    # image entrypoint is `spotdl`; this starts its web UI (docs: Usage > Web UI)
+    command:
+      - web
+      - --host
+      - 0.0.0.0
+      - --port
+      - "8800"
+      - --keep-alive
+      - --web-use-output-dir
+      - --output
+      - /data/media/music/{artists} - {title}.{output-ext}
     environment:
-      - PGID=${PGID:-1000}
-      - PUID=${PUID:-1000}
       - TZ=${TZ:-UTC}
-      - /etc/spotdl/config.json=False
-      - 0.0.0.0=0.0.0.0
     ports:
       - 8800:8800/tcp
     networks:
       - proxy
     volumes:
-      - /opt/music:/music:rw
-      - ${APPFOLDER}/spotdl:/appdata:rw
-      - ${APPFOLDER}/spotdl/cookies.txt:/appdata/cookies.txt:rw
+      - unionfs_data:/data
     healthcheck:
       test: ["CMD-SHELL", "for f in /proc/net/tcp /proc/net/tcp6; do [ -r $$f ] || continue; while read -r n a b s r; do case \"$$a/$$s\" in *:2260/0A) exit 0;; esac; done < $$f; done; exit 1 # port 8800 listening"]
       interval: 30s
@@ -39,3 +45,10 @@ networks:
   proxy:
     driver: bridge
     external: true
+volumes:
+  unionfs_data:
+    driver: local
+    driver_opts:
+      type: none
+      o: bind
+      device: ${POOL_ROOT:-/mnt}/data

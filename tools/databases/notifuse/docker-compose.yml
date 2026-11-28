@@ -1,34 +1,40 @@
-version: "3"
+---
 services:
   notifuse:
-    image: notifuse/notifuse:v36.0
+    hostname: notifuse
     container_name: notifuse
+    image: notifuse/notifuse:latest
     restart: unless-stopped
-    ports:
-      - 8081:8080
+    stop_grace_period: 75s
+    depends_on:
+      notifuse-db:
+        condition: service_healthy
     environment:
-      - PUID=${PUID:-1000}
-      - PGID=${PGID:-1000}
-      - TZ=${TZ}
-      - SERVER_HOST=${SERVER_HOST:-0.0.0.0}
-      - SERVER_PORT=${SERVER_PORT:-8080}
-      - DB_HOST=${DB_HOST:-postgres}
-      - DB_PORT=${DB_PORT:-5432}
-      - DB_USER=${DB_USER:-postgres}
-      - DB_PASSWORD=${DB_PASSWORD:-postgres}
-      - SECRET_KEY=${SECRET_KEY}
-      - ROOT_EMAIL=${ROOT_EMAIL}
-      - API_ENDPOINT=${API_ENDPOINT:-http://localhost:8080}
+      - TZ=${TZ:-UTC}
+      - SERVER_HOST=0.0.0.0
+      - SERVER_PORT=8080
+      - ENVIRONMENT=production
+      - DB_HOST=notifuse-db
+      - DB_PORT=5432
+      - DB_USER=postgres
+      - DB_PASSWORD=${NOTIFUSE_DB_PASSWORD}
+      - DB_PREFIX=notifuse
+      - DB_NAME=notifuse_system
+      - DB_SSLMODE=disable
+      - SECRET_KEY=${NOTIFUSE_SECRET_KEY}
+      - API_ENDPOINT=https://notifuse.${DOMAIN:-localhost}
+    ports:
+      - 8081:8080/tcp
     volumes:
-      - ${APPFOLDER}/notifuse:/config
+      - ${APPFOLDER}/notifuse/data:/app/data:rw
     networks:
       - proxy
     healthcheck:
-      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-postgres}"]
-      interval: 10s
+      test: ["CMD-SHELL", "wget -q -O /dev/null http://127.0.0.1:8080/healthz || exit 1"]
+      interval: 30s
       timeout: 5s
-      retries: 5
-      start_period: 30s
+      retries: 3
+      start_period: 60s
     labels:
       - "traefik.enable=true"
       - "traefik.docker.network=proxy"
@@ -39,6 +45,27 @@ services:
       - "traefik.http.routers.notifuse-rtr.middlewares=chain-authelia@file"
       - "traefik.http.routers.notifuse-rtr.service=notifuse-svc"
       - "traefik.http.services.notifuse-svc.loadbalancer.server.port=8080"
+  notifuse-db:
+    hostname: notifuse-db
+    container_name: notifuse-db
+    image: postgres:18-alpine
+    restart: unless-stopped
+    shm_size: 256mb
+    stop_grace_period: 1m
+    environment:
+      - POSTGRES_USER=postgres
+      - POSTGRES_PASSWORD=${NOTIFUSE_DB_PASSWORD}
+      - POSTGRES_DB=postgres
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/notifuse/db:/var/lib/postgresql:rw
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres -d postgres"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 30s
 networks:
   proxy:
     driver: bridge

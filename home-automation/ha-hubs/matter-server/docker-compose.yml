@@ -10,6 +10,9 @@ services:
       - PUID=${PUID:-1000}
       - TZ=${TZ:-UTC}
     network_mode: host
+    ports:
+      # host network: this is the WebSocket and dashboard port the server listens on
+      - 5580:5580/tcp
     volumes:
       - ${APPFOLDER}/python-matter-server/:/data/:rw
       - /run/dbus:/run/dbus:ro

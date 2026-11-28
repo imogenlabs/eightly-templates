@@ -4,23 +4,16 @@ services:
     container_name: "firefox"
     hostname: "firefox"
     image: "kasmweb/firefox:1.16.0"
-    restart: "${RESTARTAPP}"
+    restart: unless-stopped
     environment:
-      - "PGID=${PGID:-1000}"
-      - "PUID=${PUID:-1000}"
-      - "TZ=${TZ}"
-      - "UMASK=${UMASK}"
-      - "VNC_PW=${VNC_PW}"
-      - "VNC_RESOLUTION=${VNC_RESOLUTION}"
+      - "TZ=${TZ:-UTC}"
+      - "VNC_PW=${FIREFOX_VNC_PASSWORD}"
+      - "VNC_RESOLUTION=${VNC_RESOLUTION:-1280x720}"
     networks:
-      - ${DOCKERNETWORK}
-    security_opt:
-      - "${SECURITYOPS}:${SECURITYOPSSET}"
-    volumes:
-      - "/etc/localtime:/etc/localtime:ro"
-      - "${APPFOLDER}/firefox:/config:rw"
-      - "unionfs:/mnt:rw"
+      - proxy
     shm_size: "512m"
+    ports:
+      - "6919:6901"
     labels:
       - "traefik.enable=true"
       - "traefik.docker.network=proxy"
@@ -37,10 +30,3 @@ networks:
   proxy:
     driver: bridge
     external: true
-volumes:
-  unionfs:
-    driver: local
-    driver_opts:
-      type: none
-      o: bind
-      device: ${POOL_ROOT:-/mnt}

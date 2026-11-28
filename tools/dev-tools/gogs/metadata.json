@@ -6,5 +6,16 @@
   "author": "dibbz",
   "publisher": "gogs",
   "iconSource": "https://raw.githubusercontent.com/quimnut/unraid-docker-templates/master/quimnut/gogs.png",
-  "iconSha256": "8566f632d0ae202c5cc741a9c60779ccc21f87846f0d5921ce4ef3c89f6f81cb"
+  "iconSha256": "8566f632d0ae202c5cc741a9c60779ccc21f87846f0d5921ce4ef3c89f6f81cb",
+  "requiredEnv": [
+    "GOGS_SECRET_KEY"
+  ],
+  "configFiles": [
+    {
+      "path": "/data/gogs/conf/app.ini",
+      "seed": "seed/app.ini",
+      "reason": "Gogs refuses to start without an app.ini and also refuses its built-in default secret key.",
+      "docs": "https://github.com/gogs/gogs/blob/main/docker/README.md"
+    }
+  ]
 }

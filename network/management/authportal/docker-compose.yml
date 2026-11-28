@@ -9,24 +9,29 @@ services:
       - PGID=${PGID:-1000}
       - PUID=${PUID:-1000}
       - TZ=${TZ:-UTC}
-      # Base64-encoded 32-byte key (openssl rand -base64 32).
-      - DATA_KEY=${DATA_KEY}
-      - SESSION_SECRET=${SESSION_SECRET}
-      - DATABASE_URL=postgres://POSTGRES_USER:POSTGRES_PASSWORD@POSTGRES_IP:5432/AuthPortaldb?sslmode=disable
-      - APP_BASE_URL=http://IP_ADDRESS:PORT
+      - APP_BASE_URL=${AUTHPORTAL_BASE_URL:-http://localhost:8080}
+      # Base64-encoded 32-byte key; the install form makes one up in that form.
+      - DATA_KEY=${AUTHPORTAL_DATA_KEY}
+      - SESSION_SECRET=${AUTHPORTAL_SESSION_SECRET}
+      # Comma-separated username:email pairs made admin on first start.
+      - ADMIN_BOOTSTRAP_USERS=${AUTHPORTAL_ADMIN_BOOTSTRAP_USERS}
+      - DATABASE_URL=postgres://authportal:${AUTHPORTAL_DB_PASSWORD}@authportal-db:5432/authportaldb?sslmode=disable
       - MEDIA_SERVER=${MEDIA_SERVER:-plex}
       - FORCE_SECURE_COOKIE=${FORCE_SECURE_COOKIE:-0}
       - FORCE_HSTS=${FORCE_HSTS:-0}
       - EMBY_APP_NAME=AuthPortal
       - JELLYFIN_APP_NAME=AuthPortal
-      - OIDC_ISSUER_URL=http://IP_ADDRESS:PORT
+      - OIDC_ISSUER=${AUTHPORTAL_BASE_URL:-http://localhost:8080}
       - LOG_LEVEL=${LOG_LEVEL:-INFO}
+    depends_on:
+      authportal-db:
+        condition: service_healthy
     ports:
       - 8080:8080/tcp
     networks:
       - proxy
     healthcheck:
-      test: ["CMD-SHELL", "wget --no-verbose --tries=1 --spider http://127.0.0.1:8080/ || exit 1"]
+      test: ["CMD-SHELL", "wget -qO- --header='Host: 127.0.0.1' http://127.0.0.1:8080/healthz >/dev/null || exit 1"]
       interval: 30s
       timeout: 10s
       retries: 3
@@ -41,6 +46,25 @@ services:
       - "traefik.http.routers.authportal-rtr.middlewares=chain-authelia@file"
       - "traefik.http.routers.authportal-rtr.service=authportal-svc"
       - "traefik.http.services.authportal-svc.loadbalancer.server.port=8080"
+  authportal-db:
+    hostname: authportal-db
+    container_name: authportal-db
+    image: postgres:17-alpine
+    restart: unless-stopped
+    environment:
+      - POSTGRES_DB=authportaldb
+      - POSTGRES_USER=authportal
+      - POSTGRES_PASSWORD=${AUTHPORTAL_DB_PASSWORD}
+      - TZ=${TZ:-UTC}
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/authportal/db:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U authportal -d authportaldb"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
 networks:
   proxy:
     driver: bridge

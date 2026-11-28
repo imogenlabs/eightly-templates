@@ -5,12 +5,17 @@ services:
     container_name: unmanic-central-datastore
     image: ghcr.io/unmanic/unmanic-central-datastore:latest
     restart: unless-stopped
+    depends_on:
+      unmanic-central-datastore-db:
+        condition: service_healthy
     environment:
       - PGID=${PGID:-1000}
       - PUID=${PUID:-1000}
       - TZ=${TZ:-UTC}
+      - UNMANIC_CENTRAL_DATASTORE_PASSWORD=${UNMANIC_CENTRAL_DATASTORE_PASSWORD}
       - UNMANIC_CENTRAL_POSTGRES_USERNAME=postgres
-      - UNMANIC_CENTRAL_POSTGRES_HOST=postgres
+      - UNMANIC_CENTRAL_POSTGRES_PASSWORD=${UNMANIC_CENTRAL_DATASTORE_DB_PASSWORD}
+      - UNMANIC_CENTRAL_POSTGRES_HOST=unmanic-central-datastore-db
       - UNMANIC_CENTRAL_POSTGRES_DB=unmanic
       - UNMANIC_CENTRAL_NAME=Unmanic Central DB
       - UNMANIC_CENTRAL_PATH_PREFIX=/unmanic
@@ -36,6 +41,25 @@ services:
       - "traefik.http.routers.unmanic-central-datastore-rtr.middlewares=chain-authelia@file"
       - "traefik.http.routers.unmanic-central-datastore-rtr.service=unmanic-central-datastore-svc"
       - "traefik.http.services.unmanic-central-datastore-svc.loadbalancer.server.port=8889"
+  unmanic-central-datastore-db:
+    hostname: unmanic-central-datastore-db
+    container_name: unmanic-central-datastore-db
+    image: postgres:17-bookworm
+    restart: unless-stopped
+    environment:
+      - POSTGRES_USER=postgres
+      - POSTGRES_PASSWORD=${UNMANIC_CENTRAL_DATASTORE_DB_PASSWORD}
+      - POSTGRES_DB=unmanic
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/unmanic-central-datastore/db:/var/lib/postgresql/data:rw
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres -d unmanic"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 30s
 networks:
   proxy:
     driver: bridge

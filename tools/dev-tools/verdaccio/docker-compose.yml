@@ -14,7 +14,7 @@ services:
     networks:
       - proxy
     volumes:
-      - ${APPFOLDER}/verdaccio/verdaccio/conf:/verdaccio/conf:rw
+      - ${APPFOLDER}/verdaccio/verdaccio/conf/config.yaml:/verdaccio/conf/config.yaml:rw
     healthcheck:
       test: ["CMD", "wget", "--spider", "-q", "http://127.0.0.1:4873/-/ping"]
       interval: 30s

@@ -1,12 +1,35 @@
-version: "3"
 services:
   lute:
     image: jzohrab/lute3:latest
+    hostname: lute
     container_name: lute
     restart: unless-stopped
     environment:
-      - PUID=${PUID:-1000}
-      - PGID=${PGID:-1000}
-      - TZ=${TZ}
+      - TZ=${TZ:-UTC}
+    ports:
+      - 5001:5001/tcp
+    networks:
+      - proxy
     volumes:
-      - ${APPFOLDER}/lute:/config
+      - ${APPFOLDER}/lute/data:/lute_data:rw
+      - ${APPFOLDER}/lute/backup:/lute_backup:rw
+    healthcheck:
+      test: ["CMD-SHELL", "python -c \"import urllib.request; urllib.request.urlopen('http://127.0.0.1:5001/')\" || exit 1"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 30s
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.lute-rtr.entrypoints=https"
+      - "traefik.http.routers.lute-rtr.rule=Host(`lute.${DOMAIN}`)"
+      - "traefik.http.routers.lute-rtr.tls=true"
+      - "traefik.http.routers.lute-rtr.tls.certresolver=cloudflare"
+      - "traefik.http.routers.lute-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.lute-rtr.service=lute-svc"
+      - "traefik.http.services.lute-svc.loadbalancer.server.port=5001"
+networks:
+  proxy:
+    driver: bridge
+    external: true

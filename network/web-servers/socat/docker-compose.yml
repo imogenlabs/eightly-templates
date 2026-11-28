@@ -9,9 +9,10 @@ services:
       - PGID=${PGID:-1000}
       - PUID=${PUID:-1000}
       - TZ=${TZ:-UTC}
+      - LISTEN_PORT=8443
+      - FORWARD_PORT=${SOCAT_FORWARD_PORT:-80}
     ports:
-      - 443:443/tcp
-      - 100:PGID/tcp
+      - 8443:8443/tcp
     networks:
       - proxy
     labels:
@@ -23,7 +24,7 @@ services:
       - "traefik.http.routers.socat-rtr.tls.certresolver=cloudflare"
       - "traefik.http.routers.socat-rtr.middlewares=chain-authelia@file"
       - "traefik.http.routers.socat-rtr.service=socat-svc"
-      - "traefik.http.services.socat-svc.loadbalancer.server.port=443"
+      - "traefik.http.services.socat-svc.loadbalancer.server.port=8443"
 networks:
   proxy:
     driver: bridge

@@ -1,19 +1,15 @@
 {
   "name": "chhoto-url",
   "displayName": "Chhoto Url",
-  "description": "A simple selfhosted URL shortener with no unnecessary features. Simplicity and speed are the main foci of this project. The docker image is ~6 MB (compressed), and it uses 5 MB of RAM under regular use.\n\nSetup:\nmkdir ${APPFOLDER}/chhoto-url\ntouch ${APPFOLDER}/chhoto-url/urls.sqlite",
+  "description": "A simple selfhosted URL shortener with no unnecessary features. Simplicity and speed are the main foci of this project. The docker image is ~6 MB (compressed), and it uses 5 MB of RAM under regular use.",
   "projectUrl": "https://github.com/SinTan1729/chhoto-url",
   "supportUrl": "https://github.com/SinTan1729/chhoto-url/issues",
   "iconUrl": "https://raw.githubusercontent.com/Collectathon/unraid-templates/refs/heads/main/icons/chhoto-url.png",
   "author": "collectathon",
-  "configFiles": [
-    {
-      "path": "/urls.sqlite",
-      "reason": "Chhoto URL keeps every shortened link in this SQLite file and creates the schema on first run, but the file has to exist at the path it was given. With a directory there it cannot open the database and exits. Create an empty file and leave it empty.",
-      "docs": "https://github.com/SinTan1729/chhoto-url/blob/main/docs/INSTALLATION.md"
-    }
-  ],
   "publisher": "sintan1729",
   "iconSource": "https://raw.githubusercontent.com/Collectathon/unraid-templates/refs/heads/main/icons/chhoto-url.png",
-  "iconSha256": "e5cf1f8f1ebb1734471b35a694c171883bfdf78395547f4c781baacede63f945"
+  "iconSha256": "e5cf1f8f1ebb1734471b35a694c171883bfdf78395547f4c781baacede63f945",
+  "requiredEnv": [
+    "CHHOTO_URL_ADMIN_PASSWORD"
+  ]
 }

@@ -6,9 +6,16 @@ services:
     image: mbirnbach/plex-overlay
     restart: unless-stopped
     environment:
-      - PGID=${PGID:-1000}
-      - PUID=${PUID:-1000}
       - TZ=${TZ:-UTC}
+      - PLEX_HOST=${PLEX_SERVER_URL}
+      - PLEX_TOKEN=${PLEX_SERVER_TOKEN}
+      - CANVAS_WIDTH=1080
+      - CANVAS_HEIGHT=1920
+      - WEBHOOK_PORT=8080
+      - STATIC_PORT=8081
+    ports:
+      - 8081:8081/tcp
+      - 18080:8080/tcp
     networks:
       - proxy
 networks:

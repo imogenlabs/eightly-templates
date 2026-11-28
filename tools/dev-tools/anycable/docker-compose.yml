@@ -1,12 +1,24 @@
-version: "3"
+---
 services:
   anycable:
-    image: anycable/anycable-go:latest
+    hostname: anycable
     container_name: anycable
+    image: anycable/anycable-go:latest
     restart: unless-stopped
     environment:
-      - PUID=${PUID:-1000}
-      - PGID=${PGID:-1000}
-      - TZ=${TZ}
-    volumes:
-      - ${APPFOLDER}/anycable:/config
+      - TZ=${TZ:-UTC}
+      - ANYCABLE_HOST=0.0.0.0
+      - ANYCABLE_PORT=8080
+      - ANYCABLE_NORPC=true
+      - ANYCABLE_BROADCAST_ADAPTER=http
+      - ANYCABLE_HTTP_BROADCAST_PORT=8090
+      - ANYCABLE_SECRET=${ANYCABLE_SECRET}
+    ports:
+      - 8580:8080/tcp
+      - 8590:8090/tcp
+    networks:
+      - proxy
+networks:
+  proxy:
+    driver: bridge
+    external: true

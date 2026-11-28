@@ -1,11 +1,22 @@
 {
   "name": "psono",
   "displayName": "Psono",
-  "description": "Secure self-hosted solution for businesses Need settings.yaml in appdata directory (Read First)",
+  "description": "Self-hosted password manager for teams and individuals, with a web client, browser extensions and mobile apps. Server keys are generated on first start and kept in the app folder.",
   "projectUrl": "https://doc.psono.com/admin/installation/install-psono-ce.html",
   "iconUrl": "https://doc.psono.com/images/hero.png",
   "author": "hoody424",
   "publisher": "psono",
   "iconSource": "https://doc.psono.com/images/hero.png",
-  "iconSha256": "bc46fedfedd1037cd637a405d67a935afb4d1164ceeb92b32b57f5c58a768024"
+  "iconSha256": "bc46fedfedd1037cd637a405d67a935afb4d1164ceeb92b32b57f5c58a768024",
+  "requiredEnv": [
+    "PSONO_DB_PASSWORD"
+  ],
+  "configFiles": [
+    {
+      "path": "/root/.psono_server/settings.yaml",
+      "seed": "seed/settings.yaml",
+      "reason": "Psono stops at start-up when it finds no settings.yaml; every real setting comes from PSONO_* environment variables.",
+      "docs": "https://doc.psono.com/admin/other/environment-variables.html"
+    }
+  ]
 }

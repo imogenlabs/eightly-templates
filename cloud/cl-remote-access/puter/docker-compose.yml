@@ -5,6 +5,17 @@ services:
     container_name: puter
     image: ghcr.io/heyputer/puter:latest
     restart: unless-stopped
+    # The image runs as the node user (1000); /opt/puter itself belongs to root, so the
+    # runtime folder it writes to is bound from appdata.
+    user: "1000:1000"
+    # First start writes this install's own signing secrets into config.json, which
+    # Puter reads over its defaults; later starts keep the file as it is.
+    command:
+      - sh
+      - -c
+      - |
+        [ -f /etc/puter/config.json ] || node -e "const c=require('crypto');require('fs').writeFileSync('/etc/puter/config.json',JSON.stringify({jwt_secret_v2:c.randomBytes(64).toString('hex'),url_signature_secret:c.randomBytes(64).toString('hex')}))"
+        exec node -r ./dist/src/backend/telemetry.js ./dist/src/backend/index.js
     environment:
       - PGID=${PGID:-1000}
       - PUID=${PUID:-1000}
@@ -16,8 +27,9 @@ services:
     volumes:
       - ${APPFOLDER}/puter/config:/etc/puter:rw
       - ${APPFOLDER}/puter/data:/var/puter:rw
+      - ${APPFOLDER}/puter/volatile:/opt/puter/volatile:rw
     healthcheck:
-      test: ["CMD-SHELL", "wget --no-verbose --tries=1 --spider http://127.0.0.1:4100/ || exit 1"]
+      test: ["CMD-SHELL", "wget --no-verbose --tries=1 --spider http://127.0.0.1:4100/test || exit 1"]
       interval: 30s
       timeout: 10s
       retries: 3

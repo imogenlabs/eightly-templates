@@ -5,26 +5,33 @@ services:
     container_name: openclaw
     image: ghcr.io/openclaw/openclaw:latest
     restart: unless-stopped
+    init: true
+    command: ["node", "dist/index.js", "gateway", "--bind", "lan", "--port", "18789", "--allow-unconfigured"]
     environment:
       - PGID=${PGID:-1000}
       - PUID=${PUID:-1000}
       - TZ=${TZ:-UTC}
+      - HOME=/home/node
+      - OPENCLAW_HOME=/home/node
+      - OPENCLAW_STATE_DIR=/home/node/.openclaw
+      - OPENCLAW_CONFIG_PATH=/home/node/.openclaw/openclaw.json
+      - OPENCLAW_CONFIG_DIR=/home/node/.openclaw
+      - OPENCLAW_WORKSPACE_DIR=/home/node/.openclaw/workspace
       - OPENCLAW_GATEWAY_PORT=18789
-      - PATH=/home/linuxbrew/.linuxbrew/bin:/home/linuxbrew/.linuxbrew/sbin:/root/.bun/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
+      - OPENCLAW_GATEWAY_TOKEN=${OPENCLAW_GATEWAY_TOKEN}
     ports:
       - 18789:18789/tcp
     networks:
       - proxy
     volumes:
-      - ${APPFOLDER}/openclaw/config:/root/.openclaw:rw
-      - ${APPFOLDER}/openclaw/workspace:/home/node/clawd:rw
-      - ${APPFOLDER}/openclaw/projects:/projects:rw
-      - ${APPFOLDER}/openclaw/homebrew:/home/linuxbrew/.linuxbrew:rw
+      - ${APPFOLDER}/openclaw/config:/home/node/.openclaw:rw
+      - ${APPFOLDER}/openclaw/workspace:/home/node/.openclaw/workspace:rw
+      - ${APPFOLDER}/openclaw/secrets:/home/node/.config/openclaw:rw
     healthcheck:
-      test: ["CMD-SHELL", "curl -fsS -o /dev/null 'http://127.0.0.1:18789/' || exit 1"]
+      test: ["CMD", "node", "dist/docker-healthcheck.js"]
       interval: 30s
-      timeout: 10s
-      retries: 3
+      timeout: 5s
+      retries: 5
       start_period: 30s
     labels:
       - "traefik.enable=true"

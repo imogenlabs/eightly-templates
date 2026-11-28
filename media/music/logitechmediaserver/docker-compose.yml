@@ -3,15 +3,48 @@ services:
   logitechmediaserver:
     hostname: logitechmediaserver
     container_name: logitechmediaserver
-    image: snoopy86/logitechmediaserver
+    image: lmscommunity/lyrionmusicserver:latest
     restart: unless-stopped
     environment:
       - PGID=${PGID:-1000}
       - PUID=${PUID:-1000}
       - TZ=${TZ:-UTC}
+      - HTTP_PORT=9000
+    ports:
+      - 9000:9000/tcp
+      - 9090:9090/tcp
+      - 3483:3483/tcp
+      - 3483:3483/udp
     networks:
       - proxy
+    volumes:
+      - ${APPFOLDER}/logitechmediaserver:/config:rw
+      - array_music:/music:ro
+    healthcheck:
+      test: ["CMD-SHELL", "curl -fsS -o /dev/null 'http://127.0.0.1:9000/' || exit 1"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 60s
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.logitechmediaserver-rtr.entrypoints=https"
+      - "traefik.http.routers.logitechmediaserver-rtr.rule=Host(`logitechmediaserver.${DOMAIN}`)"
+      - "traefik.http.routers.logitechmediaserver-rtr.tls=true"
+      - "traefik.http.routers.logitechmediaserver-rtr.tls.certresolver=cloudflare"
+      - "traefik.http.routers.logitechmediaserver-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.logitechmediaserver-rtr.service=logitechmediaserver-svc"
+      - "traefik.http.services.logitechmediaserver-svc.loadbalancer.server.port=9000"
 networks:
   proxy:
     driver: bridge
     external: true
+
+volumes:
+  array_music:
+    driver: local
+    driver_opts:
+      type: none
+      o: bind
+      device: ${POOL_ROOT:-/mnt}/data/media/music

@@ -3,44 +3,41 @@ services:
   freescout:
     hostname: freescout
     container_name: freescout
-    image: tiredofit/freescout:latest
+    # tiredofit/freescout stopped at 1.x; the same author now ships 2.x as nfrastack/freescout
+    image: nfrastack/freescout:latest
     restart: unless-stopped
+    depends_on:
+      freescout-db:
+        condition: service_healthy
     environment:
       - PGID=${PGID:-1000}
       - PUID=${PUID:-1000}
       - TZ=${TZ:-UTC}
-      - APPLICATION_NAME=Freescout
+      - TIMEZONE=${TZ:-UTC}
+      - DB_TYPE=mariadb
+      - DB_HOST=freescout-db
       - DB_PORT=3306
       - DB_NAME=freescout
-      - DB_DATABASE=freescout
-      - DB_USER=root
-      - DB_USERNAME=root
-      # These were all the literal `password`: credentials shared by every
-      # install of this template, and the first guess on any wordlist (EOS-1137).
-      # One variable for both: they are the same database credential,
-      # duplicated the way DB_USER/DB_USERNAME above are.
+      - DB_USER=freescout
       - DB_PASS=${FREESCOUT_DB_PASSWORD}
-      - DB_PASSWORD=${FREESCOUT_DB_PASSWORD}
-      - SITE_URL=http://IP:8000
-      - DISPLAY_ERRORS=FALSE
-      - ADMIN_EMAIL=admin@example.com
+      - APP_URL=https://freescout.${DOMAIN}
+      - ADMIN_EMAIL=${FREESCOUT_ADMIN_EMAIL}
       - ADMIN_FIRST_NAME=Admin
       - ADMIN_LAST_NAME=User
-      # Was the literal `Passw0rd`: one credential shared by every install of
-      # this template, and the first guess on any wordlist (EOS-1137).
-      - ADMIN_PASS=${FREESCOUT_ADMIN_PASS}
+      - ADMIN_PASS=${FREESCOUT_ADMIN_PASSWORD}
     ports:
       - 8000:80/tcp
     networks:
       - proxy
     volumes:
-      - ${APPFOLDER}/freescout/:/data:rw
+      - ${APPFOLDER}/freescout/data:/data:rw
+      - ${APPFOLDER}/freescout/logs:/logs:rw
     healthcheck:
       test: ["CMD-SHELL", "wget --no-verbose --tries=1 --spider http://127.0.0.1:80/ || exit 1"]
       interval: 30s
       timeout: 10s
       retries: 3
-      start_period: 30s
+      start_period: 300s
     labels:
       - "traefik.enable=true"
       - "traefik.docker.network=proxy"
@@ -51,6 +48,27 @@ services:
       - "traefik.http.routers.freescout-rtr.middlewares=chain-authelia@file"
       - "traefik.http.routers.freescout-rtr.service=freescout-svc"
       - "traefik.http.services.freescout-svc.loadbalancer.server.port=80"
+  freescout-db:
+    hostname: freescout-db
+    container_name: freescout-db
+    image: mariadb:11
+    restart: unless-stopped
+    environment:
+      - TZ=${TZ:-UTC}
+      - MARIADB_ROOT_PASSWORD=${FREESCOUT_DB_PASSWORD}
+      - MARIADB_DATABASE=freescout
+      - MARIADB_USER=freescout
+      - MARIADB_PASSWORD=${FREESCOUT_DB_PASSWORD}
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/freescout/db:/var/lib/mysql:rw
+    healthcheck:
+      test: ["CMD-SHELL", "mariadb-admin ping -h 127.0.0.1 -u root -p$$MARIADB_ROOT_PASSWORD"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+      start_period: 30s
 networks:
   proxy:
     driver: bridge

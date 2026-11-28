@@ -9,7 +9,10 @@ services:
       - PGID=${PGID:-1000}
       - PUID=${PUID:-1000}
       - TZ=${TZ:-UTC}
+      - IP=${FOGPROJECT_HOST_IP}
     network_mode: host
+    ports:
+      - 80:80/tcp
     volumes:
       - ${APPFOLDER}/fogproject/var/lib/mysql:/var/lib/mysql:rw
       - ${APPFOLDER}/fogproject/images:/images:rw

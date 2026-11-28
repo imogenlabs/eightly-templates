@@ -3,8 +3,11 @@ services:
   wger-unraid:
     hostname: wger-unraid
     container_name: wger-unraid
-    image: wger/devel:latest
+    image: wger/server:latest
     restart: unless-stopped
+    depends_on:
+      wger-unraid-db:
+        condition: service_healthy
     environment:
       - PGID=${PGID:-1000}
       - PUID=${PUID:-1000}
@@ -12,15 +15,20 @@ services:
       - DJANGO_DB_ENGINE=django.db.backends.postgresql
       - DJANGO_DB_DATABASE=wger
       - DJANGO_DB_USER=wger
+      - DJANGO_DB_PASSWORD=${WGER_UNRAID_DB_PASSWORD}
+      - DJANGO_DB_HOST=wger-unraid-db
       - DJANGO_DB_PORT=5432
-      - TIME_ZONE=US/Central
+      - TIME_ZONE=${TZ:-UTC}
       - ALLOW_REGISTRATION=True
       - ALLOW_GUEST_USERS=True
       - ENABLE_EMAIL=False
       - EMAIL_USE_TLS=False
       - EMAIL_USE_SSL=False
       - NOCAPTCHA=false
-      - DJANGO_CACHE_CLIENT_CLASS=django_redis.client.DefaultClient
+      - SECRET_KEY=${WGER_UNRAID_SECRET_KEY}
+      - SITE_URL=http://${DOMAIN:-localhost}:8000
+      - DJANGO_DEBUG=False
+      - DJANGO_PERFORM_MIGRATIONS=True
     ports:
       - 8000:8000/tcp
     networks:
@@ -29,11 +37,11 @@ services:
       - ${APPFOLDER}/wger-unraid/home/wger/media:/home/wger/media:rw
       - ${APPFOLDER}/wger-unraid/home/wger/static:/home/wger/static:rw
     healthcheck:
-      test: ["CMD-SHELL", "wget --no-verbose --tries=1 --spider http://127.0.0.1:8000/ || exit 1"]
-      interval: 30s
-      timeout: 10s
-      retries: 3
-      start_period: 30s
+      test: ["CMD", "wget", "--no-verbose", "--tries=1", "-O", "/dev/null", "http://127.0.0.1:8000/api/v2/version/"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 300s
     labels:
       - "traefik.enable=true"
       - "traefik.docker.network=proxy"
@@ -44,6 +52,26 @@ services:
       - "traefik.http.routers.wger-unraid-rtr.middlewares=chain-authelia@file"
       - "traefik.http.routers.wger-unraid-rtr.service=wger-unraid-svc"
       - "traefik.http.services.wger-unraid-svc.loadbalancer.server.port=8000"
+  wger-unraid-db:
+    hostname: wger-unraid-db
+    container_name: wger-unraid-db
+    image: postgres:15-alpine
+    restart: unless-stopped
+    shm_size: 256mb
+    environment:
+      - POSTGRES_USER=wger
+      - POSTGRES_PASSWORD=${WGER_UNRAID_DB_PASSWORD}
+      - POSTGRES_DB=wger
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/wger-unraid/db:/var/lib/postgresql/data:rw
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -h 127.0.0.1 -U wger -d wger"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 30s
 networks:
   proxy:
     driver: bridge

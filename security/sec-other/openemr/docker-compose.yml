@@ -1,12 +1,60 @@
-version: "3"
+---
 services:
   openemr:
     image: openemr/openemr:latest
     container_name: openemr
+    hostname: openemr
     restart: unless-stopped
+    # an empty app folder hides the sites tree the image ships (sqlconf.php), so the first
+    # start fails with "not configured"; copy the image's own pristine copy in when it is missing
+    command:
+      - /bin/sh
+      - -c
+      - '[ -d sites/default ] || rsync -a /swarm-pieces/sites/ sites/; exec ./openemr.sh'
+    depends_on:
+      openemr-db:
+        condition: service_healthy
     environment:
-      - PUID=${PUID:-1000}
-      - PGID=${PGID:-1000}
-      - TZ=${TZ}
+      - TZ=${TZ:-UTC}
+      - MYSQL_HOST=openemr-db
+      - MYSQL_ROOT_PASS=${OPENEMR_DB_PASSWORD}
+      - MYSQL_USER=openemr
+      - MYSQL_PASS=${OPENEMR_MYSQL_PASSWORD}
+      - OE_USER=admin
+      - OE_PASS=${OPENEMR_ADMIN_PASSWORD}
+    ports:
+      - 8091:80/tcp
+      - 8453:443/tcp
+    networks:
+      - proxy
     volumes:
-      - ${APPFOLDER}/openemr:/config
+      - ${APPFOLDER}/openemr/sites:/var/www/localhost/htdocs/openemr/sites
+    healthcheck:
+      test: ["CMD", "curl", "--fail", "--insecure", "--silent", "--location", "https://127.0.0.1/meta/health/readyz"]
+      interval: 1m
+      timeout: 5s
+      retries: 3
+      start_period: 3m
+  openemr-db:
+    image: mariadb:12
+    container_name: openemr-db
+    hostname: openemr-db
+    restart: unless-stopped
+    command: ["mariadbd", "--character-set-server=utf8mb4"]
+    environment:
+      - MYSQL_ROOT_PASSWORD=${OPENEMR_DB_PASSWORD}
+      - MARIADB_AUTO_UPGRADE=1
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/openemr/db:/var/lib/mysql
+    healthcheck:
+      test: ["CMD", "/usr/local/bin/healthcheck.sh", "--su-mysql", "--connect", "--innodb_initialized"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+      start_period: 1m
+networks:
+  proxy:
+    driver: bridge
+    external: true

@@ -5,22 +5,32 @@ services:
     container_name: twenty
     image: twentycrm/twenty:latest
     restart: unless-stopped
+    stop_grace_period: 120s
+    depends_on:
+      twenty-db:
+        condition: service_healthy
+      twenty-redis:
+        condition: service_healthy
     environment:
-      - PUID=${PUID:-1000}
-      - PGID=${PGID:-1000}
       - TZ=${TZ:-UTC}
+      - PG_DATABASE_URL=postgres://postgres:${TWENTY_DB_PASSWORD}@twenty-db:5432/default
+      - SERVER_URL=http://localhost:3000
+      - REDIS_URL=redis://:${TWENTY_REDIS_PASSWORD}@twenty-redis:6379
+      - STORAGE_TYPE=local
+      - ENCRYPTION_KEY=${TWENTY_ENCRYPTION_KEY}
+      - NODE_PORT=3000
     ports:
       - "3000:3000/tcp"
     volumes:
-      - ${APPFOLDER}/twenty/data:/data:rw
+      - ${APPFOLDER}/twenty/data:/app/packages/twenty-server/.local-storage:rw
     networks:
       - proxy
     healthcheck:
-      test: ["CMD-SHELL", "wget --no-verbose --tries=1 --spider http://127.0.0.1:3000/ || exit 1"]
-      interval: 30s
-      timeout: 10s
-      retries: 3
-      start_period: 30s
+      test: ["CMD-SHELL", "curl --fail --silent http://127.0.0.1:3000/healthz"]
+      interval: 15s
+      timeout: 5s
+      retries: 20
+      start_period: 60s
     labels:
       - "traefik.enable=true"
       - "traefik.docker.network=proxy"
@@ -31,6 +41,66 @@ services:
       - "traefik.http.routers.twenty-rtr.middlewares=chain-authelia@file"
       - "traefik.http.routers.twenty-rtr.service=twenty-svc"
       - "traefik.http.services.twenty-svc.loadbalancer.server.port=3000"
+  twenty-worker:
+    hostname: twenty-worker
+    container_name: twenty-worker
+    image: twentycrm/twenty:latest
+    restart: unless-stopped
+    command: ["yarn", "worker:prod"]
+    depends_on:
+      twenty-db:
+        condition: service_healthy
+      twenty:
+        condition: service_healthy
+    environment:
+      - TZ=${TZ:-UTC}
+      - PG_DATABASE_URL=postgres://postgres:${TWENTY_DB_PASSWORD}@twenty-db:5432/default
+      - SERVER_URL=http://localhost:3000
+      - REDIS_URL=redis://:${TWENTY_REDIS_PASSWORD}@twenty-redis:6379
+      - STORAGE_TYPE=local
+      - ENCRYPTION_KEY=${TWENTY_ENCRYPTION_KEY}
+      - DISABLE_DB_MIGRATIONS=true
+      - DISABLE_CRON_JOBS_REGISTRATION=true
+    volumes:
+      - ${APPFOLDER}/twenty/data:/app/packages/twenty-server/.local-storage:rw
+    networks:
+      - proxy
+  twenty-db:
+    hostname: twenty-db
+    container_name: twenty-db
+    image: postgres:16
+    restart: unless-stopped
+    environment:
+      - POSTGRES_USER=postgres
+      - POSTGRES_PASSWORD=${TWENTY_DB_PASSWORD}
+      - POSTGRES_DB=default
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/twenty/db:/var/lib/postgresql/data:rw
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres -d default"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+      start_period: 30s
+  twenty-redis:
+    hostname: twenty-redis
+    container_name: twenty-redis
+    image: redis:7-alpine
+    restart: unless-stopped
+    command: ["redis-server", "--requirepass", "${TWENTY_REDIS_PASSWORD}", "--maxmemory-policy", "noeviction"]
+    environment:
+      - REDISCLI_AUTH=${TWENTY_REDIS_PASSWORD}
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/twenty/redis:/data:rw
+    healthcheck:
+      test: ["CMD-SHELL", "redis-cli ping | grep -q PONG"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
 networks:
   proxy:
     driver: bridge

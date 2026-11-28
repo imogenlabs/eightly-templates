@@ -1,25 +1,36 @@
 version: "3"
 services:
   canine:
-    image: ghcr.io/caninehq/canine@sha256:d5b42dba9f763daaec3ac22b61a90f7dae0c362610a4e31810f1f47a57f7f025
+    image: ghcr.io/caninehq/canine:latest
     container_name: canine
+    hostname: canine
     restart: unless-stopped
+    depends_on:
+      canine-db:
+        condition: service_healthy
     ports:
       - 3000:3000
     environment:
-      - PUID=${PUID:-1000}
-      - PGID=${PGID:-1000}
-      - TZ=${TZ}
-    volumes:
-      - ${APPFOLDER}/canine:/config
+      - TZ=${TZ:-UTC}
+      - PORT=3000
+      - DATABASE_URL=postgres://postgres:${CANINE_DB_PASSWORD}@canine-db:5432
+      - SECRET_KEY_BASE=${CANINE_SECRET_KEY}
+      - BOOT_MODE=local
+      - APP_HOST=http://localhost:3000
+      - REMAP_LOCALHOST=host.docker.internal
+      - ALLOWED_HOSTNAME=*
+      - ACCOUNT_SIGN_IN_ONLY=true
+    # Upstream also hands the web and worker containers the Docker socket so
+    # Canine can deploy onto this machine. It is left out here: Canine deploys
+    # to the Kubernetes clusters you connect in the app.
     networks:
       - proxy
     healthcheck:
-      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-postgres}"]
-      interval: 10s
-      timeout: 5s
+      test: ["CMD-SHELL", "curl -fsS http://127.0.0.1:3000/up || exit 1"]
+      interval: 30s
+      timeout: 10s
       retries: 5
-      start_period: 30s
+      start_period: 90s
     labels:
       - "traefik.enable=true"
       - "traefik.docker.network=proxy"
@@ -30,6 +41,44 @@ services:
       - "traefik.http.routers.canine-rtr.middlewares=chain-authelia@file"
       - "traefik.http.routers.canine-rtr.service=canine-svc"
       - "traefik.http.services.canine-svc.loadbalancer.server.port=3000"
+  canine-worker:
+    image: ghcr.io/caninehq/canine:latest
+    container_name: canine-worker
+    hostname: canine-worker
+    restart: unless-stopped
+    command: ["bundle", "exec", "good_job", "start"]
+    depends_on:
+      canine-db:
+        condition: service_healthy
+    environment:
+      - TZ=${TZ:-UTC}
+      - DATABASE_URL=postgres://postgres:${CANINE_DB_PASSWORD}@canine-db:5432
+      - SECRET_KEY_BASE=${CANINE_SECRET_KEY}
+      - BOOT_MODE=local
+      - APP_HOST=http://localhost:3000
+      - REMAP_LOCALHOST=host.docker.internal
+      - ALLOWED_HOSTNAME=*
+      - LOCAL_MODE=true
+    networks:
+      - proxy
+  canine-db:
+    image: postgres:16-alpine
+    container_name: canine-db
+    hostname: canine-db
+    restart: unless-stopped
+    environment:
+      - POSTGRES_USER=postgres
+      - POSTGRES_PASSWORD=${CANINE_DB_PASSWORD}
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/canine/db:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 20s
 networks:
   proxy:
     driver: bridge

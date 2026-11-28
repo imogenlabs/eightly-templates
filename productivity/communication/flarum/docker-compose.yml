@@ -5,15 +5,20 @@ services:
     container_name: flarum
     image: crazymax/flarum:latest
     restart: unless-stopped
+    depends_on:
+      flarum-db:
+        condition: service_healthy
     environment:
       - PGID=${PGID:-1000}
       - PUID=${PUID:-1000}
       - TZ=${TZ:-UTC}
-      - FLARUM_BASE_URL=http://IP:8000
+      - FLARUM_BASE_URL=${FLARUM_BASE_URL}
       - FLARUM_FORUM_TITLE=Flarum Dockerized
+      - DB_HOST=flarum-db
       - DB_PORT=3306
       - DB_NAME=flarum
       - DB_USER=flarum
+      - DB_PASSWORD=${FLARUM_DB_PASSWORD}
       - MEMORY_LIMIT=256M
       - UPLOAD_MAX_SIZE=16M
       - OPCACHE_MEM_SIZE=128
@@ -22,7 +27,7 @@ services:
     networks:
       - proxy
     volumes:
-      - ${APPFOLDER}/flarum/:/data:rw
+      - ${APPFOLDER}/flarum/data:/data:rw
     healthcheck:
       test: ["CMD-SHELL", "wget --no-verbose --tries=1 --spider http://127.0.0.1:8000/ || exit 1"]
       interval: 30s
@@ -39,6 +44,31 @@ services:
       - "traefik.http.routers.flarum-rtr.middlewares=chain-authelia@file"
       - "traefik.http.routers.flarum-rtr.service=flarum-svc"
       - "traefik.http.services.flarum-svc.loadbalancer.server.port=8000"
+  flarum-db:
+    hostname: flarum-db
+    container_name: flarum-db
+    image: mariadb:12
+    restart: unless-stopped
+    command:
+      - mariadbd
+      - --character-set-server=utf8mb4
+      - --collation-server=utf8mb4_unicode_ci
+    environment:
+      - TZ=${TZ:-UTC}
+      - MARIADB_RANDOM_ROOT_PASSWORD=yes
+      - MYSQL_DATABASE=flarum
+      - MYSQL_USER=flarum
+      - MYSQL_PASSWORD=${FLARUM_DB_PASSWORD}
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/flarum/db:/var/lib/mysql:rw
+    healthcheck:
+      test: ["CMD", "healthcheck.sh", "--connect", "--innodb_initialized"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+      start_period: 30s
 networks:
   proxy:
     driver: bridge

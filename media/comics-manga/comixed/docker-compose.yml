@@ -9,20 +9,28 @@ services:
       - PGID=${PGID:-1000}
       - PUID=${PUID:-1000}
       - TZ=${TZ:-UTC}
+      # ComiXed's built-in H2 database is for evaluation only and its upgrades fail; use PostgreSQL
+      - SPRING_DATASOURCE_URL=jdbc:postgresql://comixed-db:5432/comixed
+      - SPRING_DATASOURCE_USERNAME=comixed
+      - SPRING_DATASOURCE_PASSWORD=${COMIXED_DB_PASSWORD}
+      - COMIXED_IMAGES_CACHE_LOCATION=/config/image-cache
+    depends_on:
+      comixed-db:
+        condition: service_healthy
     ports:
       - 7171:7171/tcp
     networks:
       - proxy
     volumes:
       - ${APPFOLDER}/comixed/library:/library:rw
-      - ${APPFOLDER}/comixed/database:/root/.comixed:rw
-      - ${APPFOLDER}/comixed/incoming:/incoming:rw
+      - ${APPFOLDER}/comixed/config:/config:rw
+      - ${APPFOLDER}/comixed/imports:/imports:rw
     healthcheck:
-      test: ["CMD-SHELL", "wget --no-verbose --tries=1 --spider http://127.0.0.1:7171/ || exit 1"]
+      test: ["CMD-SHELL", "bash -c 'exec 3<>/dev/tcp/127.0.0.1/7171'"]
       interval: 30s
       timeout: 10s
       retries: 3
-      start_period: 30s
+      start_period: 120s
     labels:
       - "traefik.enable=true"
       - "traefik.docker.network=proxy"
@@ -33,6 +41,25 @@ services:
       - "traefik.http.routers.comixed-rtr.middlewares=chain-authelia@file"
       - "traefik.http.routers.comixed-rtr.service=comixed-svc"
       - "traefik.http.services.comixed-svc.loadbalancer.server.port=7171"
+  comixed-db:
+    hostname: comixed-db
+    container_name: comixed-db
+    image: postgres:16-alpine
+    restart: unless-stopped
+    environment:
+      - POSTGRES_USER=comixed
+      - POSTGRES_PASSWORD=${COMIXED_DB_PASSWORD}
+      - POSTGRES_DB=comixed
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/comixed/db:/var/lib/postgresql/data:rw
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U comixed -d comixed"]
+      interval: 10s
+      timeout: 10s
+      retries: 5
+      start_period: 30s
 networks:
   proxy:
     driver: bridge

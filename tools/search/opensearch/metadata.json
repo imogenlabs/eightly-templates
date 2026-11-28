@@ -5,10 +5,15 @@
   "projectUrl": "https://opensearch.org/",
   "iconUrl": "https://raw.githubusercontent.com/Richy1989/unraid-icons/main/icons/opensearch.png",
   "author": "richy1989",
-  "requiredEnv": [
-    "OPENSEARCH_INITIAL_ADMIN_PASSWORD"
-  ],
   "publisher": "opensearchproject",
   "iconSource": "https://raw.githubusercontent.com/Richy1989/unraid-icons/main/icons/opensearch.png",
-  "iconSha256": "01d54290eb0596015c739d3fe2550f886570e584ab30f95a405a5fd166e90a9d"
+  "iconSha256": "01d54290eb0596015c739d3fe2550f886570e584ab30f95a405a5fd166e90a9d",
+  "configFiles": [
+    {
+      "path": "/usr/share/opensearch/config/opensearch.yml",
+      "seed": "seed/opensearch.yml",
+      "reason": "OpenSearch refuses dotted environment settings on this box, so single-node mode and the disabled security plugin are set in opensearch.yml instead.",
+      "docs": "https://opensearch.org/docs/latest/install-and-configure/configuring-opensearch/"
+    }
+  ]
 }

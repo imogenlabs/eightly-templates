@@ -5,14 +5,17 @@ services:
     container_name: medikeep
     image: ghcr.io/afairgiant/medikeep:latest
     restart: unless-stopped
+    depends_on:
+      medikeep-db:
+        condition: service_healthy
     environment:
-      - PGID=${PGID:-1000}
-      - PUID=${PUID:-1000}
-      - TZ=America/New_York
-      - DB_HOST=postgres
+      - TZ=${TZ:-America/New_York}
+      - DB_HOST=medikeep-db
       - DB_PORT=5432
       - DB_NAME=medical_records
       - DB_USER=medapp
+      - DB_PASSWORD=${MEDIKEEP_DB_PASSWORD}
+      - SECRET_KEY=${MEDIKEEP_SECRET_KEY}
       - LOG_LEVEL=INFO
       - ENABLE_SSL=false
       - SSO_PROVIDER_TYPE=oidc
@@ -27,7 +30,7 @@ services:
       - ${APPFOLDER}/medikeep/logs:/app/logs:rw
       - ${APPFOLDER}/medikeep/backups:/app/backups:rw
     healthcheck:
-      test: ["CMD-SHELL", "curl -fsS -o /dev/null 'http://127.0.0.1:8000/' || exit 1"]
+      test: ["CMD-SHELL", "curl -fsS -o /dev/null 'http://127.0.0.1:8000/health' || exit 1"]
       interval: 30s
       timeout: 10s
       retries: 3
@@ -42,6 +45,25 @@ services:
       - "traefik.http.routers.medikeep-rtr.middlewares=chain-authelia@file"
       - "traefik.http.routers.medikeep-rtr.service=medikeep-svc"
       - "traefik.http.services.medikeep-svc.loadbalancer.server.port=8000"
+  medikeep-db:
+    hostname: medikeep-db
+    container_name: medikeep-db
+    image: postgres:15-alpine
+    restart: unless-stopped
+    environment:
+      - POSTGRES_DB=medical_records
+      - POSTGRES_USER=medapp
+      - POSTGRES_PASSWORD=${MEDIKEEP_DB_PASSWORD}
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/medikeep/db:/var/lib/postgresql/data:rw
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U medapp -d medical_records"]
+      interval: 10s
+      timeout: 10s
+      retries: 5
+      start_period: 30s
 networks:
   proxy:
     driver: bridge

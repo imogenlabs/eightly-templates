@@ -5,19 +5,35 @@ services:
     container_name: qbitrr
     image: feramance/qbitrr
     restart: unless-stopped
+    # qBitrr checkpoints its database on shutdown; give it time
+    stop_grace_period: 60s
+    tty: true
     environment:
       - PGID=${PGID:-1000}
       - PUID=${PUID:-1000}
       - TZ=${TZ:-UTC}
-      - RESTART_TIMER=0
+    ports:
+      - 6969:6969/tcp
     networks:
       - proxy
     volumes:
-      - ${APPFOLDER}/qbitrr/sonarr.db:/sonarr.db:ro
-      - ${APPFOLDER}/qbitrr/radarr.db:/radarr.db:ro
-      - ${APPFOLDER}/qbitrr/completed_downloads:/completed_downloads:rw
+      # config.toml is written here on first start; set your qBittorrent and Arr details in the WebUI at :6969/ui
       - ${APPFOLDER}/qbitrr:/config:rw
+      - unionfs_data:/data
+    healthcheck:
+      test: ["CMD-SHELL", "curl -f http://127.0.0.1:6969/health || exit 1"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 60s
 networks:
   proxy:
     driver: bridge
     external: true
+volumes:
+  unionfs_data:
+    driver: local
+    driver_opts:
+      type: none
+      o: bind
+      device: ${POOL_ROOT:-/mnt}/data

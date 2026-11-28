@@ -9,8 +9,18 @@ services:
       - PGID=${PGID:-1000}
       - PUID=${PUID:-1000}
       - TZ=${TZ:-UTC}
-      - JACKETT_URL=http://jackett:9117
       - LOG_LEVEL=${LOG_LEVEL:-info}
+      - REDIS_URL=redis://:${ODIN_REDIS_PASSWORD}@odin-redis:6379
+      - ADMIN_EMAIL=${ODIN_ADMIN_EMAIL:-admin@odin.local}
+      - ADMIN_PASSWORD=${ODIN_ADMIN_PASSWORD}
+      - JACKETT_URL=${ODIN_JACKETT_URL}
+      - JACKETT_KEY=${ODIN_JACKETT_KEY}
+      - TMDB_KEY=${ODIN_TMDB_KEY}
+      - TRAKT_CLIENTID=${ODIN_TRAKT_CLIENTID}
+      - TRAKT_SECRET=${ODIN_TRAKT_SECRET}
+    depends_on:
+      odin-redis:
+        condition: service_healthy
     ports:
       - 6060:6060/tcp
     networks:
@@ -33,6 +43,23 @@ services:
       - "traefik.http.routers.odin-rtr.middlewares=chain-authelia@file"
       - "traefik.http.routers.odin-rtr.service=odin-svc"
       - "traefik.http.services.odin-svc.loadbalancer.server.port=6060"
+  odin-redis:
+    hostname: odin-redis
+    container_name: odin-redis
+    image: redis:7-alpine
+    restart: unless-stopped
+    command: ["redis-server", "--requirepass", "${ODIN_REDIS_PASSWORD}"]
+    environment:
+      - REDISCLI_AUTH=${ODIN_REDIS_PASSWORD}
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/odin/redis:/data:rw
+    healthcheck:
+      test: ["CMD-SHELL", "redis-cli ping | grep -q PONG"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
 networks:
   proxy:
     driver: bridge

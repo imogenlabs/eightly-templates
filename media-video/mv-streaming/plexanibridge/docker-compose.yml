@@ -3,24 +3,13 @@ services:
   plexanibridge:
     hostname: plexanibridge
     container_name: plexanibridge
-    image: ghcr.io/eliasbenb/plexanibridge:latest
+    image: ghcr.io/anibridge/anibridge:latest
     restart: unless-stopped
     environment:
       - PGID=${PGID:-1000}
       - PUID=${PUID:-1000}
       - TZ=${TZ:-UTC}
-      - PAB_SYNC_INTERVAL=3600
-      - PAB_FULL_SCAN=${PAB_FULL_SCAN:-False}
-      - PAB_DESTRUCTIVE_SYNC=${PAB_DESTRUCTIVE_SYNC:-False}
-      - PAB_LOG_LEVEL=${PAB_LOG_LEVEL:-INFO}
-      - PAB_DRY_RUN=${PAB_DRY_RUN:-False}
-      - PAB_BATCH_REQUESTS=${PAB_BATCH_REQUESTS:-False}
-      - PAB_SEARCH_FALLBACK_THRESHOLD=-1
-      - UMASK=002
-      - PAB_PLEX_TOKEN=${PAB_PLEX_TOKEN}
-      - PAB_PLEX_URL=${PAB_PLEX_URL}
-      - PAB_PLEX_USER=${PAB_PLEX_USER}
-      - PAB_ANILIST_TOKEN=${PAB_ANILIST_TOKEN}
+      - UMASK=${UMASK:-022}
     ports:
       - 4848:4848/tcp
     networks:
@@ -28,7 +17,7 @@ services:
     volumes:
       - ${APPFOLDER}/plexanibridge/config:/config:rw
     healthcheck:
-      test: ["CMD-SHELL", "wget -q -O /dev/null 'http://127.0.0.1:4848/identity' || exit 1"]
+      test: ["CMD-SHELL", "wget -q -O /dev/null 'http://127.0.0.1:4848/livez' || exit 1"]
       interval: 30s
       timeout: 10s
       retries: 3

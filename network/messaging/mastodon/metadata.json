@@ -1,15 +1,28 @@
 {
   "name": "mastodon",
   "displayName": "Mastodon",
-  "description": "Mastodon(https://github.com/mastodon/mastodon/) is a free, open-source social network server based on ActivityPub where users can follow friends and discover new ones..",
+  "description": "Mastodon is a free, open-source social network server based on ActivityPub, where users follow friends and discover new ones. Runs with its own PostgreSQL and Redis.",
   "projectUrl": "https://github.com/mastodon/mastodon/",
   "supportUrl": "https://github.com/linuxserver/docker-mastodon/issues/new/choose",
   "iconUrl": "https://raw.githubusercontent.com/linuxserver/docker-templates/master/linuxserver.io/img/mastodon-logo.png",
   "author": "linuxserver",
   "requiredEnv": [
-    "MASTODON_ES_PASS"
+    "MASTODON_DB_PASSWORD",
+    "MASTODON_REDIS_PASSWORD",
+    "MASTODON_SECRET_KEY",
+    "MASTODON_OTP_SECRET",
+    "MASTODON_ENCRYPTION_PRIMARY_KEY",
+    "MASTODON_ENCRYPTION_DETERMINISTIC_KEY",
+    "MASTODON_ENCRYPTION_SALT_KEY"
   ],
   "publisher": "linuxserver",
   "iconSource": "https://raw.githubusercontent.com/linuxserver/docker-templates/master/linuxserver.io/img/mastodon-logo.png",
-  "iconSha256": "ae47bd8db859242d1f9cb6dc9901ed335403e60e21b8a5cd4016d3c5227bdd20"
+  "iconSha256": "ae47bd8db859242d1f9cb6dc9901ed335403e60e21b8a5cd4016d3c5227bdd20",
+  "secretFormats": {
+    "MASTODON_SECRET_KEY": "base64-32",
+    "MASTODON_OTP_SECRET": "base64-32",
+    "MASTODON_ENCRYPTION_PRIMARY_KEY": "base64-32",
+    "MASTODON_ENCRYPTION_DETERMINISTIC_KEY": "base64-32",
+    "MASTODON_ENCRYPTION_SALT_KEY": "base64-32"
+  }
 }

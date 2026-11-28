@@ -1,12 +1,45 @@
-version: "3"
+---
 services:
   eddrit:
-    image: ghcr.io/corenting/eddrit:latest
+    hostname: eddrit
     container_name: eddrit
+    image: ghcr.io/corenting/eddrit:latest
     restart: unless-stopped
+    depends_on:
+      eddrit-valkey:
+        condition: service_healthy
     environment:
-      - PUID=${PUID:-1000}
-      - PGID=${PGID:-1000}
-      - TZ=${TZ}
+      - TZ=${TZ:-UTC}
+      - VALKEY_URL=redis://eddrit-valkey:6379
+    ports:
+      - 8086:8080/tcp
+    networks:
+      - proxy
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.eddrit-rtr.entrypoints=https"
+      - "traefik.http.routers.eddrit-rtr.rule=Host(`eddrit.${DOMAIN}`)"
+      - "traefik.http.routers.eddrit-rtr.tls=true"
+      - "traefik.http.routers.eddrit-rtr.tls.certresolver=cloudflare"
+      - "traefik.http.routers.eddrit-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.eddrit-rtr.service=eddrit-svc"
+      - "traefik.http.services.eddrit-svc.loadbalancer.server.port=8080"
+  eddrit-valkey:
+    hostname: eddrit-valkey
+    container_name: eddrit-valkey
+    image: valkey/valkey:alpine
+    restart: unless-stopped
+    networks:
+      - proxy
     volumes:
-      - ${APPFOLDER}/eddrit:/config
+      - ${APPFOLDER}/eddrit/valkey:/data:rw
+    healthcheck:
+      test: ["CMD-SHELL", "valkey-cli ping | grep -q PONG"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+networks:
+  proxy:
+    driver: bridge
+    external: true

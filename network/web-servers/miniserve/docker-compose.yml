@@ -5,6 +5,8 @@ services:
     container_name: miniserve
     image: svenstaro/miniserve:alpine
     restart: unless-stopped
+    # miniserve refuses to start without an explicit path to serve
+    command: ["/share"]
     environment:
       - PGID=${PGID:-1000}
       - PUID=${PUID:-1000}

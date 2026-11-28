@@ -3,10 +3,20 @@ services:
   gaseous:
     image: gaseousgames/gaseousserver:latest-embeddeddb
     container_name: gaseous
+    hostname: gaseous
     restart: unless-stopped
     environment:
       - PUID=${PUID:-1000}
       - PGID=${PGID:-1000}
-      - TZ=${TZ}
+      - TZ=${TZ:-UTC}
+    ports:
+      - 5198:80/tcp
+    networks:
+      - proxy
     volumes:
-      - ${APPFOLDER}/gaseous:/config
+      - ${APPFOLDER}/gaseous/data:/home/gaseous/.gaseous-server
+      - ${APPFOLDER}/gaseous/db:/var/lib/mysql
+networks:
+  proxy:
+    driver: bridge
+    external: true

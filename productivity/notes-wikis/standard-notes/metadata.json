@@ -6,5 +6,25 @@
   "publisher": "standardnotes",
   "iconSource": "https://raw.githubusercontent.com/junkerderprovinz/unraid-apps/main/standardnotes-server/icon.png",
   "iconSha256": "d1b54232614389bf6dfc3e2162efd191de70ff4d91944cd3f8234c5bc4ca2b5c",
-  "iconSourceKind": "unraid-feed"
+  "iconSourceKind": "unraid-feed",
+  "description": "Standard Notes is an end-to-end encrypted notes app. This runs your own sync server, with its database, cache and message queue included.",
+  "requiredEnv": [
+    "STANDARD_NOTES_DB_PASSWORD",
+    "STANDARD_NOTES_DB_ROOT_PASSWORD",
+    "STANDARD_NOTES_REDIS_PASSWORD",
+    "STANDARD_NOTES_JWT_SECRET",
+    "STANDARD_NOTES_VALET_TOKEN_SECRET",
+    "STANDARD_NOTES_ENCRYPTION_KEY",
+    "STANDARD_NOTES_ADMIN_KEY"
+  ],
+  "projectUrl": "https://standardnotes.com/help/self-hosting/docker",
+  "supportUrl": "https://github.com/standardnotes/server/issues",
+  "configFiles": [
+    {
+      "path": "/seed/localstack_bootstrap.sh",
+      "seed": "seed/localstack_bootstrap.sh",
+      "reason": "The sync server's message queues and topics must exist before it starts; this script creates them when LocalStack is ready.",
+      "docs": "https://github.com/standardnotes/server/blob/main/docker/localstack_bootstrap.sh"
+    }
+  ]
 }

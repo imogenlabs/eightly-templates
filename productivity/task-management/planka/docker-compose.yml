@@ -3,25 +3,29 @@ services:
   planka:
     hostname: planka
     container_name: planka
-    image: ghcr.io/plankanban/planka
+    image: ghcr.io/plankanban/planka:latest
+    user: "${PUID:-1000}:${PGID:-1000}"
+    depends_on:
+      planka-db:
+        condition: service_healthy
     restart: unless-stopped
     environment:
-      - PGID=${PGID:-1000}
-      - PUID=${PUID:-1000}
       - TZ=${TZ:-UTC}
       - BASE_URL=http://localhost:3000
-      - DATABASE_URL=postgresql://postgres@postgres/planka
-      - SECRET_KEY=notsecretkey
+      - DATABASE_URL=postgresql://postgres:${PLANKA_DB_PASSWORD}@planka-db/planka
+      - SECRET_KEY=${PLANKA_SECRET_KEY}
+      - DEFAULT_ADMIN_EMAIL=admin@planka.local
+      - DEFAULT_ADMIN_USERNAME=admin
+      - DEFAULT_ADMIN_NAME=Admin
+      - DEFAULT_ADMIN_PASSWORD=${PLANKA_ADMIN_PASSWORD}
     ports:
       - 3000:1337/tcp
     networks:
       - proxy
     volumes:
-      - ${APPFOLDER}/planka/user-avatars:/app/public/user-avatars:rw
-      - ${APPFOLDER}/planka/project-background-images:/app/public/project-background-images:rw
-      - ${APPFOLDER}/planka/attachments:/app/private/attachments:rw
+      - ${APPFOLDER}/planka/data:/app/data:rw
     healthcheck:
-      test: ["CMD-SHELL", "wget --no-verbose --tries=1 --spider http://127.0.0.1:1337/ || exit 1"]
+      test: ["CMD", "node", "./healthcheck.js"]
       interval: 30s
       timeout: 10s
       retries: 3
@@ -36,6 +40,24 @@ services:
       - "traefik.http.routers.planka-rtr.middlewares=chain-authelia@file"
       - "traefik.http.routers.planka-rtr.service=planka-svc"
       - "traefik.http.services.planka-svc.loadbalancer.server.port=1337"
+  planka-db:
+    hostname: planka-db
+    container_name: planka-db
+    image: postgres:16-alpine
+    restart: unless-stopped
+    environment:
+      - POSTGRES_DB=planka
+      - POSTGRES_USER=postgres
+      - POSTGRES_PASSWORD=${PLANKA_DB_PASSWORD}
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/planka/db:/var/lib/postgresql/data:rw
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres -d planka"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
 networks:
   proxy:
     driver: bridge

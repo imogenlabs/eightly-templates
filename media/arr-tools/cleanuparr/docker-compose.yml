@@ -8,7 +8,7 @@ services:
     environment:
       - PGID=${PGID:-1000}
       - PUID=${PUID:-1000}
-      - TZ=America/New_York
+      - TZ=${TZ:-UTC}
       - UMASK=022
       - PORT=11011
     ports:
@@ -17,9 +17,9 @@ services:
       - proxy
     volumes:
       - ${APPFOLDER}/cleanuparr:/config:rw
-      - /opt/downloads:/downloads:rw
+      - unionfs_data:/data:rw
     healthcheck:
-      test: ["CMD-SHELL", "curl -fsS -o /dev/null 'http://127.0.0.1:11011/' || exit 1"]
+      test: ["CMD-SHELL", "curl -fsS -o /dev/null 'http://127.0.0.1:11011/health' || exit 1"]
       interval: 30s
       timeout: 10s
       retries: 3
@@ -38,3 +38,10 @@ networks:
   proxy:
     driver: bridge
     external: true
+volumes:
+  unionfs_data:
+    driver: local
+    driver_opts:
+      type: none
+      o: bind
+      device: ${POOL_ROOT:-/mnt}/data

@@ -9,6 +9,14 @@ services:
       - PGID=${PGID:-1000}
       - PUID=${PUID:-1000}
       - TZ=${TZ:-UTC}
+      # without a superuser password and auto-login off, current Langflow stops on start; this keeps the login closed
+      - LANGFLOW_AUTO_LOGIN=false
+      - LANGFLOW_SUPERUSER=langflow
+      - LANGFLOW_SUPERUSER_PASSWORD=${LANGFLOW_SUPERUSER_PASSWORD}
+      - LANGFLOW_CONFIG_DIR=/app/langflow
+      - LANGFLOW_DATABASE_URL=sqlite:////app/langflow/langflow.db
+    ports:
+      - "7860:7860"
     networks:
       - proxy
     volumes:

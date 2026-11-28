@@ -5,10 +5,13 @@ services:
     container_name: kiwix-serve
     image: ghcr.io/kiwix/kiwix-serve
     restart: unless-stopped
+    user: "${PUID:-1000}:${PGID:-1000}"
+    # serves every .zim file in /data; with no file it prints its help and exits
+    command: ["*.zim"]
     environment:
-      - PGID=${PGID:-1000}
-      - PUID=${PUID:-1000}
       - TZ=${TZ:-UTC}
+      # fetched into /data at every start; replace with the ZIM file you want (https://library.kiwix.org)
+      - DOWNLOAD=${KIWIX_ZIM_URL:-https://download.kiwix.org/zim/wikipedia/wikipedia_bm_all_nopic_2026-10.zim}
     ports:
       - 8080:8080/tcp
     networks:
@@ -20,7 +23,7 @@ services:
       interval: 30s
       timeout: 10s
       retries: 3
-      start_period: 30s
+      start_period: 60s
     labels:
       - "traefik.enable=true"
       - "traefik.docker.network=proxy"

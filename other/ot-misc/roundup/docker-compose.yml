@@ -3,10 +3,21 @@ services:
   roundup:
     image: rounduptracker/roundup:latest
     container_name: roundup
+    hostname: roundup
     restart: unless-stopped
+    # Roundup's own demo mode: creates a classic tracker (sqlite) on first start and reopens it after
+    command: ["demo"]
+    user: "1000:1000"
     environment:
-      - PUID=${PUID:-1000}
-      - PGID=${PGID:-1000}
-      - TZ=${TZ}
+      - TZ=${TZ:-UTC}
+      - PORT_8080=8917
+    ports:
+      - 8917:8080/tcp
+    networks:
+      - proxy
     volumes:
-      - ${APPFOLDER}/roundup:/config
+      - ${APPFOLDER}/roundup:/usr/src/app/tracker
+networks:
+  proxy:
+    driver: bridge
+    external: true

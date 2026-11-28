@@ -5,18 +5,27 @@ services:
     container_name: stoneblock-3
     image: ratomas/stoneblock-3
     restart: unless-stopped
+    # the image runs as its own user `minecraft` (uid 1000), so the host folder must be writable by it;
+    # as another user the Forge installer cannot unpack into /data and the container loops
+    user: "1000:1000"
     environment:
       - PGID=${PGID:-1000}
       - PUID=${PUID:-1000}
       - TZ=${TZ:-UTC}
-      - EULA=false
-      - JVM_OPTS=-Xms2048m -Xmx4096m
+      - EULA=${EULA}
+      - JVM_OPTS=-Xms1024m -Xmx4096m
     ports:
       - 25565:25565/tcp
     networks:
       - proxy
     volumes:
       - ${APPFOLDER}/stoneblock-3/:/data:rw
+    healthcheck:
+      test: ["CMD-SHELL", "bash -c '</dev/tcp/127.0.0.1/25565'"]
+      interval: 30s
+      timeout: 10s
+      retries: 5
+      start_period: 30m  # first start downloads and installs the modpack
 networks:
   proxy:
     driver: bridge

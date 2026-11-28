@@ -1,12 +1,65 @@
-version: "3"
+---
 services:
   manifest:
-    image: manifestdotbuild/manifest:latest
+    hostname: manifest
     container_name: manifest
+    image: manifestdotbuild/manifest:latest
+    restart: unless-stopped
+    user: "${PUID:-1000}:${PGID:-1000}"
+    depends_on:
+      manifest-db:
+        condition: service_healthy
+    environment:
+      - TZ=${TZ:-UTC}
+      - PORT=2099
+      - DATABASE_URL=postgresql://manifest:${MANIFEST_DB_PASSWORD}@manifest-db:5432/manifest
+      - BETTER_AUTH_SECRET=${MANIFEST_SECRET_KEY}
+      - BETTER_AUTH_URL=http://localhost:2099
+      - MANIFEST_MODE=selfhosted
+      - MANIFEST_DISABLE_HSTS=1
+      - REQUEST_RECORDING_FILESYSTEM_PATH=/data/request-recordings
+    ports:
+      - 2099:2099/tcp
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/manifest/recordings:/data/request-recordings:rw
+    healthcheck:
+      test: ["CMD", "node", "-e", "fetch('http://127.0.0.1:2099/api/v1/health').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 90s
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.manifest-rtr.entrypoints=https"
+      - "traefik.http.routers.manifest-rtr.rule=Host(`manifest.${DOMAIN}`)"
+      - "traefik.http.routers.manifest-rtr.tls=true"
+      - "traefik.http.routers.manifest-rtr.tls.certresolver=cloudflare"
+      - "traefik.http.routers.manifest-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.manifest-rtr.service=manifest-svc"
+      - "traefik.http.services.manifest-svc.loadbalancer.server.port=2099"
+  manifest-db:
+    hostname: manifest-db
+    container_name: manifest-db
+    image: postgres:16-alpine
     restart: unless-stopped
     environment:
-      - PUID=${PUID:-1000}
-      - PGID=${PGID:-1000}
-      - TZ=${TZ}
+      - POSTGRES_USER=manifest
+      - POSTGRES_PASSWORD=${MANIFEST_DB_PASSWORD}
+      - POSTGRES_DB=manifest
+    networks:
+      - proxy
     volumes:
-      - ${APPFOLDER}/manifest:/config
+      - ${APPFOLDER}/manifest/db:/var/lib/postgresql/data:rw
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U manifest -d manifest"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 30s
+networks:
+  proxy:
+    driver: bridge
+    external: true

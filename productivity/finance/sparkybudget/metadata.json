@@ -1,9 +1,21 @@
 {
   "name": "sparkybudget",
   "displayName": "Sparkybudget",
-  "description": "Personal Budget management.",
+  "description": "Personal budget management: accounts, recurring budgets and spending trends, with optional SimpleFIN bank sync. Sign in as Sparky with the admin password you set at install.",
   "publisher": "codewithcj",
   "iconSource": "https://cdn.jsdelivr.net/gh/selfhst/icons@main/webp/sparkybudget.webp",
   "iconSha256": "eb926ec36e0c2f553d7c1a8c44f1d6108016aaa2744694dd42a60f6aa78fef91",
-  "iconSourceKind": "selfh.st"
+  "iconSourceKind": "selfh.st",
+  "requiredEnv": [
+    "SPARKYBUDGET_ADMIN_PASSWORD",
+    "SPARKYBUDGET_SECRET_KEY"
+  ],
+  "configFiles": [
+    {
+      "path": "/private/db/SparkyBudget.db",
+      "seed": "seed/SparkyBudget.db",
+      "reason": "upstream's database upgrade step fails on every start of a new database, so the app is started from a database already at the newest schema",
+      "docs": "https://github.com/CodeWithCJ/SparkyBudget"
+    }
+  ]
 }

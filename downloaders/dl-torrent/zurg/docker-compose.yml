@@ -3,26 +3,26 @@ services:
   zurg:
     hostname: zurg
     container_name: zurg
-    image: ghcr.io/debridmediamanager/zurg-testing:latest
+    image: ghcr.io/debridmediamanager/zurg-public:latest
     restart: unless-stopped
     environment:
       - PGID=${PGID:-1000}
       - PUID=${PUID:-1000}
       - TZ=${TZ:-UTC}
+      # zurg writes its own config.yml on first start from this token
+      - TOKEN=${ZURG_REAL_DEBRID_TOKEN}
     ports:
       - 9999:9999/tcp
     networks:
       - proxy
     volumes:
-      - ${APPFOLDER}/zurg/config.yml:/app/config.yml:rw
-      - ${APPFOLDER}/zurg/app/plex_update.sh:/app/plex_update.sh:rw
       - ${APPFOLDER}/zurg/data:/app/data:rw
     healthcheck:
-      test: ["CMD-SHELL", "wget --no-verbose --tries=1 --spider http://127.0.0.1:9999/ || exit 1"]
+      test: ["CMD-SHELL", "curl -f http://127.0.0.1:9999/http/version.txt || exit 1"]
       interval: 30s
       timeout: 10s
       retries: 3
-      start_period: 30s
+      start_period: 60s
     labels:
       - "traefik.enable=true"
       - "traefik.docker.network=proxy"

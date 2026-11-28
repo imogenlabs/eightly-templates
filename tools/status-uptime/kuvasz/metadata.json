@@ -1,19 +1,24 @@
 {
   "name": "kuvasz",
   "displayName": "Kuvasz",
-  "description": "Kuvasz [ˈkuvɒs], an open-source, self-hosted uptime &amp; SSL monitoring service, designed to help you keep track of your websites and services. It provides a modern, user-friendly interface, a pow...",
+  "description": "Kuvasz [ˈkuvɒs], an open-source, self-hosted uptime & SSL monitoring service, designed to help you keep track of your websites and services. It provides a modern, user-friendly interface, a pow...",
   "projectUrl": "https://github.com/kuvasz-uptime/kuvasz",
   "supportUrl": "https://discord.gg/p9xkjEw8ts",
   "iconUrl": "https://cdn.jsdelivr.net/gh/selfhst/icons/png/kuvasz.png",
   "author": "waazaa",
+  "publisher": "kuvaszmonitoring",
+  "iconSource": "https://cdn.jsdelivr.net/gh/selfhst/icons/png/kuvasz.png",
+  "iconSha256": "c2ddcdf7ac11445a79bdd9ec7af2fdd1a0ad280e2caadf31ab5871ba9c0448c2",
+  "requiredEnv": [
+    "KUVASZ_DB_PASSWORD",
+    "KUVASZ_ADMIN_PASSWORD"
+  ],
   "configFiles": [
     {
       "path": "/config/kuvasz.yml",
-      "reason": "Kuvasz only requires a PostgreSQL database to run and will not start without the database host and credentials, plus an admin username and password when authentication is on; there is no embedded database it can fall back to.",
-      "docs": "https://kuvasz-uptime.dev/setup/configuration/"
+      "seed": "seed/kuvasz.yml",
+      "reason": "Kuvasz stops with \"Failed to read configuration file: /config/kuvasz.yml\" when the file is missing; an empty file is a working setup",
+      "docs": "https://kuvasz-uptime.dev/setup/installation/"
     }
-  ],
-  "publisher": "kuvaszmonitoring",
-  "iconSource": "https://cdn.jsdelivr.net/gh/selfhst/icons/png/kuvasz.png",
-  "iconSha256": "c2ddcdf7ac11445a79bdd9ec7af2fdd1a0ad280e2caadf31ab5871ba9c0448c2"
+  ]
 }

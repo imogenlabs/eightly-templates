@@ -3,22 +3,28 @@ services:
   photon:
     hostname: photon
     container_name: photon
-    image: tonsnoei/docker-photon:latest
+    image: ghcr.io/rtuszik/photon-docker:latest
     restart: unless-stopped
     environment:
       - PGID=${PGID:-1000}
       - PUID=${PUID:-1000}
       - TZ=${TZ:-UTC}
+      # Andorra is a small prebuilt index so the first start finishes in minutes; set a country,
+      # a continent or planet (about 60 GB) to cover more of the map.
+      - REGION=andorra
+      - UPDATE_STRATEGY=DISABLED
     ports:
       - 2322:2322/tcp
     networks:
       - proxy
+    volumes:
+      - ${APPFOLDER}/photon/data:/photon/data:rw
     healthcheck:
-      test: ["CMD-SHELL", "wget --no-verbose --tries=1 --spider http://127.0.0.1:2322/ || exit 1"]
+      test: ["CMD-SHELL", "curl -fsS -o /dev/null http://127.0.0.1:2322/status || exit 1"]
       interval: 30s
       timeout: 10s
       retries: 3
-      start_period: 30s
+      start_period: 300s
     labels:
       - "traefik.enable=true"
       - "traefik.docker.network=proxy"

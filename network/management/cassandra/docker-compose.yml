@@ -9,6 +9,8 @@ services:
       - PGID=${PGID:-1000}
       - PUID=${PUID:-1000}
       - TZ=${TZ:-UTC}
+      # Without a cap the JVM sizes its heap from the host's RAM and is killed (exit 137) on a small box.
+      - MAX_HEAP_SIZE=512M
     ports:
       - 9042:9042/tcp
     networks:
@@ -19,8 +21,8 @@ services:
       test: ["CMD-SHELL", "nodetool status | grep -q '^UN'"]
       interval: 30s
       timeout: 10s
-      retries: 3
-      start_period: 30s
+      retries: 5
+      start_period: 120s
 networks:
   proxy:
     driver: bridge

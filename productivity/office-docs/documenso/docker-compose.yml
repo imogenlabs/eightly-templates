@@ -5,36 +5,41 @@ services:
     container_name: documenso
     image: ghcr.io/documenso/documenso:latest
     restart: unless-stopped
+    depends_on:
+      documenso-db:
+        condition: service_healthy
     environment:
       - PGID=${PGID:-1000}
       - PUID=${PUID:-1000}
       - TZ=${TZ:-UTC}
-      - NEXT_PUBLIC_WEBAPP_URL=${NEXT_PUBLIC_WEBAPP_URL}
+      - NEXTAUTH_SECRET=${DOCUMENSO_NEXTAUTH_SECRET}
+      - NEXT_PRIVATE_ENCRYPTION_KEY=${DOCUMENSO_ENCRYPTION_KEY}
+      - NEXT_PRIVATE_ENCRYPTION_SECONDARY_KEY=${DOCUMENSO_ENCRYPTION_SECONDARY_KEY}
+      - NEXT_PUBLIC_WEBAPP_URL=https://documenso.${DOMAIN}
+      - NEXT_PRIVATE_INTERNAL_WEBAPP_URL=http://127.0.0.1:3000
       - AUTH_TRUST_HOST=true
-      - NEXT_PUBLIC_DISABLE_SIGNUP=true
-      - NEXT_PRIVATE_DATABASE_URL=postgresql://user:pass@host:5432/db?sslmode=prefer
-      - NEXT_PRIVATE_DIRECT_DATABASE_URL=postgresql://user:pass@host:5432/db?sslmode=prefer
+      - NEXT_PRIVATE_DATABASE_URL=postgres://documenso:${DOCUMENSO_DB_PASSWORD}@documenso-db:5432/documenso
+      - NEXT_PRIVATE_DIRECT_DATABASE_URL=postgres://documenso:${DOCUMENSO_DB_PASSWORD}@documenso-db:5432/documenso
       - NEXT_PRIVATE_SMTP_TRANSPORT=smtp-auth
-      - NEXT_PRIVATE_SMTP_HOST=${NEXT_PRIVATE_SMTP_HOST}
+      - NEXT_PRIVATE_SMTP_HOST=${DOCUMENSO_SMTP_HOST}
       - NEXT_PRIVATE_SMTP_PORT=587
       - NEXT_PRIVATE_SMTP_FROM_NAME=Documenso
-      - NEXT_PRIVATE_SMTP_FROM_ADDRESS=${NEXT_PRIVATE_SMTP_FROM_ADDRESS}
-      - NEXT_PRIVATE_SIGNING_TRANSPORT=local
+      - NEXT_PRIVATE_SMTP_FROM_ADDRESS=${DOCUMENSO_SMTP_FROM_ADDRESS}
       - NEXT_PRIVATE_SMTP_SECURE=false
+      - NEXT_PRIVATE_SIGNING_TRANSPORT=local
       - NEXT_PRIVATE_SIGNING_LOCAL_FILE_PATH=/opt/documenso/cert.p12
       - NEXT_PUBLIC_UPLOAD_TRANSPORT=database
-      - NEXT_PRIVATE_UPLOAD_FORCE_PATH_STYLE=false
-      - NEXT_PRIVATE_UPLOAD_REGION=us-east-1
+      - NEXT_PUBLIC_DISABLE_SIGNUP=false
       - PORT=3000
       - NEXT_PUBLIC_DOCUMENT_SIZE_UPLOAD_LIMIT=25
     ports:
       - 3000:3000/tcp
     networks:
       - proxy
-    volumes:
-      - ${APPFOLDER}/documenso/cert.p12:/opt/documenso/signing:ro
+    # Documenso starts without a signing certificate (documents cannot be sealed until one is
+    # added at /opt/documenso/cert.p12), so nothing is bound here.
     healthcheck:
-      test: ["CMD-SHELL", "wget --no-verbose --tries=1 --spider http://127.0.0.1:3000/ || exit 1"]
+      test: ["CMD-SHELL", "wget --no-verbose --tries=1 --spider http://127.0.0.1:3000/api/health || exit 1"]
       interval: 30s
       timeout: 10s
       retries: 3
@@ -49,6 +54,25 @@ services:
       - "traefik.http.routers.documenso-rtr.middlewares=chain-authelia@file"
       - "traefik.http.routers.documenso-rtr.service=documenso-svc"
       - "traefik.http.services.documenso-svc.loadbalancer.server.port=3000"
+  documenso-db:
+    hostname: documenso-db
+    container_name: documenso-db
+    image: postgres:15
+    restart: unless-stopped
+    environment:
+      - POSTGRES_USER=documenso
+      - POSTGRES_PASSWORD=${DOCUMENSO_DB_PASSWORD}
+      - POSTGRES_DB=documenso
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/documenso/db:/var/lib/postgresql/data:rw
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U documenso -d documenso"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 30s
 networks:
   proxy:
     driver: bridge

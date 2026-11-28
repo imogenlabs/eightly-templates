@@ -6,14 +6,13 @@
   "supportUrl": "https://github.com/viyh/whisper/issues",
   "iconUrl": "https://raw.githubusercontent.com/nwithan8/unraid_templates/master/images/whisper-icon.png",
   "author": "grtgbln",
-  "configFiles": [
-    {
-      "path": "/usr/src/app/config.yaml",
-      "reason": "Whisper stores other people's secrets, and its config.yaml must set a secret_key that is a unique random string of 32 or more characters plus the storage backend to keep them in; a shipped key would be identical on every install and would undo the password hashing it protects.",
-      "docs": "https://github.com/viyh/whisper#configuration"
-    }
-  ],
   "publisher": "viyh",
   "iconSource": "https://raw.githubusercontent.com/nwithan8/unraid_templates/master/images/whisper-icon.png",
-  "iconSha256": "5a5613845cdcdd44e56fdb365cc613b6d0705e05abfaf945bdf713cc790fb1b7"
+  "iconSha256": "5a5613845cdcdd44e56fdb365cc613b6d0705e05abfaf945bdf713cc790fb1b7",
+  "requiredEnv": [
+    "WHISPER_SECRET_KEY"
+  ],
+  "secretFormats": {
+    "WHISPER_SECRET_KEY": "base64-32"
+  }
 }

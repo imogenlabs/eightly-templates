@@ -5,18 +5,23 @@ services:
     container_name: casdoor
     image: casbin/casdoor:latest
     restart: unless-stopped
+    command: ["--createDatabase=true"]
+    depends_on:
+      casdoor-db:
+        condition: service_healthy
     environment:
       - PGID=${PGID:-1000}
       - PUID=${PUID:-1000}
       - TZ=${TZ:-UTC}
+      - driverName=mysql
+      - dataSourceName=root:${CASDOOR_DB_PASSWORD}@tcp(casdoor-db:3306)/
+      - dbName=casdoor
     ports:
       - 8000:8000/tcp
     networks:
       - proxy
-    volumes:
-      - ${APPFOLDER}/casdoor/conf:/conf:rw
     healthcheck:
-      test: ["CMD-SHELL", "wget --no-verbose --tries=1 --spider http://127.0.0.1:8000/ || exit 1"]
+      test: ["CMD-SHELL", "curl -fsS -o /dev/null http://127.0.0.1:8000/api/health || exit 1"]
       interval: 30s
       timeout: 10s
       retries: 3
@@ -31,6 +36,23 @@ services:
       - "traefik.http.routers.casdoor-rtr.middlewares=chain-authelia@file"
       - "traefik.http.routers.casdoor-rtr.service=casdoor-svc"
       - "traefik.http.services.casdoor-svc.loadbalancer.server.port=8000"
+  casdoor-db:
+    hostname: casdoor-db
+    container_name: casdoor-db
+    image: mysql:8.0
+    restart: unless-stopped
+    environment:
+      - MYSQL_ROOT_PASSWORD=${CASDOOR_DB_PASSWORD}
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/casdoor/db:/var/lib/mysql:rw
+    healthcheck:
+      test: ["CMD-SHELL", "mysqladmin ping -h 127.0.0.1 -u root -p$$MYSQL_ROOT_PASSWORD --silent"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 60s
 networks:
   proxy:
     driver: bridge

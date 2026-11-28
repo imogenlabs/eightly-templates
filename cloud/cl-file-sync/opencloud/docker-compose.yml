@@ -5,11 +5,16 @@ services:
     container_name: opencloud
     image: opencloudeu/opencloud-rolling
     restart: unless-stopped
+    entrypoint: ["/bin/sh", "-c", "opencloud init || true; opencloud server"]
     environment:
       - PGID=${PGID:-1000}
       - PUID=${PUID:-1000}
       - TZ=${TZ:-UTC}
       - OC_INSECURE=true
+      - OC_URL=https://opencloud.${DOMAIN}
+      - PROXY_TLS=false
+      - PROXY_HTTP_ADDR=0.0.0.0:9200
+      - IDM_ADMIN_PASSWORD=${OPENCLOUD_ADMIN_PASSWORD}
       - PROXY_ENABLE_BASIC_AUTH=true
     ports:
       - 9200:9200/tcp

@@ -9,8 +9,14 @@ services:
       - PGID=${PGID:-1000}
       - PUID=${PUID:-1000}
       - TZ=${TZ:-UTC}
+      - GOGS_SECRET_KEY=${GOGS_SECRET_KEY}
+    ports:
+      - 3000:3000/tcp
+      - 10022:22/tcp
     networks:
       - proxy
+    volumes:
+      - ${APPFOLDER}/gogs:/data:rw
 networks:
   proxy:
     driver: bridge

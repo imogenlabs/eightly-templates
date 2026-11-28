@@ -3,10 +3,81 @@ services:
   piped:
     image: 1337kavin/piped:latest
     container_name: piped
+    hostname: piped
+    restart: unless-stopped
+    depends_on:
+      piped-db:
+        condition: service_healthy
+      piped-bg-helper:
+        condition: service_started
+    environment:
+      - TZ=${TZ:-UTC}
+      - PROXY_PART=http://${PIPED_PUBLIC_HOST}:8099
+      - API_URL=http://${PIPED_PUBLIC_HOST}:8098
+      - FRONTEND_URL=http://${PIPED_PUBLIC_HOST}:8097
+      - DISABLE_REGISTRATION=false
+      - BG_HELPER_URL=http://piped-bg-helper:3000
+      - HIBERNATE__CONNECTION__URL=jdbc:postgresql://piped-db:5432/piped
+      - HIBERNATE__CONNECTION__DRIVER_CLASS=org.postgresql.Driver
+      - HIBERNATE__DIALECT=org.hibernate.dialect.PostgreSQLDialect
+      - HIBERNATE__CONNECTION__USERNAME=piped
+      - HIBERNATE__CONNECTION__PASSWORD=${PIPED_DB_PASSWORD}
+    ports:
+      - 8098:8080/tcp
+    networks:
+      - proxy
+  piped-frontend:
+    image: 1337kavin/piped-frontend:latest
+    container_name: piped-frontend
+    hostname: piped-frontend
+    restart: unless-stopped
+    depends_on:
+      - piped
+    environment:
+      - TZ=${TZ:-UTC}
+      - BACKEND_HOSTNAME=${PIPED_PUBLIC_HOST}:8098
+      - HTTP_MODE=http
+      - HTTP_PORT=8080
+    ports:
+      - 8097:8080/tcp
+    networks:
+      - proxy
+  piped-proxy:
+    image: 1337kavin/piped-proxy:latest
+    container_name: piped-proxy
+    hostname: piped-proxy
+    restart: unless-stopped
+    ports:
+      - 8099:8080/tcp
+    networks:
+      - proxy
+  piped-bg-helper:
+    image: 1337kavin/bg-helper-server:latest
+    container_name: piped-bg-helper
+    hostname: piped-bg-helper
+    restart: unless-stopped
+    networks:
+      - proxy
+  piped-db:
+    image: pgautoupgrade/pgautoupgrade:16-alpine
+    container_name: piped-db
+    hostname: piped-db
     restart: unless-stopped
     environment:
-      - PUID=${PUID:-1000}
-      - PGID=${PGID:-1000}
-      - TZ=${TZ}
+      - POSTGRES_DB=piped
+      - POSTGRES_USER=piped
+      - POSTGRES_PASSWORD=${PIPED_DB_PASSWORD}
+    networks:
+      - proxy
     volumes:
-      - ${APPFOLDER}/piped:/config
+      - ${APPFOLDER}/piped/db:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U piped -d piped"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 30s
+networks:
+  proxy:
+    driver: bridge
+    external: true

@@ -3,25 +3,29 @@ services:
   whisper:
     hostname: whisper
     container_name: whisper
-    image: viyh/whisper:0.1.0-alpha
+    image: viyh/whisper:latest
     restart: unless-stopped
+    # the image's own user (65534) cannot write into the root-owned app folder
+    user: "0:0"
     environment:
-      - PGID=${PGID:-1000}
-      - PUID=${PUID:-1000}
-      - TZ=${TZ:-UTC}
+      PGID: ${PGID:-1000}
+      PUID: ${PUID:-1000}
+      TZ: ${TZ:-UTC}
+      # The whole config travels as an environment value, so no file has to exist on the host first
+      # and each install carries its own random secret_key.
+      WHISPER_CONFIG: |
+        secret_key: '${WHISPER_SECRET_KEY}'
+        trusted_proxy_count: 1
+        storage_class: whisper.storage.local.local
+        storage_config:
+          path: /tmp/whisper
     ports:
       - 8000:8000/tcp
     networks:
       - proxy
     volumes:
-      - ${APPFOLDER}/whisper/config.yaml:/usr/src/app/config.yaml:rw
       - ${APPFOLDER}/whisper/storage:/tmp/whisper:rw
-    healthcheck:
-      test: ["CMD-SHELL", "wget --no-verbose --tries=1 --spider http://127.0.0.1:8000/ || exit 1"]
-      interval: 30s
-      timeout: 10s
-      retries: 3
-      start_period: 30s
+    # no healthcheck: the image has no shell, wget or curl to run one
     labels:
       - "traefik.enable=true"
       - "traefik.docker.network=proxy"

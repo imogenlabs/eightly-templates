@@ -10,6 +10,7 @@ services:
       - PUID=${PUID:-1000}
       - TZ=${TZ:-UTC}
       - AUTOPULSE__APP__DATABASE_URL=sqlite://data/autopulse.db
+      - AUTOPULSE__AUTH__PASSWORD=${AUTOPULSE_AUTH_PASSWORD}
     ports:
       - 2875:2875/tcp
     networks:
@@ -18,7 +19,7 @@ services:
       - ${APPFOLDER}/autopulse/config.yaml:/app/config.yaml:rw
       - ${APPFOLDER}/autopulse/data:/app/data:rw
     healthcheck:
-      test: ["CMD-SHELL", "wget --no-verbose --tries=1 --spider http://127.0.0.1:2875/ || exit 1"]
+      test: ["CMD-SHELL", "wget --no-verbose --tries=1 --spider http://127.0.0.1:2875/stats || exit 1"]
       interval: 30s
       timeout: 10s
       retries: 3

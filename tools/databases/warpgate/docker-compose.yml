@@ -1,12 +1,47 @@
 version: "3"
 services:
+  warpgate-setup:
+    # First-time setup, run by upstream's own command (the image is distroless, so it cannot be done in the
+    # main container's start-up). Writes /data/warpgate.yaml and the database once, then exits; a later start finds
+    # the config and does nothing.
+    image: ghcr.io/warp-tech/warpgate:latest
+    container_name: warpgate-setup
+    hostname: warpgate-setup
+    restart: "no"
+    user: "0:0"
+    command:
+      - --config=/data/warpgate.yaml
+      - unattended-setup
+      - --data-path=/data
+      - --http-port=8888
+      - --ssh-port=2222
+      - --if-config-exists=bootstrap
+    environment:
+      - WARPGATE_ADMIN_PASSWORD=${WARPGATE_ADMIN_PASSWORD}
+    volumes:
+      - ${APPFOLDER}/warpgate/data:/data
+    networks:
+      - proxy
   warpgate:
     image: ghcr.io/warp-tech/warpgate:latest
     container_name: warpgate
+    hostname: warpgate
     restart: unless-stopped
+    user: "0:0"
+    command: ["run"]
     environment:
-      - PUID=${PUID:-1000}
-      - PGID=${PGID:-1000}
-      - TZ=${TZ}
+      - WARPGATE_CONFIG=/data/warpgate.yaml
+    ports:
+      - 8888:8888
+      - 2222:2222
     volumes:
-      - ${APPFOLDER}/warpgate:/config
+      - ${APPFOLDER}/warpgate/data:/data
+    networks:
+      - proxy
+    depends_on:
+      warpgate-setup:
+        condition: service_completed_successfully
+networks:
+  proxy:
+    driver: bridge
+    external: true

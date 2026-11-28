@@ -1,12 +1,71 @@
-version: "3"
 services:
   frames:
-    image: elevenam/frames:latest
+    hostname: frames
     container_name: frames
+    image: elevenam/frames:latest
+    restart: unless-stopped
+    depends_on:
+      frames-db:
+        condition: service_healthy
+      frames-redis:
+        condition: service_healthy
+    environment:
+      - TZ=${TZ:-UTC}
+      - DATABASE_URL=postgres://frames:${FRAMES_DB_PASSWORD}@frames-db:5432/frames
+      - DIRECT_DATABASE_URL=postgres://frames:${FRAMES_DB_PASSWORD}@frames-db:5432/frames
+      - REDIS_HOST=frames-redis
+      - REDIS_PORT=6379
+      - REDIS_TTL=86400
+      - REDIS_DB=0
+      - JWT_SECRET=${FRAMES_JWT_SECRET}
+    ports:
+      - 3000:3000
+    volumes:
+      - unionfs_data:/media
+    networks:
+      - proxy
+  frames-db:
+    hostname: frames-db
+    container_name: frames-db
+    image: pgvector/pgvector:pg17
     restart: unless-stopped
     environment:
-      - PUID=${PUID:-1000}
-      - PGID=${PGID:-1000}
-      - TZ=${TZ}
+      - POSTGRES_USER=frames
+      - POSTGRES_PASSWORD=${FRAMES_DB_PASSWORD}
+      - POSTGRES_DB=frames
+    networks:
+      - proxy
     volumes:
-      - ${APPFOLDER}/frames:/config
+      - ${APPFOLDER}/frames/db:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U frames -d frames"]
+      interval: 10s
+      timeout: 10s
+      retries: 5
+      start_period: 30s
+  frames-redis:
+    hostname: frames-redis
+    container_name: frames-redis
+    image: redis:alpine
+    restart: unless-stopped
+    # Frames connects to Redis by host, port and database number only (no password setting), so this one runs open on the private network.
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/frames/redis:/data
+    healthcheck:
+      test: ["CMD-SHELL", "redis-cli ping | grep -q PONG"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+volumes:
+  unionfs_data:
+    driver: local
+    driver_opts:
+      type: none
+      o: bind
+      device: ${POOL_ROOT:-/mnt}/data
+networks:
+  proxy:
+    driver: bridge
+    external: true

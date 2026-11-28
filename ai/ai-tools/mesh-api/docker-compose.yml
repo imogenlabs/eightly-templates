@@ -3,7 +3,7 @@ services:
   mesh-api:
     hostname: mesh-api
     container_name: mesh-api
-    image: mrtbot/mesh-ai:latest
+    image: mrtbot/mesh-api:latest
     restart: unless-stopped
     environment:
       - PGID=${PGID:-1000}
@@ -14,15 +14,15 @@ services:
     networks:
       - proxy
     volumes:
-      - ${APPFOLDER}/mesh_ai/config.json:/app/config.json:rw
-      - ${APPFOLDER}/mesh_ai/commands_config.json:/app/commands_config.json:rw
-      - ${APPFOLDER}/mesh_ai/motd.json:/app/motd.json:rw
-      - ${APPFOLDER}/mesh_ai/messages.log:/app/messages.log:rw
-      - ${APPFOLDER}/mesh_ai/messages_archive.json:/app/messages_archive.json:rw
-      - ${APPFOLDER}/mesh_ai/extensions:/app/extensions:rw
-      - ${APPFOLDER}/mesh_ai/script.log:/app/script.log:rw
+      - ${APPFOLDER}/mesh-api/config.json:/app/config.json:rw
+      - ${APPFOLDER}/mesh-api/commands_config.json:/app/commands_config.json:rw
+      - ${APPFOLDER}/mesh-api/motd.json:/app/motd.json:rw
+      - ${APPFOLDER}/mesh-api/messages.log:/app/messages.log:rw
+      - ${APPFOLDER}/mesh-api/messages_archive.json:/app/messages_archive.json:rw
+      - ${APPFOLDER}/mesh-api/extensions:/app/extensions:rw
+      - ${APPFOLDER}/mesh-api/script.log:/app/script.log:rw
     healthcheck:
-      test: ["CMD-SHELL", "wget --no-verbose --tries=1 --spider http://127.0.0.1:5000/ || exit 1"]
+      test: ["CMD-SHELL", "curl -s -o /dev/null http://127.0.0.1:5000/dashboard || exit 1"]
       interval: 30s
       timeout: 10s
       retries: 3

@@ -1,19 +1,15 @@
 {
   "name": "coturn",
   "displayName": "Coturn",
-  "description": "Closed Coturn TURN server Docker image",
+  "description": "Coturn TURN and STUN server for WebRTC calls. Clients authenticate with a shared secret; set COTURN_REALM to your own domain.",
   "projectUrl": "https://github.com/coturn/coturn",
   "supportUrl": "https://github.com/coturn/coturn/issues",
   "iconUrl": "https://raw.githubusercontent.com/xthursdayx/docker-templates/master/xthursdayx/images/webrtc-icon.png",
   "author": "xthursdayx",
-  "configFiles": [
-    {
-      "path": "/coturn/turnserver.conf",
-      "reason": "Coturn needs turnserver.conf to name your realm, the server's external IP and either a static-auth-secret or the TURN usernames and passwords your clients will present. On defaults it will start but relay nothing for your callers.",
-      "docs": "https://github.com/coturn/coturn/blob/master/examples/etc/turnserver.conf"
-    }
-  ],
   "publisher": "instrumentisto",
   "iconSource": "https://raw.githubusercontent.com/xthursdayx/docker-templates/master/xthursdayx/images/webrtc-icon.png",
-  "iconSha256": "a127f6c63280d2e7f378d92b6d7818bb4df825f6ce8d2b08bed1616b1ef1e01f"
+  "iconSha256": "a127f6c63280d2e7f378d92b6d7818bb4df825f6ce8d2b08bed1616b1ef1e01f",
+  "requiredEnv": [
+    "COTURN_AUTH_SECRET"
+  ]
 }

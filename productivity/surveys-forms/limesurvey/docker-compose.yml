@@ -1,12 +1,50 @@
-version: "3"
 services:
   limesurvey:
     image: martialblog/limesurvey:latest
     container_name: limesurvey
+    hostname: limesurvey
+    restart: unless-stopped
+    depends_on:
+      limesurvey-db:
+        condition: service_healthy
+    environment:
+      - TZ=${TZ:-UTC}
+      - DB_TYPE=mysql
+      - DB_HOST=limesurvey-db
+      - DB_PORT=3306
+      - DB_NAME=limesurvey
+      - DB_USERNAME=limesurvey
+      - DB_PASSWORD=${LIMESURVEY_DB_PASSWORD}
+      - ADMIN_USER=admin
+      - ADMIN_PASSWORD=${LIMESURVEY_ADMIN_PASSWORD}
+      - LISTEN_PORT=8080
+    ports:
+      # 8080 is taken by the box itself; the container listens on 8080 (rootless Apache)
+      - 8091:8080/tcp
+    networks:
+      - proxy
+  limesurvey-db:
+    image: mariadb:11.4
+    container_name: limesurvey-db
+    hostname: limesurvey-db
     restart: unless-stopped
     environment:
-      - PUID=${PUID:-1000}
-      - PGID=${PGID:-1000}
-      - TZ=${TZ}
+      - TZ=${TZ:-UTC}
+      - MARIADB_DATABASE=limesurvey
+      - MARIADB_USER=limesurvey
+      - MARIADB_PASSWORD=${LIMESURVEY_DB_PASSWORD}
+      - MARIADB_ROOT_PASSWORD=${LIMESURVEY_DB_PASSWORD}
     volumes:
-      - ${APPFOLDER}/limesurvey:/config
+      - ${APPFOLDER}/limesurvey/db:/var/lib/mysql
+    networks:
+      - proxy
+    healthcheck:
+      test: ["CMD-SHELL", "healthcheck.sh --connect --innodb_initialized"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+      start_period: 30s
+networks:
+  proxy:
+    driver: bridge
+    external: true

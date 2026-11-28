@@ -17,7 +17,7 @@ services:
     volumes:
       - ${APPFOLDER}/scanservjs/var/lib/scanservjs/output:/var/lib/scanservjs/output:rw
       - ${APPFOLDER}/scanservjs/etc/scanservjs:/etc/scanservjs:rw
-      - eng | deu | fra | spa:/var/run/dbus:rw
+      # upstream also binds the host's /var/run/dbus for network-scanner discovery; the box refuses host paths outside appdata, and USB scanners work without it
     privileged: true
     healthcheck:
       test: ["CMD-SHELL", "for f in /proc/net/tcp /proc/net/tcp6; do [ -r $$f ] || continue; while read -r n a b s r; do case \"$$a/$$s\" in *:1F90/0A) exit 0;; esac; done < $$f; done; exit 1 # port 8080 listening"]

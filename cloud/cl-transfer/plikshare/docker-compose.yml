@@ -3,10 +3,25 @@ services:
   plikshare:
     image: damiankrychowski/plikshare:latest
     container_name: plikshare
+    hostname: plikshare
     restart: unless-stopped
+    user: "${PUID:-1000}:${PGID:-1000}"
     environment:
-      - PUID=${PUID:-1000}
-      - PGID=${PGID:-1000}
-      - TZ=${TZ}
+      - TZ=${TZ:-UTC}
+      - ASPNETCORE_URLS=http://+:8080
+      - PlikShare_AppUrl=${PLIKSHARE_APP_URL:-http://localhost:8184}
+      - PlikShare_AppOwners=${PLIKSHARE_ADMIN_EMAIL}
+      - PlikShare_AppOwnersInitialPassword=${PLIKSHARE_ADMIN_PASSWORD}
+      - PlikShare_EncryptionPasswords=${PLIKSHARE_ENCRYPTION_PASSWORD}
+      - PlikShare_Volumes__Path=volumes
+      - PlikShare_Volumes__Main__Path=main
+    ports:
+      - 8184:8080/tcp
+    networks:
+      - proxy
     volumes:
-      - ${APPFOLDER}/plikshare:/config
+      - ${APPFOLDER}/plikshare:/app/volumes/main:rw
+
+networks:
+  proxy:
+    external: true

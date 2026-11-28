@@ -3,10 +3,20 @@ services:
   fasten-health:
     image: ghcr.io/fastenhealth/fasten-onprem:latest
     container_name: fasten-health
+    hostname: fasten-health
     restart: unless-stopped
     environment:
       - PUID=${PUID:-1000}
       - PGID=${PGID:-1000}
-      - TZ=${TZ}
+      - TZ=${TZ:-UTC}
+    ports:
+      - 9090:8080/tcp
+    networks:
+      - proxy
     volumes:
-      - ${APPFOLDER}/fasten-health:/config
+      - ${APPFOLDER}/fasten-health/db:/opt/fasten/db
+      - ${APPFOLDER}/fasten-health/cache:/opt/fasten/cache
+networks:
+  proxy:
+    driver: bridge
+    external: true

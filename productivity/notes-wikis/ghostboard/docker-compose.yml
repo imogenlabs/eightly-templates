@@ -1,12 +1,18 @@
-version: "3"
+---
 services:
   ghostboard:
-    image: thehelpfulidiot/ghostboard-server:latest
+    hostname: ghostboard
     container_name: ghostboard
+    image: thehelpfulidiot/ghostboard-server:latest
     restart: unless-stopped
     environment:
-      - PUID=${PUID:-1000}
-      - PGID=${PGID:-1000}
-      - TZ=${TZ}
-    volumes:
-      - ${APPFOLDER}/ghostboard:/config
+      - TZ=${TZ:-UTC}
+    # Boards live in memory only (upstream get_text.py), so there is no state folder to bind.
+    ports:
+      - 8181:80/tcp
+    networks:
+      - proxy
+networks:
+  proxy:
+    driver: bridge
+    external: true
