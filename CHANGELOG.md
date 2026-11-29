@@ -12,6 +12,9 @@ A pull request that changes an app folder adds its entry here, under the next re
   upstream doesn't exist anymore. Then it's gone. It's not an app."). They're marked `deprecated`, so new owners
   never see them, and anyone who already runs one, including someone coming from Unraid, keeps a matching entry.
   Readarr's maintained fork, Readarr Redux (readarr-redux), and Bookshelf stay in the store.
+- **Hidden from the store:** CapRover, httpYac, Immich CLI, JBOPS, stress and Zimit. Each one is a command-line tool or
+  a one-time setup job that runs once and exits, not an app you open. Like the 39 such entries hidden earlier,
+  their folders stay and anything already installed is untouched.
 
 ## catalog-2026.11.28.2
 
