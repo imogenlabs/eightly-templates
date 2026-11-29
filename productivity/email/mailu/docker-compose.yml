@@ -1,12 +1,332 @@
-version: "3"
+---
 services:
   mailu:
-    image: ghcr.io/mailu/admin:latest
+    hostname: mailu
     container_name: mailu
+    image: ghcr.io/mailu/nginx:latest
     restart: unless-stopped
     environment:
-      - PUID=${PUID:-1000}
-      - PGID=${PGID:-1000}
-      - TZ=${TZ}
+      - SECRET_KEY=${MAILU_SECRET_KEY}
+      - SUBNET=192.168.203.0/24
+      - DOMAIN=${MAILU_DOMAIN}
+      - HOSTNAMES=${MAILU_HOSTNAMES}
+      - POSTMASTER=admin
+      - TLS_FLAVOR=notls
+      - DISABLE_STATISTICS=True
+      - ADMIN=true
+      - WEBMAIL_AVAILABLE=roundcube,snappymail
+      - API=false
+      - WEBDAV=none
+      - ANTIVIRUS=none
+      - SCAN_MACROS=false
+      - MESSAGE_SIZE_LIMIT=50000000
+      - RELAYNETS=
+      - RELAYHOST=
+      - FETCHMAIL_ENABLED=False
+      - RECIPIENT_DELIMITER=+
+      - DMARC_SEND_REPORTS=false
+      - WELCOME=false
+      - FULL_TEXT_SEARCH=en
+      - WEBROOT_REDIRECT=/webmail
+      - SITENAME=Mailu
+      - WEBSITE=https://mailu.io
+      - LOG_LEVEL=INFO
+      - TZ=${TZ:-UTC}
+    ports:
+      # Host ports 80 and 443 belong to the box: the web page is published on 8081.
+      - 8081:80/tcp
+      - 25:25/tcp
+      - 465:465/tcp
+      - 587:587/tcp
+      - 110:110/tcp
+      - 995:995/tcp
+      - 143:143/tcp
+      - 993:993/tcp
+      - 4190:4190/tcp
+    healthcheck:
+      test: ["CMD-SHELL", "curl -m3 -skfLo /dev/null http://127.0.0.1:10204/health || exit 1"]
+      interval: 30s
+      timeout: 10s
+      retries: 5
+      start_period: 2m
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.mailu-rtr.entrypoints=https"
+      - "traefik.http.routers.mailu-rtr.rule=Host(`mailu.${DOMAIN}`)"
+      - "traefik.http.routers.mailu-rtr.tls=true"
+      - "traefik.http.routers.mailu-rtr.tls.certresolver=cloudflare"
+      - "traefik.http.routers.mailu-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.mailu-rtr.service=mailu-svc"
+      - "traefik.http.services.mailu-svc.loadbalancer.server.port=80"
+    depends_on:
+      - mailu-resolver
+    dns:
+      - 192.168.203.254
+    networks:
+      proxy: {}
+      mailu:
+        aliases:
+          - front
+  mailu-resolver:
+    hostname: mailu-resolver
+    container_name: mailu-resolver
+    image: ghcr.io/mailu/unbound:latest
+    restart: unless-stopped
+    environment:
+      - TZ=${TZ:-UTC}
+    networks:
+      mailu:
+        ipv4_address: 192.168.203.254
+        aliases:
+          - resolver
+  mailu-redis:
+    hostname: mailu-redis
+    container_name: mailu-redis
+    image: redis:alpine
+    restart: unless-stopped
     volumes:
-      - ${APPFOLDER}/mailu:/config
+      - ${APPFOLDER}/mailu/redis:/data:rw
+    dns:
+      - 192.168.203.254
+    depends_on:
+      - mailu-resolver
+    healthcheck:
+      test: ["CMD-SHELL", "redis-cli ping | grep -q PONG"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    networks:
+      mailu:
+        aliases:
+          - redis
+  mailu-admin:
+    hostname: mailu-admin
+    container_name: mailu-admin
+    image: ghcr.io/mailu/admin:latest
+    restart: unless-stopped
+    environment:
+      - SECRET_KEY=${MAILU_SECRET_KEY}
+      - SUBNET=192.168.203.0/24
+      - DOMAIN=${MAILU_DOMAIN}
+      - HOSTNAMES=${MAILU_HOSTNAMES}
+      - POSTMASTER=admin
+      - TLS_FLAVOR=notls
+      - DISABLE_STATISTICS=True
+      - ADMIN=true
+      - WEBMAIL_AVAILABLE=roundcube,snappymail
+      - API=false
+      - WEBDAV=none
+      - ANTIVIRUS=none
+      - SCAN_MACROS=false
+      - MESSAGE_SIZE_LIMIT=50000000
+      - RELAYNETS=
+      - RELAYHOST=
+      - FETCHMAIL_ENABLED=False
+      - RECIPIENT_DELIMITER=+
+      - DMARC_SEND_REPORTS=false
+      - WELCOME=false
+      - FULL_TEXT_SEARCH=en
+      - WEBROOT_REDIRECT=/webmail
+      - SITENAME=Mailu
+      - WEBSITE=https://mailu.io
+      - LOG_LEVEL=INFO
+      - TZ=${TZ:-UTC}
+    volumes:
+      - ${APPFOLDER}/mailu/data:/data:rw
+      - ${APPFOLDER}/mailu/dkim:/dkim:rw
+    depends_on:
+      - mailu-redis
+      - mailu-resolver
+    dns:
+      - 192.168.203.254
+    networks:
+      mailu:
+        aliases:
+          - admin
+  mailu-imap:
+    hostname: mailu-imap
+    container_name: mailu-imap
+    image: ghcr.io/mailu/dovecot:latest
+    restart: unless-stopped
+    environment:
+      - SECRET_KEY=${MAILU_SECRET_KEY}
+      - SUBNET=192.168.203.0/24
+      - DOMAIN=${MAILU_DOMAIN}
+      - HOSTNAMES=${MAILU_HOSTNAMES}
+      - POSTMASTER=admin
+      - TLS_FLAVOR=notls
+      - DISABLE_STATISTICS=True
+      - ADMIN=true
+      - WEBMAIL_AVAILABLE=roundcube,snappymail
+      - API=false
+      - WEBDAV=none
+      - ANTIVIRUS=none
+      - SCAN_MACROS=false
+      - MESSAGE_SIZE_LIMIT=50000000
+      - RELAYNETS=
+      - RELAYHOST=
+      - FETCHMAIL_ENABLED=False
+      - RECIPIENT_DELIMITER=+
+      - DMARC_SEND_REPORTS=false
+      - WELCOME=false
+      - FULL_TEXT_SEARCH=en
+      - WEBROOT_REDIRECT=/webmail
+      - SITENAME=Mailu
+      - WEBSITE=https://mailu.io
+      - LOG_LEVEL=INFO
+      - TZ=${TZ:-UTC}
+    volumes:
+      - ${APPFOLDER}/mailu/mail:/mail:rw
+    # Sieve modules load from this chroot, so it must allow executable mappings.
+    tmpfs:
+      - /mail/usr:rw,nosuid,nodev,exec,size=128m
+    depends_on:
+      - mailu
+      - mailu-resolver
+    dns:
+      - 192.168.203.254
+    networks:
+      mailu:
+        aliases:
+          - imap
+  mailu-smtp:
+    hostname: mailu-smtp
+    container_name: mailu-smtp
+    image: ghcr.io/mailu/postfix:latest
+    restart: unless-stopped
+    environment:
+      - SECRET_KEY=${MAILU_SECRET_KEY}
+      - SUBNET=192.168.203.0/24
+      - DOMAIN=${MAILU_DOMAIN}
+      - HOSTNAMES=${MAILU_HOSTNAMES}
+      - POSTMASTER=admin
+      - TLS_FLAVOR=notls
+      - DISABLE_STATISTICS=True
+      - ADMIN=true
+      - WEBMAIL_AVAILABLE=roundcube,snappymail
+      - API=false
+      - WEBDAV=none
+      - ANTIVIRUS=none
+      - SCAN_MACROS=false
+      - MESSAGE_SIZE_LIMIT=50000000
+      - RELAYNETS=
+      - RELAYHOST=
+      - FETCHMAIL_ENABLED=False
+      - RECIPIENT_DELIMITER=+
+      - DMARC_SEND_REPORTS=false
+      - WELCOME=false
+      - FULL_TEXT_SEARCH=en
+      - WEBROOT_REDIRECT=/webmail
+      - SITENAME=Mailu
+      - WEBSITE=https://mailu.io
+      - LOG_LEVEL=INFO
+      - TZ=${TZ:-UTC}
+    volumes:
+      - ${APPFOLDER}/mailu/mailqueue:/queue:rw
+    tmpfs:
+      - /queue/pid
+    depends_on:
+      - mailu
+      - mailu-resolver
+    dns:
+      - 192.168.203.254
+    networks:
+      mailu:
+        aliases:
+          - smtp
+  mailu-antispam:
+    hostname: mailu-antispam
+    container_name: mailu-antispam
+    image: ghcr.io/mailu/rspamd:latest
+    restart: unless-stopped
+    environment:
+      - SECRET_KEY=${MAILU_SECRET_KEY}
+      - SUBNET=192.168.203.0/24
+      - DOMAIN=${MAILU_DOMAIN}
+      - HOSTNAMES=${MAILU_HOSTNAMES}
+      - POSTMASTER=admin
+      - TLS_FLAVOR=notls
+      - DISABLE_STATISTICS=True
+      - ADMIN=true
+      - WEBMAIL_AVAILABLE=roundcube,snappymail
+      - API=false
+      - WEBDAV=none
+      - ANTIVIRUS=none
+      - SCAN_MACROS=false
+      - MESSAGE_SIZE_LIMIT=50000000
+      - RELAYNETS=
+      - RELAYHOST=
+      - FETCHMAIL_ENABLED=False
+      - RECIPIENT_DELIMITER=+
+      - DMARC_SEND_REPORTS=false
+      - WELCOME=false
+      - FULL_TEXT_SEARCH=en
+      - WEBROOT_REDIRECT=/webmail
+      - SITENAME=Mailu
+      - WEBSITE=https://mailu.io
+      - LOG_LEVEL=INFO
+      - TZ=${TZ:-UTC}
+    volumes:
+      - ${APPFOLDER}/mailu/filter:/var/lib/rspamd:rw
+    depends_on:
+      - mailu
+      - mailu-redis
+      - mailu-resolver
+    dns:
+      - 192.168.203.254
+    networks:
+      mailu:
+        aliases:
+          - antispam
+  mailu-webmail:
+    hostname: mailu-webmail
+    container_name: mailu-webmail
+    image: ghcr.io/mailu/webmail:latest
+    restart: unless-stopped
+    environment:
+      - SECRET_KEY=${MAILU_SECRET_KEY}
+      - SUBNET=192.168.203.0/24
+      - DOMAIN=${MAILU_DOMAIN}
+      - HOSTNAMES=${MAILU_HOSTNAMES}
+      - POSTMASTER=admin
+      - TLS_FLAVOR=notls
+      - DISABLE_STATISTICS=True
+      - ADMIN=true
+      - WEBMAIL_AVAILABLE=roundcube,snappymail
+      - API=false
+      - WEBDAV=none
+      - ANTIVIRUS=none
+      - SCAN_MACROS=false
+      - MESSAGE_SIZE_LIMIT=50000000
+      - RELAYNETS=
+      - RELAYHOST=
+      - FETCHMAIL_ENABLED=False
+      - RECIPIENT_DELIMITER=+
+      - DMARC_SEND_REPORTS=false
+      - WELCOME=false
+      - FULL_TEXT_SEARCH=en
+      - WEBROOT_REDIRECT=/webmail
+      - SITENAME=Mailu
+      - WEBSITE=https://mailu.io
+      - LOG_LEVEL=INFO
+      - TZ=${TZ:-UTC}
+    volumes:
+      - ${APPFOLDER}/mailu/webmail:/data:rw
+    depends_on:
+      - mailu
+    networks:
+      mailu:
+        aliases:
+          - webmail
+networks:
+  proxy:
+    driver: bridge
+    external: true
+  # Mailu's own private network: its parts find each other by name here, and its
+  # DNSSEC resolver needs the fixed address below.
+  mailu:
+    driver: bridge
+    ipam:
+      config:
+        - subnet: 192.168.203.0/24

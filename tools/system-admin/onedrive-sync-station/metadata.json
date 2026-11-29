@@ -1,0 +1,16 @@
+{
+  "author": "benjaminmue",
+  "description": "Syncs several Microsoft OneDrive accounts at once: OneDrive Personal, OneDrive Business and SharePoint document libraries, each with its own folder, its own settings and its own sign-in. Everything is managed from a web UI, including the Microsoft sign-in itself, so no terminal or docker exec is needed.\n\nBuilt on the OneDrive Client for Linux by abraunegg (GPL-3.0), compiled into the image from a pinned release tag. Each account runs its own client process inside this single container, so there is no need for one container per account and no access to the Docker socket.\n\nSign-in needs no client secret and normally no app registration of your own. Business and SharePoint accounts can use a device code: the UI shows a short code, you enter it on one Microsoft page, and nothing has to be copied back. Personal accounts cannot, because Microsoft blocks that flow for them, so they use a link and paste the address of the resulting blank page back into the UI. If your tenant requires administrator approval, the UI produces the admin consent URL for you.\n\nNothing downloads behind your back: a new account does not start syncing on its own. It reads its folder list first, in a run that downloads nothing, so the choice comes before the traffic. Folders are picked from a list, backed by an editor for the client's sync_list rules and a dry-run preview. Config and data are kept apart: the Config path holds settings and sign-ins, the Data path holds nothing but synced files, one subfolder per account.\n\nLAN-only by design: the web UI can sign in to Microsoft accounts and reaches every synced file, so do NOT expose it to the internet without a reverse proxy that adds its own authentication.",
+  "displayName": "onedrive-sync-station",
+  "iconUrl": "https://raw.githubusercontent.com/benjaminmue/OneDrive-Sync-Station/main/unraid/onedrive-sync-station.png",
+  "name": "onedrive-sync-station",
+  "projectUrl": "https://github.com/benjaminmue/OneDrive-Sync-Station",
+  "publisher": "benjaminmue",
+  "requiredEnv": [
+    "ADMIN_PASSWORD"
+  ],
+  "source": "unraid-ca",
+  "supportUrl": "https://github.com/benjaminmue/OneDrive-Sync-Station/issues",
+  "iconSource": "https://raw.githubusercontent.com/benjaminmue/OneDrive-Sync-Station/main/unraid/onedrive-sync-station.png",
+  "iconSha256": "be2493fe776cce08e68834b92d6d9852fc32f70854f5be95b6d75b07c652d4f8"
+}

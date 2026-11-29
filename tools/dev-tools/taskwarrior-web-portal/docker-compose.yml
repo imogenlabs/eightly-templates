@@ -1,0 +1,28 @@
+---
+services:
+  taskwarrior-web-portal:
+    hostname: taskwarrior-web-portal
+    container_name: taskwarrior-web-portal
+    image: ghcr.io/furan917/taskwarrior-web-portal-docker:latest
+    restart: unless-stopped
+    environment:
+      - PGID=100
+      - PUID=99
+      - TZ=UTC
+      - TWP_DISABLE_HOST_CHECK=1
+      - TWP_SECURE_COOKIES=0
+      - TWP_ALLOWED_HOSTS=${TWP_ALLOWED_HOSTS}
+      - TWC_SERVER_URL=${TWC_SERVER_URL}
+      - TWC_PASSPHRASE=${TWC_PASSPHRASE}
+      - TWC_CLIENT_ID=${TWC_CLIENT_ID}
+      - BUGWARRIOR_BIN=${BUGWARRIOR_BIN}
+    ports:
+      - 5050:5050/tcp
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/taskwarrior-web-portal:/config:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

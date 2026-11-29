@@ -1,0 +1,25 @@
+---
+services:
+  mytickrs:
+    hostname: mytickrs
+    container_name: mytickrs
+    image: ghcr.io/mytickrs/mytickrs:latest
+    restart: unless-stopped
+    environment:
+      - PGID=100
+      - PUID=99
+      - TZ=UTC
+      - PORT=5050
+      - LOG_LEVEL=info
+      - KEY_ENCRYPTION_KEY=${KEY_ENCRYPTION_KEY}
+    ports:
+      - 5050:5050/tcp
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/mytickrs:/app/data:rw
+      - ${APPFOLDER}/mytickrs/app/apps/plugins/dataproviders:/app/apps/plugins/dataproviders:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

@@ -1,0 +1,30 @@
+---
+services:
+  lore-server:
+    hostname: lore-server
+    container_name: lore-server
+    image: ghcr.io/epicgames/lore/loreserver:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - LORE__SERVER__TRUST_UNSIGNED_IDENTITY=false
+      - RUST_LOG=info
+      - LORE_CONFIG_PATH=/config
+      - LORE__IMMUTABLE_STORE__LOCAL__PATH=/data
+      - LORE__MUTABLE_STORE__LOCAL__PATH=/data
+    ports:
+      - 41337:41337/tcp
+      - 41337:41337/udp
+      - 41339:41339/tcp
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/lore-server/repositories:/data:rw
+      - ${APPFOLDER}/lore-server/config:/config:ro
+    stop_grace_period: 30s
+networks:
+  proxy:
+    driver: bridge
+    external: true

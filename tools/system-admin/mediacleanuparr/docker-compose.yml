@@ -1,0 +1,23 @@
+---
+services:
+  mediacleanuparr:
+    hostname: mediacleanuparr
+    container_name: mediacleanuparr
+    image: tophat17/mediacleanuparr:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=America/Vancouver
+      - MEDIA_ROOTS=/media
+    ports:
+      - 8787:8787/tcp
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/mediacleanuparr:/config:rw
+      - ${POOL_ROOT:-/mnt}/media:/media:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

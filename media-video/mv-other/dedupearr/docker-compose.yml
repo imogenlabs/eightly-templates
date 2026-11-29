@@ -1,0 +1,42 @@
+---
+services:
+  dedupearr:
+    hostname: dedupearr
+    container_name: dedupearr
+    image: ghcr.io/chrizantoz/dedupearr:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=America/Winnipeg
+      - SCAN_ROOTS=/data
+      - RECYCLE_DAYS=30
+      - SCAN_TIME=04:30
+      - SEED_MIN_RATIO=1.0
+      - SEED_MIN_DAYS=14
+      - SEED_RULE=both
+      - FIX_MODE=dryrun
+      - HASH_BUDGET_MB=20000
+      - SONARR_URL=${SONARR_URL}
+      - SONARR_APIKEY=${SONARR_APIKEY}
+      - RADARR_URL=${RADARR_URL}
+      - RADARR_APIKEY=${RADARR_APIKEY}
+      - DELUGE_URL=${DELUGE_URL}
+      - DELUGE_PASSWORD=${DELUGE_PASSWORD}
+      - QBIT_URL=${QBIT_URL}
+      - QBIT_USER=${QBIT_USER}
+      - QBIT_PASSWORD=${QBIT_PASSWORD}
+      - NZBGET_URL=${NZBGET_URL}
+      - NZBGET_USER=${NZBGET_USER}
+      - NZBGET_PASSWORD=${NZBGET_PASSWORD}
+    ports:
+      - 3092:3092/tcp
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/dedupearr:/config:rw
+      - ${POOL_ROOT:-/mnt}/media:/data:ro
+networks:
+  proxy:
+    driver: bridge
+    external: true

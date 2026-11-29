@@ -1,12 +1,20 @@
 {
   "name": "crontab",
   "displayName": "Crontab",
-  "description": "crontab for docker",
+  "description": "Run scheduled jobs in your other containers, or start a fresh container on a schedule, from a single config file. A starter config with one example job is installed; edit config.json in the app folder to add your own.",
   "projectUrl": "https://github.com/willfarrell/docker-crontab",
   "supportUrl": "https://github.com/willfarrell/docker-crontab/issues",
   "iconUrl": "https://raw.githubusercontent.com/nwithan8/unraid_templates/master/images/crontab-icon.png",
   "author": "grtgbln",
   "publisher": "willfarrell",
   "iconSource": "https://raw.githubusercontent.com/nwithan8/unraid_templates/master/images/crontab-icon.png",
-  "iconSha256": "2d3ccf6636dfce047d80a08cbd26645fc5f336d424aacf5c07e304cd33cd7fc9"
+  "iconSha256": "2d3ccf6636dfce047d80a08cbd26645fc5f336d424aacf5c07e304cd33cd7fc9",
+  "configFiles": [
+    {
+      "path": "/opt/crontab/config.json",
+      "seed": "seed/config.json",
+      "reason": "docker-crontab stops at start with \"cat: can't open '/etc/crontabs/docker'\" when it has no config.json to build its schedule from.",
+      "docs": "https://github.com/willfarrell/docker-crontab#config-file"
+    }
+  ]
 }

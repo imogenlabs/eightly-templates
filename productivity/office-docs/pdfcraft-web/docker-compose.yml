@@ -1,0 +1,19 @@
+---
+services:
+  pdfcraft-web:
+    hostname: pdfcraft-web
+    container_name: pdfcraft-web
+    image: ghcr.io/mikapst/pdfcraft-web:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+    ports:
+      - 8083:8080/tcp
+    networks:
+      - proxy
+networks:
+  proxy:
+    driver: bridge
+    external: true

@@ -1,0 +1,25 @@
+---
+services:
+  replado:
+    hostname: replado
+    container_name: replado
+    image: ghcr.io/replado/replado:latest
+    restart: unless-stopped
+    environment:
+      - PGID=100
+      - PUID=99
+      - TZ=Europe/Berlin
+      - REPLADO_INSTALL_KIND=nas
+    ports:
+      - 8000:8000/tcp
+      - 8643:8443/tcp
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/replado:/data:rw
+    user: 0:0
+    init: true
+networks:
+  proxy:
+    driver: bridge
+    external: true

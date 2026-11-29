@@ -1,0 +1,22 @@
+---
+services:
+  cloudgate:
+    hostname: cloudgate
+    container_name: cloudgate
+    image: ghcr.io/elias02345/cloudgate:latest
+    restart: unless-stopped
+    environment:
+      - PGID=100
+      - PUID=99
+      - TZ=UTC
+      - CLOUDGATE_DISABLE_UPDATES=true
+    ports:
+      - 8080:8080/tcp
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/cloudgate:/data:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

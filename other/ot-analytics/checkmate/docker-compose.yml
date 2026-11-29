@@ -3,24 +3,27 @@ services:
   checkmate:
     hostname: checkmate
     container_name: checkmate
-    image: bluewaveuptime/uptime_server:latest
+    image: ghcr.io/bluewave-labs/checkmate:latest
     restart: unless-stopped
+    depends_on:
+      checkmate-db:
+        condition: service_healthy
     environment:
-      - PUID=${PUID:-1000}
-      - PGID=${PGID:-1000}
       - TZ=${TZ:-UTC}
+      - DB_CONNECTION_STRING=mongodb://checkmate-db:27017/uptime_db
+      - CLIENT_HOST=http://localhost:52345
+      - JWT_SECRET=${CHECKMATE_JWT_SECRET}
     ports:
-      - "5000:5000/tcp"
-    volumes:
-      - ${APPFOLDER}/checkmate/data:/data:rw
+      - "52345:52345/tcp"
     networks:
       - proxy
     healthcheck:
-      test: ["CMD-SHELL", "wget --no-verbose --tries=1 --spider http://127.0.0.1:5000/ || exit 1"]
+      # The image has node, no wget or curl; /livez answers on the health port.
+      test: ["CMD", "node", "-e", "require('http').get('http://127.0.0.1:52346/livez',r=>process.exit(r.statusCode===200?0:1)).on('error',()=>process.exit(1))"]
       interval: 30s
       timeout: 10s
       retries: 3
-      start_period: 30s
+      start_period: 60s
     labels:
       - "traefik.enable=true"
       - "traefik.docker.network=proxy"
@@ -30,7 +33,24 @@ services:
       - "traefik.http.routers.checkmate-rtr.tls.certresolver=cloudflare"
       - "traefik.http.routers.checkmate-rtr.middlewares=chain-authelia@file"
       - "traefik.http.routers.checkmate-rtr.service=checkmate-svc"
-      - "traefik.http.services.checkmate-svc.loadbalancer.server.port=5000"
+      - "traefik.http.services.checkmate-svc.loadbalancer.server.port=52345"
+  checkmate-db:
+    hostname: checkmate-db
+    container_name: checkmate-db
+    # MongoDB 8 refuses kernels 6.19-7.0.13 (SERVER-121912); back to 8 once fixed or once boxes run kernel 7.2.15+.
+    image: mongo:7
+    restart: unless-stopped
+    command: ["mongod", "--quiet", "--bind_ip_all"]
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/checkmate/db:/data/db:rw
+    healthcheck:
+      test: ["CMD-SHELL", "mongosh --quiet --eval 'db.adminCommand(\"ping\")' || exit 1"]
+      interval: 10s
+      timeout: 10s
+      retries: 10
+      start_period: 30s
 networks:
   proxy:
     driver: bridge

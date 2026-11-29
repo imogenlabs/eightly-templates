@@ -1,0 +1,23 @@
+---
+services:
+  courarr:
+    hostname: courarr
+    container_name: courarr
+    image: ghcr.io/jpjoseph12/courarr:latest
+    restart: unless-stopped
+    environment:
+      - PGID=100
+      - PUID=99
+      - TZ=UTC
+      - COURARR_RESET_AUTH=false
+      - UMASK=002
+    ports:
+      - 6161:6161/tcp
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/courarr:/config:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

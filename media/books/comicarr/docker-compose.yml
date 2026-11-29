@@ -1,0 +1,26 @@
+---
+services:
+  comicarr:
+    hostname: comicarr
+    container_name: comicarr
+    image: comicarr/comicarr:latest
+    restart: unless-stopped
+    environment:
+      - PGID=100
+      - PUID=99
+      - TZ=Etc/UTC
+      - UMASK=002
+    ports:
+      - 8090:8090/tcp
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/comicarr:/config:rw
+      - ${APPFOLDER}/comicarr/comics:/comics:rw
+      - ${APPFOLDER}/comicarr/manga:/manga:rw
+      - ${APPFOLDER}/comicarr/downloads:/downloads:rw
+      - ${APPFOLDER}/comicarr/mylar3:/mylar3:ro
+networks:
+  proxy:
+    driver: bridge
+    external: true

@@ -1,0 +1,56 @@
+---
+services:
+  rust-broccoli:
+    hostname: rust-broccoli
+    container_name: rust-broccoli
+    image: indifferentbroccoli/rust-server-docker:latest
+    restart: unless-stopped
+    environment:
+      - PGID=100
+      - PUID=99
+      - TZ=UTC
+      - SERVER_NAME=RustServer
+      - SERVER_DESCRIPTION=Welcome to the server
+      - MAX_PLAYERS=50
+      - WORLD_SIZE=3500
+      - SERVER_SEED=12345
+      - GAME_MODE=standard
+      - PVP=true
+      - SERVER_TAGS=vanilla
+      - OXIDE_ENABLED=false
+      - MAP_TYPE=Procedural Map
+      - DECAY_SCALE=1.0
+      - STABILITY=true
+      - RADIATION=true
+      - SAVE_INTERVAL=600
+      - SERVER_SECURE=1
+      - SERVER_ENCRYPTION=2
+      - GENERATE_SETTINGS=true
+      - UPDATE_ON_START=true
+      - SERVER_PORT=28015
+      - RCON_PORT=28016
+      - APP_PORT=28082
+      - RCON_PASSWORD=${RCON_PASSWORD}
+      - CUSTOM_MAP_URL=${CUSTOM_MAP_URL}
+      - MAX_TEAM_SIZE=${MAX_TEAM_SIZE}
+      - SERVER_ERA=${SERVER_ERA}
+      - SERVER_IDENTITY=${SERVER_IDENTITY}
+      - SERVER_URL=${SERVER_URL}
+      - SERVER_HEADERIMAGE=${SERVER_HEADERIMAGE}
+      - SERVER_LOGOIMAGE=${SERVER_LOGOIMAGE}
+      - STARTUP_ARGUMENTS=${STARTUP_ARGUMENTS}
+    ports:
+      - 28015:28015/tcp
+      - 28015:28015/udp
+      - 28016:28016/tcp
+      - 28016:28016/udp
+      - 28082:28082/tcp
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/rust:/steamcmd/rust:rw
+    stop_grace_period: 30s
+networks:
+  proxy:
+    driver: bridge
+    external: true

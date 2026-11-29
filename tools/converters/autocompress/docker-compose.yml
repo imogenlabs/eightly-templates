@@ -1,0 +1,29 @@
+---
+services:
+  autocompress:
+    hostname: autocompress
+    container_name: autocompress
+    image: ghcr.io/rcodehub/autocompress:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=America/New_York
+      - UI_USERNAME=admin
+      - UI_PASSWORD=${UI_PASSWORD}
+    ports:
+      - 8845:8080/tcp
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/autocompress:/data:rw
+      - ${APPFOLDER}/autocompress/source:/source:rw
+      - ${APPFOLDER}/autocompress/output:/output:rw
+      - ${APPFOLDER}/autocompress/trash:/trash:rw
+      - ${APPFOLDER}/autocompress/mnt/user:/mnt/user:rw
+    security_opt:
+      - no-new-privileges:true
+networks:
+  proxy:
+    driver: bridge
+    external: true

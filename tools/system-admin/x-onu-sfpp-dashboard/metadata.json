@@ -1,0 +1,20 @@
+{
+  "author": "jpetovello",
+  "description": "A lightweight monitoring and alerting dashboard for EXEN X-ONU-SFPP and compatible ONTs running 8311 community firmware.\n\nCore monitoring uses the 8311 JSON metrics endpoint to provide live and historical optical levels, temperatures, PLOAM state, connectivity, and profile-aware optical health without requiring SSH.\n\nOptional SSH telemetry adds live XGS-PON traffic rates, byte counters, FEC/BIP/HEC/MIC statistics, active alarms, ONT system information, and optical module details.\n\nOn-demand Diagnostics provide standard status and counter views plus expert Datapath, PPv4, and burst-profile output over SSH. Diagnostics run only when explicitly requested and remain separate from normal background polling and alert processing.\n\nServer-side alert monitoring provides configurable thresholds, severities, debounce behavior, counter-delta detection, and cooldowns. Alerts are stored in SQLite and continue to be evaluated even when the dashboard is not open.\n\nNotifications are supported through Discord, ntfy, Gotify, Pushover, Generic Webhook, and Email (Gmail SMTP).\n\nTelemetry and alert-history retention are configurable from the dashboard. Recent alerts are shown directly on the main dashboard, with a dedicated paginated Alert History view for retained events.\n\nThe dashboard also supports light, dark, and system themes.\n\nVersion 3.8.0 introduced a redesigned five-page interface and independent CPU and optical temperature monitoring. Version 3.9.0 adds optional HTTPS browser sign-in, remembered sessions, and Trusted Browsers management.\n\nVersion 3.9.1 aligns Trusted Browsers with the redesigned interface, improves responsive session cards and theme controls, and improves light-theme text contrast.\n\nOptional dashboard authentication uses a username and password and is disabled by default. HTTP Basic remains the default mode. HTTPS browser authentication with remembered sessions is opt-in and requires an HTTPS reverse proxy and a matching public origin.\n\nThe Eight.ly host must have network access to the ONT management IP. SSH access is optional and is required only for advanced telemetry.",
+  "displayName": "X-ONU-SFPP-Dashboard",
+  "iconUrl": "https://raw.githubusercontent.com/JPetovello/unraid-templates/main/icons/x-onu-sfpp-dashboard.png",
+  "name": "x-onu-sfpp-dashboard",
+  "projectUrl": "https://github.com/JPetovello/x-onu-sfpp-dashboard",
+  "publisher": "jpetovello",
+  "requiredEnv": [
+    "DASHBOARD_AUTH_PASSWORD",
+    "DASHBOARD_AUTH_USERNAME",
+    "DASHBOARD_PUBLIC_ORIGIN",
+    "DASHBOARD_TRUSTED_PROXY_IPS",
+    "SSH_PASSWORD"
+  ],
+  "source": "unraid-ca",
+  "supportUrl": "https://github.com/JPetovello/x-onu-sfpp-dashboard/issues",
+  "iconSource": "https://raw.githubusercontent.com/JPetovello/unraid-templates/main/icons/x-onu-sfpp-dashboard.png",
+  "iconSha256": "f779d069581f39f26891c95970d3110489334c4654a563bc4b0f69b4125a6156"
+}

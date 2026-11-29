@@ -1,0 +1,31 @@
+---
+services:
+  amberwave:
+    hostname: amberwave
+    container_name: amberwave
+    image: ghcr.io/lfrank95/amberwave-aio:beta
+    restart: unless-stopped
+    environment:
+      - PGID=100
+      - PUID=99
+      - TZ=UTC
+      - DB_PUFFER=512M
+      - ADMIN_BENUTZER=${ADMIN_BENUTZER}
+      - ADMIN_PASSWORT=${ADMIN_PASSWORT}
+      - ADMIN_EMAIL=${ADMIN_EMAIL}
+    ports:
+      - 9950:80/tcp
+      - 8443:8443/tcp
+    networks:
+      - proxy
+    volumes:
+      - ${POOL_ROOT:-/mnt}/music:/musik:rw
+      - ${APPFOLDER}/amberwave:/appdata:rw
+      - ${APPFOLDER}/amberwave/downloads:/downloads:rw
+    stop_grace_period: 60s
+    security_opt:
+      - no-new-privileges:true
+networks:
+  proxy:
+    driver: bridge
+    external: true

@@ -1,0 +1,22 @@
+---
+services:
+  guppyflo:
+    hostname: guppyflo
+    container_name: guppyflo
+    image: ballaswag/guppyflo:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - TS_AUTHKEY=${TS_AUTHKEY}
+    ports:
+      - 9873:9873/tcp
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/guppyflo:/guppyflo/config:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

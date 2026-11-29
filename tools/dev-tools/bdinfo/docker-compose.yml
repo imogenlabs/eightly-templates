@@ -1,0 +1,22 @@
+---
+services:
+  bdinfo:
+    hostname: bdinfo
+    container_name: bdinfo
+    image: ghcr.io/pegasbur/bdinfo:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+    ports:
+      - 4646:4646/tcp
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/bdinfo:/config:rw
+      - ${POOL_ROOT:-/mnt}/data:/data:ro
+networks:
+  proxy:
+    driver: bridge
+    external: true

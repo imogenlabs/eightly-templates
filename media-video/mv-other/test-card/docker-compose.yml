@@ -1,0 +1,19 @@
+---
+services:
+  test-card:
+    hostname: test-card
+    container_name: test-card
+    image: ghcr.io/stoatworks-labs/test-card:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+    ports:
+      - 8522:80/tcp
+    networks:
+      - proxy
+networks:
+  proxy:
+    driver: bridge
+    external: true

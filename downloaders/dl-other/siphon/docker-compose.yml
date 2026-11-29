@@ -1,0 +1,23 @@
+---
+services:
+  siphon:
+    hostname: siphon
+    container_name: siphon
+    image: ghcr.io/whydahgally/siphon:latest
+    restart: unless-stopped
+    environment:
+      - PGID=100
+      - PUID=99
+      - TZ=UTC
+      - UMASK=000
+    ports:
+      - 8778:8000/tcp
+    networks:
+      - proxy
+    volumes:
+      - ${POOL_ROOT:-/mnt}/downloads/siphon/:/app/downloads:rw
+      - ${APPFOLDER}/siphon/:/app/.data:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

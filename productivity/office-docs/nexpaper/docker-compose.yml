@@ -1,0 +1,27 @@
+---
+services:
+  nexpaper:
+    hostname: nexpaper
+    container_name: nexpaper
+    image: ghcr.io/derkezorm/nexpaper:latest
+    restart: unless-stopped
+    environment:
+      - PGID=100
+      - PUID=99
+      - TZ=UTC
+      - NEXPAPER_COOKIE_SECURE=auto
+      - NEXPAPER_SETUP_TOKEN=${NEXPAPER_SETUP_TOKEN}
+      - NEXPAPER_PUBLIC_URL=${NEXPAPER_PUBLIC_URL}
+      - NEXPAPER_TRUSTED_PROXIES=${NEXPAPER_TRUSTED_PROXIES}
+      - NEXPAPER_PORT=${NEXPAPER_PORT}
+      - NEXPAPER_SECRET_KEY=${NEXPAPER_SECRET_KEY}
+    ports:
+      - 8560:8000/tcp
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/nexpaper:/data:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

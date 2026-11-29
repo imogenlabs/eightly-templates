@@ -1,0 +1,26 @@
+---
+services:
+  omniroute:
+    hostname: omniroute
+    container_name: omniroute
+    image: diegosouzapw/omniroute:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=America/New_York
+      - OMNIROUTE_MEMORY_MB=8192
+      - INITIAL_PASSWORD=${INITIAL_PASSWORD}
+      - JWT_SECRET=${JWT_SECRET}
+      - API_KEY_SECRET=${API_KEY_SECRET}
+    ports:
+      - 20128:20128/tcp
+    networks:
+      - proxy
+    volumes:
+      - /mnt/cache/appdata/omniroute:/app/data:rw
+    stop_grace_period: 40s
+networks:
+  proxy:
+    driver: bridge
+    external: true

@@ -1,12 +1,40 @@
-version: "3"
+---
 services:
   woodpecker-ci:
-    image: woodpeckerci/woodpecker-server:latest
+    hostname: woodpecker-ci
     container_name: woodpecker-ci
+    # upstream removed :latest on purpose; v3 is its rolling tag for the current major release
+    image: woodpeckerci/woodpecker-server:v3
     restart: unless-stopped
+    # the app folder is created root-owned and the image's own user (1000) could not write its database there
+    user: "0:0"
     environment:
-      - PUID=${PUID:-1000}
-      - PGID=${PGID:-1000}
-      - TZ=${TZ}
+      - TZ=${TZ:-UTC}
+      - WOODPECKER_HOST=https://woodpecker-ci.${DOMAIN:-localhost}
+      - WOODPECKER_OPEN=false
+      - WOODPECKER_AGENT_SECRET=${WOODPECKER_CI_AGENT_SECRET}
+      # the forge is the owner's own GitHub OAuth app (Settings, Developer Settings, OAuth Apps);
+      # its callback URL is the WOODPECKER_HOST address plus /authorize
+      - WOODPECKER_GITHUB=true
+      - WOODPECKER_GITHUB_CLIENT=${WOODPECKER_CI_GITHUB_CLIENT_ID}
+      - WOODPECKER_GITHUB_SECRET=${WOODPECKER_CI_GITHUB_SECRET_FROM_OAUTH_APP}
+    ports:
+      - 8000:8000/tcp
+      - 9000:9000/tcp
+    networks:
+      - proxy
     volumes:
-      - ${APPFOLDER}/woodpecker-ci:/config
+      - ${APPFOLDER}/woodpecker-ci:/var/lib/woodpecker:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.woodpecker-ci-rtr.entrypoints=https"
+      - "traefik.http.routers.woodpecker-ci-rtr.rule=Host(`woodpecker-ci.${DOMAIN}`)"
+      - "traefik.http.routers.woodpecker-ci-rtr.tls=true"
+      - "traefik.http.routers.woodpecker-ci-rtr.tls.certresolver=cloudflare"
+      - "traefik.http.routers.woodpecker-ci-rtr.service=woodpecker-ci-svc"
+      - "traefik.http.services.woodpecker-ci-svc.loadbalancer.server.port=8000"
+networks:
+  proxy:
+    driver: bridge
+    external: true

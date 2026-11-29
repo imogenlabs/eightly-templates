@@ -1,0 +1,19 @@
+---
+services:
+  edid-editor:
+    hostname: edid-editor
+    container_name: edid-editor
+    image: ghcr.io/stoatworks-labs/edid-editor:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+    ports:
+      - 8529:80/tcp
+    networks:
+      - proxy
+networks:
+  proxy:
+    driver: bridge
+    external: true

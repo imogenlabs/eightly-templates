@@ -1,0 +1,25 @@
+---
+services:
+  futo-backups:
+    hostname: futo-backups
+    container_name: futo-backups
+    image: ghcr.io/futo-org/backups/standalone:v1
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - RESTIC_WALK_CONCURRENCY=64
+    ports:
+      - 22676:22676/tcp
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/futo-backups/data:/data:rw
+      - ${APPFOLDER}/futo-backups/cache:/cache:rw
+      - ${APPFOLDER}/futo-backups/target/source:/target/source:ro
+      - ${APPFOLDER}/futo-backups/backends/local:/backends/local:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

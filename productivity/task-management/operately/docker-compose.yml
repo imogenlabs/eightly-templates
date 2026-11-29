@@ -1,12 +1,71 @@
-version: "3"
+---
+# Operately, from upstream's single-host release (operately/operately, not the operately-dev image).
+# Mail delivery is optional and set up later in the app. https://operately.com/install
 services:
   operately:
-    image: operately/operately-dev:latest
+    hostname: operately
     container_name: operately
+    image: operately/operately:latest
+    restart: unless-stopped
+    # The image runs as "nobody"; upstream's installer chowns its folders first. Running as root lets it write the app folder the box creates.
+    user: "0:0"
+    # The server does not create or migrate the database itself, so do both before it starts.
+    command: ["sh", "-c", "/opt/operately/bin/create_db; /opt/operately/bin/migrate && exec /opt/operately/bin/server"]
+    depends_on:
+      operately-db:
+        condition: service_healthy
+    environment:
+      - TZ=${TZ:-UTC}
+      - MIX_ENV=prod
+      # Hostname people use to reach Operately; links and uploads are built from it (set OPERATELY_URL_SCHEME/PORT to match).
+      - OPERATELY_HOST=${OPERATELY_HOST:-localhost}
+      - OPERATELY_URL_SCHEME=http
+      - OPERATELY_URL_PORT=4000
+      - SECRET_KEY_BASE=${OPERATELY_SECRET_KEY}${OPERATELY_SESSION_KEY}
+      - OPERATELY_BLOB_TOKEN_SECRET_KEY=${OPERATELY_BLOB_SECRET_KEY}
+      - DB_HOST=operately-db
+      - DB_USERNAME=operately
+      - DATABASE_URL=ecto://operately:${OPERATELY_DB_PASSWORD}@operately-db/operately
+      - ALLOW_LOGIN_WITH_EMAIL=yes
+      - ALLOW_SIGNUP_WITH_EMAIL=yes
+      - OPERATELY_BEACON_ENABLED=false
+      - CERT_DB_DIR=/certs
+      - CERT_AUTO_RENEW=no
+    ports:
+      # Upstream publishes 80 and 443, which the box keeps; the app listens on 4000 and TLS is left to the proxy.
+      - 4000:4000/tcp
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/operately/media:/media:rw
+      - ${APPFOLDER}/operately/certs:/certs:rw
+    healthcheck:
+      test: ["CMD-SHELL", "curl -f http://127.0.0.1:4000/health || exit 1"]
+      interval: 15s
+      timeout: 10s
+      retries: 10
+      start_period: 60s
+  operately-db:
+    hostname: operately-db
+    container_name: operately-db
+    image: postgres:14
     restart: unless-stopped
     environment:
-      - PUID=${PUID:-1000}
-      - PGID=${PGID:-1000}
-      - TZ=${TZ}
+      - POSTGRES_USER=operately
+      - POSTGRES_PASSWORD=${OPERATELY_DB_PASSWORD}
+      - POSTGRES_DB=operately
+      - PGDATA=/var/lib/postgresql/data/pgdata
+    networks:
+      - proxy
     volumes:
-      - ${APPFOLDER}/operately:/config
+      - ${APPFOLDER}/operately/db:/var/lib/postgresql/data:rw
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U operately -d operately"]
+      interval: 10s
+      timeout: 10s
+      retries: 5
+      start_period: 30s
+networks:
+  proxy:
+    driver: bridge
+    external: true

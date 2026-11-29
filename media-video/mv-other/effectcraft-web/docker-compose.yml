@@ -1,0 +1,19 @@
+---
+services:
+  effectcraft-web:
+    hostname: effectcraft-web
+    container_name: effectcraft-web
+    image: ghcr.io/mikapst/effectcraft-web:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+    ports:
+      - 8084:8080/tcp
+    networks:
+      - proxy
+networks:
+  proxy:
+    driver: bridge
+    external: true

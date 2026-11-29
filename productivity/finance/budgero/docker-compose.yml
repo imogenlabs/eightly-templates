@@ -1,0 +1,23 @@
+---
+services:
+  budgero:
+    hostname: budgero
+    container_name: budgero
+    image: budgero/budgero:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - WEBSOCKET_ALLOWED_ORIGINS=${WEBSOCKET_ALLOWED_ORIGINS}
+      - SELF_HOST_JWT_SECRET=${SELF_HOST_JWT_SECRET}
+    ports:
+      - 3001:3001/tcp
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/budgero:/data:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

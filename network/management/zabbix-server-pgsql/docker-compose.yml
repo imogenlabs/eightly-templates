@@ -1,0 +1,27 @@
+---
+services:
+  zabbix-server-pgsql:
+    hostname: zabbix-server-pgsql
+    container_name: zabbix-server-pgsql
+    image: zabbix/zabbix-server-pgsql:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - DB_SERVER_PORT=5432
+      - DB_SERVER_HOST=${DB_SERVER_HOST}
+      - POSTGRES_USER=${POSTGRES_USER}
+      - POSTGRES_PASSWORD=${POSTGRES_PASSWORD}
+      - POSTGRES_DB=${POSTGRES_DB}
+    ports:
+      - 10051:10051/tcp
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/zabbix-server-pgsql/usr/lib/zabbix/alertscripts:/usr/lib/zabbix/alertscripts:rw
+      - ${APPFOLDER}/zabbix-server-pgsql/usr/lib/zabbix/externalscripts:/usr/lib/zabbix/externalscripts:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

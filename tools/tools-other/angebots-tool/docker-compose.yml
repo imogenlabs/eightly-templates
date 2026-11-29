@@ -1,0 +1,25 @@
+---
+services:
+  angebots-tool:
+    hostname: angebots-tool
+    container_name: angebots-tool
+    image: crazydevil35/angebotstool:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - TRUST_PROXY=1
+      - PORT=3000
+      - BASE_URL=${BASE_URL}
+      - JWT_SECRET=${JWT_SECRET}
+    ports:
+      - 3000:3000/tcp
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/angebots-tool:/app/data:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

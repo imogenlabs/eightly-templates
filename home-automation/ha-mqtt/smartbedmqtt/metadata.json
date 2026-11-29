@@ -10,11 +10,15 @@
   "configFiles": [
     {
       "path": "/data/options.json",
-      "reason": "smartbed-mqtt reads /data/options.json for your bed type, your MQTT broker address and credentials, and then either your bed vendor's account email and password or the address of your ESPHome BLE proxy. With none of that it has nothing to connect to and publishes no entities.",
-      "docs": "https://github.com/richardhopton/smartbed-mqtt"
+      "reason": "smartbed-mqtt reads /data/options.json for your bed type and either your bed vendor's account email and password or the address of your ESPHome BLE proxy. The starter file names no bed, so it connects to your MQTT broker and waits; edit it for your bed and restart.",
+      "docs": "https://github.com/richardhopton/smartbed-mqtt",
+      "seed": "seed/options.json"
     }
   ],
   "publisher": "richardhopton",
   "iconSource": "https://raw.githubusercontent.com/CorneliousJD/Docker-Templates/master/icons/smartbedmqtt.png",
-  "iconSha256": "27b0481069946c178ba5f6f29ef2907384d697c718b1b339690cb9b2309effff"
+  "iconSha256": "27b0481069946c178ba5f6f29ef2907384d697c718b1b339690cb9b2309effff",
+  "requiredEnv": [
+    "MQTT_HOST"
+  ]
 }

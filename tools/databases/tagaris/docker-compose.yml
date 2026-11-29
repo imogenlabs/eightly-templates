@@ -1,0 +1,24 @@
+---
+services:
+  tagaris:
+    hostname: tagaris
+    container_name: tagaris
+    image: goodhallsolutions/tagaris-bundled:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=Europe/London
+      - BETTER_AUTH_URL=http://your-unraid-ip:3000
+      - BETTER_AUTH_SECRET=${BETTER_AUTH_SECRET}
+    ports:
+      - 3000:3000/tcp
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/tagaris/data:/app/data:rw
+      - ${APPFOLDER}/tagaris/uploads:/app/uploads:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

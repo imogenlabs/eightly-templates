@@ -1,0 +1,21 @@
+---
+services:
+  frameleaf-ml:
+    hostname: frameleaf-ml
+    container_name: frameleaf-ml
+    image: ghcr.io/frameleaf/frameleaf-machine-learning:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - FRAMELEAF_STUDIO_WORKER=true
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/frameleaf/model-cache:/cache:rw
+      - ${APPFOLDER}/frameleaf/studio-worker:/run/frameleaf/studio-worker:ro
+networks:
+  proxy:
+    driver: bridge
+    external: true

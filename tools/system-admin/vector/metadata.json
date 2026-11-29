@@ -1,12 +1,20 @@
 {
   "name": "vector",
   "displayName": "Vector",
-  "description": "Vector is a high-performance, end-to-end (agent &amp; aggregator) observability data pipeline that puts you in control of your observability data. Collect, transform, and route all your logs, metri...",
+  "description": "Vector is a high-performance observability data pipeline from Datadog: collect, transform and route your logs, metrics and traces.",
   "projectUrl": "https://github.com/vectordotdev/vector",
   "supportUrl": "https://github.com/vectordotdev/vector/issues",
   "iconUrl": "https://raw.githubusercontent.com/coreylane/unraid-ca-templates/master/images/vector.png",
   "author": "coreylane",
   "publisher": "timberio",
   "iconSource": "https://raw.githubusercontent.com/coreylane/unraid-ca-templates/master/images/vector.png",
-  "iconSha256": "2defc2ac574a2ef69a60492aa7a14ca56bb2d871352e2d82339009a2887de8ab"
+  "iconSha256": "2defc2ac574a2ef69a60492aa7a14ca56bb2d871352e2d82339009a2887de8ab",
+  "configFiles": [
+    {
+      "path": "/etc/vector/vector.yaml",
+      "seed": "seed/vector.yaml",
+      "reason": "Vector exits with 'Config file not found' when /etc/vector/vector.yaml is missing; this minimal pipeline lets it start, and you replace it with your own sources and sinks.",
+      "docs": "https://vector.dev/docs/reference/configuration/"
+    }
+  ]
 }

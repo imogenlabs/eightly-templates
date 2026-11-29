@@ -1,0 +1,39 @@
+---
+services:
+  sonos-panel:
+    hostname: sonos-panel
+    container_name: sonos-panel
+    image: ghcr.io/almulder/sonos_panel:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=America/Denver
+      - PORT=80
+      - SONOS_SYSTEM=s2
+      - SCREENSAVER_TIMEOUT_SECONDS=600
+      - DATA_DIR=/app/data
+      - PUBLIC_BASE_URL=${PUBLIC_BASE_URL}
+      - RESCAN_SCHEDULE=${RESCAN_SCHEDULE}
+      - PASSCODE=${PASSCODE}
+      - TAB2_TITLE=${TAB2_TITLE}
+      - TAB2_COLOR=${TAB2_COLOR}
+      - TAB2_ICON=${TAB2_ICON}
+      - TAB2_URL=${TAB2_URL}
+      - TAB3_TITLE=${TAB3_TITLE}
+      - TAB3_COLOR=${TAB3_COLOR}
+      - TAB3_ICON=${TAB3_ICON}
+      - TAB3_URL=${TAB3_URL}
+      - TAB4_TITLE=${TAB4_TITLE}
+      - TAB4_COLOR=${TAB4_COLOR}
+      - TAB4_ICON=${TAB4_ICON}
+      - TAB4_URL=${TAB4_URL}
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/Sonos_Panel:/app/data:rw
+      - ${APPFOLDER}/sonos-panel/music:/music:ro
+networks:
+  proxy:
+    driver: bridge
+    external: true

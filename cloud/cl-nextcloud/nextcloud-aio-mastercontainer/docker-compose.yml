@@ -3,7 +3,8 @@ services:
   nextcloud-aio-mastercontainer:
     hostname: nextcloud-aio-mastercontainer
     container_name: nextcloud-aio-mastercontainer
-    image: nextcloud/all-in-one:latest
+    image: ghcr.io/nextcloud-releases/all-in-one:latest
+    init: true
     restart: unless-stopped
     environment:
       - PGID=${PGID:-1000}
@@ -17,13 +18,7 @@ services:
       - proxy
     volumes:
       - /var/run/docker.sock:/var/run/docker.sock:ro
-      - nextcloud_aio_mastercontainer:/opt/docker-aio-config:rw
-    healthcheck:
-      test: ["CMD", "curl", "-f", "http://127.0.0.1:8080/status.php"]
-      interval: 30s
-      timeout: 10s
-      retries: 3
-      start_period: 120s
+      - nextcloud_aio_mastercontainer:/mnt/docker-aio-config:rw
     labels:
       - "traefik.enable=true"
       - "traefik.docker.network=proxy"
@@ -38,3 +33,7 @@ networks:
   proxy:
     driver: bridge
     external: true
+# Nextcloud AIO insists on this exact named volume (its built-in backup finds the config by name)
+volumes:
+  nextcloud_aio_mastercontainer:
+    name: nextcloud_aio_mastercontainer

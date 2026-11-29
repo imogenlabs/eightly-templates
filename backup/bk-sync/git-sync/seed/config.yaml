@@ -1,0 +1,15 @@
+# git-sync configuration. This starter backs up git-sync's own public repository
+# every night so the container comes up and stays up. Replace raw_git_urls with
+# your repositories, or set username, tokens and platform to back up an account:
+# https://github.com/AkashRajpurohit/git-sync/wiki/Configuration
+raw_git_urls:
+  - https://github.com/AkashRajpurohit/git-sync.git
+backup_dir: /backups
+clone_type: bare
+cron: "0 3 * * *"
+concurrency: 5
+retry:
+  count: 3
+  delay: 5
+telemetry:
+  enabled: false

@@ -1,0 +1,23 @@
+---
+services:
+  discovarr:
+    hostname: discovarr
+    container_name: discovarr
+    image: ghcr.io/daprkid/discovarr:latest
+    restart: unless-stopped
+    environment:
+      - PGID=100
+      - PUID=99
+      - TZ=UTC
+      - ADMIN_EMAIL=${ADMIN_EMAIL}
+      - ADMIN_PASSWORD=${ADMIN_PASSWORD}
+    ports:
+      - 5057:5057/tcp
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/discovarr:/data:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

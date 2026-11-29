@@ -1,0 +1,26 @@
+---
+services:
+  wise-wren:
+    hostname: wise-wren
+    container_name: wise-wren
+    image: ghcr.io/ferdinand99/wise-wren:latest
+    restart: unless-stopped
+    environment:
+      - PGID=100
+      - PUID=99
+      - TZ=Europe/Oslo
+      - WW_TRUST_PROXY=0
+      - WW_ALLOW_PRIVATE_VERSION_URLS=0
+      - RUST_LOG=info
+      - WW_PUBLIC_URL=${WW_PUBLIC_URL}
+      - WW_SETUP_TOKEN=${WW_SETUP_TOKEN}
+    ports:
+      - 3003:3003/tcp
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/wise-wren:/data:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

@@ -1,0 +1,23 @@
+---
+services:
+  momentarr:
+    hostname: momentarr
+    container_name: momentarr
+    image: ghcr.io/drumandbytes/momentarr:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - BACKEND_URL=http://192.168.1.10:8192
+      - BACKEND_CONCURRENCY=1
+      - COOKIE_TTL_HOURS=720
+      - LOG_LEVEL=info
+    ports:
+      - 8191:8191/tcp
+    networks:
+      - proxy
+networks:
+  proxy:
+    driver: bridge
+    external: true

@@ -1,0 +1,24 @@
+---
+services:
+  videola:
+    hostname: videola
+    container_name: videola
+    image: ghcr.io/fgilde/videola:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - VIDEOLA_LOCALE=en
+      - VIDEOLA_MAX_PROJECTS=8
+      - VIDEOLA_TOKEN=${VIDEOLA_TOKEN}
+    ports:
+      - 7331:7331/tcp
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/videola:/data:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

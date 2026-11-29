@@ -1,0 +1,21 @@
+---
+services:
+  prowlarr-bitlessbyte:
+    hostname: prowlarr-bitlessbyte
+    container_name: prowlarr-bitlessbyte
+    image: bitlessbyte/prowlarr:latest
+    restart: unless-stopped
+    environment:
+      - PGID=100
+      - PUID=99
+      - TZ=Etc/UTC
+    ports:
+      - 9696:9696/tcp
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/prowlarr:/config:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

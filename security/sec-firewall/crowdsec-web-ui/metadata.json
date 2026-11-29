@@ -1,0 +1,19 @@
+{
+  "author": "mcreekmore",
+  "description": "CrowdSec Web UI, a self-hosted dashboard for CrowdSec: investigate alerts, manage decisions, monitor runtime metrics, and send notifications from one responsive UI.\n\nThe UI connects to the CrowdSec Local API (LAPI) as a watcher machine. Register it on your CrowdSec container before starting this one, using a strong password (e.g. from openssl rand -hex 32):\ndocker exec crowdsec cscli machines add crowdsec-web-ui --password 'your-password' -f /dev/null\nKeep -f /dev/null so the CrowdSec container's own credentials file is not overwritten.\n\nSet the LAPI URL to an address reachable from this container: http://crowdsec:8080 when both containers share a custom Docker network, or http://[Eight.ly-IP]:8080 otherwise. On first visit, create the initial administrator account.\n\nAlert deletion additionally requires this container's IP or Docker network CIDR to be listed under api.server.trusted_ips in CrowdSec's config.yaml; without it, deletes fail with 403 Forbidden.\n\nA config.yaml with all advanced options (OIDC, notifications, multiple instances, sync settings) is generated in the data directory on first start.\n\nhttps://github.com/TheDuffman85/crowdsec-web-ui",
+  "displayName": "crowdsec-web-ui",
+  "iconUrl": "https://raw.githubusercontent.com/mcreekmore/unraid-templates/refs/heads/main/crowdsec-web-ui/crowdsec-web-ui.png",
+  "name": "crowdsec-web-ui",
+  "projectUrl": "https://github.com/TheDuffman85/crowdsec-web-ui",
+  "publisher": "theduffman85",
+  "requiredEnv": [
+    "CONFIG_INSTANCE_LAPI_AUTH_PASSWORD",
+    "CONFIG_INSTANCE_METRICS_URL",
+    "CONFIG_INSTANCE_NAME",
+    "CONFIG_SERVER_BASE_PATH"
+  ],
+  "source": "unraid-ca",
+  "supportUrl": "https://github.com/TheDuffman85/crowdsec-web-ui/issues",
+  "iconSource": "https://raw.githubusercontent.com/mcreekmore/unraid-templates/refs/heads/main/crowdsec-web-ui/crowdsec-web-ui.png",
+  "iconSha256": "b34ea0cdf2b41a9f907f348a1ac60bfd259e746b45afa6a6911806c0e51554af"
+}

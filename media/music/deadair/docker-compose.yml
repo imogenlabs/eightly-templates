@@ -1,0 +1,45 @@
+---
+services:
+  deadair:
+    hostname: deadair
+    container_name: deadair
+    image: deadair/deadair:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=Etc/UTC
+      - DATABASE_PORT=5432
+      - DATABASE_NAME=deadair
+      - REDIS_PORT=6379
+      - REDIS_TLS=false
+      - BUNDLED_TTS=on
+      - REAL_IP_HEADER=X-Forwarded-For
+      - MIGRATE_ON_BOOT=true
+      - APP_BASE_URL=${APP_BASE_URL}
+      - SPA_BASE_URL=${SPA_BASE_URL}
+      - KMS_LOCAL_ROOT_KEY=${KMS_LOCAL_ROOT_KEY}
+      - AUTHENTICATION_SESSION_JWT_PRIVATE_KEY=${AUTHENTICATION_SESSION_JWT_PRIVATE_KEY}
+      - DATABASE_HOST=${DATABASE_HOST}
+      - DATABASE_USER=${DATABASE_USER}
+      - DATABASE_PASSWORD=${DATABASE_PASSWORD}
+      - DATABASE_APP_USER=${DATABASE_APP_USER}
+      - DATABASE_APP_PASSWORD=${DATABASE_APP_PASSWORD}
+      - REDIS_HOST=${REDIS_HOST}
+      - REDIS_USERNAME=${REDIS_USERNAME}
+      - REDIS_PASSWORD=${REDIS_PASSWORD}
+      - REDIS_URL=${REDIS_URL}
+      - REAL_IP_FROM=${REAL_IP_FROM}
+    ports:
+      - 8080:80/tcp
+      - 8006:8006/tcp
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/deadair:/data:rw
+      - ${APPFOLDER}/deadair/media:/media:rw
+      - ${APPFOLDER}/deadair/data/streamarchive:/data/streamarchive:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

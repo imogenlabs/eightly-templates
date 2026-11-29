@@ -1,0 +1,24 @@
+---
+services:
+  nextsound:
+    hostname: nextsound
+    container_name: nextsound
+    image: novakeith/nextsound:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - ADMIN_PASSWORD=${ADMIN_PASSWORD}
+      - SITE_TITLE=${SITE_TITLE}
+    ports:
+      - 8027:80/tcp
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/nextsound/var/www/html/data:/var/www/html/data:rw
+      - ${APPFOLDER}/nextsound/var/www/html/uploads:/var/www/html/uploads:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

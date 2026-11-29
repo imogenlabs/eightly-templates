@@ -1,0 +1,21 @@
+---
+services:
+  sasta:
+    hostname: sasta
+    container_name: sasta
+    image: ghcr.io/bdlnaredi/sasta:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=Asia/Kolkata
+    ports:
+      - 8787:8787/tcp
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/sasta:/data:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

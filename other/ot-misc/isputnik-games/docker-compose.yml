@@ -1,0 +1,24 @@
+---
+services:
+  isputnik-games:
+    hostname: isputnik-games
+    container_name: isputnik-games
+    image: ghcr.io/isputnikdotnet/isputnik.games:latest
+    restart: unless-stopped
+    environment:
+      - PGID=100
+      - PUID=99
+      - TZ=UTC
+      - LOG_LEVEL=info
+      - GATEWAY_SECRET=${GATEWAY_SECRET}
+    ports:
+      - 4200:4200/tcp
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/isputnik-games:/config:rw
+    stop_grace_period: 30s
+networks:
+  proxy:
+    driver: bridge
+    external: true

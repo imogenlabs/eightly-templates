@@ -1,0 +1,24 @@
+---
+services:
+  bliss-romancin:
+    hostname: bliss-romancin
+    container_name: bliss-romancin
+    image: romancin/bliss:latest
+    restart: unless-stopped
+    environment:
+      - PGID=100
+      - PUID=99
+      - TZ=UTC
+      - UMASK=022
+    ports:
+      - 3220:3220/tcp
+      - 3221:3221/tcp
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/bliss:/config:rw
+      - ${APPFOLDER}/bliss-romancin/music:/music:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

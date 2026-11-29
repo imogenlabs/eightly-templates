@@ -1,12 +1,29 @@
-version: "3"
 services:
   imagor-studio:
-    image: ghcr.io/cshum/imagor-studio:latest
+    hostname: imagor-studio
     container_name: imagor-studio
+    image: ghcr.io/cshum/imagor-studio:latest
     restart: unless-stopped
     environment:
       - PUID=${PUID:-1000}
       - PGID=${PGID:-1000}
-      - TZ=${TZ}
+      - TZ=${TZ:-UTC}
+      - PORT=8000
+      - DATABASE_URL=sqlite:///app/data/imagor-studio.db
+    ports:
+      - 8000:8000/tcp
+    networks:
+      - proxy
     volumes:
-      - ${APPFOLDER}/imagor-studio:/config
+      - ${APPFOLDER}/imagor-studio/data:/app/data:rw
+      - ${POOL_ROOT:-/mnt}/data/media/photos:/app/gallery:rw
+    healthcheck:
+      test: ["CMD-SHELL", "curl -fsS -o /dev/null http://127.0.0.1:8000/ || exit 1"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 60s
+networks:
+  proxy:
+    driver: bridge
+    external: true

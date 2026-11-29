@@ -1,0 +1,21 @@
+---
+services:
+  labby:
+    hostname: labby
+    container_name: labby
+    image: techbygiusi/labby:1.0.14
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+    ports:
+      - 8080:80/tcp
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/labby:/data:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

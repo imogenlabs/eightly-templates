@@ -1,0 +1,23 @@
+---
+services:
+  nesthealth:
+    hostname: nesthealth
+    container_name: nesthealth
+    image: hansford909/nesthealth-server:latest
+    restart: unless-stopped
+    environment:
+      - PGID=100
+      - PUID=99
+      - TZ=Europe/London
+      - PUBLIC_URL=${PUBLIC_URL}
+      - VAPID_SUBJECT=${VAPID_SUBJECT}
+    ports:
+      - 8080:8080/tcp
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/nesthealth:/data:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

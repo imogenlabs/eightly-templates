@@ -1,0 +1,33 @@
+---
+services:
+  homewiki:
+    hostname: homewiki
+    container_name: homewiki
+    image: ghcr.io/rroller/homewiki:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - HOMEWIKI_ALLOWED_HOSTS=${HOMEWIKI_ALLOWED_HOSTS}
+    ports:
+      - 18080:8080/tcp
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/homewiki/data:/data:rw
+    read_only: true
+    tmpfs:
+      - /tmp:rw,noexec,nosuid,size=16m
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+    logging:
+      options:
+        max-size: 10m
+        max-file: "3"
+networks:
+  proxy:
+    driver: bridge
+    external: true

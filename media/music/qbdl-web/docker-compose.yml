@@ -1,0 +1,22 @@
+---
+services:
+  qbdl-web:
+    hostname: qbdl-web
+    container_name: qbdl-web
+    image: thimble9057/qobuzdlx.web:latest
+    restart: unless-stopped
+    environment:
+      - PGID=100
+      - PUID=99
+      - TZ=UTC
+    ports:
+      - 8080:8080/tcp
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/qbdl-web:/config:rw
+      - ${POOL_ROOT:-/mnt}/Music:/downloads:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

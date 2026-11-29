@@ -1,0 +1,25 @@
+---
+services:
+  lambdata:
+    hostname: lambdata
+    container_name: lambdata
+    image: ghcr.io/lambdatadb/lambdata:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - LAMBDATA_COOKIE_SECURE=0
+      - LAMBDATA_MARIADB_BIND=127.0.0.1
+      - LAMBDATA_EXTRA_ORIGINS=${LAMBDATA_EXTRA_ORIGINS}
+    ports:
+      - 4317:4317/tcp
+      - 3307:3307/tcp
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/lambdata:/data:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

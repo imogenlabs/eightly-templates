@@ -1,0 +1,19 @@
+---
+services:
+  filmcraft-web:
+    hostname: filmcraft-web
+    container_name: filmcraft-web
+    image: ghcr.io/mikapst/filmcraft-web:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+    ports:
+      - 4444:8080/tcp
+    networks:
+      - proxy
+networks:
+  proxy:
+    driver: bridge
+    external: true

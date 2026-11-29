@@ -1,0 +1,21 @@
+---
+services:
+  filebrowser:
+    hostname: filebrowser
+    container_name: filebrowser
+    image: hernandito/filebrowser:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/filebrowser/srv:/srv:rw
+      - ${APPFOLDER}/filebrowser/db:/db:rw
+      - ${APPFOLDER}/filebrowser/app:/app:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

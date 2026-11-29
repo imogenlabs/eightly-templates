@@ -12,6 +12,9 @@ services:
       - UID=99
       - GID=100
     network_mode: host
+    ports:
+      # host network: this is the web interface and DAAP port OwnTone listens on
+      - 3689:3689/tcp
     volumes:
       - ${APPFOLDER}/owntone/config:/etc/owntone:rw
       - ${APPFOLDER}/owntone/data:/var/cache/owntone:rw

@@ -12,7 +12,8 @@ services:
     networks:
       - proxy
     volumes:
-      - ${APPFOLDER}/vector:/etc/vector:rw
+      - ${APPFOLDER}/vector/etc/vector/vector.yaml:/etc/vector/vector.yaml:rw
+      - ${APPFOLDER}/vector/data:/var/lib/vector:rw
 networks:
   proxy:
     driver: bridge

@@ -1,0 +1,28 @@
+---
+services:
+  dccatlas:
+    hostname: dccatlas
+    container_name: dccatlas
+    image: ghcr.io/captainepix/dccatlas:latest
+    restart: unless-stopped
+    environment:
+      - PGID=100
+      - PUID=99
+      - TZ=UTC
+      - UMASK=022
+      - FSERVE_COOKIE_SECURE=0
+      - FSERVE_ALLOWED_HOSTS=${FSERVE_ALLOWED_HOSTS}
+    ports:
+      - 7744:8080/tcp
+    networks:
+      - proxy
+    volumes:
+      - ${POOL_ROOT:-/mnt}/downloads/dccatlas:/downloads:rw
+      - ${APPFOLDER}/dccatlas:/config:rw
+    init: true
+    security_opt:
+      - no-new-privileges:true
+networks:
+  proxy:
+    driver: bridge
+    external: true

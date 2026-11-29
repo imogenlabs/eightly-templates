@@ -1,0 +1,30 @@
+---
+services:
+  runescapedragonwilds-broccoli:
+    hostname: runescapedragonwilds-broccoli
+    container_name: runescapedragonwilds-broccoli
+    image: indifferentbroccoli/runescape-dragonwilds-server-docker:latest
+    restart: unless-stopped
+    environment:
+      - PGID=100
+      - PUID=99
+      - TZ=UTC
+      - SERVER_NAME=DragonWildsServer
+      - DEFAULT_WORLD_NAME=MyWorld
+      - MAX_PLAYERS=6
+      - DEFAULT_PORT=7777
+      - UPDATE_ON_START=true
+      - OWNER_ID=${OWNER_ID}
+      - ADMIN_PASSWORD=${ADMIN_PASSWORD}
+      - WORLD_PASSWORD=${WORLD_PASSWORD}
+    ports:
+      - 7777:7777/udp
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/runescape-dragonwilds:/home/steam/server-files:rw
+    stop_grace_period: 30s
+networks:
+  proxy:
+    driver: bridge
+    external: true

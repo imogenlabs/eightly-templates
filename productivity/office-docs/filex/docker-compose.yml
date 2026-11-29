@@ -1,0 +1,28 @@
+---
+services:
+  filex:
+    hostname: filex
+    container_name: filex
+    image: ghcr.io/brf-tech/filex:latest
+    restart: unless-stopped
+    environment:
+      - PGID=100
+      - PUID=99
+      - TZ=UTC
+      - FILEX_DEFAULT_STORAGE_DRIVER=local
+      - FILEX_DEFAULT_STORAGE_PATH=/srv/files
+      - FILEX_PUBLIC_URL=${FILEX_PUBLIC_URL}
+      - FILEX_ADMIN_EMAIL=${FILEX_ADMIN_EMAIL}
+      - FILEX_ADMIN_PASSWORD=${FILEX_ADMIN_PASSWORD}
+      - FILEX_SECRET_KEY=${FILEX_SECRET_KEY}
+    ports:
+      - 5212:5212/tcp
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/filex:/data:rw
+      - ${APPFOLDER}/filex/srv/files:/srv/files:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

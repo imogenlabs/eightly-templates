@@ -1,0 +1,36 @@
+---
+services:
+  garageware:
+    hostname: garageware
+    container_name: garageware
+    image: dastron/garage-ware:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - SIGNUP_MODE=closed
+      - GARAGE_S3_REGION=us-east-1
+      - NODE_METRICS_RETENTION_DAYS=90
+      - GARAGE_ADMIN_URL=${GARAGE_ADMIN_URL}
+      - GARAGE_ADMIN_TOKEN=${GARAGE_ADMIN_TOKEN}
+      - GARAGE_S3_ENDPOINT=${GARAGE_S3_ENDPOINT}
+      - APP_PUBLIC_URL=${APP_PUBLIC_URL}
+      - GARAGE_PUBLIC_S3_ENDPOINT=${GARAGE_PUBLIC_S3_ENDPOINT}
+      - FEATURE_NODE_CLAIMS=${FEATURE_NODE_CLAIMS}
+      - FEATURE_ASSET_CLAIMS=${FEATURE_ASSET_CLAIMS}
+      - SETUP_CLAIM_TOKEN=${SETUP_CLAIM_TOKEN}
+      - SETUP_OWNER_EMAIL=${SETUP_OWNER_EMAIL}
+      - POCKETBASE_ADMIN_EMAIL=${POCKETBASE_ADMIN_EMAIL}
+      - POCKETBASE_ADMIN_PASSWORD=${POCKETBASE_ADMIN_PASSWORD}
+      - GARAGE_AVG_OBJECT_SIZE_MB=${GARAGE_AVG_OBJECT_SIZE_MB}
+    ports:
+      - 8890:80/tcp
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/garage-ware:/data:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

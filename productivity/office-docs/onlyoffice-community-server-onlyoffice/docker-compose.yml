@@ -1,0 +1,24 @@
+---
+services:
+  onlyoffice-community-server-onlyoffice:
+    hostname: onlyoffice-community-server-onlyoffice
+    container_name: onlyoffice-community-server-onlyoffice
+    image: onlyoffice/communityserver:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+    ports:
+      - 8081:80/tcp
+      - 4431:443/tcp
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/onlyoffice-community-server-onlyoffice/var/log/onlyoffice:/var/log/onlyoffice:rw
+      - ${APPFOLDER}/onlyoffice-community-server-onlyoffice/var/www/onlyoffice/Data:/var/www/onlyoffice/Data:rw
+      - ${APPFOLDER}/onlyoffice-community-server-onlyoffice/var/lib/mysql:/var/lib/mysql:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

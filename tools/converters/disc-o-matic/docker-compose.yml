@@ -1,0 +1,24 @@
+---
+services:
+  disc-o-matic:
+    hostname: disc-o-matic
+    container_name: disc-o-matic
+    image: simplic17y/disc-o-matic:latest
+    restart: unless-stopped
+    environment:
+      - PGID=100
+      - PUID=99
+      - TZ=UTC
+      - UMASK=000
+    ports:
+      - 8099:8088/tcp
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/disc-o-matic:/config:rw
+      - ${POOL_ROOT:-/mnt}/media/Backups:/backups:rw
+    mem_limit: 4g
+networks:
+  proxy:
+    driver: bridge
+    external: true

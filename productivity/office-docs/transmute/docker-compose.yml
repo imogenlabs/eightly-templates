@@ -1,0 +1,21 @@
+---
+services:
+  transmute:
+    hostname: transmute
+    container_name: transmute
+    image: ghcr.io/transmute-app/transmute:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+    ports:
+      - 3313:3313/tcp
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/transmute:/app/data:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

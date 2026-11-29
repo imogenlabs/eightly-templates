@@ -1,0 +1,21 @@
+---
+services:
+  fiefdom:
+    hostname: fiefdom
+    container_name: fiefdom
+    image: ghcr.io/halvar20000/fiefdom:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+    ports:
+      - 8080:80/tcp
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/fiefdom:/data:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

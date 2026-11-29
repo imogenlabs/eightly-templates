@@ -1,0 +1,21 @@
+---
+services:
+  ev-tracker-beta:
+    hostname: ev-tracker-beta
+    container_name: ev-tracker-beta
+    image: 19121412/ev-tracker:beta
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=Europe/Berlin
+    ports:
+      - 8081:8080/tcp
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/ev-tracker-beta:/data:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

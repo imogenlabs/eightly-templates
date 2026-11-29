@@ -1,0 +1,27 @@
+---
+services:
+  bisqfts:
+    hostname: bisqfts
+    container_name: bisqfts
+    image: ghcr.io/jaclas/bisqfts:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - USER_ID=99
+      - GROUP_ID=100
+      - UMASK=0077
+      - VNC_PASSWORD=${VNC_PASSWORD}
+    ports:
+      - 5808:5800/tcp
+      - 5908:5900/tcp
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/bisqfts:/config:rw
+    mem_limit: 8g
+networks:
+  proxy:
+    driver: bridge
+    external: true

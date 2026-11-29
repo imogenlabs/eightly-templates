@@ -1,0 +1,25 @@
+---
+services:
+  augenblick:
+    hostname: augenblick
+    container_name: augenblick
+    image: ghcr.io/orohde/augenblick:latest
+    restart: unless-stopped
+    environment:
+      - PGID=100
+      - PUID=99
+      - TZ=Europe/Berlin
+      - AUGENBLICK_READONLY=true
+      - UMASK=0002
+      - AUGENBLICK_RESCAN_MINUTES=15
+    ports:
+      - 8450:8000/tcp
+    networks:
+      - proxy
+    volumes:
+      - ${POOL_ROOT:-/mnt}/Fotos:/fotos:rw
+      - ${APPFOLDER}/augenblick:/data:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

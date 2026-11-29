@@ -1,0 +1,22 @@
+---
+services:
+  atticd:
+    hostname: atticd
+    container_name: atticd
+    image: ghcr.io/zhaofengli/attic:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+    ports:
+      - 8080:8080/tcp
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/attic/config:/root/.config/attic:rw
+      - ${APPFOLDER}/attic/store:/root/.local/share/attic:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

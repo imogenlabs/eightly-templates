@@ -1,0 +1,28 @@
+---
+services:
+  firefoxsyncserver:
+    hostname: firefoxsyncserver
+    container_name: firefoxsyncserver
+    image: mozilla/syncserver:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - SYNCSERVER_PUBLIC_URL=http://&lt;URL&gt;:5000
+      - SYNCSERVER_SECRET=&lt;KEY&gt;
+      - SYNCSERVER_SQLURI=sqlite:////data/syncserver.db
+      - SYNCSERVER_ALLOW_NEW_USERS=true
+      - PORT=5000
+      - SYNCSERVER_BATCH_UPLOAD_ENABLED=true
+      - SYNCSERVER_FORCE_WSGI_ENVIRON=true
+    ports:
+      - 5000:5000/tcp
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/ff-syncserver/db/:/data:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

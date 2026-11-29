@@ -1,0 +1,26 @@
+---
+services:
+  imgvault:
+    hostname: imgvault
+    container_name: imgvault
+    image: ghcr.io/tjindarr/imgvault:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+    ports:
+      - 8180:8080/tcp
+    networks:
+      - proxy
+    volumes:
+      - ${POOL_ROOT:-/mnt}/Pictures:/data/photos:rw
+      - ${APPFOLDER}/imgvault/db:/data/db:rw
+      - ${APPFOLDER}/imgvault/thumbs:/data/thumbnails:rw
+      - ${APPFOLDER}/imgvault/transcoded:/data/transcoded:rw
+      - ${APPFOLDER}/imgvault/converted:/data/converted:rw
+      - ${APPFOLDER}/imgvault/trash:/data/trash:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

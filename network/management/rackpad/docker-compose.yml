@@ -1,0 +1,52 @@
+---
+services:
+  rackpad:
+    hostname: rackpad
+    container_name: rackpad
+    image: ghcr.io/kobii-git/rackpad:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - NODE_ENV=production
+      - HOST=0.0.0.0
+      - PORT=3000
+      - DATABASE_PATH=/data/rackpad.db
+      - MONITOR_INTERVAL_MS=300000
+      - TRUST_PROXY=0
+      - OIDC_ENABLED=0
+      - OIDC_LABEL=OIDC
+      - OIDC_DEFAULT_ROLE=viewer
+      - OIDC_DEBUG=0
+      - OUI_AUTO_UPDATE=1
+      - DISCOVERY_MAC_SCAN_MODE=auto
+      - TRUSTED_HOSTS=${TRUSTED_HOSTS}
+      - TRUSTED_ORIGINS=${TRUSTED_ORIGINS}
+      - APP_URL=${APP_URL}
+      - OIDC_ISSUER_URL=${OIDC_ISSUER_URL}
+      - OIDC_CLIENT_ID=${OIDC_CLIENT_ID}
+      - OIDC_CLIENT_SECRET=${OIDC_CLIENT_SECRET}
+      - OIDC_REDIRECT_URI=${OIDC_REDIRECT_URI}
+      - OIDC_ADMIN_USERS=${OIDC_ADMIN_USERS}
+      - OIDC_EDITOR_USERS=${OIDC_EDITOR_USERS}
+      - OIDC_VIEWER_USERS=${OIDC_VIEWER_USERS}
+      - OIDC_ADMIN_GROUPS=${OIDC_ADMIN_GROUPS}
+      - OIDC_EDITOR_GROUPS=${OIDC_EDITOR_GROUPS}
+      - OIDC_VIEWER_GROUPS=${OIDC_VIEWER_GROUPS}
+    ports:
+      - 3000:3000/tcp
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/rackpad/data:/data:rw
+    init: true
+    read_only: true
+    tmpfs:
+      - /tmp
+    security_opt:
+      - no-new-privileges:true
+networks:
+  proxy:
+    driver: bridge
+    external: true

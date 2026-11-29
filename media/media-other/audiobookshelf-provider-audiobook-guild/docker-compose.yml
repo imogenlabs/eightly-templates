@@ -1,0 +1,22 @@
+---
+services:
+  audiobookshelf-provider-audiobook-guild:
+    hostname: audiobookshelf-provider-audiobook-guild
+    container_name: audiobookshelf-provider-audiobook-guild
+    image: ghcr.io/kazrans-vibes/audiobookshelf-provider-audiobookguild:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - SEARCH_RESULT_LIMIT=10
+      - AUTHORIZATION_TOKEN=${AUTHORIZATION_TOKEN}
+      - COVER_PROXY_BASE_URL=${COVER_PROXY_BASE_URL}
+    ports:
+      - 8787:8787/tcp
+    networks:
+      - proxy
+networks:
+  proxy:
+    driver: bridge
+    external: true

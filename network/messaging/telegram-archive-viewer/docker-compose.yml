@@ -1,0 +1,25 @@
+---
+services:
+  telegram-archive-viewer:
+    hostname: telegram-archive-viewer
+    container_name: telegram-archive-viewer
+    image: drumsergio/telegram-archive-viewer:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - VIEWER_TIMEZONE=Europe/Madrid
+      - SHOW_STATS=true
+      - VIEWER_USERNAME=${VIEWER_USERNAME}
+      - VIEWER_PASSWORD=${VIEWER_PASSWORD}
+    ports:
+      - 8000:8000/tcp
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/telegram-archive/backups:/data/backups:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

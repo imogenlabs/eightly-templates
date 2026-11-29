@@ -1,12 +1,52 @@
-version: "3"
 services:
   mydrive:
     image: kylehoell/mydrive:latest
     container_name: mydrive
+    hostname: mydrive
+    restart: unless-stopped
+    depends_on:
+      mydrive-db:
+        condition: service_healthy
+    environment:
+      - TZ=${TZ:-UTC}
+      - DOCKER=true
+      - MONGODB_URL=mongodb://mydrive:${MYDRIVE_DB_PASSWORD}@mydrive-db:27017/mydrive?authSource=admin
+      - DB_TYPE=fs
+      - FS_DIRECTORY=/data/
+      - TEMP_DIRECTORY=/temp/
+      - KEY=${MYDRIVE_ENCRYPTION_KEY}
+      - PASSWORD_ACCESS=${MYDRIVE_ACCESS_SECRET}
+      - PASSWORD_REFRESH=${MYDRIVE_REFRESH_SECRET}
+      - PASSWORD_COOKIE=${MYDRIVE_COOKIE_SECRET}
+      - VIDEO_THUMBNAILS_ENABLED=true
+    ports:
+      - 3000:3000/tcp
+    volumes:
+      - ${APPFOLDER}/mydrive/data:/data
+      - ${APPFOLDER}/mydrive/temp:/temp
+    networks:
+      - proxy
+  mydrive-db:
+    # MongoDB 8 refuses kernels 6.19-7.0.13 (SERVER-121912); back to 8 once fixed or once boxes run kernel 7.2.15+.
+    image: mongo:7
+    container_name: mydrive-db
+    hostname: mydrive-db
     restart: unless-stopped
     environment:
-      - PUID=${PUID:-1000}
-      - PGID=${PGID:-1000}
-      - TZ=${TZ}
+      - TZ=${TZ:-UTC}
+      - MONGO_INITDB_ROOT_USERNAME=mydrive
+      - MONGO_INITDB_ROOT_PASSWORD=${MYDRIVE_DB_PASSWORD}
     volumes:
-      - ${APPFOLDER}/mydrive:/config
+      - ${APPFOLDER}/mydrive/db:/data/db
+    networks:
+      - proxy
+    healthcheck:
+      test: ["CMD-SHELL", "mongosh --quiet --eval 'db.adminCommand(\"ping\")'"]
+      interval: 10s
+      timeout: 10s
+      retries: 10
+      start_period: 20s
+networks:
+  proxy:
+    driver: bridge
+    external: true

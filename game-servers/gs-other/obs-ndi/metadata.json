@@ -1,0 +1,13 @@
+{
+  "author": "asparon",
+  "description": "Docker OBS and NDI (QT6)\n\nThis container is based on https://hub.docker.com/r/patrickstigler/obs-ndi. Due to some QT-changes in the OBS code the initial version by patrick needed some changes.\nTo start the container:\n\ndocker run --shm-size=256m -it -e VNC_PASSWD=headless -p 5901:5901 -p 6901:6901 -p 4455:4455 asparon/obs-ndi:latest\nThe shm-size argument is to make sure that the webclient does not run out of shared memory and crash.\n\nYou have to change the \"Network Type\" to \"Custom: br0\" in order to be able to find the NDI-Source of your desktop in the container an vice versa.\n\nYou can change the default VNC password of 'headless'.\n\nYou can connect with your own VNC client via 5901 or use the webclient at 6901.\nTo enable GPU Support:\n\nNvidia:\n\nadd -e NVIDIA_VISIBLE_DEVICES=your_GPU_ID -e NVIDIA_DRIVER_CAPABILITIES=all and also add --runtime=nvidia as extra parameter.\nIntel:\n\nadd --device=/dev/dri (not tested yet)",
+  "displayName": "OBS-NDI",
+  "iconUrl": "https://obsproject.com/assets/images/new_icon_small-r.png",
+  "name": "obs-ndi",
+  "projectUrl": "https://github.com/patrickstigler/docker-obs-ndi",
+  "publisher": "asparon",
+  "source": "unraid-ca",
+  "supportUrl": "https://github.com/patrickstigler/docker-obs-ndi/issues",
+  "iconSource": "https://obsproject.com/assets/images/new_icon_small-r.png",
+  "iconSha256": "d0b9e36d17eca75c80493b47301d893f12c494b5e7fc5511f7819b7beab51c5d"
+}

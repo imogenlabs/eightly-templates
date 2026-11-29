@@ -1,0 +1,19 @@
+---
+services:
+  clonenames:
+    hostname: clonenames
+    container_name: clonenames
+    image: ghcr.io/codyburker/clonenames:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+    ports:
+      - 8015:12345/tcp
+    networks:
+      - proxy
+networks:
+  proxy:
+    driver: bridge
+    external: true

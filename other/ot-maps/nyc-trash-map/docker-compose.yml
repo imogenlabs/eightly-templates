@@ -1,0 +1,34 @@
+---
+services:
+  nyc-trash-map:
+    hostname: nyc-trash-map
+    container_name: nyc-trash-map
+    image: ghcr.io/johnngone/nyc-trash-map:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - APP_ENV=production
+      - DATA_REFRESH_ENABLED=true
+      - DATA_REFRESH_ON_STARTUP=true
+      - DATA_REFRESH_INTERVAL_DAYS=14
+      - DATA_REFRESH_FAILURE_RETRY_MINUTES=30
+      - DATA_RELEASE_RETENTION=2
+      - APP_TITLE=NYC Trash Map
+      - APP_SUBTITLE=See collection schedules by street and day.
+      - APP_BROWSER_TITLE=NYC Trash Map
+      - APP_SHORT_NAME=NYC Trash Map
+      - APP_META_DESCRIPTION=Explore NYC sanitation schedules by street and day. View trash, recycling, organics, and bulk collection near your live location on an interactive map.
+      - APP_PUBLIC_URL=${APP_PUBLIC_URL}
+      - APP_ROBOTS_TXT=${APP_ROBOTS_TXT}
+    ports:
+      - 54711:8000/tcp
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/nyc-trash-map:/app/data:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

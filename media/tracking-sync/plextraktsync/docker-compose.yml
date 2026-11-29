@@ -5,6 +5,9 @@ services:
     container_name: plextraktsync
     image: ghcr.io/taxel/plextraktsync:latest
     restart: unless-stopped
+    # First run needs your own Plex and Trakt login: docker exec -it plextraktsync plextraktsync login
+    # Until then each pass ends at the login prompt and the container waits for the next one.
+    command: ["sh", "-c", "while true; do plextraktsync sync || true; sleep 21600; done"]
     environment:
       - PGID=${PGID:-1000}
       - PUID=${PUID:-1000}

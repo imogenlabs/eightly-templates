@@ -1,0 +1,27 @@
+---
+services:
+  magazarr:
+    hostname: magazarr
+    container_name: magazarr
+    image: ghcr.io/rix1337/magazarr:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=Europe/Berlin
+      - LOG_LEVEL=INFO
+    ports:
+      - 8090:8090/tcp
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/magazarr:/config:rw
+      - ${POOL_ROOT:-/mnt}/media/magazines:/library:rw
+      - ${POOL_ROOT:-/mnt}/downloads:/output:rw
+    logging:
+      options:
+        max-size: 50m
+networks:
+  proxy:
+    driver: bridge
+    external: true

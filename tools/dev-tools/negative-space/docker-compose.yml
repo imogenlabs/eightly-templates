@@ -1,0 +1,19 @@
+---
+services:
+  negative-space:
+    hostname: negative-space
+    container_name: negative-space
+    image: ghcr.io/stoatworks-labs/negative-space:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+    ports:
+      - 8541:80/tcp
+    networks:
+      - proxy
+networks:
+  proxy:
+    driver: bridge
+    external: true

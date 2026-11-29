@@ -1,0 +1,25 @@
+---
+services:
+  tachyon:
+    hostname: tachyon
+    container_name: tachyon
+    image: ghcr.io/kimusan/tachyon:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - SECURE_COOKIES=false
+      - UPLOAD_MAX_SIZE=25M
+      - MEMORY_LIMIT=128M
+      - DEBUG=false
+    ports:
+      - 8888:8888/tcp
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/tachyon:/var/lib/tachyon:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

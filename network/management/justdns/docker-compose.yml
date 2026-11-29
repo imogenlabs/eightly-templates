@@ -1,0 +1,30 @@
+---
+services:
+  justdns:
+    hostname: justdns
+    container_name: justdns
+    image: ghcr.io/bonderaustriaat/justdns:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - JUSTDNS_DNSSEC=true
+      - JUSTDNS_METRICS_TOKEN=${JUSTDNS_METRICS_TOKEN}
+    ports:
+      - 8080:8080/tcp
+      - 53:53/udp
+      - 53:53/tcp
+      - 853:853/tcp
+      - 8443:8443/tcp
+      - 80:80/tcp
+      - 443:443/tcp
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/justdns:/data:rw
+      - ${APPFOLDER}/justdns-keys:/keys:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

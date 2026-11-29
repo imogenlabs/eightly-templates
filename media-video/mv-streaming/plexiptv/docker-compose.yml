@@ -1,0 +1,22 @@
+---
+services:
+  plexiptv:
+    hostname: plexiptv
+    container_name: plexiptv
+    image: xiaodoudoufr/plexiptv:latest
+    restart: unless-stopped
+    environment:
+      - PGID=100
+      - PUID=99
+      - TZ=UTC
+      - PLEXIPTV_LOGDIR=/opt/PlexIPTV/config/logs
+    ports:
+      - 1234:1234/tcp
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/plexiptv:/opt/PlexIPTV/config:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

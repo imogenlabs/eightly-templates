@@ -5,6 +5,7 @@ services:
     container_name: android-tv-background
     image: ghcr.io/ninthwalker/androidtvbackground
     restart: unless-stopped
+    user: "${PUID:-1000}:${PGID:-1000}"
     environment:
       - PGID=${PGID:-1000}
       - PUID=${PUID:-1000}
@@ -13,14 +14,14 @@ services:
       - JELLYFIN=False
       - TMDB=False
       - TRAKT=False
-      - CRON=False
+      - "CRON=0 0 * * *"
       - POST_SCRIPT_PY=False
       - POST_SCRIPT_SH=False
     networks:
       - proxy
     volumes:
       - ${APPFOLDER}/android-tv-background:/config:rw
-      - ${APPFOLDER}/android-tv-background:/backgrounds:rw
+      - ${APPFOLDER}/android-tv-background/backgrounds:/backgrounds:rw
 networks:
   proxy:
     driver: bridge

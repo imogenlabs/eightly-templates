@@ -1,0 +1,24 @@
+---
+services:
+  cloudreve-xavierniu:
+    hostname: cloudreve-xavierniu
+    container_name: cloudreve-xavierniu
+    image: xavierniu/cloudreve:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+    ports:
+      - 5212:5212/tcp
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/cloudreve-xavierniu/cloudreve/uploads:/cloudreve/uploads:rw
+      - ${APPFOLDER}/cloudreve-xavierniu/cloudreve/db:/cloudreve/db:rw
+      - ${APPFOLDER}/cloudreve-xavierniu/cloudreve/avatar:/cloudreve/avatar:rw
+      - ${APPFOLDER}/cloudreve-xavierniu/cloudreve/config:/cloudreve/config:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

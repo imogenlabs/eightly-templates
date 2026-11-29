@@ -1,0 +1,19 @@
+---
+services:
+  thumbnail-generator:
+    hostname: thumbnail-generator
+    container_name: thumbnail-generator
+    image: ghcr.io/stoatworks-labs/thumbnail-generator:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+    ports:
+      - 8528:80/tcp
+    networks:
+      - proxy
+networks:
+  proxy:
+    driver: bridge
+    external: true

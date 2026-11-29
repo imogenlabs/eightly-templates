@@ -1,0 +1,41 @@
+---
+services:
+  harvest:
+    hostname: harvest
+    container_name: harvest
+    image: ghcr.io/pross/harvest:latest
+    restart: unless-stopped
+    environment:
+      - PGID=100
+      - PUID=99
+      - TZ=UTC
+      - AUTH_MODE=builtin
+      - ADMIN_USER=admin
+      - UMASK=002
+      - LOG_LEVEL=info
+      - TRUST_PROXY=false
+      - COOKIE_SECURE=false
+      - METRICS_ENABLED=false
+      - MAX_CONCURRENT_RUNS=2
+      - MAX_CONCURRENT_FILES=4
+      - STALL_TIMEOUT_SECONDS=120
+      - CONNECT_TIMEOUT_SECONDS=30
+      - RANGE_MIN_BYTES=268435456
+      - CHECKPOINT_BYTES=16777216
+      - BROWSE_ROOTS=/data
+      - RCLONE_BIN=rclone
+      - APP_SECRET=${APP_SECRET}
+      - ADMIN_PASS=${ADMIN_PASS}
+      - PUBLIC_URL=${PUBLIC_URL}
+      - ALLOWED_HOSTS=${ALLOWED_HOSTS}
+    ports:
+      - 8099:8099/tcp
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/harvest:/config:rw
+      - ${POOL_ROOT:-/mnt}/downloads:/data/downloads:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

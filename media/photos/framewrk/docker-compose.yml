@@ -1,0 +1,21 @@
+---
+services:
+  framewrk:
+    hostname: framewrk
+    container_name: framewrk
+    image: ghcr.io/smichalczyk/framewrk:latest
+    restart: unless-stopped
+    environment:
+      - PGID=100
+      - PUID=99
+      - TZ=Europe/London
+    ports:
+      - 8770:8770/tcp
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/framewrk:/data:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

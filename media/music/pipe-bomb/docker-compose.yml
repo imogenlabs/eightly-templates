@@ -1,0 +1,29 @@
+---
+services:
+  pipe-bomb:
+    hostname: pipe-bomb
+    container_name: pipe-bomb
+    image: ghcr.io/pipe-bomb/pipe-bomb:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - CORS=${CORS}
+    ports:
+      - 9193:9193/tcp
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/pipe-bomb/data:/data:rw
+      - ${APPFOLDER}/pipe-bomb/resources:/srv/api/resources:rw
+      - /mnt/cache/appdata/pipe-bomb/cache:/srv/api/audio-cache:rw
+      - ${APPFOLDER}/pipe-bomb/plugin-cache:/srv/api/plugin-cache:rw
+      - ${APPFOLDER}/pipe-bomb/plugins:/srv/api/plugins:rw
+      - ${APPFOLDER}/pipe-bomb/temp:/srv/api/temp:rw
+      - ${APPFOLDER}/pipe-bomb/secrets:/srv/api/.secrets:rw
+      - ${POOL_ROOT:-/mnt}/Music:/music:ro
+networks:
+  proxy:
+    driver: bridge
+    external: true

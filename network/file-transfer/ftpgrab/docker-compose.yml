@@ -9,6 +9,15 @@ services:
       - PGID=${PGID:-1000}
       - PUID=${PUID:-1000}
       - TZ=${TZ:-UTC}
+      - FTPGRAB_DB_PATH=/db/ftpgrab.db
+      - FTPGRAB_DOWNLOAD_OUTPUT=/download
+      - FTPGRAB_DOWNLOAD_RETRY=3
+      - SCHEDULE=*/30 * * * *
+      - FTPGRAB_SERVER_FTP_HOST=${FTPGRAB_REMOTE_HOST}
+      - FTPGRAB_SERVER_FTP_PORT=21
+      - FTPGRAB_SERVER_FTP_USERNAME=${FTPGRAB_REMOTE_USER}
+      - FTPGRAB_SERVER_FTP_PASSWORD=${FTPGRAB_REMOTE_PASS}
+      - FTPGRAB_SERVER_FTP_SOURCES=${FTPGRAB_REMOTE_FOLDER}
     networks:
       - proxy
     volumes:

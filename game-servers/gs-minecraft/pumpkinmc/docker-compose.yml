@@ -1,0 +1,27 @@
+---
+services:
+  pumpkinmc:
+    hostname: pumpkinmc
+    container_name: pumpkinmc
+    image: ghcr.io/pumpkin-mc/pumpkin:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - RUST_LOG=info
+    ports:
+      - 25565:25565/tcp
+      - 19132:19132/udp
+      - 25575:25575/tcp
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/pumpkinmc:/pumpkin:rw
+    security_opt:
+      - no-new-privileges:true
+    user: 99:100
+networks:
+  proxy:
+    driver: bridge
+    external: true

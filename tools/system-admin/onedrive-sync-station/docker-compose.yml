@@ -1,0 +1,25 @@
+---
+services:
+  onedrive-sync-station:
+    hostname: onedrive-sync-station
+    container_name: onedrive-sync-station
+    image: ghcr.io/benjaminmue/onedrive-sync-station:latest
+    restart: unless-stopped
+    environment:
+      - PGID=100
+      - PUID=99
+      - TZ=Europe/Zurich
+      - UMASK=0002
+      - FIX_PERMISSIONS=true
+      - ADMIN_PASSWORD=${ADMIN_PASSWORD}
+    ports:
+      - 8485:8080/tcp
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/onedrive-sync-station:/config:rw
+      - ${POOL_ROOT:-/mnt}/OneDrive:/data:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

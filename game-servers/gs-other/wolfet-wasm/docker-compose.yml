@@ -1,0 +1,30 @@
+---
+services:
+  wolfet-wasm:
+    hostname: wolfet-wasm
+    container_name: wolfet-wasm
+    image: tedcharles/wolfet-wasm:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - ETJS_MODE=arcade
+      - ETJS_SLOTS=12
+      - KEEP_ALIVE=false
+      - IDLE_TIMEOUT=15m
+      - ETJS_OMNIBOT=1
+      - ETJS_TRUST_PROXY=0
+      - ETJS_RCON=${ETJS_RCON}
+      - ETJS_ADMIN_IPS=${ETJS_ADMIN_IPS}
+    ports:
+      - 8088:8088/tcp
+      - 27960:27960/udp
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/wolfet-wasm:/data:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

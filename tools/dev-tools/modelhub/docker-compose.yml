@@ -1,0 +1,30 @@
+---
+services:
+  modelhub:
+    hostname: modelhub
+    container_name: modelhub
+    image: allornothing/model-hub:latest
+    restart: unless-stopped
+    environment:
+      - PGID=100
+      - PUID=99
+      - TZ=UTC
+      - SCAN_INTERVAL_SECONDS=300
+      - OLLAMA_HOST=http://ollama:11434
+      - OLLAMA_VISION_MODEL=llava
+      - OLLAMA_EMBED_MODEL=nomic-embed-text
+      - MESH_WORKER_MEMORY_MB=${MESH_WORKER_MEMORY_MB}
+      - AUTH_USERNAME=${AUTH_USERNAME}
+      - AUTH_PASSWORD=${AUTH_PASSWORD}
+      - SLICER_CLI_PATH=${SLICER_CLI_PATH}
+    ports:
+      - 8420:8420/tcp
+    networks:
+      - proxy
+    volumes:
+      - ${POOL_ROOT:-/mnt}/models/model-hub-library:/data:rw
+      - ${APPFOLDER}/model-hub:/config:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

@@ -1,0 +1,26 @@
+---
+services:
+  quefy:
+    hostname: quefy
+    container_name: quefy
+    image: snoozyman/quefy:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - YT_DLP_COOKIES=/data/cookies.txt
+      - SPOTIFY_MARKET=US
+      - SPOTIFY_CLIENT_ID=${SPOTIFY_CLIENT_ID}
+      - SPOTIFY_CLIENT_SECRET=${SPOTIFY_CLIENT_SECRET}
+      - SPOTIFY_REDIRECT_URI=${SPOTIFY_REDIRECT_URI}
+    ports:
+      - 3000:3000/tcp
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/quefy:/data:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

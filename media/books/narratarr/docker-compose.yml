@@ -1,0 +1,23 @@
+---
+services:
+  narratarr:
+    hostname: narratarr
+    container_name: narratarr
+    image: ghcr.io/narratarr/narratarr:latest
+    restart: unless-stopped
+    environment:
+      - PGID=100
+      - PUID=99
+      - TZ=UTC
+    ports:
+      - 8484:8484/tcp
+    networks:
+      - proxy
+    volumes:
+      - ${POOL_ROOT:-/mnt}/media/audiobooks:/audiobooks:rw
+      - ${APPFOLDER}/narratarr/downloads:/downloads:rw
+      - ${APPFOLDER}/narratarr:/config:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

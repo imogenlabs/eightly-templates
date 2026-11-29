@@ -1,17 +1,20 @@
-version: "3"
+---
 services:
   ackee:
-    image: electerious/ackee
+    hostname: ackee
     container_name: ackee
+    image: electerious/ackee:latest
     restart: unless-stopped
+    depends_on:
+      ackee-db:
+        condition: service_healthy
+    environment:
+      - TZ=${TZ:-UTC}
+      - ACKEE_MONGODB=mongodb://ackee-db:27017/ackee
+      - ACKEE_USERNAME=admin
+      - ACKEE_PASSWORD=${ACKEE_ADMIN_PASSWORD}
     ports:
       - 3000:3000
-    environment:
-      - PUID=${PUID:-1000}
-      - PGID=${PGID:-1000}
-      - TZ=${TZ}
-    volumes:
-      - ${APPFOLDER}/ackee:/config
     networks:
       - proxy
     healthcheck:
@@ -30,6 +33,22 @@ services:
       - "traefik.http.routers.ackee-rtr.middlewares=chain-authelia@file"
       - "traefik.http.routers.ackee-rtr.service=ackee-svc"
       - "traefik.http.services.ackee-svc.loadbalancer.server.port=3000"
+  ackee-db:
+    hostname: ackee-db
+    container_name: ackee-db
+    # MongoDB 8 refuses kernels 6.19-7.0.13 (SERVER-121912); back to 8 once fixed or once boxes run kernel 7.2.15+.
+    image: mongo:7
+    restart: unless-stopped
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/ackee/db:/data/db:rw
+    healthcheck:
+      test: ["CMD-SHELL", "mongosh --quiet --eval 'db.adminCommand(\"ping\")' || exit 1"]
+      interval: 10s
+      timeout: 10s
+      retries: 5
+      start_period: 30s
 networks:
   proxy:
     driver: bridge

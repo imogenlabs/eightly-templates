@@ -1,0 +1,19 @@
+---
+services:
+  aquilon-pitch:
+    hostname: aquilon-pitch
+    container_name: aquilon-pitch
+    image: ghcr.io/stoatworks-labs/aquilon-pitch:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+    ports:
+      - 8540:80/tcp
+    networks:
+      - proxy
+networks:
+  proxy:
+    driver: bridge
+    external: true

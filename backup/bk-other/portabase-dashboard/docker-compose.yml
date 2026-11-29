@@ -1,0 +1,37 @@
+---
+services:
+  portabase-dashboard:
+    hostname: portabase-dashboard
+    container_name: portabase-dashboard
+    image: portabase/portabase:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - AUTH_PASSKEY_ENABLED=true
+      - RETENTION_CRON=0 0 * * *
+      - SMTP_SECURE=false
+      - DATABASE_URL=${DATABASE_URL}
+      - AUTH_SIGNUP_ENABLED=${AUTH_SIGNUP_ENABLED}
+      - PROJECT_URL=${PROJECT_URL}
+      - PROJECT_SECRET=${PROJECT_SECRET}
+      - AUTH_DEFAULT_USER_NAME=${AUTH_DEFAULT_USER_NAME}
+      - AUTH_DEFAULT_USER=${AUTH_DEFAULT_USER}
+      - AUTH_DEFAULT_PASSWORD=${AUTH_DEFAULT_PASSWORD}
+      - PROJECT_NAME=${PROJECT_NAME}
+      - SMTP_HOST=${SMTP_HOST}
+      - SMTP_PORT=${SMTP_PORT}
+      - SMTP_USER=${SMTP_USER}
+      - SMTP_PASSWORD=${SMTP_PASSWORD}
+      - SMTP_FROM=${SMTP_FROM}
+    ports:
+      - 8887:80/tcp
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/portabase/dashboard:/data:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

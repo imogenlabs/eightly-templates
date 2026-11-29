@@ -1,0 +1,25 @@
+---
+services:
+  apt-cacher-ultra:
+    hostname: apt-cacher-ultra
+    container_name: apt-cacher-ultra
+    image: ghcr.io/hoody424/apt-cacher-ultra:latest
+    restart: unless-stopped
+    environment:
+      - PGID=100
+      - PUID=99
+      - TZ=Etc/UTC
+      - ADMIN_USER=admin
+      - ADMIN_PASSWORD=${ADMIN_PASSWORD}
+    ports:
+      - 3142:3142/tcp
+      - 6789:6789/tcp
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/apt-cacher-ultra/cache:/cache:rw
+      - ${APPFOLDER}/apt-cacher-ultra/config:/config:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

@@ -9,19 +9,24 @@ services:
       - PGID=${PGID:-1000}
       - PUID=${PUID:-1000}
       - TZ=${TZ:-UTC}
+      - CATTLE_BOOTSTRAP_PASSWORD=${RANCHER_BOOTSTRAP_PASSWORD}
+    # Rancher runs a whole Kubernetes control plane (k3s) inside this container, which
+    # upstream says needs --privileged outside Kubernetes
+    privileged: true
+    # host ports 80 and 443 belong to the box, so the web UI is published on 8081 and 8443
     ports:
-      - 80:80/tcp
-      - 443:443/tcp
+      - 8081:80/tcp
+      - 8443:443/tcp
     networks:
       - proxy
     volumes:
       - ${APPFOLDER}/rancher/:/var/lib/rancher:rw
     healthcheck:
-      test: ["CMD-SHELL", "curl -fsS -o /dev/null 'http://127.0.0.1:80/' || exit 1"]
+      test: ["CMD-SHELL", "curl -fsS -o /dev/null 'http://127.0.0.1:80/ping' || exit 1"]
       interval: 30s
       timeout: 10s
       retries: 3
-      start_period: 30s
+      start_period: 300s
     labels:
       - "traefik.enable=true"
       - "traefik.docker.network=proxy"

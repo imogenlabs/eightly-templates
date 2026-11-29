@@ -1,0 +1,27 @@
+---
+services:
+  dropwatch:
+    hostname: dropwatch
+    container_name: dropwatch
+    image: ghcr.io/kernelpanic-studios/dropwatch:latest
+    restart: unless-stopped
+    environment:
+      - PGID=100
+      - PUID=99
+      - TZ=UTC
+      - DROPWATCH_HOSTS=${DROPWATCH_HOSTS}
+      - FORWARDED_ALLOW_IPS=${FORWARDED_ALLOW_IPS}
+    ports:
+      - 5800:5800/tcp
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/dropwatch:/data:rw
+    logging:
+      options:
+        max-size: 10m
+        max-file: "3"
+networks:
+  proxy:
+    driver: bridge
+    external: true

@@ -1,0 +1,27 @@
+---
+services:
+  pley:
+    hostname: pley
+    container_name: pley
+    image: ghcr.io/pley-media-server/pley:latest
+    restart: unless-stopped
+    environment:
+      - PGID=100
+      - PUID=99
+      - TZ=UTC
+      - PLEY_LOG=info
+      - NVIDIA_VISIBLE_DEVICES=${NVIDIA_VISIBLE_DEVICES}
+    ports:
+      - 7539:7539/tcp
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/pley:/config:rw
+      - ${POOL_ROOT:-/mnt}/media:/media:ro
+    shm_size: 2g
+    security_opt:
+      - no-new-privileges:true
+networks:
+  proxy:
+    driver: bridge
+    external: true

@@ -1,0 +1,25 @@
+---
+services:
+  travelarr:
+    hostname: travelarr
+    container_name: travelarr
+    image: alien4u/travelarr:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - TRAVELARR_LOG=INFO
+      - TRAVELARR_RESET_LOGIN=${TRAVELARR_RESET_LOGIN}
+      - TRAVELARR_NAME=${TRAVELARR_NAME}
+    ports:
+      - 8484:8484/tcp
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/travelarr:/config:rw
+      - ${POOL_ROOT:-/mnt}/Media:/media:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

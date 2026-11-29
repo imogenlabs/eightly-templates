@@ -1,0 +1,25 @@
+---
+services:
+  couchdb:
+    hostname: couchdb
+    container_name: couchdb
+    image: couchdb:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - COUCHDB_USER=admin
+      - COUCHDB_PASSWORD=${COUCHDB_PASSWORD}
+      - COUCHDB_SECRET=${COUCHDB_SECRET}
+    ports:
+      - 5984:5984/tcp
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/couchdb/data:/opt/couchdb/data:rw
+      - ${APPFOLDER}/couchdb/local.d:/opt/couchdb/etc/local.d:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

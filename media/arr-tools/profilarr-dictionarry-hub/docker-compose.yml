@@ -1,0 +1,22 @@
+---
+services:
+  profilarr-dictionarry-hub:
+    hostname: profilarr-dictionarry-hub
+    container_name: profilarr-dictionarry-hub
+    image: ghcr.io/dictionarry-hub/profilarr:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - UMASK=${UMASK}
+    ports:
+      - 6868:6868/tcp
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/profilarr-dictionarry-hub/config:/config:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

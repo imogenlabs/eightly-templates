@@ -1,0 +1,22 @@
+---
+services:
+  perplexica:
+    hostname: perplexica
+    container_name: perplexica
+    image: itzcrazykns1337/vane:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+    ports:
+      - 3000:3000/tcp
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/Perplexica/data:/home/vane/data:rw
+      - ${APPFOLDER}/Perplexica/searxng:/etc/searxng:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

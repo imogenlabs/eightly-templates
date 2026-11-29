@@ -3,13 +3,14 @@ services:
   weewx:
     hostname: weewx
     container_name: weewx
-    image: felddy/weewx
+    image: felddy/weewx:latest
     restart: unless-stopped
+    # First start only writes /data/weewx.conf and exits; running the image's entrypoint a second time starts the weather daemon.
+    entrypoint: ["/bin/sh", "-c", "[ -f /data/weewx.conf ] || ./entrypoint.sh; exec ./entrypoint.sh"]
     environment:
       - PGID=${PGID:-1000}
       - PUID=${PUID:-1000}
       - TZ=${TZ:-UTC}
-      - TIMEZONE=US/Eastern
     networks:
       - proxy
     volumes:

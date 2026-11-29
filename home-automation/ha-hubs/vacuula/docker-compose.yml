@@ -1,0 +1,33 @@
+---
+services:
+  vacuula:
+    hostname: vacuula
+    container_name: vacuula
+    image: ghcr.io/vacuula/vacuula:beta
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=Europe/Prague
+      - VACUULA_PORT=8088
+      - GEN3_PORT=335
+      - GEN3_ENABLED=True
+      - GEN4_ENABLED=False
+      - MDNS_ENABLED=False
+      - HOST_IP=0.0.0.0
+    ports:
+      - 8088:8088/tcp
+      - 335:335/tcp
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/vacuula:/server/data:rw
+    logging:
+      driver: json-file
+      options:
+        max-size: 10m
+        max-file: "3"
+networks:
+  proxy:
+    driver: bridge
+    external: true

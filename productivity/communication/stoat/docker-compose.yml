@@ -19,7 +19,8 @@ services:
   stoat-db:
     hostname: stoat-db
     container_name: stoat-db
-    image: mongo:8
+    # MongoDB 8 refuses kernels 6.19-7.0.13 (SERVER-121912); back to 8 once fixed or once boxes run kernel 7.2.15+.
+    image: mongo:7
     restart: unless-stopped
     environment:
       - TZ=${TZ:-UTC}
@@ -33,11 +34,13 @@ services:
     networks:
       - proxy
     healthcheck:
-      test: ["CMD-SHELL", "mongosh --quiet -u stoat -p \"$$MONGO_INITDB_ROOT_PASSWORD\" --authenticationDatabase admin --eval 'db.runCommand(\"ping\").ok' | grep -q 1"]
+      # Upstream's own check. ping needs no login, so it also answers while the
+      # first start is still creating the root user and after the password changes.
+      test: ["CMD-SHELL", "echo 'db.runCommand(\"ping\").ok' | mongosh 127.0.0.1:27017/test --quiet | grep -q 1"]
       interval: 10s
       timeout: 10s
-      retries: 5
-      start_period: 20s
+      retries: 10
+      start_period: 30s
   stoat-redis:
     hostname: stoat-redis
     container_name: stoat-redis

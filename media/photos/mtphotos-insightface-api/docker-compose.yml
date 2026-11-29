@@ -1,0 +1,20 @@
+---
+services:
+  mtphotos-insightface-api:
+    hostname: mtphotos-insightface-api
+    container_name: mtphotos-insightface-api
+    image: devfox101/mt-photos-insightface-unofficial:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - API_AUTH_KEY=mt_photos_ai_extra
+    ports:
+      - 8066:8066/tcp
+    networks:
+      - proxy
+networks:
+  proxy:
+    driver: bridge
+    external: true

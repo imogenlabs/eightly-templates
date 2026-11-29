@@ -1,0 +1,25 @@
+---
+services:
+  futonotes:
+    hostname: futonotes
+    container_name: futonotes
+    image: futotech/notes-server:stable
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - COOKIE_SECURE=true
+      - FUTO_NOTES_DATA_DIR=/srv/futo-notes/futo-notes-data
+      - FUTO_NOTES_PORT=3005
+      - FUTO_NOTES_PASSWORD=${FUTO_NOTES_PASSWORD}
+    ports:
+      - 3005:3000/tcp
+    networks:
+      - proxy
+    volumes:
+      - /mnt/cache/appdata/futonotes:/data:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

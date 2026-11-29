@@ -1,0 +1,25 @@
+---
+services:
+  tts-workbench:
+    hostname: tts-workbench
+    container_name: tts-workbench
+    image: heroeswearkapes/tts-workbench:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+    ports:
+      - 7860:7860/tcp
+    networks:
+      - proxy
+    volumes:
+      - ${POOL_ROOT:-/mnt}/AI/tts-workbench/models:/models:rw
+      - ${POOL_ROOT:-/mnt}/AI/tts-workbench/voices:/voices:rw
+      - ${POOL_ROOT:-/mnt}/AI/tts-workbench/input:/input:rw
+      - ${POOL_ROOT:-/mnt}/AI/tts-workbench/output:/output:rw
+      - ${APPFOLDER}/tts-workbench:/config:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

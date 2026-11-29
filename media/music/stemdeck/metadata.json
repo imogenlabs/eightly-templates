@@ -1,0 +1,18 @@
+{
+  "author": "stemdeckapp",
+  "description": "StemDeck splits any song into isolated stems (vocals, drums, bass, guitar,\npiano, other) and plays them back in a DAW-style multitrack player. Paste a\nYouTube URL or upload a file, get separated tracks you can mute, solo, loop,\nslow down, and pitch-shift for practice and transcription. Powered by Demucs.\n\nData: processed tracks and downloads live under /app/jobs; Demucs model\nweights and the torch cache live under /cache. Map both to persistent\nappdata paths so nothing re-downloads on update.\n\nThe library is persistent and user-managed on your server\n(STEMDECK_PERSIST_LIBRARY=1 is set by default); tracks are never auto-deleted.\n\nGPU (optional): install the Eight.ly \"Nvidia Driver\" plugin, then set Extra\nParameters to --runtime=nvidia and keep NVIDIA_VISIBLE_DEVICES /\nNVIDIA_DRIVER_CAPABILITIES. StemDeck auto-detects CUDA and uses it,\nprocessing several times faster. Without a GPU it runs on CPU with no extra\nconfiguration. Note: very new Blackwell cards (RTX 50 series) may fall back\nto CPU until a newer CUDA build ships.\n\nAMD GPU (optional, community-tested): change the Repository to\nghcr.io/stemdeckapp/stemdeck:rocm and set Extra Parameters to\n--device /dev/kfd --device /dev/dri. The host needs the amdgpu driver loaded\n(/dev/kfd must exist); the ROCm runtime is in the image. Cards the ROCm\nbuild of PyTorch has no kernels for run on CPU.",
+  "displayName": "StemDeck",
+  "iconUrl": "https://raw.githubusercontent.com/stemdeckapp/stemdeck/main/desktop/src-tauri/icons/icon.png",
+  "name": "stemdeck",
+  "projectUrl": "https://github.com/stemdeckapp/stemdeck",
+  "publisher": "stemdeckapp",
+  "requiredEnv": [
+    "STEMDECK_IDLE_UNLOAD_MINUTES",
+    "STEMDECK_STEM_FORMAT",
+    "STEMDECK_STEM_MP3_KBPS"
+  ],
+  "source": "unraid-ca",
+  "supportUrl": "https://github.com/stemdeckapp/stemdeck/issues",
+  "iconSource": "https://raw.githubusercontent.com/stemdeckapp/stemdeck/main/desktop/src-tauri/icons/icon.png",
+  "iconSha256": "bb1a0913891d161a149b567958adf8ac245067d72845502e3a6b5389a683d409"
+}

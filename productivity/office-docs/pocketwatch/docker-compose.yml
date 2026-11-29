@@ -1,0 +1,21 @@
+---
+services:
+  pocketwatch:
+    hostname: pocketwatch
+    container_name: pocketwatch
+    image: ghcr.io/winnicodes/pocketwatch:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+    ports:
+      - 8080:80/tcp
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/pocketwatch:/var/www/html/data:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

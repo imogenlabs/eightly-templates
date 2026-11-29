@@ -1,0 +1,31 @@
+---
+services:
+  isputnik:
+    hostname: isputnik
+    container_name: isputnik
+    image: ghcr.io/isputnikdotnet/isputnik.home:latest
+    restart: unless-stopped
+    environment:
+      - PGID=100
+      - PUID=99
+      - TZ=UTC
+      - COOKIE_SECURE=auto
+      - SESSION_DAYS=14
+      - DEVICE_SESSION_DAYS=365
+      - INVITE_DAYS=7
+      - APP_URL=${APP_URL}
+      - HSTS=${HSTS}
+      - TRUST_PROXY=${TRUST_PROXY}
+      - TRUST_PROXY_HOPS=${TRUST_PROXY_HOPS}
+    ports:
+      - 4000:4000/tcp
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/isputnik:/config:rw
+      - ${POOL_ROOT:-/mnt}/media:/media:rw
+    stop_grace_period: 30s
+networks:
+  proxy:
+    driver: bridge
+    external: true

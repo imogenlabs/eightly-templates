@@ -1,0 +1,33 @@
+---
+services:
+  calendarit:
+    hostname: calendarit
+    container_name: calendarit
+    image: richy1989/calendarit:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - ASPNETCORE_ENVIRONMENT=Production
+      - DATABASE_PROVIDER=Sqlite
+      - DISABLE_REGISTRATION=false
+      - FORWARDED_PROXY_HOPS=1
+      - AUTH_RATE_LIMIT_PER_MINUTE=20
+      - Serilog__MinimumLevel__Default=Information
+      - JWT_SIGNING_KEY=${JWT_SIGNING_KEY}
+      - POSTGRES_CONNECTION=${POSTGRES_CONNECTION}
+      - PUBLIC_BASE_URL=${PUBLIC_BASE_URL}
+      - VAPID_PUBLIC_KEY=${VAPID_PUBLIC_KEY}
+      - VAPID_PRIVATE_KEY=${VAPID_PRIVATE_KEY}
+      - VAPID_SUBJECT=${VAPID_SUBJECT}
+    ports:
+      - 8080:80/tcp
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/calendarit:/data:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

@@ -7,6 +7,8 @@ services:
     restart: unless-stopped
     environment:
       - TZ=${TZ:-UTC}
+      - DOVECOT_USER=${DOVECOT_USER}
+      - USER_PASSWORD=${DOVECOT_USER_PASSWORD}
     ports:
       - 31143:31143/tcp
       - 31993:31993/tcp
@@ -16,6 +18,8 @@ services:
     volumes:
       # the image's mail user is uid/gid 1000
       - ${APPFOLDER}/dovecot/vmail:/srv/vmail:rw
+      # login rules: the image's own auth.conf accepts any user; this one lets only the owner's user in
+      - ${APPFOLDER}/dovecot/etc/auth.conf:/etc/dovecot/conf.d/auth.conf:ro
 networks:
   proxy:
     driver: bridge

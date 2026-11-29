@@ -1,0 +1,31 @@
+---
+services:
+  stasharr:
+    hostname: stasharr
+    container_name: stasharr
+    image: ghcr.io/bdlnaredi/stasharr:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=Asia/Kolkata
+      - STASH_STASH=/data/
+      - STASH_GENERATED=/generated/
+      - STASH_METADATA=/metadata/
+      - STASH_CACHE=/cache/
+      - STASH_PORT=2704
+    ports:
+      - 2704:2704/tcp
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/stasharr/config:/root/.stash:rw
+      - ${POOL_ROOT:-/mnt}/media/stash:/data:rw
+      - ${APPFOLDER}/stasharr/metadata:/metadata:rw
+      - ${APPFOLDER}/stasharr/cache:/cache:rw
+      - ${APPFOLDER}/stasharr/blobs:/blobs:rw
+      - ${APPFOLDER}/stasharr/generated:/generated:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

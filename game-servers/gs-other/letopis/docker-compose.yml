@@ -1,0 +1,22 @@
+---
+services:
+  letopis:
+    hostname: letopis
+    container_name: letopis
+    image: ghcr.io/leppermesiah/letopis:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=Europe/Sofia
+      - LETOPIS_SPEED=1
+    ports:
+      - 2222:2222/tcp
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/letopis:/data:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

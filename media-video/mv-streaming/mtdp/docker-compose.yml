@@ -1,0 +1,25 @@
+---
+services:
+  mtdp:
+    hostname: mtdp
+    container_name: mtdp
+    image: netplexflix/mtdp:latest
+    restart: unless-stopped
+    environment:
+      - PGID=100
+      - PUID=99
+      - TZ=UTC
+      - SCHEDULE_HOURS=24
+    ports:
+      - 2121:2121/tcp
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/mtdp/config:/config:rw
+      - ${APPFOLDER}/mtdp/logs:/app/Logs:rw
+      - ${APPFOLDER}/mtdp/cookies:/cookies:rw
+      - ${APPFOLDER}/mtdp/data/media:/data/media:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

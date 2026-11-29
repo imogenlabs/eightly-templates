@@ -9,6 +9,19 @@ services:
       - PGID=${PGID:-1000}
       - PUID=${PUID:-1000}
       - TZ=${TZ:-UTC}
+      - STANDALONE=True
+      - FiatChamp_FiatUser=${FIATCHAMP_FIAT_ACCOUNT_USER}
+      - FiatChamp_FiatPw=${FIATCHAMP_FIAT_ACCOUNT_PASSWORD}
+      - FiatChamp_FiatPin=${FIATCHAMP_FIAT_PIN:-}
+      - FiatChamp_Brand=${FIATCHAMP_BRAND:-Fiat}
+      - FiatChamp_Region=${FIATCHAMP_REGION:-Europe}
+      - FiatChamp_HomeAssistantUrl=${FIATCHAMP_HOME_ASSISTANT_URL}
+      - FiatChamp_SupervisorToken=${FIATCHAMP_HOME_ASSISTANT_TOKEN}
+      - FiatChamp_MqttServer=${FIATCHAMP_MQTT_SERVER}
+      - FiatChamp_MqttPort=${FIATCHAMP_MQTT_PORT:-1883}
+      - FiatChamp_MqttUser=${FIATCHAMP_MQTT_USER:-}
+      - FiatChamp_MqttPw=${FIATCHAMP_MQTT_PASSWORD:-}
+      - FiatChamp_ConvertKmToMiles=${FIATCHAMP_CONVERT_KM_TO_MILES:-false}
     networks:
       - proxy
 networks:

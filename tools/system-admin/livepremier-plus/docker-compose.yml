@@ -1,0 +1,19 @@
+---
+services:
+  livepremier-plus:
+    hostname: livepremier-plus
+    container_name: livepremier-plus
+    image: ghcr.io/stoatworks-labs/livepremier-plus:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+    ports:
+      - 8535:8535/tcp
+    networks:
+      - proxy
+networks:
+  proxy:
+    driver: bridge
+    external: true

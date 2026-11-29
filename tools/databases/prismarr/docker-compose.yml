@@ -1,0 +1,25 @@
+---
+services:
+  prismarr:
+    hostname: prismarr
+    container_name: prismarr
+    image: shoshuo/prismarr:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - PHP_MEMORY_LIMIT=1024M
+      - PHP_MAX_EXECUTION_TIME=120
+      - TRUSTED_PROXIES=${TRUSTED_PROXIES}
+    ports:
+      - 7070:7070/tcp
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/prismarr:/var/www/html/var/data:rw
+    stop_grace_period: 30s
+networks:
+  proxy:
+    driver: bridge
+    external: true

@@ -1,0 +1,29 @@
+---
+services:
+  mopidy3-daredoes:
+    hostname: mopidy3-daredoes
+    container_name: mopidy3-daredoes
+    image: daredoes/mopidy3:stable
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - TEMPLATES_DIR=/home/templates
+      - REQUIREMENTS_FILE=/etc/mopidy/requirements.txt
+    ports:
+      - 6600:6600/tcp
+      - 6680:6680/tcp
+      - 4593:4593/tcp
+      - 9001:9001/tcp
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/Mopidy3/config:/etc/mopidy/:rw
+      - ${APPFOLDER}/Mopidy3/data:/data/:rw
+      - ${APPFOLDER}/mopidy3-daredoes/media:/media:rw
+      - ${APPFOLDER}/Mopidy3/share:/home/.local/share/mopidy/:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

@@ -1,0 +1,22 @@
+---
+services:
+  aggregatarr:
+    hostname: aggregatarr
+    container_name: aggregatarr
+    image: ghcr.io/007darkmatter5/aggregatarr:latest
+    restart: unless-stopped
+    environment:
+      - PGID=100
+      - PUID=99
+      - TZ=UTC
+    ports:
+      - 8080:8080/tcp
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/aggregatarr:/config:rw
+    user: 99:100
+networks:
+  proxy:
+    driver: bridge
+    external: true

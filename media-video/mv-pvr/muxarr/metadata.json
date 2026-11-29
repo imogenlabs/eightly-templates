@@ -1,0 +1,13 @@
+{
+  "author": "kirovair",
+  "description": "Bulk-strip unwanted audio and subtitle tracks from your media library by remux (no re-encode, no quality loss), with Sonarr/Radarr integration to keep each title's original language. Dropping spare audio tracks alone often reclaims 10-30% of a file, and a 4GB one still processes in about a minute even on a NAS.\n\nUnder the hood it uses mkvmerge for Matroska and ffmpeg stream-copy for MP4-family, and validates the remuxed output before replacing the original, so a failed run leaves your source untouched. New imports can be auto-processed via webhook, and per-directory profiles let different folders (anime vs movies, say) follow different rules.\n\nFeatures:\n- Language priority and per-language track limits (e.g. keep only the best English audio), tuned for quality or smallest size.\n- Metadata cleanup of encoder/codec junk in track names, applied instantly with mkvpropedit (no remux for metadata-only changes).\n- Library overview of codecs, resolutions and languages, plus a stats API for dashboards.\n- Supports Matroska (.mkv, .webm) and MP4-family (.mp4, .m4v).\n\nPaths: mount your library at the SAME path your Sonarr/Radarr containers use (e.g. /media). If they differ, add a Path Mapping under Settings > Integrations in Muxarr. Add more /media style mappings for libraries that live on other shares.",
+  "displayName": "Muxarr",
+  "iconUrl": "https://raw.githubusercontent.com/KirovAir/muxarr/master/docs/unraid/muxarr.png",
+  "name": "muxarr",
+  "projectUrl": "https://muxarr.app",
+  "publisher": "kirovair",
+  "source": "unraid-ca",
+  "supportUrl": "https://github.com/KirovAir/muxarr/issues",
+  "iconSource": "https://raw.githubusercontent.com/KirovAir/muxarr/master/docs/unraid/muxarr.png",
+  "iconSha256": "79f9d2dbea6163d91ff214fc5d9e2f65c1bf7385df03b0f16d022e9bad3f4895"
+}

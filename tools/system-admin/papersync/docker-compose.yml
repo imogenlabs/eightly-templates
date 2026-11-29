@@ -1,0 +1,28 @@
+---
+services:
+  papersync:
+    hostname: papersync
+    container_name: papersync
+    image: ghcr.io/furch-services/papersync:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - APP_USERNAME=admin
+      - APP_ENV=production
+      - LOG_LEVEL=INFO
+      - DATABASE_URL=sqlite:////app/data/papersync.db
+      - SECRET_KEY=${SECRET_KEY}
+      - APP_PASSWORD=${APP_PASSWORD}
+    ports:
+      - 8000:8000/tcp
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/papersync/data:/app/data:rw
+      - ${APPFOLDER}/papersync/logs:/app/logs:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

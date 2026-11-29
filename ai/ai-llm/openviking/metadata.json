@@ -1,0 +1,16 @@
+{
+  "author": "madeofcard",
+  "description": "OpenViking is a context database for AI agents: one filesystem for what an agent knows (documents and code you import, memories from its conversations, and skills), with search over it. Agents reach it over an HTTP API, an MCP server, the ov command line, or Python, TypeScript and Go SDKs. It includes a web interface, OpenViking Studio, for browsing and searching that content.\n\nRequirements: an account with a model provider that offers an embedding model and a vision-language model (VLM): OpenAI, Volcengine, Kimi, GLM and others, or Ollama for local models. No GPU is needed in this container.\n\nFirst start: the container waits for its settings file, ov.conf. Until it exists, every request returns a message saying so. Open the container's Console from the Docker tab and run:\nopenviking-server init\nIn the wizard:\n- Choose your provider and models for the embedding model and the VLM.\n- At \"Bind server host to\", choose Remote (0.0.0.0). The container listens on all addresses, and OpenViking will not start that way without a root API key.\n- Keep the port at 1933; change the host port in this template instead.\n- At \"Root API key\", choose Generate one for me and save the key it shows. It is also stored in ov.conf.\nOpenViking starts on its own once the wizard saves ov.conf. Watch the log.\n\nOllama in another container: the wizard writes http://localhost:11434 for Ollama, which inside this container points to the container itself. After the wizard, edit ov.conf in the AppData folder, change each localhost:11434 to your server's IP (http://192.168.1.10:11434), and restart the container.\n\nStudio: open the WebUI, choose Open source, and enter http://SERVER-IP:1933. Enter the root API key as the Root/Admin key, create an account and user on the Users page, and use that user's key to connect. Agents and the ov command line use user keys too; the root key is for administration.\n\nVikingBot: the bundled chat agent is off in this template. To use it, put a user key in bot.ov_server.api_key in ov.conf, set VikingBot to 1 and restart. See the VikingBot guide in OpenViking's documentation.\n\nChanging settings: run openviking-server init again in the Console (Enter keeps a current value), or edit ov.conf, then restart the container. Your data stays in the data folder under AppData.\n\nDo not open port 1933 to the internet without reading OpenViking's public access guide first.\n\nTemplate and Eight.ly problems: the Support link. OpenViking itself: the Project link.",
+  "displayName": "OpenViking",
+  "iconUrl": "https://raw.githubusercontent.com/ds-sebastian/unraid-templates/main/icons/ov-logo.png",
+  "name": "openviking",
+  "projectUrl": "https://github.com/volcengine/OpenViking",
+  "publisher": "volcengine",
+  "requiredEnv": [
+    "OPENVIKING_PUBLIC_BASE_URL"
+  ],
+  "source": "unraid-ca",
+  "supportUrl": "https://github.com/volcengine/OpenViking/issues",
+  "iconSource": "https://raw.githubusercontent.com/ds-sebastian/unraid-templates/main/icons/ov-logo.png",
+  "iconSha256": "f084cc8cc232226d54ab7a6a4ac1f0db54c10cf2138caf6d85581669f4c78011"
+}

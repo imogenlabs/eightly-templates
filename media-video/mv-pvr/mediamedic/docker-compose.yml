@@ -1,0 +1,21 @@
+---
+services:
+  mediamedic:
+    hostname: mediamedic
+    container_name: mediamedic
+    image: ghcr.io/bmj812/mediamedic:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+    ports:
+      - 8787:8787/tcp
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/mediamedic:/config:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

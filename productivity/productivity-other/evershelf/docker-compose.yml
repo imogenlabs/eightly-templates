@@ -1,0 +1,23 @@
+---
+services:
+  evershelf:
+    hostname: evershelf
+    container_name: evershelf
+    image: ghcr.io/dadaloop82/evershelf:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=America/New_York
+      - EVERSHELF_ENV_FILE=/config/.env
+    ports:
+      - 8080:80/tcp
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/evershelf/data:/var/www/html/data:rw
+      - ${APPFOLDER}/evershelf:/config:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

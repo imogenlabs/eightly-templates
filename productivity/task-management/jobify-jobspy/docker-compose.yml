@@ -1,0 +1,23 @@
+---
+services:
+  jobify-jobspy:
+    hostname: jobify-jobspy
+    container_name: jobify-jobspy
+    image: ghcr.io/esg450/jobify-jobspy:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - MAX_RESULTS=100
+      - MAX_CONCURRENT_SEARCHES=2
+      - API_KEYS=${API_KEYS}
+      - DEFAULT_PROXIES=${DEFAULT_PROXIES}
+    ports:
+      - 8000:8000/tcp
+    networks:
+      - proxy
+networks:
+  proxy:
+    driver: bridge
+    external: true

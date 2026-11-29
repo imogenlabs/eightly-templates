@@ -1,0 +1,22 @@
+---
+services:
+  jembex-dedupe:
+    hostname: jembex-dedupe
+    container_name: jembex-dedupe
+    image: ghcr.io/aerowinder/jembex-dedupe:latest
+    restart: unless-stopped
+    environment:
+      - PGID=100
+      - PUID=99
+      - TZ=UTC
+      - ALLOWED_HOSTS=${ALLOWED_HOSTS}
+    ports:
+      - 3369:80/tcp
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/jembex-dedupe:/config:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

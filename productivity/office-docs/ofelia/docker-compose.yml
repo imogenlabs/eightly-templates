@@ -5,6 +5,8 @@ services:
     container_name: ofelia
     image: mcuadros/ofelia:latest
     restart: unless-stopped
+    # no config.ini: read job schedules from container labels
+    command: ["daemon", "--docker"]
     environment:
       - PGID=${PGID:-1000}
       - PUID=${PUID:-1000}
@@ -14,6 +16,13 @@ services:
     volumes:
       - /var/run/docker.sock:/var/run/docker.sock:ro
     privileged: true
+    # Ofelia exits with "unable to start a empty scheduler" when it finds no job at all, so it
+    # carries one harmless hourly job of its own. Owners add job-exec / job-run labels to their
+    # own containers and Ofelia picks them up.
+    labels:
+      - "ofelia.enabled=true"
+      - "ofelia.job-local.heartbeat.schedule=@every 1h"
+      - "ofelia.job-local.heartbeat.command=echo ofelia is running"
 networks:
   proxy:
     driver: bridge

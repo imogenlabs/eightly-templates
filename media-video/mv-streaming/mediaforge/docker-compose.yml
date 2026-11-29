@@ -1,0 +1,27 @@
+---
+services:
+  mediaforge:
+    hostname: mediaforge
+    container_name: mediaforge
+    image: ghcr.io/braydin72/mediaforge:latest
+    restart: unless-stopped
+    environment:
+      - PGID=100
+      - PUID=99
+      - TZ=UTC
+      - NVIDIA_VISIBLE_DEVICES=all
+      - NVIDIA_DRIVER_CAPABILITIES=all
+    ports:
+      - 8080:8080/tcp
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/mediaforge:/config:rw
+      - ${POOL_ROOT:-/mnt}/incoming:/incoming:rw
+      - /mnt/cache/staging:/staging:rw
+      - ${POOL_ROOT:-/mnt}/media/Movies:/media/Movies:rw
+      - ${POOL_ROOT:-/mnt}/media/TV Shows:/media/TV Shows:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

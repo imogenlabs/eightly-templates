@@ -1,0 +1,23 @@
+---
+services:
+  songs-download:
+    hostname: songs-download
+    container_name: songs-download
+    image: ghcr.io/h4de5/songs-download:latest
+    restart: unless-stopped
+    environment:
+      - PGID=100
+      - PUID=99
+      - TZ=Europe/Berlin
+      - STREAM_CACHE_TTL_MIN=60
+      - CAST_BASE_URL=${CAST_BASE_URL}
+    ports:
+      - 8765:8765/tcp
+    networks:
+      - proxy
+    volumes:
+      - ${POOL_ROOT:-/mnt}/media/music/Downloads:/downloads:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

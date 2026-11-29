@@ -5,12 +5,15 @@ services:
     container_name: octoeverywhere
     image: octoeverywhere/octoeverywhere
     restart: unless-stopped
+    # Bambu Lab mode: the three printer values are the owner's own (see https://octoeverywhere.com/r/docker).
     environment:
       - PGID=${PGID:-1000}
       - PUID=${PUID:-1000}
       - TZ=${TZ:-UTC}
       - COMPANION_MODE=bambu
-      - MOONRAKER_PORT=7125
+      - PRINTER_IP=${OCTOEVERYWHERE_PRINTER_IP}
+      - SERIAL_NUMBER=${OCTOEVERYWHERE_SERIAL_NUMBER}
+      - ACCESS_CODE=${OCTOEVERYWHERE_ACCESS_CODE}
     networks:
       - proxy
     volumes:

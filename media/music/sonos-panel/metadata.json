@@ -1,0 +1,30 @@
+{
+  "author": "almulder",
+  "description": "Sonos Panel - a self-hosted touchscreen web app for controlling a whole-house Sonos system. Point any number of cheap tablets at it and use them as wall-mounted control panels around the house. Everything is local: no cloud, no account, no internet dependency.\n\nFeatures: every room with grouping (the room you tap becomes the group head, like the official app), play/pause/skip/seek, per-room and group volume, EQ, sleep timers, shuffle/repeat/crossfade, full queue management with drag-to-reorder, Sonos playlists and favorites (organized by service AND by account, so multi-login households don't interrupt each other), line-in sources, an ambient screensaver, and up to 3 extra tabs embedding other local dashboards such as Home Assistant or Hubitat.\n\nNetwork Music Library: point the optional Music Path at a folder of music files and the panel indexes them and streams them straight to your speakers - with no Sonos 65,000-song index limit. Browse by Artists, Albums, Songs, Genres, Composers, Folders, or Recently Added, with unified search and self-healing album art.\n\nOptional 4-digit passcode locks structural changes (deleting or renaming playlists, editing groups) behind an onscreen keypad while leaving playback and queue control open for guests.\n\nSupports BOTH Sonos S1 and S2 systems - set the Sonos System field to s1 or s2. One container controls one generation (S1 and S2 are separate Sonos households that cannot mix); to control both, install this container twice with different IPs and appdata paths.\n\nIMPORTANT - this container needs a fixed IP on a custom Docker network (br0) for Sonos SSDP discovery and for speakers to stream local music back from the panel. Bridge networking will not work.\n\nSetup:\n1. Settings - Docker - Network Types: set br0 to ipvlan mode (highly recommended for Sonos).\n2. Set Network Type to br0 on this container.\n3. Set Fixed IP Address to a free IP on your LAN (outside your router's DHCP range).\n4. Apply, then open http://the-ip-you-chose/ - no port number needed.",
+  "displayName": "Sonos_Panel",
+  "iconUrl": "https://raw.githubusercontent.com/almulder/Sonos_Panel/main/public/icons/icon-512.png",
+  "name": "sonos-panel",
+  "projectUrl": "https://github.com/almulder/Sonos_Panel",
+  "publisher": "almulder",
+  "requiredEnv": [
+    "PASSCODE",
+    "PUBLIC_BASE_URL",
+    "RESCAN_SCHEDULE",
+    "TAB2_COLOR",
+    "TAB2_ICON",
+    "TAB2_TITLE",
+    "TAB2_URL",
+    "TAB3_COLOR",
+    "TAB3_ICON",
+    "TAB3_TITLE",
+    "TAB3_URL",
+    "TAB4_COLOR",
+    "TAB4_ICON",
+    "TAB4_TITLE",
+    "TAB4_URL"
+  ],
+  "source": "unraid-ca",
+  "supportUrl": "https://github.com/almulder/Sonos_Panel/issues",
+  "iconSource": "https://raw.githubusercontent.com/almulder/Sonos_Panel/main/public/icons/icon-512.png",
+  "iconSha256": "d252e355a81873bf795e1a551e980a95783b3860133040b656bd36d3f1d3ac9b"
+}

@@ -5,5 +5,17 @@
   "publisher": "dovecot",
   "iconSource": "https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons@main/webp/dovecot.webp",
   "iconSha256": "e0260cd2b6cd5e0659f8a72945ee0c50296c2572f028eee80e8841d28db5b7a9",
-  "iconSourceKind": "dashboard-icons"
+  "iconSourceKind": "dashboard-icons",
+  "requiredEnv": [
+    "DOVECOT_USER",
+    "DOVECOT_USER_PASSWORD"
+  ],
+  "configFiles": [
+    {
+      "path": "/etc/dovecot/conf.d/auth.conf",
+      "seed": "seed/auth.conf",
+      "reason": "The image's own auth.conf lets any username in with one shared password; this one admits only the user the owner names.",
+      "docs": "https://doc.dovecot.org/main/core/config/auth/passdb.html"
+    }
+  ]
 }

@@ -1,0 +1,22 @@
+---
+services:
+  trilium-triliumnext:
+    hostname: trilium-triliumnext
+    container_name: trilium-triliumnext
+    image: ghcr.io/triliumnext/trilium:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+    ports:
+      - 9999:8080/tcp
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/trilium:/home/node/trilium-data:rw
+      - ${APPFOLDER}/trilium/backup:/home/node/trilium-data/backup:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

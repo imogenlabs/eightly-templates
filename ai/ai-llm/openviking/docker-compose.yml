@@ -1,0 +1,23 @@
+---
+services:
+  openviking:
+    hostname: openviking
+    container_name: openviking
+    image: ghcr.io/volcengine/openviking:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - OPENVIKING_WITH_BOT=0
+      - OPENVIKING_PUBLIC_BASE_URL=${OPENVIKING_PUBLIC_BASE_URL}
+    ports:
+      - 1933:1933/tcp
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/openviking:/app/.openviking:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

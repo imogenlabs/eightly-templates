@@ -1,0 +1,24 @@
+---
+services:
+  isputnik-faces:
+    hostname: isputnik-faces
+    container_name: isputnik-faces
+    image: ghcr.io/isputnikdotnet/isputnik.faces:latest
+    restart: unless-stopped
+    environment:
+      - PGID=100
+      - PUID=99
+      - TZ=UTC
+      - WARM=0
+      - LOG_LEVEL=info
+      - GATEWAY_SECRET=${GATEWAY_SECRET}
+      - ORT_THREADS=${ORT_THREADS}
+    ports:
+      - 4400:4400/tcp
+    networks:
+      - proxy
+    stop_grace_period: 30s
+networks:
+  proxy:
+    driver: bridge
+    external: true

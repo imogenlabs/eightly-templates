@@ -1,6 +1,13 @@
 {
   "name": "mongodb-backup",
   "displayName": "Mongodb Backup",
-  "description": "Docker MongoDB Backup Container based on Alpine w/S6 init, Zabbix Monitoring",
-  "publisher": "tiredofit"
+  "description": "Scheduled backups of your own MongoDB server, one compressed dump of every database a day, kept in the backup folder.",
+  "publisher": "tiredofit",
+  "requiredEnv": [
+    "MONGODB_BACKUP_SERVER_HOST",
+    "MONGODB_BACKUP_SERVER_USER",
+    "MONGODB_BACKUP_SERVER_PASSWORD"
+  ],
+  "image": "docker.io/nfrastack/db-backup:latest",
+  "projectUrl": "https://github.com/nfrastack/db-backup"
 }

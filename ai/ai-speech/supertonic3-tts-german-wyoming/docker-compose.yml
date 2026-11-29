@@ -1,0 +1,47 @@
+---
+services:
+  supertonic3-tts-german-wyoming:
+    hostname: supertonic3-tts-german-wyoming
+    container_name: supertonic3-tts-german-wyoming
+    image: ghcr.io/marco-taylor/supertonic3-tts-german-wyoming:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - TTS_VOICE=F1
+      - TTS_LANGUAGE=de
+      - TTS_SPEED=1.0
+      - TTS_STEPS=5
+      - TTS_THREADS=4
+      - TTS_GERMAN_NORMALIZATION=true
+      - TTS_STREAMING=true
+      - TTS_STREAM_PREFILL_MS=3500
+      - TTS_CONCURRENT_REQUESTS=1
+      - MODEL_DIR=/app/models
+      - VOICE_DIR=/app/voices
+      - ORT_CONFIGURED=false
+      - ORT_THREAD_POOL=global
+      - ORT_INTER_THREADS=1
+      - ORT_SPINNING=false
+      - ORT_EXECUTION_MODE=sequential
+      - TTS_OPTIMIZED_DATAPATH=true
+      - WYOMING_BUFFERED_TCP=true
+      - WYOMING_CHUNK_BYTES=16384
+      - RUST_LOG=info
+      - WYOMING_PORT=10200
+      - HTTP_PORT=8881
+    ports:
+      - 10200:10200/tcp
+      - 8881:8881/tcp
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/supertonic3-tts-german-wyoming/models:/app/models:rw
+      - ${APPFOLDER}/supertonic3-tts-german-wyoming/voices:/app/voices:rw
+    user: 99:100
+    stop_grace_period: 35s
+networks:
+  proxy:
+    driver: bridge
+    external: true

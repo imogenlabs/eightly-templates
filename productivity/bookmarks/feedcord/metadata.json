@@ -1,6 +1,20 @@
 {
   "name": "feedcord",
   "displayName": "Feedcord",
+  "description": "FeedCord posts new items from your RSS and YouTube feeds into a Discord channel. Add your feeds to appsettings.json in the app folder; it needs a Discord webhook address for the channel.",
+  "projectUrl": "https://github.com/Qolors/FeedCord",
+  "supportUrl": "https://github.com/Qolors/FeedCord/blob/master/FeedCord/docs/reference.md",
   "image": "qolors/feedcord:latest",
-  "publisher": "qolors"
+  "publisher": "qolors",
+  "requiredEnv": [
+    "FEEDCORD_DISCORD_WEBHOOK"
+  ],
+  "configFiles": [
+    {
+      "path": "/app/config/appsettings.json",
+      "seed": "seed/appsettings.json",
+      "reason": "FeedCord stops with FileNotFoundException when config/appsettings.json is missing.",
+      "docs": "https://github.com/Qolors/FeedCord/blob/master/FeedCord/docs/reference.md"
+    }
+  ]
 }

@@ -1,0 +1,23 @@
+---
+services:
+  absulli:
+    hostname: absulli
+    container_name: absulli
+    image: ghcr.io/operationeth/absulli:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+    ports:
+      - 8272:8272/tcp
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/absulli:/config:rw
+    security_opt:
+      - no-new-privileges:true
+networks:
+  proxy:
+    driver: bridge
+    external: true

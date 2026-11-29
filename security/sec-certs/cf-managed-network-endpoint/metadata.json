@@ -1,0 +1,13 @@
+{
+  "author": "tomjoad",
+  "description": "TLS endpoint for Cloudflare Zero Trust \"Managed Networks\". Serves a self-signed\ncertificate on port 6443; the Cloudflare WARP client compares its SHA-256 fingerprint\nto tell whether a device is on the home network. No application logic.\n\nThe certificate is created once, on the very first start, and kept in the Config\nfolder (keys/). As long as that folder survives, the fingerprint stays the same across\nrestarts and image updates. NEVER delete it: a new certificate means a new fingerprint,\nand network detection breaks silently. Include the appdata folder in your backups.\n\nThe fingerprint is printed in the container log on every start (Eight.ly: container icon\n-> Logs).\n\nUpgrading from a version before 1.0.0: keep the old /certs path below for the first\nstart, so the existing certificate is taken over. Then remove it.\n\nNetwork: a custom VLAN interface (e.g. br0.10) must exist on the machine; set a static\nIP outside the DHCP pool in this container's \"Fixed IP address\" setting.\n\nThis template uses the network \"br0\". On a host without a br0 bridge Eight.ly shows the\nnetwork as \"none\" and the container has no connectivity: choose your VLAN interface\n(for example br0.10) or bridge under Network Type before the first start.",
+  "displayName": "cf-managed-network-endpoint",
+  "iconUrl": "https://raw.githubusercontent.com/Tom-Joad/unraid-templates/main/icons/cf-managed-network-endpoint.png",
+  "name": "cf-managed-network-endpoint",
+  "projectUrl": "https://github.com/Tom-Joad/cf-managed-network-endpoint",
+  "publisher": "tom-joad",
+  "source": "unraid-ca",
+  "supportUrl": "https://github.com/Tom-Joad/cf-managed-network-endpoint",
+  "iconSource": "https://raw.githubusercontent.com/Tom-Joad/unraid-templates/main/icons/cf-managed-network-endpoint.png",
+  "iconSha256": "3a4f09c14037ec99debbf611a61cc639b3b68a7b718cd057d757e93c2a337a69"
+}

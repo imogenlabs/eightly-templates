@@ -1,0 +1,24 @@
+---
+services:
+  cratekeep:
+    hostname: cratekeep
+    container_name: cratekeep
+    image: ghcr.io/kylejschultz/cratekeep:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+    ports:
+      - 8788:8788/tcp
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/cratekeep:/data/config:rw
+      - ${APPFOLDER}/cratekeep/data/inbox:/data/inbox:rw
+      - ${APPFOLDER}/cratekeep/data/library:/data/library:rw
+    user: 99:100
+networks:
+  proxy:
+    driver: bridge
+    external: true

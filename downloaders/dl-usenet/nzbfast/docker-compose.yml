@@ -1,0 +1,24 @@
+---
+services:
+  nzbfast:
+    hostname: nzbfast
+    container_name: nzbfast
+    image: nzbfast/nzbfast:latest
+    restart: unless-stopped
+    environment:
+      - PGID=100
+      - PUID=99
+      - TZ=Etc/UTC
+      - NZBFAST_APIKEY=${NZBFAST_APIKEY}
+    ports:
+      - 6789:6789/tcp
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/nzbfast:/config:rw
+      - ${POOL_ROOT:-/mnt}/downloads/nzbfast:/downloads:rw
+      - ${POOL_ROOT:-/mnt}/downloads/nzbfast/watch:/watch:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

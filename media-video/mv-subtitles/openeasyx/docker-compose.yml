@@ -1,0 +1,28 @@
+---
+services:
+  openeasyx:
+    hostname: openeasyx
+    container_name: openeasyx
+    image: ghcr.io/raccommode/open-easyx:latest
+    restart: unless-stopped
+    environment:
+      - PGID=100
+      - PUID=99
+      - TZ=America/Toronto
+      - EASYX_SCAN_INTERVAL_MINUTES=10
+      - EASYX_WHISPER_MODEL=small
+      - EASYX_TRANSLATION_MODEL=facebook/nllb-200-distilled-600M
+      - EASYX_SUBTITLE_CHUNK_SECONDS=600
+      - EASYX_LOG_LEVEL=info
+    ports:
+      - 3210:3210/tcp
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/open-easyx:/data:rw
+      - ${POOL_ROOT:-/mnt}/OpenEasyX:/media:rw
+      - ${APPFOLDER}/open-easyx/plugins:/plugins:ro
+networks:
+  proxy:
+    driver: bridge
+    external: true

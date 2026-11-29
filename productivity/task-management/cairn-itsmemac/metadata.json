@@ -1,0 +1,19 @@
+{
+  "author": "itsmemac",
+  "description": "Shared, persistent project memory for AI coding agents. Agents such as Claude Code record what they learn about a project (conventions, traps, decisions, handoffs) in your own Neo4j, and any agent on any machine starts from a compact briefing instead of re-reading the repository.\n\nServes an MCP endpoint at /mcp and a dashboard at /ui/ (live request feed, memory graph, projects, access control). The server calls no LLM and needs no API key.\n\nOn first start the container log prints a one-time setup code: open the WebUI, enter it and create the admin account. Create one access token per computer in the dashboard (Access). Requires a Neo4j 5 database that the container can reach; there is no appdata, all memory lives in Neo4j. Use plain http:// on your LAN, or put a TLS reverse proxy or VPN in front before exposing it further.",
+  "displayName": "cairn",
+  "iconUrl": "https://raw.githubusercontent.com/itsmemac/unraid-template/main/icons/cairn.png",
+  "name": "cairn-itsmemac",
+  "projectUrl": "https://github.com/itsmemac/AgentCairn",
+  "publisher": "itsmemac",
+  "requiredEnv": [
+    "CAIRN_COOKIE_SECURE",
+    "CAIRN_TOKEN",
+    "CAIRN_TRUST_PROXY",
+    "NEO4J_PASSWORD"
+  ],
+  "source": "unraid-ca",
+  "supportUrl": "https://github.com/itsmemac/AgentCairn/issues",
+  "iconSource": "https://raw.githubusercontent.com/itsmemac/unraid-template/main/icons/cairn.png",
+  "iconSha256": "62f4e205320a4961d1d22bf7a8398bb53d95a52e5e262ffb5397fdbbf549b674"
+}

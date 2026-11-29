@@ -20,8 +20,8 @@ services:
     networks:
       - proxy
     volumes:
-      - /opt/media/Movies:/movies:rw
-      - /opt/media/TV:/tv:rw
+      - ${POOL_ROOT:-/mnt}/data/media/movies:/movies:rw
+      - ${POOL_ROOT:-/mnt}/data/media/tv:/tv:rw
 networks:
   proxy:
     driver: bridge

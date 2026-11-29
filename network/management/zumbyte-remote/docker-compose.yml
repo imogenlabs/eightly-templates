@@ -1,0 +1,35 @@
+---
+services:
+  zumbyte-remote:
+    hostname: zumbyte-remote
+    container_name: zumbyte-remote
+    image: ghcr.io/zumbyte-appsolution/zumbyte-remote-server:alpha
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=Europe/Berlin
+      - ALLOW_INSECURE_HTTP=false
+      - AUTO_UPDATE=false
+      - STUN_URLS=${STUN_URLS}
+      - PUBLIC_URL=${PUBLIC_URL}
+    ports:
+      - 8787:8787/tcp
+      - 3478:3478/udp
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/zumbyte-remote:/data:rw
+    init: true
+    user: 99:100
+    read_only: true
+    tmpfs:
+      - /tmp:rw,noexec,nosuid,size=16m
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+networks:
+  proxy:
+    driver: bridge
+    external: true

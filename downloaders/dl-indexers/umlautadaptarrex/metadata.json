@@ -1,0 +1,16 @@
+{
+  "author": "lexfi",
+  "description": "UmlautAdaptarrEX - Umlaut and multi-language title proxy for Sonarr, Radarr, Lidarr, Readarr, Listenarr and Prowlarr. Complete Next.js + Fastify + Prisma rewrite of the legacy .NET UmlautAdaptarr.\n\nSits between your *Arr stack and the indexers, rewrites searches and Newznab/Torznab responses on the fly so releases with umlauts, German titles, TVDB aliases or bad naming are reliably found, downloaded and imported. Ships a full Web UI with setup wizard, dashboard, library browser, sync runs, request and rename history, and live WebSocket logs. Configuration and title cache are stored in a persistent SQLite DB under /data - no external database required.\n\nHighlights: Sonarr / Radarr (native via alternateTitles + optional TMDB) / Lidarr / Readarr / Listenarr (audiobooks) / Prowlarr / NZB Hydra support, multiple instances per *Arr type, language plugins (German umlauts, Swedish umlauts, French accents) that can be combined, configurable title providers (TVDB, TMDB, db-cache), configurable search fan-out and release renaming, manual title overrides, two operating modes (Prowlarr indexer proxy on 5006 or direct as indexer on 5005), optional headless mode without the Web UI, UI in German, English, Swedish and French.\n\nPorts: 5007 Web UI (open http://:5007/setup after the first start), 5005 Fastify API - the URL your *Arrs point at, 5006 HTTP-CONNECT proxy for Prowlarr indexers.\n\nIMPORTANT - 1:1 port mapping: each port variable sets both the in-container bind port and the published host port, so host and container side must always be identical. To move a service to another port, change the host port, the container port AND the matching UMLAUTADAPTARREX_*_PORT variable to the same value. A mismatched mapping breaks /api proxying and the indexer URLs your *Arrs point at.",
+  "displayName": "UmlautAdaptarrEX",
+  "iconUrl": "https://raw.githubusercontent.com/xpsony/UmlautAdaptarrEX-Unraid-Template/main/icon-128.png",
+  "name": "umlautadaptarrex",
+  "projectUrl": "https://github.com/xpsony/UmlautAdaptarrEX",
+  "publisher": "lexfi",
+  "requiredEnv": [
+    "UMLAUTADAPTARREX_HEADLESS"
+  ],
+  "source": "unraid-ca",
+  "supportUrl": "https://github.com/xpsony/UmlautAdaptarrEX/issues",
+  "iconSource": "https://raw.githubusercontent.com/xpsony/UmlautAdaptarrEX-Unraid-Template/main/icon-128.png",
+  "iconSha256": "8bdd58ec91b5dd44a92cbd75376e82c553f3d69155926a00fb2604b0d0f50db3"
+}

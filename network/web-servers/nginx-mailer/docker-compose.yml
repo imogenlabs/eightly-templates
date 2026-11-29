@@ -1,0 +1,28 @@
+---
+services:
+  nginx-mailer:
+    hostname: nginx-mailer
+    container_name: nginx-mailer
+    image: drumsergio/nginx-mailer:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - SMTP_PORT=465
+      - SMTP_HOST=${SMTP_HOST}
+      - SMTP_USER=${SMTP_USER}
+      - SMTP_PASSWORD=${SMTP_PASSWORD}
+      - SMTP_FROM=${SMTP_FROM}
+      - CONTACT_EMAIL=${CONTACT_EMAIL}
+      - CLOUDFLARE_TURNSTILE_SECRET_KEY=${CLOUDFLARE_TURNSTILE_SECRET_KEY}
+    ports:
+      - 8080:80/tcp
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/nginx-mailer/html:/usr/share/nginx/html:ro
+networks:
+  proxy:
+    driver: bridge
+    external: true

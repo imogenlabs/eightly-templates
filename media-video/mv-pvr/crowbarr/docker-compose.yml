@@ -1,0 +1,31 @@
+---
+services:
+  crowbarr:
+    hostname: crowbarr
+    container_name: crowbarr
+    image: ghcr.io/amanofvaly/crowbarr:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+    ports:
+      - 8449:8449/tcp
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/crowbarr:/config:rw
+      - ${APPFOLDER}/crowbarr/tv:/tv:rw
+      - ${APPFOLDER}/crowbarr/movies:/movies:rw
+      - ${APPFOLDER}/crowbarr/data:/data:rw
+    user: 99:100
+    init: true
+    stop_grace_period: 45s
+    security_opt:
+      - no-new-privileges:true
+    cap_drop:
+      - ALL
+networks:
+  proxy:
+    driver: bridge
+    external: true

@@ -1,0 +1,28 @@
+---
+services:
+  uldas:
+    hostname: uldas
+    container_name: uldas
+    image: netplexflix/uldas:latest
+    restart: unless-stopped
+    environment:
+      - PGID=100
+      - PUID=99
+      - TZ=Australia/Brisbane
+      - CRON_SCHEDULE=0 5 * * 5
+      - NVIDIA_DRIVER_CAPABILITIES=all
+      - SCHEDULE_HOURS=${SCHEDULE_HOURS}
+      - NVIDIA_VISIBLE_DEVICES=${NVIDIA_VISIBLE_DEVICES}
+    ports:
+      - 2119:2119/tcp
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/uldas:/app/config:rw
+      - ${POOL_ROOT:-/mnt}/media/movies:/folder1:rw
+      - ${POOL_ROOT:-/mnt}/media/tv:/folder2:rw
+      - ${APPFOLDER}/uldas/tmp/uldas:/tmp/uldas:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

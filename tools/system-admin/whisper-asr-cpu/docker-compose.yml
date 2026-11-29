@@ -1,0 +1,32 @@
+---
+services:
+  whisper-asr-cpu:
+    hostname: whisper-asr-cpu
+    container_name: whisper-asr-cpu
+    image: onerahmet/openai-whisper-asr-webservice:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - ASR_ENGINE=faster_whisper
+      - ASR_MODEL=large-v3
+      - ASR_QUANTIZATION=int8
+      - ASR_MODEL_PATH=/data/whisper
+      - ASR_DEVICE=cpu
+      - OMP_NUM_THREADS=8
+      - MODEL_IDLE_TIMEOUT=0
+      - ASR_VAD_FILTER=false
+      - LOG_LEVEL=INFO
+      - API_KEY=${API_KEY}
+    ports:
+      - 9000:9000/tcp
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/whisper-asr:/data/whisper:rw
+    mem_limit: 12g
+networks:
+  proxy:
+    driver: bridge
+    external: true

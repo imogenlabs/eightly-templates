@@ -1,0 +1,23 @@
+---
+services:
+  seanime:
+    hostname: seanime
+    container_name: seanime
+    image: ethxn/seanime:latest
+    restart: unless-stopped
+    environment:
+      - PGID=100
+      - PUID=99
+      - TZ=UTC
+      - SEANIME_SERVER_HOST=0.0.0.0
+    ports:
+      - 43211:43211/tcp
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/seanime:/config:rw
+      - ${POOL_ROOT:-/mnt}/media/Seanime:/anime:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

@@ -1,0 +1,24 @@
+---
+services:
+  mc-mod-hub:
+    hostname: mc-mod-hub
+    container_name: mc-mod-hub
+    image: allornothing/mc-mod-hub:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - SESSION_SECRET=${SESSION_SECRET}
+      - ADMIN_PASSWORD=${ADMIN_PASSWORD}
+    ports:
+      - 8080:8080/tcp
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/mc-mod-hub:/data:rw
+      - ${APPFOLDER}/mc-mod-hub/mods:/mods:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

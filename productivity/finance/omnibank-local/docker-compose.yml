@@ -1,0 +1,23 @@
+---
+services:
+  omnibank-local:
+    hostname: omnibank-local
+    container_name: omnibank-local
+    image: aschefr/omnibank-local:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=Europe/Paris
+      - DATABASE_URL=sqlite:///./data/omnibank.db
+      - OMNIBANK_PASSWORD=${OMNIBANK_PASSWORD}
+    ports:
+      - 8434:8434/tcp
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/omnibank-local:/app/data:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

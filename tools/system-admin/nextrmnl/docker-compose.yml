@@ -1,0 +1,26 @@
+---
+services:
+  nextrmnl:
+    hostname: nextrmnl
+    container_name: nextrmnl
+    image: ghcr.io/derkezorm/nextrmnl:latest
+    restart: unless-stopped
+    environment:
+      - PGID=100
+      - PUID=99
+      - TZ=UTC
+      - NEXTRMNL_COOKIE_SECURE=auto
+      - NEXTRMNL_PUBLIC_URL=${NEXTRMNL_PUBLIC_URL}
+      - NEXTRMNL_PORT=${NEXTRMNL_PORT}
+      - NEXTRMNL_SECRET_KEY=${NEXTRMNL_SECRET_KEY}
+      - NEXTRMNL_TRUSTED_PROXIES=${NEXTRMNL_TRUSTED_PROXIES}
+    ports:
+      - 8460:8000/tcp
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/nextrmnl:/data:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

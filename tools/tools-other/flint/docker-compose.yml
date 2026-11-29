@@ -1,0 +1,24 @@
+---
+services:
+  flint:
+    hostname: flint
+    container_name: flint
+    image: ghcr.io/tatsoft/flint:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - PORT=8787
+      - FLINT_CONFIG=/config/config.json
+      - FLINT_LOGS=/config/logs
+    ports:
+      - 8787:8787/tcp
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/flint:/config:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

@@ -4,6 +4,7 @@ services:
     hostname: sing-box
     container_name: sing-box
     image: ghcr.io/sagernet/sing-box
+    command: -D /var/lib/sing-box -C /etc/sing-box/ run
     restart: unless-stopped
     environment:
       - PGID=${PGID:-1000}
@@ -11,14 +12,14 @@ services:
       - TZ=${TZ:-UTC}
     ports:
       - 1080:1080/tcp
-      - 1081:1081/tcp
       - 9090:9090/tcp
     networks:
       - proxy
     volumes:
       - ${APPFOLDER}/sing-box/:/etc/sing-box:rw
+      - ${APPFOLDER}/sing-box/data:/var/lib/sing-box:rw
     healthcheck:
-      test: ["CMD-SHELL", "wget --no-verbose --tries=1 --spider http://127.0.0.1:1080/ || exit 1"]
+      test: ["CMD-SHELL", "wget -q -O /dev/null http://127.0.0.1:9090/ || exit 1"]
       interval: 30s
       timeout: 10s
       retries: 3

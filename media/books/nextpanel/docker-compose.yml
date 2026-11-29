@@ -1,0 +1,27 @@
+---
+services:
+  nextpanel:
+    hostname: nextpanel
+    container_name: nextpanel
+    image: kirantheram/nextpanel:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - NEXTPANEL_SESSION_COOKIE_SECURE=false
+      - NEXTPANEL_LOCAL_LOGIN_ENABLED=true
+      - NEXTPANEL_VAPID_SUB=mailto:admin@nextpanel.local
+      - NEXTPANEL_CLOUDFLARE_ACCESS_TEAM_DOMAIN=${NEXTPANEL_CLOUDFLARE_ACCESS_TEAM_DOMAIN}
+      - NEXTPANEL_CLOUDFLARE_ACCESS_AUDIENCE=${NEXTPANEL_CLOUDFLARE_ACCESS_AUDIENCE}
+      - NEXTPANEL_CLOUDFLARE_ACCESS_ADMIN_EMAILS=${NEXTPANEL_CLOUDFLARE_ACCESS_ADMIN_EMAILS}
+    ports:
+      - 6995:6995/tcp
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/nextpanel:/config:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

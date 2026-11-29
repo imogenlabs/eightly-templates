@@ -1,12 +1,42 @@
-version: "3"
 services:
   wiredoor:
     image: ghcr.io/wiredoor/wiredoor:latest
     container_name: wiredoor
+    hostname: wiredoor
     restart: unless-stopped
+    cap_add:
+      - NET_ADMIN
+    sysctls:
+      - net.ipv4.ip_forward=1
     environment:
-      - PUID=${PUID:-1000}
-      - PGID=${PGID:-1000}
-      - TZ=${TZ}
+      - TZ=${TZ:-UTC}
+      - ADMIN_EMAIL=${WIREDOOR_ADMIN_EMAIL}
+      - ADMIN_PASSWORD=${WIREDOOR_ADMIN_PASSWORD}
+      # The public address or IP that Wiredoor nodes connect to.
+      - VPN_HOST=${WIREDOOR_VPN_HOST}
+      - VPN_PORT=51820
+      - VPN_SUBNET=10.0.0.0/24
+    ports:
+      # Host ports 80 and 443 belong to the box, so the web side is published on 8088 and 8444 (container side unchanged).
+      # The admin page is https on 8444; port 8088 answers certificate challenges and redirects to https.
+      - "8088:80/tcp"
+      - "8444:443/tcp"
+      - "8444:443/udp"
+      - "51820:51820/udp"
     volumes:
-      - ${APPFOLDER}/wiredoor:/config
+      # The image runs as 1000:1000 and refuses to start when these folders belong to anyone else.
+      - ${APPFOLDER}/wiredoor/data:/data:rw
+      - ${APPFOLDER}/wiredoor/letsencrypt:/etc/letsencrypt:rw
+      - ${APPFOLDER}/wiredoor/logs:/var/log/nginx:rw
+    networks:
+      - proxy
+    healthcheck:
+      test: ["CMD-SHELL", "wget -qO /dev/null http://127.0.0.1:80/nginx_status || exit 1"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 60s
+networks:
+  proxy:
+    driver: bridge
+    external: true

@@ -1,0 +1,21 @@
+---
+services:
+  answer-apache:
+    hostname: answer-apache
+    container_name: answer-apache
+    image: apache/answer:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+    ports:
+      - 9080:80/tcp
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/answer/data:/data:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

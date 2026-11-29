@@ -1,0 +1,24 @@
+---
+services:
+  cens-arr:
+    hostname: cens-arr
+    container_name: cens-arr
+    image: ghcr.io/geoguy89/censarr:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - NVIDIA_VISIBLE_DEVICES=all
+      - NVIDIA_DRIVER_CAPABILITIES=compute,utility
+    ports:
+      - 8477:8477/tcp
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/censarr:/config:rw
+      - ${POOL_ROOT:-/mnt}/data:/data:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

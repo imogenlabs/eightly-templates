@@ -1,0 +1,23 @@
+---
+services:
+  pantrix:
+    hostname: pantrix
+    container_name: pantrix
+    image: ghcr.io/007darkmatter5/pantrix:production
+    restart: unless-stopped
+    environment:
+      - PGID=100
+      - PUID=99
+      - TZ=UTC
+      - ASPNETCORE_FORWARDEDHEADERS_ENABLED=false
+    ports:
+      - 5057:8080/tcp
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/pantrix/data:/data:rw
+      - ${APPFOLDER}/pantrix/keys:/keys:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

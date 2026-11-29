@@ -1,0 +1,13 @@
+{
+  "author": "chrizzo",
+  "description": "Perplexica is an open-source, privacy-focused AI answering engine that runs entirely on your own hardware - an open alternative to Perplexity AI. The project has since been rebranded to \"Vane\" by its maintainer, but the Docker image and functionality remain the same.\n\nIt combines web search results with local LLMs (via Ollama) or cloud AI providers (OpenAI, Anthropic Claude, Google Gemini, Groq, and more) to deliver accurate, cited answers while keeping your searches completely private.\n\nThis template uses the all-in-one image which bundles SearxNG directly inside the container, so no separate SearxNG container or additional setup is required. Simply start the container, open the Web UI, and configure your AI provider (API keys, models, etc.) in the setup screen.\n\nIf you already run a separate SearxNG instance, use the \"itzcrazykns1337/vane:slim-latest\" image instead and set a SEARXNG_API_URL environment variable pointing to it.\n\nBundled SearxNG's own config (settings.yml, limiter.toml, uwsgi.ini) lives at /etc/searxng inside the container and is NOT persisted by default. To edit it permanently (e.g. disable a flaky search engine): start the container once, then on the Eight.ly host run \"docker cp Perplexica:/etc/searxng ${APPFOLDER}/Perplexica/searxng\" to seed the folder with the current files, then enable the \"SearXNG Config\" path below (Advanced view) and restart the container. Skipping the seeding step and mounting an empty folder will make SearxNG fail to start, since it hides the files baked into the image.",
+  "displayName": "Perplexica",
+  "iconUrl": "https://raw.githubusercontent.com/chrizzo84/unraid-templates/main/icons/perplexica.png",
+  "name": "perplexica",
+  "projectUrl": "https://github.com/ItzCrazyKns/Vane",
+  "publisher": "itzcrazykns1337",
+  "source": "unraid-ca",
+  "supportUrl": "https://github.com/chrizzo84/unraid-templates/issues",
+  "iconSource": "https://raw.githubusercontent.com/chrizzo84/unraid-templates/main/icons/perplexica.png",
+  "iconSha256": "3379d24219bef71dc82e565fb43a8b873c388b78542eb08813dcae05d564ebea"
+}

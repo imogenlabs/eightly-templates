@@ -1,0 +1,34 @@
+---
+services:
+  mendil-native:
+    hostname: mendil-native
+    container_name: mendil-native
+    image: ghcr.io/ulaski/mendil:native
+    restart: unless-stopped
+    environment:
+      - PGID=100
+      - PUID=99
+      - TZ=UTC
+      - TS3_PORT=9987
+      - BOT_NICKNAME=Mendil
+      - BOT_LANGUAGE=en
+      - TS3_HOST=${TS3_HOST}
+      - TS3_SERVER_PASSWORD=${TS3_SERVER_PASSWORD}
+      - TS3_CHANNEL=${TS3_CHANNEL}
+      - TS3_CHANNEL_PASSWORD=${TS3_CHANNEL_PASSWORD}
+      - ADMIN_UIDS=${ADMIN_UIDS}
+      - ADMIN_GROUPS=${ADMIN_GROUPS}
+      - PANEL_PASSWORD=${PANEL_PASSWORD}
+      - RADIO_STATIONS=${RADIO_STATIONS}
+      - RADIO=${RADIO}
+    ports:
+      - 8080:8080/tcp
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/mendil/data:/home/node/.ts3client:rw
+    user: 0:0
+networks:
+  proxy:
+    driver: bridge
+    external: true

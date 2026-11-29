@@ -1,0 +1,24 @@
+---
+services:
+  spt-fika-sp-tushonka:
+    hostname: spt-fika-sp-tushonka
+    container_name: spt-fika-sp-tushonka
+    image: ghcr.io/sp-tushonka/server-csharp:4.1.6
+    restart: unless-stopped
+    environment:
+      - PGID=100
+      - PUID=99
+      - TZ=UTC
+      - SPT_IP=0.0.0.0
+      - SPT_PORT=6969
+      - SPT_BACKEND_IP=${SPT_BACKEND_IP}
+    ports:
+      - 6969:6969/tcp
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/spt/user:/opt/spt/user:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

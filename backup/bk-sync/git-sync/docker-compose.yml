@@ -1,12 +1,20 @@
-version: "3"
+---
 services:
   git-sync:
-    image: ghcr.io/akashrajpurohit/git-sync:latest
+    hostname: git-sync
     container_name: git-sync
+    image: ghcr.io/akashrajpurohit/git-sync:latest
     restart: unless-stopped
     environment:
       - PUID=${PUID:-1000}
       - PGID=${PGID:-1000}
-      - TZ=${TZ}
+      - TZ=${TZ:-UTC}
+    networks:
+      - proxy
     volumes:
-      - ${APPFOLDER}/git-sync:/config
+      - ${APPFOLDER}/git-sync/config/config.yaml:/git-sync/config.yaml:rw
+      - ${APPFOLDER}/git-sync/backups:/backups:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

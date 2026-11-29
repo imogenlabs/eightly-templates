@@ -1,0 +1,28 @@
+---
+services:
+  bambi:
+    hostname: bambi
+    container_name: bambi
+    image: kaoshunter/bambi:1.0.0
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - BAMBU_USERNAME=bblp
+      - BAMBU_IP=${BAMBU_IP}
+      - BAMBU_SERIAL=${BAMBU_SERIAL}
+      - BAMBU_ACCESS_CODE=${BAMBU_ACCESS_CODE}
+      - BAMBI_PRINT_TOKEN=${BAMBI_PRINT_TOKEN}
+      - BAMBI_TEST_ACCESS_CODE=${BAMBI_TEST_ACCESS_CODE}
+    ports:
+      - 6060:5050/tcp
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/bambi/app:/app/dashboard:rw
+      - ${APPFOLDER}/bambi/cache:/app/cache:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

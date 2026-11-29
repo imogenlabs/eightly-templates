@@ -1,0 +1,30 @@
+---
+services:
+  tractorbeeam365-mcp:
+    hostname: tractorbeeam365-mcp
+    container_name: tractorbeeam365-mcp
+    image: ghcr.io/ringosystems/tractorbeeam-mcp:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - VB365_USERNAME=.\svc-vb365-review
+      - MCP_TRANSPORT=streamable-http
+      - MCP_HOST=0.0.0.0
+      - MCP_PORT=8000
+      - VB365_PORT=4443
+      - VB365_API_VERSION=v8
+      - VB365_VERIFY_SSL=false
+      - TB_ENABLE_ACTIONS=false
+      - VB365_HOST=${VB365_HOST}
+      - VB365_PASSWORD=${VB365_PASSWORD}
+      - MCP_AUTH_TOKEN=${MCP_AUTH_TOKEN}
+    ports:
+      - 8766:8000/tcp
+    networks:
+      - proxy
+networks:
+  proxy:
+    driver: bridge
+    external: true

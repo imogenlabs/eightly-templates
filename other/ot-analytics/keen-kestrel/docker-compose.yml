@@ -1,0 +1,26 @@
+---
+services:
+  keen-kestrel:
+    hostname: keen-kestrel
+    container_name: keen-kestrel
+    image: ghcr.io/ferdinand99/keen-kestrel:latest
+    restart: unless-stopped
+    environment:
+      - PGID=100
+      - PUID=99
+      - TZ=Europe/Oslo
+      - KK_TRUST_PROXY=0
+      - RUST_LOG=info
+      - KK_PUBLIC_URL=${KK_PUBLIC_URL}
+      - KK_SETUP_TOKEN=${KK_SETUP_TOKEN}
+      - KK_INGEST_PORT=${KK_INGEST_PORT}
+    ports:
+      - 3002:3002/tcp
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/keen-kestrel:/data:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

@@ -1,0 +1,32 @@
+---
+services:
+  roamlight:
+    hostname: roamlight
+    container_name: roamlight
+    image: ghcr.io/racoon80/roamlight:latest
+    restart: unless-stopped
+    environment:
+      - PGID=100
+      - PUID=99
+      - TZ=UTC
+      - FAMILY_SITE_TITLE=Roamlight
+      - FAMILY_AUTH=local
+      - FAMILY_HOME_NAME=Luxembourg
+      - FAMILY_HOME_LAT=49.6117
+      - FAMILY_HOME_LON=6.1319
+      - FAMILY_WORKERS=2
+      - FAMILY_SITE_URL=${FAMILY_SITE_URL}
+      - FAMILY_SETUP_TOKEN=${FAMILY_SETUP_TOKEN}
+      - FAMILY_TRUSTED_PROXIES=${FAMILY_TRUSTED_PROXIES}
+    ports:
+      - 8080:8080/tcp
+    networks:
+      - proxy
+    volumes:
+      - ${POOL_ROOT:-/mnt}/photos:/originals:rw
+      - ${APPFOLDER}/roamlight/library:/library:rw
+      - ${APPFOLDER}/roamlight/data:/data:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

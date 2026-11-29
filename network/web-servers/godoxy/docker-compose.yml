@@ -6,25 +6,36 @@ services:
     image: ghcr.io/yusing/godoxy:latest
     restart: unless-stopped
     environment:
-      - PGID=${PGID:-1000}
-      - PUID=${PUID:-1000}
       - TZ=${TZ:-UTC}
-      - GODOXY_API_JWT_TOKEN_TTL=1h
       - GODOXY_API_USER=admin
-      - GODOXY_API_ADDR=127.0.0.1:8888
-      - GODOXY_HTTP_ADDR=:80
-      # GoDoxy stops on first start when HTTPS is on and it has no certificate yet;
-      # it runs HTTP-only until one is added (then set GODOXY_HTTPS_ADDR=:443).
-      - GODOXY_HTTPS_ADDR=
-      - GODOXY_API_JWT_SECURE=true
-      - SOCKET_PROXY_LISTEN_ADDR=127.0.0.1:2375
-      - GODOXY_DEBUG=false
-      - GODOXY_UID=99
-      - GODOXY_GID=100
       - GODOXY_API_PASSWORD=${GODOXY_API_PASSWORD}
-    network_mode: host
+      - GODOXY_API_JWT_SECRET=${GODOXY_API_JWT_SECRET}
+      - GODOXY_API_JWT_SECURE=false
+      - GODOXY_API_JWT_TOKEN_TTL=24h
+      # WebUI and API listen on all addresses inside the container (published below)
+      - GODOXY_API_ADDR=:8888
+      # the box owns host ports 80 and 443; the proxy listens on 80 inside the container
+      - GODOXY_HTTP_ADDR=:80
+      # HTTPS needs a certificate; GoDoxy stops on first start if it is on and none exists
+      - GODOXY_HTTPS_ADDR=
+      # containers are read straight from the Docker socket mounted below
+      - GODOXY_DOCKER_HOST=unix:///var/run/docker.sock
+      - GODOXY_DEBUG=false
+    ports:
+      - 8888:8888/tcp
+      # host port 80 belongs to the box
+      - 8081:80/tcp
+    networks:
+      - proxy
     volumes:
-      - ${APPFOLDER}/go_doxy/config:/app/config:rw
-      - ${APPFOLDER}/go_doxy/error_pages:/app/error_pages:rw
-      - ${APPFOLDER}/go_doxy/certs:/app/certs:rw
+      - ${APPFOLDER}/godoxy/config/config.yml:/app/config/config.yml:rw
+      - ${APPFOLDER}/godoxy/error_pages:/app/error_pages:rw
+      - ${APPFOLDER}/godoxy/certs:/app/certs:rw
+      - ${APPFOLDER}/godoxy/data:/app/data:rw
+      - ${APPFOLDER}/godoxy/logs:/app/logs:rw
+      # GoDoxy is a reverse proxy that finds containers and their labels through the Docker API
       - /var/run/docker.sock:/var/run/docker.sock:ro
+networks:
+  proxy:
+    driver: bridge
+    external: true

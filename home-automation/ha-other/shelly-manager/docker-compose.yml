@@ -1,0 +1,27 @@
+---
+services:
+  shelly-manager:
+    hostname: shelly-manager
+    container_name: shelly-manager
+    image: ghcr.io/jfmlima/shelly-manager:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - LOG_LEVEL=info
+      - PORT=8080
+      - API_PORT=8000
+      - SHELLY_SECRET_KEY=${SHELLY_SECRET_KEY}
+      - VITE_BASE_API_URL=${VITE_BASE_API_URL}
+      - SHELLY_FIRMWARE_ADVERTISED_BASE_URL=${SHELLY_FIRMWARE_ADVERTISED_BASE_URL}
+    ports:
+      - 8080:8080/tcp
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/shelly-manager:/config:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

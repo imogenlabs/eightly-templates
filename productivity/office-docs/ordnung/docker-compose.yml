@@ -1,0 +1,25 @@
+---
+services:
+  ordnung:
+    hostname: ordnung
+    container_name: ordnung
+    image: ghcr.io/orohde/ordnung:latest
+    restart: unless-stopped
+    environment:
+      - PGID=100
+      - PUID=99
+      - TZ=Europe/Berlin
+      - UMASK=0002
+      - ORDNUNG_STARTER=1
+    ports:
+      - 8440:8000/tcp
+    networks:
+      - proxy
+    volumes:
+      - ${POOL_ROOT:-/mnt}/Dokumente:/archiv:rw
+      - ${APPFOLDER}/ordnung:/data:rw
+      - ${APPFOLDER}/ordnung/eingang/scanner:/eingang/scanner:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

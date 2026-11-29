@@ -1,0 +1,25 @@
+---
+services:
+  media-box:
+    hostname: media-box
+    container_name: media-box
+    image: ghcr.io/devblaze/media-box:latest
+    restart: unless-stopped
+    environment:
+      - PGID=100
+      - PUID=99
+      - TZ=Europe/Athens
+      - UMASK=022
+    ports:
+      - 7878:7878/tcp
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/media-box:/config:rw
+      - ${POOL_ROOT:-/mnt}/downloads:/downloads:rw
+      - ${POOL_ROOT:-/mnt}/movies:/movies:rw
+      - ${POOL_ROOT:-/mnt}/tv:/tv:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

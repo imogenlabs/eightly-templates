@@ -1,0 +1,27 @@
+---
+services:
+  owncryptofolio:
+    hostname: owncryptofolio
+    container_name: owncryptofolio
+    image: ghcr.io/vanixxx/owncryptofolio:latest
+    restart: unless-stopped
+    environment:
+      - PGID=100
+      - PUID=99
+      - TZ=Europe/Berlin
+      - DB_PORT=5432
+      - DB_NAME=owncryptofolio
+      - DB_USER=postgres
+      - DB_HOST=${DB_HOST}
+      - DB_PASSWORD=${DB_PASSWORD}
+    ports:
+      - 8085:8080/tcp
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/owncryptofolio:/data:rw
+      - ${APPFOLDER}/owncryptofolio-backups:/backups:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

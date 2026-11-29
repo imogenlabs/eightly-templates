@@ -1,6 +1,7 @@
-version: "3"
+---
 services:
   squirrel-servers-manager:
+    hostname: squirrel-servers-manager
     image: ghcr.io/squirrelcorporation/squirrelserversmanager-proxy:latest
     container_name: squirrel-servers-manager
     restart: unless-stopped
@@ -9,11 +10,15 @@ services:
     environment:
       - PUID=${PUID:-1000}
       - PGID=${PGID:-1000}
-      - TZ=${TZ}
-    volumes:
-      - ${APPFOLDER}/squirrel-servers-manager:/config
+      - TZ=${TZ:-UTC}
+    depends_on:
+      squirrel-servers-manager-server:
+        condition: service_healthy
+      squirrel-servers-manager-client:
+        condition: service_started
     networks:
       - proxy
+      - ssm
     healthcheck:
       test: ["CMD-SHELL", "curl -fsS -o /dev/null 'http://127.0.0.1:8000/' || exit 1"]
       interval: 30s
@@ -30,7 +35,110 @@ services:
       - "traefik.http.routers.squirrel-servers-manager-rtr.middlewares=chain-authelia@file"
       - "traefik.http.routers.squirrel-servers-manager-rtr.service=squirrel-servers-manager-svc"
       - "traefik.http.services.squirrel-servers-manager-svc.loadbalancer.server.port=8000"
+  # The proxy image's nginx config forwards to hosts named `server` and `client`, so those two
+  # names are aliases on a private network that belongs to this app alone.
+  squirrel-servers-manager-server:
+    hostname: squirrel-servers-manager-server
+    container_name: squirrel-servers-manager-server
+    image: ghcr.io/squirrelcorporation/squirrelserversmanager-server:latest
+    restart: unless-stopped
+    depends_on:
+      squirrel-servers-manager-db:
+        condition: service_healthy
+      squirrel-servers-manager-redis:
+        condition: service_healthy
+      squirrel-servers-manager-prometheus:
+        condition: service_started
+    environment:
+      - NODE_ENV=production
+      - SECRET=${SQUIRREL_SERVERS_MANAGER_SECRET}
+      - VAULT_PWD=${SQUIRREL_SERVERS_MANAGER_VAULT_PASSWORD}
+      - DB_HOST=squirrel-servers-manager-db
+      - DB_NAME=ssm
+      - DB_PORT=27017
+      - DB_USER=root
+      - DB_USER_PWD=${SQUIRREL_SERVERS_MANAGER_DB_PASSWORD}
+      - DB_AUTH_SOURCE=admin
+      - REDIS_HOST=squirrel-servers-manager-redis
+      - REDIS_PORT=6379
+      - PROMETHEUS_HOST=http://squirrel-servers-manager-prometheus:9090
+      - PROMETHEUS_BASE_URL=/api/v1
+      - PROMETHEUS_USERNAME=user
+      - PROMETHEUS_PASSWORD=${SQUIRREL_SERVERS_MANAGER_PROMETHEUS_PASSWORD}
+      - TELEMETRY_ENABLED=false
+    volumes:
+      - ${APPFOLDER}/squirrel-servers-manager/data:/data:rw
+    networks:
+      proxy: {}
+      ssm:
+        aliases:
+          - server
+    healthcheck:
+      test: ["CMD-SHELL", "curl --fail http://127.0.0.1:3000/ping || exit 1"]
+      interval: 40s
+      timeout: 30s
+      retries: 3
+      start_period: 60s
+  squirrel-servers-manager-client:
+    hostname: squirrel-servers-manager-client
+    container_name: squirrel-servers-manager-client
+    image: ghcr.io/squirrelcorporation/squirrelserversmanager-client:latest
+    restart: unless-stopped
+    networks:
+      proxy: {}
+      ssm:
+        aliases:
+          - client
+  squirrel-servers-manager-prometheus:
+    hostname: squirrel-servers-manager-prometheus
+    container_name: squirrel-servers-manager-prometheus
+    image: ghcr.io/squirrelcorporation/squirrelserversmanager-prometheus:latest
+    restart: unless-stopped
+    environment:
+      - PROMETHEUS_USERNAME=user
+      - PROMETHEUS_PASSWORD=${SQUIRREL_SERVERS_MANAGER_PROMETHEUS_PASSWORD}
+    volumes:
+      - ${APPFOLDER}/squirrel-servers-manager/prometheus:/prometheus:rw
+    networks:
+      - proxy
+  squirrel-servers-manager-db:
+    hostname: squirrel-servers-manager-db
+    container_name: squirrel-servers-manager-db
+    # MongoDB 8 refuses kernels 6.19-7.0.13 (SERVER-121912); back to 8 once fixed or once boxes run kernel 7.2.15+.
+    image: mongo:7
+    restart: unless-stopped
+    command: --quiet
+    environment:
+      - MONGO_INITDB_ROOT_USERNAME=root
+      - MONGO_INITDB_ROOT_PASSWORD=${SQUIRREL_SERVERS_MANAGER_DB_PASSWORD}
+    volumes:
+      - ${APPFOLDER}/squirrel-servers-manager/db:/data/db:rw
+    networks:
+      - proxy
+    healthcheck:
+      test: ["CMD-SHELL", "mongosh --quiet --eval 'db.adminCommand(\"ping\")'"]
+      interval: 10s
+      timeout: 10s
+      retries: 5
+      start_period: 30s
+  squirrel-servers-manager-redis:
+    hostname: squirrel-servers-manager-redis
+    container_name: squirrel-servers-manager-redis
+    image: redis:7-alpine
+    restart: unless-stopped
+    command: ["redis-server", "--save", "60", "1"]
+    volumes:
+      - ${APPFOLDER}/squirrel-servers-manager/redis:/data:rw
+    networks:
+      - proxy
+    healthcheck:
+      test: ["CMD-SHELL", "redis-cli ping | grep -q PONG"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
 networks:
+  ssm:
+    driver: bridge
   proxy:
     driver: bridge
     external: true

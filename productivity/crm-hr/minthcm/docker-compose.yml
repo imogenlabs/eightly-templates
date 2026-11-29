@@ -1,12 +1,105 @@
-version: "3"
+---
 services:
   minthcm:
-    image: minthcm/minthcm:latest
+    hostname: minthcm
     container_name: minthcm
+    image: minthcm/minthcm:latest
+    restart: unless-stopped
+    # The image ends in "exec bash": without a terminal it exits and the container restarts.
+    tty: true
+    stdin_open: true
+    depends_on:
+      minthcm-db:
+        condition: service_healthy
+      minthcm-es:
+        condition: service_started
+    environment:
+      - TZ=${TZ:-UTC}
+      - DB_HOST=minthcm-db
+      - DB_PORT=3306
+      - DB_NAME=minthcm
+      - DB_USER=root
+      - DB_PASS=${MINTHCM_DB_PASSWORD}
+      - MINT_URL=https://minthcm.${DOMAIN:-localhost}
+      - MINT_USER=admin
+      - MINT_PASS=${MINTHCM_ADMIN_PASSWORD}
+      - ELASTICSEARCH_HOST=minthcm-es
+      - ELASTICSEARCH_PORT=9200
+      - ELASTICSEARCH_USERNAME=elastic
+      - ELASTICSEARCH_PASSWORD=${MINTHCM_DB_PASSWORD}
+      - INSTALL_DEMO_DATA=no
+      - SSL=yes
+    ports:
+      - 8095:80/tcp
+    networks:
+      - proxy
+    volumes:
+      # .initialized marker (the first start downloads and installs MintHCM, which takes minutes)
+      - ${APPFOLDER}/minthcm/www:/var/www/html:rw
+      # the installed application, kept beside the marker so a recreated container still has its code
+      - ${APPFOLDER}/minthcm/app:/var/www/MintHCM:rw
+      - ${APPFOLDER}/minthcm/cron:/var/spool/cron/crontabs:rw
+    healthcheck:
+      test: ["CMD-SHELL", "curl -fsS -o /dev/null http://127.0.0.1:80/ || exit 1"]
+      interval: 30s
+      timeout: 10s
+      retries: 5
+      start_period: 600s
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.minthcm-rtr.entrypoints=https"
+      - "traefik.http.routers.minthcm-rtr.rule=Host(`minthcm.${DOMAIN}`)"
+      - "traefik.http.routers.minthcm-rtr.tls=true"
+      - "traefik.http.routers.minthcm-rtr.tls.certresolver=cloudflare"
+      - "traefik.http.routers.minthcm-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.minthcm-rtr.service=minthcm-svc"
+      - "traefik.http.services.minthcm-svc.loadbalancer.server.port=80"
+  minthcm-db:
+    hostname: minthcm-db
+    container_name: minthcm-db
+    image: percona/percona-server:8.0
     restart: unless-stopped
     environment:
-      - PUID=${PUID:-1000}
-      - PGID=${PGID:-1000}
-      - TZ=${TZ}
+      - MYSQL_ROOT_PASSWORD=${MINTHCM_DB_PASSWORD}
+      - MYSQL_DEFAULT_AUTHENTICATION_PLUGIN=caching_sha2_password
+    networks:
+      - proxy
     volumes:
-      - ${APPFOLDER}/minthcm:/config
+      - ${APPFOLDER}/minthcm/db:/var/lib/mysql:rw
+    healthcheck:
+      test: ["CMD-SHELL", "mysqladmin ping -h 127.0.0.1 -u root -p$$MYSQL_ROOT_PASSWORD"]
+      interval: 10s
+      timeout: 10s
+      retries: 10
+      start_period: 30s
+  minthcm-es:
+    hostname: minthcm-es
+    container_name: minthcm-es
+    # Stays on Elasticsearch 7 (MintHCM's PHP client is 7.x). 7.16's bundled Java crashes at start on hosts with cgroup v2
+    # ("CgroupInfo.getMountPoint() ... anyController is null"); 7.17 fixed that.
+    image: docker.elastic.co/elasticsearch/elasticsearch:7.17.29
+    restart: unless-stopped
+    # Elasticsearch runs as uid 1000 with group 0; the data folder must belong to that owner.
+    user: "${PUID:-1000}:0"
+    environment:
+      - node.name=es1
+      - cluster.name=minthcm
+      - discovery.type=single-node
+      - xpack.security.enabled=false
+      - ES_JAVA_OPTS=-Xms512m -Xmx512m
+    ulimits:
+      memlock:
+        soft: -1
+        hard: -1
+      nofile:
+        soft: 65536
+        hard: 65536
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/minthcm/es:/usr/share/elasticsearch/data:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

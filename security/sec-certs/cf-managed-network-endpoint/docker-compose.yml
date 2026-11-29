@@ -1,0 +1,23 @@
+---
+services:
+  cf-managed-network-endpoint:
+    hostname: cf-managed-network-endpoint
+    container_name: cf-managed-network-endpoint
+    image: ghcr.io/tom-joad/cf-managed-network-endpoint:latest
+    restart: unless-stopped
+    environment:
+      - PGID=100
+      - PUID=99
+      - TZ=UTC
+      - UMASK=002
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/cf-managed-network-endpoint:/config:rw
+      - ${APPFOLDER}/cf-managed-network-endpoint/certs:/certs:ro
+    security_opt:
+      - no-new-privileges:true
+networks:
+  proxy:
+    driver: bridge
+    external: true

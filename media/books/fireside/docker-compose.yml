@@ -1,0 +1,25 @@
+---
+services:
+  fireside:
+    hostname: fireside
+    container_name: fireside
+    image: cstolworthy/fireside:latest
+    restart: unless-stopped
+    environment:
+      - PGID=10001
+      - PUID=10001
+      - TZ=UTC
+      - FIRESIDE_DATA=/data
+      - FIRESIDE_DB_TYPE=sqlite
+      - FIRESIDE_PLUGINS_ROOT=plugins
+      - FIRESIDE_DB_CONN=${FIRESIDE_DB_CONN}
+    ports:
+      - 8788:8788/tcp
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/fireside/data:/data:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

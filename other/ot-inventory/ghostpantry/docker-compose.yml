@@ -1,0 +1,23 @@
+---
+services:
+  ghostpantry:
+    hostname: ghostpantry
+    container_name: ghostpantry
+    image: ghcr.io/masondylan/ghostpantry:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=Etc/UTC
+      - COOKIE_SECURE=auto
+      - GHOSTPANTRY_DB=/data/ghostpantry.db
+    ports:
+      - 9283:8000/tcp
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/ghostpantry:/data:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

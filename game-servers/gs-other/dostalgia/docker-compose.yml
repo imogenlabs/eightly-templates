@@ -1,0 +1,24 @@
+---
+services:
+  dostalgia:
+    hostname: dostalgia
+    container_name: dostalgia
+    image: droideparanoico/dostalgia:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - DOSTALGIA_DATA_DIR=/data
+      - TWITCH_CLIENT_ID=${TWITCH_CLIENT_ID}
+      - TWITCH_CLIENT_SECRET=${TWITCH_CLIENT_SECRET}
+    ports:
+      - 8765:8765/tcp
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/dostalgia:/data:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

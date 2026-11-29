@@ -11,6 +11,9 @@ services:
       - TZ=${TZ:-UTC}
     networks:
       - proxy
+    volumes:
+      - ${APPFOLDER}/inotify-command/config:/config:rw
+      - ${APPFOLDER}/inotify-command/watch:/dir1:rw
 networks:
   proxy:
     driver: bridge

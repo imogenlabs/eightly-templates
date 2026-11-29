@@ -1,0 +1,24 @@
+---
+services:
+  batcharr:
+    hostname: batcharr
+    container_name: batcharr
+    image: ghcr.io/bmj812/batcharr:latest
+    restart: unless-stopped
+    environment:
+      - PGID=100
+      - PUID=99
+      - TZ=America/Los_Angeles
+      - BATCHARR_COOKIE_SECURE=false
+      - BATCHARR_PASSWORD=${BATCHARR_PASSWORD}
+      - BATCHARR_SECRET=${BATCHARR_SECRET}
+    ports:
+      - 5058:3000/tcp
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/batcharr:/config:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

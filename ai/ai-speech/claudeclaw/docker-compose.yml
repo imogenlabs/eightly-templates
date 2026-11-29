@@ -1,0 +1,27 @@
+---
+services:
+  claudeclaw:
+    hostname: claudeclaw
+    container_name: claudeclaw
+    image: ghcr.io/paulmeier/claudeclaw-container:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - IS_SANDBOX=1
+      - CA_TS_FALLBACK_DIR=/root/.claude/tailscale
+      - CLAUDECLAW_WEB_TOKEN=${CLAUDECLAW_WEB_TOKEN}
+    ports:
+      - 4632:4632/tcp
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/claudeclaw:/root/.claude:rw
+      - ${APPFOLDER}/claudeclaw/root/notes:/root/notes:ro
+      - ${APPFOLDER}/claudeclaw/root/documents:/root/documents:ro
+      - ${APPFOLDER}/claudeclaw/backup:/backup:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

@@ -1,0 +1,19 @@
+---
+services:
+  chirpstack-rest-api:
+    hostname: chirpstack-rest-api
+    container_name: chirpstack-rest-api
+    image: chirpstack/chirpstack-rest-api:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+    ports:
+      - 8090:8090/tcp
+    networks:
+      - proxy
+networks:
+  proxy:
+    driver: bridge
+    external: true

@@ -1,0 +1,23 @@
+---
+services:
+  blockbusterr:
+    hostname: blockbusterr
+    container_name: blockbusterr
+    image: ghcr.io/mahcks/blockbusterr:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - BLOCKBUSTERR_DRY_RUN=false
+      - BLOCKBUSTERR_AUTH_TOKEN=${BLOCKBUSTERR_AUTH_TOKEN}
+    ports:
+      - 9090:9090/tcp
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/blockbusterr:/app/data:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

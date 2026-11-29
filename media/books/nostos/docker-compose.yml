@@ -1,0 +1,24 @@
+---
+services:
+  nostos:
+    hostname: nostos
+    container_name: nostos
+    image: ghcr.io/christian-gennari/nostos:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - TMPDIR=/tmp
+    ports:
+      - 5099:8080/tcp
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/nostos:/data:rw
+      - ${APPFOLDER}/nostos/external/media:/external/media:ro
+    user: 99:100
+networks:
+  proxy:
+    driver: bridge
+    external: true

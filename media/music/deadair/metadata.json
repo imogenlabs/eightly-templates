@@ -1,0 +1,29 @@
+{
+  "author": "maroonedsoftware",
+  "description": "An AI radio station: it picks the records, writes what the presenter says between them,\nspeaks it, and streams the result.\n\nEverything is in this one container: the station, its console, the audio chain and the\nstream server. Pick the tag that matches what your server already runs:\n\ndeadair/deadair:full brings everything: PostgreSQL, Redis and a voice. Nothing else needed.\ndeadair/deadair:latest includes a voice. Point it at your own PostgreSQL and Redis.\ndeadair/deadair:slim is the station alone, for pointing at a speech server on another machine.\nEach has an Apple Music twin (apple, full-apple, slim-apple) that adds a player for an Apple Music\nsubscription. It is most of a gigabyte bigger; add --shm-size=1g under Extra Parameters with it.\n\nEverything it keeps lives under one path, so backing it up is backing up one share.\n\nFirst run: open the console on the WebUI port and sign in. The database schema is applied\nautomatically. The stream is served by this same container at /live.mp3, so whatever you\nput in front of the WebUI port (a reverse proxy or a tunnel) carries the station too.\n\nOn Spotify there are TWO authorizations on the plugin page, and the station needs both.\nThe connection lets the plugin read your library; the playback authorization below it lets\nthe station fetch the audio. With only the first, your playlists list perfectly and nothing\never plays. The page Spotify sends your browser to will not load. That is expected, not a\nfailure, so copy that address out of the bar and paste it back into the console.",
+  "displayName": "deadair",
+  "iconUrl": "https://raw.githubusercontent.com/robert-dean/deadair/main/apps/web/public/logo-mark.png",
+  "name": "deadair",
+  "projectUrl": "https://github.com/robert-dean/deadair",
+  "publisher": "deadair",
+  "requiredEnv": [
+    "APP_BASE_URL",
+    "AUTHENTICATION_SESSION_JWT_PRIVATE_KEY",
+    "DATABASE_APP_PASSWORD",
+    "DATABASE_APP_USER",
+    "DATABASE_HOST",
+    "DATABASE_PASSWORD",
+    "DATABASE_USER",
+    "KMS_LOCAL_ROOT_KEY",
+    "REAL_IP_FROM",
+    "REDIS_HOST",
+    "REDIS_PASSWORD",
+    "REDIS_URL",
+    "REDIS_USERNAME",
+    "SPA_BASE_URL"
+  ],
+  "source": "unraid-ca",
+  "supportUrl": "https://github.com/robert-dean/deadair/issues",
+  "iconSource": "https://raw.githubusercontent.com/robert-dean/deadair/main/apps/web/public/logo-mark.png",
+  "iconSha256": "f9393d16b412faa27f56624ef477c6ba2c9705b0565cb71532e53a9bdf552cac"
+}

@@ -1,0 +1,24 @@
+---
+services:
+  pylrcget:
+    hostname: pylrcget
+    container_name: pylrcget
+    image: crywolf203/pylrcget-unraid:latest
+    restart: unless-stopped
+    environment:
+      - PGID=100
+      - PUID=99
+      - TZ=America/New_York
+      - GUIAUTOSTART=true
+    ports:
+      - 5801:3001/tcp
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/pylrcget:/config:rw
+      - ${POOL_ROOT:-/mnt}/media/music:/music:rw
+    shm_size: 1gb
+networks:
+  proxy:
+    driver: bridge
+    external: true

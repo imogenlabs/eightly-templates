@@ -1,0 +1,13 @@
+{
+  "author": "judd",
+  "description": "Lore is an open source version control system from Epic Games. This is the Lore Server: the central place your team pushes to and clones from.\n\nAuth is off by default. Anyone who can reach this server can read, write and delete every repository. Keep it on your LAN. Do not forward its ports.\n\nWith auth off, Lore records every caller as unknown. Set Trust unsigned identity to true to record the names people give in the lore CLI and the Lore Web UI. Branches, locks and repositories then show who made them. Lore does not check these names, so anyone can claim any name.\n\nConnect with the lore CLI and the lore:// scheme. Example: lore repository create lore://[your Eight.ly IP]:41337/my-project\n\nThe Repositories folder holds all file content, history and branches. Back it up to back up every repository. The Config folder holds optional settings files. It can stay empty.\n\nTo change one setting, add a variable named LORE__ followed by the setting path, such as LORE__SERVER__HTTP__PORT. For settings that need a file, such as a certificate or login, create local.toml in the Config folder and restart the container. Paths in local.toml start with /config. See the Lore Server config reference for every setting.\n\nThe server makes a new self-signed certificate each time it starts. lore:// accepts it. lores:// rejects it. To use lores://, put a certificate for your Eight.ly IP or host name in the Config folder. Your computers must trust it. Set it under both [server.quic.certificate] and [server.grpc.certificate] in local.toml. Then connect with lores:// only.\n\nDocker image by Epic Games.",
+  "displayName": "lore-server",
+  "iconUrl": "https://raw.githubusercontent.com/juddisjudd/unraid-templates/refs/heads/main/images/lore-server.png",
+  "name": "lore-server",
+  "projectUrl": "https://epicgames.github.io/lore/",
+  "publisher": "epicgames",
+  "source": "unraid-ca",
+  "supportUrl": "https://github.com/juddisjudd/unraid-templates/issues",
+  "iconSource": "https://raw.githubusercontent.com/juddisjudd/unraid-templates/refs/heads/main/images/lore-server.png",
+  "iconSha256": "736b2ceedff5d7daf3db8e3a0826025151cec3d5af596e3a75dcaacc4da48285"
+}

@@ -1,0 +1,21 @@
+---
+services:
+  trackarr:
+    hostname: trackarr
+    container_name: trackarr
+    image: confinedfish/trackarr:latest
+    restart: unless-stopped
+    environment:
+      - PGID=100
+      - PUID=99
+      - TZ=Etc/UTC
+    ports:
+      - 8585:8585/tcp
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/trackarr:/config:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

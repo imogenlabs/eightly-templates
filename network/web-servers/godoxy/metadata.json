@@ -10,6 +10,18 @@
   "iconSource": "https://raw.githubusercontent.com/nwithan8/unraid_templates/master/images/go-doxy-icon.png",
   "iconSha256": "5e8c3ec78e417380a5e286555513b7a19ffd04122428fde80c995a4c82aa1f75",
   "requiredEnv": [
-    "GODOXY_API_PASSWORD"
+    "GODOXY_API_PASSWORD",
+    "GODOXY_API_JWT_SECRET"
+  ],
+  "secretFormats": {
+    "GODOXY_API_JWT_SECRET": "base64-32"
+  },
+  "configFiles": [
+    {
+      "path": "/app/config/config.yml",
+      "seed": "seed/config.yml",
+      "reason": "GoDoxy exits at start with 'runtime activation failed' when its root config.yml cannot be read; this one points it at the Docker socket.",
+      "docs": "https://github.com/yusing/godoxy/blob/main/config.example.yml"
+    }
   ]
 }

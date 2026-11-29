@@ -1,0 +1,24 @@
+---
+services:
+  pullarr:
+    hostname: pullarr
+    container_name: pullarr
+    image: ghcr.io/fenrisskoll/pullarr:latest
+    restart: unless-stopped
+    environment:
+      - PGID=100
+      - PUID=99
+      - TZ=Etc/UTC
+    ports:
+      - 5656:5656/tcp
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/pullarr/db:/app/db:rw
+      - ${APPFOLDER}/pullarr/logs:/app/logs:rw
+      - ${APPFOLDER}/pullarr/temp_downloads:/app/temp_downloads:rw
+      - ${POOL_ROOT:-/mnt}/data:/data:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

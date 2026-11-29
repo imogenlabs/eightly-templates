@@ -1,0 +1,28 @@
+---
+services:
+  doorbell-map:
+    hostname: doorbell-map
+    container_name: doorbell-map
+    image: ghcr.io/helmerznl/doorbell-map:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - SITE_TITLE=Onze wijk
+      - SESSION_HOURS=12
+      - ORIGIN=${ORIGIN}
+      - SETUP_TOKEN=${SETUP_TOKEN}
+      - SESSION_SECRET=${SESSION_SECRET}
+      - MAX_BACKUPS=${MAX_BACKUPS}
+      - RP_ID=${RP_ID}
+    ports:
+      - 9888:9888/tcp
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/doorbell-map:/data:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

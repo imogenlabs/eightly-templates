@@ -1,12 +1,105 @@
-version: "3"
+---
 services:
   atria:
-    image: sbtl/atria-backend:latest
+    hostname: atria
     container_name: atria
+    image: sbtl/atria-backend:latest
+    restart: unless-stopped
+    depends_on:
+      atria-db:
+        condition: service_healthy
+      atria-redis:
+        condition: service_healthy
+    environment:
+      - TZ=${TZ:-UTC}
+      - FLASK_APP=api.wsgi:app
+      - FLASK_ENV=production
+      - SEED_DB=false
+      - FRONTEND_URL=http://${HOST_IP:-localhost}:5080
+      - DB_HOST=atria-db
+      - SQLALCHEMY_DATABASE_URI=postgresql://atria:${ATRIA_DB_PASSWORD}@atria-db:5432/atria
+      - SECRET_KEY=${ATRIA_SECRET_KEY}
+      - JWT_SECRET_KEY=${ATRIA_JWT_SECRET_KEY}
+      - ENCRYPTION_KEY=${ATRIA_ENCRYPTION_KEY}
+      - REDIS_URL=redis://:${ATRIA_REDIS_PASSWORD}@atria-redis:6379/0
+    ports:
+      - 5000:5000/tcp
+    networks:
+      - proxy
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://127.0.0.1:5000/api/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 2m
+
+  atria-db:
+    hostname: atria-db
+    container_name: atria-db
+    image: postgres:15-alpine
     restart: unless-stopped
     environment:
-      - PUID=${PUID:-1000}
-      - PGID=${PGID:-1000}
-      - TZ=${TZ}
+      - POSTGRES_USER=atria
+      - POSTGRES_PASSWORD=${ATRIA_DB_PASSWORD}
+      - POSTGRES_DB=atria
+    networks:
+      - proxy
     volumes:
-      - ${APPFOLDER}/atria:/config
+      - ${APPFOLDER}/atria/db:/var/lib/postgresql/data:rw
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U atria -d atria"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+
+  atria-frontend:
+    hostname: atria-frontend
+    container_name: atria-frontend
+    image: sbtl/atria-frontend:latest
+    restart: unless-stopped
+    depends_on:
+      atria:
+        condition: service_healthy
+    networks:
+      - proxy
+
+  # Upstream's web app calls /api and /socket.io on its own address; this small nginx sends those to the
+  # API and everything else to the web app, so one port serves the whole thing. Host port 80 belongs to
+  # the box, so it is published as 5080.
+  atria-gateway:
+    hostname: atria-gateway
+    container_name: atria-gateway
+    image: nginx:alpine
+    restart: unless-stopped
+    depends_on:
+      atria-frontend:
+        condition: service_started
+    ports:
+      - 5080:80/tcp
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/atria/gateway/default.conf:/etc/nginx/conf.d/default.conf:ro
+
+  atria-redis:
+    hostname: atria-redis
+    container_name: atria-redis
+    image: redis:7-alpine
+    restart: unless-stopped
+    command: ["redis-server", "--requirepass", "${ATRIA_REDIS_PASSWORD}"]
+    environment:
+      - REDIS_PASSWORD=${ATRIA_REDIS_PASSWORD}
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/atria/redis:/data:rw
+    healthcheck:
+      test: ["CMD-SHELL", "redis-cli -a $$REDIS_PASSWORD ping | grep -q PONG"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+networks:
+  proxy:
+    driver: bridge
+    external: true

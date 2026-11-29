@@ -1,0 +1,26 @@
+---
+services:
+  meshvault:
+    hostname: meshvault
+    container_name: meshvault
+    image: ghcr.io/007darkmatter5/meshvault:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=Etc/UTC
+      - MeshVault__Libraries__0__Name=Models
+      - MeshVault__Libraries__0__Path=/models
+      - MeshVault__Libraries__0__AllowOrganize=false
+      - MeshVault__RescanIntervalHours=12
+    ports:
+      - 8080:8080/tcp
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/meshvault:/data:rw
+      - ${POOL_ROOT:-/mnt}/models:/models:ro
+networks:
+  proxy:
+    driver: bridge
+    external: true

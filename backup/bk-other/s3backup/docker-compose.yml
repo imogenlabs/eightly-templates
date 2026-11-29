@@ -9,6 +9,13 @@ services:
       - PGID=${PGID:-1000}
       - PUID=${PUID:-1000}
       - TZ=${TZ:-UTC}
+      - ACCESS_KEY=${S3BACKUP_ACCESS_KEY}
+      - SECRET_KEY=${S3BACKUP_SECRET_KEY}
+      - S3PATH=${S3BACKUP_S3PATH}
+      - CRON_SCHEDULE=0 * * * *
+    volumes:
+      # Everything mounted under /data is synced to S3PATH; add more folders beside this one.
+      - ${APPFOLDER}/s3backup/data:/data:ro
     networks:
       - proxy
 networks:

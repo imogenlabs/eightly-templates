@@ -1,0 +1,23 @@
+---
+services:
+  webmc:
+    hostname: webmc
+    container_name: webmc
+    image: knex666/webmc:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - WEBMC_LEFT=${WEBMC_LEFT}
+      - WEBMC_RIGHT=${WEBMC_RIGHT}
+    ports:
+      - 4500:4500/tcp
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/webmc/mnt/Unraid:/mnt/Unraid:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

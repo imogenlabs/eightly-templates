@@ -1,0 +1,23 @@
+---
+services:
+  passgate:
+    hostname: passgate
+    container_name: passgate
+    image: ghcr.io/axon07/passgate:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+    ports:
+      - 8090:80/tcp
+      - 8453:443/tcp
+      - 8091:8081/tcp
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/passgate:/data:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

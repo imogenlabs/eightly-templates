@@ -1,0 +1,19 @@
+---
+services:
+  pptx-font-manager:
+    hostname: pptx-font-manager
+    container_name: pptx-font-manager
+    image: ghcr.io/stoatworks-labs/pptx-font-manager:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+    ports:
+      - 8538:80/tcp
+    networks:
+      - proxy
+networks:
+  proxy:
+    driver: bridge
+    external: true

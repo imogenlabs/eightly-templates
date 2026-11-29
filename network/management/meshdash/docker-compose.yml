@@ -1,0 +1,23 @@
+---
+services:
+  meshdash:
+    hostname: meshdash
+    container_name: meshdash
+    image: rusjpmd/meshdash-runner:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - WEBSERVER_PORT=8000
+      - MD_SETUP_KEY=${MD_SETUP_KEY}
+    ports:
+      - 8000:8000/tcp
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/meshdash:/app/data:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

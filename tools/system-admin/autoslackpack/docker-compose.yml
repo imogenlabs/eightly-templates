@@ -9,7 +9,10 @@ services:
       - PGID=${PGID:-1000}
       - PUID=${PUID:-1000}
       - TZ=${TZ:-UTC}
-      - AUTOBUILD=${AUTOBUILD:-yes}
+      # "no" keeps the build shell running; "yes" builds the two URLs below once and then exits.
+      - AUTOBUILD=${AUTOBUILD:-no}
+      - SLACKBUILD_DOWNLOAD=${SLACKBUILD_DOWNLOAD:-}
+      - SOURCE_DOWNLOAD=${SOURCE_DOWNLOAD:-}
     networks:
       - proxy
     volumes:

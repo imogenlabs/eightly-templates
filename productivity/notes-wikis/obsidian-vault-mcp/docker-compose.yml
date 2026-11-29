@@ -1,0 +1,29 @@
+---
+services:
+  obsidian-vault-mcp:
+    hostname: obsidian-vault-mcp
+    container_name: obsidian-vault-mcp
+    image: ghcr.io/jakergirard/obsidian-vault-mcp:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - READ_ONLY=false
+      - OBSIDIAN_EMAIL=${OBSIDIAN_EMAIL}
+      - OBSIDIAN_PASSWORD=${OBSIDIAN_PASSWORD}
+      - OBSIDIAN_TOTP_SECRET=${OBSIDIAN_TOTP_SECRET}
+      - OBSIDIAN_VAULT_PASSWORD=${OBSIDIAN_VAULT_PASSWORD}
+      - OBSIDIAN_VAULT=${OBSIDIAN_VAULT}
+      - MCP_TOKEN=${MCP_TOKEN}
+    ports:
+      - 3000:3000/tcp
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/obsidian-vault-mcp/vault:/vault:rw
+      - ${APPFOLDER}/obsidian-vault-mcp/data:/data:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

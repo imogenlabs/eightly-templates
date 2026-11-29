@@ -1,0 +1,20 @@
+---
+services:
+  tor-dockurr:
+    hostname: tor-dockurr
+    container_name: tor-dockurr
+    image: dockurr/tor:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+    ports:
+      - 9050:9050/tcp
+      - 8118:8118/tcp
+    networks:
+      - proxy
+networks:
+  proxy:
+    driver: bridge
+    external: true
