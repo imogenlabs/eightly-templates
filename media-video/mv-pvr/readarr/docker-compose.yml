@@ -1,0 +1,45 @@
+---
+services:
+  readarr:
+    hostname: "readarr"
+    container_name: "readarr"
+    environment:
+      - "PGID=${PGID:-1000}"
+      - "PUID=${PUID:-1000}"
+      - "TZ=${TZ}"
+      - "UMASK=${UMASK}"
+      - "DOCKER_MODS=ghcr.io/themepark-dev/theme.park:readarr"
+      - "TP_THEME=${READARRTHEME}"
+      - "TP_HOTIO=${TP_HOTIO}"
+    image: "lscr.io/linuxserver/readarr:develop"
+    restart: "${RESTARTAPP}"
+    networks:
+      - ${DOCKERNETWORK}
+    security_opt:
+      - "${SECURITYOPS}:${SECURITYOPSSET}"
+    volumes:
+      - "${APPFOLDER}/readarr:/config:rw"
+      - "unionfs_data:/data"
+      - "${APPFOLDER}/readarr/host/98-themepark:/etc/cont-init.d/99-themepark"
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "dockupdater.enable=true"
+      - "traefik.http.routers.readarr-rtr.entrypoints=https"
+      - "traefik.http.routers.readarr-rtr.rule=Host(`readarr.${DOMAIN}`)"
+      - "traefik.http.routers.readarr-rtr.tls=true"
+      - "traefik.http.routers.readarr-rtr.tls.certresolver=cloudflare"
+      - "traefik.http.routers.readarr-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.readarr-rtr.service=readarr-svc"
+      - "traefik.http.services.readarr-svc.loadbalancer.server.port=8787"
+networks:
+  proxy:
+    driver: bridge
+    external: true
+volumes:
+  unionfs_data:
+    driver: local
+    driver_opts:
+      type: none
+      o: bind
+      device: ${POOL_ROOT:-/mnt}/data

@@ -1,0 +1,36 @@
+version: "3"
+services:
+  hymnoscribe:
+    image: revisoren/hymnoscribe:latest
+    container_name: hymnoscribe
+    restart: unless-stopped
+    ports:
+      - 9615:3000
+    environment:
+      - PUID=${PUID:-1000}
+      - PGID=${PGID:-1000}
+      - TZ=${TZ}
+    volumes:
+      - ${APPFOLDER}/hymnoscribe:/config
+    networks:
+      - proxy
+    healthcheck:
+      test: ["CMD-SHELL", "wget --no-verbose --tries=1 --spider http://127.0.0.1:3000/ || exit 1"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 30s
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.hymnoscribe-rtr.entrypoints=https"
+      - "traefik.http.routers.hymnoscribe-rtr.rule=Host(`hymnoscribe.${DOMAIN}`)"
+      - "traefik.http.routers.hymnoscribe-rtr.tls=true"
+      - "traefik.http.routers.hymnoscribe-rtr.tls.certresolver=cloudflare"
+      - "traefik.http.routers.hymnoscribe-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.hymnoscribe-rtr.service=hymnoscribe-svc"
+      - "traefik.http.services.hymnoscribe-svc.loadbalancer.server.port=3000"
+networks:
+  proxy:
+    driver: bridge
+    external: true

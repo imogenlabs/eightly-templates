@@ -1,0 +1,14 @@
+---
+services:
+  glimmr:
+    hostname: glimmr
+    container_name: glimmr
+    image: digitalhigh/glimmr
+    restart: unless-stopped
+    environment:
+      - PGID=${PGID:-1000}
+      - PUID=${PUID:-1000}
+      - TZ=${TZ:-UTC}
+    network_mode: host
+    volumes:
+      - ${APPFOLDER}/glimmr/etc/glimmr:/etc/glimmr:rw

@@ -1,0 +1,35 @@
+---
+services:
+  ankidock:
+    hostname: ankidock
+    container_name: ankidock
+    image: lawryder/ankidock:latest_stable
+    restart: unless-stopped
+    environment:
+      - PGID=${PGID:-1000}
+      - PUID=${PUID:-1000}
+      - TZ=${TZ:-UTC}
+    ports:
+      - 27701:27701/tcp
+    networks:
+      - proxy
+    healthcheck:
+      test: ["CMD-SHELL", "for f in /proc/net/tcp /proc/net/tcp6; do [ -r $$f ] || continue; while read -r n a b s r; do case \"$$a/$$s\" in *:6C35/0A) exit 0;; esac; done < $$f; done; exit 1 # port 27701 listening"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 30s
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.ankidock-rtr.entrypoints=https"
+      - "traefik.http.routers.ankidock-rtr.rule=Host(`ankidock.${DOMAIN}`)"
+      - "traefik.http.routers.ankidock-rtr.tls=true"
+      - "traefik.http.routers.ankidock-rtr.tls.certresolver=cloudflare"
+      - "traefik.http.routers.ankidock-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.ankidock-rtr.service=ankidock-svc"
+      - "traefik.http.services.ankidock-svc.loadbalancer.server.port=27701"
+networks:
+  proxy:
+    driver: bridge
+    external: true

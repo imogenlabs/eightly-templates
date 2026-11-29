@@ -1,0 +1,12 @@
+version: "3"
+services:
+  ghostfile:
+    image: thehelpfulidiot/ghostfile:latest
+    container_name: ghostfile
+    restart: unless-stopped
+    environment:
+      - PUID=${PUID:-1000}
+      - PGID=${PGID:-1000}
+      - TZ=${TZ}
+    volumes:
+      - ${APPFOLDER}/ghostfile:/config

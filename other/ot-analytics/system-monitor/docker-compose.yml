@@ -1,0 +1,41 @@
+---
+services:
+  system-monitor:
+    hostname: system-monitor
+    container_name: system-monitor
+    image: shaneee/system-monitor
+    restart: unless-stopped
+    environment:
+      - PGID=${PGID:-1000}
+      - PUID=${PUID:-1000}
+      - TZ=${TZ:-UTC}
+    ports:
+      - 3000:3000/tcp
+    networks:
+      - proxy
+    volumes:
+      - /proc:/host/proc:ro
+      - /sys:/host/sys:ro
+      - /mnt:/host/mnt:ro
+      - /var:/host/var:ro
+    privileged: true
+    healthcheck:
+      test: ["CMD-SHELL", "wget --no-verbose --tries=1 --spider http://127.0.0.1:3000/ || exit 1"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 30s
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.system-monitor-rtr.entrypoints=https"
+      - "traefik.http.routers.system-monitor-rtr.rule=Host(`system-monitor.${DOMAIN}`)"
+      - "traefik.http.routers.system-monitor-rtr.tls=true"
+      - "traefik.http.routers.system-monitor-rtr.tls.certresolver=cloudflare"
+      - "traefik.http.routers.system-monitor-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.system-monitor-rtr.service=system-monitor-svc"
+      - "traefik.http.services.system-monitor-svc.loadbalancer.server.port=3000"
+networks:
+  proxy:
+    driver: bridge
+    external: true
