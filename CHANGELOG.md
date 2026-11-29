@@ -15,6 +15,11 @@ A pull request that changes an app folder adds its entry here, under the next re
 - **Hidden from the store:** CapRover, httpYac, Immich CLI, JBOPS, stress and Zimit. Each one is a command-line tool or
   a one-time setup job that runs once and exits, not an app you open. Like the 39 such entries hidden earlier,
   their folders stay and anything already installed is untouched.
+- **Hidden from the store, can't run:** Librum (upstream's database setup is broken), Litlyx and WagmiOS (ARM-only
+  images), PlixMetrics (private image), Localess (no reachable port), OnlyOffice Mail Server (exits at start) and
+  rebuild-dndc (Unraid-only tool).
+- **Hidden from the store, wrong image under the name:** GPT4All (the template ran a different AI server), Invoice
+  Builder (the template was just Docker) and Revel (the template was Mailpit).
 
 ## catalog-2026.11.28.2
 
