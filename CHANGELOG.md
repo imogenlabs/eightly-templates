@@ -6,6 +6,14 @@ published, and its GitHub release lists every app folder added, changed, hidden 
 
 A pull request that changes an app folder adds its entry here, under the next release's name.
 
+## catalog-2026.11.29
+
+- **Removed (19):** apps whose upstream is gone, either the image deleted or the project dead (Michael, 29 Nov:
+  "The upstream doesn't exist anymore. Then it's gone. It's not an app."): ankidock, avahi, awtrix2,
+  bitcoincoregui, discord-gameservermonitor-classic, enpass, feedcrawler, ghostfile, glimmr, grive2, hymnoscribe,
+  jellyplist, myjd-api, poeticmetric, pomerium-proxy, readarr, system-monitor, terraform-http-backend, tgraph-bot.
+  Readarr's maintained fork, Readarr Redux (readarr-redux), stays in the store.
+
 ## catalog-2026.11.28.2
 
 395 apps added from Community Apps, 90 more apps fixed, MongoDB on the 7 line, and listing
