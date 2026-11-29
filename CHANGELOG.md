@@ -6,6 +6,13 @@ published, and its GitHub release lists every app folder added, changed, hidden 
 
 A pull request that changes an app folder adds its entry here, under the next release's name.
 
+## catalog-2026.11.29
+
+- **Hidden from the store:** Readarr, Enpass and Jellyplist, whose upstream is gone (Michael, 29 Nov: "The
+  upstream doesn't exist anymore. Then it's gone. It's not an app."). They're marked `deprecated`, so new owners
+  never see them, and anyone who already runs one, including someone coming from Unraid, keeps a matching entry.
+  Readarr's maintained fork, Readarr Redux (readarr-redux), and Bookshelf stay in the store.
+
 ## catalog-2026.11.28.2
 
 395 apps added from Community Apps, 90 more apps fixed, MongoDB on the 7 line, and listing
