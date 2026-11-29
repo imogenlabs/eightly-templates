@@ -1,0 +1,38 @@
+---
+services:
+  yt-dlp-web-player-matszwe02:
+    hostname: yt-dlp-web-player-matszwe02
+    container_name: yt-dlp-web-player-matszwe02
+    image: ghcr.io/matszwe02/ytdlp_web_player:stable
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - APP_TITLE=YT-DLP Player
+      - THEME_COLOR=#ff7300
+      - GENERATE_SPRITE_BELOW=1800
+      - AMOLED_BG=false
+      - MAX_VIDEO_AGE=3600
+      - MAX_VIDEO_DURATION=36000
+      - DEFAULT_QUALITY=720
+      - MAX_QUALITY=2160
+      - AUTOPLAY=false
+      - MIN_LIVE_BUFFER=1
+      - ALWAYS_TRANSCODE=false
+      - DISABLE_TRANSCODING=false
+      - MAX_PROCESSES=5
+      - COOKIES_ONLY_ON_FAILURE=true
+      - AUTO_BG_PLAYBACK=true
+      - AUDIO_VISUALIZER=false
+      - PROXIES=local
+      - PUBLISH_WITH_CLOUDFLARE=false
+      - AUTOSKIP_SB_SEGMENTS=${AUTOSKIP_SB_SEGMENTS}
+    ports:
+      - 5000:5000/tcp
+    networks:
+      - proxy
+networks:
+  proxy:
+    driver: bridge
+    external: true

@@ -1,0 +1,23 @@
+---
+services:
+  scryer:
+    hostname: scryer
+    container_name: scryer
+    image: ghcr.io/scryer-media/scryer:latest
+    restart: unless-stopped
+    environment:
+      - PGID=100
+      - PUID=99
+      - TZ=Etc/UTC
+      - SCRYER_AUTH_ENABLED=false
+    ports:
+      - 8080:8080/tcp
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/scryer:/config:rw
+      - ${POOL_ROOT:-/mnt}/data:/data:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

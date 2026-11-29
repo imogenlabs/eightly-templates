@@ -1,0 +1,22 @@
+---
+services:
+  github-actions-runner-exporter:
+    hostname: github-actions-runner-exporter
+    container_name: github-actions-runner-exporter
+    image: ghcr.io/drumandbytes/github-actions-runner-exporter:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - GITHUB_ORG=${GITHUB_ORG}
+      - GITHUB_TOKEN=${GITHUB_TOKEN}
+      - ADOPTION_REPOS=${ADOPTION_REPOS}
+    ports:
+      - 9222:9222/tcp
+    networks:
+      - proxy
+networks:
+  proxy:
+    driver: bridge
+    external: true

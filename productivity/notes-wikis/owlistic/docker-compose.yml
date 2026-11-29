@@ -1,27 +1,29 @@
-version: "3"
+---
 services:
   owlistic:
-    image: ghcr.io/owlistic-notes/owlistic:0.1.0
+    hostname: owlistic
     container_name: owlistic
+    image: ghcr.io/owlistic-notes/owlistic:latest
     restart: unless-stopped
+    depends_on:
+      owlistic-db:
+        condition: service_healthy
+      owlistic-nats:
+        condition: service_started
     ports:
-      - 8080:8080
-      - 80:80
-      - 5432:5432
+      - 8742:8080/tcp
     environment:
-      - PUID=${PUID:-1000}
-      - PGID=${PGID:-1000}
-      - TZ=${TZ}
-    volumes:
-      - ${APPFOLDER}/owlistic:/config
+      - TZ=${TZ:-UTC}
+      - APP_ORIGINS=*
+      - BROKER_ADDRESS=owlistic-nats:4222
+      - DB_HOST=owlistic-db
+      - DB_PORT=5432
+      - DB_USER=owlistic
+      - DB_PASSWORD=${OWLISTIC_DB_PASSWORD}
+      - DB_NAME=owlistic
+      - JWT_SECRET=${OWLISTIC_JWT_SECRET}
     networks:
       - proxy
-    healthcheck:
-      test: ["CMD-SHELL", "wget --no-verbose --tries=1 --spider http://127.0.0.1:8080/ || exit 1"]
-      interval: 30s
-      timeout: 10s
-      retries: 3
-      start_period: 30s
     labels:
       - "traefik.enable=true"
       - "traefik.docker.network=proxy"
@@ -32,6 +34,46 @@ services:
       - "traefik.http.routers.owlistic-rtr.middlewares=chain-authelia@file"
       - "traefik.http.routers.owlistic-rtr.service=owlistic-svc"
       - "traefik.http.services.owlistic-svc.loadbalancer.server.port=8080"
+  owlistic-app:
+    hostname: owlistic-app
+    container_name: owlistic-app
+    image: ghcr.io/owlistic-notes/owlistic-app:latest
+    restart: unless-stopped
+    depends_on:
+      - owlistic
+    ports:
+      - 8743:80/tcp
+    networks:
+      - proxy
+  owlistic-db:
+    hostname: owlistic-db
+    container_name: owlistic-db
+    image: postgres:15
+    restart: unless-stopped
+    environment:
+      - POSTGRES_USER=owlistic
+      - POSTGRES_PASSWORD=${OWLISTIC_DB_PASSWORD}
+      - POSTGRES_DB=owlistic
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/owlistic/db:/var/lib/postgresql/data:rw
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U owlistic -d owlistic"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 30s
+  owlistic-nats:
+    hostname: owlistic-nats
+    container_name: owlistic-nats
+    image: nats:latest
+    restart: unless-stopped
+    command: ["--http_port", "8222", "-js", "-sd", "/var/lib/nats/data"]
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/owlistic/nats:/var/lib/nats/data:rw
 networks:
   proxy:
     driver: bridge

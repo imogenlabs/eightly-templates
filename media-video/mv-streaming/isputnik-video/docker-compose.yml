@@ -1,0 +1,26 @@
+---
+services:
+  isputnik-video:
+    hostname: isputnik-video
+    container_name: isputnik-video
+    image: ghcr.io/isputnikdotnet/isputnik.video:latest
+    restart: unless-stopped
+    environment:
+      - PGID=100
+      - PUID=99
+      - TZ=UTC
+      - LOG_LEVEL=info
+      - GATEWAY_SECRET=${GATEWAY_SECRET}
+    ports:
+      - 4300:4300/tcp
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/isputnik-video:/config:rw
+      - ${POOL_ROOT:-/mnt}/data/video:/media:ro
+      - ${APPFOLDER}/isputnik-video/transcode:/transcode:rw
+    stop_grace_period: 30s
+networks:
+  proxy:
+    driver: bridge
+    external: true

@@ -1,0 +1,14 @@
+data_dir: /var/lib/vector
+
+# Minimal working pipeline: Vector's own internal logs, printed to the container log.
+# Replace the source and sink with your own: https://vector.dev/docs/reference/configuration/
+sources:
+  vector_logs:
+    type: internal_logs
+
+sinks:
+  console:
+    type: console
+    inputs: [vector_logs]
+    encoding:
+      codec: json

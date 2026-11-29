@@ -1,0 +1,27 @@
+---
+services:
+  lore-webgui:
+    hostname: lore-webgui
+    container_name: lore-webgui
+    image: ghcr.io/juddisjudd/lore-webgui:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - AUTH=accounts
+      - MAX_DIFF_BYTES=2097152
+      - HISTORY_CONCURRENCY=16
+      - LORE_HOST=${LORE_HOST}
+      - LORE_TOKEN=${LORE_TOKEN}
+    ports:
+      - 7337:7337/tcp
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/lore-webgui:/data:rw
+    user: 99:100
+networks:
+  proxy:
+    driver: bridge
+    external: true

@@ -1,0 +1,17 @@
+{
+  "author": "allornothing",
+  "description": "Self-hosted Minecraft mod/addon search hub. Aggregates search results from Modrinth, CurseForge,\nPlanetMinecraft, 9Minecraft, BetterBedrock, Hangar (PaperMC's official plugin repo), SpigotMC,\nTLMods (TLauncher's mod/modpack/resourcepack/map/shaderpack mirror), MinecraftSkins.net,\nPolymart (Spigot/Paper plugin marketplace), GitHub (repos tagged \"minecraft\", for mods and\nplugins with no listing anywhere else), MCreator.net, and McpeDude (Bedrock mods/addons/texture\npacks/maps) into one searchable list, styled after\na familiar category-browser layout (category pills, an expandable \"newest posts\" notice board,\na results table sortable and filterable by every column - name, source, edition, version,\ndownloads, posted date, and last-updated date).\n\nEvery result and every mod detail page shows the required game edition (Java or Bedrock), the\ngame version(s) it supports, and when available the date it was first posted and last updated -\nread directly from each source's own API fields where one publishes them, and best-effort parsed\nfrom listing text on the scraped sites (which don't carry post/update dates at all - shown as a\ndash rather than a guess).\n\nBrowse by category (Mods, Modpacks, Resource/Texture Packs, Data Packs, Shaders, Maps/Worlds,\nBedrock Add-Ons, Server Plugins, Skins) without typing a search term, via category tiles or the sidebar.\n\nEach mod's detail page also surfaces community discussion pulled from Reddit (since none of these\nplatforms expose a public reviews API) with heuristic fake-review flags - duplicate text, generic\npraise, suspicious posting bursts - and YouTube videos about the mod with download links\nautomatically extracted from each video's description.\n\nCurseForge and YouTube API keys (both free, both optional but recommended) are entered and changed\nfrom the built-in admin portal after first boot at /admin.html - no file editing required, and no\nkey ever needs to be baked into the container.\n\nSearch results and the notice board are cached (configurable TTL) so repeat searches are instant\nand the scraped sites aren't hit on every page load.\n\nOptionally mount your Minecraft server's mods folder at /mods (off by default, one toggle in admin\nconfig) to unlock two more things: an \"Install to my server\" button on Modrinth/CurseForge/Hangar/\nSpigotMC/GitHub results that downloads straight into that folder, and a \"My Mods\" update checker.\nModrinth/CurseForge are identified by exact content hash (SHA1/murmur2, the same method their own\nofficial apps use, never filename guessing); Hangar/SpigotMC/GitHub have no public hash-lookup API,\nso anything installed through this app's own button is instead tracked by recording what was\ninstalled and re-checking that source directly.",
+  "displayName": "MC-Mod-Hub",
+  "iconUrl": "https://raw.githubusercontent.com/aon082910/AoN-Unraid-Apps/main/MC-Mod-Hub/icon.png",
+  "name": "mc-mod-hub",
+  "projectUrl": "https://github.com/aon082910/mc-mod-hub",
+  "publisher": "allornothing",
+  "requiredEnv": [
+    "ADMIN_PASSWORD",
+    "SESSION_SECRET"
+  ],
+  "source": "unraid-ca",
+  "supportUrl": "https://github.com/aon082910/mc-mod-hub/issues",
+  "iconSource": "https://raw.githubusercontent.com/aon082910/AoN-Unraid-Apps/main/MC-Mod-Hub/icon.png",
+  "iconSha256": "5d83b2dcf57e32ad29612b9b904efec6df0188063d2c8d30c0073a3f62d68e6b"
+}

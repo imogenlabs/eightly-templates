@@ -10,11 +10,12 @@ services:
       - PUID=${PUID:-1000}
       - TZ=${TZ:-UTC}
       - UNLOCK_VAULT=true
-      - /root/lazywarden/config=${APPFOLDER}/lazywarden/config
-      - /app/.env=${APPFOLDER}/lazywarden/.env
-      - /root/lazywarden/backup-drive=${APPFOLDER}/lazywarden/backup
     networks:
       - proxy
+    volumes:
+      # Fill in your own Bitwarden API details in this file, then restart.
+      - ${APPFOLDER}/lazywarden/.env:/app/.env:rw
+      - ${APPFOLDER}/lazywarden/backup:/root/lazywarden/backup-drive:rw
 networks:
   proxy:
     driver: bridge

@@ -1,0 +1,23 @@
+---
+services:
+  allseerr:
+    hostname: allseerr
+    container_name: allseerr
+    image: ghcr.io/dancue44/allseerr:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=America/New_York
+      - LOG_LEVEL=info
+    ports:
+      - 5055:5055/tcp
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/allseerr:/app/config:rw
+    init: true
+networks:
+  proxy:
+    driver: bridge
+    external: true

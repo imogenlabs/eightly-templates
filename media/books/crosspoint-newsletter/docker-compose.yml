@@ -1,0 +1,30 @@
+---
+services:
+  crosspoint-newsletter:
+    hostname: crosspoint-newsletter
+    container_name: crosspoint-newsletter
+    image: ghcr.io/tisanina/crosspoint-newsletter:latest
+    restart: unless-stopped
+    environment:
+      - PGID=100
+      - PUID=99
+      - TZ=Europe/Rome
+      - CN_IMAP_HOST=imap.gmail.com
+      - CN_IMAP_PORT=993
+      - CN_IMAP_FOLDER=INBOX
+      - CN_ENABLE_AUTO_POLL=true
+      - CN_POLL_INTERVAL_MINUTES=15
+      - CN_KEEP_RAW=true
+      - CN_IMAP_USER=${CN_IMAP_USER}
+      - CN_IMAP_PASSWORD=${CN_IMAP_PASSWORD}
+    ports:
+      - 8400:8400/tcp
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/crosspoint-newsletter:/app/conf:rw
+      - ${POOL_ROOT:-/mnt}/data/crosspoint-newsletter:/app/data:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

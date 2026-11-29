@@ -1,0 +1,24 @@
+---
+services:
+  samba:
+    hostname: samba
+    container_name: samba
+    image: dockurr/samba:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - NAME=Shared
+      - USER=samba
+      - PASS=${PASS}
+    ports:
+      - 445:445/tcp
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/samba/data:/shared:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

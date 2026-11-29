@@ -1,0 +1,24 @@
+---
+services:
+  copyparty-9001:
+    hostname: copyparty-9001
+    container_name: copyparty-9001
+    image: ghcr.io/9001/copyparty-ac:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+    ports:
+      - 3923:3923/tcp
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/copyparty-9001/cfg:/cfg:rw
+      - ${APPFOLDER}/copyparty-9001/tmp/copyparty:/tmp/copyparty:rw
+      - ${APPFOLDER}/copyparty-9001/w:/w:rw
+    user: 99:100
+networks:
+  proxy:
+    driver: bridge
+    external: true

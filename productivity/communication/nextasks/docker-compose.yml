@@ -1,0 +1,28 @@
+---
+services:
+  nextasks:
+    hostname: nextasks
+    container_name: nextasks
+    image: ghcr.io/derkezorm/nextasks:latest
+    restart: unless-stopped
+    environment:
+      - PGID=100
+      - PUID=99
+      - TZ=UTC
+      - NEXTASKS_PUSH_RELAY=https://push.nexapps.dev
+      - NEXTASKS_COOKIE_SECURE=auto
+      - NEXTASKS_SETUP_TOKEN=${NEXTASKS_SETUP_TOKEN}
+      - NEXTASKS_PUBLIC_URL=${NEXTASKS_PUBLIC_URL}
+      - NEXTASKS_TRUSTED_PROXIES=${NEXTASKS_TRUSTED_PROXIES}
+      - NEXTASKS_PORT=${NEXTASKS_PORT}
+      - NEXTASKS_SECRET_KEY=${NEXTASKS_SECRET_KEY}
+    ports:
+      - 8510:8000/tcp
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/nextasks:/data:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

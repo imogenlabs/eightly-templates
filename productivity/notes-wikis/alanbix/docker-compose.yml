@@ -1,0 +1,21 @@
+---
+services:
+  alanbix:
+    hostname: alanbix
+    container_name: alanbix
+    image: aschefr/alanbix:latest
+    restart: unless-stopped
+    environment:
+      - PGID=100
+      - PUID=99
+      - TZ=UTC
+    ports:
+      - 41481:41481/tcp
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/alanbix:/app/data:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

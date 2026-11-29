@@ -1,0 +1,22 @@
+---
+services:
+  deduplarr:
+    hostname: deduplarr
+    container_name: deduplarr
+    image: ghcr.io/network-28/deduplarr:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=America/New_York
+      - SESSION_SECRET=${SESSION_SECRET}
+    ports:
+      - 7889:7889/tcp
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/deduplarr:/config:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

@@ -1,0 +1,23 @@
+---
+services:
+  pisynchub-dev:
+    hostname: pisynchub-dev
+    container_name: pisynchub-dev
+    image: ghcr.io/meminiau/pisynchub-dev:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - PORT=8085
+      - CONFIG_DIR=/config
+    ports:
+      - 8085:8085/tcp
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/pisynchub-dev:/config:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

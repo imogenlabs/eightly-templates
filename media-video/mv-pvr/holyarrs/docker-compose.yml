@@ -1,0 +1,27 @@
+---
+services:
+  holyarrs:
+    hostname: holyarrs
+    container_name: holyarrs
+    image: holyarrs/holyarrs:latest
+    restart: unless-stopped
+    environment:
+      - PGID=100
+      - PUID=99
+      - TZ=America/New_York
+      - UMASK=022
+      - HOLYARRS_ALLOWED_HOSTS=${HOLYARRS_ALLOWED_HOSTS}
+    ports:
+      - 6262:6262/tcp
+    networks:
+      - proxy
+    volumes:
+      - /mnt/cache/appdata/holyarrs:/config:rw
+      - ${APPFOLDER}/holyarrs/movies:/movies:rw
+      - ${APPFOLDER}/holyarrs/tv:/tv:rw
+      - ${APPFOLDER}/holyarrs/music:/music:rw
+      - ${APPFOLDER}/holyarrs/downloads:/downloads:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

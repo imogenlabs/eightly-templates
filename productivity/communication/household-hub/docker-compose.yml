@@ -1,0 +1,23 @@
+---
+services:
+  household-hub:
+    hostname: household-hub
+    container_name: household-hub
+    image: allornothing/household-hub:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=America/New_York
+    ports:
+      - 8095:8080/tcp
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/household-hub:/data:rw
+      - ${APPFOLDER}/household-hub/statements:/statements:rw
+      - ${POOL_ROOT:-/mnt}/Backup_Drive/household-hub:/backup-copy:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

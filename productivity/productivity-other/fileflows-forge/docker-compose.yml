@@ -1,0 +1,22 @@
+---
+services:
+  fileflows-forge:
+    hostname: fileflows-forge
+    container_name: fileflows-forge
+    image: revenz/fileflows-forge:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - ENABLE_CUDA=0
+    ports:
+      - 19201:19201/tcp
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/fileflows-forge/app/data:/app/data:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

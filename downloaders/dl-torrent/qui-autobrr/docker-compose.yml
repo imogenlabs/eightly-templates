@@ -1,0 +1,22 @@
+---
+services:
+  qui-autobrr:
+    hostname: qui-autobrr
+    container_name: qui-autobrr
+    image: ghcr.io/autobrr/qui:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+    ports:
+      - 7476:7476/tcp
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/qui-autobrr/config:/config:rw
+    user: 99:100
+networks:
+  proxy:
+    driver: bridge
+    external: true

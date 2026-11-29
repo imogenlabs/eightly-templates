@@ -1,0 +1,23 @@
+---
+services:
+  aura-mediux:
+    hostname: aura-mediux
+    container_name: aura-mediux
+    image: mediux/aura:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+    ports:
+      - 3000:3000/tcp
+      - 8888:8888/tcp
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/aura-mediux/data/media:/data/media:rw
+      - ${APPFOLDER}/aura/config:/config:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

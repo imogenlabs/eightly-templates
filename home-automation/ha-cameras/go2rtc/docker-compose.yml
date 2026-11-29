@@ -9,7 +9,13 @@ services:
       - PGID=${PGID:-1000}
       - PUID=${PUID:-1000}
       - TZ=${TZ:-UTC}
+    # upstream: host network is "important for WebRTC, HomeKit, UDP cameras"
+    # (https://github.com/AlexxIT/go2rtc/blob/master/docker/README.md).
+    # Web UI/API 1984, RTSP 8554, WebRTC 8555 (tcp and udp) listen on the host itself.
     network_mode: host
+    ports:
+      - 1984:1984
+      - 8554:8554
+      - 8555:8555
     volumes:
-      - ${APPFOLDER}/go2rtc/config:/config:ro
-      - /etc/localtime:/etc/localtime:rw
+      - ${APPFOLDER}/go2rtc/config:/config:rw

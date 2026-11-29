@@ -1,0 +1,22 @@
+---
+services:
+  artcraft-all-apps:
+    hostname: artcraft-all-apps
+    container_name: artcraft-all-apps
+    image: ghcr.io/0o0-thedude-0o0/docker-craft-apps:latest
+    restart: unless-stopped
+    environment:
+      - PGID=100
+      - PUID=99
+      - TZ=Etc/UTC
+    ports:
+      - 3001:3001/tcp
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/artcraft-all-apps:/config:rw
+    shm_size: 1g
+networks:
+  proxy:
+    driver: bridge
+    external: true

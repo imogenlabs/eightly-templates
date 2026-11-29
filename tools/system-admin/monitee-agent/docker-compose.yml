@@ -3,17 +3,36 @@ services:
   monitee-agent:
     hostname: monitee-agent
     container_name: monitee-agent
-    image: krillsson/sys-api
+    image: krillsson/sys-api:latest
     restart: unless-stopped
     environment:
       - PGID=${PGID:-1000}
       - PUID=${PUID:-1000}
       - TZ=${TZ:-UTC}
-    network_mode: host
+    # Host port 8080 belongs to the box, so the agent's web and GraphQL port is published on 8485
+    # (container side unchanged). The Monitee app connects to <box address>:8485, or 8445 for https.
+    ports:
+      - 8485:8080
+      - 8445:8443
+    networks:
+      - proxy
     volumes:
       - ${APPFOLDER}/monitee-agent/config:/config:rw
       - ${APPFOLDER}/monitee-agent/data:/data:rw
       - /dev:/dev:ro
       - /run/udev:/run/udev:ro
+      # The agent lists and manages the box's containers (upstream docker-compose.yml mounts the
+      # socket read-write for that), so it needs the Docker socket.
       - /var/run/docker.sock:/var/run/docker.sock:rw
       - /etc/os-release:/etc/os-release:ro
+    healthcheck:
+      # Any HTTP answer (even a login prompt) means the agent is up
+      test: ["CMD-SHELL", "curl -s -o /dev/null http://127.0.0.1:8080/ || exit 1"]
+      interval: 30s
+      timeout: 10s
+      retries: 5
+      start_period: 60s
+networks:
+  proxy:
+    driver: bridge
+    external: true

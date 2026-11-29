@@ -1,0 +1,22 @@
+---
+services:
+  lan-games:
+    hostname: lan-games
+    container_name: lan-games
+    image: ghcr.io/codyburker/lan-games:latest
+    restart: unless-stopped
+    environment:
+      - PGID=100
+      - PUID=99
+      - TZ=America/Indiana/Indianapolis
+      - JWT_SECRET=${JWT_SECRET}
+    ports:
+      - 8014:3000/tcp
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/lan-games:/app/server/data:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

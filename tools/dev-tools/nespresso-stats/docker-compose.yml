@@ -1,0 +1,24 @@
+---
+services:
+  nespresso-stats:
+    hostname: nespresso-stats
+    container_name: nespresso-stats
+    image: ghcr.io/avpnusr/nespresso-stats:latest
+    restart: unless-stopped
+    environment:
+      - PGID=100
+      - PUID=99
+      - TZ=UTC
+      - VISION_BASE_URL=http://127.0.0.1:11434/v1
+      - VISION_MODEL=qwen3.5:4b
+      - VISION_API_KEY=ollama
+    ports:
+      - 8787:8787/tcp
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/nespresso-stats:/data:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

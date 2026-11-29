@@ -1,0 +1,30 @@
+---
+services:
+  homestead:
+    hostname: homestead
+    container_name: homestead
+    image: ghcr.io/tbritton0826/homestead:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=America/New_York
+      - HOMESTEAD_RECIPES_DIR=/media/recipes
+      - HOMESTEAD_PUBLIC_ORIGIN=${HOMESTEAD_PUBLIC_ORIGIN}
+    ports:
+      - 7312:7312/tcp
+    networks:
+      - proxy
+    volumes:
+      - ${POOL_ROOT:-/mnt}/Recipes:/media/recipes:rw
+      - ${APPFOLDER}/homestead:/app/data:rw
+      - ${POOL_ROOT:-/mnt}/Movies:/media/movies:rw
+      - ${POOL_ROOT:-/mnt}/TV:/media/tv:rw
+      - ${POOL_ROOT:-/mnt}/Music:/media/music:rw
+      - ${POOL_ROOT:-/mnt}/Books:/media/books:rw
+      - ${POOL_ROOT:-/mnt}/Photos:/media/photos:rw
+      - ${POOL_ROOT:-/mnt}/YouTube:/media/youtube:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

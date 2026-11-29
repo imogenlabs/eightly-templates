@@ -1,0 +1,19 @@
+---
+services:
+  healthchecker-go:
+    hostname: healthchecker-go
+    container_name: healthchecker-go
+    image: keatontaylor/healthchecker-go:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+    ports:
+      - 2112:2112/tcp
+    networks:
+      - proxy
+networks:
+  proxy:
+    driver: bridge
+    external: true

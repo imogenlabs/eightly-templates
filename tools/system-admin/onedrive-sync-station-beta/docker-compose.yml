@@ -1,0 +1,25 @@
+---
+services:
+  onedrive-sync-station-beta:
+    hostname: onedrive-sync-station-beta
+    container_name: onedrive-sync-station-beta
+    image: ghcr.io/benjaminmue/onedrive-sync-station:beta
+    restart: unless-stopped
+    environment:
+      - PGID=100
+      - PUID=99
+      - TZ=Europe/Zurich
+      - UMASK=0002
+      - FIX_PERMISSIONS=true
+      - ADMIN_PASSWORD=${ADMIN_PASSWORD}
+    ports:
+      - 8495:8080/tcp
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/onedrive-sync-station-beta:/config:rw
+      - ${POOL_ROOT:-/mnt}/OneDrive-beta:/data:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

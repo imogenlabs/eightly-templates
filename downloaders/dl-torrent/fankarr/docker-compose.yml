@@ -1,0 +1,26 @@
+---
+services:
+  fankarr:
+    hostname: fankarr
+    container_name: fankarr
+    image: masutayunikon/fankarr:latest
+    restart: unless-stopped
+    environment:
+      - PGID=100
+      - PUID=99
+      - TZ=Europe/Paris
+      - PORT=9898
+      - AUTH_TOKEN_EXPIRY=30d
+      - JWT_SECRET=${JWT_SECRET}
+      - GITHUB_BASE=${GITHUB_BASE}
+    ports:
+      - 9898:9898/tcp
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/fankarr:/config:rw
+      - ${POOL_ROOT:-/mnt}/media:/media:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

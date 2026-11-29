@@ -1,12 +1,19 @@
-version: "3"
 services:
   teleport:
-    image: public.ecr.aws/gravitational/teleport-distroless:18.10.1
+    hostname: teleport
     container_name: teleport
+    image: public.ecr.aws/gravitational/teleport-distroless:18
     restart: unless-stopped
     environment:
-      - PUID=${PUID:-1000}
-      - PGID=${PGID:-1000}
-      - TZ=${TZ}
+      - TZ=${TZ:-UTC}
+    ports:
+      - 3080:3080/tcp
+    networks:
+      - proxy
     volumes:
-      - ${APPFOLDER}/teleport:/config
+      - ${APPFOLDER}/teleport/etc/teleport.yaml:/etc/teleport/teleport.yaml:rw
+      - ${APPFOLDER}/teleport/data:/var/lib/teleport:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

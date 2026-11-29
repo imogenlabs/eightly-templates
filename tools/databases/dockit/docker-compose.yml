@@ -1,0 +1,27 @@
+---
+services:
+  dockit:
+    hostname: dockit
+    container_name: dockit
+    image: ghcr.io/rapha57/dockit:latest
+    restart: unless-stopped
+    environment:
+      - PGID=100
+      - PUID=99
+      - TZ=UTC
+      - PORTAL_EDIT_USER=admin
+      - PORTAL_EDIT_PASSWORD=${PORTAL_EDIT_PASSWORD}
+      - PORTAL_PUBLIC_ORIGIN=${PORTAL_PUBLIC_ORIGIN}
+      - PORTAL_TRUST_PROXY=${PORTAL_TRUST_PROXY}
+      - PORTAL_OIDC_CLIENT_SECRET=${PORTAL_OIDC_CLIENT_SECRET}
+      - PORTAL_LDAP_BIND_PASSWORD=${PORTAL_LDAP_BIND_PASSWORD}
+    ports:
+      - 3000:3000/tcp
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/dockit:/app/data:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

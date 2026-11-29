@@ -1,0 +1,21 @@
+---
+services:
+  fcaptcha:
+    hostname: fcaptcha
+    container_name: fcaptcha
+    image: ghcr.io/webdecoy/fcaptcha:1.53.0
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - FCAPTCHA_SECRET=${FCAPTCHA_SECRET}
+      - FCAPTCHA_VERIFY_SECRET=${FCAPTCHA_VERIFY_SECRET}
+    ports:
+      - 8300:3000/tcp
+    networks:
+      - proxy
+networks:
+  proxy:
+    driver: bridge
+    external: true

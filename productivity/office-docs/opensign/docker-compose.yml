@@ -2,22 +2,32 @@ version: "3"
 services:
   opensign:
     image: opensign/opensignserver:main
+    hostname: opensign
     container_name: opensign
     restart: unless-stopped
+    depends_on:
+      opensign-db:
+        condition: service_healthy
     ports:
-      - 8080:8080
-      - 27018:27017
-      - 3000:3000
+      - 8080:8080/tcp
     environment:
-      - PUID=${PUID:-1000}
       - PGID=${PGID:-1000}
-      - TZ=${TZ}
-    volumes:
-      - ${APPFOLDER}/opensign:/config
+      - PUID=${PUID:-1000}
+      - TZ=${TZ:-UTC}
+      - NODE_ENV=production
+      - APP_ID=opensign
+      - MASTER_KEY=${OPENSIGN_SECRET_KEY}
+      - MONGODB_URI=mongodb://opensign:${OPENSIGN_DB_PASSWORD}@opensign-db:27017/opensign?authSource=admin
+      - PARSE_MOUNT=/app
+      - SERVER_URL=http://${DOMAIN:-localhost}:8080/app
+      - PUBLIC_URL=http://${DOMAIN:-localhost}:3000
+      - USE_LOCAL=TRUE
     networks:
       - proxy
+    volumes:
+      - ${APPFOLDER}/opensign/files:/usr/src/app/files:rw
     healthcheck:
-      test: ["CMD-SHELL", "wget --no-verbose --tries=1 --spider http://127.0.0.1:8080/ || exit 1"]
+      test: ["CMD-SHELL", "curl -fsS -o /dev/null http://127.0.0.1:8080/app/health || exit 1"]
       interval: 30s
       timeout: 10s
       retries: 3
@@ -32,6 +42,42 @@ services:
       - "traefik.http.routers.opensign-rtr.middlewares=chain-authelia@file"
       - "traefik.http.routers.opensign-rtr.service=opensign-svc"
       - "traefik.http.services.opensign-svc.loadbalancer.server.port=8080"
+  opensign-client:
+    hostname: opensign-client
+    container_name: opensign-client
+    image: opensign/opensign:main
+    restart: unless-stopped
+    depends_on:
+      - opensign
+    ports:
+      - 3000:3000/tcp
+    environment:
+      - PGID=${PGID:-1000}
+      - PUID=${PUID:-1000}
+      - TZ=${TZ:-UTC}
+      - REACT_APP_SERVERURL=http://${DOMAIN:-localhost}:8080/app
+    networks:
+      - proxy
+  opensign-db:
+    hostname: opensign-db
+    container_name: opensign-db
+    # MongoDB 8 refuses kernels 6.19-7.0.13 (SERVER-121912); back to 8 once fixed or once boxes run kernel 7.2.15+.
+    image: mongo:7
+    restart: unless-stopped
+    environment:
+      - MONGO_INITDB_ROOT_USERNAME=opensign
+      - MONGO_INITDB_ROOT_PASSWORD=${OPENSIGN_DB_PASSWORD}
+      - MONGO_INITDB_DATABASE=opensign
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/opensign/db:/data/db:rw
+    healthcheck:
+      test: ["CMD-SHELL", "mongosh --quiet --eval 'db.adminCommand(\"ping\")'"]
+      interval: 10s
+      timeout: 10s
+      retries: 5
+      start_period: 30s
 networks:
   proxy:
     driver: bridge

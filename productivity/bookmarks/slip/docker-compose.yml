@@ -1,0 +1,22 @@
+---
+services:
+  slip:
+    hostname: slip
+    container_name: slip
+    image: ghcr.io/akshaybhandare/slip:latest
+    restart: unless-stopped
+    environment:
+      - PGID=100
+      - PUID=99
+      - TZ=UTC
+      - COOKIE_SECURE=false
+    ports:
+      - 3000:3000/tcp
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/slip:/config:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

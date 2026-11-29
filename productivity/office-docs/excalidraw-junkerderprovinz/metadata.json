@@ -1,0 +1,12 @@
+{
+  "author": "junkerderprovinz",
+  "description": "Excalidraw is a virtual whiteboard for sketches that look hand-drawn. This is a self-hosted build of it that keeps to itself: shared links, live collaboration, the session scene, the fonts and the icons all come from your own server, and the browser never contacts anyone else.\n\nWhat that means in practice:\n• Shared links are stored in this container, not on json.excalidraw.com\n• A live session keeps its scene here, not in Google Firestore\n• Pasted images stay here, not in Firebase Storage\n• The collaboration socket is this container, not oss-collab.excalidraw.com\n• Fonts are served from the image, and the analytics script is gone\n• Everything is encrypted in your browser before it is stored. The key sits in the part of the link after the #, which browsers never send to a server, so the container holds bytes it cannot read\n\nTwo features would still talk to Excalidraw's servers, so they are switches rather than a decision made for you, and both are off by default: the shape library and the text-to-diagram feature. Off means the request never leaves your server.\n\nNotes:\n• Use the HTTPS port. Live collaboration needs crypto.subtle, which browsers only provide over HTTPS, so on the plain HTTP port the \"start session\" button fails with a cryptography error. The container generates a self-signed certificate on first start and keeps it in /config, so your browser only has to be told once.\n• The HTTP port is there for a reverse proxy that terminates TLS, and for the single-user case where no session is ever started.\n• Behind a reverse proxy: allow WebSocket upgrades on /socket.io/ and a body size of 64 MB, otherwise collaboration cannot connect and drawings with images are refused.\n• /config holds the drawings database and the certificate. Back it up and you have backed up everything.",
+  "displayName": "Excalidraw",
+  "iconUrl": "https://raw.githubusercontent.com/junkerderprovinz/unraid-apps/main/excalidraw/icon.png?v=2",
+  "name": "excalidraw-junkerderprovinz",
+  "projectUrl": "https://excalidraw.com",
+  "publisher": "junkerderprovinz",
+  "source": "unraid-ca",
+  "iconSource": "https://raw.githubusercontent.com/junkerderprovinz/unraid-apps/main/excalidraw/icon.png?v=2",
+  "iconSha256": "f6c8a6fd9360c9b45a317778f8b7d8a2d8c8ab99a8c792407ad2cbbb490db29c"
+}

@@ -1,0 +1,21 @@
+---
+services:
+  paperless-aissist:
+    hostname: paperless-aissist
+    container_name: paperless-aissist
+    image: nyxtronlab/paperless-aissist:latest
+    restart: unless-stopped
+    environment:
+      - PGID=100
+      - PUID=99
+      - TZ=UTC
+    ports:
+      - 8099:8080/tcp
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/paperless-aissist:/app/data:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

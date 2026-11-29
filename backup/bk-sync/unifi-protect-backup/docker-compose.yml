@@ -9,6 +9,9 @@ services:
       - PGID=${PGID:-1000}
       - PUID=${PUID:-1000}
       - TZ=${TZ:-UTC}
+      - UFP_ADDRESS=${PROTECT_NVR_ADDRESS}
+      - UFP_USERNAME=${PROTECT_NVR_USERNAME}
+      - UFP_PASSWORD=${PROTECT_NVR_PASSWORD}
       - UFP_PORT=443
       - UFP_SSL_VERIFY=false
       - RCLONE_RETENTION=7d
@@ -17,9 +20,9 @@ services:
     networks:
       - proxy
     volumes:
-      - ${APPFOLDER}/unifi-protect-backup/rclone/:/config/rclone:r
-      - ${APPFOLDER}/unifi-protect-backup/database/:/config/database:r
-      - ${APPFOLDER}/unifi-protect-backup/clips:/data:r
+      - ${APPFOLDER}/unifi-protect-backup/rclone/:/config/rclone:rw
+      - ${APPFOLDER}/unifi-protect-backup/database/:/config/database:rw
+      - ${POOL_ROOT:-/mnt}/data/unifi-protect-backup:/data:rw
 networks:
   proxy:
     driver: bridge

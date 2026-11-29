@@ -1,0 +1,22 @@
+---
+services:
+  bots:
+    hostname: bots
+    container_name: bots
+    image: ghcr.io/dotumzane/bots:latest
+    restart: unless-stopped
+    environment:
+      - PGID=100
+      - PUID=99
+      - TZ=America/Los_Angeles
+      - UMASK=022
+    ports:
+      - 3847:3847/tcp
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/bots:/data:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

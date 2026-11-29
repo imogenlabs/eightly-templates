@@ -1,0 +1,26 @@
+---
+services:
+  mangarr:
+    hostname: mangarr
+    container_name: mangarr
+    image: kirantheram/mangarr:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - MANGARR_AUTH_USERNAME=${MANGARR_AUTH_USERNAME}
+      - MANGARR_AUTH_PASSWORD=${MANGARR_AUTH_PASSWORD}
+      - UMASK=${UMASK}
+    ports:
+      - 6996:6996/tcp
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/mangarr:/config:rw
+      - ${POOL_ROOT:-/mnt}/media:/media:rw
+      - ${POOL_ROOT:-/mnt}/media/manga:/manga:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

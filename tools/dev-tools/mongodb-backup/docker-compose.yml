@@ -3,12 +3,18 @@ services:
   mongodb-backup:
     hostname: mongodb-backup
     container_name: mongodb-backup
-    image: ghcr.io/tiredofit/docker-db-backup:latest
+    image: docker.io/nfrastack/db-backup:latest
     restart: unless-stopped
     environment:
       - PUID=${PUID:-1000}
       - PGID=${PGID:-1000}
       - TZ=${TZ:-UTC}
+      - DB01_TYPE=mongo
+      - DB01_HOST=${MONGODB_BACKUP_SERVER_HOST}
+      - DB01_USER=${MONGODB_BACKUP_SERVER_USER}
+      - DB01_PASS=${MONGODB_BACKUP_SERVER_PASSWORD}
+      - DB01_NAME=ALL
+      - DB01_BACKUP_INTERVAL=1440
     volumes:
       - ${APPFOLDER}/mongodb-backup/backup:/backup:rw
       - ${APPFOLDER}/mongodb-backup/config:/config:rw

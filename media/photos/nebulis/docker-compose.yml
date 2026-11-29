@@ -1,0 +1,22 @@
+---
+services:
+  nebulis:
+    hostname: nebulis
+    container_name: nebulis
+    image: ghcr.io/nebulis-app/nebulis:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+    ports:
+      - 8080:8080/tcp
+      - 47890:47890/udp
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/nebulis:/app/data:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

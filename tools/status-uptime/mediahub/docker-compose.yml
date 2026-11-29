@@ -1,0 +1,25 @@
+---
+services:
+  mediahub:
+    hostname: mediahub
+    container_name: mediahub
+    image: ghcr.io/bdlnaredi/mediahub:latest
+    restart: unless-stopped
+    environment:
+      - PGID=100
+      - PUID=99
+      - TZ=UTC
+      - SETUP_TOKEN=${SETUP_TOKEN}
+      - TRUST_PROXY=${TRUST_PROXY}
+    ports:
+      - 5080:5080/tcp
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/mediahub:/data:rw
+    security_opt:
+      - no-new-privileges:true
+networks:
+  proxy:
+    driver: bridge
+    external: true

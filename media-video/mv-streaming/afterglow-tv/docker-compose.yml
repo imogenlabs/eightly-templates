@@ -1,0 +1,30 @@
+---
+services:
+  afterglow-tv:
+    hostname: afterglow-tv
+    container_name: afterglow-tv
+    image: ghcr.io/minerport/vynodeplextv:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - APP_ORIGIN=auto
+      - COOKIE_SECURE=false
+      - LOG_LEVEL=INFO
+      - PRESENTATION_UPLOAD_MB=256
+    ports:
+      - 8080:8080/tcp
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/afterglow-tv:/config:rw
+    user: 99:100
+    security_opt:
+      - no-new-privileges:true
+    cap_drop:
+      - ALL
+networks:
+  proxy:
+    driver: bridge
+    external: true

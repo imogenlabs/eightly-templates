@@ -1,0 +1,23 @@
+---
+services:
+  robosats:
+    hostname: robosats
+    container_name: robosats
+    image: recksato/robosats-client:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - TOR_PROXY_IP=${TOR_PROXY_IP}
+      - TOR_PROXY_PORT=${TOR_PROXY_PORT}
+    ports:
+      - 12596:12596/tcp
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/robosats:/var/lib/robosats:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

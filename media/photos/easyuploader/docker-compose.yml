@@ -1,0 +1,29 @@
+---
+services:
+  easyuploader:
+    hostname: easyuploader
+    container_name: easyuploader
+    image: devlindelfuego/easy-uploader:latest
+    restart: unless-stopped
+    environment:
+      - PGID=100
+      - PUID=99
+      - TZ=UTC
+      - ADMIN_USERNAME=admin
+      - MAX_FILE_SIZE_MB=500
+      - NODE_ENV=production
+      - COOKIE_SECURE=false
+      - TRUST_PROXY=false
+      - ADMIN_PASSWORD=${ADMIN_PASSWORD}
+      - SESSION_SECRET=${SESSION_SECRET}
+    ports:
+      - 3000:3000/tcp
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/easy-uploader/uploads:/app/uploads:rw
+      - ${APPFOLDER}/easy-uploader/data:/app/data:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

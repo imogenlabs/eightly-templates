@@ -1,0 +1,21 @@
+---
+services:
+  carvey:
+    hostname: carvey
+    container_name: carvey
+    image: ghcr.io/revise0592/carvey:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+    ports:
+      - 3000:3000/tcp
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/carvey/app/data:/app/data:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

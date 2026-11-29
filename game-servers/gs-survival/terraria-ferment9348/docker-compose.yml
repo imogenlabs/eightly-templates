@@ -1,0 +1,38 @@
+---
+services:
+  terraria-ferment9348:
+    hostname: terraria-ferment9348
+    container_name: terraria-ferment9348
+    image: ferment9348/terraria:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - GAME_PORT=7777
+      - WORLD_NAME=World
+      - WORLD_SIZE=2
+      - DIFFICULTY=0
+      - MAX_PLAYERS=8
+      - SECURE=1
+      - UPNP=0
+      - VERBOSE_LOG=false
+      - TERRARIA_VERSION=1458
+      - TERRARIA_SHA256=f513a4ac9789d34af766291ae217c9cd7d9472e13782a0e2b17512f70d7a8334
+      - STOP_TIMEOUT=6
+      - UID=99
+      - GID=100
+      - UMASK=000
+      - WORLD_SEED=${WORLD_SEED}
+      - SRV_PWD=${SRV_PWD}
+      - MOTD=${MOTD}
+    ports:
+      - 7777:7777/tcp
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/terraria:/serverdata/serverfiles:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

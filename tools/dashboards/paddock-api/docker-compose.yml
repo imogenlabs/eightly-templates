@@ -1,0 +1,25 @@
+---
+services:
+  paddock-api:
+    hostname: paddock-api
+    container_name: paddock-api
+    image: ghcr.io/drumandbytes/paddock-api:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - TIMEZONE=Europe/London
+      - TRACK_COLOUR=#e5d486
+      - EVENT_DETAIL=main
+    ports:
+      - 4463:4463/tcp
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/paddock-api:/data:rw
+    user: 99:100
+networks:
+  proxy:
+    driver: bridge
+    external: true

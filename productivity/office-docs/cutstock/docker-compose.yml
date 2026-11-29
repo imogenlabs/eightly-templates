@@ -1,0 +1,21 @@
+---
+services:
+  cutstock:
+    hostname: cutstock
+    container_name: cutstock
+    image: ghcr.io/orohde/cutstock:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=Europe/Berlin
+    ports:
+      - 8420:8000/tcp
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/cutstock:/data:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

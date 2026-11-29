@@ -2,20 +2,32 @@ version: "3"
 services:
   tududi:
     image: chrisvel/tududi:latest
+    hostname: tududi
     container_name: tududi
     restart: unless-stopped
+    depends_on:
+      tududi-db:
+        condition: service_healthy
     ports:
       - 3002:3002
     environment:
       - PUID=${PUID:-1000}
       - PGID=${PGID:-1000}
-      - TZ=${TZ}
+      - TZ=${TZ:-UTC}
+      - DATABASE_URL=postgres://tududi:${TUDUDI_DB_PASSWORD}@tududi-db:5432/tududi
+      - TUDUDI_USER_EMAIL=${TUDUDI_USER_EMAIL}
+      - TUDUDI_USER_PASSWORD=${TUDUDI_USER_PASSWORD}
+      - TUDUDI_SESSION_SECRET=${TUDUDI_SESSION_SECRET}
+      - TUDUDI_ALLOWED_ORIGINS=https://tududi.${DOMAIN:-localhost},http://localhost:3002
+      - TUDUDI_TRUST_PROXY=true
+      - TUDUDI_UPLOAD_PATH=/app/uploads
     volumes:
-      - ${APPFOLDER}/tududi:/config
+      - ${APPFOLDER}/tududi/uploads:/app/uploads:rw
+      - ${APPFOLDER}/tududi/backups:/app/backups:rw
     networks:
       - proxy
     healthcheck:
-      test: ["CMD-SHELL", "wget --no-verbose --tries=1 --spider http://127.0.0.1:3002/ || exit 1"]
+      test: ["CMD-SHELL", "wget --no-verbose --tries=1 --spider http://127.0.0.1:3002/api/health || exit 1"]
       interval: 30s
       timeout: 10s
       retries: 3
@@ -30,6 +42,25 @@ services:
       - "traefik.http.routers.tududi-rtr.middlewares=chain-authelia@file"
       - "traefik.http.routers.tududi-rtr.service=tududi-svc"
       - "traefik.http.services.tududi-svc.loadbalancer.server.port=3002"
+  tududi-db:
+    hostname: tududi-db
+    container_name: tududi-db
+    image: postgres:16-alpine
+    restart: unless-stopped
+    environment:
+      - POSTGRES_DB=tududi
+      - POSTGRES_USER=tududi
+      - POSTGRES_PASSWORD=${TUDUDI_DB_PASSWORD}
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/tududi/db:/var/lib/postgresql/data:rw
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U tududi -d tududi"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+      start_period: 30s
 networks:
   proxy:
     driver: bridge

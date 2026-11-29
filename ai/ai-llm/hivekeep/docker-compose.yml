@@ -1,0 +1,22 @@
+---
+services:
+  hivekeep:
+    hostname: hivekeep
+    container_name: hivekeep
+    image: ghcr.io/marlburrow/hivekeep:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - PUBLIC_URL=${PUBLIC_URL}
+    ports:
+      - 3000:3000/tcp
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/hivekeep:/app/data:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

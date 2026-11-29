@@ -1,0 +1,31 @@
+---
+services:
+  nexsift:
+    hostname: nexsift
+    container_name: nexsift
+    image: ghcr.io/derkezorm/nexsift:latest
+    restart: unless-stopped
+    environment:
+      - PGID=100
+      - PUID=99
+      - TZ=UTC
+      - NEXSIFT_PUBLIC_PORTS=web=8490,gotify=8491,ntfy=8492,smtp=2525,syslog=5514
+      - NEXSIFT_COOKIE_SECURE=auto
+      - NEXSIFT_PUBLIC_URL=${NEXSIFT_PUBLIC_URL}
+      - NEXSIFT_TRUSTED_PROXIES=${NEXSIFT_TRUSTED_PROXIES}
+      - NEXSIFT_SECRET_KEY=${NEXSIFT_SECRET_KEY}
+    ports:
+      - 8490:8000/tcp
+      - 8491:8001/tcp
+      - 8492:8002/tcp
+      - 2525:2525/tcp
+      - 5514:5514/udp
+      - 5514:5514/tcp
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/nexsift:/data:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

@@ -1,12 +1,54 @@
-version: "3"
+---
 services:
   logforge:
-    image: madanb13/logforge-backend:latest
+    hostname: logforge
     container_name: logforge
+    image: logforge/unicron:latest
     restart: unless-stopped
+    read_only: true
+    tmpfs:
+      - /tmp:rw,nosuid,nodev,mode=1777,size=256m
+      - /run:rw,nosuid,nodev,mode=755,size=64m
+      - /run/pyinstaller:rw,nosuid,nodev,exec,mode=1777,size=256m
+    # Docker's default capabilities are exactly the set upstream adds back after dropping all.
+    security_opt:
+      - no-new-privileges:true
+    extra_hosts:
+      - localhost:127.0.0.1
+      - unicron-stepca:127.0.0.1
+      - unicron-stepca-ra:127.0.0.1
+      - unicron.central:127.0.0.1
     environment:
-      - PUID=${PUID:-1000}
-      - PGID=${PGID:-1000}
-      - TZ=${TZ}
+      - TZ=${TZ:-UTC}
+      - TMPDIR=/run/pyinstaller
+      - UNICRON_APPLIANCE_CONTAINER_NAME=logforge
+      - UNICRON_CENTRAL_FQDN=localhost
+      - UNICRON_CENTRAL_PORT=443
+      - UNICRON_PUBLIC_CENTRAL_PORT=8444
+      - UNICRON_CENTRAL_MTLS_PORT=8443
+      - UNICRON_PUBLIC_CENTRAL_MTLS_PORT=9443
+      - UNICRON_DATA_DIR=/var/lib/unicron
+      - LOCAL_AGENT_CENTRAL_URL=https://unicron.central/unicron
+      - LOCAL_AGENT_DOCKER_NETWORK=proxy
+      - CENTRAL_ADMIN_USERNAME=admin
+      - CENTRAL_ADMIN_PASSWORD=${LOGFORGE_ADMIN_PASSWORD}
+      - CENTRAL_ADMIN_RECOVERY_OVERRIDE=false
+    # Host ports 80, 443 and 8080 belong to the box; upstream's own defaults are 8444 (web, HTTPS) and 9443 (agent mTLS).
+    ports:
+      - 8444:443/tcp
+      - 9443:8443/tcp
+    networks:
+      proxy:
+        aliases:
+          - unicron.central
     volumes:
-      - ${APPFOLDER}/logforge:/config
+      - ${APPFOLDER}/logforge/data:/var/lib/unicron:rw
+      # LogForge watches containers and restarts, stops or kills them from its alert rules, so it needs
+      # the Docker socket with write access. Upstream's own compose mounts it the same way.
+      - /var/run/docker.sock:/var/run/docker.sock
+      # Upstream also mounts the host root read-only (/:/host/root:ro) for its file browser; the box refuses
+      # that path, so file access to the host is left out. Logs, metrics and container actions still work.
+networks:
+  proxy:
+    driver: bridge
+    external: true

@@ -1,0 +1,28 @@
+---
+services:
+  nexcrate:
+    hostname: nexcrate
+    container_name: nexcrate
+    image: ghcr.io/derkezorm/nexcrate:latest
+    restart: unless-stopped
+    environment:
+      - PGID=100
+      - PUID=99
+      - TZ=UTC
+      - NEXCRATE_COOKIE_SECURE=auto
+      - NEXCRATE_PORT=${NEXCRATE_PORT}
+      - NEXCRATE_SECRET_KEY=${NEXCRATE_SECRET_KEY}
+      - NEXCRATE_LOG_LEVEL=${NEXCRATE_LOG_LEVEL}
+      - NEXCRATE_URL_BASE=${NEXCRATE_URL_BASE}
+      - FORWARDED_ALLOW_IPS=${FORWARDED_ALLOW_IPS}
+    ports:
+      - 8390:8390/tcp
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/nexcrate:/data:rw
+      - ${POOL_ROOT:-/mnt}/data:/media:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

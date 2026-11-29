@@ -1,0 +1,24 @@
+---
+services:
+  spamfilter-rspamd:
+    hostname: spamfilter-rspamd
+    container_name: spamfilter-rspamd
+    image: rspamd/rspamd:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/spamfilter/rspamd/local.d:/etc/rspamd/local.d:ro
+      - ${APPFOLDER}/spamfilter/rspamd/data:/var/lib/rspamd:rw
+    logging:
+      options:
+        max-size: 50m
+        max-file: "5"
+networks:
+  proxy:
+    driver: bridge
+    external: true

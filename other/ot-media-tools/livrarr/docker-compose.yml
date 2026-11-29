@@ -1,0 +1,23 @@
+---
+services:
+  livrarr:
+    hostname: livrarr
+    container_name: livrarr
+    image: ghcr.io/kkodecs/livrarr:0.1.0-alpha6
+    restart: unless-stopped
+    environment:
+      - PGID=100
+      - PUID=99
+      - TZ=UTC
+    ports:
+      - 8789:8789/tcp
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/livrarr/books:/books:rw
+      - ${APPFOLDER}/livrarr/downloads:/downloads:rw
+      - ${APPFOLDER}/livrarr/config:/config:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

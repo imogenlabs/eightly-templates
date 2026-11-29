@@ -1,0 +1,21 @@
+---
+services:
+  tilorama:
+    hostname: tilorama
+    container_name: tilorama
+    image: tunefish92/tilorama:latest
+    restart: unless-stopped
+    environment:
+      - PGID=100
+      - PUID=99
+      - TZ=UTC
+    ports:
+      - 8080:8080/tcp
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/tilorama:/data:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

@@ -1,0 +1,23 @@
+---
+services:
+  muxarr:
+    hostname: muxarr
+    container_name: muxarr
+    image: ghcr.io/kirovair/muxarr:latest
+    restart: unless-stopped
+    environment:
+      - PGID=100
+      - PUID=99
+      - TZ=UTC
+      - UMASK=022
+    ports:
+      - 8183:8183/tcp
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/muxarr:/config:rw
+      - ${POOL_ROOT:-/mnt}/media:/media:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

@@ -3,15 +3,17 @@ services:
   speedtest-tracker:
     hostname: speedtest-tracker
     container_name: speedtest-tracker
-    image: henrywhitaker3/speedtest-tracker
+    image: lscr.io/linuxserver/speedtest-tracker:latest
     restart: unless-stopped
     environment:
       - PGID=${PGID:-1000}
       - PUID=${PUID:-1000}
       - TZ=${TZ:-UTC}
-      - OOKLA_EULA_GDPR=false
+      - APP_KEY=base64:${SPEEDTEST_TRACKER_APP_KEY}
+      - DB_CONNECTION=sqlite
+      - SPEEDTEST_SCHEDULE=0 * * * *
     ports:
-      - 80:80/tcp
+      - 8789:80/tcp
     networks:
       - proxy
     volumes:

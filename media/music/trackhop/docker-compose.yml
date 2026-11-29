@@ -1,0 +1,24 @@
+---
+services:
+  trackhop:
+    hostname: trackhop
+    container_name: trackhop
+    image: xlollx/trackhop:latest
+    restart: unless-stopped
+    environment:
+      - PGID=100
+      - PUID=99
+      - TZ=UTC
+      - SONGPORT_PASSWORD=${SONGPORT_PASSWORD}
+      - SONGPORT_URL=${SONGPORT_URL}
+      - SONGPORT_LOCALE=${SONGPORT_LOCALE}
+    ports:
+      - 8080:8080/tcp
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/trackhop:/data:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

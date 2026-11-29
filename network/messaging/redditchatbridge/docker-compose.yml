@@ -1,0 +1,24 @@
+---
+services:
+  redditchatbridge:
+    hostname: redditchatbridge
+    container_name: redditchatbridge
+    image: ghcr.io/mmenanno/reddit_chat_bridge:latest
+    restart: unless-stopped
+    environment:
+      - PGID=100
+      - PUID=99
+      - TZ=UTC
+      - PORT=4567
+      - UMASK=022
+      - SESSION_SECRET=${SESSION_SECRET}
+    ports:
+      - 4567:4567/tcp
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/reddit_chat_bridge:/app/state:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

@@ -1,0 +1,25 @@
+---
+services:
+  iptv-gateway:
+    hostname: iptv-gateway
+    container_name: iptv-gateway
+    image: ghcr.io/iptvgateway/iptvgateway:latest
+    restart: unless-stopped
+    environment:
+      - PGID=100
+      - PUID=99
+      - TZ=Europe/Amsterdam
+      - ADMIN_PASSWORD=${ADMIN_PASSWORD}
+    ports:
+      - 7777:7777/tcp
+      - 7778:7778/tcp
+      - 1900:1900/udp
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/iptv-gateway/data:/opt/iptvplay/data:rw
+      - ${APPFOLDER}/iptv-gateway/lang:/opt/iptvplay/lang:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

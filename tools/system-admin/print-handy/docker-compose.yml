@@ -1,0 +1,33 @@
+---
+services:
+  print-handy:
+    hostname: print-handy
+    container_name: print-handy
+    image: ghcr.io/catduckgnaf/print-handy:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=America/New_York
+      - PRINT_HANDY__SERVICES__SPOOLMAN_URL=http://127.0.0.1:8000
+      - PRINT_HANDY__FIRMWARE__HIDE_BUNDLED_UPDATES=true
+      - NVIDIA_DRIVER_CAPABILITIES=compute,video,utility
+      - NVIDIA_VISIBLE_DEVICES=${NVIDIA_VISIBLE_DEVICES}
+    ports:
+      - 8088:8088/tcp
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/print-handy:/data:rw
+      - ${APPFOLDER}/print-handy/state:/data/state:rw
+      - ${APPFOLDER}/print-handy/archive:/data/archive:rw
+      - ${APPFOLDER}/print-handy/records:/data/records:rw
+      - ${APPFOLDER}/print-handy/cache:/data/cache:rw
+      - ${APPFOLDER}/print-handy/spoolman:/data/spoolman:rw
+      - ${APPFOLDER}/print-handy/.config:/data/.config:rw
+      - ${APPFOLDER}/print-handy/timelapses:/data/timelapses:rw
+    shm_size: 256m
+networks:
+  proxy:
+    driver: bridge
+    external: true

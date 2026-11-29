@@ -1,0 +1,24 @@
+---
+services:
+  issuarr:
+    hostname: issuarr
+    container_name: issuarr
+    image: ghcr.io/issuarr/issuarr:latest
+    restart: unless-stopped
+    environment:
+      - PGID=100
+      - PUID=99
+      - TZ=UTC
+      - UMASK=022
+    ports:
+      - 8090:8090/tcp
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/issuarr:/config:rw
+      - ${APPFOLDER}/issuarr/comics:/comics:rw
+      - ${APPFOLDER}/issuarr/downloads:/downloads:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

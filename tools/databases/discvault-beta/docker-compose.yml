@@ -1,0 +1,17 @@
+---
+services:
+  discvault-beta:
+    hostname: discvault-beta
+    container_name: discvault-beta
+    image: ghcr.io/helmerznl/discvault-launcher:beta
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+    networks:
+      - proxy
+networks:
+  proxy:
+    driver: bridge
+    external: true

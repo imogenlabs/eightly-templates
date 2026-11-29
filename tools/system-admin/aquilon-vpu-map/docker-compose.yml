@@ -1,0 +1,19 @@
+---
+services:
+  aquilon-vpu-map:
+    hostname: aquilon-vpu-map
+    container_name: aquilon-vpu-map
+    image: ghcr.io/stoatworks-labs/aquilon-vpu-map:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+    ports:
+      - 8531:8531/tcp
+    networks:
+      - proxy
+networks:
+  proxy:
+    driver: bridge
+    external: true

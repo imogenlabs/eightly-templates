@@ -1,0 +1,28 @@
+---
+services:
+  trimpoint:
+    hostname: trimpoint
+    container_name: trimpoint
+    image: ghcr.io/gillberg1111/trimpoint:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - NOTIFY_KIND=off
+      - CHECK_INTERVAL=60
+      - COOKIE_SECURE=false
+      - FINNHUB_KEY=${FINNHUB_KEY}
+      - AUTH_PASSWORD=${AUTH_PASSWORD}
+      - SESSION_SECRET=${SESSION_SECRET}
+      - NOTIFY_URL=${NOTIFY_URL}
+    ports:
+      - 8080:8080/tcp
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/trimpoint:/data:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

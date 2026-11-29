@@ -1,0 +1,36 @@
+---
+services:
+  only-fan-controller:
+    hostname: only-fan-controller
+    container_name: only-fan-controller
+    image: ghcr.io/sethpjohnson/only-fan-controller:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - IDRAC_USERNAME=root
+      - MQTT_ENABLED=false
+      - GPU_ENABLED=false
+      - FAN_IDLE_SPEED=20
+      - FAN_CPU_THRESHOLD=65
+      - FAN_GPU_THRESHOLD=60
+      - FAN_STEP_SIZE=10
+      - FAN_COOLDOWN_DELAY=60
+      - CHECK_INTERVAL=10
+      - IDRAC_HOST=${IDRAC_HOST}
+      - IDRAC_PASSWORD=${IDRAC_PASSWORD}
+      - API_TOKEN=${API_TOKEN}
+      - MQTT_BROKER=${MQTT_BROKER}
+      - MQTT_USERNAME=${MQTT_USERNAME}
+      - MQTT_PASSWORD=${MQTT_PASSWORD}
+    ports:
+      - 8086:8086/tcp
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/only-fan-controller/data:/var/lib/only-fan-controller:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

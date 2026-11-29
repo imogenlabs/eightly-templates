@@ -1,12 +1,69 @@
-version: "3"
+---
 services:
   endurain:
-    image: ghcr.io/endurain-project/endurain:latest
+    hostname: endurain
     container_name: endurain
+    image: ghcr.io/endurain-project/endurain:latest
+    restart: unless-stopped
+    # runs as a non-root user (uid 1000 by default); the bound folders must belong to it
+    user: "${PUID:-1000}:${PGID:-1000}"
+    depends_on:
+      endurain-db:
+        condition: service_healthy
+    environment:
+      - TZ=${TZ:-UTC}
+      - DB_HOST=endurain-db
+      - DB_PORT=5432
+      - DB_USER=endurain
+      - DB_PASSWORD=${ENDURAIN_DB_PASSWORD}
+      - DB_DATABASE=endurain
+      - SECRET_KEY=${ENDURAIN_SECRET_KEY}
+      - FERNET_KEY=${ENDURAIN_FERNET_KEY}
+      # the address people type to reach Endurain: scheme://host[:port], nothing else
+      - ENDURAIN_HOST=http://${HOST_IP:-localhost}:8087
+    ports:
+      - 8087:8080/tcp
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/endurain/backend/data:/app/backend/data:rw
+      - ${APPFOLDER}/endurain/backend/logs:/app/backend/logs:rw
+    healthcheck:
+      test: ["CMD-SHELL", "curl -f http://127.0.0.1:8080/api/v1/about || exit 1"]
+      interval: 30s
+      timeout: 10s
+      retries: 5
+      start_period: 120s
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.endurain-rtr.entrypoints=https"
+      - "traefik.http.routers.endurain-rtr.rule=Host(`endurain.${DOMAIN}`)"
+      - "traefik.http.routers.endurain-rtr.tls=true"
+      - "traefik.http.routers.endurain-rtr.tls.certresolver=cloudflare"
+      - "traefik.http.routers.endurain-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.endurain-rtr.service=endurain-svc"
+      - "traefik.http.services.endurain-svc.loadbalancer.server.port=8080"
+  endurain-db:
+    hostname: endurain-db
+    container_name: endurain-db
+    image: postgres:18
     restart: unless-stopped
     environment:
-      - PUID=${PUID:-1000}
-      - PGID=${PGID:-1000}
-      - TZ=${TZ}
+      - POSTGRES_USER=endurain
+      - POSTGRES_PASSWORD=${ENDURAIN_DB_PASSWORD}
+      - POSTGRES_DB=endurain
+    networks:
+      - proxy
     volumes:
-      - ${APPFOLDER}/endurain:/config
+      - ${APPFOLDER}/endurain/postgres:/var/lib/postgresql:rw
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U endurain -d endurain"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 30s
+networks:
+  proxy:
+    driver: bridge
+    external: true

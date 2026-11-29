@@ -1,0 +1,34 @@
+---
+services:
+  keepsift:
+    hostname: keepsift
+    container_name: keepsift
+    image: ghcr.io/vonhex/keepsift:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - WEB_AUTHENTICATION=0
+      - WEB_AUTHENTICATION_ALLOW_INSECURE=1
+      - SECURE_CONNECTION=0
+      - DISPLAY_WIDTH=1280
+      - DISPLAY_HEIGHT=860
+      - DARK_MODE=0
+      - USER_ID=99
+      - GROUP_ID=100
+      - UMASK=0002
+      - KEEPSIFT_MODEL_URL=${KEEPSIFT_MODEL_URL}
+      - WEB_AUTHENTICATION_USERNAME=${WEB_AUTHENTICATION_USERNAME}
+      - WEB_AUTHENTICATION_PASSWORD=${WEB_AUTHENTICATION_PASSWORD}
+    ports:
+      - 5880:5800/tcp
+      - 5900:5900/tcp
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/keepsift/:/config:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

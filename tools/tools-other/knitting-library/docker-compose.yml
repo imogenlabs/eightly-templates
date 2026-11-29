@@ -1,0 +1,24 @@
+---
+services:
+  knitting-library:
+    hostname: knitting-library
+    container_name: knitting-library
+    image: zeetlex/knitting-library:latest
+    restart: unless-stopped
+    environment:
+      - PGID=100
+      - PUID=99
+      - TZ=UTC
+      - TRUSTED_PROXIES=${TRUSTED_PROXIES}
+      - ALLOWED_ORIGINS=${ALLOWED_ORIGINS}
+    ports:
+      - 3000:8080/tcp
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/knitting-library/data:/data:rw
+      - ${APPFOLDER}/knitting-library/logs:/logs:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

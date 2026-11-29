@@ -1,0 +1,22 @@
+---
+services:
+  codex:
+    hostname: codex
+    container_name: codex
+    image: ghcr.io/ajslater/codex:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+    ports:
+      - 9810:9810/tcp
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/codex:/config:rw
+      - ${POOL_ROOT:-/mnt}/comics:/comics:ro
+networks:
+  proxy:
+    driver: bridge
+    external: true

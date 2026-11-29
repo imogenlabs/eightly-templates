@@ -1,0 +1,23 @@
+---
+services:
+  netlens:
+    hostname: netlens
+    container_name: netlens
+    image: gjergjk/netlens:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+    ports:
+      - 3780:3780/tcp
+      - 5514:5514/tcp
+      - 5514:5514/udp
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/netlens:/data:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

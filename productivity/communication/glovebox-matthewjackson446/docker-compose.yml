@@ -1,0 +1,28 @@
+---
+services:
+  glovebox-matthewjackson446:
+    hostname: glovebox-matthewjackson446
+    container_name: glovebox-matthewjackson446
+    image: ghcr.io/matthewjackson446/glovebox:latest
+    restart: unless-stopped
+    environment:
+      - PGID=100
+      - PUID=99
+      - TZ=Europe/London
+      - SMTP_PORT=587
+      - SMTP_SECURITY=starttls
+      - UMASK=022
+      - SMTP_HOST=${SMTP_HOST}
+      - SMTP_USER=${SMTP_USER}
+      - SMTP_PASS=${SMTP_PASS}
+      - SMTP_FROM=${SMTP_FROM}
+    ports:
+      - 8080:8080/tcp
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/glovebox:/config:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

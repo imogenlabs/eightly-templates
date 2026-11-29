@@ -1,0 +1,30 @@
+---
+services:
+  factorio-server-control:
+    hostname: factorio-server-control
+    container_name: factorio-server-control
+    image: ghcr.io/tricade/factorio-server-manager:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - FACTORIO_VERSION=latest
+      - FSM_MAX_UPLOAD=512
+      - FSM_COOKIE_SECURE=false
+      - RCON_PASS=${RCON_PASS}
+    ports:
+      - 8080:80/tcp
+      - 34197:34197/udp
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/factorio-server-manager/data:/opt/fsm-data:rw
+      - ${APPFOLDER}/factorio-server-manager/saves:/opt/factorio/saves:rw
+      - ${APPFOLDER}/factorio-server-manager/mods:/opt/factorio/mods:rw
+      - ${APPFOLDER}/factorio-server-manager/config:/opt/factorio/config:rw
+    stop_grace_period: 180s
+networks:
+  proxy:
+    driver: bridge
+    external: true

@@ -1,12 +1,50 @@
-version: "3"
 services:
   tinyfeed:
-    image: thebigroomxxl/tinyfeed:latest
+    hostname: tinyfeed
     container_name: tinyfeed
+    image: thebigroomxxl/tinyfeed:latest
     restart: unless-stopped
+    # runs as root so it can write index.html into the bound folder
+    user: "0:0"
+    # keeps index.html up to date from feeds.txt, once a day
+    command: ["--daemon", "-i", "feeds.txt", "-o", "index.html"]
     environment:
-      - PUID=${PUID:-1000}
-      - PGID=${PGID:-1000}
-      - TZ=${TZ}
+      - TZ=${TZ:-UTC}
+    networks:
+      - proxy
     volumes:
-      - ${APPFOLDER}/tinyfeed:/config
+      - ${APPFOLDER}/tinyfeed:/app:rw
+  # tinyfeed only writes a page; this serves it
+  tinyfeed-web:
+    hostname: tinyfeed-web
+    container_name: tinyfeed-web
+    image: nginx:alpine
+    restart: unless-stopped
+    depends_on:
+      - tinyfeed
+    ports:
+      - 8086:80/tcp
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/tinyfeed:/usr/share/nginx/html:ro
+    healthcheck:
+      test: ["CMD-SHELL", "wget -q -O /dev/null http://127.0.0.1:80/ || exit 1"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 2m
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.tinyfeed-rtr.entrypoints=https"
+      - "traefik.http.routers.tinyfeed-rtr.rule=Host(`tinyfeed.${DOMAIN}`)"
+      - "traefik.http.routers.tinyfeed-rtr.tls=true"
+      - "traefik.http.routers.tinyfeed-rtr.tls.certresolver=cloudflare"
+      - "traefik.http.routers.tinyfeed-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.tinyfeed-rtr.service=tinyfeed-svc"
+      - "traefik.http.services.tinyfeed-svc.loadbalancer.server.port=80"
+networks:
+  proxy:
+    driver: bridge
+    external: true

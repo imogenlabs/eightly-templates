@@ -1,0 +1,19 @@
+---
+services:
+  designcraft-web:
+    hostname: designcraft-web
+    container_name: designcraft-web
+    image: ghcr.io/mikapst/designcraft-web:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+    ports:
+      - 8085:8080/tcp
+    networks:
+      - proxy
+networks:
+  proxy:
+    driver: bridge
+    external: true

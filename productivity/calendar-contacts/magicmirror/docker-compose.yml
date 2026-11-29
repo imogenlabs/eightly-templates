@@ -1,0 +1,25 @@
+---
+services:
+  magicmirror:
+    hostname: magicmirror
+    container_name: magicmirror
+    image: karsten13/magicmirror:wolfi-server
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=Europe/Berlin
+      - MM_SCENARIO=server
+      - MM_SHOW_CURSOR=false
+    ports:
+      - 8080:8080/tcp
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/magicmirror/config:/opt/magic_mirror/config:rw
+      - ${APPFOLDER}/magicmirror/modules:/opt/magic_mirror/modules:rw
+    user: 99:100
+networks:
+  proxy:
+    driver: bridge
+    external: true

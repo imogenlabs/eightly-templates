@@ -1,0 +1,30 @@
+---
+services:
+  deckle:
+    hostname: deckle
+    container_name: deckle
+    image: ghcr.io/casavargas/deckle:latest
+    restart: unless-stopped
+    environment:
+      - PGID=100
+      - PUID=99
+      - TZ=America/New_York
+      - DECKLE_WEB_PASSWORD=${DECKLE_WEB_PASSWORD}
+      - DECKLE_SMTP_PASSWORD=${DECKLE_SMTP_PASSWORD}
+      - DECKLE_BOOKMARKLET_URL=${DECKLE_BOOKMARKLET_URL}
+      - DECKLE_READER_SERVER_URL=${DECKLE_READER_SERVER_URL}
+    ports:
+      - 8080:8080/tcp
+      - 47219:47219/tcp
+      - 47220:47220/tcp
+      - 9090:9090/tcp
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/deckle:/config:rw
+      - ${POOL_ROOT:-/mnt}/deckle:/data:rw
+    stop_grace_period: 90s
+networks:
+  proxy:
+    driver: bridge
+    external: true

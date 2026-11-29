@@ -3,18 +3,19 @@ services:
   hugo:
     hostname: hugo
     container_name: hugo
-    image: klakegg/hugo:latest
+    image: ghcr.io/gohugoio/hugo:latest
+    # runs as root so the bind folder is writable (the image's own user is uid 1000)
+    user: "0:0"
+    command: ["server", "--bind", "0.0.0.0", "--port", "1313", "--disableLiveReload"]
     restart: unless-stopped
     environment:
-      - PGID=${PGID:-1000}
-      - PUID=${PUID:-1000}
       - TZ=${TZ:-UTC}
     ports:
       - 1313:1313/tcp
     networks:
       - proxy
     volumes:
-      - ${APPFOLDER}/hugo/site:/src:rw
+      - ${APPFOLDER}/hugo/site:/project:rw
     healthcheck:
       test: ["CMD-SHELL", "wget --no-verbose --tries=1 --spider http://127.0.0.1:1313/ || exit 1"]
       interval: 30s

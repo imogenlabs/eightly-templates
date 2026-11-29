@@ -1,12 +1,88 @@
-version: "3"
+---
 services:
   heyform:
-    image: heyform/community-edition:latest
+    hostname: heyform
     container_name: heyform
+    image: heyform/community-edition:latest
     restart: unless-stopped
+    depends_on:
+      heyform-db:
+        condition: service_healthy
+      heyform-redis:
+        condition: service_healthy
     environment:
       - PUID=${PUID:-1000}
       - PGID=${PGID:-1000}
-      - TZ=${TZ}
+      - TZ=${TZ:-UTC}
+      - APP_HOMEPAGE_URL=https://heyform.${DOMAIN:-localhost}
+      - SESSION_KEY=${HEYFORM_SESSION_KEY}
+      - FORM_ENCRYPTION_KEY=${HEYFORM_FORM_ENCRYPTION_KEY}
+      - MONGO_URI=mongodb://heyform-db:27017/heyform?authSource=admin
+      - MONGO_USER=root
+      - MONGO_PASSWORD=${HEYFORM_DB_PASSWORD}
+      - REDIS_HOST=heyform-redis
+      - REDIS_PORT=6379
+      - REDIS_PASSWORD=${HEYFORM_REDIS_PASSWORD}
+    ports:
+      - 9157:9157/tcp
+    networks:
+      - proxy
     volumes:
-      - ${APPFOLDER}/heyform:/config
+      - ${APPFOLDER}/heyform/uploads:/app/static/upload:rw
+    healthcheck:
+      test: ["CMD-SHELL", "wget --no-verbose --tries=1 --spider http://127.0.0.1:9157/ || exit 1"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 60s
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.heyform-rtr.entrypoints=https"
+      - "traefik.http.routers.heyform-rtr.rule=Host(`heyform.${DOMAIN}`)"
+      - "traefik.http.routers.heyform-rtr.tls=true"
+      - "traefik.http.routers.heyform-rtr.tls.certresolver=cloudflare"
+      - "traefik.http.routers.heyform-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.heyform-rtr.service=heyform-svc"
+      - "traefik.http.services.heyform-svc.loadbalancer.server.port=9157"
+  heyform-db:
+    hostname: heyform-db
+    container_name: heyform-db
+    # MongoDB 8 refuses kernels 6.19-7.0.13 (SERVER-121912); back to 8 once fixed or once boxes run kernel 7.2.15+.
+    image: mongo:7
+    restart: unless-stopped
+    command: ["mongod", "--quiet"]
+    environment:
+      - MONGO_INITDB_ROOT_USERNAME=root
+      - MONGO_INITDB_ROOT_PASSWORD=${HEYFORM_DB_PASSWORD}
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/heyform/db:/data/db:rw
+    healthcheck:
+      test: ["CMD-SHELL", "mongosh --quiet --eval 'db.adminCommand(\"ping\")' || exit 1"]
+      interval: 10s
+      timeout: 10s
+      retries: 10
+      start_period: 30s
+  heyform-redis:
+    hostname: heyform-redis
+    container_name: heyform-redis
+    image: redis:7-alpine
+    restart: unless-stopped
+    command: ["redis-server", "--requirepass", "${HEYFORM_REDIS_PASSWORD}", "--appendonly", "yes"]
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/heyform/redis:/data:rw
+    healthcheck:
+      test: ["CMD-SHELL", "redis-cli -a $$HEYFORM_REDIS_PASSWORD ping | grep -q PONG"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    environment:
+      - HEYFORM_REDIS_PASSWORD=${HEYFORM_REDIS_PASSWORD}
+networks:
+  proxy:
+    driver: bridge
+    external: true

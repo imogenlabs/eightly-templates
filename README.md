@@ -4,129 +4,49 @@
 
 <h1 align="center">Eight.ly Templates</h1>
 
-<p align="center">
-  <img src="https://img.shields.io/badge/apps-3%2C247-blue?style=flat-square" alt="Apps" />
-  <img src="https://img.shields.io/badge/groups-14-green?style=flat-square" alt="Groups" />
-  <img src="https://img.shields.io/badge/subcategories-115-orange?style=flat-square" alt="Subcategories" />
-</p>
+The apps in the Eight.ly App Store. Each app is one folder holding a Docker Compose file, its listing
+and its icon. An owner picks an app, answers the few questions it asks, and Eight.ly runs it.
 
-Curated Docker Compose templates for the Eight.ly platform.
+## How an app reaches a box
 
-## Where catalogue changes go
-
-App Store changes ship from `main`. Open pull requests against `main`; `dev`
-does not publish to updates.eight.ly. CI flags catalogue differences between
-the branches and pull requests aimed at a branch that does not publish.
-
-**3,247 apps** across 14 groups and 113 subcategories. Everything an app needs lives in that app's own folder.
-
-## Structure
-
-```
-templates/
-  {group}/                    # ai, media, tools, network, etc.
-    {subcategory}/            # streaming, databases, dns, etc.
-      {app-name}/
-        docker-compose.yml    # Standard Docker Compose file
-        metadata.json         # Name, description, publisher, URLs, author
-        icon.webp             # The app's icon, beside what it belongs to
+```mermaid
+flowchart LR
+    feeds["App feeds<br/>Unraid Community Apps,<br/>linuxserver, hotio"] --> import["Weekly import<br/>scripts/import.py"]
+    import --> testbox["Test box<br/>installs each waiting app<br/>through the App Store screens"]
+    hand["A fix or a new app<br/>written by hand"] --> pr
+    testbox -- "page or port answered" --> pr["Pull request to main<br/>checks + CHANGELOG entry"]
+    testbox -- "failed" --> held["Held back,<br/>with the reason"]
+    pr --> main["main"]
+    main --> publish["Publish to<br/>updates.eight.ly"]
+    publish --> release["GitHub release<br/>catalog-YYYY.MM.DD"]
+    publish --> boxes["Eight.ly boxes<br/>refresh their App Store"]
+    main --> image["Install image<br/>built with the catalogue"]
 ```
 
-**One folder per app, and nothing about an app lives anywhere else.** Icons
-used to sit in a parallel `icons/` tree keyed by category path, with a central
-`icons/index.json` mapping one to the other. Moving an app to a better category
-then took the compose file and the metadata and left the picture behind: twelve
-media servers rendered as blank tiles on `main` because of exactly that. Since
-EOS-1708 a recategorisation is a single `git mv` and there is no index to keep
-in step.
+Only `main` publishes. A green publish creates a release whose notes list every app added, changed,
+hidden or removed, and [CHANGELOG.md](CHANGELOG.md) says why.
 
-## Groups
+## Add or fix an app
 
-| Group | Apps | Subcategories |
-|-------|------|---------------|
-| AI & Machine Learning | 108 | LLMs, Image Gen, Speech, Vision, Research, Tools |
-| Media | 375 | Music, Photos, Books, Podcasts, Comics, Companions, Arr Tools |
-| Video & TV | 182 | Streaming, PVR, Transcoding, Subtitles, Requests |
-| Downloaders | 127 | Torrent, Usenet, Indexers, Download Managers |
-| Network & Web | 402 | Web Servers, DNS, VPN, Messaging, File Transfer |
-| Cloud & Storage | 95 | File Sync, Nextcloud, Object Storage, File Transfer |
-| Backup & Recovery | 65 | Snapshot, Sync, Cloud Backup, Database, Disaster Recovery |
-| Security & Identity | 100 | Auth/SSO, Passwords, Firewall, Scanning, Certs, VPN |
-| Home Automation | 118 | Hubs, MQTT, Cameras, Energy, Voice, Sensors |
-| Productivity | 493 | Office, Notes, Tasks, Email, Finance, Communication, Automation |
-| Tools & System | 621 | System Admin, Databases, Dev Tools, Dashboards, Search |
-| Game Servers | 269 | Minecraft, Survival, FPS, Strategy, Emulation, Management |
-| Crypto & Blockchain | 31 | Mining, Nodes, Wallets, Trading |
-| Other | 261 | Recipes, Inventory, 3D Printing, Maps, Health, Analytics |
+1. Put three files in `{group}/{subcategory}/{app-name}/`:
+   - `docker-compose.yml`, built from the app's own current upstream compose;
+   - `metadata.json`, its name, description, links, author and publisher;
+   - `icon.webp`, its icon.
+2. Run the checks in `scripts/` that cover what you changed. CI runs all of them.
+3. Prove it installs: start it on a test box running the current Eight.ly release, through the App Store.
+4. Add a line to `CHANGELOG.md` under the next release's heading.
+5. Open a pull request against `main`.
 
-## Media-chain storage layout (EOS-1301)
+To hide an app from the store without breaking installs, set `"deprecated": true` in its metadata.json.
+To move an app to another category, `git mv` its folder: nothing about an app lives anywhere else.
 
-Every template in the media chain — download clients, the *arrs, and the tools
-between them — carries a single union-backed content mount:
+## More
 
-```yaml
-services:
-  app:
-    volumes:
-      - unionfs_data:/data
-volumes:
-  unionfs_data:
-    driver: local
-    driver_opts:
-      type: none
-      o: bind
-      device: ${POOL_ROOT:-/mnt}/data
-```
-
-`POOL_ROOT` resolves to the storage array's union mount, and Eight.ly OS seeds
-the [TRaSH-Guides layout](https://trash-guides.info/File-and-Folder-Structure/)
-there when the array is created: `data/{torrents,usenet/{complete,incomplete},media/{movies,tv,music}}`.
-Because every container in the chain sees the same filesystem at the same
-`/data` path, imports are hardlinks instead of copies, moves are atomic, and
-downloads land on the array instead of the OS disk. App *state* (`/config`,
-databases, session files) stays on appdata — never the other way around.
-
-`scripts/check-media-chain-mounts.py` enforces this in CI: a media or
-downloader template that binds appdata (or any boot-disk path) at a content
-path fails the build.
-
-Containers deployed from older versions of these templates keep the mounts
-they were created with — nothing rewrites an existing deployment or its
-in-app paths. To adopt the shared layout, redeploy the app from the App Store
-and move its content onto the array deliberately.
-
-## metadata.json
-
-```json
-{
-  "name": "plex-rewind",
-  "displayName": "Plex Rewind",
-  "description": "Present Plex user statistics and habits in a beautiful and organized manner.",
-  "projectUrl": "https://github.com/RaunoT/plex-rewind",
-  "supportUrl": "https://github.com/RaunoT/plex-rewind/issues",
-  "iconUrl": "https://raw.githubusercontent.com/...",
-  "iconSource": "https://raw.githubusercontent.com/...",
-  "iconSha256": "2947e259...",
-  "author": "grtgbln",
-  "publisher": "linuxserver"
-}
-```
-
-`author` is who wrote the template. `publisher` is who builds the image, and
-they are usually not the same person — 3,241 entries carry it, derived from the
-image registry. `iconUrl` is the upstream address the icon came from, kept as
-provenance; `iconSource` and `iconSha256` describe the copy actually shipped in
-`icon.webp`, which is what the product loads. Nothing is hotlinked at runtime.
-
-Leave `author` absent when the template repository is unknown, even when the
-image publisher is known. A publisher is never a stand-in for an author: the
-importer records `publisher` from the image namespace and never copies it
-into `author`.
+- [How templates are written](docs/templates.md): folders, groups, metadata.json, storage paths
+- [Releases and the changelog](docs/releases.md)
+- [The importer and its test box](scripts/README.md)
+- [Contributing](CONTRIBUTING.md) · [Security](SECURITY.md)
 
 ---
 
-Built by [Imogen Labs AI](https://imogenlabs.ai) · © 2026
-
-## Releases in Jira
-
-Whoever cuts a release records it in Jira with `keen release sync --repo-path . --project TMPL --tag <tag> --head origin/main` (EOS-2718).
+Built by [Imogen Labs](https://imogenlabs.ai)

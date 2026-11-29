@@ -1,0 +1,22 @@
+---
+services:
+  valheim-kartograph:
+    hostname: valheim-kartograph
+    container_name: valheim-kartograph
+    image: ghcr.io/auchotter/valheim-kartograph:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+    ports:
+      - 2998:3000/tcp
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/valheim-kartograph:/data:rw
+    user: 99:100
+networks:
+  proxy:
+    driver: bridge
+    external: true

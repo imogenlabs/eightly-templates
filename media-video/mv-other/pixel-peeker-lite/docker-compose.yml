@@ -1,0 +1,19 @@
+---
+services:
+  pixel-peeker-lite:
+    hostname: pixel-peeker-lite
+    container_name: pixel-peeker-lite
+    image: ghcr.io/stoatworks-labs/pixel-peeker-lite:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+    ports:
+      - 8527:80/tcp
+    networks:
+      - proxy
+networks:
+  proxy:
+    driver: bridge
+    external: true

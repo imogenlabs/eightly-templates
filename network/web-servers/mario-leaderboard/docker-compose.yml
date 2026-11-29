@@ -1,0 +1,21 @@
+---
+services:
+  mario-leaderboard:
+    hostname: mario-leaderboard
+    container_name: mario-leaderboard
+    image: ghcr.io/articwone/mario-leaderboard:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+    ports:
+      - 18673:80/tcp
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/Mario-Leaderboard:/data:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

@@ -1,0 +1,32 @@
+---
+services:
+  gsmnode:
+    hostname: gsmnode
+    container_name: gsmnode
+    image: tajniak81/gsmnode-aio:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - GSMNODE_SUPERADMIN_NAME=Administrator
+      - PB_BOOTSTRAP=true
+      - MESSAGE_TTL=5m
+      - CORS_ALLOW_ORIGINS=http://localhost:8090
+      - PB_ADMIN_EMAIL=${PB_ADMIN_EMAIL}
+      - PB_ADMIN_PASSWORD=${PB_ADMIN_PASSWORD}
+      - GSMNODE_SUPERADMIN_EMAIL=${GSMNODE_SUPERADMIN_EMAIL}
+      - GSMNODE_SUPERADMIN_PASSWORD=${GSMNODE_SUPERADMIN_PASSWORD}
+    ports:
+      - 8090:80/tcp
+      - 8070:8070/tcp
+      - 8080:8080/tcp
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/gsmnode/pb_data:/pb/pb_data:rw
+      - ${APPFOLDER}/gsmnode/data:/data:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

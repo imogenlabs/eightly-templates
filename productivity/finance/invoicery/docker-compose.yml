@@ -1,0 +1,26 @@
+---
+services:
+  invoicery:
+    hostname: invoicery
+    container_name: invoicery
+    image: ghcr.io/akshaybhandare/invoicery:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - HOST=0.0.0.0
+      - PORT=3000
+      - NODE_ENV=production
+      - DB_PATH=/app/data/billing.db
+    ports:
+      - 3000:3000/tcp
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/invoicery/data:/app/data:rw
+      - ${APPFOLDER}/invoicery/attachments:/app/attachments:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

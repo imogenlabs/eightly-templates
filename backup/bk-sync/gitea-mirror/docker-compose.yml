@@ -1,0 +1,27 @@
+---
+services:
+  gitea-mirror:
+    hostname: gitea-mirror
+    container_name: gitea-mirror
+    image: ghcr.io/raylabshq/gitea-mirror:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - BETTER_AUTH_URL=http://localhost:4321
+      - PUBLIC_BETTER_AUTH_URL=http://localhost:4321
+      - BETTER_AUTH_TRUSTED_ORIGINS=http://localhost:4321
+      - BETTER_AUTH_SECRET=${BETTER_AUTH_SECRET}
+      - ENCRYPTION_SECRET=${ENCRYPTION_SECRET}
+    ports:
+      - 4321:4321/tcp
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/gitea-mirror:/app/data:rw
+    user: 99:100
+networks:
+  proxy:
+    driver: bridge
+    external: true

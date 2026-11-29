@@ -1,0 +1,23 @@
+---
+services:
+  remoteterm-for-meshcore:
+    hostname: remoteterm-for-meshcore
+    container_name: remoteterm-for-meshcore
+    image: jkingsman/remoteterm-meshcore:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - MESHCORE_DATABASE_PATH=data/meshcore.db
+      - MESHCORE_SERIAL_PORT=/dev/meshcore-radio
+    ports:
+      - 5274:8000/tcp
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/remoteterm_meshcore/data:/app/data:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

@@ -1,0 +1,21 @@
+---
+services:
+  karakeep-chrome:
+    hostname: karakeep-chrome
+    container_name: karakeep-chrome
+    image: ghcr.io/karakeep-app/karakeep-chrome:release
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - KARAKEEP_CHROME_VERSION=release
+    ports:
+      - 9222:9222/tcp
+    networks:
+      - proxy
+    init: true
+networks:
+  proxy:
+    driver: bridge
+    external: true

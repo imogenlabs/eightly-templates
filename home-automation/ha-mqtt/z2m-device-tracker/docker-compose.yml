@@ -1,0 +1,31 @@
+---
+services:
+  z2m-device-tracker:
+    hostname: z2m-device-tracker
+    container_name: z2m-device-tracker
+    image: ghcr.io/tempus2016/z2m-device-tracker:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=Europe/Amsterdam
+      - MQTT_PORT=1883
+      - HA_URL=http://192.168.1.10:8123
+      - MQTT_SSL=false
+      - MQTT_SSL_VERIFY=true
+      - UI_PASSWORD=${UI_PASSWORD}
+      - MQTT_HOST=${MQTT_HOST}
+      - MQTT_USER=${MQTT_USER}
+      - MQTT_PASS=${MQTT_PASS}
+      - HA_TOKEN=${HA_TOKEN}
+    ports:
+      - 8099:8099/tcp
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/z2m-device-tracker:/data:rw
+      - ${APPFOLDER}/z2m-device-tracker/homeassistant:/homeassistant:ro
+networks:
+  proxy:
+    driver: bridge
+    external: true

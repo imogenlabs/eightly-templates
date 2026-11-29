@@ -1,0 +1,19 @@
+---
+services:
+  wallslide:
+    hostname: wallslide
+    container_name: wallslide
+    image: ghcr.io/stoatworks-labs/wallslide:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+    ports:
+      - 8543:80/tcp
+    networks:
+      - proxy
+networks:
+  proxy:
+    driver: bridge
+    external: true

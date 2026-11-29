@@ -5,17 +5,21 @@ services:
     container_name: nginx-proxy
     restart: unless-stopped
     ports:
-      - 80:80
+      # 80 and 443 belong to the box; nginx-proxy answers on 8081 and 8443 instead
+      - 8081:80
+      - 8443:443
     environment:
       - PUID=${PUID:-1000}
       - PGID=${PGID:-1000}
-      - TZ=${TZ}
+      - TZ=${TZ:-UTC}
     volumes:
-      - ${APPFOLDER}/nginx-proxy:/config
+      # nginx-proxy reads the other containers' settings through the Docker socket (upstream mounts it at /tmp/docker.sock, read-only)
+      - /var/run/docker.sock:/tmp/docker.sock:ro
+      - ${APPFOLDER}/nginx-proxy/certs:/etc/nginx/certs
     networks:
       - proxy
     healthcheck:
-      test: ["CMD-SHELL", "curl -fsS -o /dev/null 'http://127.0.0.1:80/' || exit 1"]
+      test: ["CMD-SHELL", "curl -sS -o /dev/null 'http://127.0.0.1:80/' || exit 1"]
       interval: 30s
       timeout: 10s
       retries: 3

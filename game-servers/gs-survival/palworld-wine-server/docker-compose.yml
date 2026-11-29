@@ -1,0 +1,48 @@
+---
+services:
+  palworld-wine-server:
+    hostname: palworld-wine-server
+    container_name: palworld-wine-server
+    image: ghcr.io/ripps818/docker-palworld-dedicated-server-wine:latest
+    restart: unless-stopped
+    environment:
+      - PGID=100
+      - PUID=99
+      - TZ=Etc/UTC
+      - SERVER_NAME=Palworld Wine Server
+      - MAX_PLAYERS=16
+      - COMMUNITY_SERVER=false
+      - CROSSPLAY_PLATFORMS=(Steam,Xbox,PS5,Mac)
+      - SERVER_SETTINGS_MODE=auto
+      - RESTAPI_ENABLED=true
+      - RESTAPI_PORT=8212
+      - RCON_ENABLED=false
+      - MULTITHREAD_ENABLED=true
+      - BACKUP_ENABLED=true
+      - BACKUP_CRON_EXPRESSION=0 * * * *
+      - BACKUP_RETENTION_POLICY=true
+      - BACKUP_RETENTION_AMOUNT_TO_KEEP=72
+      - PLAYER_DETECTION_ENABLED=true
+      - ALWAYS_UPDATE_ON_START=true
+      - STEAMCMD_VALIDATE_FILES=true
+      - AUTO_UPDATE_ENABLED=false
+      - WORKSHOP_MOD_UPDATE_CRON=0 */6 * * *
+      - INSTALL_UE4SS_EXPERIMENTAL=false
+      - ALLOW_CLIENT_MOD=true
+      - SERVER_PASSWORD=${SERVER_PASSWORD}
+      - ADMIN_PASSWORD=${ADMIN_PASSWORD}
+      - WORKSHOP_MOD_IDS=${WORKSHOP_MOD_IDS}
+      - STEAM_USERNAME=${STEAM_USERNAME}
+    ports:
+      - 8211:8211/udp
+      - 8212:8212/tcp
+      - 27015:27015/tcp
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/palworld-wine-server:/palworld:rw
+      - ${APPFOLDER}/palworld-wine-server/steam-cache:/home/steam/Steam:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

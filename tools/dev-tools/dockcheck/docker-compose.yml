@@ -1,6 +1,7 @@
 version: "3"
 services:
   dockcheck:
+    hostname: dockcheck
     image: mag37/dockcheck:latest
     container_name: dockcheck
     restart: unless-stopped
@@ -8,7 +9,8 @@ services:
       - PUID=${PUID:-1000}
       - PGID=${PGID:-1000}
       - TZ=${TZ}
-      - CRON_SCHEDULE=${DOCKCHECK_CRON_SCHEDULE}
-      - DOCKCHECK_ARGS=${DOCKCHECK_ARGS}
+      - CRON_SCHEDULE=${DOCKCHECK_CRON_SCHEDULE:-0 4 * * *}
+      # check only (-n): report which images have updates, never recreate containers
+      - DOCKCHECK_ARGS=${DOCKCHECK_ARGS:--m -n -x 10}
     volumes:
       - ${APPFOLDER}/dockcheck:/config

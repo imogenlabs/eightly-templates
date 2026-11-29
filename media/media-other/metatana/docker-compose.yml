@@ -1,0 +1,24 @@
+---
+services:
+  metatana:
+    hostname: metatana
+    container_name: metatana
+    image: ghcr.io/metatana/metatana-app:stable
+    restart: unless-stopped
+    environment:
+      - PGID=100
+      - PUID=99
+      - TZ=UTC
+      - METATANA_INSTALL_CHANNEL=unraid
+      - MEDIA_DIRS=/media
+    ports:
+      - 3000:3000/tcp
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/metatana:/app/data:rw
+      - ${APPFOLDER}/metatana/media:/media:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

@@ -1,0 +1,29 @@
+---
+services:
+  hermes-workspace:
+    hostname: hermes-workspace
+    container_name: hermes-workspace
+    image: ghcr.io/outsourc-e/hermes-workspace:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - HERMES_API_URL=http://Hermes-Agent:8642
+      - HERMES_DASHBOARD_URL=http://Hermes-Agent:9119
+      - HERMES_PASSWORD=hermes
+      - COOKIE_SECURE=0
+      - TRUST_PROXY=0
+      - HERMES_API_TOKEN=${HERMES_API_TOKEN}
+    ports:
+      - 3000:3000/tcp
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/hermes-workspace/config:/.hermes:rw
+      - ${APPFOLDER}/hermes-workspace/workspace:/workspace:rw
+    user: 99:100
+networks:
+  proxy:
+    driver: bridge
+    external: true

@@ -1,0 +1,23 @@
+---
+services:
+  blockslot:
+    hostname: blockslot
+    container_name: blockslot
+    image: ghcr.io/datbird/blockslot-server:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - BLOCKSLOT_PUBLIC_S3_PORT=3900
+    ports:
+      - 8761:8761/tcp
+      - 3900:3900/tcp
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/blockslot:/data:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

@@ -1,0 +1,30 @@
+---
+services:
+  openmausbot:
+    hostname: openmausbot
+    container_name: openmausbot
+    image: ghcr.io/milind-soni/openmausbot:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - OMB_LAN=1
+      - OMB_SERVER_NAME=unraid
+      - OMB_PUBLIC_URL=${OMB_PUBLIC_URL}
+      - OMB_PHONE_RELAY=${OMB_PHONE_RELAY}
+      - OMB_WEBHOOK_SOCKET=${OMB_WEBHOOK_SOCKET}
+      - OMB_WEBHOOK_PUBLIC_URL=${OMB_WEBHOOK_PUBLIC_URL}
+    ports:
+      - 8799:8799/tcp
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/openmausbot:/data:rw
+      - ${APPFOLDER}/openmausbot/run/openmausbot:/run/openmausbot:rw
+    user: 99:100
+    shm_size: 512m
+networks:
+  proxy:
+    driver: bridge
+    external: true

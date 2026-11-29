@@ -1,0 +1,17 @@
+{
+  "author": "judd",
+  "description": "A web interface for Lore, the open source version control system from Epic Games. Browse repositories, history, files and diffs. Compare branches, see file locks, and create repositories and branches. Open pages update when someone pushes.\n\nYou need a running Lore Server. The Lore Server template in this repository sets one up.\n\nSet Lore Server host to the IP or host name of your Lore Server. If it runs on this server, use your Eight.ly IP. Do not use localhost: inside the container, it points to the container itself. Clone commands in the web UI also show this address.\n\nThe web UI connects to the Lore Server on port 41337 for gRPC and port 41339 for file content. If you changed those host ports, add the variables LORE_GRPC_URL and LORE_HTTP_URL, such as http://[your Eight.ly IP]:41337.\n\nFirst start: open the container's log and copy the setup code. Open the web UI, paste the code, and create the admin account. The admin adds other people on the Users page. Viewers browse. Members also create repositories and branches. Admins also manage users.\n\nTo show who created each branch and repository, set Trust unsigned identity to true in the Lore Server template. Without it, Lore records web UI actions as unknown.\n\nThe Data folder holds the accounts database. Back it up to keep your accounts.\n\nKeep the web UI on your LAN. Do not forward its port. Accounts protect the web UI only. Anyone who can reach the Lore Server can still use the lore CLI. For access from outside, use a VPN.",
+  "displayName": "lore-webgui",
+  "iconUrl": "https://raw.githubusercontent.com/juddisjudd/unraid-templates/refs/heads/main/images/lore-webgui.png",
+  "name": "lore-webgui",
+  "projectUrl": "https://github.com/juddisjudd/lore-webgui",
+  "publisher": "juddisjudd",
+  "requiredEnv": [
+    "LORE_HOST",
+    "LORE_TOKEN"
+  ],
+  "source": "unraid-ca",
+  "supportUrl": "https://github.com/juddisjudd/lore-webgui/issues",
+  "iconSource": "https://raw.githubusercontent.com/juddisjudd/unraid-templates/refs/heads/main/images/lore-webgui.png",
+  "iconSha256": "63314f1de63270b0bd721e1814e8ab5cfd1de9aa622d28dc2fad54b13d82663b"
+}

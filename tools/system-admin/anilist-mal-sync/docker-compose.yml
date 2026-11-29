@@ -1,0 +1,23 @@
+---
+services:
+  anilist-mal-sync:
+    hostname: anilist-mal-sync
+    container_name: anilist-mal-sync
+    image: ghcr.io/tareku99/anilist-mal-sync:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=America/Boise
+      - SYNC_DASHBOARD_PASSWORD=${SYNC_DASHBOARD_PASSWORD}
+    ports:
+      - 18080:18080/tcp
+      - 23080:23080/tcp
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/anilist-mal-sync:/app/data:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

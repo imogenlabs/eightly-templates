@@ -1,0 +1,30 @@
+---
+services:
+  stash-stashapp:
+    hostname: stash-stashapp
+    container_name: stash-stashapp
+    image: stashapp/stash:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - STASH_CACHE=${STASH_CACHE}
+      - STASH_METADATA=${STASH_METADATA}
+      - STASH_GENERATED=${STASH_GENERATED}
+      - STASH_STASH=${STASH_STASH}
+    ports:
+      - 9999:9999/tcp
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/stash-stashapp/data:/data:rw
+      - ${APPFOLDER}/stash-stashapp/root/.stash:/root/.stash:rw
+      - ${APPFOLDER}/stash-stashapp/metadata:/metadata:rw
+      - ${APPFOLDER}/stash-stashapp/cache:/cache:rw
+      - ${APPFOLDER}/stash-stashapp/generated:/generated:rw
+      - ${APPFOLDER}/stash-stashapp/blobs:/blobs:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

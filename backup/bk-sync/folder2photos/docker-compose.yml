@@ -1,0 +1,24 @@
+---
+services:
+  folder2photos:
+    hostname: folder2photos
+    container_name: folder2photos
+    image: gjergjk/folder2photos:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=America/New_York
+      - WEB_PASSWORD=${WEB_PASSWORD}
+      - API_TOKEN=${API_TOKEN}
+    ports:
+      - 8080:8080/tcp
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/folder2photos:/config:rw
+      - ${APPFOLDER}/folder2photos/photos:/photos:ro
+networks:
+  proxy:
+    driver: bridge
+    external: true

@@ -1,0 +1,23 @@
+---
+services:
+  nodecast-tv-plus:
+    hostname: nodecast-tv-plus
+    container_name: nodecast-tv-plus
+    image: ghcr.io/mikaelkw/nodecast-tv-plus:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - JWT_SECRET=${JWT_SECRET}
+      - SESSION_SECRET=${SESSION_SECRET}
+    ports:
+      - 3000:3000/tcp
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/nodecast_tv_plus/data:/app/data:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

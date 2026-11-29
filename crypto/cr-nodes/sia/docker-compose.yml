@@ -3,13 +3,30 @@ services:
   sia:
     hostname: sia
     container_name: sia
-    image: mtlynch/sia
+    # Sia Foundation's walletd: the current Sia node and wallet. The old siad image (mtlynch/sia)
+    # was retired in 2020 and siad cannot follow the network since its June 2025 hardfork.
+    image: ghcr.io/siafoundation/walletd:latest
     restart: unless-stopped
     environment:
       - PGID=${PGID:-1000}
       - PUID=${PUID:-1000}
       - TZ=${TZ:-UTC}
-      - SIA_MODULES=gctw
-    network_mode: host
+      - WALLETD_API_PASSWORD=${SIA_API_PASSWORD}
+    # 9980 is the web UI and API (protected by the password above), 9981 is the Sia network (syncer) port.
+    ports:
+      - 9980:9980/tcp
+      - 9981:9981/tcp
+    networks:
+      - proxy
     volumes:
-      - ${APPFOLDER}/sia/sia-data:/sia-data:rw
+      - ${APPFOLDER}/sia/data:/data:rw
+    healthcheck:
+      test: ["CMD-SHELL", "bash -c 'exec 3<>/dev/tcp/127.0.0.1/9980' || exit 1"]
+      interval: 30s
+      timeout: 10s
+      retries: 5
+      start_period: 60s
+networks:
+  proxy:
+    driver: bridge
+    external: true

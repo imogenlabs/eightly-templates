@@ -1,0 +1,24 @@
+---
+services:
+  readarr-redux:
+    hostname: readarr-redux
+    container_name: readarr-redux
+    image: dervish/readarr-redux:latest
+    restart: unless-stopped
+    environment:
+      - PGID=100
+      - PUID=99
+      - TZ=Europe/London
+      - UMASK=022
+    ports:
+      - 8787:8787/tcp
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/readarr-redux:/config:rw
+      - ${APPFOLDER}/readarr-redux/books:/books:rw
+      - ${APPFOLDER}/readarr-redux/downloads:/downloads:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

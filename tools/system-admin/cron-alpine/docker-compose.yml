@@ -10,18 +10,17 @@ services:
       - PUID=${PUID:-1000}
       - TZ=${TZ:-UTC}
       - SMTP_TLS=${SMTP_TLS:-on}
-      - CRON_USER_UID=099
-      - CRON_USER_GID=099
+      - CRON_USER_UID=99
+      - CRON_USER_GID=99
       - CRON_USER=worker
       - CRON_USER_HOME=/worker
-      - CRON_ENTRYPOINT_PRE_DIR=/entrypoint.pre.d
       - CRON_SPEC_FILE=/crontab
       - CRON_VERBOSITY=${CRON_VERBOSITY:-8}
     networks:
       - proxy
     volumes:
       - ${APPFOLDER}/cron_alpine/crontab:/crontab:rw
-      - ${APPFOLDER}/cron_alpine/pre-run.d:/entrypoint.pre.d:rw
+      # no /entrypoint.pre.d bind: the entrypoint sources every file in that folder, and an empty one makes it exit (it runs `. /entrypoint.pre.d/*`)
 networks:
   proxy:
     driver: bridge

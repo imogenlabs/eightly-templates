@@ -1,0 +1,21 @@
+---
+services:
+  bgutil-provider:
+    hostname: bgutil-provider
+    container_name: bgutil-provider
+    image: brainicism/bgutil-ytdlp-pot-provider:1.3.2
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - TOKEN_TTL=${TOKEN_TTL}
+    ports:
+      - 4416:4416/tcp
+    networks:
+      - proxy
+    init: true
+networks:
+  proxy:
+    driver: bridge
+    external: true

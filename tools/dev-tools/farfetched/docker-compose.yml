@@ -1,0 +1,24 @@
+---
+services:
+  farfetched:
+    hostname: farfetched
+    container_name: farfetched
+    image: ghcr.io/pumpkinpieman/farfetched:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - FETCHER_DOWNLOAD_DELAY=120
+      - FETCHER_DOWNLOAD_DIR=/downloads
+    ports:
+      - 8088:80/tcp
+    networks:
+      - proxy
+    volumes:
+      - ${POOL_ROOT:-/mnt}/Downloads/models:/downloads:rw
+      - ${APPFOLDER}/farfetched/private:/var/www/html/private:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

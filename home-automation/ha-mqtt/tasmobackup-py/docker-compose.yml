@@ -1,0 +1,27 @@
+---
+services:
+  tasmobackup-py:
+    hostname: tasmobackup-py
+    container_name: tasmobackup-py
+    image: ghcr.io/blacksheep8732/tasmobackup-py:latest
+    restart: unless-stopped
+    environment:
+      - PGID=100
+      - PUID=99
+      - TZ=UTC
+      - TB_ADMIN_USER=admin
+      - TB_TASMOTA_USER=admin
+      - TB_AUTH_ENABLED=true
+      - TB_ADMIN_PASSWORD=${TB_ADMIN_PASSWORD}
+      - TB_TASMOTA_PASSWORD=${TB_TASMOTA_PASSWORD}
+      - TB_SECRET_KEY=${TB_SECRET_KEY}
+    ports:
+      - 8259:8000/tcp
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/tasmobackup-py:/data:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

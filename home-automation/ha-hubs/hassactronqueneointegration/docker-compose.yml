@@ -5,10 +5,23 @@ services:
     container_name: hassactronqueneointegration
     image: mikejmcguire/hass-actronque-amd64
     restart: unless-stopped
+    # The app reads only /data/options.json (no environment). Upstream's Home Assistant add-on writes it from
+    # its options; here the same file is written from the install settings each time the container starts.
+    entrypoint:
+      - /bin/sh
+      - -c
+      - |
+        printf '{"MQTTUser":"%s","MQTTPassword":"%s","MQTTBroker":"%s","PerZoneControls":false,"PollInterval":45,"QueUser":"%s","QuePassword":"%s"}' "$$ACTRON_MQTT_USER" "$$ACTRON_MQTT_PASSWORD" "$$ACTRON_MQTT_BROKER" "$$ACTRON_QUE_USER" "$$ACTRON_QUE_PASSWORD" > /data/options.json
+        exec dotnet hass-actronque.dll
     environment:
       - PGID=${PGID:-1000}
       - PUID=${PUID:-1000}
       - TZ=${TZ:-UTC}
+      - ACTRON_QUE_USER=${ACTRON_QUE_USER}
+      - ACTRON_QUE_PASSWORD=${ACTRON_QUE_PASSWORD}
+      - ACTRON_MQTT_BROKER=${ACTRON_MQTT_BROKER}
+      - ACTRON_MQTT_USER=${ACTRON_MQTT_USER:-}
+      - ACTRON_MQTT_PASSWORD=${ACTRON_MQTT_PASSWORD:-}
     networks:
       - proxy
     volumes:

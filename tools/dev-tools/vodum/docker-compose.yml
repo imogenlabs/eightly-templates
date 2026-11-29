@@ -1,0 +1,26 @@
+---
+services:
+  vodum:
+    hostname: vodum
+    container_name: vodum
+    image: nexius2/vodum:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - UID=99
+      - GID=100
+      - DATABASE_PATH=/appdata/database.db
+    ports:
+      - 8097:5000/tcp
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/vodum:/appdata:rw
+      - ${APPFOLDER}/vodum/logs:/logs:rw
+      - ${APPFOLDER}/vodum/backups:/backups:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

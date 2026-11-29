@@ -1,0 +1,15 @@
+{
+  "author": "nodiaque",
+  "description": "This Docker will download and install SteamCMD. It will also install Windrose and run it on Wine64.\n** Configuration are required after first run **\n\n**Network:**\nDirect Port:\nPort used are defined under Game Parameters. If you change them, you must remove and create the port binding.\n\nDyamic Port:\nRemove the queryport and port from the game parameter, remove the port binding and start using host network. You must also change serverdescription.json to change \"usedirectconnection\" from true to false.\n\n**Configuration:**\nYou must wait for the game to be fully initialize once, then shutdown the server to modify the config file.\nNEVER MODIFY WHILE THE CONTAINER IS RUNNING.\n\nThere is 2 configuration file.\nR5/ServerDescription.json is for the server itself (how it run). After first run, you must change these:\n\n\"IsPasswordProtected\": true,\n\"Password\": \"yourpassword\",\n\"UseDirectConnection\": true,\n\"DirectConnectionServerPort\": 7777,\n\nTo edit World configuration and settings, you edit the file WorldDescription.json. This file will be under a random named folder like R5/Saved/SaveProfiles/Default/RocksDB/game version/Worlds/world document id/WorldDescription.json\n\nReference:\nhttps://playwindrose.com/dedicated-server-guide/\n\n**Update Notice:** Simply restart the container if a newer version of the game is available.\n\n## Joining a game\nIf you don't use the direct port method, you must join using the invite code that you can find in ServerDescription.json",
+  "displayName": "Windrose",
+  "iconUrl": "https://raw.githubusercontent.com/nodiaque/unraid_template/master/nodiaque/images/windrose.png",
+  "name": "windrose-nodiaque",
+  "projectUrl": "https://steampowered.com/",
+  "publisher": "nodiaque",
+  "requiredEnv": [
+    "GAME_PARAMS"
+  ],
+  "source": "unraid-ca",
+  "iconSource": "https://raw.githubusercontent.com/nodiaque/unraid_template/master/nodiaque/images/windrose.png",
+  "iconSha256": "56f4b67eaddaca098208648cdd9583702625268c4c2c22819e81d0a002757abf"
+}

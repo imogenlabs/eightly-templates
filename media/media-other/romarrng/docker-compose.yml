@@ -1,0 +1,26 @@
+---
+services:
+  romarrng:
+    hostname: romarrng
+    container_name: romarrng
+    image: ghcr.io/snapetech-org/romarrng:latest
+    restart: unless-stopped
+    environment:
+      - PGID=100
+      - PUID=99
+      - TZ=Etc/UTC
+      - LIBRARY_KIND=folder
+      - LIBRARY_PATH=/roms
+    ports:
+      - 6868:6868/tcp
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/romarrng:/config:rw
+      - ${POOL_ROOT:-/mnt}/media/roms:/roms:rw
+      - ${POOL_ROOT:-/mnt}/downloads:/downloads:rw
+    init: true
+networks:
+  proxy:
+    driver: bridge
+    external: true

@@ -1,9 +1,14 @@
 {
   "name": "unifi-protect-backup",
   "displayName": "Unifi Protect Backup",
-  "description": "A Python based tool for backing up UniFi Protect event clips as they occur to cloud storage. By default it will backup clips locally to `/data` inside the container. However you can create an `rclo...",
+  "description": "A Python based tool for backing up UniFi Protect event clips as they occur. By default it backs clips up to the data folder on your array; add an rclone.conf to the app folder and set RCLONE_DESTINATION to send them to cloud storage instead. Enter the address, username and password of a local UniFi Protect user with access to your cameras when installing.",
   "projectUrl": "https://github.com/ep1cman/unifi-protect-backup",
   "supportUrl": "https://github.com/ep1cman/unifi-protect-backup/discussions",
   "author": "ep1cman",
-  "publisher": "ep1cman"
+  "publisher": "ep1cman",
+  "requiredEnv": [
+    "PROTECT_NVR_ADDRESS",
+    "PROTECT_NVR_USERNAME",
+    "PROTECT_NVR_PASSWORD"
+  ]
 }

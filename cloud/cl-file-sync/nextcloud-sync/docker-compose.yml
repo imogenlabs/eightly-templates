@@ -1,0 +1,26 @@
+---
+services:
+  nextcloud-sync:
+    hostname: nextcloud-sync
+    container_name: nextcloud-sync
+    image: ghcr.io/dkuhnke/nextcloud-sync:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - NEXTCLOUD_SLEEP=300
+      - NEXTCLOUD_SYNC_RETRIES=4
+      - NEXTCLOUD_RUN_ONCE=false
+      - NEXTCLOUD_DEBUG=false
+      - NEXTCLOUD_USER=${NEXTCLOUD_USER}
+      - NEXTCLOUD_PASS=${NEXTCLOUD_PASS}
+      - NEXTCLOUD_URL=${NEXTCLOUD_URL}
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/nextcloud-sync/data:/media/nextclouddata:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

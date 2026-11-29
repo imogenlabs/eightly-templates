@@ -1,0 +1,39 @@
+---
+services:
+  googlefindmytoolswebui:
+    hostname: googlefindmytoolswebui
+    container_name: googlefindmytoolswebui
+    image: ghcr.io/p6g9yhk6/googlefindmytools:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - GFMT_TLS_VALIDITY_DAYS=825
+      - DEFAULT_POLL_INTERVAL_S=300
+      - LOCATE_CONCURRENCY=5
+      - LOCATE_TIMEOUT_S=60
+      - QUERY_THROTTLE_MAX=20
+      - QUERY_THROTTLE_WINDOW_S=60
+      - QUERY_MIN_SPREAD_S=1
+      - HTTP_USER=${HTTP_USER}
+      - HTTP_PASSWORD=${HTTP_PASSWORD}
+      - SECRETS_ENCRYPTION_KEY=${SECRETS_ENCRYPTION_KEY}
+      - HTTPS_ENABLED=${HTTPS_ENABLED}
+      - GFMT_TLS_SAN=${GFMT_TLS_SAN}
+      - GFMT_TLS_CERT_PATH=${GFMT_TLS_CERT_PATH}
+      - GFMT_TLS_KEY_PATH=${GFMT_TLS_KEY_PATH}
+    ports:
+      - 4321:4321/tcp
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/googlefindmytools:/data:rw
+      - ${APPFOLDER}/googlefindmytoolswebui/firmware:/firmware:rw
+    shm_size: 1g
+    tmpfs:
+      - /run/gfmt-browser:rw,exec,nosuid,size=1g
+networks:
+  proxy:
+    driver: bridge
+    external: true

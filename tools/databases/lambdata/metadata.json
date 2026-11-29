@@ -1,0 +1,16 @@
+{
+  "author": "maybegrim",
+  "description": "LambData (formerly KilnDB) is a self-hosted database control plane for MySQL and MariaDB. It provisions isolated databases and credentials, mirrors external data, keeps git-style checkpoints you can roll back to or download, turns SQLite files into managed databases, and provides a web console, generated REST Data API, application authentication, realtime channels, TypeScript functions, and local object storage.\n\nLambData supervises its own MariaDB instance. The complete installation, including MariaDB data, metadata, encryption keys, checkpoints, stored objects, functions, and logs, is persisted in one /data directory. Back up the entire directory; the master.key file is required to decrypt stored credentials and secrets.\n\nOpen the Web UI after the container becomes healthy and complete the first-run setup. A new install asks for a one-time setup token, which is printed in the container log (click the container icon, then Logs). No default username or password is created.\n\nMariaDB listens only inside the container by default. To connect from another device, set LAMBDATA_MARIADB_BIND to 0.0.0.0 and expose the MariaDB port only on a trusted network.\n\nUpgrading from KilnDB: an existing KilnDB container stays on the last KilnDB version until you move it yourself. Back up your data folder, then edit the container, change the repository to ghcr.io/lambdatadb/lambdata:latest, and keep your existing data path (for example ${APPFOLDER}/kilndb). Existing KILNDB_ variables continue to work, and an existing install is not asked for a setup token. After the upgrade, tables that have no Data API policy refuse requests until you open that database's Data API, and application sign-up is off unless you had switched it on. The console shows what was refused. Old snapshots become checkpoints on first start.",
+  "displayName": "LambData",
+  "iconUrl": "https://raw.githubusercontent.com/maybegrim/unraid-templates/main/LambData/icon.png",
+  "name": "lambdata",
+  "projectUrl": "https://github.com/lambdatadb/lambdata",
+  "publisher": "lambdatadb",
+  "requiredEnv": [
+    "LAMBDATA_EXTRA_ORIGINS"
+  ],
+  "source": "unraid-ca",
+  "supportUrl": "https://github.com/lambdatadb/lambdata/issues",
+  "iconSource": "https://raw.githubusercontent.com/maybegrim/unraid-templates/main/LambData/icon.png",
+  "iconSha256": "9e63dcf60a6010de6fbfb2af7e8f65fc198fec537f0e46c31ddd9fd018557f8e"
+}

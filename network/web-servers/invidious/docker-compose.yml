@@ -5,18 +5,27 @@ services:
     container_name: invidious
     image: quay.io/invidious/invidious
     restart: unless-stopped
+    depends_on:
+      invidious-db:
+        condition: service_healthy
     environment:
-      - PGID=${PGID:-1000}
-      - PUID=${PUID:-1000}
-      - TZ=${TZ:-UTC}
+      TZ: ${TZ:-UTC}
+      # The image ships its own config.yml; this overrides it (config.example.yml lists every option).
+      INVIDIOUS_CONFIG: |
+        db:
+          dbname: invidious
+          user: kemal
+          password: ${INVIDIOUS_DB_PASSWORD}
+          host: invidious-db
+          port: 5432
+        check_tables: true
+        hmac_key: "${INVIDIOUS_HMAC_KEY}"
     ports:
       - 3000:3000/tcp
     networks:
       - proxy
-    volumes:
-      - ${APPFOLDER}/invidious/config/:/invidious/config:rw
     healthcheck:
-      test: ["CMD-SHELL", "wget --no-verbose --tries=1 --spider http://127.0.0.1:3000/ || exit 1"]
+      test: ["CMD-SHELL", "wget --no-verbose --tries=1 --spider http://127.0.0.1:3000/api/v1/stats || exit 1"]
       interval: 30s
       timeout: 10s
       retries: 3
@@ -31,6 +40,25 @@ services:
       - "traefik.http.routers.invidious-rtr.middlewares=chain-authelia@file"
       - "traefik.http.routers.invidious-rtr.service=invidious-svc"
       - "traefik.http.services.invidious-svc.loadbalancer.server.port=3000"
+  invidious-db:
+    hostname: invidious-db
+    container_name: invidious-db
+    image: docker.io/library/postgres:14
+    restart: unless-stopped
+    environment:
+      - POSTGRES_DB=invidious
+      - POSTGRES_USER=kemal
+      - POSTGRES_PASSWORD=${INVIDIOUS_DB_PASSWORD}
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/invidious/db:/var/lib/postgresql/data:rw
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U kemal -d invidious"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 20s
 networks:
   proxy:
     driver: bridge

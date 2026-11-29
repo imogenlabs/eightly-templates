@@ -1,0 +1,36 @@
+# Minimal headscale configuration, trimmed from upstream's docs/ref/config-example.yaml.
+# server_url is replaced at start by HEADSCALE_SERVER_URL from the compose file.
+server_url: http://127.0.0.1:8085
+listen_addr: 0.0.0.0:8085
+metrics_listen_addr: 0.0.0.0:9090
+unix_socket: /var/run/headscale/headscale.sock
+unix_socket_permission: "0770"
+
+noise:
+  private_key_path: /var/lib/headscale/noise_private.key
+
+prefixes:
+  v4: 100.64.0.0/10
+  v6: fd7a:115c:a1e0::/48
+
+derp:
+  server:
+    enabled: false
+  urls:
+    - https://controlplane.tailscale.com/derpmap/default
+  auto_update_enabled: true
+  update_frequency: 3h
+
+database:
+  type: sqlite
+  sqlite:
+    path: /var/lib/headscale/db.sqlite
+    write_ahead_log: true
+
+# No global nameservers are set, so headscale must not override the node's own DNS.
+dns:
+  magic_dns: true
+  base_domain: tailnet.internal
+  override_local_dns: false
+  nameservers:
+    global: []

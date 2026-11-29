@@ -1,0 +1,38 @@
+---
+services:
+  x-onu-sfpp-dashboard:
+    hostname: x-onu-sfpp-dashboard
+    container_name: x-onu-sfpp-dashboard
+    image: ghcr.io/jpetovello/x-onu-sfpp-dashboard:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - ONT_URL=https://192.168.11.1/cgi-bin/luci/8311/metrics
+      - POLL_SECONDS=10
+      - DASHBOARD_AUTH_MODE=basic
+      - SSH_ENABLED=false
+      - SSH_HOST=192.168.11.1
+      - SSH_PORT=22
+      - SSH_USER=root
+      - SSH_POLL_SECONDS=30
+      - SSH_TIMEOUT=10
+      - SSH_COMMAND_TIMEOUT=30
+      - REQUEST_TIMEOUT=5
+      - DATA_DIR=/data
+      - DASHBOARD_AUTH_USERNAME=${DASHBOARD_AUTH_USERNAME}
+      - DASHBOARD_AUTH_PASSWORD=${DASHBOARD_AUTH_PASSWORD}
+      - DASHBOARD_PUBLIC_ORIGIN=${DASHBOARD_PUBLIC_ORIGIN}
+      - DASHBOARD_TRUSTED_PROXY_IPS=${DASHBOARD_TRUSTED_PROXY_IPS}
+      - SSH_PASSWORD=${SSH_PASSWORD}
+    ports:
+      - 8766:8080/tcp
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/x-onu-dashboard:/data:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

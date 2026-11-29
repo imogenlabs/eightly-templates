@@ -1,0 +1,22 @@
+---
+services:
+  tidyquest:
+    hostname: tidyquest
+    container_name: tidyquest
+    image: tidyquest/tidyquest:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - JWT_SECRET=${JWT_SECRET}
+    ports:
+      - 3020:3000/tcp
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/tidyquest:/app/data:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

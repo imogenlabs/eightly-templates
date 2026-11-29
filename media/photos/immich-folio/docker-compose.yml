@@ -1,0 +1,23 @@
+---
+services:
+  immich-folio:
+    hostname: immich-folio
+    container_name: immich-folio
+    image: ghcr.io/ralksta/immich-folio:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - AUTH_SECRET=${AUTH_SECRET}
+      - ADMIN_PASSWORD=${ADMIN_PASSWORD}
+    ports:
+      - 7211:7211/tcp
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/immich-folio/content:/app/content:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

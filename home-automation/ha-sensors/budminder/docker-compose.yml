@@ -1,0 +1,28 @@
+---
+services:
+  budminder:
+    hostname: budminder
+    container_name: budminder
+    image: ghcr.io/sirbusta/budminder:latest
+    restart: unless-stopped
+    environment:
+      - PGID=100
+      - PUID=99
+      - TZ=UTC
+      - BUDMINDER_DB_DRIVER=sqlite
+      - BUDMINDER_DB_PORT=5432
+      - BUDMINDER_DB_HOST=${BUDMINDER_DB_HOST}
+      - BUDMINDER_DB_USER=${BUDMINDER_DB_USER}
+      - BUDMINDER_DB_PASSWORD=${BUDMINDER_DB_PASSWORD}
+      - BUDMINDER_DB_NAME=${BUDMINDER_DB_NAME}
+    ports:
+      - 8091:8080/tcp
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/budminder/data:/app/data:rw
+      - ${APPFOLDER}/budminder/uploads:/app/uploads:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

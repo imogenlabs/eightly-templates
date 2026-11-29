@@ -1,0 +1,21 @@
+---
+services:
+  fluxmq-dashboard:
+    hostname: fluxmq-dashboard
+    container_name: fluxmq-dashboard
+    image: ghcr.io/absmach/fluxmq-dashboard:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - FLUXMQ_API_URL=${FLUXMQ_API_URL}
+      - FLUXMQ_NODE_URLS=${FLUXMQ_NODE_URLS}
+    ports:
+      - 3001:3001/tcp
+    networks:
+      - proxy
+networks:
+  proxy:
+    driver: bridge
+    external: true

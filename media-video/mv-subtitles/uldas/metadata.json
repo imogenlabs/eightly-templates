@@ -1,0 +1,17 @@
+{
+  "author": "mrcorehh",
+  "description": "ULDAS (Undefined Language Detector for Audio and Subtitles) scans video and subtitle files for audio and subtitle tracks tagged as undefined or unknown, extracts samples, uses Whisper speech recognition to detect the audio language, detects subtitle language (including FORCED and SDH flags), and writes the correct language codes back to the file metadata. Optionally remuxes non-MKV video to MKV first. Includes a WebUI on port 2119 for settings, scheduler and logs.\n\nSetup:\n1. Map each media library you want scanned to a path inside the container (e.g. /folder1, /folder2). Add more paths as needed.\n2. Start the container once, then edit /appdata/uldas/config.yml (or use the WebUI Settings page) so the 'path' list matches the container-side paths you mapped.\n3. CRON_SCHEDULE and SCHEDULE_HOURS are only read on first launch. After that the schedule is managed in the WebUI under Settings, Scheduler.\n4. ULDAS does not run on container start by default. Trigger a run from the WebUI dashboard or enable Run on Startup in Settings.\n\nWarning: with remux_to_mkv enabled the original non-MKV file is deleted after a successful remux. Use dry_run: true in config.yml to test first.\n\nOptional NVIDIA GPU: install the Nvidia Driver plugin, set Extra Parameters to --runtime=nvidia and fill in NVIDIA_VISIBLE_DEVICES with your GPU UUID. Set device to cuda in config.yml.",
+  "displayName": "uldas",
+  "iconUrl": "https://raw.githubusercontent.com/MrCorehh/unraid-templates/main/netplexflix/uldas.png",
+  "name": "uldas",
+  "projectUrl": "https://github.com/netplexflix/ULDAS",
+  "publisher": "netplexflix",
+  "requiredEnv": [
+    "NVIDIA_VISIBLE_DEVICES",
+    "SCHEDULE_HOURS"
+  ],
+  "source": "unraid-ca",
+  "supportUrl": "https://github.com/netplexflix/ULDAS/issues",
+  "iconSource": "https://raw.githubusercontent.com/MrCorehh/unraid-templates/main/netplexflix/uldas.png",
+  "iconSha256": "a5fc48da210abf4263deeca954c72f2303ed7a1c16771de10aef53d37d629110"
+}

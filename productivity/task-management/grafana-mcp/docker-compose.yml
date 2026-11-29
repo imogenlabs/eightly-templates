@@ -1,0 +1,25 @@
+---
+services:
+  grafana-mcp:
+    hostname: grafana-mcp
+    container_name: grafana-mcp
+    image: grafana/mcp-grafana:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - GRAFANA_URL=http://GRAFANA-HOST-IP:3000
+      - GRAFANA_SERVICE_ACCOUNT_TOKEN=${GRAFANA_SERVICE_ACCOUNT_TOKEN}
+      - GRAFANA_ORG_ID=${GRAFANA_ORG_ID}
+      - GRAFANA_EXTRA_HEADERS=${GRAFANA_EXTRA_HEADERS}
+    ports:
+      - 8000:8000/tcp
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/mcp-grafana:/appdata:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

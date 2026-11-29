@@ -1,0 +1,24 @@
+---
+services:
+  xknx-editor:
+    hostname: xknx-editor
+    container_name: xknx-editor
+    image: ghcr.io/xknx/xknx-editor-web:latest
+    restart: unless-stopped
+    environment:
+      - PGID=100
+      - PUID=99
+      - TZ=UTC
+      - UMASK=000
+      - XKNX_WEB_PASSWORD=${XKNX_WEB_PASSWORD}
+    ports:
+      - 8080:8080/tcp
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/xknx-editor/data:/data:rw
+      - ${APPFOLDER}/xknx-editor/projects:/projects:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

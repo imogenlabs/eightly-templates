@@ -1,0 +1,29 @@
+---
+services:
+  pullbox:
+    hostname: pullbox
+    container_name: pullbox
+    image: ghcr.io/pullboxapp/pullbox:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=America/New_York
+      - PULLBOX_DB_URL=sqlite+aiosqlite:////data/pullbox.db
+      - PULLBOX_SQLITE_JOURNAL_MODE=WAL
+      - PULLBOX_LIBRARY_ROOT=/comics
+      - PULLBOX_COVERS_DIR=/comics/.covers
+      - PULLBOX_READER_ENABLED=true
+    ports:
+      - 8585:8585/tcp
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/pullbox:/data:rw
+      - ${APPFOLDER}/pullbox/comics:/comics:rw
+      - ${APPFOLDER}/pullbox/downloads:/downloads:rw
+      - ${APPFOLDER}/pullbox/imports:/imports:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

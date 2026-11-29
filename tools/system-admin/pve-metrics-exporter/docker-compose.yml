@@ -1,0 +1,23 @@
+---
+services:
+  pve-metrics-exporter:
+    hostname: pve-metrics-exporter
+    container_name: pve-metrics-exporter
+    image: ghcr.io/drumandbytes/pve-metrics-exporter:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - PROXMOX_URL=https://192.168.1.10:8006
+      - PROXMOX_INSECURE_SKIP_VERIFY=true
+      - TEMPERATURE_UNIT=celsius
+      - PROXMOX_TOKEN=${PROXMOX_TOKEN}
+    ports:
+      - 9221:9221/tcp
+    networks:
+      - proxy
+networks:
+  proxy:
+    driver: bridge
+    external: true

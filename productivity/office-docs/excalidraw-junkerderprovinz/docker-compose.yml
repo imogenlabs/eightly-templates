@@ -1,0 +1,24 @@
+---
+services:
+  excalidraw-junkerderprovinz:
+    hostname: excalidraw-junkerderprovinz
+    container_name: excalidraw-junkerderprovinz
+    image: junkerderprovinz/excalidraw:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=Europe/Berlin
+      - ENABLE_LIBRARY=false
+      - ENABLE_AI=false
+    ports:
+      - 8443:443/tcp
+      - 8080:80/tcp
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/excalidraw:/config:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

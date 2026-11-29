@@ -3,33 +3,38 @@ services:
   librechat:
     hostname: librechat
     container_name: librechat
-    image: ghcr.io/danny-avila/librechat:latest
+    image: ghcr.io/librechat-ai/librechat:latest
     restart: unless-stopped
+    user: "${PUID:-1000}:${PGID:-1000}"
+    depends_on:
+      librechat-mongo:
+        condition: service_healthy
     environment:
-      - PGID=${PGID:-1000}
-      - PUID=${PUID:-1000}
       - TZ=${TZ:-UTC}
       - HOST=0.0.0.0
-      - DOMAIN_CLIENT=http://[IP]:[PORT:3080]
-      - DOMAIN_SERVER=http://[IP]:[PORT:3080]
+      - DOMAIN_CLIENT=http://${DOMAIN:-localhost}:3080
+      - DOMAIN_SERVER=http://${DOMAIN:-localhost}:3080
+      - MONGO_URI=mongodb://librechat-mongo:27017/LibreChat
       - OPENAI_API_KEY=user_provided
       - SEARCH=false
-      - UID=99
-      - GID=100
-      - MONGO_URI=${LIBRECHAT_MONGO_URI}
+      # with CREDS_KEY, CREDS_IV and the JWT secrets left unset, LibreChat makes its own and keeps them here
+      - LIBRECHAT_TEMP_CREDENTIALS_PATH=/app/data/.env.temp
     ports:
       - 3080:3080/tcp
     networks:
       - proxy
     volumes:
       - ${APPFOLDER}/librechat/images:/app/client/public/images:rw
+      - ${APPFOLDER}/librechat/uploads:/app/uploads:rw
       - ${APPFOLDER}/librechat/logs:/app/logs:rw
+      - ${APPFOLDER}/librechat/skill:/app/skill:rw
+      - ${APPFOLDER}/librechat/data:/app/data:rw
     healthcheck:
-      test: ["CMD-SHELL", "wget --no-verbose --tries=1 --spider http://127.0.0.1:3080/ || exit 1"]
+      test: ["CMD-SHELL", "wget -q -O /dev/null http://127.0.0.1:3080/health || exit 1"]
       interval: 30s
       timeout: 10s
       retries: 3
-      start_period: 30s
+      start_period: 60s
     labels:
       - "traefik.enable=true"
       - "traefik.docker.network=proxy"
@@ -40,6 +45,23 @@ services:
       - "traefik.http.routers.librechat-rtr.middlewares=chain-authelia@file"
       - "traefik.http.routers.librechat-rtr.service=librechat-svc"
       - "traefik.http.services.librechat-svc.loadbalancer.server.port=3080"
+  librechat-mongo:
+    hostname: librechat-mongo
+    container_name: librechat-mongo
+    # MongoDB 8 refuses kernels 6.19-7.0.13 (SERVER-121912); back to 8 once fixed or once boxes run kernel 7.2.15+.
+    image: mongo:7
+    restart: unless-stopped
+    command: mongod --noauth
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/librechat/mongo:/data/db:rw
+    healthcheck:
+      test: ["CMD-SHELL", "mongosh --quiet --eval 'db.adminCommand(\"ping\")'"]
+      interval: 10s
+      timeout: 10s
+      retries: 5
+      start_period: 30s
 networks:
   proxy:
     driver: bridge

@@ -3,12 +3,12 @@ services:
   adsb-adsbexchange:
     hostname: adsb-adsbexchange
     container_name: adsb-adsbexchange
-    image: mikenye/adsbexchange
+    image: ghcr.io/sdr-enthusiasts/docker-adsbexchange:latest
     restart: unless-stopped
     environment:
       - PGID=${PGID:-1000}
       - PUID=${PUID:-1000}
-      - TZ=America/Chicago
+      - TZ=${TZ:-UTC}
       - BEASTPORT=30005
       - ALT=182m
       - LAT=${LAT}
@@ -16,6 +16,9 @@ services:
       - BEASTHOST=${BEASTHOST}
       - SITENAME=${SITENAME}
       - UUID=${UUID}
+    # s6 needs /run mounted as tmpfs or the container exits at start (upstream README)
+    tmpfs:
+      - /run:rw,nosuid,nodev,exec,relatime,size=64M,uid=1000,gid=1000
     networks:
       - proxy
 networks:

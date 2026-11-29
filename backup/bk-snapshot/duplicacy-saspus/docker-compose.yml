@@ -1,0 +1,26 @@
+---
+services:
+  duplicacy-saspus:
+    hostname: duplicacy-saspus
+    container_name: duplicacy-saspus
+    image: saspus/duplicacy-web:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - USR_ID=99
+      - GRP_ID=100
+    ports:
+      - 3875:3875/tcp
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/Duplicacy/config:/config:rw
+      - ${APPFOLDER}/Duplicacy/cache:/cache:rw
+      - ${APPFOLDER}/duplicacy-saspus/backuproot:/backuproot:rw
+      - ${APPFOLDER}/Duplicacy/logs:/logs:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

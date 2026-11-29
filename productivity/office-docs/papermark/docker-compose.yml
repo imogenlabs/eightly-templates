@@ -1,12 +1,69 @@
-version: "3"
+---
 services:
   papermark:
-    image: ghcr.io/avnox-com/papermark:latest
+    hostname: papermark
     container_name: papermark
+    image: ghcr.io/avnox-com/papermark:latest
+    restart: unless-stopped
+    # The image's own start script runs `node server.js`, but the image does not
+    # contain that file; start Next.js directly after preparing the database.
+    entrypoint: ["/bin/sh", "-c", "npx prisma db push --skip-generate && exec npx next start -H 0.0.0.0 -p 3000"]
+    depends_on:
+      papermark-db:
+        condition: service_healthy
+    environment:
+      - TZ=${TZ:-UTC}
+      - NODE_ENV=production
+      - NEXTAUTH_URL=${PAPERMARK_PUBLIC_URL:-http://localhost:3000}
+      - NEXT_PUBLIC_BASE_URL=${PAPERMARK_PUBLIC_URL:-http://localhost:3000}
+      - NEXTAUTH_SECRET=${PAPERMARK_SECRET_KEY}
+      - NEXT_PRIVATE_VERIFICATION_SECRET=${PAPERMARK_VERIFICATION_SECRET}
+      - NEXT_PRIVATE_DOCUMENT_PASSWORD_KEY=${PAPERMARK_ENCRYPTION_KEY}
+      - DATABASE_URL=postgresql://papermark:${PAPERMARK_DB_PASSWORD}@papermark-db:5432/papermark?schema=public
+      - POSTGRES_PRISMA_URL=postgresql://papermark:${PAPERMARK_DB_PASSWORD}@papermark-db:5432/papermark?schema=public
+      - POSTGRES_PRISMA_URL_NON_POOLING=postgresql://papermark:${PAPERMARK_DB_PASSWORD}@papermark-db:5432/papermark?schema=public
+      - POSTGRES_URL_NON_POOLING=postgresql://papermark:${PAPERMARK_DB_PASSWORD}@papermark-db:5432/papermark?schema=public
+    ports:
+      - 3000:3000/tcp
+    networks:
+      - proxy
+    healthcheck:
+      test: ["CMD-SHELL", "curl -s -o /dev/null http://127.0.0.1:3000/"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 180s
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.papermark-rtr.entrypoints=https"
+      - "traefik.http.routers.papermark-rtr.rule=Host(`papermark.${DOMAIN}`)"
+      - "traefik.http.routers.papermark-rtr.tls=true"
+      - "traefik.http.routers.papermark-rtr.tls.certresolver=cloudflare"
+      - "traefik.http.routers.papermark-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.papermark-rtr.service=papermark-svc"
+      - "traefik.http.services.papermark-svc.loadbalancer.server.port=3000"
+  papermark-db:
+    hostname: papermark-db
+    container_name: papermark-db
+    image: postgres:16-alpine
     restart: unless-stopped
     environment:
-      - PUID=${PUID:-1000}
-      - PGID=${PGID:-1000}
-      - TZ=${TZ}
+      - POSTGRES_USER=papermark
+      - POSTGRES_PASSWORD=${PAPERMARK_DB_PASSWORD}
+      - POSTGRES_DB=papermark
+      - PGDATA=/var/lib/postgresql/data/pgdata
+    networks:
+      - proxy
     volumes:
-      - ${APPFOLDER}/papermark:/config
+      - ${APPFOLDER}/papermark/db:/var/lib/postgresql/data:rw
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U papermark -d papermark"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 30s
+networks:
+  proxy:
+    driver: bridge
+    external: true

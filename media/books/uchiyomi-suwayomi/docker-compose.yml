@@ -1,0 +1,32 @@
+---
+services:
+  uchiyomi-suwayomi:
+    hostname: uchiyomi-suwayomi
+    container_name: uchiyomi-suwayomi
+    image: ghcr.io/suwayomi/suwayomi-server:v2.4.2366
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=Etc/UTC
+      - FLARESOLVERR_ENABLED=true
+      - JAVA_TOOL_OPTIONS=-Xmx768m -XX:+UseSerialGC
+      - MALLOC_ARENA_MAX=2
+      - AUTO_DOWNLOAD_CHAPTERS=false
+      - DOWNLOAD_AS_CBZ=true
+      - WEB_UI_ENABLED=false
+      - AUTH_MODE=basic_auth
+      - AUTH_USERNAME=uchiyomi
+      - FLARESOLVERR_URL=${FLARESOLVERR_URL}
+      - AUTH_PASSWORD=${AUTH_PASSWORD}
+    ports:
+      - 4567:4567/tcp
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/uchiyomi-suwayomi:/home/suwayomi/.local/share/Tachidesk:rw
+    mem_limit: 2048m
+networks:
+  proxy:
+    driver: bridge
+    external: true

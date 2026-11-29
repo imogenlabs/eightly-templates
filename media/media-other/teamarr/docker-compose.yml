@@ -1,0 +1,21 @@
+---
+services:
+  teamarr:
+    hostname: teamarr
+    container_name: teamarr
+    image: ghcr.io/pharaoh-labs/teamarr:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=America/New_York
+    ports:
+      - 9195:9195/tcp
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/teamarr:/app/data:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

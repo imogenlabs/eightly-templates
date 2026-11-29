@@ -5,10 +5,15 @@ services:
     container_name: weechat
     image: weechat/weechat:latest
     restart: unless-stopped
+    # WeeChat is a terminal program and exits at once without a terminal (upstream's compose sets both).
+    stdin_open: true
+    tty: true
     environment:
       - PGID=${PGID:-1000}
       - PUID=${PUID:-1000}
       - TZ=${TZ:-UTC}
+      - TERM=xterm-256color
+      - LANG=C.UTF-8
     networks:
       - proxy
     volumes:

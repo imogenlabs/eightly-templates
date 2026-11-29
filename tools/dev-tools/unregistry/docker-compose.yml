@@ -1,12 +1,27 @@
-version: "3"
+---
 services:
   unregistry:
-    image: ghcr.io/psviderski/unregistry:latest
+    hostname: unregistry
     container_name: unregistry
+    image: ghcr.io/psviderski/unregistry:latest
     restart: unless-stopped
     environment:
-      - PUID=${PUID:-1000}
-      - PGID=${PGID:-1000}
-      - TZ=${TZ}
+      - TZ=${TZ:-UTC}
+    ports:
+      - 5000:5000/tcp
+    networks:
+      - proxy
     volumes:
-      - ${APPFOLDER}/unregistry:/config
+      # unregistry stores pushed images straight in the host's containerd image store,
+      # so it needs containerd's socket (upstream README, "Run unregistry locally")
+      - /run/containerd/containerd.sock:/run/containerd/containerd.sock
+    healthcheck:
+      test: ["CMD-SHELL", "wget -q -O /dev/null http://127.0.0.1:5000/v2/ || exit 1"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 30s
+networks:
+  proxy:
+    driver: bridge
+    external: true

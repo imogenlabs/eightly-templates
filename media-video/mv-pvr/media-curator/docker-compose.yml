@@ -1,0 +1,22 @@
+---
+services:
+  media-curator:
+    hostname: media-curator
+    container_name: media-curator
+    image: ghcr.io/asherflynt/media-curator:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=America/New_York
+    ports:
+      - 8420:8420/tcp
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/media-curator:/data:rw
+      - ${POOL_ROOT:-/mnt}/media:/media:ro
+networks:
+  proxy:
+    driver: bridge
+    external: true

@@ -1,0 +1,22 @@
+---
+services:
+  urbit:
+    hostname: urbit
+    container_name: urbit
+    image: tloncorp/urbit:v1.8
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+    ports:
+      - 8088:8088/tcp
+      - 34343:34343/udp
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/urbit:/urbit:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

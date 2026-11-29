@@ -1,0 +1,21 @@
+---
+services:
+  metamagic:
+    hostname: metamagic
+    container_name: metamagic
+    image: ghcr.io/drxen00/metamagic:latest
+    restart: unless-stopped
+    environment:
+      - PGID=100
+      - PUID=99
+      - TZ=UTC
+    ports:
+      - 3800:3800/tcp
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/metamagic:/config:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

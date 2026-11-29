@@ -1,0 +1,34 @@
+---
+services:
+  prusa-print-monitor:
+    hostname: prusa-print-monitor
+    container_name: prusa-print-monitor
+    image: ghcr.io/jbat66/prusa-print-monitor:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=America/Denver
+      - PRINTER_URL=http://X.X.X.X/api/v1/status
+      - API_USER=maker
+      - API_KEY=PUT-KEY-HERE
+      - REFRESH_SECONDS=60
+      - ALERT=false
+      - CAMERA=false
+      - CAMERA_URL=rtsp://x.x.x.x/live
+      - ALERT_REPEAT_SECONDS=60
+      - REQUEST_TIMEOUT_SECONDS=10
+      - DEFAULT_LAYOUT=desktop
+      - SOUND_FILE=/mnt/user/appdata/prusa-print-monitor/sounds/AlarmSoundEffect.mp3
+    ports:
+      - 8085:8085/tcp
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/prusa-print-monitor/sounds:/sounds:rw
+    security_opt:
+      - no-new-privileges:true
+networks:
+  proxy:
+    driver: bridge
+    external: true

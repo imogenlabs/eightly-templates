@@ -1,0 +1,35 @@
+---
+services:
+  accounts-balance-tracker:
+    hostname: accounts-balance-tracker
+    container_name: accounts-balance-tracker
+    image: ghcr.io/dodert/accounts-balance-tracker:latest
+    restart: unless-stopped
+    environment:
+      - PGID=100
+      - PUID=99
+      - TZ=UTC
+      - DEFAULT_CURRENCY=EUR
+      - FX_URL=https://api.frankfurter.app
+      - AUTH_TOTP=false
+      - MULTI_USER=false
+      - ACCOUNT_DAYS=30
+      - MAX_USERS=100
+      - MAX_DB_MB=10
+      - COUNTRY_DB=true
+      - FX_DAILY_LIMIT=30
+      - BACKUP_KEEP=7
+      - API_DOCS=false
+      - FORWARDED_ALLOW_IPS=127.0.0.1,::1,10.0.0.0/8,172.16.0.0/12,192.168.0.0/16,fc00::/7
+      - AUTH_USERNAME=${AUTH_USERNAME}
+      - AUTH_PASSWORD=${AUTH_PASSWORD}
+    ports:
+      - 8085:80/tcp
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/accounts-balance-tracker:/data:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

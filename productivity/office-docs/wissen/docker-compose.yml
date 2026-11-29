@@ -1,0 +1,23 @@
+---
+services:
+  wissen:
+    hostname: wissen
+    container_name: wissen
+    image: ghcr.io/orohde/wissen:latest
+    restart: unless-stopped
+    environment:
+      - PGID=100
+      - PUID=99
+      - TZ=Europe/Berlin
+      - UMASK=0002
+    ports:
+      - 8460:8000/tcp
+    networks:
+      - proxy
+    volumes:
+      - ${POOL_ROOT:-/mnt}/Wissen:/wissen:rw
+      - ${APPFOLDER}/wissen:/data:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

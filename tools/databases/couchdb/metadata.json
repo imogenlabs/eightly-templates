@@ -1,0 +1,15 @@
+{
+  "author": "junkerderprovinz",
+  "description": "Apache CouchDB is a document database that speaks HTTP and stores JSON. It is the sync\nbackend behind Obsidian LiveSync and many offline-first apps. This is a plug-and-play\nEight.ly Community Applications template that wraps the official couchdb image (3.x),\nfixed so your data and settings actually survive a container recreate or update.\n\nWHY THIS TEMPLATE EXISTS: the old community CouchDB template maps the 1.x data path\n(/usr/local/var/lib/couchdb). On the current 3.x image the real data lives in\n/opt/couchdb/data and the config in /opt/couchdb/etc/local.d - if those are not mapped,\nyour databases sit in an anonymous Docker volume and CORS resets on every recreate.\nThis template maps both to appdata, so nothing is lost.\n\nFIRST-RUN SETUP (two quick steps, see the README):\n1. Set an Admin User + Admin Password below (CouchDB 3.x will not start without an admin).\n2. After it starts, finish the single-node setup so the system databases are created -\nrun once on the Eight.ly console (replace IP / user / pass):\ncurl -X POST -u admin:PASS http://SERVER_IP:5984/_cluster_setup -H \"Content-Type: application/json\" -d '{\"action\":\"enable_single_node\",\"bind_address\":\"0.0.0.0\",\"username\":\"admin\",\"password\":\"PASS\",\"port\":5984,\"singlenode\":true}'\n\nOBSIDIAN LIVESYNC / BROWSER APPS need CORS. The image regenerates docker.ini from the\nadmin env on every start, so CORS set in Fauxton is wiped on recreate. Instead drop a\npersistent file at appdata/couchdb/local.d/10-cors.ini (full contents in the README) -\nit is preserved forever. Then browse to http://SERVER_IP:5984/_utils/ (Fauxton).\n\nDetailed README (setup, CORS file, backup, reverse proxy): https://github.com/junkerderprovinz/Eight.ly-apps/blob/main/couchdb/README.md",
+  "displayName": "couchdb",
+  "iconUrl": "https://raw.githubusercontent.com/junkerderprovinz/unraid-apps/main/couchdb/icon.png?v=2",
+  "name": "couchdb",
+  "projectUrl": "https://couchdb.apache.org",
+  "requiredEnv": [
+    "COUCHDB_PASSWORD",
+    "COUCHDB_SECRET"
+  ],
+  "source": "unraid-ca",
+  "iconSource": "https://raw.githubusercontent.com/junkerderprovinz/unraid-apps/main/couchdb/icon.png?v=2",
+  "iconSha256": "fbbabb96a6cf209a4c14fb40118b180d77cbd7aff2bb25d866ec311484ed5674"
+}

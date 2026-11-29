@@ -1,0 +1,29 @@
+---
+services:
+  rackmon:
+    hostname: rackmon
+    container_name: rackmon
+    image: rackmon/rackmon:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - RACKMON_DATABASE_URL=sqlite:////data/rackmon.db
+      - RACKMON_ENVIRONMENT=production
+      - RACKMON_POLLER_USE_SIMULATOR=true
+      - RACKMON_SEED_DEMO_DATA=true
+      - RACKMON_UPDATE_CHECK_ENABLED=false
+      - RACKMON_JWT_SECRET=${RACKMON_JWT_SECRET}
+      - RACKMON_MASTER_KEY=${RACKMON_MASTER_KEY}
+      - RACKMON_ADMIN_PASSWORD=${RACKMON_ADMIN_PASSWORD}
+    ports:
+      - 8000:8000/tcp
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/rackmon:/data:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

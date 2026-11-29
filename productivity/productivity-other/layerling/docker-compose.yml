@@ -1,0 +1,27 @@
+---
+services:
+  layerling:
+    hostname: layerling
+    container_name: layerling
+    image: ghcr.io/henmedia/layerling:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - LAYERLING_SHARED_PROJECTS_DIR=/shared-projects
+      - LAYERLING_MCP_REMOTE=false
+      - LAYERLING_MCP_TOKEN=${LAYERLING_MCP_TOKEN}
+      - LAYERLING_MCP_ALLOWED_HOSTS=${LAYERLING_MCP_ALLOWED_HOSTS}
+    ports:
+      - 3000:3000/tcp
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/layerling/projects:/shared-projects:rw
+      - ${APPFOLDER}/layerling/thumbnails:/app/.codex/project-thumbnails:rw
+    user: 99:100
+networks:
+  proxy:
+    driver: bridge
+    external: true

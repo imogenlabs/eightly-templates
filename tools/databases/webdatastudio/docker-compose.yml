@@ -1,0 +1,25 @@
+---
+services:
+  webdatastudio:
+    hostname: webdatastudio
+    container_name: webdatastudio
+    image: ghcr.io/fgilde/webdatastudio:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=Europe/Berlin
+      - WDS_USER=admin
+      - WDS_TITLE=WebDataStudio
+      - WDS_PASSWORD=${WDS_PASSWORD}
+      - WDS_READONLY=${WDS_READONLY}
+    ports:
+      - 8095:8080/tcp
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/webdatastudio:/data:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

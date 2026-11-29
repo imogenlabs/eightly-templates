@@ -1,0 +1,43 @@
+---
+services:
+  guacamole-cleao:
+    hostname: guacamole-cleao
+    container_name: guacamole-cleao
+    image: cleao/guacamole:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - EXTENSION_PRIORITY=${EXTENSION_PRIORITY}
+      - DATABASE_HOSTNAME=${DATABASE_HOSTNAME}
+      - DATABASE_NAME=${DATABASE_NAME}
+      - DATABASE_USERNAME=${DATABASE_USERNAME}
+      - DATABASE_PASSWORD=${DATABASE_PASSWORD}
+      - LDAP_HOSTNAME=${LDAP_HOSTNAME}
+      - LDAP_USER_BASE_DN=${LDAP_USER_BASE_DN}
+      - DUO_API_HOSTNAME=${DUO_API_HOSTNAME}
+      - DUO_CLIENT_ID=${DUO_CLIENT_ID}
+      - DUO_CLIENT_SECRET=${DUO_CLIENT_SECRET}
+      - DUO_REDIRECT_URI=${DUO_REDIRECT_URI}
+      - CAS_AUTHORIZATION_ENDPOINT=${CAS_AUTHORIZATION_ENDPOINT}
+      - CAS_REDIRECT_URI=${CAS_REDIRECT_URI}
+      - OPENID_AUTHORIZATION_ENDPOINT=${OPENID_AUTHORIZATION_ENDPOINT}
+      - OPENID_JWKS_ENDPOINT=${OPENID_JWKS_ENDPOINT}
+      - OPENID_ISSUER=${OPENID_ISSUER}
+      - OPENID_CLIENT_ID=${OPENID_CLIENT_ID}
+      - OPENID_REDIRECT_URI=${OPENID_REDIRECT_URI}
+      - SSL_AUTH_URI=${SSL_AUTH_URI}
+      - SSL_AUTH_PRIMARY_URI=${SSL_AUTH_PRIMARY_URI}
+      - JSON_SECRET_KEY=${JSON_SECRET_KEY}
+    ports:
+      - 8080:8080/tcp
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/guacamole-cleao/var/lib/guacamole/recordings:/var/lib/guacamole/recordings:rw
+      - ${APPFOLDER}/Guacamole:/config:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

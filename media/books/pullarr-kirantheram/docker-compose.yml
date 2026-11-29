@@ -1,0 +1,23 @@
+---
+services:
+  pullarr-kirantheram:
+    hostname: pullarr-kirantheram
+    container_name: pullarr-kirantheram
+    image: kirantheram/pullarr:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - UMASK=${UMASK}
+    ports:
+      - 6997:6997/tcp
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/pullarr:/config:rw
+      - ${POOL_ROOT:-/mnt}/media/comics:/comics:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

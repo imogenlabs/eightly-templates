@@ -1,0 +1,27 @@
+---
+services:
+  reelexporter:
+    hostname: reelexporter
+    container_name: reelexporter
+    image: ghcr.io/sufxgit/reel-exporter:latest
+    restart: unless-stopped
+    environment:
+      - PGID=100
+      - PUID=99
+      - TZ=UTC
+      - LOG_LEVEL=info
+      - SCAN_INTERVAL_MINUTES=60
+    ports:
+      - 7727:7727/tcp
+    networks:
+      - proxy
+    volumes:
+      - ${POOL_ROOT:-/mnt}/data/media:/media:ro
+      - ${APPFOLDER}/reelexporter/media2:/media2:ro
+      - ${APPFOLDER}/reelexporter/media3:/media3:ro
+      - ${POOL_ROOT:-/mnt}/data/reel-exporter:/output:rw
+      - ${APPFOLDER}/reel-exporter:/config:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

@@ -1,0 +1,31 @@
+---
+services:
+  it-vault:
+    hostname: it-vault
+    container_name: it-vault
+    image: ghcr.io/shatheitguy/itvault:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - DB_PORT=3306
+      - DB_NAME=itvault
+      - DB_HOST=${DB_HOST}
+      - DB_USER=${DB_USER}
+      - DB_PASS=${DB_PASS}
+      - ITVAULT_PUBLIC_URL=${ITVAULT_PUBLIC_URL}
+      - ITVAULT_COOKIE_SECURE=${ITVAULT_COOKIE_SECURE}
+      - ITVAULT_SECRET=${ITVAULT_SECRET}
+    ports:
+      - 5000:5000/tcp
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/it-vault/data:/app/data:rw
+      - ${APPFOLDER}/it-vault/invoices:/app/invoices:rw
+      - ${APPFOLDER}/it-vault/backups:/app/backups:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

@@ -1,0 +1,23 @@
+---
+services:
+  linktrace:
+    hostname: linktrace
+    container_name: linktrace
+    image: ghcr.io/007darkmatter5/linktrace:production
+    restart: unless-stopped
+    environment:
+      - PGID=100
+      - PUID=99
+      - TZ=UTC
+      - ASPNETCORE_FORWARDEDHEADERS_ENABLED=false
+    ports:
+      - 5010:8080/tcp
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/linktrace/data:/data:rw
+      - ${APPFOLDER}/linktrace/keys:/keys:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

@@ -1,0 +1,25 @@
+---
+services:
+  cinephage-cinephage:
+    hostname: cinephage-cinephage
+    container_name: cinephage-cinephage
+    image: ghcr.io/cinephage/cinephage:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - BETTER_AUTH_SECRET=${BETTER_AUTH_SECRET}
+    ports:
+      - 3000:3000/tcp
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/cinephage:/config:rw
+      - ${POOL_ROOT:-/mnt}/media:/media:rw
+      - ${POOL_ROOT:-/mnt}/downloads:/downloads:rw
+    shm_size: 256m
+networks:
+  proxy:
+    driver: bridge
+    external: true

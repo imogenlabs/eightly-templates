@@ -1,0 +1,29 @@
+---
+services:
+  crowdsec-web-ui:
+    hostname: crowdsec-web-ui
+    container_name: crowdsec-web-ui
+    image: ghcr.io/theduffman85/crowdsec-web-ui:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - CONFIG_INSTANCE_LAPI_URL=http://crowdsec:8080
+      - CONFIG_INSTANCE_LAPI_AUTH_USERNAME=crowdsec-web-ui
+      - CONFIG_UI_TIME_ZONE=browser
+      - CONFIG_UI_READ_ONLY=false
+      - CONFIG_INSTANCE_LAPI_AUTH_PASSWORD=${CONFIG_INSTANCE_LAPI_AUTH_PASSWORD}
+      - CONFIG_INSTANCE_NAME=${CONFIG_INSTANCE_NAME}
+      - CONFIG_INSTANCE_METRICS_URL=${CONFIG_INSTANCE_METRICS_URL}
+      - CONFIG_SERVER_BASE_PATH=${CONFIG_SERVER_BASE_PATH}
+    ports:
+      - 3000:3000/tcp
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/crowdsec-web-ui:/app/data:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

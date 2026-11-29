@@ -1,0 +1,29 @@
+---
+services:
+  kometa-asset-manager-network-28:
+    hostname: kometa-asset-manager-network-28
+    container_name: kometa-asset-manager-network-28
+    image: ghcr.io/network-28/kam:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=America/New_York
+      - PLEX_VERIFY_SSL=true
+      - KAM_LOG_LEVEL=INFO
+      - KAM_AUTH_COOKIE_SECURE=auto
+      - KAM_AUTH_MODE=${KAM_AUTH_MODE}
+      - KAM_AUTH_USERNAME=${KAM_AUTH_USERNAME}
+      - KAM_AUTH_PASSWORD=${KAM_AUTH_PASSWORD}
+      - KAM_CORS_ORIGINS=${KAM_CORS_ORIGINS}
+    ports:
+      - 7171:8000/tcp
+    networks:
+      - proxy
+    volumes:
+      - /mnt/cache/kometa/assets:/assets:rw
+      - ${APPFOLDER}/kam:/config:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

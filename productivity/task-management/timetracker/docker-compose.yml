@@ -1,0 +1,23 @@
+---
+services:
+  timetracker:
+    hostname: timetracker
+    container_name: timetracker
+    image: ghcr.io/drytrix/timetracker:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+    ports:
+      - 8080:8080/tcp
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/timetracker/data:/data:rw
+      - ${APPFOLDER}/timetracker/uploads:/app/app/static/uploads:rw
+      - ${APPFOLDER}/timetracker/logs:/app/logs:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

@@ -1,0 +1,40 @@
+---
+services:
+  hytale-broccoli:
+    hostname: hytale-broccoli
+    container_name: hytale-broccoli
+    image: indifferentbroccoli/hytale-server-docker:latest
+    restart: unless-stopped
+    environment:
+      - PGID=100
+      - PUID=99
+      - TZ=UTC
+      - SERVER_NAME=HytaleServer
+      - MAX_PLAYERS=20
+      - VIEW_DISTANCE=12
+      - MAX_MEMORY=8G
+      - ENABLE_BACKUPS=false
+      - BACKUP_FREQUENCY=30
+      - BACKUP_MAX_COUNT=5
+      - AUTH_MODE=authenticated
+      - AUTH_SELECT_PROFILE=1
+      - PATCHLINE=release
+      - DOWNLOAD_ON_START=true
+      - DEFAULT_PORT=5520
+      - BACKUP_DIR=/home/hytale/server-files/backups
+      - USE_AOT_CACHE=true
+      - ACCEPT_EARLY_PLUGINS=false
+      - DISABLE_SENTRY=true
+      - MIN_MEMORY=${MIN_MEMORY}
+      - JVM_ARGS=${JVM_ARGS}
+    ports:
+      - 5520:5520/udp
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/hytale:/home/hytale/server-files:rw
+    stop_grace_period: 30s
+networks:
+  proxy:
+    driver: bridge
+    external: true

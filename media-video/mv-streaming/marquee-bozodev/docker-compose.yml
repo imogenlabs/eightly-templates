@@ -1,0 +1,22 @@
+---
+services:
+  marquee-bozodev:
+    hostname: marquee-bozodev
+    container_name: marquee-bozodev
+    image: bozodev/marquee:latest
+    restart: unless-stopped
+    environment:
+      - PGID=100
+      - PUID=99
+      - TZ=UTC
+      - PLEX_SERVER_URL=${PLEX_SERVER_URL}
+    ports:
+      - 1818:80/tcp
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/marquee:/config:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

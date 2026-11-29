@@ -1,0 +1,25 @@
+---
+services:
+  x265-butler:
+    hostname: x265-butler
+    container_name: x265-butler
+    image: registry.gitlab.com/misterjb/x265-butler:latest
+    restart: unless-stopped
+    environment:
+      - PGID=100
+      - PUID=99
+      - TZ=Europe/Berlin
+      - NVIDIA_DRIVER_CAPABILITIES=compute,video,utility
+      - NVIDIA_VISIBLE_DEVICES=${NVIDIA_VISIBLE_DEVICES}
+    ports:
+      - 3000:3000/tcp
+    networks:
+      - proxy
+    volumes:
+      - ${POOL_ROOT:-/mnt}/Media:/media:rw
+      - ${APPFOLDER}/x265-butler:/config:rw
+      - ${APPFOLDER}/x265-butler/cache:/cache:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

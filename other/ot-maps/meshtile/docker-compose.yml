@@ -9,18 +9,23 @@ services:
       - PGID=${PGID:-1000}
       - PUID=${PUID:-1000}
       - TZ=${TZ:-UTC}
+    # MeshMapper's node list now needs authorization, so Meshtile reads the nodes
+    # from this file instead (upstream's --nodes option). Edit it with your own nodes.
+    command: ["--nodes", "/data/nodes.json"]
     ports:
-      - 8080:8080/tcp
+      # 8080 on the host belongs to the box; Meshtile still listens on 8080 inside
+      - 8082:8080/tcp
     networks:
       - proxy
     volumes:
       - ${APPFOLDER}/meshtile/cache:/data/.cache:rw
+      - ${APPFOLDER}/meshtile/nodes/nodes.json:/data/nodes.json:rw
     healthcheck:
       test: ["CMD-SHELL", "for f in /proc/net/tcp /proc/net/tcp6; do [ -r $$f ] || continue; while read -r n a b s r; do case \"$$a/$$s\" in *:1F90/0A) exit 0;; esac; done < $$f; done; exit 1 # port 8080 listening"]
       interval: 30s
       timeout: 10s
       retries: 3
-      start_period: 30s
+      start_period: 300s
     labels:
       - "traefik.enable=true"
       - "traefik.docker.network=proxy"

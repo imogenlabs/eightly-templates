@@ -3,20 +3,24 @@ services:
   rocket-chat:
     hostname: rocket-chat
     container_name: rocket-chat
-    image: library/rocket.chat
+    image: registry.rocket.chat/rocketchat/rocket.chat:latest
     restart: unless-stopped
     environment:
       - PGID=${PGID:-1000}
       - PUID=${PUID:-1000}
       - TZ=${TZ:-UTC}
-      - MONGO_URL=mongodb://mongo:27017/rocketchat
-      - ROOT_URL=http://localhost:3000
+      - MONGO_URL=mongodb://rocket-chat-db:27017/rocketchat?replicaSet=rs0
+      - ROOT_URL=https://rocket-chat.${DOMAIN:-localhost}
+      - PORT=3000
+    depends_on:
+      rocket-chat-db:
+        condition: service_healthy
     ports:
       - 3000:3000/tcp
     networks:
       - proxy
     volumes:
-      - ${APPFOLDER}/rocketchat:/app/uploads:rw
+      - ${APPFOLDER}/rocket-chat/uploads:/app/uploads:rw
     healthcheck:
       test: ["CMD-SHELL", "for f in /proc/net/tcp /proc/net/tcp6; do [ -r $$f ] || continue; while read -r n a b s r; do case \"$$a/$$s\" in *:0BB8/0A) exit 0;; esac; done < $$f; done; exit 1 # port 3000 listening"]
       interval: 30s
@@ -33,6 +37,24 @@ services:
       - "traefik.http.routers.rocket-chat-rtr.middlewares=chain-authelia@file"
       - "traefik.http.routers.rocket-chat-rtr.service=rocket-chat-svc"
       - "traefik.http.services.rocket-chat-svc.loadbalancer.server.port=3000"
+  rocket-chat-db:
+    hostname: rocket-chat-db
+    container_name: rocket-chat-db
+    # MongoDB 8 refuses kernels 6.19-7.0.13 (SERVER-121912); back to 8 once fixed or once boxes run kernel 7.2.15+.
+    image: mongo:7
+    restart: unless-stopped
+    # Rocket.Chat needs a replica set; the health check starts it on first boot.
+    command: ["mongod", "--replSet", "rs0", "--bind_ip_all"]
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/rocket-chat/db:/data/db:rw
+    healthcheck:
+      test: ["CMD-SHELL", "mongosh --quiet --host 127.0.0.1 --eval \"try { rs.status().ok } catch (e) { rs.initiate({_id: 'rs0', members: [{_id: 0, host: 'rocket-chat-db:27017'}]}).ok }\" | grep -q 1"]
+      interval: 10s
+      timeout: 10s
+      retries: 10
+      start_period: 20s
 networks:
   proxy:
     driver: bridge

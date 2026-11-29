@@ -1,0 +1,29 @@
+---
+services:
+  umlautadaptarrex:
+    hostname: umlautadaptarrex
+    container_name: umlautadaptarrex
+    image: lexfi/umlautadaptarrex:latest
+    restart: unless-stopped
+    environment:
+      - PGID=100
+      - PUID=99
+      - TZ=Europe/Berlin
+      - UMLAUTADAPTARREX_LEGACYAPI_PORT=5005
+      - UMLAUTADAPTARREX_WEBUI_PORT=5007
+      - UMLAUTADAPTARREX_PROXY_PORT=5006
+      - LOG_LEVEL=info
+      - TRUST_PROXY=loopback
+      - UMLAUTADAPTARREX_HEADLESS=${UMLAUTADAPTARREX_HEADLESS}
+    ports:
+      - 5007:5007/tcp
+      - 5005:5005/tcp
+      - 5006:5006/tcp
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/umlautadaptarrex:/data:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

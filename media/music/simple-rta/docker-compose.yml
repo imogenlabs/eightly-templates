@@ -1,0 +1,19 @@
+---
+services:
+  simple-rta:
+    hostname: simple-rta
+    container_name: simple-rta
+    image: ghcr.io/stoatworks-labs/simple-rta:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+    ports:
+      - 8525:80/tcp
+    networks:
+      - proxy
+networks:
+  proxy:
+    driver: bridge
+    external: true

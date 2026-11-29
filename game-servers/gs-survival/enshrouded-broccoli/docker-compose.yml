@@ -1,0 +1,28 @@
+---
+services:
+  enshrouded-broccoli:
+    hostname: enshrouded-broccoli
+    container_name: enshrouded-broccoli
+    image: indifferentbroccoli/enshrouded-server-docker:latest
+    restart: unless-stopped
+    environment:
+      - PGID=100
+      - PUID=99
+      - TZ=UTC
+      - SERVER_NAME=EnshroudedServer
+      - MAX_PLAYERS=12
+      - QUERY_PORT=15637
+      - GENERATE_SETTINGS=true
+      - UPDATE_ON_START=true
+      - SERVER_PASSWORD=${SERVER_PASSWORD}
+    ports:
+      - 15637:15637/udp
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/enshrouded:/home/steam/enshrouded:rw
+    stop_grace_period: 30s
+networks:
+  proxy:
+    driver: bridge
+    external: true

@@ -1,0 +1,30 @@
+---
+services:
+  hermitage:
+    hostname: hermitage
+    container_name: hermitage
+    image: ghcr.io/fenrisskoll/hermitage:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - HERMITAGE_LOCK_SERVER_URL=true
+      - HERMITAGE_SECURE_COOKIES=false
+      - HERMITAGE_SESSION_TTL_DAYS=30
+      - HERMITAGE_COVER_CACHE_ITEMS=160
+      - HERMITAGE_COVER_DISK_CACHE_ITEMS=1200
+      - HERMITAGE_LOGIN_RATE_LIMIT=10
+      - HERMITAGE_TRUST_PROXY=false
+      - HERMITAGE_DEFAULT_SERVER_URL=${HERMITAGE_DEFAULT_SERVER_URL}
+      - HERMITAGE_ALLOWED_HOSTS=${HERMITAGE_ALLOWED_HOSTS}
+    ports:
+      - 3001:3001/tcp
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/hermitage:/data:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

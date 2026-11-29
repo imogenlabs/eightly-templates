@@ -1,0 +1,25 @@
+---
+services:
+  openclaw-medzin:
+    hostname: openclaw-medzin
+    container_name: openclaw-medzin
+    image: medzin/openclaw:latest
+    restart: unless-stopped
+    environment:
+      - PGID=100
+      - PUID=99
+      - TZ=UTC
+      - OPENCLAW_DISABLE_BONJOUR=1
+      - OPENCLAW_GATEWAY_TOKEN=${OPENCLAW_GATEWAY_TOKEN}
+    ports:
+      - 18789:18789/tcp
+      - 18790:18790/tcp
+    networks:
+      - proxy
+    volumes:
+      - /mnt/cache/appdata/openclaw:/home/node/.openclaw:rw
+      - /mnt/cache/appdata/openclaw/auth-profile-secrets:/home/node/.config/openclaw:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

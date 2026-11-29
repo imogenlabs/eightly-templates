@@ -1,0 +1,26 @@
+---
+services:
+  factorio-map-renderer:
+    hostname: factorio-map-renderer
+    container_name: factorio-map-renderer
+    image: tunefish92/factoriomaprenderer:latest
+    restart: unless-stopped
+    environment:
+      - PGID=100
+      - PUID=99
+      - TZ=UTC
+      - FMR_DOWNLOAD_HEADLESS=true
+      - FMR_MAX_ZOOM=9
+      - FMR_ADMIN_PASSWORD=${FMR_ADMIN_PASSWORD}
+    ports:
+      - 8080:8080/tcp
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/factorio-map-renderer:/data:rw
+      - ${APPFOLDER}/factorio-map-renderer/saves:/saves:ro
+      - ${APPFOLDER}/factorio-map-renderer/game:/game:ro
+networks:
+  proxy:
+    driver: bridge
+    external: true

@@ -1,0 +1,32 @@
+---
+services:
+  amud-dashboard:
+    hostname: amud-dashboard
+    container_name: amud-dashboard
+    image: tradmss/amud-dashboard:latest
+    restart: unless-stopped
+    environment:
+      - PGID=100
+      - PUID=99
+      - TZ=UTC
+      - AMUD_SOCKET_MODE=666
+      - DB_PATH=/app/data/amud.db
+      - AMUD_SOCKET_PATH=/var/run/amud/amud.sock
+      - BIND_ADDR=0.0.0.0
+      - PORT=8000
+      - AMUD_AGENT_SECRET=${AMUD_AGENT_SECRET}
+    ports:
+      - 8000:8000/tcp
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/amud-dashboard/data:/app/data:rw
+      - ${APPFOLDER}/amud-dashboard/run:/var/run/amud:rw
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+networks:
+  proxy:
+    driver: bridge
+    external: true

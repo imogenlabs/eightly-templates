@@ -1,0 +1,27 @@
+---
+services:
+  nexdiary:
+    hostname: nexdiary
+    container_name: nexdiary
+    image: ghcr.io/derkezorm/nexdiary:latest
+    restart: unless-stopped
+    environment:
+      - PGID=100
+      - PUID=99
+      - TZ=UTC
+      - NEXDIARY_COOKIE_SECURE=auto
+      - NEXDIARY_SETUP_TOKEN=${NEXDIARY_SETUP_TOKEN}
+      - NEXDIARY_PUBLIC_URL=${NEXDIARY_PUBLIC_URL}
+      - NEXDIARY_TRUSTED_PROXIES=${NEXDIARY_TRUSTED_PROXIES}
+      - NEXDIARY_PORT=${NEXDIARY_PORT}
+      - NEXDIARY_SECRET_KEY=${NEXDIARY_SECRET_KEY}
+    ports:
+      - 8550:8000/tcp
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/nexdiary:/data:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

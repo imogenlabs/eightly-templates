@@ -1,0 +1,25 @@
+---
+services:
+  nexpulse:
+    hostname: nexpulse
+    container_name: nexpulse
+    image: ghcr.io/derkezorm/nexpulse:latest
+    restart: unless-stopped
+    environment:
+      - PGID=100
+      - PUID=99
+      - TZ=UTC
+      - NEXPULSE_COOKIE_SECURE=auto
+      - NEXPULSE_PORT=${NEXPULSE_PORT}
+      - NEXPULSE_SECRET_KEY=${NEXPULSE_SECRET_KEY}
+      - NEXPULSE_TRUSTED_PROXIES=${NEXPULSE_TRUSTED_PROXIES}
+    ports:
+      - 8440:8000/tcp
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/nexpulse:/data:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

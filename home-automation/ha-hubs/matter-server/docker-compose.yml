@@ -3,16 +3,14 @@ services:
   matter-server:
     hostname: matter-server
     container_name: matter-server
-    image: ghcr.io/home-assistant-libs/python-matter-server:stable
+    image: ghcr.io/matter-js/matterjs-server:latest
     restart: unless-stopped
     environment:
-      - PGID=${PGID:-1000}
-      - PUID=${PUID:-1000}
       - TZ=${TZ:-UTC}
     network_mode: host
     ports:
       # host network: this is the WebSocket and dashboard port the server listens on
       - 5580:5580/tcp
     volumes:
+      # the image runs as uid/gid 1000; it reads a Python Matter Server data folder and migrates it on first start
       - ${APPFOLDER}/python-matter-server/:/data/:rw
-      - /run/dbus:/run/dbus:ro

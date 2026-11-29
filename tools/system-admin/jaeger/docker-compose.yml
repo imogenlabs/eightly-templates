@@ -1,0 +1,23 @@
+---
+services:
+  jaeger:
+    hostname: jaeger
+    container_name: jaeger
+    image: cr.jaegertracing.io/jaegertracing/jaeger:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+    ports:
+      - 16686:16686/tcp
+      - 4317:4317/tcp
+      - 4318:4318/tcp
+      - 5778:5778/tcp
+      - 9411:9411/tcp
+    networks:
+      - proxy
+networks:
+  proxy:
+    driver: bridge
+    external: true

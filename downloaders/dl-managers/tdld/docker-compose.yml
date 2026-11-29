@@ -1,0 +1,30 @@
+---
+services:
+  tdld:
+    hostname: tdld
+    container_name: tdld
+    image: ghcr.io/tom-joad/tdld:latest
+    restart: unless-stopped
+    environment:
+      - PGID=100
+      - PUID=99
+      - TZ=UTC
+      - UMASK=002
+      - SLEEP_INTERVAL=3600
+      - AUTO_UPDATE_YTDLP=false
+      - HOTFOLDER_INTERVAL=300
+      - TDLD_ALLOWED_HOSTS=${TDLD_ALLOWED_HOSTS}
+    ports:
+      - 8083:8083/tcp
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/tdld:/config:rw
+      - ${POOL_ROOT:-/mnt}/media/youtube:/downloads:rw
+      - ${POOL_ROOT:-/mnt}/media/hotfolder:/hotfolder:rw
+    security_opt:
+      - no-new-privileges:true
+networks:
+  proxy:
+    driver: bridge
+    external: true

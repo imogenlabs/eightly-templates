@@ -1,0 +1,19 @@
+---
+services:
+  birddog-play-flasher:
+    hostname: birddog-play-flasher
+    container_name: birddog-play-flasher
+    image: ghcr.io/stoatworks-labs/birddog-play-flasher:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+    ports:
+      - 8539:80/tcp
+    networks:
+      - proxy
+networks:
+  proxy:
+    driver: bridge
+    external: true

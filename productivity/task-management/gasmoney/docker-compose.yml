@@ -1,0 +1,22 @@
+---
+services:
+  gasmoney:
+    hostname: gasmoney
+    container_name: gasmoney
+    image: ghcr.io/mmenanno/gasmoney:latest
+    restart: unless-stopped
+    environment:
+      - PGID=100
+      - PUID=99
+      - TZ=UTC
+      - UMASK=022
+    ports:
+      - 9292:9292/tcp
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/gasmoney:/app/state:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

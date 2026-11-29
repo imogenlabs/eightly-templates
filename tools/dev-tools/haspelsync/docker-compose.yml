@@ -1,0 +1,23 @@
+---
+services:
+  haspelsync:
+    hostname: haspelsync
+    container_name: haspelsync
+    image: ghcr.io/rdiger-36/haspelsync:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+    ports:
+      - 4000:4000/tcp
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/haspelsync/printers:/app/printers:rw
+      - ${APPFOLDER}/haspelsync/logs:/app/logs:rw
+    user: 99:100
+networks:
+  proxy:
+    driver: bridge
+    external: true

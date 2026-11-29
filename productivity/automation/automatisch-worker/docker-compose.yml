@@ -5,21 +5,111 @@ services:
     container_name: automatisch-worker
     image: automatischio/automatisch:latest
     restart: unless-stopped
+    # The worker needs the tables the web service creates on its first start, so it waits for it.
+    depends_on:
+      automatisch-worker-web:
+        condition: service_healthy
     environment:
       - PGID=${PGID:-1000}
       - PUID=${PUID:-1000}
       - TZ=${TZ:-UTC}
-      - REDIS_HOST=localhost
-      - REDIS_PORT=6379
-      - POSTGRES_HOST=localhost
-      - POSTGRES_PORT=5432
-      - POSTGRES_DATABASE=automatisch
       - APP_ENV=production
       - WORKER=true
+      - REDIS_HOST=automatisch-worker-redis
+      - REDIS_PORT=6379
+      - REDIS_PASSWORD=${AUTOMATISCH_WORKER_REDIS_PASSWORD}
+      - POSTGRES_HOST=automatisch-worker-db
+      - POSTGRES_PORT=5432
+      - POSTGRES_DATABASE=automatisch
+      - POSTGRES_USERNAME=automatisch_user
+      - POSTGRES_PASSWORD=${AUTOMATISCH_WORKER_DB_PASSWORD}
+      - ENCRYPTION_KEY=${AUTOMATISCH_WORKER_ENCRYPTION_KEY}
+      - WEBHOOK_SECRET_KEY=${AUTOMATISCH_WORKER_WEBHOOK_SECRET_KEY}
+      - APP_SECRET_KEY=${AUTOMATISCH_WORKER_APP_SECRET_KEY}
     networks:
       - proxy
     volumes:
-      - ${APPFOLDER}/automatisch/storage:/automatisch/storage:rw
+      - ${APPFOLDER}/automatisch-worker/storage:/automatisch/storage:rw
+  # Upstream's own compose runs the web app and the worker from one image. The web app creates the
+  # database tables, so a worker cannot run without it. Published on 3001 so it does not clash with Automatisch Gui.
+  automatisch-worker-web:
+    hostname: automatisch-worker-web
+    container_name: automatisch-worker-web
+    image: automatischio/automatisch:latest
+    restart: unless-stopped
+    depends_on:
+      automatisch-worker-db:
+        condition: service_healthy
+      automatisch-worker-redis:
+        condition: service_healthy
+    environment:
+      - PGID=${PGID:-1000}
+      - PUID=${PUID:-1000}
+      - TZ=${TZ:-UTC}
+      - WEB_APP_URL=http://localhost:3001
+      - REDIS_HOST=automatisch-worker-redis
+      - REDIS_PORT=6379
+      - REDIS_PASSWORD=${AUTOMATISCH_WORKER_REDIS_PASSWORD}
+      - POSTGRES_HOST=automatisch-worker-db
+      - POSTGRES_PORT=5432
+      - POSTGRES_DATABASE=automatisch
+      - POSTGRES_USERNAME=automatisch_user
+      - POSTGRES_PASSWORD=${AUTOMATISCH_WORKER_DB_PASSWORD}
+      - ENCRYPTION_KEY=${AUTOMATISCH_WORKER_ENCRYPTION_KEY}
+      - WEBHOOK_SECRET_KEY=${AUTOMATISCH_WORKER_WEBHOOK_SECRET_KEY}
+      - APP_SECRET_KEY=${AUTOMATISCH_WORKER_APP_SECRET_KEY}
+      - HOST=localhost
+      - PORT=3000
+      - PROTOCOL=http
+      - APP_ENV=production
+    ports:
+      - 3001:3000/tcp
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/automatisch-worker/storage:/automatisch/storage:rw
+    healthcheck:
+      test: ["CMD-SHELL", "wget --no-verbose --tries=1 --spider http://127.0.0.1:3000/ || exit 1"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 60s
+  automatisch-worker-db:
+    hostname: automatisch-worker-db
+    container_name: automatisch-worker-db
+    image: postgres:14-alpine
+    restart: unless-stopped
+    environment:
+      - POSTGRES_DB=automatisch
+      - POSTGRES_USER=automatisch_user
+      - POSTGRES_PASSWORD=${AUTOMATISCH_WORKER_DB_PASSWORD}
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/automatisch-worker/db:/var/lib/postgresql/data:rw
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U automatisch_user -d automatisch"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 30s
+  automatisch-worker-redis:
+    hostname: automatisch-worker-redis
+    container_name: automatisch-worker-redis
+    image: redis:7-alpine
+    restart: unless-stopped
+    command: ["redis-server", "--requirepass", "${AUTOMATISCH_WORKER_REDIS_PASSWORD}"]
+    environment:
+      - REDIS_PASSWORD=${AUTOMATISCH_WORKER_REDIS_PASSWORD}
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/automatisch-worker/redis:/data:rw
+    healthcheck:
+      test: ["CMD-SHELL", "redis-cli -a $$REDIS_PASSWORD ping | grep -q PONG"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
 networks:
   proxy:
     driver: bridge

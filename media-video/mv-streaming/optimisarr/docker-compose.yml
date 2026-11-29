@@ -1,0 +1,27 @@
+---
+services:
+  optimisarr:
+    hostname: optimisarr
+    container_name: optimisarr
+    image: ghcr.io/jellman86/optimisarr:latest
+    restart: unless-stopped
+    environment:
+      - PGID=100
+      - PUID=99
+      - TZ=Europe/London
+      - OPTIMISARR_WORK_DIR=/data/.optimisarr/work
+      - OPTIMISARR_TRASH_DIR=/data/.optimisarr/trash
+      - OPTIMISARR_EXPERIMENTAL_REMOTE_WORKERS=true
+      - UMASK=002
+      - OPTIMISARR_ADMIN_TOKEN=${OPTIMISARR_ADMIN_TOKEN}
+    ports:
+      - 8787:8787/tcp
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/optimisarr:/config:rw
+      - ${POOL_ROOT:-/mnt}/media:/data:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

@@ -1,0 +1,26 @@
+---
+services:
+  video2x-webgui:
+    hostname: video2x-webgui
+    container_name: video2x-webgui
+    image: ghcr.io/sognix/video2x-webgui:latest
+    restart: unless-stopped
+    environment:
+      - PGID=100
+      - PUID=99
+      - TZ=UTC
+      - UMASK=000
+    ports:
+      - 3000:3000/tcp
+      - 3001:3001/tcp
+    networks:
+      - proxy
+    volumes:
+      - ${POOL_ROOT:-/mnt}/video2x/videos/:/videos:rw
+      - ${POOL_ROOT:-/mnt}/video2x/batch/:/batch:rw
+      - ${APPFOLDER}/video2x-webgui/logs/:/logs:rw
+      - ${APPFOLDER}/video2x-webgui/config/:/config:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

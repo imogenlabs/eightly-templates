@@ -1,0 +1,24 @@
+---
+services:
+  monido:
+    hostname: monido
+    container_name: monido
+    image: ghcr.io/stanislav-petryashov/monido:latest
+    restart: unless-stopped
+    environment:
+      - PGID=100
+      - PUID=99
+      - TZ=UTC
+      - APP_URL=${APP_URL}
+      - CLIENT_IP_HEADER=${CLIENT_IP_HEADER}
+    ports:
+      - 8080:8080/tcp
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/monido:/data:rw
+    user: 0:0
+networks:
+  proxy:
+    driver: bridge
+    external: true

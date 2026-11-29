@@ -1,0 +1,25 @@
+---
+services:
+  music-grabber:
+    hostname: music-grabber
+    container_name: music-grabber
+    image: g33kphr33k/musicgrabber:latest
+    restart: unless-stopped
+    environment:
+      - PGID=100
+      - PUID=99
+      - TZ=UTC
+      - MUSIC_DIR=/music
+      - DB_PATH=/data/music_grabber.db
+    ports:
+      - 8080:8080/tcp
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/music-grabber/music:/music:rw
+      - ${APPFOLDER}/music-grabber/data:/data:rw
+    shm_size: 2gb
+networks:
+  proxy:
+    driver: bridge
+    external: true

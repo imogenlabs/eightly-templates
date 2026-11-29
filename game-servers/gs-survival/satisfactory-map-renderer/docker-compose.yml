@@ -1,0 +1,24 @@
+---
+services:
+  satisfactory-map-renderer:
+    hostname: satisfactory-map-renderer
+    container_name: satisfactory-map-renderer
+    image: tunefish92/satisfactorymaprenderer:latest
+    restart: unless-stopped
+    environment:
+      - PGID=100
+      - PUID=99
+      - TZ=UTC
+      - SMR_MAX_ZOOM=9
+      - SMR_ADMIN_PASSWORD=${SMR_ADMIN_PASSWORD}
+    ports:
+      - 8080:8080/tcp
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/satisfactory-map-renderer:/data:rw
+      - ${APPFOLDER}/satisfactory-map-renderer/game:/game:ro
+networks:
+  proxy:
+    driver: bridge
+    external: true

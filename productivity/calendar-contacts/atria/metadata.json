@@ -5,5 +5,25 @@
   "publisher": "sbtl",
   "iconSource": "https://cdn.jsdelivr.net/gh/selfhst/icons@main/webp/atria.webp",
   "iconSha256": "60dd060632a1abef2bb26573c3057a47d121e6babf643c39e0959a8863339985",
-  "iconSourceKind": "selfh.st"
+  "iconSourceKind": "selfh.st",
+  "requiredEnv": [
+    "ATRIA_DB_PASSWORD",
+    "ATRIA_SECRET_KEY",
+    "ATRIA_JWT_SECRET_KEY",
+    "ATRIA_ENCRYPTION_KEY",
+    "ATRIA_REDIS_PASSWORD"
+  ],
+  "secretFormats": {
+    "ATRIA_ENCRYPTION_KEY": "fernet"
+  },
+  "projectUrl": "https://github.com/thesubtleties/atria",
+  "description": "Atria is an open-source platform for virtual and hybrid events: sessions, attendee networking and live chat. This template runs the web app, its API, PostgreSQL and Redis, behind one address on port 5080.",
+  "configFiles": [
+    {
+      "path": "/etc/nginx/conf.d/default.conf",
+      "seed": "seed/default.conf",
+      "reason": "Atria's web app calls /api and /socket.io on its own address; this nginx config sends those to the API and the rest to the web app. Without it the page loads but cannot log in.",
+      "docs": "https://github.com/thesubtleties/atria/blob/main/frontend/nginx.conf"
+    }
+  ]
 }

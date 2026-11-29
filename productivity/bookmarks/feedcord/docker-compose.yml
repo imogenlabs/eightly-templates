@@ -1,12 +1,19 @@
-version: "3"
+---
 services:
   feedcord:
-    image: qolors/feedcord:latest
+    hostname: feedcord
     container_name: feedcord
+    image: qolors/feedcord:latest
     restart: unless-stopped
     environment:
-      - PUID=${PUID:-1000}
-      - PGID=${PGID:-1000}
-      - TZ=${TZ}
+      - TZ=${TZ:-UTC}
+      # The Discord webhook the posts go to; the feeds themselves are listed in appsettings.json
+      - Instances__0__DiscordWebhookUrl=${FEEDCORD_DISCORD_WEBHOOK}
+    networks:
+      - proxy
     volumes:
-      - ${APPFOLDER}/feedcord:/config
+      - ${APPFOLDER}/feedcord:/app/config:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

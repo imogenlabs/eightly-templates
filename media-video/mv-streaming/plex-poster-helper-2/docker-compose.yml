@@ -1,0 +1,21 @@
+---
+services:
+  plex-poster-helper-2:
+    hostname: plex-poster-helper-2
+    container_name: plex-poster-helper-2
+    image: tonywied17/plex-poster-helper-2:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=America/New_York
+    ports:
+      - 3939:3939/tcp
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/plex-poster-helper-2:/config:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

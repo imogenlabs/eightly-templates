@@ -1,15 +1,18 @@
----
 services:
   smartbedmqtt:
     hostname: smartbedmqtt
     container_name: smartbedmqtt
     image: ghcr.io/richardhopton/smartbed-mqtt:main
     restart: unless-stopped
+    # The image's own start script (run.sh) asks a Home Assistant Supervisor for the broker,
+    # which does not exist here; start the app directly and give it the broker below.
+    entrypoint: ["node", "index.js"]
     environment:
-      - PGID=1000
-      - PUID=1000
-      - TZ=UTC
-      - /data/options.json=/data/options.json
+      - TZ=${TZ:-UTC}
+      - MQTTHOST=${MQTT_HOST}
+      - MQTTPORT=${MQTT_PORT:-1883}
+      - MQTTUSER=${MQTT_USER:-}
+      - MQTTPASSWORD=${MQTT_PASSWORD:-}
     networks:
       - proxy
     volumes:

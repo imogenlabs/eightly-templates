@@ -1,12 +1,21 @@
-version: "3"
 services:
   sablier:
     image: ghcr.io/sablierapp/sablier:latest
     container_name: sablier
+    hostname: sablier
     restart: unless-stopped
+    # The image starts "sablier start" with the Docker provider by default and listens on 10000.
+    # No health check: the image is built from scratch, so there is no program in it to run.
+    ports:
+      - 10000:10000
     environment:
-      - PUID=${PUID:-1000}
-      - PGID=${PGID:-1000}
       - TZ=${TZ}
     volumes:
-      - ${APPFOLDER}/sablier:/config
+      # Sablier starts and stops other containers on demand, so it needs write access to the Docker socket.
+      - /var/run/docker.sock:/var/run/docker.sock
+    networks:
+      - proxy
+networks:
+  proxy:
+    driver: bridge
+    external: true

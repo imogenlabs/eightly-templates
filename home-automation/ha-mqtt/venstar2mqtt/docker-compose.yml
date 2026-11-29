@@ -3,12 +3,13 @@ services:
   venstar2mqtt:
     hostname: venstar2mqtt
     container_name: venstar2mqtt
-    image: terafin/mqtt-venstar-bridge
+    image: ghcr.io/terafin/mqtt-venstar-bridge:latest
     restart: unless-stopped
     environment:
       - PGID=${PGID:-1000}
       - PUID=${PUID:-1000}
       - TZ=${TZ:-UTC}
+      - LOGGING_NAME=mqtt-venstar-bridge
       - TOPIC_PREFIX=venstar2mqtt
       - MQTT_HOST=${VENSTAR_MQTT_URL}
       - VENSTAR_HOST=${VENSTAR_HOST}

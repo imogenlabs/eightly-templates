@@ -1,0 +1,21 @@
+{
+  "author": "sha-the-it-guy",
+  "description": "IT-Vault is a self-hosted IT asset register and helpdesk for whoever IS the IT department: assets, employees, contracts, tickets, a public request portal, LDAP/AD sync, network scanning, printable QR labels and e-signed handovers.\n\nIT-VAULT BRINGS NO DATABASE OF ITS OWN. Install MariaDB first (the MariaDB template in Community Applications is fine), then create an empty database and a user for it:\n\nCREATE DATABASE itvault CHARACTER SET utf8mb4;\nCREATE USER 'itvault'@'%' IDENTIFIED BY 'a-strong-password';\nGRANT ALL PRIVILEGES ON itvault.* TO 'itvault'@'%';\n\nThen either fill in the DB fields below, or leave them empty and the first-run wizard will ask. The schema builds itself on first start and migrates itself on every update -- there is nothing to run by hand.\n\nThe three paths below keep your data outside the image, so updating replaces the container without touching anything: /app/data holds the session key and the database pointer, /app/invoices the attachments, /app/backups the scheduled backups.\n\nFirst run: open the WebUI and the setup wizard creates your admin account. There is no default password.",
+  "displayName": "IT-Vault",
+  "iconUrl": "https://raw.githubusercontent.com/shatheitguy/unraid-templates/main/it-vault-icon.png",
+  "name": "it-vault",
+  "projectUrl": "https://shatheitguy.github.io/it-vault/",
+  "publisher": "shatheitguy",
+  "requiredEnv": [
+    "DB_HOST",
+    "DB_PASS",
+    "DB_USER",
+    "ITVAULT_COOKIE_SECURE",
+    "ITVAULT_PUBLIC_URL",
+    "ITVAULT_SECRET"
+  ],
+  "source": "unraid-ca",
+  "supportUrl": "https://github.com/shatheitguy/it-vault/issues",
+  "iconSource": "https://raw.githubusercontent.com/shatheitguy/unraid-templates/main/it-vault-icon.png",
+  "iconSha256": "d9662f876d34009c2a9c603e4020c733468396be2d15691980446bbd388174be"
+}

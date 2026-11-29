@@ -1,0 +1,23 @@
+---
+services:
+  dubarr:
+    hostname: dubarr
+    container_name: dubarr
+    image: ghcr.io/p1zzm1ssile/dubarr:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+    ports:
+      - 9892:9892/tcp
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/dubarr:/config:rw
+      - ${APPFOLDER}/dubarr/movies:/movies:rw
+      - ${APPFOLDER}/dubarr/tv:/tv:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

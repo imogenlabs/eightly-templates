@@ -1,0 +1,17 @@
+---
+services:
+  spoolman-beta:
+    hostname: spoolman-beta
+    container_name: spoolman-beta
+    image: ghcr.io/donkie/spoolman:edge
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+    networks:
+      - proxy
+networks:
+  proxy:
+    driver: bridge
+    external: true

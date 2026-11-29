@@ -1,0 +1,21 @@
+---
+services:
+  orbia:
+    hostname: orbia
+    container_name: orbia
+    image: ghcr.io/ranitzky/orbia:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+    ports:
+      - 8726:8726/tcp
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/orbia:/data:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

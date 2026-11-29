@@ -1,0 +1,24 @@
+---
+services:
+  keeparr:
+    hostname: keeparr
+    container_name: keeparr
+    image: ghcr.io/drohack/keeparr:latest
+    restart: unless-stopped
+    environment:
+      - PGID=100
+      - PUID=99
+      - TZ=UTC
+      - SESSION_SECRET=${SESSION_SECRET}
+      - APP_URL=${APP_URL}
+    ports:
+      - 8767:3000/tcp
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/keeparr:/data:rw
+      - ${APPFOLDER}/keeparr/media:/media:ro
+networks:
+  proxy:
+    driver: bridge
+    external: true

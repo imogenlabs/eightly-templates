@@ -1,12 +1,25 @@
 version: "3"
 services:
   bunkerweb:
-    image: ghcr.io/bunkerity/bunkerweb:latest
+    # upstream's all-in-one image: BunkerWeb, scheduler, web UI, database and Redis in one container
+    image: bunkerity/bunkerweb-all-in-one:latest
     container_name: bunkerweb
+    hostname: bunkerweb
     restart: unless-stopped
     environment:
-      - PUID=${PUID:-1000}
-      - PGID=${PGID:-1000}
-      - TZ=${TZ}
+      - TZ=${TZ:-UTC}
+    ports:
+      # web UI (setup wizard on first start)
+      - 7000:7000/tcp
+      # 80 and 443 belong to the box, so BunkerWeb's HTTP, HTTPS and QUIC listeners are published on 9080 and 9443
+      - 9080:8080/tcp
+      - 9443:8443/tcp
+      - 9443:8443/udp
     volumes:
-      - ${APPFOLDER}/bunkerweb:/config
+      - ${APPFOLDER}/bunkerweb/data:/data
+    networks:
+      - proxy
+networks:
+  proxy:
+    driver: bridge
+    external: true

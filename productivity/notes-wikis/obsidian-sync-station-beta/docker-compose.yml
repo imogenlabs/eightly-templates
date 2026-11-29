@@ -1,0 +1,32 @@
+---
+services:
+  obsidian-sync-station-beta:
+    hostname: obsidian-sync-station-beta
+    container_name: obsidian-sync-station-beta
+    image: ghcr.io/benjaminmue/obsidian-sync-station:beta
+    restart: unless-stopped
+    environment:
+      - PGID=100
+      - PUID=99
+      - TZ=Europe/Zurich
+      - BACKUP=false
+      - DEVICE_NAME=unraid-sync-station-beta
+      - UMASK=0002
+      - MIRROR=false
+      - NTFY_URL=${NTFY_URL}
+      - NTFY_TOKEN=${NTFY_TOKEN}
+      - RESTIC_REPOSITORY=${RESTIC_REPOSITORY}
+      - RESTIC_PASSWORD=${RESTIC_PASSWORD}
+    ports:
+      - 8494:8080/tcp
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/obsidian-sync-station-beta:/config:rw
+      - ${POOL_ROOT:-/mnt}/obsidian-vault-beta:/vault:rw
+      - ${POOL_ROOT:-/mnt}/backups/obsidian-beta:/backup:rw
+      - ${POOL_ROOT:-/mnt}/backups/obsidian-beta-mirror:/mirror:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

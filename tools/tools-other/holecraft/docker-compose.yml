@@ -1,0 +1,22 @@
+---
+services:
+  holecraft:
+    hostname: holecraft
+    container_name: holecraft
+    image: mugenoesis/holecraft:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+    ports:
+      - 8080:8080/tcp
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/holecraft:/data:rw
+    user: 99:100
+networks:
+  proxy:
+    driver: bridge
+    external: true

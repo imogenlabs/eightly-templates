@@ -1,23 +1,22 @@
-version: "3"
 services:
   doco-cd:
     image: ghcr.io/kimdre/doco-cd:latest
     container_name: doco-cd
     restart: unless-stopped
+    hostname: doco-cd
     ports:
-      - 80:80
+      # Host port 80 belongs to the box, so the web hook endpoint is published on 8081 (container side unchanged).
+      - 8081:80
       - 9120:9120
     environment:
-      - PUID=${PUID:-1000}
-      - PGID=${PGID:-1000}
       - TZ=${TZ}
     volumes:
-      - ${APPFOLDER}/doco-cd:/config
+      # doco-cd runs docker compose for the repositories it deploys, so it needs write access to the Docker socket.
+      - /var/run/docker.sock:/var/run/docker.sock
+      - ${APPFOLDER}/doco-cd/data:/data
     networks:
       - proxy
-    # EOS-2715: no health check on purpose; the image has no shell and no health check of its own, so nothing can be run inside it to check the app.
-    healthcheck:
-      disable: true
+    # The image ships its own health check (/healthcheck), which the box uses.
     labels:
       - "traefik.enable=true"
       - "traefik.docker.network=proxy"

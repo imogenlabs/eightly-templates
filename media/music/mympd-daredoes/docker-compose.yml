@@ -1,0 +1,28 @@
+---
+services:
+  mympd-daredoes:
+    hostname: mympd-daredoes
+    container_name: mympd-daredoes
+    image: daredoes/mympd:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+    ports:
+      - 6600:6600/tcp
+      - 8080:8080/tcp
+      - 9001:9001/tcp
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/mympd-daredoes/user/config/:/user/config/:rw
+      - ${APPFOLDER}/mympd-daredoes/tmp/:/tmp/:rw
+      - ${APPFOLDER}/mympd-daredoes/music:/music:rw
+      - ${APPFOLDER}/mympd-daredoes/log:/log:rw
+      - ${APPFOLDER}/mympd-daredoes/playlists:/playlists:rw
+      - ${APPFOLDER}/mympd-daredoes/db:/db:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

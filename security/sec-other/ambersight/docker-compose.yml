@@ -1,0 +1,25 @@
+---
+services:
+  ambersight:
+    hostname: ambersight
+    container_name: ambersight
+    image: ghcr.io/huskerminion/ambersight:latest
+    restart: unless-stopped
+    environment:
+      - PGID=100
+      - PUID=99
+      - TZ=UTC
+    ports:
+      - 8090:8090/tcp
+      - 1935:1935/tcp
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/ambersight/config:/config:rw
+      - ${APPFOLDER}/ambersight/data:/data:rw
+      - ${APPFOLDER}/ambersight/recordings:/recordings:rw
+    stop_grace_period: 30s
+networks:
+  proxy:
+    driver: bridge
+    external: true

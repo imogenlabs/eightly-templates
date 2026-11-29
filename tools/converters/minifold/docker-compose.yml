@@ -1,0 +1,25 @@
+---
+services:
+  minifold:
+    hostname: minifold
+    container_name: minifold
+    image: ghcr.io/a-mayur/minifold:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - MINIFOLD_AUTH_TOKEN=${MINIFOLD_AUTH_TOKEN}
+      - MINIFOLD_ADMIN_TOKEN=${MINIFOLD_ADMIN_TOKEN}
+    ports:
+      - 8080:8080/tcp
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/minifold/config:/config:rw
+      - ${APPFOLDER}/minifold/data:/data:rw
+    user: 99:100
+networks:
+  proxy:
+    driver: bridge
+    external: true

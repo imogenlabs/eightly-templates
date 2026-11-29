@@ -5,6 +5,19 @@ services:
     container_name: unifi-os-server
     image: ghcr.io/lemker/unifi-os-server:latest
     restart: unless-stopped
+    # systemd runs inside this image and needs the host cgroup tree (upstream compose)
+    cgroup: host
+    cap_add:
+      - NET_RAW
+      - NET_ADMIN
+    extra_hosts:
+      host.docker.internal: host-gateway
+    tmpfs:
+      - /run:exec
+      - /run/lock
+      - /tmp:exec
+      - /var/lib/journal
+      - /var/opt/unifi/tmp:size=64m
     environment:
       - PGID=${PGID:-1000}
       - PUID=${PUID:-1000}
@@ -12,25 +25,24 @@ services:
       - UOS_SYSTEM_IP=${UOS_SYSTEM_IP}
     ports:
       - 11443:443/tcp
+      # 8080 is the box's own port, so devices reach inform on 8085: set-inform http://<server>:8085/inform
+      - 8085:8080/tcp
+      - 8444:8444/tcp
       - 5005:5005/tcp
       - 9543:9543/tcp
       - 6789:6789/tcp
-      - 8080:8080/tcp
-      - 8443:8443/tcp
-      - 8444:8444/tcp
-      - 1900:1900/udp
-      - 3478:3478/udp
-      - 5514:5514/udp
-      - 10001:10001/udp
-      - 10003:10003/udp
-      - 11084:11084/tcp
       - 5671:5671/tcp
       - 8880:8880/tcp
       - 8881:8881/tcp
       - 8882:8882/tcp
+      - 3478:3478/udp
+      - 5514:5514/udp
+      - 10003:10003/udp
     networks:
       - proxy
     volumes:
+      # systemd needs a writable cgroup tree (upstream compose)
+      - /sys/fs/cgroup:/sys/fs/cgroup:rw
       - ${APPFOLDER}/unifi-os-server/persistent:/persistent:rw
       - ${APPFOLDER}/unifi-os-server/var-log:/var/log:rw
       - ${APPFOLDER}/unifi-os-server/data:/data:rw

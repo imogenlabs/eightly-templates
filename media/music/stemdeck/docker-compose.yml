@@ -1,0 +1,30 @@
+---
+services:
+  stemdeck:
+    hostname: stemdeck
+    container_name: stemdeck
+    image: ghcr.io/stemdeckapp/stemdeck:0.21.0
+    restart: unless-stopped
+    environment:
+      - PGID=100
+      - PUID=99
+      - TZ=UTC
+      - STEMDECK_PERSIST_LIBRARY=1
+      - STEMDECK_MAX_DURATION_SEC=1200
+      - STEMDECK_MAX_PENDING_JOBS=3
+      - NVIDIA_VISIBLE_DEVICES=all
+      - NVIDIA_DRIVER_CAPABILITIES=all
+      - STEMDECK_STEM_FORMAT=${STEMDECK_STEM_FORMAT}
+      - STEMDECK_STEM_MP3_KBPS=${STEMDECK_STEM_MP3_KBPS}
+      - STEMDECK_IDLE_UNLOAD_MINUTES=${STEMDECK_IDLE_UNLOAD_MINUTES}
+    ports:
+      - 8000:8000/tcp
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/stemdeck/jobs:/app/jobs:rw
+      - ${APPFOLDER}/stemdeck/cache:/cache:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

@@ -1,0 +1,27 @@
+---
+services:
+  hoard:
+    hostname: hoard
+    container_name: hoard
+    image: rleeon/hoard:latest
+    restart: unless-stopped
+    environment:
+      - PGID=100
+      - PUID=99
+      - TZ=UTC
+      - HOARD_ADMIN_DEVICE=unraid
+      - HOARD__LOGGING__LEVEL=info
+      - HOARD__LOGGING__FORMAT=pretty
+      - HOARD_ADMIN_USERNAME=${HOARD_ADMIN_USERNAME}
+      - HOARD_ADMIN_PASSWORD=${HOARD_ADMIN_PASSWORD}
+    ports:
+      - 12421:12421/tcp
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/hoard/data:/var/lib/hoard:rw
+      - ${APPFOLDER}/hoard/config:/etc/hoard:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

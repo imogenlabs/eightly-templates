@@ -1,0 +1,23 @@
+---
+services:
+  phoenixd:
+    hostname: phoenixd
+    container_name: phoenixd
+    image: acinq/phoenixd:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - HOME=/phoenix
+    ports:
+      - 9740:9740/tcp
+    networks:
+      - proxy
+    volumes:
+      - ${POOL_ROOT:-/mnt}/bitcoin/phoenixd:/phoenix/.phoenix:rw
+    user: 0:0
+networks:
+  proxy:
+    driver: bridge
+    external: true

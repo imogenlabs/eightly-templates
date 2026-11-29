@@ -1,0 +1,28 @@
+---
+services:
+  nexcanvas:
+    hostname: nexcanvas
+    container_name: nexcanvas
+    image: ghcr.io/derkezorm/nexcanvas:latest
+    restart: unless-stopped
+    environment:
+      - PGID=100
+      - PUID=99
+      - TZ=UTC
+      - NEXCANVAS_COOKIE_SECURE=auto
+      - NEXCANVAS_UPLOAD_MAX_MB=50
+      - NEXCANVAS_SETUP_TOKEN=${NEXCANVAS_SETUP_TOKEN}
+      - NEXCANVAS_PUBLIC_URL=${NEXCANVAS_PUBLIC_URL}
+      - NEXCANVAS_TRUSTED_PROXIES=${NEXCANVAS_TRUSTED_PROXIES}
+      - NEXCANVAS_PORT=${NEXCANVAS_PORT}
+      - NEXCANVAS_SECRET_KEY=${NEXCANVAS_SECRET_KEY}
+    ports:
+      - 8500:8000/tcp
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/nexcanvas:/data:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

@@ -1,0 +1,22 @@
+{
+  "author": "commuting-reliably6-hardsh",
+  "description": "A self-hosted app that logs into your Google account, polls your Find My Device trackers and Android phones, and forwards each new location to your own Traccar or Nextcloud PhoneTrack server - so you keep your location history on your own infrastructure instead of nowhere. One container, a web UI, nothing else to run.\n\nCAUTION: this holds long-lived Google account tokens and live device location data. It defaults to plain HTTP with no auth, meant for a trusted LAN - set HTTP_USER/HTTP_PASSWORD and/or HTTPS_ENABLED below before exposing it any further.\n\nFirst-time Google sign-in installs Chrome/Xvfb/noVNC on demand inside the container (needs outbound internet to Debian's mirrors and storage.googleapis.com the first time only), then walks you through the actual login right in the web UI - no separate VNC client needed.\n\nGitHub: https://github.com/P6g9YHK6/GoogleFindMyToolsWebUi",
+  "displayName": "GoogleFindMyToolsWebUi",
+  "iconUrl": "https://raw.githubusercontent.com/P6g9YHK6/GoogleFindMyToolsWebUi/main/webui/static/logo-512.png",
+  "name": "googlefindmytoolswebui",
+  "projectUrl": "https://github.com/P6g9YHK6/GoogleFindMyToolsWebUi",
+  "publisher": "p6g9yhk6",
+  "requiredEnv": [
+    "GFMT_TLS_CERT_PATH",
+    "GFMT_TLS_KEY_PATH",
+    "GFMT_TLS_SAN",
+    "HTTPS_ENABLED",
+    "HTTP_PASSWORD",
+    "HTTP_USER",
+    "SECRETS_ENCRYPTION_KEY"
+  ],
+  "source": "unraid-ca",
+  "supportUrl": "https://github.com/P6g9YHK6/GoogleFindMyToolsWebUi/issues",
+  "iconSource": "https://raw.githubusercontent.com/P6g9YHK6/GoogleFindMyToolsWebUi/main/webui/static/logo-512.png",
+  "iconSha256": "11bc80f4a60c3b576618edb8979221db28a58f846a94ec836a3ba449f55befa5"
+}

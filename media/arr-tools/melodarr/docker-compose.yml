@@ -1,0 +1,24 @@
+---
+services:
+  melodarr:
+    hostname: melodarr
+    container_name: melodarr
+    image: slimjimserver/melodarr:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=America/New_York
+      - MELODARR_DATABASE=/app/data/melodarr.db
+      - MELODARR_CACHE_DATABASE=/app/data/cache/metadata.db
+    ports:
+      - 5056:5056/tcp
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/melodarr:/app/data:rw
+    user: 99:100
+networks:
+  proxy:
+    driver: bridge
+    external: true

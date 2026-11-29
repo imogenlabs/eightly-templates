@@ -1,0 +1,20 @@
+---
+services:
+  homeboxlabel:
+    hostname: homeboxlabel
+    container_name: homeboxlabel
+    image: ghcr.io/kevinatlee/homeboxlabel:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - PUBLIC_BASE_URL=${PUBLIC_BASE_URL}
+    ports:
+      - 9797:8787/tcp
+    networks:
+      - proxy
+networks:
+  proxy:
+    driver: bridge
+    external: true
