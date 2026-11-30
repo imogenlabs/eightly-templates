@@ -2,7 +2,7 @@
   <img src="https://eight.ly/octopus-192.webp" alt="Eight.ly" width="120">
 </p>
 
-<h1 align="center">Eight.ly Templates</h1>
+<h1 align="center">Eight.ly Docker Templates</h1>
 
 The apps in the Eight.ly App Store. Each app is one folder holding a Docker Compose file, its listing
 and its icon. An owner picks an app, answers the few questions it asks, and Eight.ly runs it.
