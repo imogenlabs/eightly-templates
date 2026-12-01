@@ -8,7 +8,7 @@ A pull request that changes an app folder adds its entry here, under the next re
 
 ## catalog-2026.11.30
 
-441 apps added from Community Apps and 12 apps already in the store updated. Every one installed and answered
+413 apps added from Community Apps and 12 apps already in the store updated. Every one installed and answered
 through the App Store screens on a test box running Eight.ly v3.0.1, on exactly the compose file and settings
 published here.
 
@@ -18,8 +18,10 @@ published here.
   template marks required. A blank optional setting stays blank, as on Unraid.
 - **Two companion tools** work on another app's own files, as their Unraid templates do: Media Preview Generator
   writes into the Plex library folder, and PosterPilot writes into Kometa's config folder.
-- **Not in this release:** 341 new apps that did not pass on the test box, each with its result recorded, and
-  160 that have not been tested on the new templates. Nothing already in the store was removed.
+- **Not in this release:** 28 new apps that ran on the test box but whose template the review found a fault in
+  (a folder path left over from Unraid, a file the install does not provide, or an unsafe default); 341 that did
+  not pass on the box, each with its result recorded; and 160 not yet tested on the new templates. Nothing
+  already in the store was removed.
 
 ## catalog-2026.11.28.2
 
