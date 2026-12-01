@@ -1,0 +1,26 @@
+---
+services:
+  glovebox:
+    hostname: glovebox
+    container_name: glovebox
+    image: ghcr.io/au12/glovebox:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - LANG=en_US.UTF-8
+      - LC_ALL=en_US.UTF-8
+      - LUBELOGGER_DOMAIN=
+      - DisableRegistration=false
+    ports:
+      - 8080:8080/tcp
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/glovebox/data:/App/data:rw
+      - ${APPFOLDER}/glovebox/keys:/root/.aspnet/DataProtection-Keys:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

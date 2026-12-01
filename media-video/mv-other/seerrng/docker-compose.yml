@@ -1,0 +1,34 @@
+---
+services:
+  seerrng:
+    hostname: seerrng
+    container_name: seerrng
+    image: ghcr.io/snapetech-org/seerrng:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - TMDB_API_KEY=
+      - TMDB_READ_ACCESS_TOKEN=
+      - LOG_LEVEL=info
+      - METRICS_ENABLED=false
+      - METRICS_AUTH_TOKEN=
+      - SEERR_REQUIRE_PUBLIC_SETUP_HOSTS=false
+      - SEERR_ALLOW_PRIVATE_NOTIFICATION_URLS=false
+      - SEERR_ALLOW_PRIVATE_PUSH_ENDPOINTS=false
+      - SEERR_EXTERNAL_READ_ONLY=false
+      - SEERR_ALLOW_PRODUCTION_EXTERNAL_READ_ONLY=false
+      - SEERR_SKIP_DB_MIGRATIONS=false
+    ports:
+      - 5055:5055/tcp
+      - 5056:5056/tcp
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/seerrng:/app/config:rw
+    init: true
+networks:
+  proxy:
+    driver: bridge
+    external: true

@@ -1,0 +1,37 @@
+---
+services:
+  solidcraft:
+    hostname: solidcraft
+    container_name: solidcraft
+    image: ghcr.io/denara/solidcraft-unraid:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - SOLVECRAFT_ALLOWED_ORIGINS=https://cad.example.invalid
+      - SOLVECRAFT_MAX_SESSIONS=4
+      - SOLVECRAFT_IDLE_SECONDS=1800
+      - SOLVECRAFT_TOOL_TIMEOUT=300
+    ports:
+      - 8781:8080/tcp
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/your-cad-service:/data:rw
+    user: 99:100
+    init: true
+    read_only: true
+    tmpfs:
+      - /tmp:rw,nosuid,nodev,size=256m,mode=1777
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+    mem_limit: 4g
+    cpus: 4
+    pids_limit: 128
+networks:
+  proxy:
+    driver: bridge
+    external: true

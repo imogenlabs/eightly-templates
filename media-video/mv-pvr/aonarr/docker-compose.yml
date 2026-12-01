@@ -1,0 +1,23 @@
+---
+services:
+  aonarr:
+    hostname: aonarr
+    container_name: aonarr
+    image: allornothing/aonarr:combined
+    restart: unless-stopped
+    environment:
+      - PGID=100
+      - PUID=99
+      - TZ=UTC
+    ports:
+      - 9876:9876/tcp
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/aonarr:/config:rw
+      - ${POOL_ROOT:-/mnt}/downloads:/downloads:rw
+      - ${POOL_ROOT:-/mnt}/media:/media:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

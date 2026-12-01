@@ -1,0 +1,13 @@
+{
+  "author": "allornothing",
+  "description": "Cross-marketplace product aggregation and price comparison.\n\nCrawls AliExpress, Alibaba, DHgate, Banggood, Made-in-China, Geekbuying, Chinavasion\nand eBay, works out which listings are the same physical product, and publishes one\nitem page per product showing every site's price, minimum order quantity and\ndisclosed shipping - translated to English, with forwarding-agent links for the sites\nthat will not ship to the US.\n\nProducts are matched on five signals - perceptual image hash, normalised title,\nbrand, manufacturer part number and extracted specs - rather than titles alone, which\nare close to useless on these sites.\n\nComparison is done on landed cost (unit price x minimum order quantity + freight +\nduty), because the cheapest unit price often belongs to the most expensive order. A\nUS retail baseline from eBay is included, so the tool can tell you when importing is\nnot actually cheaper.\n\nAlso included: reverse image search, bulk/BOM costing, break-even analysis, price and\nrestock alerts, supplier trust scoring, category browsing and full-text search.\n\nTWO SETTINGS THAT MATTER:\n\n1. Set SOURCEHUB_ADMIN_TOKEN below. The admin pages are disabled without it, by\ndesign - container traffic never looks like loopback to the app, so leaving it unset\nwould otherwise expose an unauthenticated admin panel to your whole LAN. Sign in with\nthe token as the password (any username). Browsing, search and crawling work either\nway.\n\n2. Leave Extra Parameters set to --shm-size=1g. Docker's default 64MB /dev/shm makes\nChromium crash on heavy pages, and it fails silently - the browser-rendered sites just\nreturn zero listings.\n\nEverything lives under the single /config mount: database, images, browser profile and\nthe editable YAML config. Back that up and you have backed up the app.\n\nA slim image (allornothing/shopping-hub:slim, ~0.31GB vs ~1.17GB) is available if you\ndon't need the six JavaScript-rendered adapters or the eBay/break-even baseline --\nchange the Repository field above to use it.",
+  "displayName": "shopping-hub",
+  "iconUrl": "https://raw.githubusercontent.com/aon082910/AoN-Unraid-Apps/main/Shopping-Hub/icon.png",
+  "name": "shopping-hub",
+  "projectUrl": "https://github.com/aon082910/shopping-hub",
+  "publisher": "allornothing",
+  "source": "unraid-ca",
+  "supportUrl": "https://github.com/aon082910/shopping-hub/issues",
+  "iconSource": "https://raw.githubusercontent.com/aon082910/AoN-Unraid-Apps/main/Shopping-Hub/icon.png",
+  "iconSha256": "6d73d25b6c5c308dc16a6ec59831783d21548283f9d507e601292df92bebf9c1"
+}

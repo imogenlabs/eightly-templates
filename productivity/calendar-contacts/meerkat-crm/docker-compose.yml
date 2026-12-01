@@ -1,0 +1,47 @@
+---
+services:
+  meerkat-crm:
+    hostname: meerkat-crm
+    container_name: meerkat-crm
+    image: ghcr.io/fbuchner/meerkat-crm:latest
+    restart: unless-stopped
+    environment:
+      - PGID=100
+      - PUID=99
+      - TZ=Europe/Berlin
+      - FRONTEND_URL=*
+      - CARDDAV_ENABLED=true
+      - DISABLE_REGISTRATION=false
+      - COOKIE_SECURE=false
+      - REMINDER_TIME=06:00
+      - REMINDER_TIMEZONE=UTC
+      - SMTP_HOST=
+      - SMTP_PORT=587
+      - SMTP_USERNAME=
+      - SMTP_PASSWORD=
+      - SMTP_FROM_EMAIL=
+      - SMTP_USE_TLS=false
+      - RESEND_API_KEY=
+      - RESEND_FROM_EMAIL=
+      - OIDC_PROVIDER_URL=
+      - OIDC_CLIENT_ID=
+      - OIDC_CLIENT_SECRET=
+      - OIDC_AUTO_PROVISION=false
+      - OIDC_TRUST_EMAIL=false
+      - CALDAV_SYNC_INTERVAL_HOURS=6
+      - CALDAV_BLOCK_PRIVATE_URLS=false
+      - WEBHOOK_BLOCK_PRIVATE_URLS=false
+      - JWT_EXPIRY_HOURS=96
+      - LOG_LEVEL=info
+      - JWT_SECRET_KEY=${JWT_SECRET_KEY}
+    ports:
+      - 7300:8080/tcp
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/meerkat-crm/data:/app/data:rw
+      - ${APPFOLDER}/meerkat-crm/photos:/app/static/photos:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

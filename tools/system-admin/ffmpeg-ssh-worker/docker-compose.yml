@@ -1,0 +1,22 @@
+---
+services:
+  ffmpeg-ssh-worker:
+    hostname: ffmpeg-ssh-worker
+    container_name: ffmpeg-ssh-worker
+    image: heroeswearkapes/ffmpeg-ssh-worker:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=America/New_York
+    ports:
+      - 2222:22/tcp
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/ffmpeg-ssh-worker:/config:rw
+      - ${POOL_ROOT:-/mnt}/ffmpeg-work:/work:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

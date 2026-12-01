@@ -1,0 +1,26 @@
+---
+services:
+  cloudlog:
+    hostname: cloudlog
+    container_name: cloudlog
+    image: ghcr.io/axon07/cloudlog:latest
+    restart: unless-stopped
+    environment:
+      - PGID=33
+      - PUID=33
+      - TZ=Etc/UTC
+      - BASE_URL=
+    ports:
+      - 8086:80/tcp
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/CloudLog/config:/var/www/html/application/config:rw
+      - ${APPFOLDER}/CloudLog/uploads:/var/www/html/uploads:rw
+      - ${APPFOLDER}/CloudLog/backup:/var/www/html/backup:rw
+      - ${APPFOLDER}/CloudLog/qslcard:/var/www/html/assets/qslcard:rw
+      - ${APPFOLDER}/CloudLog/images:/var/www/html/images:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

@@ -1,0 +1,23 @@
+---
+services:
+  nextcloud-linuxserver:
+    hostname: nextcloud-linuxserver
+    container_name: nextcloud-linuxserver
+    image: lscr.io/linuxserver/nextcloud:latest
+    restart: unless-stopped
+    environment:
+      - PGID=100
+      - PUID=99
+      - TZ=UTC
+      - UMASK=022
+    ports:
+      - 443:443/tcp
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/nextcloud-linuxserver/config:/config:rw
+      - ${APPFOLDER}/nextcloud-linuxserver/data:/data:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

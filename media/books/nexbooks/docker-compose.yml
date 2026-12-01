@@ -1,0 +1,29 @@
+---
+services:
+  nexbooks:
+    hostname: nexbooks
+    container_name: nexbooks
+    image: ghcr.io/derkezorm/nexbooks:latest
+    restart: unless-stopped
+    environment:
+      - PGID=100
+      - PUID=99
+      - TZ=
+      - NEXBOOKS_SETUP_TOKEN=
+      - NEXBOOKS_PUBLIC_URL=
+      - NEXBOOKS_TRUSTED_PROXIES=
+      - NEXBOOKS_PORT=
+      - NEXBOOKS_SECRET_KEY=
+      - NEXBOOKS_COOKIE_SECURE=auto
+    ports:
+      - 8580:8000/tcp
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/nexbooks:/data:rw
+      - ${POOL_ROOT:-/mnt}/books:/books:ro
+      - ${APPFOLDER}/nexbooks/downloads:/downloads:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

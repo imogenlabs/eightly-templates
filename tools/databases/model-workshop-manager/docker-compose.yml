@@ -1,0 +1,25 @@
+---
+services:
+  model-workshop-manager:
+    hostname: model-workshop-manager
+    container_name: model-workshop-manager
+    image: lucifix/model-workshop-manager:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - SESSION_COOKIE_SECURE=false
+      - TRUST_PROXY=
+    ports:
+      - 8080:3000/tcp
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/model-workshop-manager/data:/data:rw
+      - ${APPFOLDER}/model-workshop-manager/backups:/backups:rw
+    user: 99:100
+networks:
+  proxy:
+    driver: bridge
+    external: true

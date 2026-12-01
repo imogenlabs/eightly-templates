@@ -1,0 +1,28 @@
+---
+services:
+  orchestrarr:
+    hostname: orchestrarr
+    container_name: orchestrarr
+    image: ghcr.io/xspylon/orchestrarr:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - DEMO_MODE=false
+      - AUTH_MODE=apikey
+      - ORCHESTRARR_API_KEY=
+      - AUTH_USERNAME=
+      - AUTH_PASSWORD=
+      - ORCHESTRARR_WEBHOOK_SECRET=
+      - TRUST_PROXY=false
+    ports:
+      - 4173:4173/tcp
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/orchestrarr:/app/.data:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

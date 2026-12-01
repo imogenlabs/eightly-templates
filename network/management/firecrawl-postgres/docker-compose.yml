@@ -1,0 +1,22 @@
+---
+services:
+  firecrawl-postgres:
+    hostname: firecrawl-postgres
+    container_name: firecrawl-postgres
+    image: ghcr.io/firecrawl/nuq-postgres:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - POSTGRES_USER=
+      - POSTGRES_DB=
+      - POSTGRES_PASSWORD=${POSTGRES_PASSWORD}
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/firecrawl/postgres:/var/lib/postgresql/data:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

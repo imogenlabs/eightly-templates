@@ -1,0 +1,47 @@
+---
+services:
+  photogallery:
+    hostname: photogallery
+    container_name: photogallery
+    image: ghcr.io/darroll/photogallery:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - ADMIN_USERNAME=
+      - OIDC_AUTHORITY=
+      - OIDC_CLIENT_ID=
+      - CAPTION_URL=
+      - CAPTION_MODEL=llava
+      - OIDC_CLIENT_SECRET=
+      - OIDC_ADMIN_ROLE=gallery-admin
+      - ADMIN_PASSWORD_LOGIN=
+      - ADMIN_PASSWORD=
+      - SITE_TITLE=Photos
+      - BACKUP_HOURS=24
+      - RESCAN_MINUTES=15
+      - SIZES=1080,1920,2560,4096
+      - MAX_UPLOAD_MB=90
+      - MAX_PENDING_PER_GALLERY=200
+      - TRUSTED_PROXIES=172.16.0.0/12,127.0.0.0/8,::1/128
+      - TRUST_PROXY=true
+    ports:
+      - 8080:8080/tcp
+    networks:
+      - proxy
+    volumes:
+      - ${POOL_ROOT:-/mnt}/Photos:/photos:ro
+      - ${APPFOLDER}/photogallery:/data:rw
+    user: 99:100
+    security_opt:
+      - no-new-privileges:true
+    cap_drop:
+      - ALL
+    read_only: true
+    tmpfs:
+      - /tmp
+networks:
+  proxy:
+    driver: bridge
+    external: true

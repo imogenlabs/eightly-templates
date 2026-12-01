@@ -1,0 +1,37 @@
+---
+services:
+  tally:
+    hostname: tally
+    container_name: tally
+    image: jaydenroberts/tally:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - ACCESS_TOKEN_EXPIRE_DAYS=30
+      - ALLOWED_ORIGINS=
+      - MAX_UPLOAD_BYTES=10485760
+      - FIRST_RUN_OWNER_USERNAME=
+      - FIRST_RUN_OWNER_PASSWORD=
+      - RECOVERY_TOKEN=
+      - BACKUP_DIR=
+      - BACKUP_KEEP=5
+      - PRE_MIGRATION_BACKUP=on
+      - AI_PROVIDER=anthropic
+      - AI_API_KEY=
+      - AI_MODEL=
+      - AI_BASE_URL=
+      - CHAT_HISTORY_TURNS=
+      - TALLY_LOCAL_PROVIDER_WRITE_TOOLS=deny
+      - SECRET_KEY=${SECRET_KEY}
+    ports:
+      - 8092:8091/tcp
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/tally/data:/data:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

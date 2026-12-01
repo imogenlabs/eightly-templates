@@ -1,0 +1,36 @@
+---
+services:
+  juicefs:
+    hostname: juicefs
+    container_name: juicefs
+    image: junkerderprovinz/juicefs:latest
+    restart: unless-stopped
+    environment:
+      - PGID=100
+      - PUID=99
+      - TZ=UTC
+      - S3_ROOT_USER=juicefs
+      - S3_ROOT_PASSWORD=
+      - META_URL=sqlite3:///config/juicefs.db
+      - STORAGE=file
+      - BUCKET=/data/
+      - VOLUME_NAME=juicefs
+      - MULTI_BUCKETS=true
+      - ACCESS_KEY=
+      - SECRET_KEY=
+      - TRASH_DAYS=
+      - CACHE_SIZE=
+      - CACHE_DIR=
+      - EXTRA_ARGS=
+    ports:
+      - 9000:9000/tcp
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/juicefs/config:/config:rw
+      - ${APPFOLDER}/juicefs/data:/data:rw
+      - ${APPFOLDER}/juicefs/cache:/cache:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

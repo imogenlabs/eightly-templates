@@ -1,0 +1,27 @@
+---
+services:
+  simstudio-valkey:
+    hostname: simstudio-valkey
+    container_name: simstudio-valkey
+    image: valkey/valkey:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=Europe/Berlin
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/simstudio-valkey/:/data:rw
+    healthcheck:
+      test:
+        - CMD-SHELL
+        - valkey-cli ping || exit 1
+      interval: 10s
+      retries: 5
+      start_period: 10s
+      timeout: 5s
+networks:
+  proxy:
+    driver: bridge
+    external: true

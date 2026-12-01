@@ -1,0 +1,28 @@
+---
+services:
+  popcorn-vote:
+    hostname: popcorn-vote
+    container_name: popcorn-vote
+    image: ghcr.io/stadicus/popcorn-vote:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - TMDB_API_KEY=
+      - OMDB_API_KEY=
+      - PV_TIMEZONE=Europe/Berlin
+      - PV_PIN=
+      - PV_SESSION_TIMEOUT=
+      - LOG_LEVEL=
+    ports:
+      - 3000:3000/tcp
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/popcorn-vote:/data:rw
+    user: 99:100
+networks:
+  proxy:
+    driver: bridge
+    external: true

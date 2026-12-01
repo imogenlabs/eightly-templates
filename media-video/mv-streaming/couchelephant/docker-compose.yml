@@ -1,0 +1,23 @@
+---
+services:
+  couchelephant:
+    hostname: couchelephant
+    container_name: couchelephant
+    image: ghcr.io/beamflash/couchelephant:latest
+    restart: unless-stopped
+    environment:
+      - PGID=100
+      - PUID=99
+      - TZ=UTC
+    ports:
+      - 8710:8710/tcp
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/couchelephant:/data:rw
+      - ${APPFOLDER}/couchelephant/recordings:/recordings:rw
+      - ${APPFOLDER}/couchelephant/library:/library:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

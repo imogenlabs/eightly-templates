@@ -1,0 +1,33 @@
+---
+services:
+  inkvoice:
+    hostname: inkvoice
+    container_name: inkvoice
+    image: ghcr.io/pigontech/inkvoice:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - ADMIN_USER=admin
+      - COOKIE_SECURE=false
+      - PUBLIC_BASE_URL=
+      - ENABLE_HSTS=false
+      - SMTP_HOST=
+      - SMTP_PORT=587
+      - SMTP_USER=
+      - SMTP_PASS=
+      - SMTP_FROM=
+      - SMTP_SECURE=false
+      - JWT_SECRET=${JWT_SECRET}
+      - ADMIN_PASS=${ADMIN_PASS}
+    ports:
+      - 3000:3000/tcp
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/inkvoice:/app/data:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

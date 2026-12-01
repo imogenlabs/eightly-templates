@@ -1,0 +1,24 @@
+---
+services:
+  koreader-sync-server:
+    hostname: koreader-sync-server
+    container_name: koreader-sync-server
+    image: koreader/kosync:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - ENABLE_USER_REGISTRATION=true
+    ports:
+      - 7200:7200/tcp
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/kosync/logs/app:/app/kosync/logs:rw
+      - ${APPFOLDER}/kosync/logs/redis:/var/log/redis:rw
+      - ${APPFOLDER}/kosync/data/redis:/var/lib/redis:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

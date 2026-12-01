@@ -1,0 +1,31 @@
+---
+services:
+  openseo:
+    hostname: openseo
+    container_name: openseo
+    image: ghcr.io/every-app/open-seo:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - DATAFORSEO_API_KEY=
+      - AUTH_MODE=local_noauth
+      - ALLOWED_HOST=
+      - OPENROUTER_API_KEY=
+      - OPENROUTER_MODEL=anthropic/claude-3.5-sonnet
+      - OPENSEO_TELEMETRY_DISABLED=true
+      - BETTER_AUTH_SECRET=
+      - GOOGLE_CLIENT_ID=
+      - GOOGLE_CLIENT_SECRET=
+      - CLOUDFLARE_INCLUDE_PROCESS_ENV=true
+    ports:
+      - 3001:3001/tcp
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/open-seo:/app/.wrangler:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

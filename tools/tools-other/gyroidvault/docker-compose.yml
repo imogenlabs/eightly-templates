@@ -1,0 +1,24 @@
+---
+services:
+  gyroidvault:
+    hostname: gyroidvault
+    container_name: gyroidvault
+    image: ghcr.io/teecodedev/gyroidvault:latest
+    restart: unless-stopped
+    environment:
+      - PGID=100
+      - PUID=99
+      - TZ=Europe/Amsterdam
+      - UMASK=022
+      - LIBRARY_PATH=/library
+    ports:
+      - 3457:3000/tcp
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/gyroidvault:/app/data:rw
+      - ${POOL_ROOT:-/mnt}/3Dprints:/library:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

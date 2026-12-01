@@ -1,0 +1,25 @@
+---
+services:
+  talearr:
+    hostname: talearr
+    container_name: talearr
+    image: ghcr.io/dancue44/talearr:latest
+    restart: unless-stopped
+    environment:
+      - PGID=100
+      - PUID=99
+      - TZ=UTC
+      - UMASK=002
+    ports:
+      - 8789:8789/tcp
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/talearr:/config:rw
+      - ${POOL_ROOT:-/mnt}/data/media/books:/books:rw
+      - ${POOL_ROOT:-/mnt}/data/media/audiobooks:/audiobooks:rw
+      - ${POOL_ROOT:-/mnt}/data/downloads:/downloads:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

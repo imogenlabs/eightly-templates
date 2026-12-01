@@ -1,0 +1,23 @@
+---
+services:
+  tapeory:
+    hostname: tapeory
+    container_name: tapeory
+    image: tunefish92/tapeory:latest
+    restart: unless-stopped
+    environment:
+      - PGID=100
+      - PUID=99
+      - TZ=UTC
+      - ConnectionStrings__Default=
+      - TAPEORY_AUTO_MIGRATE=true
+    ports:
+      - 8080:8080/tcp
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/tapeory:/data:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

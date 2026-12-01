@@ -1,0 +1,30 @@
+---
+services:
+  game-sauce:
+    hostname: game-sauce
+    container_name: game-sauce
+    image: ghcr.io/gamesauce-dev/game-sauce:latest
+    restart: on-failure
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - GAMESAUCE_ADMIN_USER=admin
+      - GAMESAUCE_ADMIN_PASSWORD=
+      - GAMESAUCE_SECRET_KEY=
+      - IGDB_CLIENT_ID=
+      - IGDB_CLIENT_SECRET=
+    ports:
+      - 8765:8080/tcp
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/game-sauce/data:/app/data:rw
+      - ${APPFOLDER}/game-sauce/storage:/app/storage:rw
+      - ${POOL_ROOT:-/mnt}/roms:/roms:ro
+    user: 99:100
+    init: true
+networks:
+  proxy:
+    driver: bridge
+    external: true

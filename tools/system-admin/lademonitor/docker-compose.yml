@@ -1,0 +1,22 @@
+---
+services:
+  lademonitor:
+    hostname: lademonitor
+    container_name: lademonitor
+    image: ghcr.io/idomi94/lademonitor-server:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - FIELD_ENCRYPTION_KEY=
+    ports:
+      - 8111:8000/tcp
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/lademonitor:/config:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

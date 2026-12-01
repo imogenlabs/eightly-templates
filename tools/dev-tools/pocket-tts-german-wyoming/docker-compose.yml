@@ -1,0 +1,40 @@
+---
+services:
+  pocket-tts-german-wyoming:
+    hostname: pocket-tts-german-wyoming
+    container_name: pocket-tts-german-wyoming
+    image: ghcr.io/marco-taylor/pocket-tts-german-wyoming:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - POCKET_TTS_LANGUAGE=german
+      - POCKET_TTS_MODEL_PATH=
+      - POCKET_TTS_MODELS_DIR=/app/models
+      - POCKET_TTS_VOICES_DIR=/app/voices
+      - POCKET_TTS_VOICE=juergen
+      - POCKET_TTS_QUANTIZE=true
+      - POCKET_TTS_THREADS=2
+      - POCKET_TTS_NORMALIZE=true
+      - POCKET_TTS_SPEED=1.0
+      - WYOMING_PORT=10204
+      - RUST_LOG=info
+      - POCKET_TTS_VOICE_CACHE_MB=32
+      - POCKET_TTS_DOWNLOAD_VOICES=true
+    ports:
+      - 10204:10204/tcp
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/pocket-tts-german-wyoming/models:/app/models:rw
+      - ${APPFOLDER}/pocket-tts-german-wyoming/voices:/app/voices:rw
+    read_only: true
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+networks:
+  proxy:
+    driver: bridge
+    external: true

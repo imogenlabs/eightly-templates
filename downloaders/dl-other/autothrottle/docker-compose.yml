@@ -1,0 +1,24 @@
+---
+services:
+  autothrottle:
+    hostname: autothrottle
+    container_name: autothrottle
+    image: jaimistry/autothrottle:latest
+    restart: unless-stopped
+    environment:
+      - PGID=100
+      - PUID=99
+      - TZ=UTC
+      - AUTH_USERNAME=
+      - AUTH_PASSWORD=
+      - AUTH_DISABLED=false
+    ports:
+      - 7676:7676/tcp
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/autothrottle:/data:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

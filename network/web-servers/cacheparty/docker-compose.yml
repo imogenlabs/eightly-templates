@@ -1,0 +1,38 @@
+---
+services:
+  cacheparty:
+    hostname: cacheparty
+    container_name: cacheparty
+    image: ghcr.io/antiremy/cacheparty:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - CACHE_DISK_SIZE=1000g
+      - DASHBOARD_PASSWORD=
+      - UPSTREAM_DNS=8.8.8.8 8.8.4.4
+      - UPSTREAM_RATE_LIMIT=0
+      - MIN_FREE_DISK=10g
+      - CACHE_MAX_AGE=3560d
+      - BYPASS_DOMAINS=
+      - CACHE_MAX_PREFETCHES=64
+      - CACHE_SLICE_SIZE=1m
+      - CACHE_DOMAINS_REPO=https://github.com/uklans/cache-domains.git
+      - CACHE_DOMAINS_BRANCH=master
+      - NOFETCH=false
+      - NGINX_LOG_FORMAT=cachelog
+      - GOMEMLIMIT=
+    ports:
+      - 80:80/tcp
+      - 443:443/tcp
+      - 8080:8080/tcp
+    networks:
+      - proxy
+    volumes:
+      - ${POOL_ROOT:-/mnt}/cacheparty/:/data/cache:rw
+      - ${APPFOLDER}/cacheparty/:/data:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

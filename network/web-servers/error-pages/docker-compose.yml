@@ -1,0 +1,22 @@
+---
+services:
+  error-pages:
+    hostname: error-pages
+    container_name: error-pages
+    image: tarampampam/error-pages:4
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - TEMPLATE_NAME=ghost
+      - SEND_SAME_HTTP_CODE=false
+      - SHOW_DETAILS=false
+    ports:
+      - 8080:8080/tcp
+    networks:
+      - proxy
+networks:
+  proxy:
+    driver: bridge
+    external: true

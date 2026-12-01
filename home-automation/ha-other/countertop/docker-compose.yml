@@ -1,0 +1,22 @@
+---
+services:
+  countertop:
+    hostname: countertop
+    container_name: countertop
+    image: ghcr.io/kizit/countertop:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=America/Chicago
+    ports:
+      - 8090:8090/tcp
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/countertop:/app/work:rw
+    user: 99:100
+networks:
+  proxy:
+    driver: bridge
+    external: true

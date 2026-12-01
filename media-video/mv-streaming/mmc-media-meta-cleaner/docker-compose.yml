@@ -1,0 +1,22 @@
+---
+services:
+  mmc-media-meta-cleaner:
+    hostname: mmc-media-meta-cleaner
+    container_name: mmc-media-meta-cleaner
+    image: galvatrondeva/mmc-media-meta-cleaner:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=America/New_York
+    ports:
+      - 14500:3000/tcp
+    networks:
+      - proxy
+    volumes:
+      - ${POOL_ROOT:-/mnt}/media:/media:rw
+      - ${APPFOLDER}/mmc:/config:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

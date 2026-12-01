@@ -1,0 +1,29 @@
+---
+services:
+  tasmofleet:
+    hostname: tasmofleet
+    container_name: tasmofleet
+    image: nofuturekid/tasmofleet:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - TASMOFLEET_PUBLIC_URL=
+      - TASMOFLEET_TRUSTED_PROXIES=
+      - TASMOFLEET_INITIAL_ADMIN_PASSWORD=
+      - TASMOFLEET_METRICS_TOKEN=
+      - TASMOFLEET_LOG_LEVEL=
+    ports:
+      - 8443:8080/tcp
+      - 8081:80/tcp
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/tasmofleet:/data:rw
+    healthcheck:
+      start_period: 10s
+networks:
+  proxy:
+    driver: bridge
+    external: true

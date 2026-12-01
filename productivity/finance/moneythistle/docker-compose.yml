@@ -1,0 +1,23 @@
+---
+services:
+  moneythistle:
+    hostname: moneythistle
+    container_name: moneythistle
+    image: ghcr.io/moneythistle/moneythistle:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=America/New_York
+    ports:
+      - 8080:8080/tcp
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/moneythistle/data:/data:rw
+      - ${APPFOLDER}/moneythistle/backups:/backups:rw
+    stop_grace_period: 60s
+networks:
+  proxy:
+    driver: bridge
+    external: true

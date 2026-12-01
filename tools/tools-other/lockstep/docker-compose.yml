@@ -1,0 +1,30 @@
+---
+services:
+  lockstep:
+    hostname: lockstep
+    container_name: lockstep
+    image: ghcr.io/smiei/lockstep:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - DEFAULT_SHELL_COLOR=green
+      - DEFAULT_LANGUAGE=
+      - LOCKSTEP_ACCOUNTS=ask
+      - TRAINER_SPRITES=on
+      - COVERS=on
+      - DATABASE_URL=file:/app/db/nuzlocke.db
+    ports:
+      - 3000:3000/tcp
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/lockstep:/app/db:rw
+      - ${APPFOLDER}/lockstep/pokemon-sprites:/app/public/pokemon-sprites:rw
+      - ${APPFOLDER}/lockstep/trainers:/app/public/trainers:rw
+      - ${APPFOLDER}/lockstep/covers:/app/public/covers:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

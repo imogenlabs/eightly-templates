@@ -1,0 +1,25 @@
+---
+services:
+  formcraft:
+    hostname: formcraft
+    container_name: formcraft
+    image: ghcr.io/shatheitguy/formcraft:latest
+    restart: unless-stopped
+    environment:
+      - PGID=100
+      - PUID=99
+      - TZ=UTC
+      - DATABASE_URL=file:/app/data/formcraft.db
+      - SEED_DEMO_DATA=true
+      - FORM_PORT_RANGE=
+      - FC_UPDATE_CHECK=true
+    ports:
+      - 3000:3000/tcp
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/formcraft:/app/data:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

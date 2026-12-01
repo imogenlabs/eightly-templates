@@ -1,0 +1,30 @@
+---
+services:
+  turkushan-auth:
+    hostname: turkushan-auth
+    container_name: turkushan-auth
+    image: ghcr.io/turkushan490/turkushan-auth:latest
+    restart: unless-stopped
+    environment:
+      - PGID=100
+      - PUID=99
+      - TZ=UTC
+      - ADMIN_USER=
+      - ADMIN_PASSWORD=
+      - COOKIE_DOMAIN=
+      - PORTAL_INTERNAL_URL=
+      - TRUSTED_PROXIES=172.16.0.0/12
+      - LOG_LEVEL=info
+      - LOG_FORMAT=text
+      - SESSION_SECRET=
+      - APP_URL=${APP_URL}
+    ports:
+      - 3010:3010/tcp
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/turkushan-auth:/data:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

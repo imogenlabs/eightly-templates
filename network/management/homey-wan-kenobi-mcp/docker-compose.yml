@@ -1,0 +1,31 @@
+---
+services:
+  homey-wan-kenobi-mcp:
+    hostname: homey-wan-kenobi-mcp
+    container_name: homey-wan-kenobi-mcp
+    image: ghcr.io/ringosystems/homey-wan-kenobi:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - MCP_TRANSPORT=streamable-http
+      - HOMEY_ADDRESS=${HOMEY_ADDRESS}
+      - HOMEY_TOKEN=${HOMEY_TOKEN}
+    ports:
+      - 8000:8000/tcp
+    networks:
+      - proxy
+    read_only: true
+    tmpfs:
+      - /tmp
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+    mem_limit: 256m
+    pids_limit: 128
+networks:
+  proxy:
+    driver: bridge
+    external: true

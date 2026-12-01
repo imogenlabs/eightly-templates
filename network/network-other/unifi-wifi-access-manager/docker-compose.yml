@@ -1,0 +1,52 @@
+---
+services:
+  unifi-wifi-access-manager:
+    hostname: unifi-wifi-access-manager
+    container_name: unifi-wifi-access-manager
+    image: smccloud/unifi-wifi-tool:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - APP_USERNAME=admin
+      - APP_PASSWORD=
+      - APP_PASSWORD_HASH=
+      - UNIFI_API_KEY=
+      - UNIFI_USERNAME=
+      - UNIFI_PASSWORD=
+      - UNIFI_SITE_ID=
+      - UNIFI_SITE=default
+      - UNIFI_WIFI_NAME=
+      - UNIFI_OS=true
+      - APP_TIMEZONE=UTC
+      - AUTO_APPLY=true
+      - DRY_RUN=false
+      - AUDIT_RETENTION_DAYS=0
+      - TELEMETRY_ENABLED=false
+      - TELEMETRY_URL=https://unifiwifitool.smccloud.com/api/v1/heartbeat
+      - TELEMETRY_INTERVAL_SECONDS=86400
+      - DEPLOYMENT_TYPE=unraid
+      - SCHEDULER_ENABLED=true
+      - SCHEDULER_INTERVAL_SECONDS=30
+      - DISCOVERY_ENABLED=true
+      - COOKIE_SECURE=false
+      - TRUST_PROXY=false
+      - UNIFI_TLS_VERIFY=true
+      - UNIFI_CA_BUNDLE=
+      - UNIFI_TLS_INSECURE=false
+      - ENABLE_SSID_ALLOWLIST=false
+      - SECRET_KEY=${SECRET_KEY}
+      - UNIFI_HOST=${UNIFI_HOST}
+    ports:
+      - 8080:8000/tcp
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/unifi-wifi-tool:/data:rw
+    init: true
+    user: 99:100
+networks:
+  proxy:
+    driver: bridge
+    external: true

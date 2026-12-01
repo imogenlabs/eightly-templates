@@ -1,0 +1,24 @@
+---
+services:
+  trident-studio:
+    hostname: trident-studio
+    container_name: trident-studio
+    image: mugenoesis/trident:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - ORCA_API_EXPERIMENTAL_BAMBU_CLOUD=0
+    ports:
+      - 8000:8000/tcp
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/trident/models:/data/models:rw
+      - ${APPFOLDER}/trident/output:/data/output:rw
+      - ${APPFOLDER}/trident/orcaslicer-datadir:/data/orcaslicer-datadir:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

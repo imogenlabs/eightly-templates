@@ -1,0 +1,30 @@
+---
+services:
+  caddy-modular:
+    hostname: caddy-modular
+    container_name: caddy-modular
+    image: ghcr.io/snellejelle99/caddy-modular:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - CADDY_MODULES=--with github.com/caddy-dns/duckdns --with github.com/caddy-dns/hetzner/v2 --with github.com/caddy-dns/cloudflare
+      - CADDY_VERSION_OVERRIDE=
+      - DNS_API_TOKEN=
+      - CADDY_KEEP_BUILD_CACHE=1
+    ports:
+      - 80:80/tcp
+      - 443:443/tcp
+      - 443:443/udp
+      - 2019:2019/tcp
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/caddy-modular/:/etc/caddy:rw
+    cap_add:
+      - NET_ADMIN
+networks:
+  proxy:
+    driver: bridge
+    external: true

@@ -1,0 +1,31 @@
+---
+services:
+  endfield-check-in:
+    hostname: endfield-check-in
+    container_name: endfield-check-in
+    image: ghcr.io/mrpatates/endfield-checkin:latest
+    restart: unless-stopped
+    environment:
+      - PGID=100
+      - PUID=99
+      - TZ=UTC
+      - CHECK_INTERVAL=120
+      - SKPORT_LANGUAGE=en
+      - UI_LANGUAGE=auto
+      - DISCORD_WEBHOOK=
+      - NOTIFY=all
+      - WEBUI_PASSWORD=
+      - ACCOUNT_TOKEN=
+      - ACCOUNT_NAME=
+      - RETRY_INTERVAL=15
+      - LOG_LEVEL=INFO
+    ports:
+      - 8080:8080/tcp
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/endfield-checkin:/config:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

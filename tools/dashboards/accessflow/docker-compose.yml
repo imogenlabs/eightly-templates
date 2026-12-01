@@ -1,0 +1,48 @@
+---
+services:
+  accessflow:
+    hostname: accessflow
+    container_name: accessflow
+    image: pantanet96/accessflow:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=Europe/Rome
+      - PUBLIC_BASE_URL=http://localhost:8000
+      - FORWARDED_ALLOW_IPS=127.0.0.1
+      - DEFAULT_LOCALE=it
+      - SUPERADMIN_USERNAME=admin
+      - SUPERADMIN_PASSWORD=
+      - PLEX_TOKEN=
+      - PLEX_SERVER_NAME=
+      - PLEX_DIRECT_URL=
+      - PLEX_CLIENT_ID=
+      - PLEX_REVOKE_ON_DELETE=false
+      - TELEGRAM_BOT_TOKEN=
+      - TELEGRAM_BOT_USERNAME=
+      - SMTP_HOST=
+      - SMTP_PORT=587
+      - SMTP_USER=
+      - SMTP_PASS=
+      - SMTP_FROM=
+      - SMTP_FROM_NAME=
+      - SMTP_TLS=true
+      - NOTIFY_HOUR=9
+      - REMINDER_DAYS_BEFORE=7,3,1
+      - REMINDER_DAYS_AFTER=0,3
+      - DIGEST_LOOKAHEAD_DAYS=14
+      - BACKUP_KEEP=14
+      - ENABLE_SCHEDULER=true
+      - ENABLE_BOT=true
+      - APP_SECRET_KEY=${APP_SECRET_KEY}
+    ports:
+      - 8000:8000/tcp
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/accessflow:/data:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

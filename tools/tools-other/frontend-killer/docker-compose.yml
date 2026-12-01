@@ -1,0 +1,28 @@
+---
+services:
+  frontend-killer:
+    hostname: frontend-killer
+    container_name: frontend-killer
+    image: fansmall/frontendkiller:latest
+    restart: unless-stopped
+    environment:
+      - PGID=100
+      - PUID=99
+      - TZ=Asia/Shanghai
+      - JAVA_OPTS=-Xmx2g -Xms512m -XX:+UseG1GC
+      - SPRING_PROFILES_ACTIVE=default
+      - SERVER_TOMCAT_BASEDIR=/data
+      - SPRING_RESOURCES_STATIC_LOCATIONS=classpath:/static/,file:/data,file:/data/roms,file:/data/roms2,file:/data/roms3,file:/data/output,file:/data/input
+    ports:
+      - 8080:8080/tcp
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/frontend-killer/:/data:rw
+      - ${POOL_ROOT:-/mnt}/data/roms/:/data/roms:rw
+      - ${APPFOLDER}/frontend-killer/data/roms2:/data/roms2:rw
+      - ${APPFOLDER}/frontend-killer/data/roms3:/data/roms3:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

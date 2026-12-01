@@ -1,0 +1,21 @@
+---
+services:
+  ha-dashboard:
+    hostname: ha-dashboard
+    container_name: ha-dashboard
+    image: ghcr.io/tjindarr/family-hub-display:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+    ports:
+      - 8087:80/tcp
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/ha-dashboard:/data:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

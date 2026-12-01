@@ -1,0 +1,25 @@
+---
+services:
+  filmhound:
+    hostname: filmhound
+    container_name: filmhound
+    image: ghcr.io/shaderf/filmhound:latest
+    restart: unless-stopped
+    environment:
+      - PGID=100
+      - PUID=99
+      - TZ=America/New_York
+      - UMASK=022
+      - TLS_CERT=
+      - TLS_KEY=
+      - TRUSTED_PROXIES=
+    ports:
+      - 8788:8788/tcp
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/filmhound:/data:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

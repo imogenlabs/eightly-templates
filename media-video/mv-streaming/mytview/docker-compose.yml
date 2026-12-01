@@ -1,0 +1,30 @@
+---
+services:
+  mytview:
+    hostname: mytview
+    container_name: mytview
+    image: fbartolini/mytview:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - TRANSCODE_HWACCEL=0
+      - ALLOW_SIGNUP=invite
+      - ALLOW_INVITES=owner
+      - SCAN_INTERVAL=5
+      - ORIGIN=
+      - ADDRESS_HEADER=
+      - EXTERNAL_URL=
+    ports:
+      - 8700:8700/tcp
+    networks:
+      - proxy
+    volumes:
+      - ${POOL_ROOT:-/mnt}/media:/media:ro
+      - ${APPFOLDER}/mytview/data:/data:rw
+      - ${APPFOLDER}/mytview/transcodes:/transcodes:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

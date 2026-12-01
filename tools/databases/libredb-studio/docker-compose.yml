@@ -1,0 +1,27 @@
+---
+services:
+  libredb-studio:
+    hostname: libredb-studio
+    container_name: libredb-studio
+    image: ghcr.io/libredb/libredb-studio:1.2.0
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - STORAGE_PROVIDER=sqlite
+      - STORAGE_SQLITE_PATH=/app/data/libredb-storage.db
+      - AUTH_COOKIE_SECURE=false
+      - ADMIN_EMAIL=${ADMIN_EMAIL}
+      - ADMIN_PASSWORD=${ADMIN_PASSWORD}
+      - JWT_SECRET=${JWT_SECRET}
+    ports:
+      - 3006:3000/tcp
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/libredb-studio:/app/data:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

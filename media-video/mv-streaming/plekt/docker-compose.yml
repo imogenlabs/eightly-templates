@@ -1,0 +1,23 @@
+---
+services:
+  plekt:
+    hostname: plekt
+    container_name: plekt
+    image: ghcr.io/lasikiewicz/plekt:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - ADMIN_USERNAME=admin
+      - ADMIN_PASSWORD=
+    ports:
+      - 5056:5055/tcp
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/plekt:/data:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

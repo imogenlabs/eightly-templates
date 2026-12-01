@@ -1,0 +1,36 @@
+---
+services:
+  wyoming-whisper:
+    hostname: wyoming-whisper
+    container_name: wyoming-whisper
+    image: rhasspy/wyoming-whisper:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - WYO_WHISPER_LANGUAGE=auto
+      - WYO_WHISPER_STT_LIBRARY=auto
+      - WYO_WHISPER_MODEL=auto
+      - WYO_WHISPER_CPU_THREADS=4
+      - WYO_WHISPER_BEAM_SIZE=0
+      - WYO_WHISPER_COMPUTE_TYPE=default
+      - WYO_WHISPER_INITIAL_PROMPT=
+      - WYO_WHISPER_WHISPER_TASK=transcribe
+      - WYO_WHISPER_VAD_FILTER=false
+      - WYO_WHISPER_VAD_ENDPOINTING=
+      - WYO_WHISPER_SHERPA_STREAMING=false
+      - WYO_WHISPER_HASS_TOKEN=
+      - WYO_WHISPER_HASS_API=http://homeassistant.local:8123/api
+      - WYO_WHISPER_LOCAL_FILES_ONLY=false
+      - WYO_WHISPER_DEBUG=false
+    ports:
+      - 10300:10300/tcp
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/wyoming-whisper:/data:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

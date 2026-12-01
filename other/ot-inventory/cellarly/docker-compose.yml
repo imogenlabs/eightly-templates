@@ -1,0 +1,39 @@
+---
+services:
+  cellarly:
+    hostname: cellarly
+    container_name: cellarly
+    image: registry.gitlab.com/coderoftime/cellarly:beta
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - NUXT_ADMIN_EMAIL=admin@localhost
+      - NUXT_REGISTRATION_OPEN=true
+      - NUXT_SESSION_COOKIE_SECURE=false
+      - NUXT_GEMINI_API_KEY=
+      - NUXT_SESSION_IDLE_DAYS=30
+      - NUXT_BACKUP_KEEP=14
+      - NUXT_TRUSTED_PROXIES=
+      - NUXT_SMTP_HOST=
+      - NUXT_SMTP_FROM=
+      - NUXT_SMTP_PUBLIC_URL=
+      - NUXT_SMTP_PORT=
+      - NUXT_SMTP_SECURE=
+      - NUXT_SMTP_ALLOW_PLAINTEXT=
+      - NUXT_SMTP_USER=
+      - NUXT_SMTP_PASSWORD=
+      - NUXT_SESSION_PASSWORD=${NUXT_SESSION_PASSWORD}
+      - NUXT_ADMIN_PASSWORD=${NUXT_ADMIN_PASSWORD}
+    ports:
+      - 3000:3000/tcp
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/cellarly:/app/data:rw
+    user: 99:100
+networks:
+  proxy:
+    driver: bridge
+    external: true

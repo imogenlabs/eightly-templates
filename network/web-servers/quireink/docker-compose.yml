@@ -1,0 +1,23 @@
+---
+services:
+  quireink:
+    hostname: quireink
+    container_name: quireink
+    image: quireink/quireink:latest
+    restart: unless-stopped
+    environment:
+      - PGID=100
+      - PUID=99
+      - TZ=UTC
+      - SITE_URL=${SITE_URL}
+    ports:
+      - 3477:3000/tcp
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/quireink/data:/var/lib/quire/data:rw
+      - ${APPFOLDER}/quireink/uploads:/var/lib/quire/uploads:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

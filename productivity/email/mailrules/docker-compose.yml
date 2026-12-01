@@ -1,0 +1,52 @@
+---
+services:
+  mailrules:
+    hostname: mailrules
+    container_name: mailrules
+    image: ghcr.io/turtlebyte-in/mailrules:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - MAILRULES_COOKIE_SECURE=false
+      - OLLAMA_URL=
+      - MAILRULES_PUBLIC_URL=
+      - MAILRULES_TRUSTED_PROXIES=
+      - MAILRULES_DRY_RUN=
+      - MAILRULES_DECIDER=
+      - MAILRULES_DECIDER_MODEL=
+      - MAILRULES_COMPOSER_MODEL=
+      - MAILRULES_FALLBACK_MODEL=
+      - OPENROUTER_API_KEY=
+      - ANTHROPIC_API_KEY=
+      - OPENAI_BASE_URL=
+      - OPENAI_API_KEY=
+      - CLOUDFLARE_ACCOUNT_ID=
+      - CLOUDFLARE_API_TOKEN=
+      - MAILRULES_SMTP_HOST=
+      - MAILRULES_SMTP_PORT=
+      - MAILRULES_SMTP_TLS=
+      - MAILRULES_SMTP_USER=
+      - MAILRULES_SMTP_PASSWORD=
+      - MAILRULES_SMTP_FROM=
+      - LOG_LEVEL=
+      - LOG_REDACT_ADDRESSES=
+    ports:
+      - 8080:8080/tcp
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/mailrules:/data:rw
+    user: 99:100
+    read_only: true
+    tmpfs:
+      - /tmp
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+networks:
+  proxy:
+    driver: bridge
+    external: true

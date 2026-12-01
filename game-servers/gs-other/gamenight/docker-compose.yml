@@ -1,0 +1,19 @@
+---
+services:
+  gamenight:
+    hostname: gamenight
+    container_name: gamenight
+    image: ghcr.io/codyburker/gamenight:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=America/Indiana/Indianapolis
+    ports:
+      - 8013:4000/tcp
+    networks:
+      - proxy
+networks:
+  proxy:
+    driver: bridge
+    external: true

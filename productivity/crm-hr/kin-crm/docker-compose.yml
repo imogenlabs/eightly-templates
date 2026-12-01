@@ -1,0 +1,25 @@
+---
+services:
+  kin-crm:
+    hostname: kin-crm
+    container_name: kin-crm
+    image: ghcr.io/ock666/kin-crm:latest
+    restart: unless-stopped
+    environment:
+      - PGID=100
+      - PUID=99
+      - TZ=America/New_York
+      - DATA_DIR=/data
+      - DISABLE_SCHEDULER=0
+      - ALLOWED_HOSTS=localhost,127.0.0.1
+      - HTTPS_ONLY=0
+    ports:
+      - 8000:8000/tcp
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/kin-crm:/data:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

@@ -1,0 +1,33 @@
+---
+services:
+  vencloud:
+    hostname: vencloud
+    container_name: vencloud
+    image: ghcr.io/vencord/vencloud:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - ALLOWED_USERS=
+      - ROOT_REDIRECT=https://github.com/Vencord/Vencloud
+      - PROMETHEUS=false
+      - PROXY_HEADER=
+      - SIZE_LIMIT=32000000
+      - HOST=0.0.0.0
+      - PORT=8080
+      - APP_DATA_DIR=/data
+      - REDIS_URI=${REDIS_URI}
+      - DISCORD_CLIENT_ID=${DISCORD_CLIENT_ID}
+      - DISCORD_CLIENT_SECRET=${DISCORD_CLIENT_SECRET}
+      - DISCORD_REDIRECT_URI=${DISCORD_REDIRECT_URI}
+      - PEPPER_SECRETS=${PEPPER_SECRETS}
+      - PEPPER_SETTINGS=${PEPPER_SETTINGS}
+    ports:
+      - 8080:8080/tcp
+    networks:
+      - proxy
+networks:
+  proxy:
+    driver: bridge
+    external: true

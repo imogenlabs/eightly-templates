@@ -1,0 +1,25 @@
+---
+services:
+  momentbackup-hub:
+    hostname: momentbackup-hub
+    container_name: momentbackup-hub
+    image: ghcr.io/momentbackup/momentbackup-hub:1.0
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=Etc/UTC
+      - MBHUB_PUBLIC_URL=https://REPLACE-WITH-UNRAID-IP:8675
+      - MBHUB_HEARTBEAT=on
+      - MBHUB_SCAN_PATHS=
+      - MBHUB_TLS=self-signed
+    ports:
+      - 8675:8675/tcp
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/momentbackup-hub:/data:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

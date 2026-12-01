@@ -1,0 +1,24 @@
+---
+services:
+  meshsense:
+    hostname: meshsense
+    container_name: meshsense
+    image: ghcr.io/poag/meshsense:latest
+    restart: unless-stopped
+    environment:
+      - PGID=100
+      - PUID=99
+      - TZ=UTC
+      - ADDRESS=
+      - ACCESS_KEY=
+      - PORT=5920
+    ports:
+      - 5920:5920/tcp
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/meshsense:/config:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

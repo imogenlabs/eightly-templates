@@ -1,0 +1,25 @@
+---
+services:
+  mailflow-frontend:
+    hostname: mailflow-frontend
+    container_name: mailflow-frontend
+    image: ghcr.io/maathimself/mailflow-frontend:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - BACKEND_PORT=3220
+      - APP_URL=
+      - BACKEND_HOST=${BACKEND_HOST}
+    ports:
+      - 50443:443/tcp
+      - 5080:80/tcp
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/mailflow/certs:/etc/nginx/ssl:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

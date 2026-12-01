@@ -1,0 +1,25 @@
+---
+services:
+  schedules-direct-xmltv:
+    hostname: schedules-direct-xmltv
+    container_name: schedules-direct-xmltv
+    image: heroeswearkapes/schedules-direct-xmltv:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=America/New_York
+      - SD_LINEUPS=
+      - SD_FETCH_DAYS=2
+      - SD_USERNAME=${SD_USERNAME}
+      - SD_PASSWORD=${SD_PASSWORD}
+    ports:
+      - 51969:80/tcp
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/schedules-direct-xmltv:/var/www/html:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

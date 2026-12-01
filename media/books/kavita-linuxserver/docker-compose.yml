@@ -1,0 +1,23 @@
+---
+services:
+  kavita-linuxserver:
+    hostname: kavita-linuxserver
+    container_name: kavita-linuxserver
+    image: lscr.io/linuxserver/kavita:latest
+    restart: unless-stopped
+    environment:
+      - PGID=100
+      - PUID=99
+      - TZ=UTC
+      - UMASK=022
+    ports:
+      - 5000:5000/tcp
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/kavita-linuxserver/config:/config:rw
+      - ${APPFOLDER}/kavita-linuxserver/data:/data:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

@@ -1,0 +1,25 @@
+---
+services:
+  golang-kanban-sqlite:
+    hostname: golang-kanban-sqlite
+    container_name: golang-kanban-sqlite
+    image: ghcr.io/nicolashaas/golang-kanban:v2
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - STORAGE=sqlite
+      - SQLITE_PATH=/data/kanban.db
+      - SERVER_PORT=17808
+    ports:
+      - 17809:17808/tcp
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/golang-kanban-sqlite:/data:rw
+    user: 99:100
+networks:
+  proxy:
+    driver: bridge
+    external: true

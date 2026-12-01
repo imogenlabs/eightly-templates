@@ -1,0 +1,23 @@
+---
+services:
+  camilladsp-eq:
+    hostname: camilladsp-eq
+    container_name: camilladsp-eq
+    image: ghcr.io/ssouza00/backyard-eq:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+    ports:
+      - 5005:5005/tcp
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/camilladsp:/config:rw
+      - ${APPFOLDER}/spotify-dsp/audio:/audio:rw
+      - ${APPFOLDER}/camillagui-internal:/opt/camillagui_backend/config:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

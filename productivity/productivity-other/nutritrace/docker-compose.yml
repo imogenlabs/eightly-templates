@@ -1,0 +1,30 @@
+---
+services:
+  nutritrace:
+    hostname: nutritrace
+    container_name: nutritrace
+    image: ghcr.io/traceapps/nutritrace:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - INSECURE_COOKIES=1
+      - PUBLIC_URL=
+      - BASE_URL=
+      - RECOVERY_TOKEN=
+      - LOG_LEVEL=info
+      - DB_PATH=/data/db/nutritrace.db
+      - UPLOADS_PATH=/data/uploads
+      - JWT_SECRET=${JWT_SECRET}
+    ports:
+      - 3001:3001/tcp
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/nutritrace/db:/data/db:rw
+      - ${APPFOLDER}/nutritrace/uploads:/data/uploads:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

@@ -1,0 +1,33 @@
+---
+services:
+  openfamily:
+    hostname: openfamily
+    container_name: openfamily
+    image: ghcr.io/nexaflowfrance/openfamily:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - REGISTRATION_ENABLED=true
+      - APP_PUBLIC_URL=
+      - SMTP_HOST=
+      - SMTP_PORT=587
+      - SMTP_USER=
+      - SMTP_PASS=
+      - MAIL_FROM=
+      - OIDC_ISSUER_URL=
+      - OIDC_CLIENT_ID=
+      - OIDC_CLIENT_SECRET=
+      - OIDC_PROVIDER_NAME=
+      - PASSWORD_LOGIN_ENABLED=true
+    ports:
+      - 8480:3000/tcp
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/openfamily:/data:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

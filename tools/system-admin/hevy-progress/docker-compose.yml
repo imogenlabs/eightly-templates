@@ -1,0 +1,25 @@
+---
+services:
+  hevy-progress:
+    hostname: hevy-progress
+    container_name: hevy-progress
+    image: ghcr.io/utgard21/hevy-sync:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=Europe/Sofia
+      - HEVY_API_KEY=
+      - DASHBOARD_USERNAME=
+      - DASHBOARD_PASSWORD=
+      - SYNC_INTERVAL=3600
+    ports:
+      - 8080:8080/tcp
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/hevy-progress:/data:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

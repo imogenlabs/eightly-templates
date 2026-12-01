@@ -1,0 +1,22 @@
+---
+services:
+  card-hub:
+    hostname: card-hub
+    container_name: card-hub
+    image: allornothing/card-hub:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - SESSION_SECRET=${SESSION_SECRET}
+    ports:
+      - 8080:8080/tcp
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/card-hub:/data:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

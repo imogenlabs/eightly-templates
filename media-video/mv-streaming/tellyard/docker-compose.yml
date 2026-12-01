@@ -1,0 +1,42 @@
+---
+services:
+  tellyard:
+    hostname: tellyard
+    container_name: tellyard
+    image: ghcr.io/sandobserver/tellyard:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - TUNERS=4
+      - MIN_HEIGHT=off
+      - DEVICE_NAME=Tellyard
+      - DEVICE_ID=
+      - BASE_URL=
+      - GUIDE_DAYS=3
+      - GUIDE_REFRESH_HOURS=6
+      - YTDLP_ARGS=
+      - HEARTBEAT_URL=
+      - LOG_LEVEL=info
+    ports:
+      - 5004:5004/tcp
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/tellyard/config:/config:ro
+      - ${APPFOLDER}/tellyard/data:/data:rw
+    user: 99:100
+    init: true
+    read_only: true
+    tmpfs:
+      - /tmp
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+    mem_limit: 512m
+networks:
+  proxy:
+    driver: bridge
+    external: true

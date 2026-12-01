@@ -1,0 +1,43 @@
+---
+services:
+  lidarr-hotio:
+    hostname: lidarr-hotio
+    container_name: lidarr-hotio
+    image: ghcr.io/hotio/lidarr:latest
+    restart: unless-stopped
+    environment:
+      - PGID=100
+      - PUID=99
+      - TZ=UTC
+      - PRIVOXY_ENABLED=false
+      - UNBOUND_ENABLED=false
+      - UNBOUND_NAMESERVERS=
+      - VPN_ENABLED=false
+      - VPN_CONF=wg0
+      - VPN_PROVIDER=generic
+      - VPN_LAN_NETWORK=
+      - VPN_LAN_LEAK_ENABLED=false
+      - VPN_EXPOSE_PORTS_ON_LAN=
+      - VPN_AUTO_PORT_FORWARD=false
+      - VPN_PORT_REDIRECTS=
+      - VPN_HEALTHCHECK_ENABLED=false
+      - VPN_NAMESERVERS=
+      - VPN_PIA_USER=
+      - VPN_PIA_PASS=
+      - VPN_PIA_PREFERRED_REGION=
+      - VPN_PIA_DIP_TOKEN=
+      - VPN_PIA_PORT_FORWARD_PERSIST=false
+      - UMASK=002
+    ports:
+      - 8686:8686/tcp
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/lidarr-hotio/config:/config:rw
+      - ${APPFOLDER}/lidarr-hotio/data:/data:rw
+    cap_add:
+      - NET_ADMIN
+networks:
+  proxy:
+    driver: bridge
+    external: true

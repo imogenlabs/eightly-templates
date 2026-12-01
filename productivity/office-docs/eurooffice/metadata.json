@@ -1,0 +1,16 @@
+{
+  "author": "hluthwigg",
+  "description": "Euro-Office Document Server - a sovereign, open-source collaborative document server for real-time editing of DOCX, XLSX, PPTX, ODT, ODS, ODP and PDF files in the browser. It is a fork of the ONLYOFFICE Document Server (AGPL), API-compatible with it, so it plugs into Nextcloud, ownCloud, OpenCloud, Seafile, OpenProject or XWiki through their ONLYOFFICE connector.\n\nThis template runs the official upstream image (ghcr.io/euro-office/documentserver) without modification.\n\nThis is not a standalone app: it is the editor behind a file server. You point your cloud at it and edit the files stored in that cloud.\n\nSetup:\n• Set a long random JWT secret (32+ characters) and enter the same value in your cloud's ONLYOFFICE / Euro-Office connector.\n• Document server URL to enter in your cloud: http://[Eight.ly-IP]:8080 (or the https address, see below).\n• The first start takes a minute or two while the bundled database and fonts are prepared.\n• Keep the Data folder mapped: it holds generated keys (WOPI keypair, secure link secret) that would otherwise be regenerated on every container re-creation.\n\nHTTPS:\n• If your cloud is served over https, the browser needs the editor over https too. Either put the editor behind your reverse proxy, or put cert.pem and key.pem into the Certificates folder and set \"TLS certificate\" = /certs/cert.pem and \"TLS private key\" = /certs/key.pem (Advanced View). The key must not be passphrase-protected.\n\nThis is an independent, community-maintained Eight.ly template and is not affiliated with the Euro-Office project.",
+  "displayName": "EuroOffice",
+  "iconUrl": "https://raw.githubusercontent.com/hluthwigg/unraid-apps/main/euro-office/icon.png",
+  "name": "eurooffice",
+  "projectUrl": "https://github.com/Euro-Office/DocumentServer",
+  "publisher": "euro-office",
+  "requiredEnv": [
+    "JWT_SECRET"
+  ],
+  "source": "unraid-ca",
+  "supportUrl": "https://github.com/hluthwigg/unraid-apps/issues",
+  "iconSource": "https://raw.githubusercontent.com/hluthwigg/unraid-apps/main/euro-office/icon.png",
+  "iconSha256": "2f7b761c754e59ae6a435c4537ffc62df798d9ef80c2ecb737ca6c970510c689"
+}

@@ -1,0 +1,47 @@
+---
+services:
+  twitchminer:
+    hostname: twitchminer
+    container_name: twitchminer
+    image: ghcr.io/poag/twitchminer:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - TCPM_PASSWORD=
+      - TCPM_STREAMERS=
+      - TCPM_FOLLOWERS=false
+      - TCPM_ENABLE_ANALYTICS=true
+      - TCPM_ANALYTICS_HOST=0.0.0.0
+      - TCPM_DATA_DIR=/data
+      - TCPM_PRIORITY=STREAK,DROPS,ORDER
+      - TCPM_PRIORITY_GAMES=
+      - TCPM_HUNT_STREAMERS=false
+      - TCPM_HUNT_MAX_STREAMERS=2
+      - TCPM_CLAIM_DROPS_STARTUP=false
+      - TCPM_BLACKLIST=
+      - TCPM_FOLLOW_RAID=true
+      - TCPM_CLAIM_DROPS=true
+      - TCPM_WATCH_STREAK=true
+      - TCPM_CHAT=ONLINE
+      - TCPM_LOG_CONSOLE_LEVEL=INFO
+      - TCPM_TIME_ZONE=
+      - TCPM_DISCORD_WEBHOOK_API=
+      - TCPM_DISCORD_EVENTS=STREAMER_ONLINE,STREAMER_OFFLINE,CHAT_MENTION,DROP_CLAIM
+      - TCPM_TELEGRAM_CHAT_ID=
+      - TCPM_TELEGRAM_TOKEN=
+      - TCPM_USERNAME=${TCPM_USERNAME}
+    ports:
+      - 5000:5000/tcp
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/twitchminer:/data:rw
+    user: 99:100
+    stdin_open: true
+    tty: true
+networks:
+  proxy:
+    driver: bridge
+    external: true

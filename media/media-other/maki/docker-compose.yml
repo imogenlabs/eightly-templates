@@ -1,0 +1,23 @@
+---
+services:
+  maki:
+    hostname: maki
+    container_name: maki
+    image: ghcr.io/orbitmpgh/maki:latest
+    restart: unless-stopped
+    environment:
+      - PGID=100
+      - PUID=99
+      - TZ=UTC
+    ports:
+      - 8990:8990/tcp
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/maki:/config:rw
+      - ${POOL_ROOT:-/mnt}/manga:/library:rw
+    mem_reservation: 512m
+networks:
+  proxy:
+    driver: bridge
+    external: true

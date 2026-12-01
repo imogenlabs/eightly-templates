@@ -1,0 +1,34 @@
+---
+services:
+  castleparcel:
+    hostname: castleparcel
+    container_name: castleparcel
+    image: junkerderprovinz/castleparcel:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - CONFIG_DIR=/config
+      - BASE_URL=
+      - DEFAULT_EXPIRY=7d
+      - MAX_FILE_SIZE=0
+      - MAX_EXPIRY=never
+      - STORAGE_QUOTA=0
+      - RATE_LIMIT=true
+      - TRUST_PROXY=false
+      - APP_NAME=
+      - APP_LOGO=
+      - ACCENT_COLOR=
+      - UPLOAD_PASSWORD=
+    ports:
+      - 3000:3000/tcp
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/featherdrop/data:/data:rw
+      - ${APPFOLDER}/featherdrop/config:/config:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

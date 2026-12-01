@@ -1,0 +1,24 @@
+---
+services:
+  autoscan-l3uddz:
+    hostname: autoscan-l3uddz
+    container_name: autoscan-l3uddz
+    image: l3uddz/autoscan:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - AUTOSCAN_VERBOSITY=0
+    ports:
+      - 3030:3030/tcp
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/autoscan:/config:rw
+      - ${POOL_ROOT:-/mnt}/media:/media:ro
+    user: 99:100
+networks:
+  proxy:
+    driver: bridge
+    external: true

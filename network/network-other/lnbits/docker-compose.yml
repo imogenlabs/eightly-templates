@@ -1,0 +1,46 @@
+---
+services:
+  lnbits:
+    hostname: lnbits
+    container_name: lnbits
+    image: lnbits/lnbits:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - LNBITS_DATA_FOLDER=/app/data
+      - LNBITS_EXTENSIONS_PATH=/app/data/extensions
+      - LNBITS_ADMIN_UI=true
+      - AUTH_HTTPS_ONLY=false
+      - LNBITS_BACKEND_WALLET_CLASS=VoidWallet
+      - LNBITS_EXTENSIONS_DEFAULT_INSTALL=tpos
+      - LNBITS_BASEURL=
+      - LNBITS_SITE_TITLE=LNbits
+      - AUTH_SECRET_KEY=
+      - FIRST_INSTALL_TOKEN=
+      - AUTH_ALLOWED_METHODS=user-id-only, username-password
+      - DEBUG=False
+      - FORWARDED_ALLOW_IPS=*
+      - LNBITS_DATABASE_URL=
+      - PHOENIXD_API_ENDPOINT=
+      - PHOENIXD_API_PASSWORD=
+      - LND_REST_ENDPOINT=
+      - LND_REST_CERT=/lnd/tls.cert
+      - LND_REST_MACAROON=/lnd/data/chain/bitcoin/mainnet/admin.macaroon
+      - LND_GRPC_ENDPOINT=
+      - LND_GRPC_PORT=10009
+      - LND_GRPC_CERT=/lnd/tls.cert
+      - LND_GRPC_MACAROON=/lnd/data/chain/bitcoin/mainnet/admin.macaroon
+    ports:
+      - 5000:5000/tcp
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/lnbits:/app/data:rw
+      - ${APPFOLDER}/lnbits/app/.env:/app/.env:ro
+      - ${APPFOLDER}/lnbits/lnd:/lnd:ro
+networks:
+  proxy:
+    driver: bridge
+    external: true

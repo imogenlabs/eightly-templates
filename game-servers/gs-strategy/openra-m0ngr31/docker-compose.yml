@@ -1,0 +1,29 @@
+---
+services:
+  openra-m0ngr31:
+    hostname: openra-m0ngr31
+    container_name: openra-m0ngr31
+    image: m0ngr31/openra:release
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - Mod=ra
+      - ListenPort=1234
+      - ExternalPort=1234
+      - Name=DEDICATED SERVER
+      - Password=
+      - Ban=
+      - MOTD=Have Fun!!
+      - MAP=
+      - AdvertiseOnline=True
+      - EnableSingleplayer=False
+    ports:
+      - 1234:1234/tcp
+    networks:
+      - proxy
+networks:
+  proxy:
+    driver: bridge
+    external: true

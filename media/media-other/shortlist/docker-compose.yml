@@ -1,0 +1,21 @@
+---
+services:
+  shortlist:
+    hostname: shortlist
+    container_name: shortlist
+    image: ghcr.io/stevezau/shortlist:latest
+    restart: unless-stopped
+    environment:
+      - PGID=100
+      - PUID=99
+      - TZ=Etc/UTC
+    ports:
+      - 5959:5959/tcp
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/shortlist:/config:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

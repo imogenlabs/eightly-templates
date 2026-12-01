@@ -1,0 +1,12 @@
+{
+  "author": "clewis",
+  "description": "Automatically claims free games on the Epic Games Store, Amazon Prime Gaming (Luna), GOG, Steam and more. Runs headless in Docker with Playwright — no manual clicking.\n\nThis container starts, runs the claimers, and then stops on its own. To claim on a schedule, use the \"User Scripts\" application (available in Community Applications): create a new script, set it to run daily, and use the following as the script content:\n\n#!/bin/bash\ndocker start clewis-free-games-claimer\n\nFree games rotate weekly, so daily is more than frequent enough to never miss one.\n\nFIRST RUN / LOGIN:\nLogins persist in /fgc/data (the Appdata path below). If a site logs you out, open the container's noVNC web UI (port 6080) and log in manually in the browser, or run once with SHOW=1 to watch the login flow.\n\nEpic Games supports 2FA via TOTP: enable an authenticator app in your Epic account settings and paste the TOTP secret into the EG_OTPKEY field below.",
+  "displayName": "clewis-free-games-claimer",
+  "iconUrl": "https://raw.githubusercontent.com/mecharmor/free-games-claimer/main/unraid-templates/icons/icon.png",
+  "name": "clewis-free-games-claimer",
+  "projectUrl": "https://github.com/vogler/free-games-claimer",
+  "publisher": "corylewis",
+  "source": "unraid-ca",
+  "iconSource": "https://raw.githubusercontent.com/mecharmor/free-games-claimer/main/unraid-templates/icons/icon.png",
+  "iconSha256": "2990ec6ebe5b23776d32ba8bcbe36b5fad32cb89a2038a233c936e2d8f193a3a"
+}

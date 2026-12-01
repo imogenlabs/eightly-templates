@@ -1,0 +1,35 @@
+---
+services:
+  tinymmv-5-selkies:
+    hostname: tinymmv-5-selkies
+    container_name: tinymmv-5-selkies
+    image: hernandito/tinymm5-selkies:latest
+    restart: unless-stopped
+    environment:
+      - PGID=100
+      - PUID=99
+      - TZ=Etc/UTC
+      - LC_ALL=en_US.UTF-8
+      - LANG=en_US.UTF-8
+      - TITLE=tinyMediaManager
+      - SELKIES_UI_TITLE=tinyMediaManager
+      - SELKIES_USE_CSS_SCALING=false
+      - SELKIES_SCALING_DPI=96
+      - CUSTOM_USER=
+      - PASSWORD=
+    ports:
+      - 4066:3001/tcp
+      - 7890:7878/tcp
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/tinymm5-selkies/config/:/config:rw
+      - ${APPFOLDER}/tinymm5-selkies/data/:/data:rw
+      - ${APPFOLDER}/tinymm5-selkies/data/:/config/.local/share/tinyMediaManager:rw
+      - ${POOL_ROOT:-/mnt}/Media/Movies/:/media/movies:rw
+      - ${POOL_ROOT:-/mnt}/Media/TV/:/media/tvshows:rw
+    shm_size: 6gb
+networks:
+  proxy:
+    driver: bridge
+    external: true

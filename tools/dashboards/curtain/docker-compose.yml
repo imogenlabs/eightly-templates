@@ -1,0 +1,49 @@
+---
+services:
+  curtain:
+    hostname: curtain
+    container_name: curtain
+    image: ggarden/curtain:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - SERVER_NAME=curtain
+      - CONTACT_URL=
+      - CONTACT_LABEL=
+      - DISK_PATH=/data/movies
+      - MOVIES_PATH=/data/movies
+      - TMDB_API_KEY=
+      - STORAGE_1_NAME=Movies
+      - STORAGE_1_PATH=/data/movies
+      - STORAGE_2_NAME=Shows
+      - STORAGE_2_PATH=/data/shows
+      - STORAGE_3_NAME=
+      - STORAGE_3_PATH=
+      - LINK_1_LABEL=
+      - LINK_1_URL=
+      - LINK_1_ICON=
+      - LINK_2_LABEL=
+      - LINK_2_URL=
+      - LINK_2_ICON=
+      - LINK_3_LABEL=
+      - LINK_3_URL=
+      - LINK_3_ICON=
+    ports:
+      - 1939:1939/tcp
+    networks:
+      - proxy
+    volumes:
+      - ${POOL_ROOT:-/mnt}/data/media/movies:/data/movies:ro
+      - ${POOL_ROOT:-/mnt}/data/media/shows:/data/shows:ro
+      - ${APPFOLDER}/curtain/data/photos:/data/photos:ro
+    read_only: true
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+networks:
+  proxy:
+    driver: bridge
+    external: true

@@ -1,0 +1,29 @@
+---
+services:
+  channelhub:
+    hostname: channelhub
+    container_name: channelhub
+    image: allornothing/channel-hub:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - PUBLIC_URL=
+      - HW_ENCODER=
+      - ADMIN_USER=
+      - ADMIN_PASSWORD=
+      - STREAM_TOKEN=
+      - ENCRYPTION_KEY=
+      - DISABLE_SSDP=
+    ports:
+      - 8085:8085/tcp
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/channel-hub:/config:rw
+      - ${POOL_ROOT:-/mnt}/media:/media:ro
+networks:
+  proxy:
+    driver: bridge
+    external: true

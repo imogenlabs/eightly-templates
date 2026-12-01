@@ -1,0 +1,32 @@
+---
+services:
+  obsidian-sync-station:
+    hostname: obsidian-sync-station
+    container_name: obsidian-sync-station
+    image: ghcr.io/benjaminmue/obsidian-sync-station:latest
+    restart: unless-stopped
+    environment:
+      - PGID=100
+      - PUID=99
+      - TZ=Europe/Zurich
+      - BACKUP=false
+      - DEVICE_NAME=unraid-sync-station
+      - UMASK=0002
+      - MIRROR=false
+      - NTFY_URL=
+      - NTFY_TOKEN=
+      - RESTIC_REPOSITORY=
+      - RESTIC_PASSWORD=
+    ports:
+      - 8484:8080/tcp
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/obsidian-sync-station:/config:rw
+      - ${POOL_ROOT:-/mnt}/obsidian-vault:/vault:rw
+      - ${POOL_ROOT:-/mnt}/backups/obsidian:/backup:rw
+      - ${POOL_ROOT:-/mnt}/backups/obsidian-mirror:/mirror:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

@@ -1,0 +1,35 @@
+---
+services:
+  legejo:
+    hostname: legejo
+    container_name: legejo
+    image: slurvdjur/legejo:1
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - LEGEJO_ADMIN_USER=admin
+      - LEGEJO_ADMIN_PASSWORD=
+      - LEGEJO_PUBLIC_URL=
+      - LEGEJO_FULLTEXT=
+      - LEGEJO_MCP=false
+      - LEGEJO_SMTP_HOST=
+      - LEGEJO_SMTP_PORT=587
+      - LEGEJO_SMTP_USER=
+      - LEGEJO_SMTP_PASSWORD=
+      - LEGEJO_MAIL_FROM=
+      - LEGEJO_AI_API_KEY=
+      - LEGEJO_OIDC_ISSUER=
+      - LEGEJO_OIDC_CLIENT_ID=
+      - LEGEJO_OIDC_CLIENT_SECRET=
+    ports:
+      - 3000:3000/tcp
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/legejo:/data:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

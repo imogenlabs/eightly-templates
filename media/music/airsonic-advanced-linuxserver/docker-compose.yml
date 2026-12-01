@@ -1,0 +1,28 @@
+---
+services:
+  airsonic-advanced-linuxserver:
+    hostname: airsonic-advanced-linuxserver
+    container_name: airsonic-advanced-linuxserver
+    image: lscr.io/linuxserver/airsonic-advanced:latest
+    restart: unless-stopped
+    environment:
+      - PGID=100
+      - PUID=99
+      - TZ=UTC
+      - CONTEXT_PATH=
+      - JAVA_OPTS=
+      - UMASK=022
+    ports:
+      - 4040:4040/tcp
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/airsonic-advanced-linuxserver/config:/config:rw
+      - ${APPFOLDER}/airsonic-advanced-linuxserver/music:/music:rw
+      - ${APPFOLDER}/airsonic-advanced-linuxserver/playlists:/playlists:rw
+      - ${APPFOLDER}/airsonic-advanced-linuxserver/podcasts:/podcasts:rw
+      - ${APPFOLDER}/airsonic-advanced-linuxserver/media:/media:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

@@ -1,0 +1,30 @@
+---
+services:
+  laminator:
+    hostname: laminator
+    container_name: laminator
+    image: cj0r/laminator:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=Etc/UTC
+      - LAMINATOR_BACKUP_DIR=
+      - LAMINATOR_ADMIN_PASSWORD=
+      - LAMINATOR_PUBLIC_URL=
+      - LAMINATOR_TRUSTED_PROXIES=
+    ports:
+      - 5264:5264/tcp
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/laminator:/data:rw
+      - ${APPFOLDER}/laminator/assets:/assets:rw
+      - ${APPFOLDER}/laminator/backups:/backups:rw
+      - ${APPFOLDER}/laminator/backups-secondary:/backups-secondary:rw
+    security_opt:
+      - no-new-privileges:true
+networks:
+  proxy:
+    driver: bridge
+    external: true

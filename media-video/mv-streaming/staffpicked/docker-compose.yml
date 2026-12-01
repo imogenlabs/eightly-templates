@@ -1,0 +1,24 @@
+---
+services:
+  staffpicked:
+    hostname: staffpicked
+    container_name: staffpicked
+    image: cj0r/staffpicked:latest
+    restart: unless-stopped
+    environment:
+      - PGID=100
+      - PUID=99
+      - TZ=UTC
+    ports:
+      - 9343:9343/tcp
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/staffpicked:/config:rw
+      - ${APPFOLDER}/staffpicked/artwork:/artwork:ro
+    security_opt:
+      - no-new-privileges:true
+networks:
+  proxy:
+    driver: bridge
+    external: true

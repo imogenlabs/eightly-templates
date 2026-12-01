@@ -1,0 +1,43 @@
+---
+services:
+  ucg-config-backup:
+    hostname: ucg-config-backup
+    container_name: ucg-config-backup
+    image: ghcr.io/tom-joad/ucg-config-backup:latest
+    restart: unless-stopped
+    environment:
+      - PGID=100
+      - PUID=99
+      - TZ=UTC
+      - UMASK=002
+      - UCG_SITE=default
+      - NETWORK_BACKUP=true
+      - SYSTEM_BACKUP=true
+      - VERIFY_SSL=false
+      - CRON_SCHEDULE=0 3 * * *
+      - RETENTION_DAYS=30
+      - RUN_TIMEOUT=1800
+      - UCG_CERT_SHA256=
+      - LOG_LEVEL=INFO
+      - RUN_ON_START=true
+      - NOTIFY_ON_SUCCESS=false
+      - WEBHOOK_URL=
+      - WEBHOOK_FORMAT=text
+      - UCG_HOST_2=
+      - UCG_USERNAME_2=
+      - UCG_PASSWORD_2=
+      - UCG_NAME_2=
+      - NETWORK_BACKUP_2=
+      - UCG_HOST=${UCG_HOST}
+      - UCG_USERNAME=${UCG_USERNAME}
+      - UCG_PASSWORD=${UCG_PASSWORD}
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/ucg-config-backup/backups:/backups:rw
+    security_opt:
+      - no-new-privileges:true
+networks:
+  proxy:
+    driver: bridge
+    external: true

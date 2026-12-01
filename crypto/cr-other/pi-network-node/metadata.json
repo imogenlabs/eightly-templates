@@ -1,0 +1,16 @@
+{
+  "author": "bitcryptic",
+  "description": "Pi Network Node (Docker) template for your homelab — maintained by BitCryptic. This image wraps the official Pi Network node image with performance tuning applied out of the box, significantly reducing CPU and host load compared to running the upstream image directly. Upstream image: pinetwork/pi-node-docker:organization-mainnet-v1.0-p28.0.1 Source / changelog: https://github.com/bitcryptic-gw/Eight.ly-pi-network-node Performance optimisations included: - INGEST_DISABLE_STATE_VERIFICATION=true — disables periodic full ledger state scans (main CPU reduction) - HISTORY_RETENTION_COUNT=125000 — prunes horizon history to the most recent 125000 ledgers (~7 days at ~5s per ledger) instead of retaining all history since genesis Persistent data: - Map a host path to /opt/stellar (required). Ports (Pi standard): - 31401 -> 8000 (Horizon HTTP) - 31402 -> 31402 (stellar-core peer) - 31403 -> 1570 (Local history server / webfsd) Notes: - POSTGRES_PASSWORD is required. - NODE_PRIVATE_KEY is optional (advanced): leave blank for new nodes; set only if migrating an existing node identity. - --mainnet and --enable-auto-migrations are passed as Post Arguments. - Horizon reads its tuning from horizon.env inside your appdata, which overrides the image defaults; the README explains how to check the effective values.",
+  "displayName": "Pi-Network-Node",
+  "iconUrl": "https://raw.githubusercontent.com/bitcryptic-gw/unraid-pi-network-node/main/icon.png",
+  "name": "pi-network-node",
+  "projectUrl": "https://github.com/bitcryptic-gw/unraid-pi-network-node",
+  "publisher": "bitcryptic",
+  "requiredEnv": [
+    "POSTGRES_PASSWORD"
+  ],
+  "source": "unraid-ca",
+  "supportUrl": "https://github.com/bitcryptic-gw/unraid-pi-network-node/issues",
+  "iconSource": "https://raw.githubusercontent.com/bitcryptic-gw/unraid-pi-network-node/main/icon.png",
+  "iconSha256": "45962def67b76ce572b887cae7be6613031a9338abcf828c58e4fb009817ace9"
+}

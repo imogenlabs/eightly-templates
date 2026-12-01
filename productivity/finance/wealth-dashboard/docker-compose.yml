@@ -1,0 +1,23 @@
+---
+services:
+  wealth-dashboard:
+    hostname: wealth-dashboard
+    container_name: wealth-dashboard
+    image: ghcr.io/halvar20000/wealth-dashboard:latest
+    restart: unless-stopped
+    environment:
+      - PGID=100
+      - PUID=99
+      - TZ=Europe/Berlin
+      - WD_BASE_CURRENCY=
+      - WD_REDIRECT_URL=
+    ports:
+      - 8000:8000/tcp
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/wealth-dashboard:/data:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

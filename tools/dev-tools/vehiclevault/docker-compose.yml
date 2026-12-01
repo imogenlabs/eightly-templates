@@ -1,0 +1,33 @@
+---
+services:
+  vehiclevault:
+    hostname: vehiclevault
+    container_name: vehiclevault
+    image: ghcr.io/teecodedev/vehiclevault:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - PORT=3084
+      - JWT_SECRET=
+      - JWT_REFRESH_SECRET=
+      - DISABLE_AUTH=false
+      - NODE_ENV=production
+      - GEMINI_API_KEY=
+      - OPENAI_API_KEY=
+      - OIDC_ENABLED=false
+      - OIDC_ISSUER=
+      - OIDC_CLIENT_ID=
+      - OIDC_CLIENT_SECRET=
+      - OIDC_BUTTON_LABEL=Inloggen met Single Sign-On (SSO / OIDC)
+    ports:
+      - 3084:3084/tcp
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/vehiclevault:/data:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

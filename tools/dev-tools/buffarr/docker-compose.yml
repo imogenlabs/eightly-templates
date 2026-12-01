@@ -1,0 +1,53 @@
+---
+services:
+  buffarr:
+    hostname: buffarr
+    container_name: buffarr
+    image: ghcr.io/poag/buffarr:main
+    restart: unless-stopped
+    environment:
+      - PGID=100
+      - PUID=99
+      - TZ=UTC
+      - DRY_RUN=1
+      - ENABLE_SONARR=1
+      - SONARR_URL=
+      - SONARR_API_KEY=
+      - ENABLE_RADARR=1
+      - RADARR_URL=
+      - RADARR_API_KEY=
+      - ENABLE_PREFETCH=0
+      - MEDIA_SERVER_TYPE=jellyfin
+      - MEDIA_SERVER_URL=
+      - MEDIA_SERVER_API_KEY=
+      - SLEEP_MINUTES=30
+      - DELAY_MINUTES=120
+      - SKIP_IF_FILE=1
+      - AUTO_TAG_NAME=auto-unmonitored
+      - IGNORE_TAG_NAME=ignore
+      - PREFERRED_RELEASE=either
+      - IGNORE_INCINEMAS=0
+      - RADARR_REMONITOR_WINDOW_DAYS=30
+      - SONARR_REMONITOR_WINDOW_DAYS=14
+      - SEASON_PACK_MODE=0
+      - SEASON_PACK_MODE_TAG=season-pack
+      - MEDIA_SERVER_USERS=
+      - MEDIA_SERVER_LIBRARIES=
+      - PREFETCH_INTERVAL=900
+      - PREFETCH_NUM=2
+      - PREFETCH_REQUEST_SEASONS=1
+      - PREFETCH_APPEND_TO_QUEUE=0
+      - PREFETCH_CHECK_AIRED=0
+      - PREFETCH_CONNECTION_RETRIES=6
+      - PREFETCH_EXCLUDE_TAG=
+      - LOG_LEVEL=INFO
+    ports:
+      - 5099:5099/tcp
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/buffarr:/config:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

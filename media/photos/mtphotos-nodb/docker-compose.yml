@@ -1,0 +1,29 @@
+---
+services:
+  mtphotos-nodb:
+    hostname: mtphotos-nodb
+    container_name: mtphotos-nodb
+    image: mtphotos/mt-photos:nodb-latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=Asia/Shanghai
+      - POSTGRES_PORT=5432
+      - POSTGRES_DATABASE=postgres
+      - POSTGRES_USER=postgres
+      - POSTGRES_HOST=${POSTGRES_HOST}
+      - POSTGRES_PASSWORD=${POSTGRES_PASSWORD}
+    ports:
+      - 8063:8063/tcp
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/mtphotos-nodb:/config:rw
+      - ${POOL_ROOT:-/mnt}/photos/MTPhotos-Upload:/upload:rw
+      - ${POOL_ROOT:-/mnt}/photos:/photos:rw
+      - ${APPFOLDER}/mtphotos/temp:/temp:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

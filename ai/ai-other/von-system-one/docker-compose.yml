@@ -1,0 +1,30 @@
+---
+services:
+  von-system-one:
+    hostname: von-system-one
+    container_name: von-system-one
+    image: pikkonmg/von-system-one:cpu
+    restart: unless-stopped
+    environment:
+      - PGID=100
+      - PUID=99
+      - TZ=UTC
+      - VON_API_KEY=
+      - VON_PRELOAD=1
+      - OMP_NUM_THREADS=4
+      - VON_CORS_ORIGINS=*
+      - HF_TOKEN=
+      - HF_HUB_OFFLINE=0
+      - VON_LOG_LEVEL=info
+      - NVIDIA_VISIBLE_DEVICES=all
+      - NVIDIA_DRIVER_CAPABILITIES=compute,utility
+    ports:
+      - 8013:8000/tcp
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/von-system-one:/data:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

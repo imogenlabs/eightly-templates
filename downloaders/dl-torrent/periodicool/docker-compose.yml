@@ -1,0 +1,29 @@
+---
+services:
+  periodicool:
+    hostname: periodicool
+    container_name: periodicool
+    image: ghcr.io/electrichobo/periodicool:latest
+    restart: unless-stopped
+    environment:
+      - PGID=100
+      - PUID=99
+      - TZ=Etc/UTC
+      - PERIODICOOL_DOWNLOADS_DIR=/data
+      - PERIODICOOL_IMPORT_DIR=
+      - UMASK=002
+      - PROWLARR_API_KEY=
+      - SABNZBD_API_KEY=
+    ports:
+      - 8383:8383/tcp
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/periodicool:/config:rw
+      - ${POOL_ROOT:-/mnt}/media/magazines/:/library:rw
+      - ${POOL_ROOT:-/mnt}/downloads/:/data:rw
+      - ${APPFOLDER}/periodicool/import:/import:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

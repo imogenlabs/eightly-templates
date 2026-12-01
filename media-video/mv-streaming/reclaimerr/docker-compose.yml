@@ -1,0 +1,24 @@
+---
+services:
+  reclaimerr:
+    hostname: reclaimerr
+    container_name: reclaimerr
+    image: ghcr.io/jessielw/reclaimerr:latest
+    restart: unless-stopped
+    environment:
+      - PGID=100
+      - PUID=99
+      - TZ=UTC
+      - UMASK=022
+    ports:
+      - 8000:8000/tcp
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/reclaimerr/app/data:/app/data:rw
+      - ${APPFOLDER}/reclaimerr/media:/media:rw
+      - ${APPFOLDER}/reclaimerr/moved_files:/moved_files:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

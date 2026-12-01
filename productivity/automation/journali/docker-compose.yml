@@ -1,0 +1,23 @@
+---
+services:
+  journali:
+    hostname: journali
+    container_name: journali
+    image: ghcr.io/journalipim/journali:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=Europe/Berlin
+      - JOURNALI_JOBS=/data/jobs
+      - JOURNALI_MEDIA=postgres
+    ports:
+      - 8080:8080/tcp
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/journali:/data/jobs:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

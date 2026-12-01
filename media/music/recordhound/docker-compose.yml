@@ -1,0 +1,25 @@
+---
+services:
+  recordhound:
+    hostname: recordhound
+    container_name: recordhound
+    image: ghcr.io/shaderf/recordhound:latest
+    restart: unless-stopped
+    environment:
+      - PGID=100
+      - PUID=99
+      - TZ=America/New_York
+      - UMASK=022
+      - TLS_CERT=
+      - TLS_KEY=
+      - TRUSTED_PROXIES=
+    ports:
+      - 8789:8789/tcp
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/recordhound:/data:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

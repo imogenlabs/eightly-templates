@@ -1,0 +1,32 @@
+---
+services:
+  healthtrack:
+    hostname: healthtrack
+    container_name: healthtrack
+    image: ghcr.io/ezekielthemad/healthtrack:latest
+    restart: unless-stopped
+    environment:
+      - PGID=100
+      - PUID=99
+      - TZ=Etc/UTC
+      - SIGNUPS_ENABLED=
+      - ANTHROPIC_API_KEY=
+      - GOOGLE_CLIENT_ID=
+      - GOOGLE_CLIENT_SECRET=
+      - OURA_CLIENT_ID=
+      - OURA_CLIENT_SECRET=
+      - OURA_SYNC_ENABLED=true
+      - OURA_SYNC_INTERVAL_HOURS=4
+      - AUTH_SECRET=
+      - ENCRYPTION_KEY=
+      - APP_URL=${APP_URL}
+    ports:
+      - 3000:3000/tcp
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/healthtrack:/data:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

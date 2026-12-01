@@ -1,0 +1,31 @@
+---
+services:
+  eurooffice:
+    hostname: eurooffice
+    container_name: eurooffice
+    image: ghcr.io/euro-office/documentserver:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - WOPI_ENABLED=false
+      - JWT_ENABLED=true
+      - USE_UNAUTHORIZED_STORAGE=false
+      - EXAMPLE_ENABLED=false
+      - SSL_CERTIFICATE_PATH=
+      - SSL_KEY_PATH=
+      - ONLYOFFICE_HTTPS_HSTS_ENABLED=true
+      - JWT_SECRET=${JWT_SECRET}
+    ports:
+      - 8080:80/tcp
+      - 8443:443/tcp
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/euro-office/data:/var/www/euro-office/Data:rw
+      - ${APPFOLDER}/euro-office/certs:/certs:ro
+networks:
+  proxy:
+    driver: bridge
+    external: true

@@ -1,0 +1,24 @@
+---
+services:
+  foldingathome-mobiusnine:
+    hostname: foldingathome-mobiusnine
+    container_name: foldingathome-mobiusnine
+    image: mobiusnine/foldingathome:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - NVIDIA_DRIVER_CAPABILITIES=
+      - NVIDIA_VISIBLE_DEVICES=
+    ports:
+      - 36330:36330/tcp
+      - 7396:7396/tcp
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/FoldingAtHome:/config:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

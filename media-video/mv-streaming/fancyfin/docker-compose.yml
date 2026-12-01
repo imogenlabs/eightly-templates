@@ -1,0 +1,22 @@
+---
+services:
+  fancyfin:
+    hostname: fancyfin
+    container_name: fancyfin
+    image: ghcr.io/zombifiedturkey/fancyfin:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - JELLYFIN_URL=
+    ports:
+      - 8282:80/tcp
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/fancyfin:/config:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

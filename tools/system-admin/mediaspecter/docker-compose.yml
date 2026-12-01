@@ -1,0 +1,24 @@
+---
+services:
+  mediaspecter:
+    hostname: mediaspecter
+    container_name: mediaspecter
+    image: ghcr.io/gillberg1111/mediaspecter:latest
+    restart: unless-stopped
+    environment:
+      - PGID=100
+      - PUID=99
+      - TZ=UTC
+      - TMDB_API_KEY=
+      - UMASK=022
+    ports:
+      - 5000:5000/tcp
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/mediaspecter:/config:rw
+      - ${POOL_ROOT:-/mnt}/data:/data:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

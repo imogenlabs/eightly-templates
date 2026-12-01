@@ -1,0 +1,27 @@
+---
+services:
+  decide:
+    hostname: decide
+    container_name: decide
+    image: ghcr.io/hk21x/decide:latest
+    restart: unless-stopped
+    environment:
+      - PGID=100
+      - PUID=99
+      - TZ=UTC
+      - ART_CACHE_MB=500
+      - PLEX_URL=
+      - PLEX_TOKEN=
+      - LOCAL_URL=
+      - REMOTE_URL=
+      - PLEX_SECTIONS=
+    ports:
+      - 8080:8080/tcp
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/decide:/data:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

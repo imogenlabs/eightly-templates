@@ -1,0 +1,28 @@
+---
+services:
+  peptide-pitstop:
+    hostname: peptide-pitstop
+    container_name: peptide-pitstop
+    image: ghcr.io/kavo91/peptide-pitstop:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=
+      - DATABASE_URL=file:/data/peptides.db
+      - COOKIE_SECURE=false
+      - HA_WEBHOOK_URL=
+      - WELLNESS_IMPORT_TOKEN=
+      - CLOUDFLARE_TUNNEL_TOKEN=
+      - PT_FIELD_KEY=${PT_FIELD_KEY}
+      - AUTH_SECRET=${AUTH_SECRET}
+    ports:
+      - 3000:3000/tcp
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/peptide-pitstop:/data:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

@@ -1,0 +1,24 @@
+---
+services:
+  seedbreed:
+    hostname: seedbreed
+    container_name: seedbreed
+    image: ghcr.io/vulcanwork/seedbreed:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - SEEDBREED_AUTH_USERNAME=admin
+      - SEEDBREED_AUTH_PASSWORD=${SEEDBREED_AUTH_PASSWORD}
+    ports:
+      - 8080:80/tcp
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/seedbreed/data:/data:rw
+      - ${APPFOLDER}/seedbreed/photos:/photos:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

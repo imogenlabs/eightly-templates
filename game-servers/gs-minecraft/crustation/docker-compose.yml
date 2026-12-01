@@ -1,0 +1,36 @@
+---
+services:
+  crustation:
+    hostname: crustation
+    container_name: crustation
+    image: ghcr.io/juddisjudd/crustation:latest
+    restart: unless-stopped
+    environment:
+      - PGID=100
+      - PUID=99
+      - TZ=Etc/UTC
+      - CRUSTATION_ADMIN_USERNAME=
+      - CRUSTATION_ADMIN_PASSWORD=
+      - CRUSTATION_PUBLIC_URL=
+    ports:
+      - 8080:8080/tcp
+      - 25565:25565/tcp
+      - 19132:19132/udp
+      - 25500-25600:25500-25600/tcp
+      - 28015:28015/udp
+      - 28017:28017/udp
+      - 28083:28083/tcp
+      - 15637:15637/udp
+      - 7777:7777/udp
+      - 8888:8888/udp
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/crustation/config:/config:rw
+      - ${APPFOLDER}/crustation/servers:/servers:rw
+      - ${POOL_ROOT:-/mnt}/backups/crustation:/backups:rw
+    stop_grace_period: 120s
+networks:
+  proxy:
+    driver: bridge
+    external: true

@@ -1,0 +1,22 @@
+---
+services:
+  media-watchdog:
+    hostname: media-watchdog
+    container_name: media-watchdog
+    image: overboardkiller/media-watchdog:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+    ports:
+      - 5000:5000/tcp
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/media-watchdog/data:/data:rw
+      - ${APPFOLDER}/media-watchdog/emby-appdata:/emby-appdata:ro
+networks:
+  proxy:
+    driver: bridge
+    external: true

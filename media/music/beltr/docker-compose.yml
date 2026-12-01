@@ -1,0 +1,30 @@
+---
+services:
+  beltr:
+    hostname: beltr
+    container_name: beltr
+    image: ghcr.io/casavargas/beltr:latest
+    restart: unless-stopped
+    environment:
+      - PGID=100
+      - PUID=99
+      - TZ=Etc/UTC
+      - BELTR_TLS=on
+      - BELTR_LICENSE_KEY=
+      - KARAOKE_HOST_PIN=
+      - AUTH_PASSWORD=
+      - BELTR_FIX_PERMS=first-run
+    ports:
+      - 8477:8477/tcp
+      - 8478:8478/tcp
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/beltr:/config:rw
+      - ${POOL_ROOT:-/mnt}/beltr:/library:rw
+      - ${POOL_ROOT:-/mnt}/Music:/media:ro
+      - ${APPFOLDER}/beltr-cache:/cache:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

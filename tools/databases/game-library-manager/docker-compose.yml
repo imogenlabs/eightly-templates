@@ -1,0 +1,34 @@
+---
+services:
+  game-library-manager:
+    hostname: game-library-manager
+    container_name: game-library-manager
+    image: ghcr.io/dodert/game-library-manager:latest
+    restart: unless-stopped
+    environment:
+      - PGID=100
+      - PUID=99
+      - TZ=Europe/Madrid
+      - DATABASE_URL=
+      - IGDB_CLIENT_ID=
+      - IGDB_CLIENT_SECRET=
+      - STEAMGRIDDB_API_KEY=
+      - STEAM_API_KEY=
+      - STEAM_ID=
+      - SCREENSCRAPER_DEV_ID=
+      - SCREENSCRAPER_DEV_PASSWORD=
+      - SCREENSCRAPER_USER=
+      - SCREENSCRAPER_PASSWORD=
+      - AUTH_USERNAME=
+      - AUTH_PASSWORD=
+      - AUTH_TOTP=false
+    ports:
+      - 8000:8000/tcp
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/game-library-manager:/data:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

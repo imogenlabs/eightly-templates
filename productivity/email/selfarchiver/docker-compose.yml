@@ -1,0 +1,26 @@
+---
+services:
+  selfarchiver:
+    hostname: selfarchiver
+    container_name: selfarchiver
+    image: ghcr.io/s3lfcod3r/selfarchiver:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=Europe/Berlin
+      - APP_SECRET=
+      - AUTH_PASSWORD=
+      - CRON_TZ=Europe/Berlin
+      - COOKIE_SECURE=false
+      - LOG_LEVEL=info
+    ports:
+      - 3000:3000/tcp
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/selfarchiver:/data:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

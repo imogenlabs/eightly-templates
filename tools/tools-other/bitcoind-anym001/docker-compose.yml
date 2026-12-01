@@ -1,0 +1,24 @@
+---
+services:
+  bitcoind-anym001:
+    hostname: bitcoind-anym001
+    container_name: bitcoind-anym001
+    image: ghcr.io/anym001/docker-bitcoind:latest
+    restart: unless-stopped
+    environment:
+      - PGID=
+      - PUID=
+      - TZ=UTC
+      - UMASK=
+      - DATA_PERM=2770
+    ports:
+      - 8332:8332/tcp
+      - 8333:8333/tcp
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/bitcoind-anym001/home/bitcoin/.bitcoin:/home/bitcoin/.bitcoin:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

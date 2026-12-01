@@ -1,0 +1,24 @@
+---
+services:
+  manyfold-solo:
+    hostname: manyfold-solo
+    container_name: manyfold-solo
+    image: ghcr.io/manyfold3d/manyfold-solo:latest
+    restart: unless-stopped
+    environment:
+      - PGID=100
+      - PUID=99
+      - TZ=UTC
+      - UMASK=022
+      - SECRET_KEY_BASE=${SECRET_KEY_BASE}
+    ports:
+      - 3214:3214/tcp
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/manyfold-solo/libraries:/libraries:rw
+      - ${APPFOLDER}/manyfold:/config:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

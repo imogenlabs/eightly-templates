@@ -1,0 +1,30 @@
+---
+services:
+  audiotheca:
+    hostname: audiotheca
+    container_name: audiotheca
+    image: ghcr.io/cephyrixzyth/audiotheca:latest
+    restart: unless-stopped
+    environment:
+      - PGID=100
+      - PUID=99
+      - TZ=UTC
+      - AUDIOTHECA_HOME=/data
+      - AUDIOTHECA_LIBRARY_ROOT=/library
+      - AUDIOTHECA_LIBRARY_ROOTS=/library
+      - AUDIOTHECA_DISABLE_TOKEN_BOOTSTRAP=1
+      - UMASK=000
+      - SEARXNG_URL=
+      - AUDIOTHECA_API_TOKEN=${AUDIOTHECA_API_TOKEN}
+      - AUDIOTHECA_PROXY_SECRET=${AUDIOTHECA_PROXY_SECRET}
+    ports:
+      - 4210:80/tcp
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/audiotheca:/data:rw
+      - ${APPFOLDER}/audiotheca/library:/library:ro
+networks:
+  proxy:
+    driver: bridge
+    external: true

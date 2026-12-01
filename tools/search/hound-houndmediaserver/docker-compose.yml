@@ -1,0 +1,30 @@
+---
+services:
+  hound-houndmediaserver:
+    hostname: hound-houndmediaserver
+    container_name: hound-houndmediaserver
+    image: houndmediaserver/hound:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - POSTGRES_PORT=5432
+      - POSTGRES_DB=hound_db
+      - POSTGRES_USER=hound
+      - MDBLIST_API_KEY=
+      - HOUND_SECRET=${HOUND_SECRET}
+      - POSTGRES_HOST=${POSTGRES_HOST}
+      - POSTGRES_PASSWORD=${POSTGRES_PASSWORD}
+    ports:
+      - 2323:2323/tcp
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/hound:/app/Hound Data:rw
+      - ${APPFOLDER}/hound-houndmediaserver/app/External Library/Movies:/app/External Library/Movies:ro
+      - ${APPFOLDER}/hound-houndmediaserver/app/External Library/TV Shows:/app/External Library/TV Shows:ro
+networks:
+  proxy:
+    driver: bridge
+    external: true

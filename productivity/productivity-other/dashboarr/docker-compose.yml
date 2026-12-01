@@ -1,0 +1,27 @@
+---
+services:
+  dashboarr:
+    hostname: dashboarr
+    container_name: dashboarr
+    image: ghcr.io/renzobeux/dashboarr-backend:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - NODE_ENV=production
+      - LOG_LEVEL=info
+      - PUBLIC_URL=
+      - OFFLINE_THRESHOLD=10
+      - BACKEND_USE_REMOTE=false
+      - TRUST_PROXY=false
+    ports:
+      - 4000:4000/tcp
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/dashboarr:/data:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

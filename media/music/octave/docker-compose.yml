@@ -1,0 +1,40 @@
+---
+services:
+  octave:
+    hostname: octave
+    container_name: octave
+    image: ghcr.io/johagan94/octave:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - SPOTIFY_CLIENT_ID=
+      - SPOTIFY_REDIRECT_URI=
+      - JELLYFIN_URL=
+      - JELLYFIN_API_KEY=
+      - JELLYFIN_USER_ID=
+      - LIDARR_URL=
+      - LIDARR_API_KEY=
+      - AUTH_USERNAME=octave
+      - AUTH_PASSWORD=
+      - SYNC_DATA_DIR=/app/data
+      - SYNC_SCHEDULE=0 2 * * *
+      - SYNC_ON_STARTUP=false
+      - SYNC_ALL_PLAYLISTS=false
+      - LOG_LEVEL=INFO
+      - LISTENBRAINZ_TOKEN=
+      - LASTFM_API_KEY=
+      - LASTFM_USERNAME=
+    ports:
+      - 8000:8000/tcp
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/octave/config:/app/config:rw
+      - ${APPFOLDER}/octave/data:/app/data:rw
+      - ${APPFOLDER}/octave/logs:/app/logs:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

@@ -1,0 +1,52 @@
+---
+services:
+  borgwarehouse:
+    hostname: borgwarehouse
+    container_name: borgwarehouse
+    image: borgwarehouse/borgwarehouse:latest
+    restart: unless-stopped
+    environment:
+      - PGID=100
+      - PUID=99
+      - TZ=UTC
+      - SSH_SERVER_PORT=2222
+      - OIDC_ISSUER_URL=
+      - OIDC_CLIENT_ID=
+      - OIDC_CLIENT_SECRET=
+      - OIDC_PROVIDER_NAME=
+      - DISABLE_PASSWORD_LOGIN=false
+      - SETUP_SECRET=
+      - BETTER_AUTH_TRUSTED_ORIGINS=
+      - SESSION_EXPIRY_SECONDS=
+      - FQDN_LAN=
+      - SSH_SERVER_PORT_LAN=
+      - HIDE_SSH_PORT=false
+      - MAIL_SMTP_HOST=
+      - MAIL_SMTP_PORT=
+      - MAIL_SMTP_LOGIN=
+      - MAIL_SMTP_PWD=
+      - MAIL_SMTP_FROM=
+      - MAIL_REJECT_SELFSIGNED_TLS=true
+      - DISABLE_INTEGRATIONS=false
+      - DISABLE_DELETE_REPO=false
+      - DISABLE_COMPACT_REPO=false
+      - STORAGE_TARGETS=
+      - NEXT_TELEMETRY_DISABLED=1
+      - FQDN=${FQDN}
+      - BETTER_AUTH_URL=${BETTER_AUTH_URL}
+      - BETTER_AUTH_SECRET=${BETTER_AUTH_SECRET}
+      - CRONJOB_KEY=${CRONJOB_KEY}
+    ports:
+      - 3000:3000/tcp
+      - 2222:22/tcp
+    networks:
+      - proxy
+    volumes:
+      - ${POOL_ROOT:-/mnt}/borgwarehouse/:/home/borgwarehouse/repos:rw
+      - ${APPFOLDER}/borgwarehouse/config/:/home/borgwarehouse/app/config:rw
+      - ${APPFOLDER}/borgwarehouse/ssh/:/home/borgwarehouse/.ssh:rw
+      - ${APPFOLDER}/borgwarehouse/ssh_host/:/etc/ssh:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

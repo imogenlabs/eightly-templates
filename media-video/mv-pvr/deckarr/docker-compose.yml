@@ -1,0 +1,22 @@
+---
+services:
+  deckarr:
+    hostname: deckarr
+    container_name: deckarr
+    image: ghcr.io/bjaane/deckarr:latest
+    restart: unless-stopped
+    environment:
+      - PGID=100
+      - PUID=99
+      - TZ=UTC
+      - APP_PASSWORD=
+    ports:
+      - 8484:8484/tcp
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/deckarr:/config:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

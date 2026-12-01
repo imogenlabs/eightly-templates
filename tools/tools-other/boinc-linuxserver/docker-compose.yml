@@ -1,0 +1,25 @@
+---
+services:
+  boinc-linuxserver:
+    hostname: boinc-linuxserver
+    container_name: boinc-linuxserver
+    image: lscr.io/linuxserver/boinc:latest
+    restart: unless-stopped
+    environment:
+      - PGID=100
+      - PUID=99
+      - TZ=UTC
+      - PASSWORD=
+      - UMASK=022
+    ports:
+      - 8080:8080/tcp
+      - 8181:8181/tcp
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/boinc-linuxserver/config:/config:rw
+    shm_size: 1gb
+networks:
+  proxy:
+    driver: bridge
+    external: true

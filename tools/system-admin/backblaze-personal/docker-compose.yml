@@ -1,0 +1,70 @@
+---
+services:
+  backblaze-personal:
+    hostname: backblaze-personal
+    container_name: backblaze-personal
+    image: allornothing/backblaze-personal:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=Etc/UTC
+      - USER_ID=99
+      - GROUP_ID=100
+      - SUP_GROUP_IDS=
+      - UMASK=0022
+      - DISPLAY_WIDTH=900
+      - DISPLAY_HEIGHT=700
+      - DISABLE_VIRTUAL_DESKTOP=false
+      - DARK_MODE=0
+      - ENABLE_CJK_FONT=0
+      - BACKBLAZE_VERSION=10.0.1.1069
+      - FORCE_LATEST_UPDATE=true
+      - DISABLE_AUTOUPDATE=false
+      - WEB_LISTENING_PORT=5800
+      - VNC_LISTENING_PORT=5900
+      - WEB_FILE_MANAGER=0
+      - WEB_FILE_MANAGER_ALLOWED_PATHS=AUTO
+      - WEB_FILE_MANAGER_DENIED_PATHS=
+      - WEB_TERMINAL=0
+      - WEB_NOTIFICATION=0
+      - WEB_HOST_CLIPBOARD_SYNC=1
+      - WEB_LOCALHOST_ONLY=0
+      - VNC_LOCALHOST_ONLY=0
+      - SECURE_CONNECTION=0
+      - SECURE_CONNECTION_VNC_METHOD=SSL
+      - WEB_AUTHENTICATION=0
+      - WEB_AUTHENTICATION_USERNAME=
+      - WEB_AUTHENTICATION_PASSWORD=
+      - WEB_AUTHENTICATION_ALLOW_INSECURE=0
+      - WEB_AUTHENTICATION_TOKEN_VALIDITY_TIME=24
+      - VNC_PASSWORD=
+      - API_CORS_ORIGINS=
+      - APP_NICENESS=0
+      - KEEP_APP_RUNNING=0
+      - SERVICES_GRACETIME=5000
+      - UPDATE_CHECK=true
+      - UPDATE_CHECK_INTERVAL_HOURS=24
+      - ENABLE_WATCHDOG=false
+      - MOUNTPOINTS_AS_DIRS=
+      - WINE_SOCK_SEND_READY=1
+      - WINE_SOCK_FDWRITE_REARM=0
+      - WINE_SERVICE_TOKEN=1
+      - WINE_OFD_LOCKS=1
+      - WINE_CASE_CACHE=0
+      - BB_IGNORE_UI_SETTINGS=0
+    ports:
+      - 5800:5800/tcp
+      - 5900:5900/tcp
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/backblaze-personal:/config:rw
+      - ${APPFOLDER}/backblaze-personal/drive_d/:/drive_d/:rw
+      - ${APPFOLDER}/backblaze-personal/drive_e/:/drive_e/:rw
+      - ${APPFOLDER}/backblaze-personal/drive_f/:/drive_f/:rw
+      - ${APPFOLDER}/backblaze-personal/drive_g/:/drive_g/:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

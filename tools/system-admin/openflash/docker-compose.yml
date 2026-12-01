@@ -1,0 +1,19 @@
+---
+services:
+  openflash:
+    hostname: openflash
+    container_name: openflash
+    image: ghcr.io/stoatworks-labs/openflash:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+    ports:
+      - 8536:80/tcp
+    networks:
+      - proxy
+networks:
+  proxy:
+    driver: bridge
+    external: true

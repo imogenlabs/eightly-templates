@@ -1,0 +1,30 @@
+---
+services:
+  nexmail:
+    hostname: nexmail
+    container_name: nexmail
+    image: ghcr.io/derkezorm/nexmail:latest
+    restart: unless-stopped
+    environment:
+      - PGID=100
+      - PUID=99
+      - TZ=UTC
+      - NEXMAIL_ZEITZONE=
+      - NEXMAIL_PORT=
+      - NEXMAIL_SECRET_KEY=
+      - NEXMAIL_URL_BASE=
+      - NEXMAIL_COOKIE_SECURE=auto
+      - NEXMAIL_CLIENT_IP=
+      - NEXMAIL_TAKT_SEKUNDEN=120
+      - NEXMAIL_SITZUNG_TAGE=30
+      - NEXMAIL_LOG_STUFE=
+    ports:
+      - 5174:8000/tcp
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/nexmail:/data:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

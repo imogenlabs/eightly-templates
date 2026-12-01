@@ -1,0 +1,21 @@
+---
+services:
+  setuparr:
+    hostname: setuparr
+    container_name: setuparr
+    image: ghcr.io/p1zzm1ssile/setuparr:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+    ports:
+      - 9893:9893/tcp
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/setuparr:/config:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

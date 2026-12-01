@@ -1,0 +1,23 @@
+---
+services:
+  toptenarr:
+    hostname: toptenarr
+    container_name: toptenarr
+    image: ghcr.io/freerideguy/toptenarr:latest
+    restart: unless-stopped
+    environment:
+      - PGID=100
+      - PUID=99
+      - TZ=America/Los_Angeles
+      - LICENSE_KEY=
+      - UMASK=022
+    ports:
+      - 7474:7474/tcp
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/toptenarr:/app/config:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

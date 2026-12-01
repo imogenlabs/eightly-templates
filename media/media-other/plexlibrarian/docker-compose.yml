@@ -1,0 +1,33 @@
+---
+services:
+  plexlibrarian:
+    hostname: plexlibrarian
+    container_name: plexlibrarian
+    image: ghcr.io/brycepearce/plex-librarian:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - PLEX_URL=
+      - PLEX_TOKEN=
+      - DB_PATH=/data/librarian.db
+      - QBITTORRENT_URL=
+      - QBITTORRENT_USERNAME=
+      - QBITTORRENT_PASSWORD=
+      - LIBRARY_SYNC_CONCURRENCY=3
+      - FETCH_CONCURRENCY=8
+      - SYNC_STALL_TIMEOUT_MINUTES=15
+      - LOG_RETENTION_DAYS=180
+    ports:
+      - 8288:8080/tcp
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/plex-librarian:/data:rw
+      - ${APPFOLDER}/plexlibrarian/cleanup-downloads:/cleanup-downloads:rw
+    init: true
+networks:
+  proxy:
+    driver: bridge
+    external: true

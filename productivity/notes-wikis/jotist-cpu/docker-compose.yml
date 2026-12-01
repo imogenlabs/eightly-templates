@@ -1,0 +1,25 @@
+---
+services:
+  jotist-cpu:
+    hostname: jotist-cpu
+    container_name: jotist-cpu
+    image: ghcr.io/jaysqvl/jotist:latest
+    restart: unless-stopped
+    environment:
+      - PGID=100
+      - PUID=99
+      - TZ=UTC
+      - DATABASE_PATH=/app/data/jotist.db
+      - APP_ENV=production
+    ports:
+      - 8080:8080/tcp
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/jotist-cpu/data:/app/data:rw
+      - ${APPFOLDER}/jotist-cpu/whisperx-env:/app/whisperx-env:rw
+      - ${APPFOLDER}/jotist-cpu/home:/home/appuser:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

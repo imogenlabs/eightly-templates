@@ -1,0 +1,34 @@
+---
+services:
+  babel:
+    hostname: babel
+    container_name: babel
+    image: therealshadoh/babel:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - SONARR_URL=http://localhost:8989
+      - SONARR_API_KEY=
+      - PLEX_URL=http://localhost:32400
+      - PLEX_TOKEN=
+      - JELLYFIN_URL=
+      - JELLYFIN_API_KEY=
+      - MEDIA_SERVER=auto
+      - ANIME_FILTER=type
+      - AUTO_MONITOR_DUBS=true
+      - SCAN_INTERVAL_HOURS=6
+      - TARGET_LANGUAGE=eng
+      - DISCORD_WEBHOOK_URL=
+    ports:
+      - 8686:8686/tcp
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/babel:/app/data:rw
+      - ${POOL_ROOT:-/mnt}/media:/media:ro
+networks:
+  proxy:
+    driver: bridge
+    external: true

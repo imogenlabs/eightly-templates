@@ -1,0 +1,30 @@
+---
+services:
+  duskbot:
+    hostname: duskbot
+    container_name: duskbot
+    image: ghcr.io/maybegrim/duskbot:latest
+    restart: unless-stopped
+    environment:
+      - PGID=100
+      - PUID=99
+      - TZ=UTC
+      - DUSK_PUBLIC_URL=
+      - TUNNEL_TOKEN=
+      - DUSK_WEBHOOK_PUBLIC_URL=
+      - DUSK_SIGNIN_EMAILS=
+      - DUSK_SIGNIN_MEMBER_EMAILS=
+      - DUSK_LOOPBACK_TRUST=owner
+      - COMPOSIO_API_KEY=
+    ports:
+      - 8799:8080/tcp
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/duskbot:/data:rw
+    init: true
+    shm_size: 512m
+networks:
+  proxy:
+    driver: bridge
+    external: true

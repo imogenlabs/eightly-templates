@@ -1,0 +1,24 @@
+---
+services:
+  burrow:
+    hostname: burrow
+    container_name: burrow
+    image: ghcr.io/mnbny/burrow:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - MAX_BODY_MB=50
+      - HIDE_FOOTER=0
+      - DEPLOY_TOKENS=${DEPLOY_TOKENS}
+    ports:
+      - 47831:8080/tcp
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/burrow:/data:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

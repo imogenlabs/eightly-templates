@@ -1,0 +1,26 @@
+---
+services:
+  nuvirahub:
+    hostname: nuvirahub
+    container_name: nuvirahub
+    image: ghcr.io/nuvira-hub/nuvira-server:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - NUVIRA_LOG=info
+      - NUVIRA_WS_LISTEN=:21116
+      - NUVIRA_RATE_LIMITS=on
+    ports:
+      - 21116:21116/udp
+      - 21116:21116/tcp
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/nuvira-server:/data:rw
+    user: 99:100
+networks:
+  proxy:
+    driver: bridge
+    external: true

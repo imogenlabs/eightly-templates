@@ -1,0 +1,28 @@
+---
+services:
+  belltower:
+    hostname: belltower
+    container_name: belltower
+    image: ghcr.io/bernie-sandler/belltower:latest
+    restart: unless-stopped
+    environment:
+      - PGID=100
+      - PUID=99
+      - TZ=UTC
+      - APP_PASSWORD=
+      - ANTHROPIC_API_KEY=
+      - TRUST_PROXY=
+      - MAX_UPLOAD_MB=25
+      - UMASK=0002
+    ports:
+      - 8080:8080/tcp
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/belltower:/data:rw
+    init: true
+    stop_grace_period: 30s
+networks:
+  proxy:
+    driver: bridge
+    external: true

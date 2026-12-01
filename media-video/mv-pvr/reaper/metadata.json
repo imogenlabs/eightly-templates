@@ -1,0 +1,13 @@
+{
+  "author": "scythe-labs",
+  "description": "Reaper finds media nobody watches, explains why it thinks each item is expendable, and removes it safely through Sonarr and Radarr. It reads watch history from Tautulli and requests from Seerr, and it refreshes Plex when it is done.\n\nDeletion is off until you turn it on. Until then Reaper can only scan, score and explain, so you can run it for weeks and just read the results. It never touches your files directly: everything goes through Sonarr and Radarr, so this container needs no access to your media shares.\n\nInstalling asks which channel you want. Releases are the steadier one. The dev channel follows daily development and changes often.\n\nOwnership of the data folder is handled for you. The container fixes it on start and then drops to the user set by PUID and PGID (default 99 and 100, Eight.ly's nobody:users), so you do not need to chown anything first.\n\nThen open the WebUI and follow the setup wizard. It creates your admin login and links Plex, Sonarr, Radarr, Tautulli and Seerr. API keys are entered there and stored encrypted, not in this template.\n\nBack up the data folder. It holds reaper.db and secret.key, and secret.key is the only thing that can decrypt your stored API keys.\n\nLocked out? Open this container's console and run: reaper-admin reset-password --username yourname",
+  "displayName": "Reaper",
+  "iconUrl": "https://raw.githubusercontent.com/scythe-labs/reaper/dev/frontend/public/icon-512.png",
+  "name": "reaper",
+  "projectUrl": "https://github.com/scythe-labs/reaper",
+  "publisher": "scythe-labs",
+  "source": "unraid-ca",
+  "supportUrl": "https://github.com/scythe-labs/reaper/issues",
+  "iconSource": "https://raw.githubusercontent.com/scythe-labs/reaper/dev/frontend/public/icon-512.png",
+  "iconSha256": "eb552f3dec4a6e57ed045cc2b4cf7e1b2491fb6de7c3130073e936fa013006d0"
+}

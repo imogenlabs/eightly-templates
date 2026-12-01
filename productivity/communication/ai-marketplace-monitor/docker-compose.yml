@@ -1,0 +1,27 @@
+---
+services:
+  ai-marketplace-monitor:
+    hostname: ai-marketplace-monitor
+    container_name: ai-marketplace-monitor
+    image: ghcr.io/bopeng/ai-marketplace-monitor:latest
+    restart: unless-stopped
+    environment:
+      - PGID=100
+      - PUID=99
+      - TZ=UTC
+      - UNITYSVC_API_KEY=svcpass_XXXXX
+      - AIMM_WEBUI_AUTH=auto
+      - AIMM_WEBUI_USERNAME=admin
+      - AIMM_WEBUI_PASSWORD=
+      - FACEBOOK_USERNAME=${FACEBOOK_USERNAME}
+      - FACEBOOK_PASSWORD=${FACEBOOK_PASSWORD}
+    ports:
+      - 8467:8467/tcp
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/ai-marketplace-monitor:/data:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

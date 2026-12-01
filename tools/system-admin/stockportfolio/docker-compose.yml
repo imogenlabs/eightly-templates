@@ -1,0 +1,25 @@
+---
+services:
+  stockportfolio:
+    hostname: stockportfolio
+    container_name: stockportfolio
+    image: mangolila/stockportfolio:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - STOCKPORTFOLIO_PUBLIC_ORIGIN=
+      - STOCKPORTFOLIO_SECURE_COOKIES=false
+      - STOCKPORTFOLIO_SESSION_IDLE_DAYS=7
+      - STOCKINFO_API_URL=${STOCKINFO_API_URL}
+    ports:
+      - 8088:8080/tcp
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/stockportfolio:/data:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

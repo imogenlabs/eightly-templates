@@ -1,0 +1,40 @@
+---
+services:
+  typr-server:
+    hostname: typr-server
+    container_name: typr-server
+    image: ghcr.io/max-prime-math/typr-server:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - TYPR_COMPANION_MANAGEMENT_HOST=0.0.0.0
+      - TYPR_COMPANION_ALLOWED_ORIGINS=https://typr.ca,https://beta.typr.ca,https://dev.typr.ca
+      - TYPR_COMPANION_ALLOW_UNSANDBOXED_STATELESS=1
+      - TYPR_COMPANION_WORKSPACE_ROOT=
+      - TYPR_COMPANION_WORKSPACE_ID=unraid-workspace
+      - TYPR_COMPANION_MANAGEMENT_PASSWORD=${TYPR_COMPANION_MANAGEMENT_PASSWORD}
+    ports:
+      - 8484:8484/tcp
+      - 8485:8485/tcp
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/typr-server/workspace:/workspace:rw
+    user: 1000:1000
+    read_only: true
+    tmpfs:
+      - /tmp:rw,nosuid,nodev,noexec,size=536870912
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+    pids_limit: 256
+    mem_limit: 2g
+    memswap_limit: 2g
+    cpus: 2
+networks:
+  proxy:
+    driver: bridge
+    external: true

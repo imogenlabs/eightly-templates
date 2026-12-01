@@ -1,0 +1,26 @@
+---
+services:
+  openwebrx-plus:
+    hostname: openwebrx-plus
+    container_name: openwebrx-plus
+    image: slechev/openwebrxplus-softmbe:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=America/Los_Angeles
+      - OPENWEBRX_ADMIN_USER=admin
+      - OPENWEBRX_ADMIN_PASSWORD=${OPENWEBRX_ADMIN_PASSWORD}
+    ports:
+      - 8073:8073/tcp
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/openwebrxplus/etc:/etc/openwebrx:rw
+      - ${APPFOLDER}/openwebrxplus/var:/var/lib/openwebrx:rw
+    tmpfs:
+      - /tmp:rw,nosuid,nodev,mode=1777
+networks:
+  proxy:
+    driver: bridge
+    external: true

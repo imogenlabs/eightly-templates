@@ -1,0 +1,34 @@
+---
+services:
+  concise:
+    hostname: concise
+    container_name: concise
+    image: observe1234/concise-wealth-tracker:latest
+    restart: unless-stopped
+    environment:
+      - PGID=100
+      - PUID=99
+      - TZ=Etc/UTC
+      - COOKIE_SECURE=false
+      - BACKUP_DIR=/backups
+      - UMASK=022
+      - TRUST_PROXY=0
+      - TRUSTED_ORIGINS=
+      - SESSION_TTL_HOURS=336
+      - API_RATE_LIMIT=300
+      - LOGIN_RATE_LIMIT=10
+      - PRICE_PROVIDER=real
+      - LOG_LEVEL=info
+      - SEED_ON_START=0
+    ports:
+      - 3000:3000/tcp
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/concise-wealth-tracker:/data:rw
+      - ${APPFOLDER}/concise-wealth-tracker/backups:/backups:rw
+    init: true
+networks:
+  proxy:
+    driver: bridge
+    external: true

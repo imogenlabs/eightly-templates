@@ -1,0 +1,26 @@
+---
+services:
+  medialens:
+    hostname: medialens
+    container_name: medialens
+    image: ghcr.io/ecoblaster/medialens:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - MEDIALENS_AUTO_SCAN_ENABLED=true
+      - MEDIALENS_FILE_STABILITY_SECONDS=60
+      - MEDIALENS_RECONCILE_MINUTES=15
+    ports:
+      - 8090:8080/tcp
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/medialens:/data:rw
+      - ${POOL_ROOT:-/mnt}/Media/Movies:/media/movies:ro
+      - ${POOL_ROOT:-/mnt}/Media/TV Shows:/media/tv:ro
+networks:
+  proxy:
+    driver: bridge
+    external: true

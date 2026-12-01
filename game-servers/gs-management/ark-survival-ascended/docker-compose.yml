@@ -1,0 +1,54 @@
+---
+services:
+  ark-survival-ascended:
+    hostname: ark-survival-ascended
+    container_name: ark-survival-ascended
+    image: ferment9348/ark-survival-ascended:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - GAME_PORT=7777
+      - SERVER_NAME=ASA Server
+      - MAP=TheIsland_WP
+      - MAX_PLAYERS=20
+      - SRV_PWD=
+      - MODS=
+      - CROSSPLAY=false
+      - BATTLEYE=false
+      - GAME_PARAMS_EXTRA=
+      - QUERY_PARAMS_EXTRA=
+      - CLUSTER_ID=
+      - CLUSTER_DIR=/serverdata/serverfiles/cluster
+      - VALIDATE=
+      - DEBUG=false
+      - PROTON_VERSION=GE-Proton10-34
+      - STOP_TIMEOUT=120
+      - USERNAME=
+      - PASSWRD=
+      - UID=99
+      - GID=100
+      - FIX_PERMS=true
+      - CONFIG_UMASK=
+      - DATA_PERM=775
+      - UMASK=000
+      - SRV_ADMIN_PWD=${SRV_ADMIN_PWD}
+    ports:
+      - 7777:7777/udp
+      - 7778:7778/udp
+      - 27015:27015/udp
+      - 27020:27020/tcp
+    networks:
+      - proxy
+    volumes:
+      - /mnt/cache/appdata/ark-survival-ascended:/serverdata/serverfiles:rw
+      - /mnt/cache/appdata/steamcmd:/serverdata/steamcmd:rw
+    ulimits:
+      nofile:
+        soft: 1048576
+        hard: 1048576
+networks:
+  proxy:
+    driver: bridge
+    external: true

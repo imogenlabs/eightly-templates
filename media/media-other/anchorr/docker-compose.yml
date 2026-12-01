@@ -1,0 +1,23 @@
+---
+services:
+  anchorr:
+    hostname: anchorr
+    container_name: anchorr
+    image: nairdah/anchorr:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - BIND_HOST=0.0.0.0
+      - TRUST_PROXY=false
+    ports:
+      - 8282:8282/tcp
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/anchorr:/usr/src/app/config:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

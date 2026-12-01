@@ -1,0 +1,37 @@
+---
+services:
+  switch-library-manager-web:
+    hostname: switch-library-manager-web
+    container_name: switch-library-manager-web
+    image: delfus77/switch-library-manager-web:latest
+    restart: unless-stopped
+    environment:
+      - PGID=100
+      - PUID=99
+      - TZ=Europe/Madrid
+      - SLM_AUTH_USERNAME=
+      - SLM_AUTH_PASSWORD=
+      - SLM_ALLOW_REMOTE_WITHOUT_LOGIN=
+      - SLM_ALLOWED_HOSTS=
+      - SLM_TRUSTED_PROXIES=
+      - SLM_AUTH_PROXY_HEADER=
+      - SLM_CF_ACCESS_TEAM=
+      - SLM_CF_ACCESS_AUD=
+      - SLM_OIDC_ISSUER=
+      - SLM_OIDC_CLIENT_ID=
+      - SLM_OIDC_CLIENT_SECRET=
+      - SLM_IGDB_CLIENT_ID=
+      - SLM_IGDB_CLIENT_SECRET=
+    ports:
+      - 3000:3000/tcp
+      - 8465:8465/udp
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/switch-library-manager-web:/usr/local/share/switch-library-manager-web:rw
+      - ${APPFOLDER}/switch-library-manager-web/mnt/roms:/mnt/roms:rw
+      - ${APPFOLDER}/switch-library-manager-web/mnt/roms2:/mnt/roms2:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

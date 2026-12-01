@@ -1,0 +1,35 @@
+---
+services:
+  hermes-agent:
+    hostname: hermes-agent
+    container_name: hermes-agent
+    image: nousresearch/hermes-agent:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - HERMES_DASHBOARD=1
+      - HERMES_DASHBOARD_HOST=0.0.0.0
+      - HERMES_DASHBOARD_PORT=9119
+      - HERMES_DASHBOARD_BASIC_AUTH_USERNAME=admin
+      - HERMES_DASHBOARD_BASIC_AUTH_SECRET=
+      - API_SERVER_ENABLED=false
+      - API_SERVER_KEY=
+      - TELEGRAM_BOT_TOKEN=
+      - TELEGRAM_ALLOWED_USERS=
+      - TELEGRAM_GROUP_ALLOWED_USERS=
+      - TELEGRAM_GROUP_ALLOWED_CHATS=
+      - HERMES_GID=10000
+      - HERMES_UID=10000
+      - HERMES_DASHBOARD_BASIC_AUTH_PASSWORD=${HERMES_DASHBOARD_BASIC_AUTH_PASSWORD}
+    ports:
+      - 9119:9119/tcp
+    networks:
+      - proxy
+    volumes:
+      - /mnt/cache/appdata/hermes-agent:/opt/data:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

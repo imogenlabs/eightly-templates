@@ -1,0 +1,35 @@
+---
+services:
+  bindery:
+    hostname: bindery
+    container_name: bindery
+    image: ghcr.io/vavallee/bindery:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - BINDERY_LOG_LEVEL=info
+      - BINDERY_PUID=99
+      - BINDERY_PGID=100
+      - BINDERY_AUDIOBOOK_DIR=
+      - BINDERY_URL_BASE=
+      - BINDERY_TRUSTED_PROXY=
+      - BINDERY_COOKIE_SECURE=auto
+      - BINDERY_DOWNLOAD_PATH_REMAP=
+      - BINDERY_NOTIFICATIONS_ALLOW_PRIVATE=false
+      - BINDERY_API_KEY=
+    ports:
+      - 8787:8787/tcp
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/bindery:/config:rw
+      - ${POOL_ROOT:-/mnt}/Books:/books:rw
+      - ${APPFOLDER}/bindery/audiobooks:/audiobooks:rw
+      - ${POOL_ROOT:-/mnt}/downloads/bindery:/downloads:rw
+    user: 99:100
+networks:
+  proxy:
+    driver: bridge
+    external: true

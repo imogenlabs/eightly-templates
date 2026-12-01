@@ -1,0 +1,17 @@
+{
+  "author": "007darkmatter5",
+  "description": "An optional companion to Pantrix. Install it only if you want Pantrix to look aisles up on store websites for you; Pantrix works without it, with aisles you type in.\n\nIt is a Chromium browser (linuxserver's container) with a screen you open from another computer, set up so that Pantrix can drive it. Store websites turn away plain programs, so Pantrix asks this real browser to open a store's search page and reads the aisles off it. It does this only when someone presses \"Look up\" in Pantrix, one page at a time.\n\nSetup:\n1. In the Eight.ly terminal, create a network for the two containers: docker network create pantrix\n2. Set Network Type to \"pantrix\" on this container and on Pantrix. That is how Pantrix reaches the browser's control port (9223), which is deliberately not published to the rest of your network.\n3. Open this container's WebUI (https, accept the self-signed certificate), visit each store's website and choose your store. You can sign in to store accounts there too; the sign-in stays in this browser, and Pantrix never sees the password.\n4. In Pantrix, on the Admin page, enter http://Pantrix-Browser:9223 as the browser address and press Test.\n\nSet the screen username and password below. The screen includes a terminal, and the browser may be signed in to your store accounts, so it should not be open to anyone on your network. If a store site asks for a human check, Pantrix tells you and you complete it here yourself. Automated use may be against a store's terms, and a site can change or block it at any time.",
+  "displayName": "Pantrix-Browser",
+  "iconUrl": "https://raw.githubusercontent.com/007darkmatter5/pantrix/main/docs/images/icon.png",
+  "name": "pantrix-browser",
+  "projectUrl": "https://github.com/007darkmatter5/pantrix",
+  "publisher": "007darkmatter5",
+  "requiredEnv": [
+    "CUSTOM_USER",
+    "PASSWORD"
+  ],
+  "source": "unraid-ca",
+  "supportUrl": "https://github.com/007darkmatter5/pantrix/issues",
+  "iconSource": "https://raw.githubusercontent.com/007darkmatter5/pantrix/main/docs/images/icon.png",
+  "iconSha256": "27c3cec0d63ada863cfc17997f37bf7bfdfc026b053ee55f2a54fcd584cb0f81"
+}

@@ -1,0 +1,30 @@
+---
+services:
+  channelhoarder:
+    hostname: channelhoarder
+    container_name: channelhoarder
+    image: ghcr.io/sworcery/channelhoarder:latest
+    restart: unless-stopped
+    environment:
+      - PGID=100
+      - PUID=99
+      - TZ=America/New_York
+      - EXTRA_DOWNLOAD_DIRS=/media
+      - TEMP_DIR=
+      - LOG_LEVEL=info
+      - YOUTUBE_API_KEY=
+      - POT_SERVER_ENABLED=true
+    ports:
+      - 8587:8000/tcp
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/channelhoarder:/config:rw
+      - ${POOL_ROOT:-/mnt}/data/media/youtube:/downloads:rw
+      - ${APPFOLDER}/channelhoarder/cookies:/cookies:rw
+      - ${APPFOLDER}/channelhoarder/media:/media:rw
+      - ${APPFOLDER}/channelhoarder/temp:/temp:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

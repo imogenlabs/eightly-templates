@@ -1,0 +1,31 @@
+---
+services:
+  navidrome-wrapped:
+    hostname: navidrome-wrapped
+    container_name: navidrome-wrapped
+    image: ghcr.io/quinta0/navidrome-wrapped:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - LB_USER=
+      - LB_TOKEN=
+      - LASTFM_USER=
+      - LASTFM_KEY=
+      - ND_URL=
+      - ND_USER=
+      - ND_PASS=
+      - REFRESH=both
+      - THEME_SEED=
+    ports:
+      - 8085:8080/tcp
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/navidrome-wrapped:/data:rw
+    user: 99:100
+networks:
+  proxy:
+    driver: bridge
+    external: true

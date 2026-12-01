@@ -1,0 +1,29 @@
+---
+services:
+  nexfolk:
+    hostname: nexfolk
+    container_name: nexfolk
+    image: ghcr.io/derkezorm/nexfolk:latest
+    restart: unless-stopped
+    environment:
+      - PGID=100
+      - PUID=99
+      - TZ=
+      - NEXFOLK_SETUP_TOKEN=
+      - NEXFOLK_PUBLIC_URL=
+      - NEXFOLK_TRUSTED_PROXIES=
+      - NEXFOLK_PORT=
+      - NEXFOLK_SECRET_KEY=
+      - NEXFOLK_PROFILE_CERT_FILE=
+      - NEXFOLK_PROFILE_KEY_FILE=
+    ports:
+      - 8660:8000/tcp
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/nexfolk:/data:rw
+      - ${APPFOLDER}/nexfolk/certs:/certs:ro
+networks:
+  proxy:
+    driver: bridge
+    external: true

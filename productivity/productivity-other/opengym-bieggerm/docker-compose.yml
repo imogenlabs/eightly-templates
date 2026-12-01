@@ -1,0 +1,30 @@
+---
+services:
+  opengym-bieggerm:
+    hostname: opengym-bieggerm
+    container_name: opengym-bieggerm
+    image: ghcr.io/bieggerm/opengym-unraid:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - PASSWORD_LOGIN=1
+      - FIRST_USER_ADMIN=1
+      - INVITE_ONLY=0
+      - ALLOW_GUEST=1
+      - SESSION_DAYS=90
+      - DEFAULT_LANG=
+      - BASE_PATH=
+      - ORIGIN=${ORIGIN}
+      - RP_ID=${RP_ID}
+    ports:
+      - 8080:8080/tcp
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/opengym:/data:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

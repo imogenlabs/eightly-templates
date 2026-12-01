@@ -1,0 +1,24 @@
+---
+services:
+  mybabynotes:
+    hostname: mybabynotes
+    container_name: mybabynotes
+    image: ghcr.io/straplocked/mybabynotes-aio:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - APP_URL=
+      - REVERB_ALLOWED_ORIGINS=
+      - TRUSTED_PROXIES=
+    ports:
+      - 3500:80/tcp
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/mybabynotes:/data:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

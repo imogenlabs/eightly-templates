@@ -1,0 +1,25 @@
+---
+services:
+  discord-music:
+    hostname: discord-music
+    container_name: discord-music
+    image: ghcr.io/marcvandecoevering/discord-music:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - DISCORD_MUSIC_ADMIN_PASSWORD=${DISCORD_MUSIC_ADMIN_PASSWORD}
+      - DISCORD_TOKEN=${DISCORD_TOKEN}
+      - DISCORD_GUILD_ID=${DISCORD_GUILD_ID}
+      - DISCORD_CHANNEL_ID=${DISCORD_CHANNEL_ID}
+    ports:
+      - 18087:8080/tcp
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/discord-music/data:/data:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

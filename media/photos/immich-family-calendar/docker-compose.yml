@@ -1,0 +1,24 @@
+---
+services:
+  immich-family-calendar:
+    hostname: immich-family-calendar
+    container_name: immich-family-calendar
+    image: ghcr.io/welshstew/immich-family-calendar:latest
+    restart: unless-stopped
+    environment:
+      - PGID=100
+      - PUID=99
+      - TZ=Europe/London
+      - IMMICH_URL=
+      - IMMICH_API_KEY=
+    ports:
+      - 8080:8080/tcp
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/immich-family-calendar:/config:rw
+      - ${APPFOLDER}/immich-family-calendar/output:/output:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

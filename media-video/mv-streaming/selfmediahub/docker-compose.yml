@@ -1,0 +1,27 @@
+---
+services:
+  selfmediahub:
+    hostname: selfmediahub
+    container_name: selfmediahub
+    image: ghcr.io/s3lfcod3r/selfmediahub:latest
+    restart: unless-stopped
+    environment:
+      - PGID=100
+      - PUID=99
+      - TZ=UTC
+      - TMDB_API_KEY=
+      - SCAN_INTERVAL_HOURS=0
+      - NOTIFY_WEBHOOK_URL=
+      - SMH_TRUSTED_PROXIES=
+      - SMH_COOKIE_SECURE=0
+      - ALLOW_EMBY_WRITE=0
+    ports:
+      - 8092:8092/tcp
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/selfmediahub:/data:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

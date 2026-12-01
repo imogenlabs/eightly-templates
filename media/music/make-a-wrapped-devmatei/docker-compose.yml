@@ -1,0 +1,57 @@
+---
+services:
+  make-a-wrapped-devmatei:
+    hostname: make-a-wrapped-devmatei
+    container_name: make-a-wrapped-devmatei
+    image: ghcr.io/devmatei/make-a-wrapped:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - LASTFM_API_KEY=
+      - WRAPPED_COUNT_SINCE=2024-12-01
+      - APP_TRUST_PROXY_HEADERS=0
+      - TURNSTILE_SITE_KEY=
+      - TURNSTILE_SECRET_KEY=
+      - WRAPPED_COUNT_FILE=data/wrapped-count.txt
+      - LISTENBRAINZ_API=https://api.listenbrainz.org/1
+      - LISTENBRAINZ_USER_AGENT=wrapped-listenbrainz/1.0
+      - LISTENBRAINZ_RANGE=this_year
+      - MUSICBRAINZ_API=https://musicbrainz.org/ws/2
+      - MUSICBRAINZ_USER_AGENT=wrapped-listenbrainz/1.0
+      - COVER_ART_API=https://coverartarchive.org/release
+      - LASTFM_API=https://ws.audioscrobbler.com/2.0/
+      - LASTFM_USER_AGENT=wrapped-listenbrainz/1.0
+      - LIBREFM_API=https://libre.fm/2.0/
+      - LIBREFM_API_KEY=
+      - LIBREFM_API_SECRET=
+      - LIBREFM_USER_AGENT=wrapped-listenbrainz/1.0
+      - FLASK_ENV=production
+      - HTTP_TIMEOUT=10
+      - HTTP_POOL_MAXSIZE=40
+      - LISTENBRAINZ_CACHE_TTL=60
+      - LISTENBRAINZ_CACHE_SIZE=256
+      - APP_RATE_LIMIT=90 per minute
+      - APP_STATS_RATE_LIMIT=45 per minute
+      - APP_IMAGE_RATE_LIMIT=15 per minute
+      - APP_MAX_TOP_RESULTS=15
+      - APP_IMAGE_CONCURRENCY=2
+      - APP_IMAGE_QUEUE_LIMIT=10
+      - APP_IMAGE_QUEUE_TIMEOUT=15
+      - TEMP_ARTWORK_TTL_SECONDS=3600
+      - TEMP_ARTWORK_MAX_BYTES=6291456
+      - TURNSTILE_CACHE_TTL=120
+      - TURNSTILE_TIMEOUT=5
+      - SECRET_KEY=${SECRET_KEY}
+      - APP_RATE_LIMIT_SALT=${APP_RATE_LIMIT_SALT}
+    ports:
+      - 8000:8000/tcp
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/make_a_wrapped/data:/app/data:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

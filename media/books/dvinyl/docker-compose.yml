@@ -1,0 +1,44 @@
+---
+services:
+  dvinyl:
+    hostname: dvinyl
+    container_name: dvinyl
+    image: kyonew/dvinyl:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - BACKUP_DIR=
+      - MONGODB_URL=
+      - SETUP_TOKEN=
+      - PROD=false
+      - VINYL_PORT=3099
+      - BASE_URL=
+      - DISCOGS_TOKEN=
+      - HARDCOVER_API_KEY=
+      - TMDB_API_KEY=
+      - TWITCH_CLIENT_ID=
+      - TWITCH_CLIENT_SECRET=
+      - REBRICKABLE_API_KEY=
+      - BGG_API_KEY=
+      - SCREENSCRAPER_USER=
+      - SCREENSCRAPER_PASSWORD=
+      - OIDC_ISSUER_URL=
+      - OIDC_CLIENT_ID=
+      - OIDC_CLIENT_SECRET=
+      - OIDC_REDIRECT_URI=
+      - OIDC_BUTTON_LABEL=
+      - PASSJWT=${PASSJWT}
+      - SESSION_SECRET=${SESSION_SECRET}
+    ports:
+      - 3099:3099/tcp
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/dvinyl/data:/app/data:rw
+      - ${APPFOLDER}/dvinyl/uploads:/app/public/uploads:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

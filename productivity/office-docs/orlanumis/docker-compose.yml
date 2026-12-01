@@ -1,0 +1,25 @@
+---
+services:
+  orlanumis:
+    hostname: orlanumis
+    container_name: orlanumis
+    image: anagermano/orlanumis:latest
+    restart: unless-stopped
+    environment:
+      - PGID=100
+      - PUID=99
+      - TZ=UTC
+      - AI_AGENT=on
+      - TRUSTED_PROXIES=none
+    ports:
+      - 8080:8080/tcp
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/orlanumis/data:/app/data:rw
+      - ${APPFOLDER}/orlanumis/uploads:/app/uploads:rw
+      - ${APPFOLDER}/orlanumis/backups:/app/backups:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

@@ -1,0 +1,28 @@
+---
+services:
+  reaper:
+    hostname: reaper
+    container_name: reaper
+    image: ghcr.io/scythe-labs/reaper:latest
+    restart: unless-stopped
+    environment:
+      - PGID=100
+      - PUID=99
+      - TZ=UTC
+      - REAPER_DESTRUCTIVE_ACTIONS_ENABLED=false
+      - REAPER_SECRET_KEY=
+      - REAPER_RECOVERY=false
+      - REAPER_ALLOW_UNARMED_LEAVING_SOON=false
+      - REAPER_LOG_LEVEL=INFO
+      - REAPER_LOG_JSON=false
+      - REAPER_DISCORD_WEBHOOK=
+    ports:
+      - 8420:8420/tcp
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/reaper:/data:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

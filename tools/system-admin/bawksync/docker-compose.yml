@@ -1,0 +1,22 @@
+---
+services:
+  bawksync:
+    hostname: bawksync
+    container_name: bawksync
+    image: ghcr.io/juddisjudd/bawksync:latest
+    restart: unless-stopped
+    environment:
+      - PGID=100
+      - PUID=99
+      - TZ=UTC
+      - BAWKSYNC_TOKENS=
+    ports:
+      - 8787:8787/tcp
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/bawksync:/data:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

@@ -1,0 +1,98 @@
+---
+services:
+  yuvomi:
+    hostname: yuvomi
+    container_name: yuvomi
+    image: ghcr.io/ulsklyc/yuvomi:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=Europe/Berlin
+      - MODULES_ALLOW_WEB_INSTALL=false
+      - SESSION_SECRET=
+      - DB_ENCRYPTION_KEY=
+      - SESSION_SECURE=false
+      - TRUST_PROXY=loopback
+      - DB_PATH=/data/yuvomi.db
+      - BACKUP_DIR=/backups
+      - WEATHER_LAT=
+      - WEATHER_LON=
+      - WEATHER_CITY=
+      - WEATHER_UNITS=metric
+      - OPENWEATHER_API_KEY=
+      - OPENWEATHER_CITY=
+      - OPENWEATHER_UNITS=metric
+      - OPENWEATHER_LANG=en
+      - GOOGLE_CLIENT_ID=
+      - GOOGLE_CLIENT_SECRET=
+      - GOOGLE_REDIRECT_URI=
+      - GOOGLE_DRIVE_CLIENT_ID=
+      - GOOGLE_DRIVE_CLIENT_SECRET=
+      - GOOGLE_DRIVE_REDIRECT_URI=
+      - MS_CLIENT_ID=
+      - MS_CLIENT_SECRET=
+      - MS_REDIRECT_URI=
+      - OIDC_ISSUER=
+      - OIDC_CLIENT_ID=
+      - OIDC_CLIENT_SECRET=
+      - OIDC_REDIRECT_URI=
+      - OIDC_TRUST_EMAIL_WITHOUT_VERIFIED_CLAIM=
+      - OIDC_TOKEN_AUTH_METHOD=
+      - OIDC_ALLOW_SIGNUP=true
+      - AUTH_ALLOW_PASSWORD_LOGIN=true
+      - HOMEASSISTANT_URL=
+      - HOMEASSISTANT_INTERNAL_URL=
+      - APPLE_CALDAV_URL=https://caldav.icloud.com
+      - APPLE_USERNAME=
+      - APPLE_APP_SPECIFIC_PASSWORD=
+      - SYNC_INTERVAL_MINUTES=15
+      - MAX_UPLOAD_MB=5
+      - BACKUP_ENABLED=true
+      - BACKUP_SCHEDULE=0 2 * * *
+      - BACKUP_KEEP=7
+      - WEBDAV_BACKUP_ENABLED=
+      - WEBDAV_BACKUP_URL=
+      - WEBDAV_BACKUP_USERNAME=
+      - WEBDAV_BACKUP_PASSWORD=
+      - WEBDAV_BACKUP_PATH=
+      - WEBDAV_BACKUP_KEEP=
+      - DOCUMENT_STORAGE_LOCAL_ENABLED=false
+      - DOCUMENT_STORAGE_LOCAL_PATH=/documents
+      - DOCUMENT_STORAGE_WEBDAV_ENABLED=
+      - DOCUMENT_STORAGE_WEBDAV_URL=
+      - DOCUMENT_STORAGE_WEBDAV_USERNAME=
+      - DOCUMENT_STORAGE_WEBDAV_PASSWORD=
+      - DOCUMENT_STORAGE_WEBDAV_PATH=
+      - DOCUMENT_STORAGE_WEBDAV_ALLOW_PRIVATE_NETWORK=false
+      - ICS_SUBSCRIPTION_ALLOW_PRIVATE_NETWORK=false
+      - RECIPE_PROVIDER_ALLOW_PRIVATE_NETWORK=false
+      - WASTE_SOURCE_ALLOW_PRIVATE_NETWORK=false
+      - NOTIFICATION_ALLOW_PRIVATE_NETWORK=false
+      - GRAVATAR_BASE_URL=
+      - DMS_ALLOW_PRIVATE_NETWORK=true
+      - EMAIL_SMTP_HOST=
+      - EMAIL_SMTP_PORT=
+      - EMAIL_SMTP_SECURE=
+      - EMAIL_SMTP_USER=
+      - EMAIL_SMTP_PASS=
+      - EMAIL_FROM_ADDRESS=
+      - EMAIL_FROM_NAME=
+      - BASE_URL=
+      - VAPID_SUBJECT=
+      - VAPID_PUBLIC_KEY=
+      - VAPID_PRIVATE_KEY=
+      - FIXER_API_KEY=
+    ports:
+      - 3000:3000/tcp
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/yuvomi/data:/data:rw
+      - ${APPFOLDER}/yuvomi/backups:/backups:rw
+      - ${APPFOLDER}/yuvomi/modules:/app/modules:rw
+      - ${APPFOLDER}/yuvomi/documents:/documents:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

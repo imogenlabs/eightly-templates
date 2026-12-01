@@ -1,0 +1,13 @@
+{
+  "author": "junkerderprovinz",
+  "description": "JuiceFS keeps file metadata in a database and file contents in an object store. This template runs its S3 gateway, so anything on your server that speaks S3 can talk to it. The official binary, unmodified, verified against the upstream SHA256 at build time.\n\nWhy this template exists: upstream publishes no image meant to be installed as a container. Their Docker volume plugin is not a container at all and cannot be installed from a template, and their juicedata/mount image expects you to write the whole command line yourself, with the file system created by hand in a console first. Here every setting is a field below, and the file system is created on first boot.\n\nNo manual CLI setup:\n• The file system is created the first time the container starts. On every later start it finds the existing one and leaves it alone, because formatting twice would orphan every object already stored.\n• Leave the Secret Key empty and one is generated for you and written to /config/.s3_root_password. The container log points you at it.\n• Defaults are a SQLite file in /config and a plain directory in /data, so a fresh install needs no second container and no external database.\n\nREAD THIS BEFORE YOU INSTALL: JuiceFS splits files into chunks, so the Data folder is NOT browsable. You will see JuiceFS's own layout there, not your file names. Everything goes in and comes out through the S3 gateway. If you want an S3 API in front of a share you can still read normally in a file browser, install VersityGW instead.\n\nBACKUP: back up the Config and Data folders together, from the same point in time if you can. The chunks in Data are unreadable without the database in Config. A backup of only Data is not a backup.\n\nFirst start: watch the container log for \"JUICEFS IS READY\".",
+  "displayName": "JuiceFS",
+  "iconUrl": "https://raw.githubusercontent.com/junkerderprovinz/unraid-apps/main/juicefs/icon.png",
+  "name": "juicefs",
+  "projectUrl": "https://github.com/juicedata/juicefs",
+  "publisher": "junkerderprovinz",
+  "source": "unraid-ca",
+  "supportUrl": "https://github.com/juicedata/juicefs/issues",
+  "iconSource": "https://raw.githubusercontent.com/junkerderprovinz/unraid-apps/main/juicefs/icon.png",
+  "iconSha256": "cedd885d8aa9729396394b79156b16759d2b90110510584bab944d848d74236b"
+}

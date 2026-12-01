@@ -1,0 +1,25 @@
+---
+services:
+  postgresql-pgvector:
+    hostname: postgresql-pgvector
+    container_name: postgresql-pgvector
+    image: pgvector/pgvector:pg19
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - POSTGRES_USER=postgres
+      - POSTGRES_DB=
+      - POSTGRES_PASSWORD=${POSTGRES_PASSWORD}
+    ports:
+      - 5432:5432/tcp
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/postgresql:/var/lib/postgresql:rw
+    shm_size: 1g
+networks:
+  proxy:
+    driver: bridge
+    external: true

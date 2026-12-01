@@ -1,0 +1,30 @@
+---
+services:
+  papigator:
+    hostname: papigator
+    container_name: papigator
+    image: ghcr.io/donsebby/papigator:latest
+    restart: unless-stopped
+    environment:
+      - PGID=100
+      - PUID=99
+      - TZ=UTC
+      - PAPIGATOR_SECRET_KEY=
+      - PAPIGATOR_LLM_URL=
+      - PAPIGATOR_LLM_MODEL=gemma4:e4b
+      - PAPIGATOR_LANGUAGE=de
+      - PAPIGATOR_TOKEN=${PAPIGATOR_TOKEN}
+    ports:
+      - 8000:8000/tcp
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/papigator:/data:rw
+      - ${POOL_ROOT:-/mnt}/backups/papigator:/backup:rw
+      - ${APPFOLDER}/papigator/data/inbox:/data/inbox:rw
+    security_opt:
+      - no-new-privileges:true
+networks:
+  proxy:
+    driver: bridge
+    external: true

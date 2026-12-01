@@ -1,0 +1,30 @@
+---
+services:
+  vynodearr:
+    hostname: vynodearr
+    container_name: vynodearr
+    image: ghcr.io/minerport/vynodearr-unified:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=America/New_York
+      - VYNODEARR_DOWNLOAD_CLIENT_REMOTE_PATH=/data/complete
+      - TMDB_API_READ_TOKEN=
+      - VYNODEARR_SECURE_COOKIES=false
+      - VYNODEARR_LOG_LEVEL=info
+      - VYNODEARR_LOG_FORMAT=pretty
+    ports:
+      - 8686:8686/tcp
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/vynodearr:/config:rw
+      - ${APPFOLDER}/vynodearr/media:/media:rw
+      - ${APPFOLDER}/vynodearr/movies:/movies:rw
+      - ${APPFOLDER}/vynodearr/tv:/tv:rw
+      - ${POOL_ROOT:-/mnt}/downloads/complete:/downloads:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

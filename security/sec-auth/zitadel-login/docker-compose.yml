@@ -1,0 +1,25 @@
+---
+services:
+  zitadel-login:
+    hostname: zitadel-login
+    container_name: zitadel-login
+    image: ghcr.io/zitadel/zitadel-login:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - NEXT_PUBLIC_BASE_PATH=/ui/v2/login
+      - ZITADEL_SERVICE_USER_TOKEN_FILE=/zitadel/bootstrap/login-client.pat
+      - ZITADEL_API_URL=${ZITADEL_API_URL}
+      - CUSTOM_REQUEST_HEADERS=${CUSTOM_REQUEST_HEADERS}
+    ports:
+      - 3000:3000/tcp
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/zitadel/bootstrap:/zitadel/bootstrap:ro
+networks:
+  proxy:
+    driver: bridge
+    external: true

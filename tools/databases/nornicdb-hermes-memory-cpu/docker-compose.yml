@@ -1,0 +1,39 @@
+---
+services:
+  nornicdb-hermes-memory-cpu:
+    hostname: nornicdb-hermes-memory-cpu
+    container_name: nornicdb-hermes-memory-cpu
+    image: timothyswt/nornicdb-cpu-bge:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - NORNICDB_DATA_DIR=/data
+      - NORNICDB_HTTP_PORT=7474
+      - NORNICDB_BOLT_PORT=7687
+      - NORNICDB_NO_AUTH=true
+      - NORNICDB_HEADLESS=false
+      - NORNICDB_HEIMDALL_ENABLED=false
+      - NORNICDB_HEIMDALL_PROVIDER=local
+      - NORNICDB_HEIMDALL_API_URL=
+      - NORNICDB_HEIMDALL_API_KEY=
+      - NORNICDB_HEIMDALL_MODEL=qwen3-0.6b-instruct
+      - NORNICDB_HEIMDALL_MAX_TOKENS=1024
+      - NORNICDB_HEIMDALL_TEMPERATURE=0.5
+      - NORNICDB_HEIMDALL_GPU_LAYERS=-1
+      - NORNICDB_EMBEDDING_PROVIDER=local
+      - NORNICDB_QDRANT_GRPC_ENABLED=false
+    ports:
+      - 7474:7474/tcp
+      - 7687:7687/tcp
+      - 6334:6334/tcp
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/nornicdb/data:/data:rw
+      - ${APPFOLDER}/nornicdb/export:/data/export:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

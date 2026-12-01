@@ -1,0 +1,24 @@
+---
+services:
+  wordly:
+    hostname: wordly
+    container_name: wordly
+    image: ghcr.io/jakeshake/wordly:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - TRUST_PROXY=
+      - RATE_LIMIT_WRITES=30
+      - RATE_LIMIT_READS=120
+    ports:
+      - 8080:80/tcp
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/wordly:/data:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

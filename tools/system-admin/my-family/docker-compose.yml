@@ -1,0 +1,28 @@
+---
+services:
+  my-family:
+    hostname: my-family
+    container_name: my-family
+    image: ghcr.io/wranglatang/my-family-planner:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=Europe/London
+      - API_TOKEN=
+      - SEED_DEMO=false
+    ports:
+      - 3080:3001/tcp
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/my-family:/data:rw
+    user: 99:100
+    security_opt:
+      - no-new-privileges:true
+    cap_drop:
+      - ALL
+networks:
+  proxy:
+    driver: bridge
+    external: true

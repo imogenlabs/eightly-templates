@@ -1,0 +1,30 @@
+---
+services:
+  adguardhome-lancache-dns:
+    hostname: adguardhome-lancache-dns
+    container_name: adguardhome-lancache-dns
+    image: sq4ind/adguardhome-lancache-dns:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - CRON_SCHEDULE=0 0 * * *
+      - ALL_SERVICES=false
+      - SERVICE_NAMES=
+      - LOG_LEVEL=INFO
+      - MAX_WORKERS=3
+      - BATCH_SIZE=100
+      - CACHE_FILE=
+      - ADGUARD_USERNAME=${ADGUARD_USERNAME}
+      - ADGUARD_PASSWORD=${ADGUARD_PASSWORD}
+      - ADGUARD_API=${ADGUARD_API}
+      - LANCACHE_SERVER=${LANCACHE_SERVER}
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/adguardhome-lancache-dns:/var/cache:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

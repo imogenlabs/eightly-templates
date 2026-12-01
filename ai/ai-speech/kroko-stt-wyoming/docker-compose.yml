@@ -1,0 +1,33 @@
+---
+services:
+  kroko-stt-wyoming:
+    hostname: kroko-stt-wyoming
+    container_name: kroko-stt-wyoming
+    image: ghcr.io/marco-taylor/kroko-stt-wyoming:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=Europe/Berlin
+      - KROKO_MODEL=community-128
+      - MODEL_AUTO_DOWNLOAD=true
+      - NUM_THREADS=1
+      - LANGUAGE=de
+      - LOG_LEVEL=info
+      - CUSTOM_MODEL_PATH=
+    ports:
+      - 10321:10321/tcp
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/kroko-stt-wyoming/models:/models:rw
+    user: 99:100
+    read_only: true
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+networks:
+  proxy:
+    driver: bridge
+    external: true

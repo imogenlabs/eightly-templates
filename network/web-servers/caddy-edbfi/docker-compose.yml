@@ -1,0 +1,24 @@
+---
+services:
+  caddy-edbfi:
+    hostname: caddy-edbfi
+    container_name: caddy-edbfi
+    image: ghcr.io/edbfi/caddy:latest
+    restart: unless-stopped
+    environment:
+      - PGID=100
+      - PUID=099
+      - TZ=UTC
+      - CUSTOM_BUILD=
+      - UMASK=002
+    ports:
+      - 8080:80/tcp
+      - 8443:443/tcp
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/caddy/config:/config:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

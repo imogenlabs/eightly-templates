@@ -1,0 +1,21 @@
+---
+services:
+  alejandrothegreat:
+    hostname: alejandrothegreat
+    container_name: alejandrothegreat
+    image: ghcr.io/turkushan490/alejandrothegreat:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+    ports:
+      - 3005:3005/tcp
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/alejandrothegreat:/app/data:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

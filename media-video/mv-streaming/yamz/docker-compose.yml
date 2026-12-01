@@ -1,0 +1,27 @@
+---
+services:
+  yamz:
+    hostname: yamz
+    container_name: yamz
+    image: ghcr.io/zombifiedturkey/yamz:latest
+    restart: unless-stopped
+    environment:
+      - PGID=100
+      - PUID=99
+      - TZ=UTC
+      - YAMZ_AUTH=on
+      - YAMZ_TRUST_PROXY=false
+      - YAMZ_ALLOW_SELF_SIGNED=false
+      - YAMZ_BASE_PATH=
+      - YAMZ_USER=
+      - YAMZ_PASSWORD=
+    ports:
+      - 7979:7979/tcp
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/yamz:/config:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

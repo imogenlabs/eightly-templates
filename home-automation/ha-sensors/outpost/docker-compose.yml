@@ -1,0 +1,76 @@
+---
+services:
+  outpost:
+    hostname: outpost
+    container_name: outpost
+    image: ghcr.io/maxtrax04/outpost:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - OUTPOST_PROVIDER=openmeteo
+      - OUTPOST_LOCATION_NAME=Goodsprings, NV
+      - OUTPOST_LATITUDE=35.8319
+      - OUTPOST_LONGITUDE=-115.4328
+      - OUTPOST_UNITS=imperial
+      - OUTPOST_THEME=retro-crt
+      - OUTPOST_CONTACT=
+      - OUTPOST_PIRATEWEATHER_API_KEY=
+      - OUTPOST_OPENWEATHERMAP_API_KEY=
+      - OUTPOST_OPENWEATHERMAP_PLAN=onecall
+      - OUTPOST_ALERTS_PROVIDER=auto
+      - OUTPOST_THEME_SWITCHER=true
+      - OUTPOST_COMMUNITY_THEMES=
+      - OUTPOST_COMMUNITY_THEMES_REF=main
+      - OUTPOST_EFFECTS=full
+      - OUTPOST_EFFECTS_TOGGLE=true
+      - OUTPOST_AUTO_DIM=true
+      - OUTPOST_DIM_LEVEL=0.35
+      - OUTPOST_DIM_MODE=sun
+      - OUTPOST_DIM_START=22:00
+      - OUTPOST_DIM_END=06:00
+      - OUTPOST_CLOCK=auto
+      - OUTPOST_CLOCK_TOGGLE=true
+      - OUTPOST_SUBTITLE=
+      - OUTPOST_HOURLY=true
+      - OUTPOST_AIR_QUALITY=true
+      - OUTPOST_AIR_QUALITY_INDEX=auto
+      - OUTPOST_ALERTS_ALWAYS_SHOW=false
+      - OUTPOST_MOCK_ALERTS=false
+      - OUTPOST_LOCATION_SEARCH=true
+      - OUTPOST_LOCATION_LIMIT=30
+      - OUTPOST_LOCATION_PIRATEWEATHER=true
+      - OUTPOST_MAP=false
+      - OUTPOST_MAP_ZOOM=7
+      - OUTPOST_MAP_TILES=
+      - OUTPOST_MAP_RADAR=true
+      - OUTPOST_MAP_RADAR_LOOP=false
+      - OUTPOST_SENSORS=
+      - OUTPOST_POWER_HOME=
+      - OUTPOST_POWER_SOLAR=
+      - OUTPOST_POWER_GRID=
+      - OUTPOST_POWER_GRID_INVERT=false
+      - OUTPOST_POWER_BATTERY=
+      - OUTPOST_SENSORS_INTERVAL=10
+      - OUTPOST_HA_URL=
+      - OUTPOST_HA_TOKEN=
+      - OUTPOST_MQTT_HOST=
+      - OUTPOST_MQTT_PORT=1883
+      - OUTPOST_MQTT_USERNAME=
+      - OUTPOST_MQTT_PASSWORD=
+      - OUTPOST_MQTT_TLS=false
+      - OUTPOST_UPDATE_INTERVAL=60
+      - OUTPOST_USER_AGENT=
+      - OUTPOST_FRAME_ANCESTORS=
+    ports:
+      - 8088:80/tcp
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/outpost:/data:rw
+      - ${APPFOLDER}/outpost/themes:/config/themes:ro
+networks:
+  proxy:
+    driver: bridge
+    external: true

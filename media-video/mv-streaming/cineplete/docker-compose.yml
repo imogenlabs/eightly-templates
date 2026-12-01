@@ -1,0 +1,22 @@
+---
+services:
+  cineplete:
+    hostname: cineplete
+    container_name: cineplete
+    image: sdblepas/cineplete:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+    ports:
+      - 8787:8787/tcp
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/cineplete/config:/config:rw
+      - ${APPFOLDER}/cineplete/data:/data:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

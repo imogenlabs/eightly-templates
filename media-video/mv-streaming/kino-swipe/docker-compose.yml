@@ -1,0 +1,28 @@
+---
+services:
+  kino-swipe:
+    hostname: kino-swipe
+    container_name: kino-swipe
+    image: bergasha/kino-swipe:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - PLEX_URL=
+      - PLEX_TOKEN=
+      - JELLYFIN_URL=
+      - JELLYFIN_API_KEY=
+      - TMDB_API_KEY=
+      - FLASK_SECRET=
+    ports:
+      - 5005:5005/tcp
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/kino-swipe/data:/app/data:rw
+      - ${APPFOLDER}/kino-swipe/static:/app/static:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

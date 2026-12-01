@@ -1,0 +1,26 @@
+---
+services:
+  seekify:
+    hostname: seekify
+    container_name: seekify
+    image: ghcr.io/sadoway7/seekify:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - MUSIC_DIR=/music
+      - MEDIA_MUSIC_DIR=
+      - PORT=8081
+    ports:
+      - 8081:8081/tcp
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/seekify/data:/app/data:rw
+      - ${POOL_ROOT:-/mnt}/Media/music:/music:rw
+      - ${APPFOLDER}/seekify/media-music:/media-music:ro
+networks:
+  proxy:
+    driver: bridge
+    external: true

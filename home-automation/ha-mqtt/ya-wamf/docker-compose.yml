@@ -1,0 +1,23 @@
+---
+services:
+  ya-wamf:
+    hostname: ya-wamf
+    container_name: ya-wamf
+    image: ghcr.io/jellman86/yawamf-monalithic:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=
+    ports:
+      - 9852:8080/tcp
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/ya-wamf/config:/config:rw
+      - ${APPFOLDER}/ya-wamf/data:/data:rw
+    user: 99:100
+networks:
+  proxy:
+    driver: bridge
+    external: true

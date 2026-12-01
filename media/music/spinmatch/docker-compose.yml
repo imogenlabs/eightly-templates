@@ -1,0 +1,33 @@
+---
+services:
+  spinmatch:
+    hostname: spinmatch
+    container_name: spinmatch
+    image: ghcr.io/yoshiofthewire/spinmatch:latest
+    restart: unless-stopped
+    environment:
+      - PGID=100
+      - PUID=99
+      - TZ=UTC
+      - MB_APP_NAME=Spinmatch
+      - MB_APP_VERSION=0.1.0
+      - ACOUSTID_API_KEY=
+      - LIBRARY_DB=/data/db/library.db
+      - INGEST_DIR=/data/ingest
+      - MUSIC_DIR=/data/music
+      - TRUST_PROXY=
+      - YTDLP_PATH=yt-dlp
+      - FPCALC_PATH=fpcalc
+      - MB_CONTACT_EMAIL=${MB_CONTACT_EMAIL}
+    ports:
+      - 3000:3000/tcp
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/spinmatch/ingest:/data/ingest:rw
+      - ${POOL_ROOT:-/mnt}/Music:/data/music:rw
+      - ${APPFOLDER}/spinmatch/db:/data/db:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

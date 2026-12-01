@@ -1,0 +1,27 @@
+---
+services:
+  subtitlarr:
+    hostname: subtitlarr
+    container_name: subtitlarr
+    image: ghcr.io/gerardumbert/subtitlarr:latest
+    restart: unless-stopped
+    environment:
+      - PGID=100
+      - PUID=99
+      - TZ=UTC
+    ports:
+      - 7777:7777/tcp
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/subtitlarr:/data:rw
+    mem_limit: 2g
+    memswap_limit: 2g
+    logging:
+      options:
+        max-size: 10m
+        max-file: "3"
+networks:
+  proxy:
+    driver: bridge
+    external: true

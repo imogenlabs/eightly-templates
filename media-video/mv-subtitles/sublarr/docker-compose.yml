@@ -1,0 +1,28 @@
+---
+services:
+  sublarr:
+    hostname: sublarr
+    container_name: sublarr
+    image: ghcr.io/abrechen2/sublarr:latest
+    restart: unless-stopped
+    environment:
+      - PGID=100
+      - PUID=99
+      - TZ=Europe/Berlin
+      - SUBLARR_API_KEY=
+      - SUBLARR_DATABASE_URL=
+      - SUBLARR_REDIS_URL=
+      - SUBLARR_LOG_LEVEL=INFO
+    ports:
+      - 5765:5765/tcp
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/sublarr:/config:rw
+      - ${POOL_ROOT:-/mnt}/media:/media:rw
+    extra_hosts:
+      - host.docker.internal:host-gateway
+networks:
+  proxy:
+    driver: bridge
+    external: true

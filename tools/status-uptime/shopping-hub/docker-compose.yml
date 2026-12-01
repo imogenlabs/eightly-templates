@@ -1,0 +1,37 @@
+---
+services:
+  shopping-hub:
+    hostname: shopping-hub
+    container_name: shopping-hub
+    image: allornothing/shopping-hub:latest
+    restart: unless-stopped
+    environment:
+      - PGID=100
+      - PUID=99
+      - TZ=America/New_York
+      - SOURCEHUB_ADMIN_TOKEN=
+      - SOURCEHUB_MODE=serve
+      - TRANSLATE_PROVIDER=none
+      - ANTHROPIC_API_KEY=
+      - LLM_BASE_URL=
+      - LLM_MODEL=apps-default
+      - LLM_API_KEY=
+      - EBAY_CLIENT_ID=
+      - EBAY_CLIENT_SECRET=
+      - ALIEXPRESS_APP_KEY=
+      - ALIEXPRESS_APP_SECRET=
+      - ALIEXPRESS_TRACKING_ID=
+      - SOURCEHUB_PROXY=
+      - CN_PROVIDER_KEY=
+      - SOURCEHUB_TRUST_PROXY=false
+    ports:
+      - 8000:8000/tcp
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/shopping-hub:/config:rw
+    shm_size: 1g
+networks:
+  proxy:
+    driver: bridge
+    external: true

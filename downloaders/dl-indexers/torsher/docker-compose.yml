@@ -1,0 +1,31 @@
+---
+services:
+  torsher:
+    hostname: torsher
+    container_name: torsher
+    image: torsherapp/torsher:latest
+    restart: unless-stopped
+    environment:
+      - PGID=100
+      - PUID=99
+      - TZ=UTC
+      - ENGINE_PEER_PORT=51420
+      - DOWNLOADS_PATH=/storage/torrents
+      - LIBRARY_PATH=/storage/library
+      - TORSHER_SECRET=
+      - TMDB_ACCESS_TOKEN=
+      - TRUST_PROXY=
+    ports:
+      - 8080:8080/tcp
+      - 51420:51420/tcp
+      - 51420:51420/udp
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/torsher:/data:rw
+      - ${POOL_ROOT:-/mnt}/data/torsher:/storage:rw
+      - ${APPFOLDER}/torsher/media:/media:ro
+networks:
+  proxy:
+    driver: bridge
+    external: true

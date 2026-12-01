@@ -1,0 +1,25 @@
+---
+services:
+  parleyport:
+    hostname: parleyport
+    container_name: parleyport
+    image: junkerderprovinz/parleyport:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - PARLEYPORT_DOMAIN=
+      - PARLEYPORT_PUBLIC_URL=
+      - PARLEYPORT_TRUSTED_PROXIES=
+    ports:
+      - 8760:8760/tcp
+      - 443:443/tcp
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/parleyport:/var/lib/parleyport:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

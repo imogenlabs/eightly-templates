@@ -1,0 +1,16 @@
+{
+  "author": "gobrowns",
+  "description": "Home Ops is a self-hosted household management system: chores, a shared calendar, recipes and meal planning, groceries, contacts, notes and health records — one private application on hardware you own. No cloud account, no API key, no telemetry.\n\nIt is built for a household rather than a company, which shows up in one place above all: members have different levels of trust. Every record carries its own visibility — private, shared with named people, or the whole household — and there is no administrator override on any of it. Every member also owns a colour that follows them into every list.\n\nModules: Tasks (assignments, categories, priorities, subtasks, recurring chores) · Notes (a shared noticeboard with tags and pinning) · Calendar (month and agenda views, RFC 5545 recurrence, drag to move) · Kitchen (recipes with structured ingredients, import from a web page or a Mealie backup, meal planning) · Shopping (many lists, per-list visibility, generated from the meal plan) · Contacts (vCard import and export) · Health (vitals, medications, lab results, activity).\n\nEverything runs in this single container — FastAPI, nginx and PostgreSQL 16 together under s6-overlay — with one appdata path and one port. The first page you open is a setup wizard; whoever completes it becomes the administrator, and that page stops existing once a user exists.\n\nBefore you start: set POSTGRES_PASSWORD, and leave RUN_MIGRATIONS set to true so the database schema is created on first boot. Add your server's LAN address to APP_HOSTS and set WEB_PORT to the host port you mapped, or the browser will be refused when it tries to log in.\n\nAppdata: the container path /data holds the PostgreSQL cluster and the uploaded recipe images together. Point it at a share that lives on the cache pool (not a fuse/shfs path that can move to the array) — PostgreSQL is not happy on /mnt/user. Back up that one directory and you have backed up everything.",
+  "displayName": "Home-Ops",
+  "iconUrl": "https://raw.githubusercontent.com/g0browns/home-ops-unraid/main/icon.svg",
+  "name": "home-ops",
+  "projectUrl": "https://github.com/g0browns/Home-ops",
+  "publisher": "g0browns",
+  "requiredEnv": [
+    "POSTGRES_PASSWORD"
+  ],
+  "source": "unraid-ca",
+  "supportUrl": "https://github.com/g0browns/Home-ops/issues",
+  "iconSource": "https://raw.githubusercontent.com/g0browns/home-ops-unraid/main/icon.svg",
+  "iconSha256": "6f5bb4a0ed648d62611180a04718884a4b3e315622536fc968ad6df6d252662d"
+}

@@ -1,0 +1,23 @@
+---
+services:
+  printventory:
+    hostname: printventory
+    container_name: printventory
+    image: printventory/printventory:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - SERVER_MODE=true
+    ports:
+      - 8095:5000/tcp
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/printventory:/root/.config/printventory:rw
+      - ${POOL_ROOT:-/mnt}/models/:/mnt/models:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

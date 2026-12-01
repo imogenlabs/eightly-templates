@@ -1,0 +1,27 @@
+---
+services:
+  zilcho-subs:
+    hostname: zilcho-subs
+    container_name: zilcho-subs
+    image: ghcr.io/zilcho-labs/zilcho-subs:latest
+    restart: unless-stopped
+    environment:
+      - PGID=100
+      - PUID=99
+      - TZ=UTC
+      - UMASK=002
+    ports:
+      - 8765:8765/tcp
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/zilcho-subs/media:/media:rw
+      - ${APPFOLDER}/zilcho-subs:/config:rw
+    init: true
+    mem_limit: 6g
+    security_opt:
+      - no-new-privileges:true
+networks:
+  proxy:
+    driver: bridge
+    external: true

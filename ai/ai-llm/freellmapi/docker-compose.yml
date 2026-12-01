@@ -1,0 +1,35 @@
+---
+services:
+  freellmapi:
+    hostname: freellmapi
+    container_name: freellmapi
+    image: ghcr.io/unraid-apps/freellmapi:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=Europe/Berlin
+      - ENCRYPTION_KEY=
+      - FREELLMAPI_UPDATE_CHECK=off
+      - PROXY_URL=
+      - STREAM_KEEPALIVE_MS=
+      - TRUST_PROXY=
+      - DASHBOARD_ORIGINS=
+      - FREEAPI_CONFIG_PATH=
+      - PROXY_RATE_LIMIT_RPM=120
+      - REQUEST_ANALYTICS_RETENTION_DAYS=90
+      - REQUEST_ANALYTICS_MAX_ROWS=100000
+      - FREEAPI_BLOCK_PRIVATE_PROVIDER_URLS=
+      - CATALOG_SYNC_DISABLED=
+    ports:
+      - 3001:3001/tcp
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/freellmapi:/app/server/data:rw
+    extra_hosts:
+      - host.docker.internal:host-gateway
+networks:
+  proxy:
+    driver: bridge
+    external: true
