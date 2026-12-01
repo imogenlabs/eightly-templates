@@ -6,6 +6,17 @@ published, and its GitHub release lists every app folder added, changed, hidden 
 
 A pull request that changes an app folder adds its entry here, under the next release's name.
 
+## catalog-2026.11.30.2
+
+- **Hidden from the store until fixed:** 16 apps added earlier today. They install and answer, but a search of
+  the new apps found the same faults the review had found in others: 11 keep their data in an Unraid folder
+  path (`/mnt/cache/...`, `/mnt/disk1/...`) that Eight.ly does not use (3d-print-pricing, ark-survival-ascended,
+  autoextract, dropbox-islamdiaa, droppedneedle, hermes-agent, iptvboss, n8n-medzin, pi-network-node, vynodeiptv,
+  zilcho-forge); 3 carry an address from the template author's own network (forge90, jellyfin-linuxserver,
+  webserver-php8-5); 2 carry an Unraid host name or an unfilled placeholder (infisical-aio, momentbackup-hub).
+  Their folders stay, and an app already installed is untouched. Each returns once its template is fixed and
+  tested again.
+
 ## catalog-2026.11.30
 
 413 apps added from Community Apps and 12 apps already in the store updated. Every one installed and answered
