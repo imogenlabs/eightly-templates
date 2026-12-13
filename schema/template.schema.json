@@ -16,6 +16,9 @@
         "$ref": "#/definitions/service"
       }
     },
+    "configs": {
+      "type": "object"
+    },
     "networks": {
       "type": "object",
       "additionalProperties": {
@@ -28,6 +31,9 @@
         "$ref": "#/definitions/volume"
       }
     }
+  },
+  "patternProperties": {
+    "^x-": {}
   },
   "additionalProperties": false,
   "definitions": {
@@ -186,7 +192,12 @@
             { "type": "array", "items": { "type": "string" } }
           ]
         },
-        "extra_hosts": { "type": "array", "items": { "type": "string" } },
+        "extra_hosts": {
+          "oneOf": [
+            { "type": "array", "items": { "type": "string" } },
+            { "type": "object", "additionalProperties": { "type": "string" } }
+          ]
+        },
         "logging": { "type": "object" },
         "security_opt": { "type": "array", "items": { "type": "string" } },
         "sysctls": {

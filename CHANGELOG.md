@@ -8,8 +8,9 @@ A pull request that changes an app folder adds its entry here, under the next re
 
 ## catalog-2026.12.13.10
 
-- **Changed:** UniFi OS Server writes its host-gateway entry in the list form the public schema check accepts;
-  it means the same thing, so the app behaves exactly as before.
+- **Changed:** the template schema now accepts what Docker Compose itself allows: top-level `configs`, top-level
+  `x-` extension fields, and `extra_hosts` written as a mapping. UniFi OS Server writes its host-gateway entry in
+  the list form; it means the same thing, so the app behaves exactly as before.
 
 ## catalog-2026.12.13.7
 
