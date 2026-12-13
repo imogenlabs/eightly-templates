@@ -6,6 +6,16 @@ published, and its GitHub release lists every app folder added, changed, hidden 
 
 A pull request that changes an app folder adds its entry here, under the next release's name.
 
+## catalog-2026.12.13.7
+
+Four apps keep what they work on where it belongs: on the storage array, not in the app's own settings folder.
+Each was installed and checked on an Eight.ly test box.
+
+- **Changed:** ClamAV and ClamAV Clamdscan scan the array read-only; AudioDeck reads the array's music folder;
+  Gameyfin keeps its game library in a games folder on the array, created on first install.
+- **Import:** a template whose feed default is a placeholder folder (such as /path/to/scan) can no longer be
+  imported with it; the generator falls back to the app's own folder and the import gate refuses the placeholder.
+
 ## catalog-2026.12.13.6
 
 23 apps added from Community Apps. Each installed and answered through the App Store screens on a test box running
