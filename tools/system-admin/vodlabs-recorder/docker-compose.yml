@@ -1,0 +1,30 @@
+---
+services:
+  vodlabs-recorder:
+    hostname: vodlabs-recorder
+    container_name: vodlabs-recorder
+    image: ghcr.io/vodlabs-io/recorder:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+    ports:
+      - 8080:8080/tcp
+    networks:
+      - proxy
+    volumes:
+      - ${POOL_ROOT:-/mnt}/vods/:/recordings:rw
+      - ${APPFOLDER}/vodlabs-recorder/config/:/config:rw
+      - ${APPFOLDER}/vodlabs-recorder/cache/:/cache:rw
+    user: 99:100
+    read_only: true
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+    stop_grace_period: 120s
+networks:
+  proxy:
+    driver: bridge
+    external: true

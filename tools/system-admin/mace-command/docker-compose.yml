@@ -1,0 +1,22 @@
+---
+services:
+  mace-command:
+    hostname: mace-command
+    container_name: mace-command
+    image: ghcr.io/minuzle/mace-command:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - MACE_PIN=
+    ports:
+      - 3740:3740/tcp
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/mace-command:/data:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

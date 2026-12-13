@@ -1,0 +1,24 @@
+---
+services:
+  paper-folk:
+    hostname: paper-folk
+    container_name: paper-folk
+    image: ghcr.io/welshstew/paper-folk:latest
+    restart: unless-stopped
+    environment:
+      - PGID=100
+      - PUID=99
+      - TZ=Europe/London
+      - IMMICH_URL=
+      - IMMICH_API_KEY=
+    ports:
+      - 8080:8080/tcp
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/paper-folk:/config:rw
+      - ${APPFOLDER}/paper-folk/output:/output:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

@@ -1,0 +1,28 @@
+---
+services:
+  ryansend:
+    hostname: ryansend
+    container_name: ryansend
+    image: ryanlittlefield/ryansend:latest
+    restart: unless-stopped
+    environment:
+      - PGID=100
+      - PUID=99
+      - TZ=UTC
+      - RYANSEND_REMOVE_KOFI=false
+      - RUST_LOG=info
+      - RYANSEND_DEFAULT_ADMIN_PANEL=true
+    ports:
+      - 3000:3000/tcp
+      - 3001:3001/tcp
+      - 3443:3443/tcp
+      - 3444:3444/tcp
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/ryansend/data:/data:rw
+      - ${APPFOLDER}/ryansend/shared:/shared:ro
+networks:
+  proxy:
+    driver: bridge
+    external: true

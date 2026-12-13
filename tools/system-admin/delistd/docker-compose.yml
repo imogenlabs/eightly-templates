@@ -1,0 +1,29 @@
+---
+services:
+  delistd:
+    hostname: delistd
+    container_name: delistd
+    image: ghcr.io/drumandbytes/delistd:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - DELISTD_ALLOWED_HOSTS=lan,local
+      - DELISTD_CHROME_URL=
+    ports:
+      - 8080:8080/tcp
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/delistd:/home/nonroot/.delistd:rw
+    user: 99:100
+    read_only: true
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+networks:
+  proxy:
+    driver: bridge
+    external: true

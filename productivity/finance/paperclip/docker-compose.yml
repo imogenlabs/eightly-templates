@@ -1,0 +1,33 @@
+---
+services:
+  paperclip:
+    hostname: paperclip
+    container_name: paperclip
+    image: ghcr.io/paperclipai/paperclip:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - PAPERCLIP_DEPLOYMENT_EXPOSURE=private
+      - ANTHROPIC_API_KEY=
+      - OPENAI_API_KEY=
+      - PAPERCLIP_ALLOWED_HOSTNAMES=
+      - PAPERCLIP_DEPLOYMENT_MODE=authenticated
+      - PAPERCLIP_TELEMETRY_DISABLED=1
+      - PAPERCLIP_PUBLIC_URL=${PAPERCLIP_PUBLIC_URL}
+      - BETTER_AUTH_SECRET=${BETTER_AUTH_SECRET}
+      - PAPERCLIP_TOOL_ACTION_SIGNING_SECRET=${PAPERCLIP_TOOL_ACTION_SIGNING_SECRET}
+    ports:
+      - 3100:3100/tcp
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/paperclip:/paperclip:rw
+    mem_limit: 4g
+    pids_limit: 2048
+    stop_grace_period: 90s
+networks:
+  proxy:
+    driver: bridge
+    external: true

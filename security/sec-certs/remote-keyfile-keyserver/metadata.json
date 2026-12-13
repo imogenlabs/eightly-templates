@@ -1,0 +1,16 @@
+{
+  "author": "remote-keyfile",
+  "description": "Key server for the Remote Keyfile plugin: holds each server's array passphrase and hands it out at boot over mutual TLS 1.3, so encrypted arrays start without anyone typing it. Run it on a different machine from the Eight.ly servers it unlocks (their arrays, and so their Docker, are still locked at boot). Each passphrase is stored only encrypted to its server's own key: the key server can't read it, and its data alone gives nothing away. Web UI (HTTPS, admin password) to add servers with two one-time pairing codes, approve unlocks and renewals (also from Discord, Slack or Telegram), pause a server, renew certificates and manage the CA; also a command line. Optional key server passphrase, so its data alone opens nothing; optional certificate of your own for the web UI. The first web UI password is printed to the container log until you set your own. Server names is required: the address(es) the Eight.ly servers use to reach this container, for example this machine's IP.",
+  "displayName": "remote-keyfile-keyserver",
+  "iconUrl": "https://raw.githubusercontent.com/maxandcheeses/unraid-remote-keyfile/main/icon.svg",
+  "name": "remote-keyfile-keyserver",
+  "projectUrl": "https://github.com/maxandcheeses/unraid-remote-keyfile/tree/main/keyserver",
+  "publisher": "maxandcheeses",
+  "requiredEnv": [
+    "SERVER_NAMES"
+  ],
+  "source": "unraid-ca",
+  "supportUrl": "https://github.com/maxandcheeses/unraid-remote-keyfile/issues",
+  "iconSource": "https://raw.githubusercontent.com/maxandcheeses/unraid-remote-keyfile/main/icon.svg",
+  "iconSha256": "9887092e941838e32a180afe1da6a6e76bb13a8686b08da6a9fc38e22eaa07e2"
+}

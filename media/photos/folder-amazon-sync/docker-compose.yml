@@ -1,0 +1,24 @@
+---
+services:
+  folder-amazon-sync:
+    hostname: folder-amazon-sync
+    container_name: folder-amazon-sync
+    image: ghcr.io/rcodehub/folder-amazon-sync:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - DASHBOARD_PASSWORD=
+    ports:
+      - 8080:8080/tcp
+    networks:
+      - proxy
+    volumes:
+      - ${POOL_ROOT:-/mnt}/Photos:/photos:rw
+      - ${APPFOLDER}/folder-amazon-sync:/data:rw
+    user: 99:100
+networks:
+  proxy:
+    driver: bridge
+    external: true

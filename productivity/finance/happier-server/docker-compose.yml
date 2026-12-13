@@ -1,0 +1,29 @@
+---
+services:
+  happier-server:
+    hostname: happier-server
+    container_name: happier-server
+    image: happierdev/relay-server:stable
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - HANDY_MASTER_SECRET=
+      - AUTH_ANONYMOUS_SIGNUP_ENABLED=true
+      - HAPPIER_SERVER_TRUST_PROXY=
+      - HAPPIER_INSTANCE_PING=0
+      - HAPPIER_PUBLIC_SERVER_URL=${HAPPIER_PUBLIC_SERVER_URL}
+      - HAPPIER_WEBAPP_URL=${HAPPIER_WEBAPP_URL}
+    ports:
+      - 3005:3005/tcp
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/happier:/data:rw
+    user: 99:100
+    mem_limit: 512m
+networks:
+  proxy:
+    driver: bridge
+    external: true

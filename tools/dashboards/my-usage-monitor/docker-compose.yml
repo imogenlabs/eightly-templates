@@ -1,0 +1,29 @@
+---
+services:
+  my-usage-monitor:
+    hostname: my-usage-monitor
+    container_name: my-usage-monitor
+    image: allornothing/my-usage-monitor:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=America/New_York
+      - UMON_INGEST_KEY_SHA256=
+      - UMON_NTFY_URL=
+      - UMON_PUBLIC_URL=
+      - UMON_SUMMARY_AT=21:00
+      - UMON_WEEKLY_AT=08:00
+      - UMON_BACKUP_AT=03:00
+      - UMON_RUNAWAY_X=10
+      - UMON_BUDGET_ALERT=on
+    ports:
+      - 20150:20150/tcp
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/my-usage-monitor:/data:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

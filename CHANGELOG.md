@@ -6,6 +6,20 @@ published, and its GitHub release lists every app folder added, changed, hidden 
 
 A pull request that changes an app folder adds its entry here, under the next release's name.
 
+## catalog-2026.12.13.2
+
+55 apps added from Community Apps. Each installed and answered through the App Store screens on a test box running
+Eight.ly v3.0.1, on exactly the compose file and settings published here; the store's own copy of the icon was saved
+afterwards. None keeps data in an Unraid folder path or points at an address on its author's network.
+
+- **New:** 2048 pwa, AI Hub, AudioBook Wizarrd, Audiobookshelf Plus, bookkeeper, bookworm arr, Coinio, Cuearr,
+  delistd, Docket, easy reader, FiloQ Spoolman, Folder Amazon Sync, GOG Vault, Happier Server, HitRadar (beta),
+  hushbang, itsweber tools, Leafen, Mace Command, mailguard, Marqius Kern, mularr, muse browser, My Usage Monitor,
+  NaviDock, nexdesign, nginx proxy manager dashboard, NPM, OpenGym, ostracker web, PairBasket, paper folk,
+  Paperclip, Pingwarden, Prism Stage, Rave, remote keyfile keyserver, ryansend, Sable, ScreenTinker, sheafly,
+  sillage, StashVault, Steam Game Idler, stevefax, Subtitle Remover, tautulli, tautulli hardened, tor relay,
+  uchiyomi suwayomi, unifi network hardened, VideoConverterGUI, VodLabs Recorder, Wondarr.
+
 ## catalog-2026.12.13
 
 41 apps added from Community Apps. Each installed and answered through the App Store screens on a test box running

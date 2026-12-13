@@ -1,0 +1,27 @@
+---
+services:
+  bookworm-arr:
+    hostname: bookworm-arr
+    container_name: bookworm-arr
+    image: ghcr.io/mottipython/bookworm-arr:latest
+    restart: unless-stopped
+    environment:
+      - PGID=100
+      - PUID=99
+      - TZ=Etc/UTC
+      - BOOKWORM_SECURE_COOKIES=0
+      - BOOKWORM_BASE_URL=
+      - BOOKWORM_TRUSTED_PROXIES=
+    ports:
+      - 8484:8484/tcp
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/bookworm:/config:rw
+      - ${APPFOLDER}/bookworm-arr/downloads:/downloads:rw
+      - ${APPFOLDER}/bookworm-arr/audiobooks:/audiobooks:rw
+      - ${APPFOLDER}/bookworm-arr/copies:/copies:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

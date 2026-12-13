@@ -1,0 +1,29 @@
+---
+services:
+  npm:
+    hostname: npm
+    container_name: npm
+    image: jc21/nginx-proxy-manager:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - SKIP_CERTBOT_OWNERSHIP=yes
+    ports:
+      - 81:81/tcp
+      - 80:80/tcp
+      - 443:443/tcp
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/npm/data:/data:rw
+      - ${APPFOLDER}/npm/etc/letsencrypt:/etc/letsencrypt:rw
+      - ${APPFOLDER}/npm/var/log:/var/log:rw
+      - ${APPFOLDER}/npm/etc/cont-init.d:/etc/cont-init.d:rw
+    healthcheck:
+      disable: true
+networks:
+  proxy:
+    driver: bridge
+    external: true

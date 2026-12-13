@@ -1,0 +1,29 @@
+---
+services:
+  cuearr:
+    hostname: cuearr
+    container_name: cuearr
+    image: ghcr.io/marcatos/cuearr:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - CUEARR_API_KEY=
+      - CUEARR_WATCH_DIRS=/watch
+      - CUEARR_OUT_DIR=/out
+      - CUEARR_LOG_LEVEL=info
+      - CUEARR_INITIAL_PASSWORD=${CUEARR_INITIAL_PASSWORD}
+    ports:
+      - 8787:8787/tcp
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/cuearr:/data:rw
+      - ${POOL_ROOT:-/mnt}/music/cue-incoming:/watch:rw
+      - ${POOL_ROOT:-/mnt}/music/cue-ready:/out:rw
+    user: 99:100
+networks:
+  proxy:
+    driver: bridge
+    external: true

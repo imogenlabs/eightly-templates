@@ -1,0 +1,25 @@
+---
+services:
+  nginx-proxy-manager-dashboard:
+    hostname: nginx-proxy-manager-dashboard
+    container_name: nginx-proxy-manager-dashboard
+    image: ghcr.io/joshmans/nginx-proxy-manager-dashboard:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - DB_SQLITE_FILE=/data/database.sqlite
+    ports:
+      - 8181:81/tcp
+      - 1880:80/tcp
+      - 18443:443/tcp
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/nginx-proxy-manager-dashboard/data:/data:rw
+      - ${APPFOLDER}/nginx-proxy-manager-dashboard/letsencrypt:/etc/letsencrypt:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

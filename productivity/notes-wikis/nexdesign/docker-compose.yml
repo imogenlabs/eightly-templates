@@ -1,0 +1,26 @@
+---
+services:
+  nexdesign:
+    hostname: nexdesign
+    container_name: nexdesign
+    image: ghcr.io/derkezorm/nexdesign:latest
+    restart: unless-stopped
+    environment:
+      - PGID=100
+      - PUID=99
+      - TZ=
+      - NEXDESIGN_SETUP_TOKEN=
+      - NEXDESIGN_PUBLIC_URL=
+      - NEXDESIGN_TRUSTED_PROXIES=
+      - NEXDESIGN_PORT=
+      - NEXDESIGN_SECRET_KEY=
+    ports:
+      - 8690:8000/tcp
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/nexdesign:/data:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

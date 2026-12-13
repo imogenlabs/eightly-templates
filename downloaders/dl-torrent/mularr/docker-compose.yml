@@ -1,0 +1,39 @@
+---
+services:
+  mularr:
+    hostname: mularr
+    container_name: mularr
+    image: ghcr.io/joecarl/mularr:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - AUTH_USERNAME=
+      - AUTH_PASSWORD=
+      - API_KEY=
+      - JWT_SECRET=
+      - AMULE_INCOMING_DIR=/downloads
+      - AMULE_TEMP_DIR=/downloads/.incomplete
+      - AMULE_SHAREDDIR_RECURSIVE=
+      - AMULE_SHAREDDIR_EXPLICIT=
+      - AMULE_RESTART_INTERVAL_HOURS=12
+      - TELEGRAM_BOT_TOKEN=
+      - TELEGRAM_CHAT_ID=
+      - TELEGRAM_TOPIC_ID=
+      - GLUETUN_ENABLED=false
+      - GLUETUN_API=http://localhost:8000/v1
+      - GLUETUN_PORT_INDEX=
+    ports:
+      - 8940:8940/tcp
+      - 4662:4662/tcp
+      - 4672:4672/udp
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/mularr:/app/data:rw
+      - ${POOL_ROOT:-/mnt}/downloads/mularr:/downloads:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

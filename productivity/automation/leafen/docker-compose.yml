@@ -1,0 +1,24 @@
+---
+services:
+  leafen:
+    hostname: leafen
+    container_name: leafen
+    image: leafenorg/leafen:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - LEAFEN_PUBLIC_URL=
+    ports:
+      - 8090:8090/tcp
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/leafen:/data:rw
+      - ${APPFOLDER}/leafen-backups:/backups:rw
+    user: 99:100
+networks:
+  proxy:
+    driver: bridge
+    external: true

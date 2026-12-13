@@ -1,0 +1,27 @@
+---
+services:
+  audiobookshelf-plus:
+    hostname: audiobookshelf-plus
+    container_name: audiobookshelf-plus
+    image: ghcr.io/donkevlar/audiobookshelf-plus:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=America/New_York
+      - AUDIOBOOKSHELF_UID=99
+      - AUDIOBOOKSHELF_GID=100
+    ports:
+      - 13378:80/tcp
+    networks:
+      - proxy
+    volumes:
+      - ${POOL_ROOT:-/mnt}/data/media/audiobooks:/audiobooks:rw
+      - ${POOL_ROOT:-/mnt}/data/media/epub3:/epub3:rw
+      - ${POOL_ROOT:-/mnt}/data/media/podcasts:/podcasts:rw
+      - ${APPFOLDER}/audiobookshelf-plus/config:/config:rw
+      - ${APPFOLDER}/audiobookshelf-plus/metadata:/metadata:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

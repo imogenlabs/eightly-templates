@@ -1,0 +1,26 @@
+---
+services:
+  filoq-spoolman:
+    hostname: filoq-spoolman
+    container_name: filoq-spoolman
+    image: ghcr.io/tobiasleuschner/filoq-spoolman:latest
+    restart: unless-stopped
+    environment:
+      - PGID=100
+      - PUID=99
+      - TZ=Europe/Berlin
+      - SPOOLMAN_AUTH_ENABLED=TRUE
+      - SPOOLMAN_AUTOMATIC_BACKUP=TRUE
+      - SPOOLMAN_TRUSTED_PROXIES=
+      - SPOOLMAN_BASE_PATH=
+      - SPOOLMAN_LOGGING_LEVEL=INFO
+    ports:
+      - 7912:8000/tcp
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/filoq-spoolman:/home/app/.local/share/spoolman:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

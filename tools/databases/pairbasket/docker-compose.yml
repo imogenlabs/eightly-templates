@@ -1,0 +1,36 @@
+---
+services:
+  pairbasket:
+    hostname: pairbasket
+    container_name: pairbasket
+    image: ghcr.io/minhaferzz/pairbasket:latest
+    restart: unless-stopped
+    environment:
+      - PGID=100
+      - PUID=99
+      - TZ=America/Chicago
+      - AUTO_TLS=true
+      - PUBLIC_HTTPS_PORT=8443
+      - TLS_SANS=
+      - AUTH_MODE=none
+      - TRUSTED_PROXY_IPS=
+      - API_KEY=
+      - AUTO_JSON_MIRROR=true
+      - DCL_LOOKUP_ENABLED=true
+      - AUTO_BACKUP_CRON=0 3 * * *
+      - AUTO_BACKUP_RETENTION=14
+      - TRASH_RETENTION_DAYS=30
+      - ALLOWED_HOSTS=
+      - FRAME_ANCESTORS=
+      - DEBUG_ERRORS=false
+    ports:
+      - 8484:3000/tcp
+      - 8443:3443/tcp
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/pairbasket:/data:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

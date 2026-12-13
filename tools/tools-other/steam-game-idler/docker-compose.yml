@@ -1,0 +1,27 @@
+---
+services:
+  steam-game-idler:
+    hostname: steam-game-idler
+    container_name: steam-game-idler
+    image: wielorzeczownik/steam-game-idler:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=Etc/UTC
+      - WEB_AUTHENTICATION=0
+      - WEB_AUTHENTICATION_USERNAME=
+      - WEB_AUTHENTICATION_PASSWORD=
+      - DARK_MODE=0
+      - USER_ID=99
+      - GROUP_ID=100
+    ports:
+      - 5800:5800/tcp
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/steam-game-idler:/config:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

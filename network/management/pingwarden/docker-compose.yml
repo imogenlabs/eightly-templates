@@ -1,0 +1,30 @@
+---
+services:
+  pingwarden:
+    hostname: pingwarden
+    container_name: pingwarden
+    image: ghcr.io/alexipeck/pingwarden:latest
+    restart: unless-stopped
+    environment:
+      - PGID=100
+      - PUID=99
+      - TZ=UTC
+      - CHECK_INTERVAL=5
+      - TARGETS_IPV4=1.1.1.1,8.8.8.8,9.9.9.9
+      - TARGETS_IPV6=2606:4700:4700::1111,2001:4860:4860::8888,2620:fe::fe
+      - CHECK_METHOD=icmp
+      - CHECK_TIMEOUT=2
+      - UP_THRESHOLD=1
+      - RAW_RETENTION_DAYS=7
+      - HISTORY_RETENTION_DAYS=0
+      - LOG_LEVEL=info
+    ports:
+      - 7717:7717/tcp
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/pingwarden:/data:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

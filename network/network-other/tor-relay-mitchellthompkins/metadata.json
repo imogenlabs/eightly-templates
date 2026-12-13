@@ -1,0 +1,12 @@
+{
+  "author": "not-a-real-human",
+  "description": "This allows a tor to act as a relay on your Eight.ly system. It does NOT allow it to act as an exit node. It automatically enables account bandwidth tracking to prevent from using too much network bandwidth.\n\nThese are the container variables which can be modified:\n\nIPV4_ONLY\nOR_PORT\nDIR_PORT\nRELAY_BANDWIDTH_RATE\nRELAY_BANDWIDTH_BURST\nACCOUNTING_MAX\nACCOUNTING_START\nNICKNAME\nCONTACT_INFO\nENABLE_METRICS\nMETRICS_PORT\nMETRICS_PORT_POLICY\n\nA few defaults are pre-set, otherwise they are set by the container itself. Metrics are disabled unless ENABLE_METRICS is set to 1.\n\nTwo manual steps are required, in addition to one highly recommended configuration:\n\n1. (Step1) Users must create a data/ folder somewhere on their Eight.ly system, by default it is expected that this is at ${APPFOLDER}/tor-relay/data/\n2. (Step2) The root user must change the folder permissions to that of the unprivileged tor user. This is required for tor container to create a .tor folder to track bandwidth stats between reboots.\n3. (Configuration) Assign this container a static ip on the network, and forward the ports for OR_PORT and DIR_PORT to that static ip.\n\nThese two manual steps from above are:\n\nmkdir -p ${APPFOLDER}/tor-relay/data/\nsudo chown 100:100 ${APPFOLDER}/tor-relay/data/\n\nThe port forwarding configuration must be configured at the router.",
+  "displayName": "tor-relay",
+  "iconUrl": "https://github.com/MitchellThompkins/unraid-templates/blob/main/assets/tor_icon.png?raw=true",
+  "name": "tor-relay-mitchellthompkins",
+  "projectUrl": "https://github.com/MitchellThompkins/tor-relay/tree/master",
+  "publisher": "mitchellthompkins",
+  "source": "unraid-ca",
+  "iconSource": "https://github.com/MitchellThompkins/unraid-templates/blob/main/assets/tor_icon.png?raw=true",
+  "iconSha256": "a99e6665479e60b2244ee3490d8a270dc97132382f52d1ee908e04b97b07e2c1"
+}

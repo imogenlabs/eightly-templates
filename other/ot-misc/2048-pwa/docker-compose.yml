@@ -1,0 +1,19 @@
+---
+services:
+  2048-pwa:
+    hostname: 2048-pwa
+    container_name: 2048-pwa
+    image: ghcr.io/catduckgnaf/2048-pwa:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+    ports:
+      - 8080:80/tcp
+    networks:
+      - proxy
+networks:
+  proxy:
+    driver: bridge
+    external: true

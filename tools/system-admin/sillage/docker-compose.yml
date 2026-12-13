@@ -1,0 +1,27 @@
+---
+services:
+  sillage:
+    hostname: sillage
+    container_name: sillage
+    image: ghcr.io/marlburrow/sillage:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+    ports:
+      - 7317:7317/tcp
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/sillage/data:/home/node/.local/share/sillage:rw
+      - ${APPFOLDER}/sillage/config:/home/node/.config/sillage:rw
+      - ${APPFOLDER}/sillage/projects:/home/node/workspace:rw
+      - ${APPFOLDER}/sillage/claude:/home/node/.claude:rw
+      - ${APPFOLDER}/sillage/codex:/home/node/.codex:rw
+      - ${APPFOLDER}/sillage/opencode:/home/node/.local/share/opencode:rw
+      - ${APPFOLDER}/sillage/grok:/home/node/.grok:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true
