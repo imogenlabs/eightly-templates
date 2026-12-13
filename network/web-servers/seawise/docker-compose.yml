@@ -1,0 +1,29 @@
+---
+services:
+  seawise:
+    hostname: seawise
+    container_name: seawise
+    image: ghcr.io/seawise-io/seawise-client:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+    ports:
+      - 8082:8082/tcp
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/seawise:/config:rw
+    cap_drop:
+      - ALL
+    cap_add:
+      - CHOWN
+      - SETUID
+      - SETGID
+    security_opt:
+      - no-new-privileges:true
+networks:
+  proxy:
+    driver: bridge
+    external: true

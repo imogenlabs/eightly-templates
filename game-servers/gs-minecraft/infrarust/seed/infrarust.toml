@@ -1,0 +1,20 @@
+# Infrarust proxy configuration (v2). Routing is driven by Docker labels:
+# a server container sets `infrarust.enable`, `infrarust.domains` and `infrarust.port`
+# and the [docker] provider below discovers it. Nothing needs to be edited per server.
+
+bind = "0.0.0.0:25565"
+
+# Infrarust refuses to start unless this directory exists, even though routing is
+# label-driven. It is mapped from the app folder, so it is always there.
+servers_dir = "/app/config/servers"
+
+[docker]
+# A unix:// endpoint makes Infrarust use the mounted socket at /var/run/docker.sock.
+endpoint = "unix:///var/run/docker.sock"
+# The shared network Minecraft server containers are attached to.
+network = "infrarust"
+# Fallback polling interval; real-time updates come from the event stream.
+poll_interval = "10s"
+# Domains a server container may claim with its infrarust.domains label.
+# An empty list refuses every label domain, so allow any name here.
+allowed_domains = ["*"]

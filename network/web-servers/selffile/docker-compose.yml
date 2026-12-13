@@ -1,0 +1,43 @@
+---
+services:
+  selffile:
+    hostname: selffile
+    container_name: selffile
+    image: ghcr.io/s3lfcod3r/selffile:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - PUBLIC_URL=${PUBLIC_URL:-}
+      - TRUSTED_PROXIES=${TRUSTED_PROXIES:-}
+      - MAX_UPLOAD_MB=2048
+      - TZ_NAME=Europe/Berlin
+    ports:
+      - 8094:8094/tcp
+      - 8095:8095/tcp
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/selffile:/data:rw
+    mem_limit: 256m
+    pids_limit: 128
+    read_only: true
+    tmpfs:
+      - /tmp:rw,noexec,nosuid,size=16m
+    cap_drop:
+      - ALL
+    cap_add:
+      - CHOWN
+      - SETUID
+      - SETGID
+      - FOWNER
+      # DAC_OVERRIDE: the entrypoint starts as root and makes /data/tmp in the app folder, which the
+      # host may own by another user; without it that mkdir is refused (Permission denied: '/data/tmp').
+      - DAC_OVERRIDE
+    security_opt:
+      - no-new-privileges:true
+networks:
+  proxy:
+    driver: bridge
+    external: true

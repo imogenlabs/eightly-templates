@@ -1,0 +1,27 @@
+---
+services:
+  figcraft-web:
+    hostname: figcraft-web
+    container_name: figcraft-web
+    image: ghcr.io/mikapst/figcraft-web:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+    ports:
+      - 8086:8080/tcp
+    networks:
+      - proxy
+    volumes:
+      # The image's own nginx.conf has an unquoted {8,} that nginx rejects; this copy quotes it.
+      - ${APPFOLDER}/figcraft-web/nginx.conf:/etc/nginx/conf.d/default.conf:ro
+    # The image runs nginx as the non-root user nginx (uid 101), but the base nginx.conf writes its pid file to
+    # /run, which that user cannot write ("open() /run/nginx.pid failed (13: Permission denied)"). A private
+    # /run owned by nginx fixes it.
+    tmpfs:
+      - /run:rw,uid=101,gid=101,mode=755
+networks:
+  proxy:
+    driver: bridge
+    external: true

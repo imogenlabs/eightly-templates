@@ -1,0 +1,32 @@
+---
+services:
+  owncast-ich777:
+    hostname: owncast-ich777
+    container_name: owncast-ich777
+    image: ghcr.io/ich777/owncast:latest
+    restart: unless-stopped
+    # Current Owncast releases ship no data folder, and the image's start script only copies one when
+    # /owncast/data is missing, so Owncast then cannot create its database file. Make the folder first.
+    entrypoint: ["/bin/bash", "-c", "mkdir -p /owncast/data && exec /opt/scripts/start.sh"]
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - START_PARAMS=
+      - NVIDIA_VISIBLE_DEVICES=
+      - NVIDIA_DRIVER_CAPABILITIES=
+      - OWNCAST_V=latest
+      - UID=99
+      - GID=100
+      - UMASK=000
+    ports:
+      - 8080:8080/tcp
+      - 1935:1935/tcp
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/owncast-ich777/owncast:/owncast:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

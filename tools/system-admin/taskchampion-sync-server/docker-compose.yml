@@ -1,0 +1,25 @@
+---
+services:
+  taskchampion-sync-server:
+    hostname: taskchampion-sync-server
+    container_name: taskchampion-sync-server
+    # The project's own image (the earlier repackaged one refused to start without a client id).
+    image: ghcr.io/gothenburgbitfactory/taskchampion-sync-server:latest
+    restart: unless-stopped
+    environment:
+      - PGID=100
+      - PUID=99
+      - TZ=UTC
+      - NO_CREATE_CLIENTS=false
+      - LISTEN=0.0.0.0:8080
+      # CLIENT_ID (a client UUID from Taskwarrior) is optional upstream and left unset here, so any client may sync; set it only to limit syncing to one client.
+    ports:
+      - 8007:8080/tcp
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/taskchampion-sync-server:/var/lib/taskchampion-sync-server:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

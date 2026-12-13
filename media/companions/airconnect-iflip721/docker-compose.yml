@@ -1,0 +1,27 @@
+---
+services:
+  airconnect-iflip721:
+    hostname: airconnect-iflip721
+    container_name: airconnect-iflip721
+    image: iflip721/airconnect:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - AIRCONNECT_MODE=both
+      # Host networking: the web port is taken on the host itself, and 8080 belongs to the box,
+      # so the UI is on 8282 (as in upstream's own compose file).
+      - AIRCONNECT_WEB_PORT=8282
+      # Tuning from upstream's compose file (measured to work on Sonos S2). Every other
+      # AIRCONNECT_* setting is optional and must not be set to an empty value.
+      - AIRCONNECT_PRESET=sonos-fast
+      - AIRCONNECT_CODEC=mp3:320
+      - AIRCONNECT_HTTP_LENGTH=-1
+      - AIRCONNECT_STREAM_TYPE=radio
+      - AIRCONNECT_UPDATE_CHECK=true
+    # AirPlay (mDNS 5353/udp) and UPnP (SSDP 1900/udp) discovery are multicast and do not work on a bridge network.
+    network_mode: host
+    volumes:
+      - ${APPFOLDER}/airconnect-iflip721/config:/config:rw
+    stop_grace_period: 15s

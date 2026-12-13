@@ -1,0 +1,30 @@
+---
+services:
+  infrarust:
+    hostname: infrarust
+    container_name: infrarust
+    image: ghcr.io/shadowner/infrarust:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+    ports:
+      - 25565:25565/tcp
+    networks:
+      - proxy
+      - infrarust
+    volumes:
+      - ${APPFOLDER}/infrarust:/app/config:rw
+      - ${APPFOLDER}/infrarust/servers:/app/config/servers:rw
+      # Infrarust watches container events on the Docker socket to find Minecraft servers by their labels (read-only).
+      - /var/run/docker.sock:/var/run/docker.sock:ro
+    user: "0"
+networks:
+  proxy:
+    driver: bridge
+    external: true
+  # Shared with the server containers Infrarust routes to (the mcsm template joins this network).
+  infrarust:
+    name: infrarust
+    driver: bridge

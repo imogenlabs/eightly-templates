@@ -1,0 +1,29 @@
+---
+services:
+  groly:
+    hostname: groly
+    container_name: groly
+    image: ghcr.io/peterthepeter/groly:latest
+    restart: unless-stopped
+    environment:
+      - TZ=UTC
+      - ADMIN_USERNAME=admin
+      - KEEP_CHECKED_ITEMS=false
+      - VAPID_PUBLIC_KEY=
+      - VAPID_PRIVATE_KEY=
+      - PUBLIC_VAPID_PUBLIC_KEY=
+      - VAPID_SUBJECT=mailto:admin@groly.local
+      - OFF_COUNTRY=
+      # ORIGIN is left out on purpose: the app crashes on an empty ORIGIN but works over plain HTTP when it is unset.
+      # Add ORIGIN=https://your.address only behind a reverse proxy.
+      - ADMIN_PASSWORD=${ADMIN_PASSWORD}
+    ports:
+      - 3000:3000/tcp
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/groly:/app/data:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

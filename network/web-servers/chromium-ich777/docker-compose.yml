@@ -1,0 +1,28 @@
+---
+services:
+  chromium-ich777:
+    hostname: chromium-ich777
+    container_name: chromium-ich777
+    image: ghcr.io/ich777/chrome:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - EXTRA_PARAMETERS=
+      - UID=99
+      - GID=100
+      - CUSTOM_RES_W=1024
+      - CUSTOM_RES_H=768
+      - UMASK=000
+    ports:
+      - 8080:8080/tcp
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/chromium-ich777/chrome:/chrome:rw
+    shm_size: 2G
+networks:
+  proxy:
+    driver: bridge
+    external: true

@@ -1,0 +1,44 @@
+---
+services:
+  actual-sync:
+    hostname: actual-sync
+    container_name: actual-sync
+    image: ghcr.io/agigante80/actual-sync:latest
+    restart: unless-stopped
+    environment:
+      - PGID=100
+      - PUID=99
+      - TZ=Europe/Madrid
+      - NODE_ENV=production
+      - CONFIG_STRICT=
+      - ACTUAL_SYNC_SERVER_URL=${ACTUAL_SYNC_SERVER_URL}
+      - ACTUAL_SYNC_SERVER_PASSWORD=${ACTUAL_SYNC_SERVER_PASSWORD}
+      - ACTUAL_SYNC_SERVER_SYNC_ID=${ACTUAL_SYNC_SERVER_SYNC_ID}
+      - ACTUAL_SYNC_SERVER_NAME=Default
+      - ACTUAL_SYNC_SERVER_ENCRYPTION_PASSWORD=
+      - ACTUAL_SYNC_SERVER_SCHEDULE=
+      - ACTUAL_SYNC_SERVER_DATA_DIR=
+    ports:
+      - 3000:3000/tcp
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/actual-sync/config:/app/config:rw
+      - ${APPFOLDER}/actual-sync/data:/app/data:rw
+      - ${APPFOLDER}/actual-sync/logs:/app/logs:rw
+    cap_drop:
+      - ALL
+    cap_add:
+      - CHOWN
+      - SETUID
+      - SETGID
+    security_opt:
+      - no-new-privileges:true
+    logging:
+      options:
+        max-size: 10m
+        max-file: "5"
+networks:
+  proxy:
+    driver: bridge
+    external: true

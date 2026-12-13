@@ -1,0 +1,24 @@
+{
+  "author": "pires",
+  "description": "Kodus (3 of 7): RabbitMQ broker for Kodus (provisions the kodus-ai and kodus-ast virtual hosts). Required: the api, worker and webhooks services fail without it.\n\nIts configuration file is provided for you, with upstream's settings and a fixed free-disk floor of 2 GB in place of upstream's relative setting (which a high-RAM host can never satisfy).\n\nInstall order for the Kodus stack: kodus-postgres, kodus-mongodb, kodus-rabbitmq, kodus-api, kodus-worker, kodus-webhooks, kodus-web.",
+  "displayName": "kodus-rabbitmq",
+  "iconUrl": "https://raw.githubusercontent.com/repires/unraid-templates/main/icons/kodus.png",
+  "name": "kodus-rabbitmq",
+  "projectUrl": "https://github.com/kodustech/kodus-ai",
+  "publisher": "kodustech",
+  "requiredEnv": [
+    "RABBITMQ_DEFAULT_PASS"
+  ],
+  "source": "unraid-ca",
+  "supportUrl": "https://github.com/repires/unraid-templates/issues",
+  "iconSource": "https://raw.githubusercontent.com/repires/unraid-templates/main/icons/kodus.png",
+  "iconSha256": "5329ca3acb6100a0c9cf3f849a1649fd7f596905068207cf917b7e886c70ebb1",
+  "configFiles": [
+    {
+      "path": "/etc/rabbitmq/rabbitmq.conf",
+      "seed": "seed/rabbitmq.conf",
+      "reason": "The broker needs consumer_timeout = 7200000 (Kodus code reviews run longer than RabbitMQ's 30 minute default) and a disk floor a high-RAM host can meet.",
+      "docs": "https://www.rabbitmq.com/docs/configure"
+    }
+  ]
+}
