@@ -1,0 +1,33 @@
+---
+services:
+  kodus-rabbitmq:
+    hostname: kodus-rabbitmq
+    container_name: kodus-rabbitmq
+    image: ghcr.io/kodustech/kodus-rabbitmq:4.2.2-kodus.1
+    restart: unless-stopped
+    # Upstream's own compose starts the broker through this script, which also creates the kodus-ai and
+    # kodus-ast virtual hosts the other Kodus services need.
+    command: ["/usr/local/bin/init-definitions.sh"]
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - RABBITMQ_DEFAULT_USER=kodus
+      - RABBITMQ_DEFAULT_PASS=${RABBITMQ_DEFAULT_PASS}
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/kodus/rabbitmq:/var/lib/rabbitmq:rw
+      - ${APPFOLDER}/kodus/rabbitmq.conf:/etc/rabbitmq/rabbitmq.conf:ro
+    security_opt:
+      - no-new-privileges:true
+    pids_limit: 512
+    mem_limit: 1g
+    ulimits:
+      nofile:
+        soft: 65536
+        hard: 65536
+networks:
+  proxy:
+    driver: bridge
+    external: true

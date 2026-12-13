@@ -1,0 +1,14 @@
+{
+  "author": "ich777",
+  "description": "Owncast is a self-hosted live video and web chat server for use with existing popular broadcasting software.\n\nAdmin login: The credentials for the admin site: 'http://SERVERIP:PORT/admin' are Username: 'admin' and Password: 'abc123' (please note that the password is also your streaming key and should be changed to something very strong).\n\nUpdate Notice: Simply restart the container if a newer version from Owncast is available.\n\nAMD Hardware transcoding (Please note that you have to be on your server 6.9.0beta35 to enable the moduel for AMD):\n- Open up a Terminal from Eight.ly and type in: 'modprobe amdgpu' (without quotes or you edit your 'go' file to load it on every restart of Eight.ly - refer to the support thread)\n- At 'Device' at the bottom here in the template add '/dev/dri'\n- In Owncast open the admin page and go to 'Configuration' -> 'Video Configuration' -> 'Advanced Settins', select 'VA-API hardware encoding' from the dropdown and click 'Yes'\n\nIntel Hardware transcoding:\n- Download and install the Intel-GPU-TOP Plugin from the CA App\n- At 'Device' at the bottom here in the template add '/dev/dri'\n- In Owncast open the admin page and go to 'Configuration' -> 'Video Configuration' -> 'Advanced Settins', select 'VA-API hardware encoding' from the dropdown and click 'Yes'\n\nNvidia Hardware transcoding:\n- Download and install the Nvidia-Driver Plugin from the CA App\n- Turn on the 'Advanced View' here in the template and at 'Extra Parameters' add: '--runtime=nvidia'.\n- At 'Nvidia Visible Devices' at the bottom here in the template add your GPU UUID.\n- In Owncast open the admin page and go to 'Configuration' -> 'Video Configuration' -> 'Advanced Settins', select 'NVIDIA GPU acceleration' from the dropdown and click 'Yes'\n\nAlso visit the Homepage of the creator and consider Donating: https://owncast.online/",
+  "displayName": "Owncast",
+  "iconUrl": "https://raw.githubusercontent.com/ich777/docker-templates/master/ich777/images/owncast.png",
+  "name": "owncast-ich777",
+  "projectUrl": "https://owncast.online/",
+  "publisher": "ich777",
+  "source": "unraid-ca",
+  "iconSource": "https://raw.githubusercontent.com/ich777/docker-templates/master/ich777/images/owncast.png",
+  "iconSha256": "da9eb074bcee70808898329da8b772530bdd9593e24ee56872bd0d6d45fa36de",
+  "upstream": "keep",
+  "upstreamReason": "updates its app at start"
+}

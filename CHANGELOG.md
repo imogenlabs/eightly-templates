@@ -6,6 +6,20 @@ published, and its GitHub release lists every app folder added, changed, hidden 
 
 A pull request that changes an app folder adds its entry here, under the next release's name.
 
+## catalog-2026.12.13.6
+
+23 apps added from Community Apps. Each installed and answered through the App Store screens on a test box running
+Eight.ly v3.0.1, on exactly the compose file and settings published here; the store's own copy of the icon was saved
+afterwards. All had failed an earlier test and were rewritten to what their image needs today (a missing setting,
+folder owner, start command, secret length or free port), then tested again. None keeps data in an Unraid folder path
+or points at an address on its author's network. Apps that ask for extra access (the Docker socket, the host network,
+a capability, or privileged mode) show that request at install.
+
+- **New:** actual sync, AirConnect, Chaptarr, Chromium (ich777), Epub Voice Reader, figcraft web, GoatCounter,
+  gridcraft web, Groly, infrarust, kodus rabbitmq, LanGuard, MailFlow backend, Owncast (ich777), Riparr, Seawise,
+  SelfFile, Serena MCP, Speedtest Tracker (henrywhitaker3), taskchampion sync server, weblinked, wol relay container,
+  XDCC Grabscher.
+
 ## catalog-2026.12.13.5
 
 58 apps added from Community Apps. Each installed and answered through the App Store screens on a test box running

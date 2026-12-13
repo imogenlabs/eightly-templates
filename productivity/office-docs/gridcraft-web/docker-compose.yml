@@ -1,0 +1,22 @@
+---
+services:
+  gridcraft-web:
+    hostname: gridcraft-web
+    container_name: gridcraft-web
+    image: ghcr.io/mikapst/gridcraft-web:latest
+    restart: unless-stopped
+    # The image's own start command passes "pid /tmp/nginx.pid" but the base nginx.conf already sets a pid file, so
+    # nginx stops with "pid directive is duplicate". Start nginx without the extra pid directive; the base file's
+    # /run/nginx.pid needs root to write (the workers still drop to the nginx user, as its conf says).
+    user: "0:0"
+    command: ["nginx", "-g", "daemon off;"]
+    environment:
+      - TZ=UTC
+    ports:
+      - 8092:8080/tcp
+    networks:
+      - proxy
+networks:
+  proxy:
+    driver: bridge
+    external: true

@@ -1,0 +1,36 @@
+---
+services:
+  riparr:
+    hostname: riparr
+    container_name: riparr
+    image: ghcr.io/rukas/riparr:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      # The owner accepts the MakeMKV licence (https://www.makemkv.com/eula/) on the install form. The
+      # container downloads and builds MakeMKV on first start and will not start without this.
+      - MAKEMKV_ACCEPT_EULA=${EULA}
+      # The image's own MakeMKV 2.0.0 can no longer be installed: makemkv.com now serves 2.1.0 under the 2.0.0
+      # file name, so its checksum fails. 2.1.0 is the current release and is checked against makemkv.com's own
+      # published checksum. Remove this line once the image's built-in version moves past 2.0.0.
+      - MAKEMKV_VERSION=2.1.0
+      - UMASK=022
+      - AGENTS_ENABLED=false
+      - USE_LOCAL_DRIVES=true
+    # To rip from a disc drive on this server, add it under devices (upstream docs: "Install with Docker"),
+    # for example "- /dev/sr0:/dev/sr0". Without a drive here, use Riparr Agents on another PC.
+    ports:
+      - 5193:5193/tcp
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/riparr:/config:rw
+      - ${POOL_ROOT:-/mnt}/Media/Movies:/movies:rw
+      - ${POOL_ROOT:-/mnt}/Media/TV:/tv:rw
+      - ${APPFOLDER}/riparr/identify:/identify:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

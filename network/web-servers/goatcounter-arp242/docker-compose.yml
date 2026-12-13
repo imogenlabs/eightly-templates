@@ -1,0 +1,24 @@
+---
+services:
+  goatcounter-arp242:
+    hostname: goatcounter-arp242
+    container_name: goatcounter-arp242
+    image: arp242/goatcounter:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+    ports:
+      - 8080:8080/tcp
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/goatcounter:/home/goatcounter/goatcounter-data:rw
+    # Running as uid 99 has no passwd entry, so goatcounter panics ("cannot get user for -email-from"), and the
+    # new appdata folder is owned by root; root has both.
+    user: "0:0"
+networks:
+  proxy:
+    driver: bridge
+    external: true

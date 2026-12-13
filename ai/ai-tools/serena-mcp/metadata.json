@@ -1,0 +1,21 @@
+{
+  "author": "pikkonmg",
+  "description": "Serena is a powerful MCP (Model Context Protocol) toolkit for coding agents.\nIt provides semantic code retrieval and editing capabilities powered by language servers (LSP), giving your AI agent IDE-level code intelligence.\n\nFeatures:\nSemantic code navigation -find definitions, references, and symbols across your codebase\nLanguage server integration -supports Python, TypeScript, Go, Java, C/C++, PHP, and more\nMCP-compatible -works with Claude, Claude Code, and any MCP-enabled client\nWeb dashboard -monitor and manage Serena via browser\n\nFIRST START SETUP (required for dashboard access):\nAfter the first start, edit ${APPFOLDER}/serena-mcp/config/serena_config.yml and change:\nweb_dashboard_listen_address: 127.0.0.1 -> web_dashboard_listen_address: 0.0.0.0\nAlso set:\ngui_log_window: False\nweb_dashboard_open_on_launch: False\nThen restart the container. This only needs to be done once.\n\nPROJECT MOUNTING:\nEach project must be mounted as its own volume. In the Eight.ly template UI, click \"Add another Path\" for each project:\nHost path: ${POOL_ROOT:-/mnt}/your-project-folder\nContainer path: /workspace/your-project-folder\nRepeat for each project you want Serena to access.\n\nConnect your MCP client to http://:9121/mcp (streamable-http transport).\nSee DOCKER.md for full setup instructions: https://github.com/oraios/serena/blob/main/DOCKER.md",
+  "displayName": "Serena-MCP",
+  "iconUrl": "https://raw.githubusercontent.com/PikkonMG/unraid-docker-templates/refs/heads/main/templates/img/serena.png",
+  "name": "serena-mcp",
+  "projectUrl": "https://github.com/oraios/serena",
+  "publisher": "oraios",
+  "source": "unraid-ca",
+  "supportUrl": "https://github.com/oraios/serena/issues",
+  "configFiles": [
+    {
+      "path": "/workspaces/serena/config/serena_config.yml",
+      "seed": "seed/serena_config.yml",
+      "reason": "Serena's own config listens for the dashboard on 127.0.0.1 only; this makes the dashboard reachable and turns off the GUI log window.",
+      "docs": "https://github.com/oraios/serena/blob/main/DOCKER.md"
+    }
+  ],
+  "iconSource": "https://raw.githubusercontent.com/PikkonMG/unraid-docker-templates/refs/heads/main/templates/img/serena.png",
+  "iconSha256": "594315c70b677faefbb99c4b784d13a458a8058d7d40efc6045f43fed93d6ac4"
+}

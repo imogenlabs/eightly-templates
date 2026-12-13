@@ -1,0 +1,28 @@
+---
+services:
+  speedtest-tracker-henrywhitaker3:
+    hostname: speedtest-tracker-henrywhitaker3
+    container_name: speedtest-tracker-henrywhitaker3
+    image: henrywhitaker3/speedtest-tracker:latest
+    restart: unless-stopped
+    # The image accepts only the lower-case word "true" in OOKLA_EULA_GDPR, so the owner's answer
+    # (TRUE, True, true) is lower-cased into it before the image's own start (/init) runs.
+    entrypoint: ["/bin/sh", "-c", "OOKLA_EULA_GDPR=$$(printf %s \"$$EULA\" | tr A-Z a-z); export OOKLA_EULA_GDPR; exec /init"]
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - SLACK_WEBHOOK=
+      # Ookla's EULA and privacy agreement: the owner accepts it on the install form; the container will not start otherwise.
+      - EULA=${EULA}
+    ports:
+      # Host port 80 belongs to the box; upstream's own example uses 8765:80, moved to 8768 to avoid other tools apps.
+      - 8768:80/tcp
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/speedtest-tracker-henrywhitaker3/config:/config:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

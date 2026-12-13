@@ -1,0 +1,27 @@
+---
+services:
+  serena-mcp:
+    hostname: serena-mcp
+    container_name: serena-mcp
+    image: ghcr.io/oraios/serena:latest
+    restart: unless-stopped
+    # The image has no default command (its entrypoint only runs what it is given); start the MCP server.
+    command: ["serena", "start-mcp-server", "--transport", "streamable-http", "--host", "0.0.0.0", "--port", "9121"]
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - SERENA_DOCKER=1
+      - INTELEPHENSE_LICENSE_KEY=
+    ports:
+      - 9121:9121/tcp
+      - 24282:24282/tcp
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/serena-mcp/config/:/workspaces/serena/config/:rw
+      - ${APPFOLDER}/serena-mcp/workspace/project/:/workspace/project/:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

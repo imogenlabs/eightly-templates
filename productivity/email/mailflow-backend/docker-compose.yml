@@ -1,0 +1,63 @@
+services:
+  mailflow-backend:
+    hostname: mailflow-backend
+    container_name: mailflow-backend
+    image: ghcr.io/maathimself/mailflow-backend:latest
+    restart: unless-stopped
+    depends_on:
+      mailflow-backend-db:
+        condition: service_healthy
+    environment:
+      - TZ=UTC
+      - NODE_ENV=production
+      - PORT=3000
+      - DB_HOST=mailflow-backend-db
+      - DB_PORT=5432
+      - DB_NAME=mailflow
+      - DB_USER=mailflow
+      - DB_PASSWORD=${MAILFLOW_BACKEND_DB_PASSWORD}
+      - SESSION_SECRET=${MAILFLOW_BACKEND_SESSION_SECRET}
+      # The backend refuses to start unless this is exactly 64 hex characters.
+      - ENCRYPTION_KEY=${MAILFLOW_BACKEND_ENCRYPTION_KEY}
+      - APP_URL=${APP_URL:-http://127.0.0.1:3220}
+      - FRONTEND_URL=${APP_URL:-http://127.0.0.1:3220}
+      - GOOGLE_CLIENT_ID=
+      - GOOGLE_CLIENT_SECRET=
+      - GOOGLE_REDIRECT_URI=
+      - VAPID_PUBLIC_KEY=
+      - VAPID_PRIVATE_KEY=
+      - VAPID_SUBJECT=
+      - TRUST_PROXY_HOPS=
+    ports:
+      - 3220:3000/tcp
+    networks:
+      - proxy
+    healthcheck:
+      test: ["CMD-SHELL", "wget -qO- http://127.0.0.1:3000/api/health || exit 1"]
+      interval: 15s
+      timeout: 5s
+      retries: 3
+      start_period: 30s
+  mailflow-backend-db:
+    hostname: mailflow-backend-db
+    container_name: mailflow-backend-db
+    image: postgres:16-alpine
+    restart: unless-stopped
+    environment:
+      - POSTGRES_DB=mailflow
+      - POSTGRES_USER=mailflow
+      - POSTGRES_PASSWORD=${MAILFLOW_BACKEND_DB_PASSWORD}
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/mailflow-backend/db:/var/lib/postgresql/data:rw
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U mailflow -d mailflow"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 20s
+networks:
+  proxy:
+    driver: bridge
+    external: true

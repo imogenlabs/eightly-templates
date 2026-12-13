@@ -1,0 +1,57 @@
+---
+services:
+  epub-voice-reader:
+    hostname: epub-voice-reader
+    container_name: epub-voice-reader
+    image: abnormalus/epub-voice-reader:latest
+    restart: unless-stopped
+    # The image does not contain the Kokoro voice model it loads at start (upstream's download-models.sh
+    # fetches it by hand). Fetch the two files on first start, checked against upstream's own SHA-256
+    # sums, then start the reader exactly as the image does. The published :latest image is the older build whose
+    # program is /app/player.py (reader_server.py exists only in upstream's newer source, not in the image).
+    entrypoint:
+      - sh
+      - -c
+      - |
+        python - <<'PY'
+        import hashlib, os, urllib.request
+        base = "https://github.com/thewh1teagle/kokoro-onnx/releases/download/model-files-v1.1/"
+        files = {
+            "kokoro-v1.0.onnx": "beb0d1848dee9a49da392cc3df26958d46cfa35d321edf434f52949153f0df3a",
+            "voices-v1.0.bin": "bca610b8308e8d99f32e6fe4197e7ec01679264efed0cac9140fe9c29f1fbf7d",
+        }
+        def sha(path):
+            h = hashlib.sha256()
+            with open(path, "rb") as f:
+                for chunk in iter(lambda: f.read(1 << 20), b""):
+                    h.update(chunk)
+            return h.hexdigest()
+        os.makedirs("/models", exist_ok=True)
+        for name, want in files.items():
+            dest = "/models/" + name
+            if os.path.isfile(dest) and sha(dest) == want:
+                continue
+            tmp = dest + ".part"
+            urllib.request.urlretrieve(base + name, tmp)
+            if sha(tmp) != want:
+                raise SystemExit("checksum mismatch for " + name)
+            os.replace(tmp, dest)
+        PY
+        exec python /app/player.py
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+    ports:
+      - 8085:8080/tcp
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/epub-voice-reader/library:/library:ro
+      - ${APPFOLDER}/epub-voice-reader/models:/models:rw
+      - ${APPFOLDER}/epub-voice-reader/data:/data:rw
+    cpus: 0.75
+networks:
+  proxy:
+    driver: bridge
+    external: true

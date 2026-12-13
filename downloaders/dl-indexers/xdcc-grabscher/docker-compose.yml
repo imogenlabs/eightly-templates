@@ -1,0 +1,41 @@
+---
+services:
+  xdcc-grabscher:
+    hostname: xdcc-grabscher
+    container_name: xdcc-grabscher
+    image: ghcr.io/captainepix/xdcc-grabscher:latest
+    restart: unless-stopped
+    # The box creates the app folder and the nested download folder as root, so the image's fixed 99:100 user cannot write
+    # /config/.config/XG. Start as root (the image's own start command is kept), make the folders, hand them to the owner's
+    # user, then drop to that user: XG itself only refuses to run as root.
+    user: "0:0"
+    entrypoint:
+      - sh
+      - -c
+      - |
+        mkdir -p /config/.config/XG/tmp /config/.config/XG/dl
+        chown ${PUID:-1000}:${PGID:-1000} /config /config/.config /config/.config/XG /config/.config/XG/tmp /config/.config/XG/dl
+        find /config -maxdepth 3 -path /config/.config/XG/dl -prune -o -exec chown ${PUID:-1000}:${PGID:-1000} {} +
+        exec setpriv --reuid=${PUID:-1000} --regid=${PGID:-1000} --clear-groups mono XG.Application.exe
+    environment:
+      - PGID=${PGID:-1000}
+      - PUID=${PUID:-1000}
+      - TZ=${TZ:-UTC}
+      # ports XG listens on for bots that only offer passive DCC (published below)
+      - XG_PASSIVE_DCC_PORTS=50000-50004
+    ports:
+      - 5556:5556/tcp
+      - 50000:50000/tcp
+      - 50001:50001/tcp
+      - 50002:50002/tcp
+      - 50003:50003/tcp
+      - 50004:50004/tcp
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/xdcc-grabscher:/config:rw
+      - ${POOL_ROOT:-/mnt}/downloads/xdcc-grabscher:/config/.config/XG/dl:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

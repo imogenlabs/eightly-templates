@@ -1,0 +1,28 @@
+---
+services:
+  wol-relay-container:
+    hostname: wol-relay-container
+    container_name: wol-relay-container
+    image: ghcr.io/tom-joad/wol-relay-container:latest
+    restart: unless-stopped
+    environment:
+      - PGID=100
+      - PUID=99
+      - TZ=UTC
+      - WOL_TARGET_MAC=
+      - WOL_LISTEN_PORT=8099
+      - WOL_ALLOW_BODY_MAC=true
+      - WOL_BROADCAST_ADDRESS=255.255.255.255
+      - WOL_PORT=9
+      - WOL_LISTEN_HOST=0.0.0.0
+      - WOL_LOG_LEVEL=INFO
+      - WOL_AUTH_TOKEN=${WOL_AUTH_TOKEN}
+    network_mode: host
+    read_only: true
+    cap_drop:
+      - ALL
+    cap_add:
+      - SETUID
+      - SETGID
+    security_opt:
+      - no-new-privileges:true

@@ -1,0 +1,13 @@
+{
+  "author": "stoatworks-labs",
+  "description": "Renders a web page offscreen at a broadcast raster and exact frame rate and sends it out as NDI. Point it at a Grafana dashboard, a scoreboard, a lower third or a countdown clock and it becomes a video source your vision mixer, decoder or recorder can take.\n\nChromium renders on the CPU through SwiftShader, so no GPU passthrough is needed. Measured at 50.1 ticks/sec at 1080p50 with zero dropped frames.\n\nIMPORTANT — the NDI runtime is not included and you must supply it. libndi is loaded at run time and its licence does not permit redistribution under MIT, so it cannot be shipped in the image. Download the NDI SDK for Linux from ndi.video, take libndi.so.6 out of lib/x86_64-linux-gnu/, put it in the \"NDI runtime\" path below, and restart the container. Without it everything still runs and the NDI output simply reports itself unavailable.\n\nThis container uses host networking because NDI discovery is mDNS, which Docker's bridge network does not forward. In bridge mode the source is never seen by any receiver and nothing reports an error.\n\nSDI output is not available in a container: DeckLink and AJA need a card and a kernel driver on the host. Syphon and Spout are macOS and Windows only.\n\nThe control page is at the WebUI link and is the whole interface — it also accepts HTTP and OSC from Companion or a show-control system.\n\nSECURITY: intended to run purely inside a private network or Tailscale tailnet. The control API has no authentication until you set an API token, and POST /api/script runs arbitrary JavaScript in the rendered page — so an open port here is remote code execution in a browser on your network, not just a feed a stranger can retune. Its security has not been independently reviewed by a human. Host networking puts the control port on every interface this server has, so set the bind address to your tailnet address, set an API token, and never expose it to the public internet.",
+  "displayName": "weblinked",
+  "iconUrl": "https://raw.githubusercontent.com/stoatworks-labs/stoatworks-unraid/main/icon.png",
+  "name": "weblinked-stoatworks-labs",
+  "projectUrl": "https://github.com/stoatworks-labs/weblinked-docker",
+  "publisher": "stoatworks-labs",
+  "source": "unraid-ca",
+  "supportUrl": "https://github.com/stoatworks-labs/weblinked-docker/issues",
+  "iconSource": "https://raw.githubusercontent.com/stoatworks-labs/stoatworks-unraid/main/icon.png",
+  "iconSha256": "80bf8121d284d43bf5ba5027ef312bef215c44c43b11166373b2f0ded44a21fd"
+}

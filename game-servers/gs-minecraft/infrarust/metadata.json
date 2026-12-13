@@ -1,0 +1,21 @@
+{
+  "author": "niki2k1",
+  "description": "Infrarust Minecraft proxy, preconfigured for MCSM. Listens on 25565 and routes players to the right server container by the domain they connect with, discovering servers from the Docker labels MCSM sets. No per-server config files.\n\nSetup: install the \"mcsm\" template first (it explains the shared \"infrarust\" network). Its configuration file is created for you. Point a DNS wildcard such as *.mc.example.com at your Eight.ly IP and forward port 25565.\n\nTurn on Autostart for this container in the Docker tab. Eight.ly stops containers with docker stop, so the restart policy alone does not bring it back after a reboot or Docker restart.",
+  "displayName": "infrarust",
+  "iconUrl": "https://raw.githubusercontent.com/Niki2k1/mcsm/main/unraid/infrarust.png",
+  "name": "infrarust",
+  "projectUrl": "https://github.com/Shadowner/Infrarust",
+  "publisher": "shadowner",
+  "source": "unraid-ca",
+  "supportUrl": "https://github.com/Niki2k1/mcsm/issues",
+  "configFiles": [
+    {
+      "path": "/app/config/infrarust.toml",
+      "seed": "seed/infrarust.toml",
+      "reason": "Infrarust exits at start when /app/config/infrarust.toml is missing; this one binds 25565 and discovers Minecraft servers from Docker labels.",
+      "docs": "https://github.com/Shadowner/Infrarust/tree/main/docs/v2/configuration"
+    }
+  ],
+  "iconSource": "https://raw.githubusercontent.com/Niki2k1/mcsm/main/unraid/infrarust.png",
+  "iconSha256": "f05ec5f8b7316ba250eae3ab3b704cf312e91a463c74e648816a0002ed8e72cd"
+}

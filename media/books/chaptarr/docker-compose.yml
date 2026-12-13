@@ -1,0 +1,33 @@
+---
+services:
+  chaptarr:
+    hostname: chaptarr
+    container_name: chaptarr
+    image: chaptarr/chaptarr:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+    ports:
+      - 8789:8789/tcp
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/chaptarr:/config:rw
+      # One /data for downloads and the book library (upstream: /data/media/books/{ebooks,audiobooks}),
+      # so imports are hardlinks.
+      - unionfs_data:/data:rw
+    healthcheck:
+      disable: true
+networks:
+  proxy:
+    driver: bridge
+    external: true
+volumes:
+  unionfs_data:
+    driver: local
+    driver_opts:
+      type: none
+      o: bind
+      device: ${POOL_ROOT:-/mnt}/data
