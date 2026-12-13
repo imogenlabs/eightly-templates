@@ -11,15 +11,9 @@ services:
       - TZ=${TZ:-UTC}
     network_mode: host
     volumes:
-      - unionfs_data:/scan:ro
+      # Scans the whole array read-only. A plain bind, not the named unionfs_data volume: Eight.ly 3.0.1
+      # fails some installs that create a named volume (fixed in the next release).
+      - ${POOL_ROOT:-/mnt}/data:/scan:ro
       - ${APPFOLDER}/CAVclamdscan/db:/var/lib/clamav:rw
       - ${APPFOLDER}/CAVclamdscan/log:/var/log/clamav:rw
       - ${APPFOLDER}/CAVclamdscan/etc:/etc/clamav:rw
-
-volumes:
-  unionfs_data:
-    driver: local
-    driver_opts:
-      type: none
-      o: bind
-      device: ${POOL_ROOT:-/mnt}/data
