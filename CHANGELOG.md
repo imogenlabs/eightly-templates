@@ -6,6 +6,11 @@ published, and its GitHub release lists every app folder added, changed, hidden 
 
 A pull request that changes an app folder adds its entry here, under the next release's name.
 
+## catalog-2026.12.13.10
+
+- **Changed:** UniFi OS Server writes its host-gateway entry in the list form the public schema check accepts;
+  it means the same thing, so the app behaves exactly as before.
+
 ## catalog-2026.12.13.7
 
 Four apps keep what they work on where it belongs: on the storage array, not in the app's own settings folder.
