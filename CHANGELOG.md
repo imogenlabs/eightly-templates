@@ -6,6 +6,20 @@ published, and its GitHub release lists every app folder added, changed, hidden 
 
 A pull request that changes an app folder adds its entry here, under the next release's name.
 
+## catalog-2026.12.13.12
+
+Three more apps that installed another program now install the right one. AudioBookRequest had been installing
+Gotify, a notification server; DockFlare had been installing a Docker helper instead of itself; and Middleware
+Manager had been installing a plain web server. Each now runs the project it is named for. DockFlare brings
+the helper it needs to see your containers, plus Redis.
+
+Five apps that could not be installed correctly are hidden from the store until they can be: GPT4All, Torrra,
+MQTT Web Interface, BookWyrm and Apache Superset. Each was installing an unrelated program, and its makers do
+not offer a ready-made container for a one-click install.
+
+- **Changed:** AudioBookRequest, DockFlare, Middleware Manager.
+- **Hidden:** Apache Superset, BookWyrm, GPT4All, MQTT Web Interface, Torrra.
+
 ## catalog-2026.12.13.11
 
 Three apps that installed the wrong program now install the right one. Appwrite had been installing Traefik, a reverse
