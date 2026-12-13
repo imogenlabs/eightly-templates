@@ -6,6 +6,18 @@ published, and its GitHub release lists every app folder added, changed, hidden 
 
 A pull request that changes an app folder adds its entry here, under the next release's name.
 
+## catalog-2026.12.13.14
+
+Four more apps now install the program they are named for, and three that cannot yet are hidden from the store.
+Redis Commander had been installing plain Redis; it now runs the Redis Commander web page together with its own Redis,
+behind a login. Dockman had been installing the Caddy web server; it now runs Dockman. AnyAppStart and Invoice Builder
+had been installing unrelated helper images (a bootstrap helper, and Docker-in-Docker); each now runs its own app.
+Revel (a mail-testing tool, not Revel), Notesnook (an empty shell) and Huly Transactor (Huly's front end under a back-end
+part's name) are hidden until their full stacks are written.
+
+- **Changed:** AnyAppStart, Dockman, Invoice Builder, Redis Commander.
+- **Hidden:** Huly Transactor, Notesnook, Revel.
+
 ## catalog-2026.12.13.11
 
 Three apps that installed the wrong program now install the right one. Appwrite had been installing Traefik, a reverse

@@ -1,22 +1,20 @@
-version: "3"
+---
 services:
   anyappstart:
-    image: aceberg/node-bootstrap
+    hostname: anyappstart
     container_name: anyappstart
+    image: aceberg/anyappstart:latest
     restart: unless-stopped
-    ports:
-      - 8850:8850
-      - 8855:8855
     environment:
-      - PUID=${PUID:-1000}
-      - PGID=${PGID:-1000}
-      - TZ=${TZ}
-    volumes:
-      - ${APPFOLDER}/anyappstart:/config
+      - TZ=${TZ:-UTC}
+    ports:
+      - 8855:8855/tcp
     networks:
       - proxy
+    volumes:
+      - ${APPFOLDER}/anyappstart/data:/data/AnyAppStart:rw
     healthcheck:
-      test: ["CMD-SHELL", "wget --no-verbose --tries=1 --spider http://127.0.0.1:8850/ || exit 1"]
+      test: ["CMD-SHELL", "wget --no-verbose --tries=1 --spider http://127.0.0.1:8855/ || exit 1"]
       interval: 30s
       timeout: 10s
       retries: 3
@@ -30,7 +28,7 @@ services:
       - "traefik.http.routers.anyappstart-rtr.tls.certresolver=cloudflare"
       - "traefik.http.routers.anyappstart-rtr.middlewares=chain-authelia@file"
       - "traefik.http.routers.anyappstart-rtr.service=anyappstart-svc"
-      - "traefik.http.services.anyappstart-svc.loadbalancer.server.port=8850"
+      - "traefik.http.services.anyappstart-svc.loadbalancer.server.port=8855"
 networks:
   proxy:
     driver: bridge
