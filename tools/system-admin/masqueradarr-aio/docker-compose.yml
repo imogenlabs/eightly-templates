@@ -1,0 +1,42 @@
+---
+services:
+  masqueradarr-aio:
+    hostname: masqueradarr-aio
+    container_name: masqueradarr-aio
+    image: iflip721/masqueradarr-aio:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=
+      - MASQ_EDGE=
+      - DOMAIN=
+      - DISPLAY_NAME=
+      - DOCKER_SOCK_ACCESS=
+      - REBEL_IPTV_ENABLED=
+      - REBEL_IPTV_URL=
+      - REBEL_IPTV_IMAGE=
+      - REBEL_IPTV_UI_PORT=
+      - REBEL_IPTV_UI_PUBLIC_URL=
+      - REBEL_IPTV_CONTAINER=
+      - REBEL_IPTV_PUBLISH_PORT=
+      - DOCKER_SOCK_PATH=
+      - MASQ_DOCKER_HOST=
+      - MASQ_SELF_CONTAINER=
+      - MONGO_ROOT_USER=${MONGO_ROOT_USER}
+      - MONGO_ROOT_PASS=${MONGO_ROOT_PASS}
+    ports:
+      - 3000:3000/tcp
+      - 27017:27017/tcp
+      - 3080:3080/tcp
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/masqueradarr-aio/data:/data:rw
+      - ${APPFOLDER}/masqueradarr-aio/app/compose:/app/compose:rw
+      - ${APPFOLDER}/masqueradarr-aio/app/backups:/app/backups:rw
+      - /var/run/docker.sock:/var/run/docker.sock:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

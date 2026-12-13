@@ -1,0 +1,37 @@
+---
+services:
+  socket-proxy:
+    hostname: socket-proxy
+    container_name: socket-proxy
+    image: wollomatic/socket-proxy:1
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - SP_ALLOW_HEAD=
+      - SP_ALLOW_POST=
+      - SP_LISTENIP=0.0.0.0
+      - SP_PROXYPORT=2375
+      - SP_LOGLEVEL=INFO
+      - SP_WATCHDOGINTERVAL=3600
+      - SP_STOPONWATCHDOG=true
+      - SP_ALLOWBINDMOUNTFROM=
+      - SP_PROXYCONTAINERNAME=
+      - SP_ALLOWFROM=${SP_ALLOWFROM}
+      - SP_ALLOW_GET=${SP_ALLOW_GET}
+    networks:
+      - proxy
+    volumes:
+      - /var/run/docker.sock:/var/run/docker.sock:ro
+    user: 0:0
+    read_only: true
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+    mem_limit: 64m
+networks:
+  proxy:
+    driver: bridge
+    external: true

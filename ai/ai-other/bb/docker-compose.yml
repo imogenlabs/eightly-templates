@@ -1,0 +1,34 @@
+---
+services:
+  bb:
+    hostname: bb
+    container_name: bb
+    image: originalbyteme/unraid-bb:latest
+    restart: unless-stopped
+    environment:
+      - PGID=100
+      - PUID=99
+      - TZ=UTC
+      - BB_APP_URL=
+      - GH_TOKEN=
+      - GIT_REPOS=
+      - AGENTS=claude codex
+      - SHELL=bash
+      - OH_MY_ZSH=false
+      - GIT_USER_NAME=
+      - GIT_USER_EMAIL=
+      - REQUIRE_SIGN_IN=true
+      - BB_TELEMETRY=
+    ports:
+      - 38886:38886/tcp
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/bb:/home/bb:rw
+      - ${APPFOLDER}/bb/projects:/projects:rw
+      - /var/run/docker.sock:/var/run/docker.sock:rw
+      - ${APPFOLDER}/bb/var/run/libvirt/libvirt-sock:/var/run/libvirt/libvirt-sock:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

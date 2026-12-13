@@ -1,0 +1,41 @@
+---
+services:
+  lrcget:
+    hostname: lrcget
+    container_name: lrcget
+    image: ghcr.io/crywolf203/lrcget-unraid:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=America/New_York
+      - USER_ID=99
+      - GROUP_ID=100
+      - UMASK=000
+      - KEEP_APP_RUNNING=1
+      - WEB_AUDIO=1
+      - DISPLAY_WIDTH=1920
+      - DISPLAY_HEIGHT=1080
+      - ENABLE_CJK_FONT=1
+      - APP_NICENESS=-10
+      - GDK_BACKEND=x11
+      - LIBGL_ALWAYS_SOFTWARE=1
+      - WEBKIT_DISABLE_DMABUF_RENDERER=1
+      - WEBKIT_DISABLE_COMPOSITING_MODE=1
+      - NO_AT_BRIDGE=1
+    ports:
+      - 5800:5800/tcp
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/lrcget:/config:rw
+      - ${POOL_ROOT:-/mnt}/media/music:/music:rw
+    shm_size: 8g
+    cap_add:
+      - SYS_NICE
+    tmpfs:
+      - /tmp:rw,size=8g
+networks:
+  proxy:
+    driver: bridge
+    external: true

@@ -1,0 +1,35 @@
+---
+services:
+  netprobe:
+    hostname: netprobe
+    container_name: netprobe
+    image: bmmbmm01/netprobe:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - APP_TIMEZONE=UTC
+      - SPEEDTEST_BACKEND=ookla
+      - SPEEDTEST_OOKLA_ACCEPT_LICENSE=
+      - SPEEDTEST_ENABLED=true
+      - NETPROBE_MIN_PASSWORD_LENGTH=8
+      - DB_ENGINE=sqlite
+      - POSTGRES_HOST=
+      - POSTGRES_PORT=5432
+      - POSTGRES_DB=netprobe
+      - POSTGRES_USER=netprobe
+      - POSTGRES_PASSWORD=
+    ports:
+      - 8443:8443/tcp
+      - 8080:80/tcp
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/netprobe:/config:rw
+    cap_add:
+      - NET_RAW
+networks:
+  proxy:
+    driver: bridge
+    external: true

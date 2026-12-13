@@ -1,0 +1,15 @@
+---
+services:
+  rfutils:
+    hostname: rfutils
+    container_name: rfutils
+    image: ghcr.io/stoatworks-labs/rfutils:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - RFUTILS_SERVER_PORT=8420
+    network_mode: host
+    volumes:
+      - ${APPFOLDER}/rfutils/config:/app/config:rw

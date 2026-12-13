@@ -1,0 +1,34 @@
+---
+services:
+  fclones-scheduler:
+    hostname: fclones-scheduler
+    container_name: fclones-scheduler
+    image: cplieger/docker-fclones-scheduler:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - FCLONES_ACTION=group
+      - SCAN_INTERVAL=3h
+      - FCLONES_SCAN_PATHS=/scandir
+      - FCLONES_ARGS=
+      - FCLONES_ACTION_ARGS=
+      - SCAN_TIMEOUT=12h
+      - LOG_LEVEL=info
+      - METRICS_LISTEN_ADDR=
+      - ALLOW_UNSAFE_ARGS=false
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/fclones-scheduler/scandir:/scandir:rw
+      - ${APPFOLDER}/fclones-scheduler:/cache:rw
+    # The image runs as a non-root user that cannot write the new appdata folder (cache check fails with
+    # permission denied); running as root lets it write /cache and change files in /scandir.
+    user: "0:0"
+    healthcheck:
+      start_period: 6h
+networks:
+  proxy:
+    driver: bridge
+    external: true

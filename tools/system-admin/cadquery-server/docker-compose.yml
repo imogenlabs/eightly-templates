@@ -1,0 +1,24 @@
+---
+services:
+  cadquery-server:
+    hostname: cadquery-server
+    container_name: cadquery-server
+    image: cadquery/cadquery-server:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+    # The image's entrypoint is cq-server, which only prints its help without a subcommand; "run" starts the web server.
+    command: ["run"]
+    ports:
+      - 5000:5000/tcp
+    networks:
+      - proxy
+    volumes:
+      # CadQuery scripts (.py) to render; the server works from /data
+      - ${APPFOLDER}/cadquery-server/data:/data:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

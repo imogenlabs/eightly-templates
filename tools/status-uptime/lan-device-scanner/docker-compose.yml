@@ -1,0 +1,14 @@
+---
+services:
+  lan-device-scanner:
+    hostname: lan-device-scanner
+    container_name: lan-device-scanner
+    image: hzjackboy/lan-device-scanner:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=Asia/Shanghai
+    network_mode: host
+    volumes:
+      - ${APPFOLDER}/lan-device-scanner:/app/data:rw

@@ -1,0 +1,30 @@
+---
+services:
+  commonplace-multi:
+    hostname: commonplace-multi
+    container_name: commonplace-multi
+    image: ghcr.io/cansas/commonplace-multi:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=America/Chicago
+      - SESSION_SECRET=
+      - COMMONPLACE_USERNAME=
+      - COMMONPLACE_PASSWORD=
+      - SESSION_HTTPS_ONLY=false
+      - HARDCOVER_API_KEY=
+    ports:
+      - 8765:8765/tcp
+    networks:
+      - proxy
+    # The image runs as its own appuser and the app folder is not writable for it; root can write the bound data.
+    user: "0:0"
+    volumes:
+      - ${APPFOLDER}/commonplace-multi/data:/app/data:rw
+      # The app mounts /app/data/covers when it loads, before it could create it; an empty /app/data bind hides the image's copy, so bind the folder itself.
+      - ${APPFOLDER}/commonplace-multi/covers:/app/data/covers:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

@@ -1,0 +1,24 @@
+---
+services:
+  deckcraft-web:
+    hostname: deckcraft-web
+    container_name: deckcraft-web
+    image: ghcr.io/mikapst/deckcraft-web:latest
+    restart: unless-stopped
+    # The image's CMD passes "pid /tmp/nginx.pid" while its nginx.conf already sets a pid file, so nginx
+    # refuses to start ("pid directive is duplicate"). Start nginx without the extra pid flag; the
+    # default pid file (/run/nginx.pid) needs root to write, and the workers still drop to nginx.
+    user: "0:0"
+    command: ["nginx", "-g", "daemon off;"]
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+    ports:
+      - 8091:8080/tcp
+    networks:
+      - proxy
+networks:
+  proxy:
+    driver: bridge
+    external: true

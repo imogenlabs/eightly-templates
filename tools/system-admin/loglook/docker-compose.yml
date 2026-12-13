@@ -1,0 +1,27 @@
+---
+services:
+  loglook:
+    hostname: loglook
+    container_name: loglook
+    image: ccmpbll/loglook:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - LOGLOOK_DOCKER_URL=
+      - LOGLOOK_SECRET_KEY=
+      - LOGLOOK_SECURE_COOKIES=
+    ports:
+      - 8000:8000/tcp
+    networks:
+      - proxy
+    volumes:
+      - ${POOL_ROOT:-/mnt}/syslog:/logs:ro
+      - /var/run/docker.sock:/var/run/docker.sock:ro
+      - ${APPFOLDER}/loglook/config:/config:rw
+      - ${APPFOLDER}/loglook/data:/data:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

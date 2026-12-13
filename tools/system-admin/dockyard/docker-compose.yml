@@ -1,0 +1,23 @@
+---
+services:
+  dockyard:
+    hostname: dockyard
+    container_name: dockyard
+    image: ghcr.io/raymunro/dockyard:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - EDIT_PASSWORD=
+    ports:
+      - 8090:3000/tcp
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/dockyard:/data:rw
+      - /var/run/docker.sock:/var/run/docker.sock:ro
+networks:
+  proxy:
+    driver: bridge
+    external: true

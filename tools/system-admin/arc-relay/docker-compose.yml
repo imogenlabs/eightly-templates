@@ -1,0 +1,30 @@
+---
+services:
+  arc-relay:
+    hostname: arc-relay
+    container_name: arc-relay
+    image: ghcr.io/comma-compliance/arc-relay:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - ARC_RELAY_SESSION_SECRET=
+      - ARC_RELAY_DB_PATH=/data/arc-relay.db
+      - ARC_RELAY_BASE_URL=
+      - ARC_RELAY_SENTRY_DSN=
+      - ARC_RELAY_LLM_API_KEY=
+      - ARC_RELAY_LLM_MODEL=claude-haiku-4-5-20251001
+      - ARC_RELAY_ENCRYPTION_KEY=${ARC_RELAY_ENCRYPTION_KEY}
+      - ARC_RELAY_ADMIN_PASSWORD=${ARC_RELAY_ADMIN_PASSWORD}
+    ports:
+      - 8080:8080/tcp
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/arc-relay:/data:rw
+      - /var/run/docker.sock:/var/run/docker.sock:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true
