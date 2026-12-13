@@ -13,9 +13,11 @@ If you find a security issue in a template (for example exposed credentials, ins
 privilege escalation), please report it privately:
 
 1. **Do not open a public issue.**
-2. Use [GitHub Security Advisories](https://github.com/imogenlabs/eightly-templates/security/advisories/new)
-   or email **security@eight.ly**.
-3. Include the template folder, a description of the issue, and steps to reproduce if you have them.
+2. Report it through GitHub: open this repository's **Security** tab and choose **Report a vulnerability**
+   ([direct link](https://github.com/imogenlabs/eightly-templates/security/advisories/new)). The report
+   stays private and reaches the maintainers directly.
+3. If you can't use GitHub, email **security@eight.ly**.
+4. Include the template folder, a description of the issue, and steps to reproduce if you have them.
 
 We aim to acknowledge reports within 48 hours and publish a fix within 7 days.
 
