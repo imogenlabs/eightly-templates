@@ -1,0 +1,57 @@
+---
+services:
+  karaokedock:
+    hostname: karaokedock
+    container_name: karaokedock
+    image: haggardj2/karaokedock:latest
+    restart: unless-stopped
+    depends_on:
+      karaokedock-db:
+        condition: service_healthy
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - BACKGROUND_MEDIA_SCAN_INTERVAL_MS=900000
+      - MEDIA_ROOT=/media
+      - IMAGE_UPLOADS_DIR=/media/images
+      - BREAK_MUSIC_PLAYLISTS_FOLDER=/media/playlists
+      - TRUST_PROXY=false
+      - DATABASE_URL=postgres://karaoke:${KARAOKEDOCK_DB_PASSWORD}@karaokedock-db:5432/karaoke
+      - WEB_APP_URL=${WEB_APP_URL}
+      - ORIGIN=${ORIGIN}
+    ports:
+      - 5173:5173/tcp
+    networks:
+      - proxy
+    volumes:
+      - ${POOL_ROOT:-/mnt}/karaoke/Karaoke Tracks:/media/karaoke:rw
+      - ${POOL_ROOT:-/mnt}/karaoke/downloads:/media/downloads:rw
+      - ${POOL_ROOT:-/mnt}/karaoke/Break Music:/media/breakmusic:ro
+      - ${APPFOLDER}/karaokedock/images:/media/images:rw
+      - ${APPFOLDER}/karaokedock/snapshots:/app/snapshots:rw
+      - ${APPFOLDER}/karaokedock/playlists:/media/playlists:rw
+  karaokedock-db:
+    hostname: karaokedock-db
+    container_name: karaokedock-db
+    image: postgres:18-alpine
+    restart: unless-stopped
+    environment:
+      - POSTGRES_DB=karaoke
+      - POSTGRES_USER=karaoke
+      - POSTGRES_PASSWORD=${KARAOKEDOCK_DB_PASSWORD}
+      - POSTGRES_INITDB_ARGS=--encoding=UTF8 --locale=C
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/karaokedock/db:/var/lib/postgresql:rw
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U karaoke -d karaoke"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 20s
+networks:
+  proxy:
+    driver: bridge
+    external: true

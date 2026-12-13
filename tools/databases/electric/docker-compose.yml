@@ -1,0 +1,47 @@
+---
+services:
+  electric:
+    hostname: electric
+    container_name: electric
+    image: electricsql/electric:latest
+    restart: unless-stopped
+    depends_on:
+      electric-db:
+        condition: service_healthy
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      # Secure mode: every request to the API must carry this secret (ELECTRIC_INSECURE=true is for development only)
+      - ELECTRIC_INSECURE=false
+      - ELECTRIC_SECRET=${ELECTRIC_SECRET}
+      - DATABASE_URL=postgresql://postgres:${ELECTRIC_DB_PASSWORD}@electric-db:5432/electric?sslmode=disable
+    ports:
+      - 3000:3000/tcp
+    networks:
+      - proxy
+  electric-db:
+    hostname: electric-db
+    container_name: electric-db
+    image: postgres:17-alpine
+    restart: unless-stopped
+    # Electric reads changes through logical replication, so Postgres must run with wal_level=logical
+    command: ["postgres", "-c", "listen_addresses=*", "-c", "wal_level=logical"]
+    environment:
+      - POSTGRES_USER=postgres
+      - POSTGRES_PASSWORD=${ELECTRIC_DB_PASSWORD}
+      - POSTGRES_DB=electric
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/electric/db:/var/lib/postgresql/data:rw
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres -d electric"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 20s
+networks:
+  proxy:
+    driver: bridge
+    external: true

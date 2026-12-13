@@ -1,0 +1,46 @@
+services:
+  idpvault:
+    hostname: idpvault
+    container_name: idpvault
+    image: ghcr.io/keltech-services/idpvault:latest
+    restart: unless-stopped
+    depends_on:
+      idpvault-db:
+        condition: service_healthy
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - IDPVAULT_DATA_DIR=/data
+      - IDPVAULT_MASTER_KEY_FILE=/secrets/master.key
+      - IDPVAULT_DATABASE_URL=postgresql+psycopg://idpvault:${IDPVAULT_DB_PASSWORD}@idpvault-db:5432/idpvault
+    ports:
+      - 8480:8080/tcp
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/idpvault/data:/data:rw
+      - ${APPFOLDER}/idpvault/secrets:/secrets:rw
+  idpvault-db:
+    hostname: idpvault-db
+    container_name: idpvault-db
+    image: postgres:16-alpine
+    restart: unless-stopped
+    environment:
+      - POSTGRES_DB=idpvault
+      - POSTGRES_USER=idpvault
+      - POSTGRES_PASSWORD=${IDPVAULT_DB_PASSWORD}
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/idpvault/db:/var/lib/postgresql/data:rw
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U idpvault -d idpvault"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 30s
+networks:
+  proxy:
+    driver: bridge
+    external: true

@@ -1,0 +1,46 @@
+---
+services:
+  fontego:
+    hostname: fontego
+    container_name: fontego
+    image: ghcr.io/fontego-ai/fontego-server:0.4.0
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - FONTEGO_INIT_WORKSPACE=
+      - FONTEGO_INIT_WORKSPACE_TEMPLATE=
+      - FONTEGO_INIT_ADMIN_NAME=
+      - FONTEGO_INIT_DISPLAY_NAME=
+      - FONTEGO_SMTP_HOST=
+      - FONTEGO_SMTP_PORT=
+      - FONTEGO_SMTP_USER=
+      - FONTEGO_SMTP_PASSWORD=
+      - FONTEGO_SMTP_FROM=
+      - FONTEGO_PUBLIC_URL=${FONTEGO_PUBLIC_URL}
+      # The server admin's own email address: the server refuses to start when this is not an email.
+      - FONTEGO_INIT_ADMIN=${FONTEGO_ADMIN_EMAIL}
+    ports:
+      - 8740:8740/tcp
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/fontego:/data:rw
+    user: 99:100
+    init: true
+    read_only: true
+    tmpfs:
+      - /tmp:rw,size=512m,mode=1777
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+    mem_limit: 1g
+    memswap_limit: 1g
+    cpus: 1
+    pids_limit: 256
+networks:
+  proxy:
+    driver: bridge
+    external: true

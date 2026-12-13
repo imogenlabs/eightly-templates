@@ -1,0 +1,37 @@
+---
+services:
+  radarr-ich777:
+    hostname: radarr-ich777
+    container_name: radarr-ich777
+    image: ghcr.io/ich777/radarr:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - CONNECTED_CONTAINERS=
+      - RADARR_REL=latest
+      - UID=1000
+      - GID=1000
+      - UMASK=0000
+      - DATA_PERM=770
+    ports:
+      - 7878:7878/tcp
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/radarr-ich777/radarr:/radarr:rw
+      - ${APPFOLDER}/radarr-ich777/mnt/movies:/mnt/movies:rw
+      - ${APPFOLDER}/radarr-ich777/mnt/downloads:/mnt/downloads:rw
+      - unionfs_data:/data
+networks:
+  proxy:
+    driver: bridge
+    external: true
+volumes:
+  unionfs_data:
+    driver: local
+    driver_opts:
+      type: none
+      o: bind
+      device: ${POOL_ROOT:-/mnt}/data

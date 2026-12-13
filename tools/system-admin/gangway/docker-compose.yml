@@ -1,0 +1,27 @@
+---
+services:
+  gangway:
+    hostname: gangway
+    container_name: gangway
+    image: ghcr.io/charlesabarnes/gangway:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - GANGWAY_LISTEN_ADDRESS=172.17.0.1
+      - GANGWAY_LISTEN_PORT=8443
+      - GANGWAY_LISTEN_HTTP_PORT=
+      - GANGWAY_PUBLIC_PORT=443
+      - GANGWAY_TRUSTED_PROXIES=172.17.0.0/16
+      - GANGWAY_SHARE=
+      - GANGWAY_ADMIN_TOKEN=
+      - GANGWAY_TLS_MODE=selfsigned
+      - GANGWAY_INSTANCE=main
+      - GANGWAY_RECONCILE_ORPHANS=report
+      - GANGWAY_BASE_DOMAIN=${GANGWAY_BASE_DOMAIN}
+    network_mode: host
+    volumes:
+      - ${APPFOLDER}/gangway:/state:rw
+      - /var/run/docker.sock:/var/run/docker.sock:rw
+    stop_grace_period: 15s

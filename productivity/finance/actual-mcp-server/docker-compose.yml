@@ -1,0 +1,30 @@
+---
+services:
+  actual-mcp-server:
+    hostname: actual-mcp-server
+    container_name: actual-mcp-server
+    image: ghcr.io/agigante80/actual-mcp-server:latest
+    restart: unless-stopped
+    environment:
+      - PGID=100
+      - PUID=99
+      - TZ=Europe/Madrid
+      - MCP_TOOLSETS=all
+      - MCP_TOOLS=
+      - MCP_READ_ONLY=false
+      - NODE_ENV=production
+      - MCP_SSE_AUTHORIZATION=${ACTUAL_MCP_SERVER_AUTH_TOKEN}
+      - ACTUAL_SERVER_URL=${ACTUAL_SERVER_URL}
+      - ACTUAL_PASSWORD=${ACTUAL_PASSWORD}
+      - ACTUAL_BUDGET_SYNC_ID=${ACTUAL_BUDGET_SYNC_ID}
+    ports:
+      - 3600:3600/tcp
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/actual-mcp-server/data:/app/data:rw
+      - ${APPFOLDER}/actual-mcp-server/logs:/app/logs:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

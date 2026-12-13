@@ -1,0 +1,38 @@
+---
+services:
+  sabnzbd-ich777:
+    hostname: sabnzbd-ich777
+    container_name: sabnzbd-ich777
+    image: ghcr.io/ich777/sabnzbd:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - CONNECTED_CONTAINERS=
+      - SABNZBD_REL=latest
+      - DATA_PERM=770
+      - UID=1000
+      - GID=1000
+      - UMASK=0000
+    ports:
+      - 8080:8080/tcp
+      - 9090:9090/tcp
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/sabnzbd-ich777/sabnzbd:/sabnzbd:rw
+      - ${APPFOLDER}/sabnzbd-ich777/mnt/downloads:/mnt/downloads:rw
+      - ${APPFOLDER}/sabnzbd-ich777/mnt/incomplete:/mnt/incomplete:rw
+      - unionfs_data:/data
+networks:
+  proxy:
+    driver: bridge
+    external: true
+volumes:
+  unionfs_data:
+    driver: local
+    driver_opts:
+      type: none
+      o: bind
+      device: ${POOL_ROOT:-/mnt}/data

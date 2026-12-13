@@ -1,0 +1,36 @@
+---
+services:
+  gunkly:
+    hostname: gunkly
+    container_name: gunkly
+    image: gunkly/gunkly:latest
+    restart: unless-stopped
+    environment:
+      - TZ=UTC
+      - GUNKLY_BASE_URL=
+      - GUNKLY_TRUSTED_PROXIES=
+      - GUNKLY_DATABASE_URL=sqlite:///data/gunkly.db
+      # upstream wants <version>:<base64 32-byte key>; the form makes up the key, version 1 is added here
+      - GUNKLY_SECRET_KEYS=1:${GUNKLY_SECRET_KEY}
+      # read-only root: SQLite temp files go to a tmpfs (the image's /data/tmp would be hidden by the bind)
+      - SQLITE_TMPDIR=/tmp
+    ports:
+      - 4865:4865/tcp
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/gunkly:/data:rw
+    # the image runs as 65532 (distroless nonroot)
+    user: 65532:65532
+    read_only: true
+    tmpfs:
+      - /tmp
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+    stop_grace_period: 40s
+networks:
+  proxy:
+    driver: bridge
+    external: true

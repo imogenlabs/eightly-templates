@@ -1,0 +1,27 @@
+---
+services:
+  mosbot:
+    hostname: mosbot
+    container_name: mosbot
+    image: ghcr.io/patriqcs/mosbot:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=Europe/Berlin
+      - LOG_LEVEL=info
+      - TWITCH_CLIENT_ID=${TWITCH_CLIENT_ID}
+      - ENCRYPTION_KEY=${ENCRYPTION_KEY}
+      - DASHBOARD_PASSWORD_HASH=${DASHBOARD_PASSWORD_HASH}
+    ports:
+      - 8787:8787/tcp
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/mosbot/config:/config:rw
+      - ${APPFOLDER}/mosbot/data:/data:rw
+      - ${APPFOLDER}/mosbot/logs:/logs:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

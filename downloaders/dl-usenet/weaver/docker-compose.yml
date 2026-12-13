@@ -1,0 +1,27 @@
+---
+services:
+  weaver:
+    hostname: weaver
+    container_name: weaver
+    image: ghcr.io/scryer-media/weaver:latest
+    restart: unless-stopped
+    environment:
+      - PGID=${PGID:-1000}
+      - PUID=${PUID:-1000}
+      - TZ=${TZ:-UTC}
+      - WEAVER_BOOTSTRAP_LOGIN_USERNAME=admin
+      - WEAVER_BOOTSTRAP_LOGIN_PASSWORD=${WEAVER_BOOTSTRAP_LOGIN_PASSWORD}
+      - UMASK=022
+      - WEAVER_INTERMEDIATE_DIR=/downloads/incomplete
+      - WEAVER_COMPLETE_DIR=/downloads/complete
+    ports:
+      - 9090:9090/tcp
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/weaver:/config:rw
+      - ${POOL_ROOT:-/mnt}/downloads:/downloads:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

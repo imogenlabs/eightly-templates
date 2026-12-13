@@ -1,0 +1,55 @@
+---
+services:
+  multi-coin-paper-daytrader:
+    hostname: multi-coin-paper-daytrader
+    container_name: multi-coin-paper-daytrader
+    image: ghcr.io/2crazytv/multi-coin-paper-daytrader:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=Europe/Berlin
+      - PAPER_ONLY=true
+      - STARTING_CAPITAL=1000
+      - MAX_OPEN_POSITIONS=4
+      - FEE_RATE=0.0025
+      - SLIPPAGE_RATE=0.0005
+      - USE_ORDER_BOOK=true
+      - ENTRY_WINDOW=55
+      - EXIT_WINDOW=20
+      - ATR_WINDOW=20
+      - PAIRS=BTC-EUR,ETH-EUR,SOL-EUR,XRP-EUR
+      # Upstream's strategy now runs on daily candles only: the app refuses anything but 4h or 1d.
+      - CANDLE_INTERVAL=1d
+      - HISTORY_BARS=120
+      - BACKTEST_BARS=1440
+      - DATA_SOURCE=demo
+      - FUSION_READ_API_KEY=
+      - FUSION_BASE_URL=https://api.fusion.bitpanda.com
+      - APP_LANGUAGE=en
+      - APP_TIMEZONE=Europe/Berlin
+      - POLL_SECONDS=300
+      - TAX_RATE=0.30
+      - TAX_FREE_LIMIT=1000
+      - DATA_DIR=/data
+    ports:
+      - 8787:8787/tcp
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/paper-trading-bot/data:/data:rw
+    user: 1000:1000
+    read_only: true
+    init: true
+    tmpfs:
+      - /tmp:size=64m,mode=1777
+    security_opt:
+      - no-new-privileges:true
+    cap_drop:
+      - ALL
+    pids_limit: 2048
+    stop_grace_period: 20s
+networks:
+  proxy:
+    driver: bridge
+    external: true

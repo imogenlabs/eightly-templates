@@ -1,0 +1,20 @@
+{
+  "author": "crazyteddy00",
+  "description": "Baton is a self-hosted music server with its own apps. This is the server, and the container most people install: it scans your music folder, streams it to the Baton apps, and keeps users, favourites, play counts and playlists in its own database. Live sync between your devices is built in.\n\nThe other two Baton containers are optional. baton-worker downloads the music people ask for with Want in the app; install it only if you want that, and it connects to this server's Worker port (4534, under Show more settings). baton-sync is only for people who keep Navidrome as their music server instead; never install it next to this one.\n\nThe Secret key and the first admin password are made up for you on install; the first admin is named admin. The Android app needs HTTPS (the desktop apps accept http:// on your LAN, but unencrypted), so put a reverse proxy or tunnel with HTTPS in front of the Web port, at an address of its own such as https://music.example.com/. It must pass WebSocket upgrades through for live sync. The WebUI link opens the /download page, where your devices can get the apps.\n\nYou don't need to create or chown any folders. On start the container creates App data, hands it (and the Download inbox) to PUID:PGID, 99:100 by default, and then runs as that user. It never changes the owner of your music.",
+  "displayName": "baton-server",
+  "iconUrl": "https://gitlab.com/Crazyteddy00/baton/-/raw/main/docs/brand/baton-server.png",
+  "name": "baton-server",
+  "projectUrl": "https://gitlab.com/Crazyteddy00/baton",
+  "publisher": "crazyteddy00",
+  "requiredEnv": [
+    "BATON_ADMIN_PASSWORD",
+    "BATON_SECRET_KEY"
+  ],
+  "secretFormats": {
+    "BATON_SECRET_KEY": "base64-32"
+  },
+  "source": "unraid-ca",
+  "supportUrl": "https://gitlab.com/Crazyteddy00/baton/-/issues",
+  "iconSource": "https://gitlab.com/Crazyteddy00/baton/-/raw/main/docs/brand/baton-server.png",
+  "iconSha256": "5cfe1fa5c482c305cf23ce33983896b6f5fc8fe55373f65a66be39f37db35eef"
+}

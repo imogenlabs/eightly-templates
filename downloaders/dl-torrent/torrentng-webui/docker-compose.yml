@@ -1,0 +1,32 @@
+---
+services:
+  torrentng-webui:
+    hostname: torrentng-webui
+    container_name: torrentng-webui
+    image: ghcr.io/snapetech/torrentng/sidecar:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - TNG_BACKEND=rtorrent
+      # Run the bundled rTorrent inside this container, so the app works on its own (upstream: managed=1 launches and owns its own rTorrent; its peer port is 50000 below).
+      - TNG_RTORRENT_MANAGED=1
+      - TNG_USER_AGENT=rtorrent/0.16.28/0.16.28
+      - TNG_SECRET_KEY=${TORRENTNG_WEBUI_SECRET_KEY}
+      - TNG_API_TOKENS=${TORRENTNG_WEBUI_API_TOKEN}
+    ports:
+      # Host port 8122: the Eight.ly box itself uses 8080. The app listens on 8080 inside the container.
+      - 8122:8080/tcp
+      - 50000:50000/tcp
+      - 50000:50000/udp
+    networks:
+      - proxy
+    volumes:
+      - ${POOL_ROOT:-/mnt}/downloads:/data:rw
+      - ${APPFOLDER}/torrentng-webui/state:/var/lib/torrentng:rw
+      - ${APPFOLDER}/torrentng-webui/config:/config:ro
+networks:
+  proxy:
+    driver: bridge
+    external: true

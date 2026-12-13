@@ -1,0 +1,23 @@
+---
+services:
+  notemark-enchant97:
+    hostname: notemark-enchant97
+    container_name: notemark-enchant97
+    image: ghcr.io/enchant97/note-mark:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - AUTH_TOKEN__SECRET=${NOTEMARK_ENCHANT97_SECRET_KEY}
+      - PUBLIC_URL=http://${DOMAIN:-localhost}:8000
+    ports:
+      - 8000:8080/tcp
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/notemark-enchant97/data:/data:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

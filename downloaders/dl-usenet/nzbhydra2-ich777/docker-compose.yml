@@ -1,0 +1,28 @@
+---
+services:
+  nzbhydra2-ich777:
+    hostname: nzbhydra2-ich777
+    container_name: nzbhydra2-ich777
+    image: ghcr.io/ich777/nzbhydra2:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - CONNECTED_CONTAINERS=
+      - NZBHYDRA2_REL=latest
+      - DATA_PERM=770
+      - UID=99
+      - GID=100
+      - UMASK=0000
+    ports:
+      - 5076:5076/tcp
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/nzbhydra2-ich777/nzbhydra2:/nzbhydra2:rw
+      - ${APPFOLDER}/nzbhydra2-ich777/mnt/downloads:/mnt/downloads:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

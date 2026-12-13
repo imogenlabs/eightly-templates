@@ -1,0 +1,36 @@
+---
+services:
+  njmule:
+    hostname: njmule
+    container_name: njmule
+    image: ghcr.io/njmule/njmule:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+    ports:
+      - 4711:4711/tcp
+      - 4662:4662/tcp
+      - 4672:4672/udp
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/njmule:/njmule:rw
+      - ${POOL_ROOT:-/mnt}/downloads/njmule:/njmule/incoming:rw
+    # The web interface password is read from a file at every start. The owner's password from the install
+    # form is written into that file by Compose (njMule's own compose file uses a secret file the same way).
+    configs:
+      - source: njmule_webui_password
+        target: /run/secrets/njmule_webui_password
+        mode: 0444
+    # The image runs as 1000:1000 (its Dockerfile), so the app folder must belong to that user.
+    user: 1000:1000
+    stop_grace_period: 30s
+configs:
+  njmule_webui_password:
+    content: ${NJMULE_WEBUI_PASSWORD}
+networks:
+  proxy:
+    driver: bridge
+    external: true

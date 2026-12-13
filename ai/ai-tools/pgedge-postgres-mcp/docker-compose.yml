@@ -1,0 +1,39 @@
+---
+services:
+  pgedge-postgres-mcp:
+    hostname: pgedge-postgres-mcp
+    container_name: pgedge-postgres-mcp
+    image: ghcr.io/pgedge/postgres-mcp:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      # HTTP mode: without it the server runs in STDIO mode and exits at once (no terminal attached).
+      - PGEDGE_HTTP_ENABLED=true
+      - PGEDGE_HTTP_ADDRESS=:8080
+      - PGEDGE_AUTH_ENABLED=true
+      # The bearer token your MCP client sends; made up on the install form.
+      - INIT_TOKENS=${PGEDGE_POSTGRES_MCP_TOKEN}
+      # The owner's own PostgreSQL server the agent queries.
+      - PGEDGE_DB_HOST=${PG_SERVER_HOST}
+      - PGEDGE_DB_PORT=5432
+      - PGEDGE_DB_NAME=${PG_SERVER_NAME}
+      - PGEDGE_DB_USER=${PG_SERVER_USER}
+      - PGEDGE_DB_PASSWORD=${PG_SERVER_PASSWORD}
+      - PGEDGE_DB_SSLMODE=prefer
+      - PGEDGE_DB_ALLOW_WRITES=false
+      - PGEDGE_DEBUG=false
+      - PGEDGE_EMBEDDING_ENABLED=false
+      - PGEDGE_LLM_ENABLED=false
+      - PGEDGE_KB_ENABLED=false
+    ports:
+      - 8080:8080/tcp
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/pgedge-postgres-mcp/app/data:/app/data:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

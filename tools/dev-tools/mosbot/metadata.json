@@ -1,0 +1,29 @@
+{
+  "author": "patriq",
+  "description": "MOSBot - Twitch bot that automatically sends !play in open\nMarbles-on-Stream lobbies across many live channels, with a\nweb dashboard on port 8787.\n\nFirst-run setup:\n1. Register a Twitch Developer App (Device Code Flow enabled) at\nhttps://dev.twitch.tv/console/apps and copy the Client-ID.\n2. Generate an ENCRYPTION_KEY:\ndocker run --rm node:20-alpine node -e \"console.log(require('crypto').randomBytes(32).toString('base64'))\"\n3. Generate a DASHBOARD_PASSWORD_HASH:\ndocker run --rm -it node:20-alpine sh -c \"npm i -g argon2-cli >/dev/null && argon2-cli hash -p 'yourpassword'\"\n4. Paste all three values into the fields below, click Apply.\n5. Open http://Eight.ly-IP:8787, log in, go to Accounts -> Login,\nand approve the device code on twitch.tv/activate.\n\nRuns safely alongside rdavydov/Twitch-Channel-Points-Miner-v2 on\nthe same Twitch account (different Twitch Dev App, separate OAuth\ngrant, separate appdata path, rate-limit margin).",
+  "displayName": "mosbot",
+  "iconUrl": "https://raw.githubusercontent.com/patriqcs/unraid-templates/main/mosbot-icon.png",
+  "name": "mosbot",
+  "projectUrl": "https://github.com/patriqcs/mosbot",
+  "publisher": "patriqcs",
+  "requiredEnv": [
+    "DASHBOARD_PASSWORD_HASH",
+    "ENCRYPTION_KEY",
+    "TWITCH_CLIENT_ID"
+  ],
+  "source": "unraid-ca",
+  "supportUrl": "https://github.com/patriqcs/mosbot/issues",
+  "secretFormats": {
+    "ENCRYPTION_KEY": "base64-32"
+  },
+  "configFiles": [
+    {
+      "path": "/config/config.yaml",
+      "seed": "seed/config.yaml",
+      "reason": "MOSBot reads its settings from /config/config.yaml and exits with ENOENT when the file is missing; the Twitch client id and dashboard password hash in it come from the install settings.",
+      "docs": "https://github.com/patriqcs/mosbot#readme"
+    }
+  ],
+  "iconSource": "https://raw.githubusercontent.com/patriqcs/unraid-templates/main/mosbot-icon.png",
+  "iconSha256": "2f8293b2bec532f4bca81d98e134d30da20ae2b84e3c21beecbaf5d046977022"
+}

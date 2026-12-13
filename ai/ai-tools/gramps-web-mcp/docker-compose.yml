@@ -1,0 +1,40 @@
+---
+services:
+  gramps-web-mcp:
+    hostname: gramps-web-mcp
+    container_name: gramps-web-mcp
+    image: ghcr.io/scormave/gramps-web-mcp:2.12.0
+    restart: unless-stopped
+    environment:
+      - TZ=UTC
+      # the owner's own Gramps Web account (the server refuses to start without a login or a refresh token)
+      - GRAMPS_USERNAME=${GRAMPS_USERNAME}
+      - GRAMPS_PASSWORD=${GRAMPS_PASSWORD}
+      - GRAMPS_REFRESH_TOKEN=
+      - GRAMPS_READ_ONLY=false
+      - GRAMPS_CONFIRMATION=when-supported
+      - GRAMPS_REQUIRE_USER_INTERACTION=true
+      - MCP_API_KEY=
+      - MCP_ALLOWED_ORIGINS=
+      - MCP_STATELESS=true
+      - GRAMPS_MUTATION_SERIALIZE=true
+      - GRAMPS_MUTATION_MIN_INTERVAL_MS=0
+      - GRAMPS_MEDIA_RESOURCES_ENABLED=false
+      - GRAMPS_MEDIA_MAX_BYTES=5242880
+      - GRAMPS_MEDIA_ALLOW_PRIVATE=false
+      - GRAMPS_MEDIA_UPLOAD_DIRS=
+      - GRAMPS_MEDIA_UPLOAD_HOSTS=
+      - GRAMPS_MEDIA_UPLOAD_MAX_BYTES=52428800
+      - GRAMPS_LOG_LEVEL=Information
+      - GRAMPS_API_URL=${GRAMPS_API_URL}
+      - GRAMPS_TREE_ID=${GRAMPS_TREE_ID}
+    ports:
+      - 8080:8080/tcp
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/gramps-web-mcp/uploads:/uploads:ro
+networks:
+  proxy:
+    driver: bridge
+    external: true

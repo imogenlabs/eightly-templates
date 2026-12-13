@@ -1,0 +1,24 @@
+---
+services:
+  avenvail-ocr:
+    hostname: avenvail-ocr
+    container_name: avenvail-ocr
+    image: ghcr.io/avenvail/avenvail-ocr:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - OCR_CONCURRENCY=
+      - OCR_TOKEN=${AVENVAIL_OCR_TOKEN}
+    ports:
+      - 8457:8080/tcp
+    networks:
+      - proxy
+    read_only: true
+    tmpfs:
+      - /tmp:size=256m
+networks:
+  proxy:
+    driver: bridge
+    external: true

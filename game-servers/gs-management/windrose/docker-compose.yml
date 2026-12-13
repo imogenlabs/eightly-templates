@@ -1,0 +1,28 @@
+---
+services:
+  windrose:
+    hostname: windrose
+    container_name: windrose
+    image: jcoker85/windrose:latest
+    restart: unless-stopped
+    environment:
+      - PGID=${PGID:-1000}
+      - PUID=${PUID:-1000}
+      - TZ=${TZ:-UTC}
+      # Steam app id of the Windrose dedicated server, downloaded by SteamCMD at first start
+      - GAME_ID=4129620
+      # the image creates its game user with these numbers; they must be numeric
+      - UID=${PUID:-1000}
+      - GID=${PGID:-1000}
+    ports:
+      - 7777:7777/tcp
+      - 7777:7777/udp
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/windrose/serverdata/steamcmd:/serverdata/steamcmd:rw
+      - ${APPFOLDER}/windrose/serverdata/serverfiles:/serverdata/serverfiles:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

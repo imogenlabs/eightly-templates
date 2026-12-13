@@ -1,0 +1,46 @@
+---
+services:
+  excaliself:
+    hostname: excaliself
+    container_name: excaliself
+    image: ghcr.io/maciekzygmunt/excaliself:latest
+    restart: unless-stopped
+    depends_on:
+      excaliself-db:
+        condition: service_healthy
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - TRUSTED_ORIGINS=
+      # The address people open in the browser (used for sign-in links); change it if you reach the app by another name
+      - BASE_URL=${EXCALISELF_BASE_URL:-http://localhost:3000}
+      - DATABASE_URL=postgresql://excaliself:${EXCALISELF_DB_PASSWORD}@excaliself-db:5432/excaliself
+      - BETTER_AUTH_SECRET=${EXCALISELF_SECRET_KEY}
+    ports:
+      - 3000:3000/tcp
+    networks:
+      - proxy
+  excaliself-db:
+    hostname: excaliself-db
+    container_name: excaliself-db
+    image: postgres:17-alpine
+    restart: unless-stopped
+    environment:
+      - POSTGRES_USER=excaliself
+      - POSTGRES_PASSWORD=${EXCALISELF_DB_PASSWORD}
+      - POSTGRES_DB=excaliself
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/excaliself/db:/var/lib/postgresql/data:rw
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U excaliself -d excaliself"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+      start_period: 20s
+networks:
+  proxy:
+    driver: bridge
+    external: true

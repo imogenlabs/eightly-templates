@@ -1,0 +1,21 @@
+{
+  "author": "stoatworks-labs",
+  "description": "Discovers and controls networked AV devices from one dashboard.\n\nNote: This repo already had a hand-written Dockerfile and docker-compose.yml before this fleet sweep, and they are better informed than anything generated — in particular the note about Debian's ffmpeg possibly lacking SRT input support. The generator does NOT overwrite them. Only the CA template and the GHCR workflow are added here.\n\nThis container uses host networking because it discovers devices over mDNS/broadcast, which Docker's bridge network does not reliably forward. In bridge mode discovery finds nothing rather than reporting an error.",
+  "displayName": "flock",
+  "iconUrl": "https://raw.githubusercontent.com/stoatworks-labs/stoatworks-unraid/main/icon.png",
+  "name": "flock",
+  "projectUrl": "https://github.com/stoatworks-labs/flock",
+  "publisher": "stoatworks-labs",
+  "source": "unraid-ca",
+  "supportUrl": "https://github.com/stoatworks-labs/flock/issues",
+  "configFiles": [
+    {
+      "path": "/app/config/flock.toml",
+      "seed": "seed/flock.toml",
+      "reason": "flock binds 0.0.0.0:8080 by default and exits with 'Address already in use' because the box itself uses host port 8080 (flock runs on the host network); this file moves it to 8466.",
+      "docs": "https://github.com/stoatworks-labs/flock/blob/main/config/example.toml"
+    }
+  ],
+  "iconSource": "https://raw.githubusercontent.com/stoatworks-labs/stoatworks-unraid/main/icon.png",
+  "iconSha256": "80bf8121d284d43bf5ba5027ef312bef215c44c43b11166373b2f0ded44a21fd"
+}
