@@ -6,6 +6,18 @@ published, and its GitHub release lists every app folder added, changed, hidden 
 
 A pull request that changes an app folder adds its entry here, under the next release's name.
 
+## catalog-2026.12.12.2
+
+- **Hidden from the store:** Readarr, Enpass and Jellyplist, whose upstream is gone (Michael, 29 Nov: "The
+  upstream doesn't exist anymore. Then it's gone. It's not an app."). They're marked `deprecated`, so new owners
+  never see them, and anyone who already runs one, including someone coming from Unraid, keeps a matching entry.
+  Readarr's maintained fork, Readarr Redux (readarr-redux), and Bookshelf stay in the store.
+- **Hidden from the store:** CapRover, httpYac, Immich CLI, JBOPS, stress and Zimit. Each one is a command-line tool or
+  a one-time setup job that runs once and exits, not an app you open. Like the 39 such entries hidden earlier,
+  their folders stay and anything already installed is untouched.
+- **Hidden from the store, can't run:** Librum (upstream's database setup is broken), Localess (no reachable port)
+  and OnlyOffice Mail Server (exits at start).
+
 ## catalog-2026.12.12
 
 188 apps that failed on Eight.ly v3.0.1, or had not been tested on their current template, now install and work.
@@ -14,9 +26,8 @@ screens on a test box running Eight.ly v3.0.1, where it answered on its page or 
 to open, stayed up with its port checked). What ships here is exactly the template that was tested.
 
 - **Apps that need extra access**, as their upstream projects ask and as on Unraid: Zerobyte, SFTP with Fail2ban
-  and
-  Gerbil need network or system capabilities; Runtipi, Docking Station, Nixopus and HomelabARR's backend use Docker;
-  ImageMaid cleans Plex's own data folder.
+  and Gerbil need network or system capabilities; Runtipi, Docking Station, Nixopus and HomelabARR's backend use
+  Docker; ImageMaid cleans Plex's own data folder.
 
 - **AI (1):** Docling Serve.
 - **Backup (4):** Bitwarden Export, Borgserver, Garage S3 Simple, Zerobyte.
