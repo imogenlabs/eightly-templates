@@ -1,0 +1,16 @@
+{
+  "author": "undermoistmoss",
+  "description": "Dedicated server for Project Zomboid, packaged by indifferentbroccoli. On first start it downloads the game server files from Steam, which is ~7.5GB and can take 10 minutes or more. Wait for the log to show the server is running before trying to connect.\n\nBefore you start\n- Set ADMIN_PASSWORD and RCON_PASSWORD to strong, different passwords. Both are required and are empty by default.\n- Set MEMORY_XMX_GB to less than your free RAM. The default is 8 GB, so check your server has at least that available alongside everything else it runs.\n- Leave PUID at 99 and PGID at 100.\n\nPorts\n- 16261 UDP and 16262 UDP are for players. Only forward them on your router if people outside your home network will join, and keep them matching the DEFAULT_PORT and UDP_PORT variables.\n- 27015 TCP is RCON, the remote admin console. Do NOT forward it on your router or expose it to the internet. Use it only from your own network. Anyone who can reach it and guess the password has full control of the server.\n\nYour data\n- The server-data folder holds your world saves, player data, mods and server settings. This is the folder to back up, so keep it under appdata where the Appdata Backup plugin includes it.\n- The server-files folder is the game itself. It can be re-downloaded from Steam, so you can leave it out of backups to save space.\n- SERVER_NAME sets the name of the save and config. Changing it later starts a separate, new world, so pick it before you play.\n\nUpdates and mods\n- UPDATE_ON_START checks Steam for a new server version every time the container starts.\n- AUTO_MOD_UPDATE restarts the server with an in-game countdown when Workshop mods update. RESTART_DELAY and CHECK_MODS_INTERVAL control the timing. Optional Discord notifications can be set with DISCORD_ENABLED and DISCORD_WEBHOOK.\n- FIX_MOD_CASE fixes upper and lower case file names in mods, which matters on Linux. Leave it on.\n\nTips\n- Turn on Autostart for this container on the Docker tab if you want it to start with the array.\n- Stop the container before restoring a backup or editing the server settings by hand.\n- Check the container Logs if players cannot connect. The first start also creates the admin account from ADMIN_USERNAME and ADMIN_PASSWORD.",
+  "displayName": "ProjectZomboid-Server",
+  "iconUrl": "https://raw.githubusercontent.com/UnderMoistMoss/Unraid-CA/refs/heads/main/icons/pz-server.png",
+  "name": "projectzomboid-server",
+  "projectUrl": "https://projectzomboid.com/",
+  "publisher": "indifferentbroccoli",
+  "requiredEnv": [
+    "ADMIN_PASSWORD",
+    "RCON_PASSWORD"
+  ],
+  "source": "unraid-ca",
+  "iconSource": "https://raw.githubusercontent.com/UnderMoistMoss/Unraid-CA/refs/heads/main/icons/pz-server.png",
+  "iconSha256": "9afc49dce0af9a3fb8a7a9ef44b84b2b913928338dda347d2a0ba86eefb5d4b1"
+}

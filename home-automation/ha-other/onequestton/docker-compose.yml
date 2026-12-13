@@ -1,0 +1,21 @@
+---
+services:
+  onequestton:
+    hostname: onequestton
+    container_name: onequestton
+    image: aurelfluffy/onequestton:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - APP_NAME=One Button One Question
+      - APP_MESSAGE=Let's have fun!
+    ports:
+      - 3000:3000/tcp
+    networks:
+      - proxy
+networks:
+  proxy:
+    driver: bridge
+    external: true

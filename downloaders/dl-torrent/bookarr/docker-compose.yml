@@ -1,0 +1,23 @@
+---
+services:
+  bookarr:
+    hostname: bookarr
+    container_name: bookarr
+    image: ghcr.io/irish199/bookarr:latest
+    restart: unless-stopped
+    environment:
+      - PGID=100
+      - PUID=99
+      - TZ=Etc/UTC
+      - UMASK=000
+    ports:
+      - 8767:8767/tcp
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/bookarr:/config:rw
+      - ${POOL_ROOT:-/mnt}/data/:/data:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

@@ -1,0 +1,26 @@
+---
+services:
+  highbarr:
+    hostname: highbarr
+    container_name: highbarr
+    image: ghcr.io/ghzgod/highbarr:latest
+    restart: unless-stopped
+    environment:
+      - PGID=100
+      - PUID=99
+      - TZ=UTC
+      - RADARR_URL=
+      - RADARR_API_KEY=
+      - SONARR_URL=
+      - SONARR_API_KEY=
+      - HIGHBARR_PUBLIC_URL=
+    ports:
+      - 7676:7676/tcp
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/highbarr:/config:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

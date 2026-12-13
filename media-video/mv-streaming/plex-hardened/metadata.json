@@ -1,0 +1,12 @@
+{
+  "author": "thedudearinoabides",
+  "description": "Plex Media Server, hardened and minimal: a multi-arch image on Wolfi built from Plex's official package (public channel), never installed, no maintainer scripts. tini is PID 1, so --init is not needed. Claim a new server by opening the WebUI from your local network and signing in; there is no PLEX_CLAIM variable. With bridge networking set Settings, Network, LAN Networks. Set the transcoder temporary directory to /transcode. Optional ports (1900/udp DLNA, 32410 and 32412-32414/udp GDM, 32469 DLNA, 8324 Roku) can be added as extra ports, or use host networking. NVIDIA: add --runtime=nvidia to Extra Parameters and the variables NVIDIA_VISIBLE_DEVICES and NVIDIA_DRIVER_CAPABILITIES=all. Intel/AMD: add the /dev/dri device and --group-add with the render group's GID. Runs as nobody:users (99:100) with a read-only root filesystem, all Linux capabilities dropped and no-new-privileges; these flags are in Extra Parameters, so keep them there. Appdata must be owned by 99:100 (Eight.ly creates new appdata folders that way; for data from another image run: chown -R 99:100 on the folder). PUID and PGID are not used. Updates come only as new images, the app's own updater is off. Images are signed with Sigstore cosign, see the image README for how to verify. Eight.ly's Tailscale integration replaces the entrypoint and adds capabilities, so leave it off. Independent build, not affiliated with or supported by the upstream project.",
+  "displayName": "plex-hardened",
+  "iconUrl": "https://raw.githubusercontent.com/plexinc/pms-docker/master/img/plex-server.png",
+  "name": "plex-hardened",
+  "projectUrl": "https://www.plex.tv/",
+  "publisher": "thedudearinoabides",
+  "source": "unraid-ca",
+  "iconSource": "https://raw.githubusercontent.com/plexinc/pms-docker/master/img/plex-server.png",
+  "iconSha256": "2dda2b9c77c35b6a6c0bcced61d4690d967af445ec438f3d07310fa391e9bc68"
+}

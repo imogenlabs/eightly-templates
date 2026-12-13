@@ -1,0 +1,15 @@
+---
+services:
+  sonorium:
+    hostname: sonorium
+    container_name: sonorium
+    image: ghcr.io/synssins/sonorium:latest
+    restart: unless-stopped
+    environment:
+      - PGID=100
+      - PUID=99
+      - TZ=Etc/UTC
+    network_mode: host
+    volumes:
+      - ${APPFOLDER}/sonorium/config:/config:rw
+      - ${APPFOLDER}/sonorium/media:/media/sonorium:rw

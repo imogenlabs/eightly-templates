@@ -1,0 +1,23 @@
+---
+services:
+  rotatarr-ehnkode:
+    hostname: rotatarr-ehnkode
+    container_name: rotatarr-ehnkode
+    image: ehnkode/rotatarr:latest
+    restart: unless-stopped
+    environment:
+      - PGID=100
+      - PUID=99
+      - TZ=Europe/Berlin
+      - ROTATARR_USERNAME=
+      - ROTATARR_PASSWORD=
+    ports:
+      - 7373:7373/tcp
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/rotatarr:/config:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

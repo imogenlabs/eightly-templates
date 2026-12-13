@@ -1,0 +1,29 @@
+---
+services:
+  delugecarousel:
+    hostname: delugecarousel
+    container_name: delugecarousel
+    image: ghcr.io/raymunro/delugecarousel:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - DRY_RUN=true
+      - MIN_SPEED_KBPS=20
+      - STALL_MINUTES=10
+      - LINE_SPEED_MBPS=0
+      - BUSY_PERCENT=80
+      - MAX_ROTATIONS=3
+      - CHECK_SECONDS=10
+      - EXCLUDE_LABEL=
+      - DELUGE_URL=${DELUGE_URL}
+      - DELUGE_PASSWORD=${DELUGE_PASSWORD}
+    ports:
+      - 8113:8113/tcp
+    networks:
+      - proxy
+networks:
+  proxy:
+    driver: bridge
+    external: true

@@ -1,0 +1,22 @@
+---
+services:
+  magnet-bot:
+    hostname: magnet-bot
+    container_name: magnet-bot
+    image: ghcr.io/chonkyvibes/magnet-bot:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+    ports:
+      - 8585:8585/tcp
+    networks:
+      - proxy
+    volumes:
+      - ${POOL_ROOT:-/mnt}/data:/data:rw
+      - ${APPFOLDER}/magnet-bot:/config:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

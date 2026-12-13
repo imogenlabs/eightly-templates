@@ -1,0 +1,15 @@
+---
+services:
+  magpie:
+    hostname: magpie
+    container_name: magpie
+    image: ayerselectronics/magpie:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+    network_mode: host
+    volumes:
+      - ${APPFOLDER}/magpie:/data:rw
+      - ${POOL_ROOT:-/mnt}/media:/media:rw

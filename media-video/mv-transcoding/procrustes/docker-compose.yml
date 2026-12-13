@@ -1,0 +1,37 @@
+---
+services:
+  procrustes:
+    hostname: procrustes
+    container_name: procrustes
+    image: ghcr.io/vhye76/procrustes:latest
+    restart: unless-stopped
+    environment:
+      - PGID=100
+      - PUID=99
+      - TZ=UTC
+      - RENDER_NODE=/dev/dri/renderD128
+      - RENDER_GID=
+      - MEDIA_ENCODE=/encode
+      - MEDIA_CONFIG=/config
+      - LIBRARY_MOVIES=/library/movies
+      - LIBRARY_TV=/library/tv
+      - TLS_HOSTNAMES=localhost,127.0.0.1
+      - TLS_CERT_FILE=fullchain.pem
+      - TLS_KEY_FILE=privkey.pem
+      - DRY_RUN=0
+      - LOG_LEVEL=info
+    ports:
+      - 1491:443/tcp
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/procrustes/media:/media:rw
+      - ${APPFOLDER}/procrustes/encode:/encode:rw
+      - /mnt/cache/appdata/procrustes:/config:rw
+      - ${APPFOLDER}/procrustes/library/movies:/library/movies:ro
+      - ${APPFOLDER}/procrustes/library/tv:/library/tv:ro
+      - ${APPFOLDER}/procrustes/certs:/certs:ro
+networks:
+  proxy:
+    driver: bridge
+    external: true

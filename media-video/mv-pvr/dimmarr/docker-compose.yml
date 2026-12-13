@@ -1,0 +1,24 @@
+---
+services:
+  dimmarr:
+    hostname: dimmarr
+    container_name: dimmarr
+    image: ghcr.io/barisahmet/dimmarr:latest
+    restart: unless-stopped
+    environment:
+      - PGID=100
+      - PUID=99
+      - TZ=UTC
+      - UMASK=022
+    ports:
+      - 7979:7979/tcp
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/dimmarr:/config:rw
+      - ${APPFOLDER}/dimmarr/tv:/tv:rw
+      - ${APPFOLDER}/dimmarr/movies:/movies:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

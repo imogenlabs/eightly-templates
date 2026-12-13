@@ -1,0 +1,43 @@
+---
+services:
+  romarr:
+    hostname: romarr
+    container_name: romarr
+    image: ghcr.io/blizzhacker/romarr:latest
+    restart: unless-stopped
+    environment:
+      - PGID=100
+      - PUID=99
+      - TZ=Etc/UTC
+      - PROWLARR_URL=
+      - PROWLARR_API_KEY=
+      - LIBRARY_KIND=romm
+      - LIBRARY_URL=
+      - LIBRARY_PATH=/roms
+      - LIBRARY_USERNAME=
+      - LIBRARY_PASSWORD=
+      - QBITTORRENT_URL=
+      - QBITTORRENT_USER=
+      - QBITTORRENT_PASS=
+      - SABNZBD_URL=
+      - SABNZBD_API_KEY=
+      - NZBGET_URL=
+      - NZBGET_USER=
+      - NZBGET_PASS=
+      - QBITTORRENT_CATEGORY=romarr
+      - UMASK=002
+      - DAT_PATH=
+      - LOG_LEVEL=INFO
+    ports:
+      - 6868:6868/tcp
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/romarr:/config:rw
+      - ${POOL_ROOT:-/mnt}/roms:/roms:rw
+      - ${POOL_ROOT:-/mnt}/downloads:/downloads:rw
+      - ${APPFOLDER}/romarr/dats:/dats:ro
+networks:
+  proxy:
+    driver: bridge
+    external: true

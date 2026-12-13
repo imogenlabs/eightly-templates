@@ -1,0 +1,30 @@
+---
+services:
+  seerr-hardened:
+    hostname: seerr-hardened
+    container_name: seerr-hardened
+    image: ghcr.io/thedudearinoabides/seerr:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+    ports:
+      - 5055:5055/tcp
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/seerr-hardened:/app/config:rw
+    init: true
+    user: 99:100
+    read_only: true
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+    tmpfs:
+      - /tmp
+networks:
+  proxy:
+    driver: bridge
+    external: true

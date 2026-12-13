@@ -1,0 +1,26 @@
+---
+services:
+  finmeta:
+    hostname: finmeta
+    container_name: finmeta
+    image: ghcr.io/virtext/finmeta:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - FINMETA_SECRET_KEY=
+      - FINMETA_COOKIE_SECURE=
+      - JELLYFIN_API_KEY=
+    ports:
+      - 8765:8765/tcp
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/finmeta:/config:rw
+      - ${POOL_ROOT:-/mnt}/media:/media:rw
+    user: 99:100
+networks:
+  proxy:
+    driver: bridge
+    external: true

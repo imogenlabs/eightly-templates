@@ -1,0 +1,13 @@
+{
+  "author": "dvortsis",
+  "description": "Use an Ajazz AKP05E (or compatible Mirabox) LCD button pad that is plugged into this server as a control surface for Bitfocus Companion. The bridge reads the pad over USB, talks to Companion through its Satellite API, shows Companion's button pictures on the pad and sends key presses, touch-strip taps, swipes and dial turns back. It reconnects by itself if the pad is unplugged or Companion restarts.\n\nSETUP: (1) In Companion enable Settings > Satellite API (port 16622) and switch off Settings > Surfaces > \"Enable connected Mirabox Stream Dock devices\". (2) Set \"Companion host\" below to the IP of the machine running Companion. (3) Set \"USB HID device\" below to the pad's /dev/hidrawN node. The pad appears as two hidraw entries; you need the one whose HID_PHYS ends in /input0. In the Eight.ly terminal run: for d in /sys/class/hidraw/hidraw*; do grep -q 00000300:00003004 $d/device/uevent && echo \"$(basename $d) $(grep HID_PHYS $d/device/uevent)\"; done (for other pads use their USB id). (4) If the container log says \"No supported devices found\", re-check the node, and as a last resort turn Privileged on (Edit, Advanced View) and try again.\n\nOnly the Ajazz AKP05E is verified on real hardware; other Ajazz/Mirabox pads are experimental. If the pad is plugged into another computer instead, run the bridge on that computer (see the project page).",
+  "displayName": "ajazz-companion-bridge",
+  "iconUrl": "https://raw.githubusercontent.com/dvortsis/ajazz-companion-bridge/main/assets/AKP05_icon.png",
+  "name": "ajazz-companion-bridge",
+  "projectUrl": "https://github.com/dvortsis/ajazz-companion-bridge",
+  "publisher": "dvortsis",
+  "source": "unraid-ca",
+  "supportUrl": "https://github.com/dvortsis/ajazz-companion-bridge/issues",
+  "iconSource": "https://raw.githubusercontent.com/dvortsis/ajazz-companion-bridge/main/assets/AKP05_icon.png",
+  "iconSha256": "334fc6d8457eaecee4cdcc40ae396fbc4c3ee1c6478775f59c1371e51372e4b8"
+}
