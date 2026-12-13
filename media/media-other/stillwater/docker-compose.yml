@@ -1,0 +1,26 @@
+---
+services:
+  stillwater:
+    hostname: stillwater
+    container_name: stillwater
+    image: ghcr.io/sydlexius/stillwater:latest
+    restart: unless-stopped
+    environment:
+      - PGID=100
+      - PUID=99
+      - TZ=UTC
+      - SW_ENCRYPTION_KEY=
+      - SW_LOG_LEVEL=info
+      - SW_LOG_FORMAT=json
+      - SW_BASE_PATH=
+    ports:
+      - 1973:1973/tcp
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/stillwater/config:/config:rw
+      - ${APPFOLDER}/stillwater/music:/music:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true
