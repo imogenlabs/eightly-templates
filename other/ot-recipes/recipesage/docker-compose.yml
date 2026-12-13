@@ -1,23 +1,22 @@
-version: "3"
 services:
   recipesage:
-    image: nginx
+    hostname: recipesage
     container_name: recipesage
+    # RecipeSage's own front door: it sends /api to the API and everything else to the web files.
+    # It looks its neighbours up as `static`, `api` and `pushpin`, which are aliases on the app's own network.
+    image: julianpoy/recipesage-selfhost-proxy:2026-08-16
     restart: unless-stopped
+    depends_on:
+      - recipesage-static
+      - recipesage-api
+      - recipesage-pushpin
     ports:
-      - 80:80
-      - 8100:8100
-      - 5432:5432
-    environment:
-      - PUID=${PUID:-1000}
-      - PGID=${PGID:-1000}
-      - TZ=${TZ}
-    volumes:
-      - ${APPFOLDER}/recipesage:/config
+      - 7270:80/tcp
     networks:
       - proxy
+      - recipesage-net
     healthcheck:
-      test: ["CMD-SHELL", "curl -fsS -o /dev/null 'http://127.0.0.1:80/' || exit 1"]
+      test: ["CMD-SHELL", "curl -fsS -o /dev/null http://127.0.0.1:80/ || exit 1"]
       interval: 30s
       timeout: 10s
       retries: 3
@@ -32,7 +31,128 @@ services:
       - "traefik.http.routers.recipesage-rtr.middlewares=chain-authelia@file"
       - "traefik.http.routers.recipesage-rtr.service=recipesage-svc"
       - "traefik.http.services.recipesage-svc.loadbalancer.server.port=80"
+  recipesage-static:
+    hostname: recipesage-static
+    container_name: recipesage-static
+    image: julianpoy/recipesage-selfhost:static-v4.1.0
+    restart: unless-stopped
+    networks:
+      recipesage-net:
+        aliases:
+          - static
+  recipesage-api:
+    hostname: recipesage-api
+    container_name: recipesage-api
+    image: julianpoy/recipesage-selfhost:api-v4.1.0
+    restart: unless-stopped
+    command: ./scripts/selfhost-startup.sh
+    depends_on:
+      recipesage-postgres:
+        condition: service_healthy
+      recipesage-pushpin:
+        condition: service_started
+      recipesage-valkey:
+        condition: service_started
+    environment:
+      - TZ=${TZ:-UTC}
+      # The address the browser uses for this app, ending in /api.
+      - API_PUBLIC_BASE_URL=${RECIPESAGE_API_PUBLIC_URL:-http://localhost:7270/api}
+      - GRIP_KEY=${RECIPESAGE_PUSHPIN_SECRET_KEY}
+      - POSTGRES_DB=recipesage
+      - POSTGRES_USER=recipesage
+      - POSTGRES_PASSWORD=${RECIPESAGE_DB_PASSWORD}
+      - DATABASE_URL=postgresql://recipesage:${RECIPESAGE_DB_PASSWORD}@recipesage-postgres:5432/recipesage
+      - GROCERY_CATEGORIZER_URL=https://grocery-categorizer.recipesage.com/
+      - AI_PROVIDER=openrouter
+      - AI_API_KEY=${RECIPESAGE_AI_API_KEY:-}
+      - AI_MODEL_WEBPAGE=google/gemini-2.5-flash-lite
+      - AI_MODEL_TEXT=google/gemini-2.5-flash-lite
+      - AI_MODEL_OCR=google/gemini-2.5-flash
+      - AI_MODEL_DOCUMENT=google/gemini-2.5-flash
+      - AI_MODEL_MODERATION=google/gemini-2.5-flash
+      - AI_MODEL_VISION=anthropic/claude-sonnet-4.6
+      - AI_MODEL_NUTRITION=google/gemini-2.5-flash-lite
+      - AI_MODEL_ASSISTANT=anthropic/claude-sonnet-4.6
+      - AI_MODEL_ASSISTANT_LOW=google/gemini-2.5-flash
+      - ENVIRONMENT=selfhost
+      - NODE_ENV=selfhost
+      - NODE_OPTIONS=--max-old-space-size=400
+      - MALLOC_ARENA_MAX=2
+      - FILESYSTEM_STORAGE_PATH=/rs-media
+      - STORAGE_TYPE=filesystem
+      - VERBOSE=false
+      - VERSION=selfhost
+      - POSTGRES_HOST=recipesage-postgres
+      - POSTGRES_PORT=5432
+      - POSTGRES_SSL=false
+      - POSTGRES_LOGGING=false
+      - DATABASE_SSL=false
+      - GRIP_URL=http://recipesage-pushpin:5561/
+      - JOB_QUEUE_REDIS_HOST=recipesage-valkey
+    networks:
+      recipesage-net:
+        aliases:
+          - api
+    volumes:
+      - ${APPFOLDER}/recipesage/media:/rs-media:rw
+    # The API has no web page of its own to ask; it is up when the database and queue answer.
+    healthcheck:
+      disable: true
+  recipesage-pushpin:
+    hostname: recipesage-pushpin
+    container_name: recipesage-pushpin
+    # Gives the app live updates (websockets).
+    image: julianpoy/pushpin:2023-09-17
+    restart: unless-stopped
+    entrypoint: /bin/sh -c
+    command:
+      [
+        'sed -i "s/sig_key=changeme/sig_key=$$GRIP_KEY/" /etc/pushpin/pushpin.conf && echo "* $${TARGET},over_http" > /etc/pushpin/routes && pushpin --merge-output',
+      ]
+    environment:
+      - GRIP_KEY=${RECIPESAGE_PUSHPIN_SECRET_KEY}
+      - TARGET=api:3000
+    networks:
+      recipesage-net:
+        aliases:
+          - pushpin
+    healthcheck:
+      disable: true
+  recipesage-postgres:
+    hostname: recipesage-postgres
+    container_name: recipesage-postgres
+    image: postgres:16
+    restart: unless-stopped
+    environment:
+      - TZ=${TZ:-UTC}
+      - POSTGRES_DB=recipesage
+      - POSTGRES_USER=recipesage
+      - POSTGRES_PASSWORD=${RECIPESAGE_DB_PASSWORD}
+    networks:
+      - recipesage-net
+    volumes:
+      - ${APPFOLDER}/recipesage/postgres:/var/lib/postgresql/data:rw
+    healthcheck:
+      test: ["CMD", "pg_isready", "-d", "recipesage", "-U", "recipesage"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+      start_period: 10s
+  recipesage-valkey:
+    hostname: recipesage-valkey
+    container_name: recipesage-valkey
+    image: valkey/valkey:latest
+    restart: unless-stopped
+    networks:
+      - recipesage-net
+    healthcheck:
+      test: ["CMD-SHELL", "valkey-cli ping | grep -q PONG"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
 networks:
   proxy:
     driver: bridge
     external: true
+  recipesage-net:
+    driver: bridge

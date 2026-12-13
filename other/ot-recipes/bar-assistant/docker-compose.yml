@@ -1,23 +1,23 @@
-version: "3"
 services:
   bar-assistant:
-    image: nginx:alpine
+    hostname: bar-assistant
     container_name: bar-assistant
+    # The web page (Salt Rim). The API behind it is bar-assistant-api.
+    image: barassistant/salt-rim:v5
     restart: unless-stopped
-    ports:
-      - 8000:80
-      - 7700:7700
-      - 9090:9090
+    depends_on:
+      - bar-assistant-api
     environment:
-      - PUID=${PUID:-1000}
-      - PGID=${PGID:-1000}
-      - TZ=${TZ}
-    volumes:
-      - ${APPFOLDER}/bar-assistant:/config
+      - TZ=${TZ:-UTC}
+      # The browser calls these two at the address it uses for this box.
+      - API_URL=${BAR_ASSISTANT_API_URL:-http://localhost:8082}
+      - MEILISEARCH_URL=${BAR_ASSISTANT_SEARCH_URL:-http://localhost:7701}
+    ports:
+      - 8083:8080/tcp
     networks:
       - proxy
     healthcheck:
-      test: ["CMD-SHELL", "wget --no-verbose --tries=1 --spider http://127.0.0.1:80/ || exit 1"]
+      test: ["CMD-SHELL", "curl -f http://127.0.0.1:8080/ || exit 1"]
       interval: 30s
       timeout: 10s
       retries: 3
@@ -31,7 +31,73 @@ services:
       - "traefik.http.routers.bar-assistant-rtr.tls.certresolver=cloudflare"
       - "traefik.http.routers.bar-assistant-rtr.middlewares=chain-authelia@file"
       - "traefik.http.routers.bar-assistant-rtr.service=bar-assistant-svc"
-      - "traefik.http.services.bar-assistant-svc.loadbalancer.server.port=80"
+      - "traefik.http.services.bar-assistant-svc.loadbalancer.server.port=8080"
+  bar-assistant-api:
+    hostname: bar-assistant-api
+    container_name: bar-assistant-api
+    image: barassistant/server:v6
+    restart: unless-stopped
+    depends_on:
+      - bar-assistant-search
+      - bar-assistant-redis
+    environment:
+      - TZ=${TZ:-UTC}
+      - APP_URL=${BAR_ASSISTANT_API_URL:-http://localhost:8082}
+      - MEILISEARCH_KEY=${BAR_ASSISTANT_SEARCH_SECRET_KEY}
+      - MEILISEARCH_HOST=http://bar-assistant-search:7700
+      - REDIS_HOST=bar-assistant-redis
+      - CACHE_DRIVER=redis
+      - SESSION_DRIVER=redis
+      - ALLOW_REGISTRATION=${BAR_ASSISTANT_ALLOW_REGISTRATION:-true}
+    ports:
+      - 8082:8080/tcp
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/bar-assistant/data:/var/www/cocktails/storage/bar-assistant:rw
+    healthcheck:
+      test: ["CMD-SHELL", "curl -f http://127.0.0.1:8080/ || exit 1"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 60s
+  bar-assistant-search:
+    hostname: bar-assistant-search
+    container_name: bar-assistant-search
+    # Upstream says never to follow latest: Meilisearch cannot open data written by an older minor version.
+    image: getmeili/meilisearch:v1.50
+    restart: unless-stopped
+    environment:
+      - TZ=${TZ:-UTC}
+      - MEILI_NO_ANALYTICS=true
+      - MEILI_MASTER_KEY=${BAR_ASSISTANT_SEARCH_SECRET_KEY}
+      - MEILI_ENV=production
+    ports:
+      - 7701:7700/tcp
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/bar-assistant/search:/meili_data:rw
+    healthcheck:
+      test: ["CMD-SHELL", "curl -f http://127.0.0.1:7700/health || exit 1"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 30s
+  bar-assistant-redis:
+    hostname: bar-assistant-redis
+    container_name: bar-assistant-redis
+    image: redis:alpine
+    restart: unless-stopped
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/bar-assistant/redis:/data:rw
+    healthcheck:
+      test: ["CMD-SHELL", "redis-cli ping | grep -q PONG"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
 networks:
   proxy:
     driver: bridge

@@ -1,21 +1,28 @@
-version: "3"
 services:
   vuetorrent:
-    image: linuxserver/qbittorrent:latest
+    hostname: vuetorrent
     container_name: vuetorrent
+    # VueTorrent is a web page for qBittorrent. Upstream ships it as a LinuxServer mod that is
+    # added to the qBittorrent image at start, so the image here is qBittorrent by design.
+    image: lscr.io/linuxserver/qbittorrent:latest
     restart: unless-stopped
-    ports:
-      - 8080:8080
-      - 6881:6881
-      - 6881:6881
     environment:
       - PUID=${PUID:-1000}
       - PGID=${PGID:-1000}
-      - TZ=${TZ}
-    volumes:
-      - ${APPFOLDER}/vuetorrent:/config
+      - TZ=${TZ:-UTC}
+      - UMASK=002
+      - WEBUI_PORT=8080
+      - DOCKER_MODS=ghcr.io/vuetorrent/vuetorrent-lsio-mod:latest
+    ports:
+      # 8080 belongs to the box, so the web page is published on 8085.
+      - 8085:8080/tcp
+      - 6881:6881/tcp
+      - 6881:6881/udp
     networks:
       - proxy
+    volumes:
+      - ${APPFOLDER}/vuetorrent/config:/config:rw
+      - unionfs_data:/data
     healthcheck:
       test: ["CMD-SHELL", "curl -f http://127.0.0.1:8080/ || exit 1"]
       interval: 30s
@@ -36,3 +43,10 @@ networks:
   proxy:
     driver: bridge
     external: true
+volumes:
+  unionfs_data:
+    driver: local
+    driver_opts:
+      type: none
+      o: bind
+      device: ${POOL_ROOT:-/mnt}/data
