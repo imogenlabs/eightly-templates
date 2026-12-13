@@ -6,15 +6,25 @@ published, and its GitHub release lists every app folder added, changed, hidden 
 
 A pull request that changes an app folder adds its entry here, under the next release's name.
 
-## catalog-2026.12.13.7
+## catalog-2026.12.13.8
 
 Three apps that installed the wrong program now install the right one. Appwrite had been installing Traefik, a reverse
 proxy; Thrifty also installed Traefik; and MKVPriority installed Sonarr. Each now runs the project it is named for,
 with the companions that project needs: Appwrite brings its whole stack (about twenty containers, including its
 database, Redis and the runner for functions), Thrifty brings its data service, and MKVPriority listens for Sonarr
-and Radarr imports on the same media folder they use. None of the three has been installed on a test box yet.
+and Radarr imports on the same media folder they use.
 
 - **Changed:** Appwrite, MKVPriority, Thrifty.
+
+## catalog-2026.12.13.7
+
+Four apps keep what they work on where it belongs: on the storage array, not in the app's own settings folder.
+Each was installed and checked on an Eight.ly test box.
+
+- **Changed:** ClamAV and ClamAV Clamdscan scan the array read-only; AudioDeck reads the array's music folder;
+  Gameyfin keeps its game library in a games folder on the array, created on first install.
+- **Import:** a template whose feed default is a placeholder folder (such as /path/to/scan) can no longer be
+  imported with it; the generator falls back to the app's own folder and the import gate refuses the placeholder.
 
 ## catalog-2026.12.13.6
 
