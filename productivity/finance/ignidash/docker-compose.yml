@@ -1,32 +1,27 @@
----
-# Ignidash: the app (ignidash) on its own Convex backend, as in upstream's docker-compose.yml.
-# Two one-shot steps run first: one makes the Convex admin key, one deploys the app's functions.
+version: "3"
 services:
   ignidash:
-    image: ghcr.io/schelskedevco/ignidash:latest
+    image: ghcr.io/get-convex/convex-backend:latest
     container_name: ignidash
-    hostname: ignidash
     restart: unless-stopped
-    depends_on:
-      ignidash-convex-init:
-        condition: service_completed_successfully
     ports:
-      - 3000:3000
+      - 3210:3210
+      - 3211:3211
+      - 1:3210
     environment:
-      - NODE_ENV=production
-      - SELF_HOSTED_CONVEX_URL=http://ignidash-convex:3210
-      - SELF_HOSTED_CONVEX_SITE_URL=http://ignidash-convex:3211
-      - SITE_URL=http://${HOST_IP:-localhost}:3000
-      - NEXT_PUBLIC_CONVEX_URL=http://${HOST_IP:-localhost}:3210
-      - NEXT_PUBLIC_CONVEX_SITE_URL=http://${HOST_IP:-localhost}:3211
+      - PUID=${PUID:-1000}
+      - PGID=${PGID:-1000}
+      - TZ=${TZ}
+    volumes:
+      - ${APPFOLDER}/ignidash:/config
     networks:
       - proxy
     healthcheck:
-      test: ["CMD", "wget", "--no-verbose", "--tries=1", "--spider", "http://127.0.0.1:3000/api/health"]
+      test: ["CMD-SHELL", "curl -fsS -o /dev/null 'http://127.0.0.1:3210/' || exit 1"]
       interval: 30s
       timeout: 10s
-      retries: 5
-      start_period: 60s
+      retries: 3
+      start_period: 30s
     labels:
       - "traefik.enable=true"
       - "traefik.docker.network=proxy"
@@ -36,89 +31,7 @@ services:
       - "traefik.http.routers.ignidash-rtr.tls.certresolver=cloudflare"
       - "traefik.http.routers.ignidash-rtr.middlewares=chain-authelia@file"
       - "traefik.http.routers.ignidash-rtr.service=ignidash-svc"
-      - "traefik.http.services.ignidash-svc.loadbalancer.server.port=3000"
-
-  ignidash-convex:
-    image: ghcr.io/convex/convex-backend:latest
-    container_name: ignidash-convex
-    hostname: ignidash-convex
-    restart: unless-stopped
-    # The browser talks to the backend directly, so both ports are published.
-    ports:
-      - 3210:3210
-      - 3211:3211
-    environment:
-      - RUST_LOG=info
-      - RUST_BACKTRACE=1
-      - CONVEX_CLOUD_ORIGIN=http://${HOST_IP:-localhost}:3210
-      - CONVEX_SITE_ORIGIN=http://${HOST_IP:-localhost}:3211
-    volumes:
-      - ${APPFOLDER}/ignidash:/convex/data
-    networks:
-      - proxy
-    healthcheck:
-      test: ["CMD", "curl", "-f", "http://127.0.0.1:3210/version"]
-      interval: 10s
-      timeout: 5s
-      retries: 10
-      start_period: 20s
-    stop_signal: SIGINT
-    stop_grace_period: 10s
-
-  # One-shot: stores the Convex admin key where the init step can read it (upstream's convex-admin-key.sh).
-  ignidash-convex-admin-key:
-    image: ghcr.io/convex/convex-backend:latest
-    container_name: ignidash-convex-admin-key
-    hostname: ignidash-convex-admin-key
-    restart: "no"
-    depends_on:
-      ignidash-convex:
-        condition: service_healthy
-    entrypoint:
-      - /bin/sh
-      - -c
-      - |
-        set -eu
-        if [ -s /credentials/admin-key ]; then echo 'Reusing the stored Convex admin credential.'; exit 0; fi
-        mkdir -p /credentials
-        cd /convex
-        umask 077
-        ./generate_admin_key.sh > /credentials/admin-key.tmp
-        test -s /credentials/admin-key.tmp
-        chown 1001:1001 /credentials/admin-key.tmp
-        chmod 600 /credentials/admin-key.tmp
-        mv /credentials/admin-key.tmp /credentials/admin-key
-        echo 'Stored the Convex admin credential.'
-    volumes:
-      - ${APPFOLDER}/ignidash:/convex/data
-      - ${APPFOLDER}/ignidash/credentials:/credentials
-    networks:
-      - proxy
-
-  # One-shot: pushes the app's settings and functions into Convex and runs its migrations.
-  ignidash-convex-init:
-    image: ghcr.io/schelskedevco/ignidash-convex-init:latest
-    container_name: ignidash-convex-init
-    hostname: ignidash-convex-init
-    restart: "no"
-    depends_on:
-      ignidash-convex:
-        condition: service_healthy
-      ignidash-convex-admin-key:
-        condition: service_completed_successfully
-    environment:
-      - CONVEX_SELF_HOSTED_URL=http://ignidash-convex:3210
-      - CONVEX_ADMIN_KEY_FILE=/run/ignidash/admin-key
-      - SELF_HOSTED=true
-      - SITE_URL=http://${HOST_IP:-localhost}:3000
-      - NEXT_PUBLIC_CONVEX_URL=http://${HOST_IP:-localhost}:3210
-      - NEXT_PUBLIC_CONVEX_SITE_URL=http://${HOST_IP:-localhost}:3211
-      - BETTER_AUTH_SECRET=${IGNIDASH_AUTH_SECRET}
-      - CONVEX_API_SECRET=${IGNIDASH_API_SECRET}
-    volumes:
-      - ${APPFOLDER}/ignidash/credentials:/run/ignidash:ro
-    networks:
-      - proxy
+      - "traefik.http.services.ignidash-svc.loadbalancer.server.port=3210"
 networks:
   proxy:
     driver: bridge
