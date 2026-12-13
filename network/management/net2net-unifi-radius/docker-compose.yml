@@ -1,0 +1,25 @@
+---
+services:
+  net2net-unifi-radius:
+    hostname: net2net-unifi-radius
+    container_name: net2net-unifi-radius
+    image: botchris/net2netunifiradius:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - RADIUS_SERVER_NAME=radius.net2net.local
+      - ADMIN_PASSWORD=${ADMIN_PASSWORD}
+    ports:
+      - 8088:8080/tcp
+      - 1812:1812/udp
+      - 1813:1813/udp
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/net2net-unifi-radius/data:/data:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

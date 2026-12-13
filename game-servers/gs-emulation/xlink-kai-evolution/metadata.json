@@ -9,5 +9,13 @@
   "iconSource": "https://raw.githubusercontent.com/ich777/docker-templates/master/ich777/images/xlinkkai.png",
   "iconSha256": "de05477b9cfcc0edcf5c0a70e0a604e0c600f20b930015ac8bc0e8c674445afd",
   "upstream": "keep",
-  "upstreamReason": "updates its app at start"
+  "upstreamReason": "updates its app at start",
+  "configFiles": [
+    {
+      "path": "/xlinkkaievolution/kaiengine.conf",
+      "seed": "seed/kaiengine.conf",
+      "reason": "The start script only runs `kaiengine --writedefaultconfig` when this file is missing, and that step ended the container on the sweep; with the file present the engine starts directly and rewrites any missing setting to its default.",
+      "docs": "https://github.com/ich777/docker-xlink-kai-evolution/blob/master/scripts/start-server.sh"
+    }
+  ]
 }

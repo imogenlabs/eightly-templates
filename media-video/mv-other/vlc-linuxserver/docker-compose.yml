@@ -1,0 +1,25 @@
+---
+services:
+  vlc-linuxserver:
+    hostname: vlc-linuxserver
+    container_name: vlc-linuxserver
+    image: lscr.io/linuxserver/vlc:latest
+    restart: unless-stopped
+    environment:
+      - PGID=100
+      - PUID=99
+      - TZ=UTC
+      - VLC_CLI=--no-qt-minimal-view
+      - UMASK=022
+    ports:
+      - 3000:3000/tcp
+      - 3001:3001/tcp
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/vlc-linuxserver/config:/config:rw
+    shm_size: 1gb
+networks:
+  proxy:
+    driver: bridge
+    external: true

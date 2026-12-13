@@ -1,0 +1,28 @@
+---
+services:
+  cookdex:
+    hostname: cookdex
+    container_name: cookdex
+    image: ghcr.io/thekannen/cookdex:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - WEB_SSL=true
+      - WEB_BASE_PATH=/cookdex
+      - MO_WEBUI_MASTER_KEY=
+    ports:
+      - 4820:4820/tcp
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/cookdex/cache:/app/cache:rw
+      - ${APPFOLDER}/cookdex/logs:/app/logs:rw
+      - ${APPFOLDER}/cookdex/reports:/app/reports:rw
+    extra_hosts:
+      - host.docker.internal:host-gateway
+networks:
+  proxy:
+    driver: bridge
+    external: true

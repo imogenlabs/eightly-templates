@@ -1,0 +1,29 @@
+---
+services:
+  plexgaps:
+    hostname: plexgaps
+    container_name: plexgaps
+    image: ghcr.io/raymunro/plexgaps:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=Europe/London
+      - PLEX_URL=
+      - PLEX_TOKEN=
+      - TMDB_API_KEY=
+      - PLEX_TV_LIBRARIES=
+      - PLEX_MOVIE_LIBRARIES=
+      - SCAN_INTERVAL_HOURS=24
+      - INCLUDE_SPECIALS=false
+      - INCLUDE_UNAIRED=false
+    ports:
+      - 8686:8686/tcp
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/plexgaps:/config:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

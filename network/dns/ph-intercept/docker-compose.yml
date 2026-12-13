@@ -1,0 +1,62 @@
+---
+services:
+  ph-intercept:
+    hostname: ph-intercept
+    container_name: ph-intercept
+    image: m00grin/ph-intercept:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - BLOCKER_PASSWORD=
+      - BLOCKER_USERNAME=
+      - BLOCKER_TOKEN=
+      - BG_MODE=starfield
+      - SKY_PRESET=summer_triangle
+      - BG_IMAGE=
+      - RETURN_URL=
+      - READ_ONLY=false
+      - LOG_LEVEL=info
+      - HIDE_CLIENT=false
+      - HIDE_DOMAIN=false
+      - BLOCKER_TYPE=
+      - BLOCKER_VERIFY_SSL=true
+      - BLOCKER_DASHBOARD=
+      - IGNORE_DOMAINS=
+      - IGNORE_CLIENTS=
+      - BLOCKER_IGNORE_DOMAINS=
+      - BLOCKER_IGNORE_CLIENTS=
+      - TECHNITIUM_TOTP=
+      - TECHNITIUM_QUERY_LOG_APP=Query Logs (Sqlite)
+      - TECHNITIUM_QUERY_LOG_CLASS=QueryLogsSqlite.App
+      - BLOCKY_LOG_DIR=
+      - BLOCKER2_URL=
+      - BLOCKER2_PASSWORD=
+      - BLOCKER2_USERNAME=
+      - BLOCKER2_TOKEN=
+      - BLOCKER2_TYPE=
+      - BLOCKER2_VERIFY_SSL=true
+      - BLOCKER2_DASHBOARD=
+      - BLOCKER2_IGNORE_DOMAINS=
+      - BLOCKER2_IGNORE_CLIENTS=
+      - TECHNITIUM2_TOTP=
+      - BLOCKY2_LOG_DIR=
+      - BLOCKER_URL=${BLOCKER_URL}
+    ports:
+      - 4653:4653/tcp
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/ph-intercept/blocky-logs:/blocky-logs:ro
+      - ${APPFOLDER}/ph-intercept/blocky2-logs:/blocky2-logs:ro
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+    mem_limit: 128m
+    pids_limit: 20
+networks:
+  proxy:
+    driver: bridge
+    external: true

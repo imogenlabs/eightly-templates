@@ -1,0 +1,27 @@
+---
+services:
+  tezca:
+    hostname: tezca
+    container_name: tezca
+    image: ghcr.io/alexjsp/tezca-server:latest
+    restart: unless-stopped
+    environment:
+      - PGID=100
+      - PUID=99
+      - TZ=UTC
+      - TEZCA_SERVER_NAME=Tezca
+      - TEZCA_MAX_BLOB_MB=100
+      - TEZCA_GUEST_QUOTA_MB=1024
+      - TEZCA_HISTORY_DAYS=30
+      - TEZCA_PUBLIC_URL=${TEZCA_PUBLIC_URL}
+    ports:
+      - 8089:8080/tcp
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/tezca:/data:rw
+    user: 0:0
+networks:
+  proxy:
+    driver: bridge
+    external: true

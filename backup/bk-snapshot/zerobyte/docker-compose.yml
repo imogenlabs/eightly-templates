@@ -11,6 +11,11 @@ services:
       - TZ=America/Toronto
       - BASE_URL=http://localhost:4096
       - APP_SECRET=${ZEROBYTE_APP_SECRET}
+    # upstream: SYS_ADMIN and /dev/fuse let Zerobyte mount NFS, SMB and WebDAV shares
+    cap_add:
+      - SYS_ADMIN
+    devices:
+      - /dev/fuse:/dev/fuse
     ports:
       - 4096:4096/tcp
     networks:

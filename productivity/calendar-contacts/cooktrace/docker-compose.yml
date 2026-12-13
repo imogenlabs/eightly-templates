@@ -1,0 +1,29 @@
+---
+services:
+  cooktrace:
+    hostname: cooktrace
+    container_name: cooktrace
+    image: ghcr.io/traceapps/cooktrace:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - INSECURE_COOKIES=1
+      - BASE_URL=
+      - RECOVERY_TOKEN=
+      - LOG_LEVEL=info
+      - DB_PATH=/data/db/cooktrace.db
+      - UPLOADS_PATH=/data/uploads
+      - JWT_SECRET=${JWT_SECRET}
+    ports:
+      - 3003:3003/tcp
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/cooktrace/db:/data/db:rw
+      - ${APPFOLDER}/cooktrace/uploads:/data/uploads:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

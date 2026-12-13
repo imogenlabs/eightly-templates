@@ -1,0 +1,29 @@
+---
+services:
+  stockinfo:
+    hostname: stockinfo
+    container_name: stockinfo
+    image: mangolila/stockinfo:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - REFRESH_INTERVAL_HOURS=6
+      - REFRESH_INTERVAL_MINUTES=
+      - CACHE_TTL_HOURS=6
+      - METADATA_TTL_DAYS=7
+      - DEFAULT_EXCHANGE=XETR
+      - STRICT_EXCHANGE=false
+      - FX_TTL_HOURS=1
+      - OPENFIGI_API_KEY=
+    ports:
+      - 8000:8000/tcp
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/stockinfo:/data:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

@@ -1,0 +1,31 @@
+---
+services:
+  reelspace:
+    hostname: reelspace
+    container_name: reelspace
+    image: ghcr.io/bgriffin63/reelspace:latest
+    restart: unless-stopped
+    environment:
+      - PGID=100
+      - PUID=99
+      - TZ=America/Chicago
+      - UMASK=022
+      - REELSPACE_LOG_LEVEL=INFO
+      - REELSPACE_AUTH_ENABLED=false
+    ports:
+      - 8080:8080/tcp
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/reelspace:/config:rw
+      - ${POOL_ROOT:-/mnt}/Media:/data/media:ro
+      - ${APPFOLDER}/reelspace/data/shares:/data/shares:ro
+      - ${APPFOLDER}/reelspace/data/downloads:/data/downloads:ro
+      - ${APPFOLDER}/reelspace/data/vms:/data/vms:ro
+      - ${APPFOLDER}/reelspace/data/appdata:/data/appdata:ro
+    security_opt:
+      - no-new-privileges:true
+networks:
+  proxy:
+    driver: bridge
+    external: true

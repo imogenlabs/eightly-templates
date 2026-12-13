@@ -1,0 +1,33 @@
+---
+services:
+  trawl:
+    hostname: trawl
+    container_name: trawl
+    image: ghcr.io/germondai/trawl:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - BROWSER_POOL_SIZE=3
+      - REDIS_URL=
+      - PROXY_URL=
+      - RESIDENTIAL_PROXY_URL=
+      - MITM_PROXY_ENABLED=false
+      - MITM_PROXY_HOST=0.0.0.0
+      - MITM_PROXY_MAX_TIER=
+      - MITM_PROXY_DEBUG=false
+      - STT_URL=
+      - STT_API_KEY=
+    ports:
+      - 8191:8191/tcp
+      - 8192:8192/tcp
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/trawl:/data:rw
+    shm_size: 1g
+networks:
+  proxy:
+    driver: bridge
+    external: true

@@ -9,6 +9,13 @@ services:
       - PGID=${PGID:-1000}
       - PUID=${PUID:-1000}
       - TZ=${TZ:-UTC}
+      # Unraid's template sets these (ich777); without GAME_ID steamcmd downloads nothing and the server cannot start
+      - "GAME_ID=203300"
+      - "SRV_NAME=Army Docker"
+      - "GAME_PARAMS=-port=7778 -SAP=8778 -SQP=27015 -aauregion=1 -log=Server.log"
+      - "USERNAME="
+      - "VALIDATE="
+      - "PASSWRD="
     ports:
       - 7778:7778/udp
       - 8778:8778/udp

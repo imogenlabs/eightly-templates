@@ -1,0 +1,29 @@
+---
+services:
+  lx-family:
+    hostname: lx-family
+    container_name: lx-family
+    image: ghcr.io/laxxx-lab/lx-family-planner:latest
+    restart: unless-stopped
+    environment:
+      - PGID=100
+      - PUID=99
+      - TZ=Europe/Berlin
+      - REGISTRATION_MODE=first-family
+      - REGISTRATION_INVITE_CODE=
+      - PUBLIC_FAMILY_DIRECTORY=false
+      - SESSION_COOKIE_SECURE=auto
+      - DATABASE_FILE=/app/data/family_planner.sqlite
+      - LEGACY_DATABASE_FILE=/app/data/family_db.json
+      - APP_SECRET=${APP_SECRET}
+    ports:
+      - 3001:3001/tcp
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/lx-family-planner/data:/app/data:rw
+      - ${APPFOLDER}/lx-family-planner/backups:/app/backups:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

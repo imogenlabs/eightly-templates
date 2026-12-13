@@ -1,0 +1,28 @@
+---
+services:
+  nextime:
+    hostname: nextime
+    container_name: nextime
+    image: ghcr.io/derkezorm/nextime:latest
+    restart: unless-stopped
+    environment:
+      - PGID=100
+      - PUID=99
+      - TZ=
+      - NEXTIME_SETUP_TOKEN=
+      - NEXTIME_PUBLIC_URL=
+      - NEXTIME_TRUSTED_PROXIES=
+      - NEXTIME_PORT=
+      - NEXTIME_SECRET_KEY=
+      - NEXTIME_PLACES_URL=
+      - NEXTIME_TILES_URL=
+    ports:
+      - 8585:8000/tcp
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/nextime:/data:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

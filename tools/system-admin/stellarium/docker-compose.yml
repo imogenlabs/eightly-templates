@@ -1,0 +1,26 @@
+---
+services:
+  stellarium:
+    hostname: stellarium
+    container_name: stellarium
+    image: junkerderprovinz/stellarium:latest
+    restart: unless-stopped
+    environment:
+      - PGID=100
+      - PUID=99
+      - TZ=Europe/Vienna
+      - CUSTOM_USER=
+      - PASSWORD=
+      - UMASK=000
+    ports:
+      - 3001:3001/tcp
+      - 3000:3000/tcp
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/stellarium:/config:rw
+    shm_size: 1gb
+networks:
+  proxy:
+    driver: bridge
+    external: true

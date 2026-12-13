@@ -1,0 +1,28 @@
+---
+services:
+  jellyfin-linuxserver:
+    hostname: jellyfin-linuxserver
+    container_name: jellyfin-linuxserver
+    image: lscr.io/linuxserver/jellyfin:latest
+    restart: unless-stopped
+    environment:
+      - PGID=100
+      - PUID=99
+      - TZ=UTC
+      - JELLYFIN_PublishedServerUrl=http://192.168.0.5
+      - UMASK=022
+    ports:
+      - 8096:8096/tcp
+      - 8920:8920/tcp
+      - 7359:7359/udp
+      - 1900:1900/udp
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/jellyfin-linuxserver/config:/config:rw
+      - ${APPFOLDER}/jellyfin-linuxserver/data/tvshows:/data/tvshows:rw
+      - ${APPFOLDER}/jellyfin-linuxserver/data/movies:/data/movies:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

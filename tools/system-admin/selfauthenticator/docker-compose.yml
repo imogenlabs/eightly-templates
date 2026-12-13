@@ -1,0 +1,24 @@
+---
+services:
+  selfauthenticator:
+    hostname: selfauthenticator
+    container_name: selfauthenticator
+    image: ghcr.io/s3lfcod3r/selfauthenticator:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=Europe/Berlin
+      - SELFAUTH_ALLOW_REGISTRATION=true
+      - SELFAUTH_DB_PATH=/data/selfauthenticator.db
+      - SELFAUTH_SECRET=${SELFAUTH_SECRET}
+    ports:
+      - 8091:8091/tcp
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/selfauthenticator/data:/data:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

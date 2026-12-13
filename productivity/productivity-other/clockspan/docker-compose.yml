@@ -1,0 +1,32 @@
+---
+services:
+  clockspan:
+    hostname: clockspan
+    container_name: clockspan
+    image: ghcr.io/geransmith/clockspan:latest
+    restart: unless-stopped
+    environment:
+      - PGID=100
+      - PUID=99
+      - TZ=UTC
+      - AUTH_MODE=none
+      - APP_URL=
+      - ALLOWED_HOSTS=
+      - TRUST_PROXY=
+      - COOKIE_SECURE=
+      - SESSION_TTL_DAYS=30
+      - RETENTION_DAYS=
+      - OIDC_ISSUER=
+      - OIDC_CLIENT_ID=
+      - OIDC_CLIENT_SECRET=
+      - OIDC_SCOPES=openid profile email
+    ports:
+      - 8080:8080/tcp
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/clockspan:/data:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

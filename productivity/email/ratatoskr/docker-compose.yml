@@ -1,0 +1,52 @@
+---
+services:
+  ratatoskr:
+    hostname: ratatoskr
+    container_name: ratatoskr
+    image: ghcr.io/magnuspihl/ratatoskr:latest
+    restart: unless-stopped
+    environment:
+      - PGID=100
+      - PUID=99
+      - TZ=UTC
+      - UMASK=
+      - RATATOSKR_TRUST_PROXY=true
+      - RATATOSKR_PASSWORD_LOGIN=
+      - RATATOSKR_REGISTRATION=first
+      - OIDC_ISSUER_URL=
+      - OIDC_CLIENT_ID=
+      - OIDC_CLIENT_SECRET=
+      - OIDC_LABEL=
+      - OIDC_SCOPES=openid email profile
+      - RATATOSKR_BLOCK_PRIVATE_MAIL_HOSTS=false
+      - RATATOSKR_DEFAULT_IMAP_HOST=
+      - RATATOSKR_DEFAULT_SMTP_HOST=
+      - RATATOSKR_DEFAULT_IMAP_SECURITY=
+      - RATATOSKR_DEFAULT_SMTP_SECURITY=
+      - RATATOSKR_DEFAULT_IMAP_PORT=
+      - RATATOSKR_DEFAULT_SMTP_PORT=
+      - RATATOSKR_DEFAULT_MAIL_USERNAME=
+      - RATATOSKR_DEFAULT_EMAIL=
+      - RATATOSKR_DEFAULT_DISPLAY_NAME=
+      - RATATOSKR_DEFAULT_ACCOUNT_LABEL=
+      - RATATOSKR_CACHE=true
+      - RATATOSKR_CACHE_MESSAGES=2000
+      - RATATOSKR_CACHE_MAX_BODY_MB=1
+      - RATATOSKR_CACHE_ACCOUNT_MB=200
+      - RATATOSKR_MAX_MESSAGE_MB=50
+      - RATATOSKR_MAX_UPLOAD_MB=25
+      - RATATOSKR_IMAP_IDLE_TIMEOUT=300
+      - RATATOSKR_VAPID_SUBJECT=
+      - LOG_LEVEL=info
+      - RATATOSKR_BASE_URL=${RATATOSKR_BASE_URL}
+      - RATATOSKR_SECRET_KEY=${RATATOSKR_SECRET_KEY}
+    ports:
+      - 8080:8080/tcp
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/ratatoskr:/data:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

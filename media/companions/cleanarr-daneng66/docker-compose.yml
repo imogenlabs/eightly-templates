@@ -1,0 +1,27 @@
+---
+services:
+  cleanarr-daneng66:
+    hostname: cleanarr-daneng66
+    container_name: cleanarr-daneng66
+    image: ghcr.io/daneng66/cleanarr:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - CLEANARR_API_KEY=
+      - SECRET_KEY=
+      - LOG_LEVEL=info
+    ports:
+      - 8085:8080/tcp
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/cleanarr:/data:rw
+    user: 99:100
+    healthcheck:
+      start_period: 10s
+networks:
+  proxy:
+    driver: bridge
+    external: true

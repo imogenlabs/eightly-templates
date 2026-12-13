@@ -1,0 +1,52 @@
+---
+services:
+  valheim-thunderstore:
+    hostname: valheim-thunderstore
+    container_name: valheim-thunderstore
+    image: ghcr.io/czerwonowlosy666/valheim-unraid:latest
+    restart: unless-stopped
+    environment:
+      - PGID=100
+      - PUID=99
+      - TZ=Europe/London
+      - SERVER_NAME=My Valheim Server
+      - WORLD_NAME=Dedicated
+      - WORLD_SEED=
+      - SERVER_PUBLIC=false
+      - CROSSPLAY=false
+      - ADMINS=
+      - MODS=
+      - THUNDERSTORE_PROFILE_CODE=
+      - MODS_EXCLUDE=
+      - PROFILE_PIN_VERSIONS=false
+      - PROFILE_IMPORT_CONFIGS=true
+      - BEPINEX_ENABLED=false
+      - AUTO_UPDATE=true
+      - SERVER_AUTO_UPDATE=true
+      - MODS_AUTO_UPDATE=true
+      - UPDATE_CHECK_INTERVAL=60
+      - UPDATE_WHEN_IDLE=true
+      - UPDATE_MAX_WAIT=360
+      - STEAM_BRANCH=public
+      - STEAM_BRANCH_PASSWORD=
+      - WORLD_PRESET=
+      - WORLD_MODIFIERS=
+      - WORLD_KEYS=
+      - BACKUP_ON_RESTART=true
+      - BACKUP_KEEP=10
+      - SERVER_PORT=2456
+      - SERVER_ARGS=
+      - SERVER_PASS=${SERVER_PASS}
+    ports:
+      - 2456:2456/udp
+      - 2457:2457/udp
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/valheim/data:/config:rw
+      - ${APPFOLDER}/valheim/server:/opt/valheim:rw
+    stop_grace_period: 120s
+networks:
+  proxy:
+    driver: bridge
+    external: true

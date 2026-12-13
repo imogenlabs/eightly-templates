@@ -1,0 +1,30 @@
+---
+services:
+  preludarr:
+    hostname: preludarr
+    container_name: preludarr
+    image: ghcr.io/shedman214/preludarr:latest
+    restart: unless-stopped
+    environment:
+      - PGID=100
+      - PUID=99
+      - TZ=UTC
+      - UMASK=002
+      - TMDB_API_KEY=
+      - PRELUDARR_EXTRA_ALLOWED_HOSTS=
+      - PRELUDARR_PUBLIC_URL=
+      - POSTER_BACKGROUND_ENABLED=auto
+      - PRELUDARR_MANUAL_INSTALL_ENABLED=0
+      - PRELUDARR_UPDATE_CHECK=1
+    ports:
+      - 8788:8787/tcp
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/preludarr:/config:rw
+      - ${APPFOLDER}/preludarr/media/tv_shows:/media/tv_shows:rw
+      - ${APPFOLDER}/preludarr/media/movies:/media/movies:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

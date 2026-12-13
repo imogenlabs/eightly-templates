@@ -1,0 +1,30 @@
+---
+services:
+  prusa-connect-prusa3d:
+    hostname: prusa-connect-prusa3d
+    container_name: prusa-connect-prusa3d
+    image: ghcr.io/prusa3d/prusa-connect:0.1.0-beta.2
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+    ports:
+      - 8080:8080/tcp
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/prusa-connect/config.d:/config/config.d:rw
+      - ${APPFOLDER}/prusa-connect/data:/data:rw
+      - ${APPFOLDER}/prusa-connect/files:/files:rw
+      - ${APPFOLDER}/prusa-connect/storage:/storage:rw
+      - ${APPFOLDER}/prusa-connect/tmp:/tmp:rw
+    read_only: true
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+networks:
+  proxy:
+    driver: bridge
+    external: true

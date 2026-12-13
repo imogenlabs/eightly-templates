@@ -1,0 +1,35 @@
+---
+services:
+  borrowarr:
+    hostname: borrowarr
+    container_name: borrowarr
+    image: everettiv/borrowarr:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - BORROWARR_MEDIA=/media
+      - BORROWARR_DOWNLOADS=/downloads
+      - BORROWARR_ENSURE_MEDIA_DIRS=false
+      - SQLITE_STORAGE_PATH=/app/data/database.sqlite
+      - NODE_ENV=production
+      - API_PORT=3013
+      - CLIENT_PORT=3012
+      - TMDB_API=
+      - TMDB_API_READ=
+    ports:
+      - 3012:3012/tcp
+      - 3013:3013/tcp
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/borrowarr:/app/data:rw
+      - ${POOL_ROOT:-/mnt}/media:/media:rw
+      - ${POOL_ROOT:-/mnt}/downloads:/downloads:rw
+    extra_hosts:
+      - host.docker.internal:host-gateway
+networks:
+  proxy:
+    driver: bridge
+    external: true

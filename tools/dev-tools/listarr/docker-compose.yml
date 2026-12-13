@@ -1,0 +1,25 @@
+---
+services:
+  listarr:
+    hostname: listarr
+    container_name: listarr
+    image: fisherd91/listarr:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - LOG_LEVEL=INFO
+      - LISTARR_SECRET_KEY=
+      - SECURE_COOKIES=false
+      - FLASK_DEBUG=false
+    ports:
+      - 5000:5000/tcp
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/listarr:/app/instance:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

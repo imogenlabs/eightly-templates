@@ -1,0 +1,28 @@
+---
+services:
+  watchsense:
+    hostname: watchsense
+    container_name: watchsense
+    image: ghcr.io/peppeg/watchsense:latest
+    restart: unless-stopped
+    environment:
+      - PGID=100
+      - PUID=99
+      - TZ=UTC
+      - TMDB_API_KEY=
+      - LLM_BASE_URL=
+      - LLM_API_KEY=
+      - LLM_MODEL=
+      - WATCHSENSE_TOKEN=
+      - WATCHSENSE_SECRET_KEY=
+    ports:
+      - 3000:3000/tcp
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/watchsense/data:/app/data:rw
+      - ${APPFOLDER}/watchsense/exports:/app/exports:ro
+networks:
+  proxy:
+    driver: bridge
+    external: true

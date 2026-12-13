@@ -1,0 +1,24 @@
+---
+services:
+  openscrub:
+    hostname: openscrub
+    container_name: openscrub
+    image: pharmhero/openscrub:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - OPENSCRUB_TOKEN=
+      - OPENSCRUB_MEDIA_ROOT=/media
+    ports:
+      - 8384:8384/tcp
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/openscrub:/root/.local/share/OpenScrub:rw
+      - ${POOL_ROOT:-/mnt}/media:/media:ro
+networks:
+  proxy:
+    driver: bridge
+    external: true

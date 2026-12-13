@@ -1,0 +1,24 @@
+---
+services:
+  pantrix-browser:
+    hostname: pantrix-browser
+    container_name: pantrix-browser
+    image: ghcr.io/007darkmatter5/pantrix-browser:production
+    restart: unless-stopped
+    environment:
+      - PGID=100
+      - PUID=99
+      - TZ=UTC
+      - CUSTOM_USER=${CUSTOM_USER}
+      - PASSWORD=${PASSWORD}
+    ports:
+      - 3011:3001/tcp
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/pantrix-browser:/config:rw
+    shm_size: 1gb
+networks:
+  proxy:
+    driver: bridge
+    external: true

@@ -1,0 +1,25 @@
+---
+services:
+  cliproxyapi:
+    hostname: cliproxyapi
+    container_name: cliproxyapi
+    image: ghcr.io/ozoneh3/cliproxyapi-unraid:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - API_PUBLIC_PORT=8317
+      - WEBUI_SECURE_COOKIE=false
+      - WEBUI_PASSWORD=${WEBUI_PASSWORD}
+    ports:
+      - 8317:8317/tcp
+      - 8318:8318/tcp
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/cliproxyapi:/data:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

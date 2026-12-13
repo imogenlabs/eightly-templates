@@ -1,0 +1,26 @@
+---
+services:
+  cantinarr:
+    hostname: cantinarr
+    container_name: cantinarr
+    image: ghcr.io/windoze95/cantinarr:latest
+    restart: unless-stopped
+    environment:
+      - PGID=100
+      - PUID=99
+      - TZ=UTC
+      - CANTINARR_PUSH_GATEWAY_URL=https://push.cantinarr.com
+      - CANTINARR_ARR_CALLBACK_URL=
+      - CANTINARR_MEDIA_ROOTS=
+      - CANTINARR_OAUTH_ISSUER=
+    ports:
+      - 8585:8585/tcp
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/cantinarr:/config:rw
+      - ${APPFOLDER}/cantinarr/media:/media:ro
+networks:
+  proxy:
+    driver: bridge
+    external: true

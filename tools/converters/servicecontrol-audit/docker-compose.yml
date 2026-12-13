@@ -5,18 +5,27 @@ services:
     container_name: servicecontrol-audit
     image: particular/servicecontrol-audit:latest
     restart: unless-stopped
+    # Creates the message queues on first start, then runs (docs.particular.net, "Simplified setup").
+    command: ["--setup-and-run"]
+    depends_on:
+      servicecontrol-audit-db:
+        condition: service_healthy
+      servicecontrol-audit-rabbitmq:
+        condition: service_healthy
     environment:
       - PGID=${PGID:-1000}
       - PUID=${PUID:-1000}
       - TZ=${TZ:-UTC}
-      - RAVENDB_CONNECTIONSTRING=http://servicecontrol-db:8080
-      - SERVICECONTROLQUEUEADDRESS=Particular.ServiceControl
+      # The message broker is the RabbitMQ below, set up as in upstream's PlatformContainerExamples. To audit
+      # endpoints on another broker, change these two (valid names: docs.particular.net/servicecontrol/transports).
+      - TRANSPORTTYPE=RabbitMQ.QuorumConventionalRouting
+      - CONNECTIONSTRING=host=servicecontrol-audit-rabbitmq;username=audit;password=${SERVICECONTROL_AUDIT_RABBITMQ_PASSWORD}
+      - STORAGETYPE=PostgreSQL
+      - DATABASE_CONNECTIONSTRING=Host=servicecontrol-audit-db;Port=5432;Database=servicecontrol_audit;Username=postgres;Password=${SERVICECONTROL_AUDIT_DB_PASSWORD}
     ports:
       - 44444:44444/tcp
     networks:
       - proxy
-    volumes:
-      - ${APPFOLDER}/ParticularPlatform/:/usr/share/ParticularSoftware/:rw
     # EOS-2715: no health check on purpose; the image has no shell and no health check of its own, so nothing can be run inside it to check the app.
     healthcheck:
       disable: true
@@ -30,6 +39,43 @@ services:
       - "traefik.http.routers.servicecontrol-audit-rtr.middlewares=chain-authelia@file"
       - "traefik.http.routers.servicecontrol-audit-rtr.service=servicecontrol-audit-svc"
       - "traefik.http.services.servicecontrol-audit-svc.loadbalancer.server.port=44444"
+  servicecontrol-audit-rabbitmq:
+    hostname: servicecontrol-audit-rabbitmq
+    container_name: servicecontrol-audit-rabbitmq
+    image: rabbitmq:3-management
+    restart: unless-stopped
+    environment:
+      - RABBITMQ_DEFAULT_USER=audit
+      - RABBITMQ_DEFAULT_PASS=${SERVICECONTROL_AUDIT_RABBITMQ_PASSWORD}
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/servicecontrol-audit/rabbitmq:/var/lib/rabbitmq:rw
+    healthcheck:
+      test: ["CMD-SHELL", "rabbitmq-diagnostics -q check_port_connectivity"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 30s
+  servicecontrol-audit-db:
+    hostname: servicecontrol-audit-db
+    container_name: servicecontrol-audit-db
+    image: postgres:17-alpine
+    restart: unless-stopped
+    environment:
+      - POSTGRES_USER=postgres
+      - POSTGRES_PASSWORD=${SERVICECONTROL_AUDIT_DB_PASSWORD}
+      - POSTGRES_DB=servicecontrol_audit
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/servicecontrol-audit/db:/var/lib/postgresql/data:rw
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres -d servicecontrol_audit"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 30s
 networks:
   proxy:
     driver: bridge

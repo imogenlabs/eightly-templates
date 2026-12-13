@@ -12,6 +12,7 @@ services:
       - COMPOSE_PROJECT_NAME=azurarelay
       - AZURARELAY_HTTP_PORT=80
       - AZURARELAY_HTTPS_PORT=443
+    # 8080 is left out as in upstream's own compose: the box's web UI owns it.
     ports:
       - 1080:80/tcp
       - 1443:443/tcp
@@ -23,7 +24,6 @@ services:
       - 8050:8050/tcp
       - 8060:8060/tcp
       - 8070:8070/tcp
-      - 8080:8080/tcp
       - 8090:8090/tcp
       - 8100:8100/tcp
       - 8110:8110/tcp

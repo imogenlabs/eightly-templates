@@ -1,0 +1,25 @@
+---
+services:
+  collectabase:
+    hostname: collectabase
+    container_name: collectabase
+    image: ghcr.io/collerico/collectabase:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=Europe/Rome
+      - EBAY_MARKETPLACE_ID=EBAY_IT
+      - ADMIN_API_KEY=
+    ports:
+      - 8000:8000/tcp
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/collectabase/data:/app/data:rw
+      - ${APPFOLDER}/collectabase/uploads:/app/uploads:rw
+      - ${APPFOLDER}/collectabase/backups:/app/backups:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

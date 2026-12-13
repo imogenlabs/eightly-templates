@@ -1,0 +1,36 @@
+---
+services:
+  claude-in-container:
+    hostname: claude-in-container
+    container_name: claude-in-container
+    image: ghcr.io/ganesh35/claude-in-container:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - REMOTE_CONTROL_NAME=
+      - REMOTE_CONTROL_MODE=session
+      - CONTINUE=true
+      - ROUTINES=
+      - ANTHROPIC_API_KEY=
+      - GH_VERSION=2.101.0
+      - YQ_VERSION=4.53.6
+      - JQ_VERSION=1.8.2
+      - TERRAFORM_VERSION=1.16.4
+      - AWSCLI_VERSION=2.37.4
+      - NPM_TOOLS=pnpm@12.6.0 @usebruno/cli@4.2.0
+      - UV_TOOLS=
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/claude-in-container/data:/data:rw
+    user: 99:100
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+networks:
+  proxy:
+    driver: bridge
+    external: true

@@ -1,0 +1,40 @@
+---
+services:
+  brainnet-viewer-lan:
+    hostname: brainnet-viewer-lan
+    container_name: brainnet-viewer-lan
+    image: mingruixia/brainnet-viewer:2.0.0-unraid.1
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - BNV_SCHEME=http
+      - BNV_PASSWORD_AUTH=off
+      - BNV_SERVER_ORIGIN=
+      - BNV_RENDER_BACKEND=auto
+      - BNV_MAX_SESSIONS=4
+      - BNV_IDLE_SECONDS=1800
+      - BNV_WORKER_THREADS=2
+    ports:
+      - 1031:1031/tcp
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/brainnet-viewer-lan/run/bnv-secrets:/run/bnv-secrets:ro
+    init: true
+    read_only: true
+    tmpfs:
+      - /tmp:size=2g,mode=1777
+    mem_limit: 16g
+    cpus: 1
+    pids_limit: 512
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+    stop_grace_period: 30s
+networks:
+  proxy:
+    driver: bridge
+    external: true

@@ -1,0 +1,29 @@
+---
+services:
+  nginx-proxy-manager-mcp:
+    hostname: nginx-proxy-manager-mcp
+    container_name: nginx-proxy-manager-mcp
+    image: ghcr.io/b3nw/nginx-proxy-manager-mcp:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - NPM_API_URL=http://NPM-IP:81/api
+      - NPM_MCP_ENABLE_DESTRUCTIVE_TOOLS=false
+      - NPM_MCP_AUTH_TOKEN=
+      - NPM_MCP_HOST=0.0.0.0
+      - NPM_MCP_TRANSPORT=http
+      - NPM_LOG_DIR=
+      - NPM_IDENTITY=${NPM_IDENTITY}
+      - NPM_SECRET=${NPM_SECRET}
+    ports:
+      - 8000:8000/tcp
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/npm-mcp/logs:/data/npm-logs:ro
+networks:
+  proxy:
+    driver: bridge
+    external: true

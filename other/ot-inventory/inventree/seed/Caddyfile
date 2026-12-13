@@ -1,0 +1,43 @@
+# InvenTree's own Caddyfile (contrib/container/Caddyfile), trimmed: it answers on any address,
+# serves the static and media files itself and hands everything else to the server.
+
+# Internal health check
+:9090 {
+	handle /api/system/health/* {
+		reverse_proxy http://inventree:8000
+	}
+
+	handle {
+		respond 404
+	}
+}
+
+:80 {
+	encode gzip
+
+	request_body {
+		max_size 100MB
+	}
+
+	handle_path /static/* {
+		header Access-Control-Allow-Origin *
+		root * /var/www/static
+		file_server
+	}
+
+	handle_path /media/* {
+		header Access-Control-Allow-Origin *
+		root * /var/www/media
+		file_server
+
+		# Download only, never shown in the page
+		header Content-Disposition attachment
+
+		# Only signed-in users may fetch media
+		forward_auth http://inventree:8000 {
+			uri /auth/
+		}
+	}
+
+	reverse_proxy http://inventree:8000
+}

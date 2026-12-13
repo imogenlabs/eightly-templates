@@ -1,0 +1,19 @@
+---
+services:
+  soundcraft-web:
+    hostname: soundcraft-web
+    container_name: soundcraft-web
+    image: ghcr.io/mikapst/soundcraft-web:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+    ports:
+      - 8089:8080/tcp
+    networks:
+      - proxy
+networks:
+  proxy:
+    driver: bridge
+    external: true

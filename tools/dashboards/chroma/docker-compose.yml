@@ -1,0 +1,23 @@
+---
+services:
+  chroma:
+    hostname: chroma
+    container_name: chroma
+    image: chromadb/chroma:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - CHROMA_ALLOW_RESET=false
+      - CHROMA_MAX_PAYLOAD_SIZE_BYTES=41943040
+    ports:
+      - 8000:8000/tcp
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/chroma:/data:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

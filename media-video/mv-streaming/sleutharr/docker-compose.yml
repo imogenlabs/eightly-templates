@@ -1,0 +1,22 @@
+---
+services:
+  sleutharr:
+    hostname: sleutharr
+    container_name: sleutharr
+    image: dsopinka123/sleutharr:latest
+    restart: unless-stopped
+    environment:
+      - PGID=100
+      - PUID=99
+      - TZ=Etc/UTC
+      - SLEUTHARR_CSRF_TRUSTED_ORIGINS=
+    ports:
+      - 8080:8080/tcp
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/sleutharr:/config:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

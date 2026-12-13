@@ -1,0 +1,27 @@
+---
+services:
+  scenewhisper:
+    hostname: scenewhisper
+    container_name: scenewhisper
+    image: ghcr.io/master-oogwayxxx/scenewhisper:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=America/New_York
+      - HF_TOKEN=
+      - NVIDIA_VISIBLE_DEVICES=all
+      - NVIDIA_DRIVER_CAPABILITIES=compute,utility,video
+      - HF_HUB_ENABLE_HF_TRANSFER=1
+    ports:
+      - 5175:80/tcp
+    networks:
+      - proxy
+    volumes:
+      - ${POOL_ROOT:-/mnt}/videos:/videos:rw
+      - ${APPFOLDER}/scenewhisper/data:/data:rw
+      - ${APPFOLDER}/scenewhisper/hf-cache:/root/.cache/huggingface:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

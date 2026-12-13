@@ -1,0 +1,15 @@
+{
+  "author": "junkerderprovinz",
+  "description": "PostgreSQL is the relational database that many self-hosted apps expect, from n8n and Matrix to Immich and Nextcloud. This template runs PostgreSQL 19 on the official pgvector/pgvector image, which is the stock PostgreSQL image with the pgvector extension added. The same server can then also store embeddings and run similarity searches for RAG pipelines and AI tools. It listens on port 5432.\n\nThe data folder is mapped at /var/lib/postgresql. From PostgreSQL 18 on, the image keeps its cluster one level further down, in /var/lib/postgresql/19/docker, and a container that maps the old /var/lib/postgresql/data no longer starts. With the parent folder mapped, the next major version can sit next to this one when you upgrade.\n\nSet the superuser password before the first start. PostgreSQL reads it only when it creates the cluster, so changing the field later does nothing. Vectors are switched off until you run CREATE EXTENSION vector; once in each database that needs them.\n\nThe tag stays on pg19, because a move to PostgreSQL 20 needs pg_upgrade or a dump and restore. Updates within 19 arrive with a normal Force Update.\n\nDetailed README (first start, connecting, pgvector, backups, upgrading): https://github.com/junkerderprovinz/Eight.ly-apps/blob/main/postgresql/README.md",
+  "displayName": "PostgreSQL",
+  "iconUrl": "https://raw.githubusercontent.com/junkerderprovinz/unraid-apps/main/postgresql/icon.png",
+  "name": "postgresql-pgvector",
+  "projectUrl": "https://www.postgresql.org",
+  "publisher": "pgvector",
+  "requiredEnv": [
+    "POSTGRES_PASSWORD"
+  ],
+  "source": "unraid-ca",
+  "iconSource": "https://raw.githubusercontent.com/junkerderprovinz/unraid-apps/main/postgresql/icon.png",
+  "iconSha256": "cb6c9ad1b5a9b19d3a94009394494156f377f6a71df3b83f45fbe39565aaae79"
+}

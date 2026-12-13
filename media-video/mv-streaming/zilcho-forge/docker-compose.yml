@@ -1,0 +1,28 @@
+---
+services:
+  zilcho-forge:
+    hostname: zilcho-forge
+    container_name: zilcho-forge
+    image: ghcr.io/zilcho-labs/zilcho-forge:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - REVIEW_DIR=/review
+      - MAX_JOBS=1
+      - THREADS=0
+    ports:
+      - 8787:8787/tcp
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/zilcho-forge:/config:rw
+      - /mnt/cache/zilcho-forge-temp:/temp:rw
+      - ${POOL_ROOT:-/mnt}/media:/media:rw
+      - ${POOL_ROOT:-/mnt}/forge-waiting-to-delete:/review:rw
+    mem_limit: 6g
+networks:
+  proxy:
+    driver: bridge
+    external: true

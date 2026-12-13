@@ -1,0 +1,31 @@
+---
+services:
+  pinebridge-bridge:
+    hostname: pinebridge-bridge
+    container_name: pinebridge-bridge
+    image: ghcr.io/jakeshake/pinebridge-bridge:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - DASHBOARD_PASSWORD=
+      - RETENTION_DAYS=90
+      - ZMQ_HOST=172.17.0.1
+      - ZMQ_PORT=5555
+      - WEBHOOK_SECRET=
+      - PUBLIC_URL=
+      - REQUIRE_WEBHOOK_SECRET=true
+    ports:
+      - 5080:5000/tcp
+      - 8081:8081/tcp
+      - 5556:5556/tcp
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/pinebridge-bridge/config:/config:rw
+      - ${APPFOLDER}/pinebridge-bridge/logs:/logs:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

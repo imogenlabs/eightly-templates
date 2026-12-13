@@ -1,0 +1,31 @@
+---
+services:
+  blockparty:
+    hostname: blockparty
+    container_name: blockparty
+    image: ghcr.io/scottschneck/block-party:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - LIST_NAME=Server List
+      - LIST_IP=
+      - DNS_UPSTREAM=1.1.1.1:53
+      - STOP_TIMEOUT=30
+      - LAN_DISCOVERY=true
+      - LOG_LEVEL=info
+    ports:
+      - 8443:8443/tcp
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/blockparty/data:/data:rw
+      - ${APPFOLDER}/blockparty/import/crafty:/import/crafty:ro
+      - ${APPFOLDER}/blockparty/offsite:/offsite:rw
+      - ${APPFOLDER}/blockparty/config:/config:rw
+    stop_grace_period: 60s
+networks:
+  proxy:
+    driver: bridge
+    external: true

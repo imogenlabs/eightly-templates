@@ -1,0 +1,23 @@
+---
+services:
+  syncine:
+    hostname: syncine
+    container_name: syncine
+    image: ghcr.io/gauffrepierre/syncine:latest
+    restart: unless-stopped
+    environment:
+      - PGID=100
+      - PUID=99
+      - TZ=Europe/Paris
+      - CINESYNC_MODE=server
+      - PUBLIC_URL=
+    ports:
+      - 3000:8000/tcp
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/syncine:/app/data:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

@@ -1,0 +1,31 @@
+---
+services:
+  stashboard:
+    hostname: stashboard
+    container_name: stashboard
+    image: ghcr.io/mrnogood356/stashboard:latest
+    restart: unless-stopped
+    environment:
+      - PGID=100
+      - PUID=99
+      - TZ=UTC
+      - DATABASE_PORT=5432
+      - POSTGRES_DB=stashboard
+      - POSTGRES_USER=stashboard
+      - SETUP_CODE=
+      - SESSION_COOKIE_SECURE=
+      - TRUST_PROXY=
+      - LOG_LEVEL=info
+      - DATABASE_HOST=${DATABASE_HOST}
+      - POSTGRES_PASSWORD=${POSTGRES_PASSWORD}
+    ports:
+      - 3000:3000/tcp
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/stashboard:/var/lib/stashboard:rw
+      - ${POOL_ROOT:-/mnt}/data:/data:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

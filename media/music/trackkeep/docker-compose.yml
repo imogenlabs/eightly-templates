@@ -1,0 +1,34 @@
+---
+services:
+  trackkeep:
+    hostname: trackkeep
+    container_name: trackkeep
+    image: ghcr.io/network-28/spotifybu:latest
+    restart: unless-stopped
+    environment:
+      - PGID=100
+      - PUID=99
+      - TZ=America/New_York
+      - TRACKKEEP_HOMEPAGE_API_KEY=
+      - NAVIDROME_URL=http://host.docker.internal:4533
+      - NAVIDROME_USERNAME=
+      - NAVIDROME_PASSWORD=
+      - NEXT_PUBLIC_APP_URL=
+      - SPOTIFYBU_SECURE_COOKIES=false
+      - SPOTIFYBU_CHOWN_MUSIC=false
+      - GIT_BRANCH=main
+      - SPOTIFY_CLIENT_ID=${SPOTIFY_CLIENT_ID}
+      - SPOTIFYBU_APP_SECRET=${SPOTIFYBU_APP_SECRET}
+    ports:
+      - 3000:3000/tcp
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/spotifybu:/config:rw
+      - ${POOL_ROOT:-/mnt}/music:/music:rw
+    extra_hosts:
+      - host.docker.internal:host-gateway
+networks:
+  proxy:
+    driver: bridge
+    external: true

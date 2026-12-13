@@ -3,13 +3,16 @@ services:
   aqtion-server-teamplay:
     hostname: aqtion-server-teamplay
     container_name: aqtion-server-teamplay
-    image: aqtiongame/server:v51-bot27
+    image: aqtiongame/server:v53
     restart: unless-stopped
     environment:
       - PGID=${PGID:-1000}
       - PUID=${PUID:-1000}
       - TZ=${TZ:-UTC}
-      - PORT=27940
+      - PORT=27910
+      # The image rewrites motd.txt from this on every start.
+      - "MOTD=Welcome to AQtion Teamplay. Play fair and have fun."
+      - RCON_PASSWORD=${AQTION_SERVER_TEAMPLAY_RCON_PASSWORD}
       - HOSTNAME=AQtion Teamplay Server
       - TEAM_1_NAME=Red
       - TEAM_1_SKIN=male/ctf_r
@@ -18,25 +21,24 @@ services:
       - ROTATION=deepcanyon,cliff2,urban2,bwcity2p,tjt,murder,tokyo,passin,urban3remix,lumber,beer,actcity3,riot,urban
       - MAXCLIENTS=18
       - LOGFILE_NAME=teamplay
-      - "ADDSTUFFCMD_BEGIN=say vers: $version gdrv: $gl_driver="
+      - "ADDSTUFFCMD_BEGIN=say vers: $$version gdrv: $$gl_driver="
       - TEAM_3_NAME=UNUSED
       - TEAM_3_SKIN=UNUSED
     ports:
-      - 27940:27940/tcp
-      - 27940:27940/udp
+      - 27910:27910/tcp
+      - 27910:27910/udp
     networks:
       - proxy
     volumes:
-      - ${APPFOLDER}/aqtion-server-teamplay/aq2server/action/motd.txt:/aq2server/action/motd.txt:ro
-      - ${APPFOLDER}/aqtion_server_tp/maps:/aq2server/action/maps:rw
-      - ${APPFOLDER}/aqtion_server_tp/logs:/aq2server/action/logs:rw
-      - ${APPFOLDER}/aqtion_server_tp/demos:/aq2server/action/demos:rw
+      - ${APPFOLDER}/aqtion-server-teamplay/maps:/aq2server/action/maps:rw
+      - ${APPFOLDER}/aqtion-server-teamplay/logs:/aq2server/action/logs:rw
+      - ${APPFOLDER}/aqtion-server-teamplay/demos:/aq2server/action/demos:rw
     healthcheck:
-      test: ["CMD-SHELL", "cat /proc/net/tcp /proc/net/tcp6 2>/dev/null | grep -qE '^ *[0-9]+: [0-9A-F]+:6D24 [0-9A-F]+:[0-9A-F]+ 0A ' || cat /proc/net/udp /proc/net/udp6 2>/dev/null | grep -qE '^ *[0-9]+: [0-9A-F]+:6D24 [0-9A-F]+:[0-9A-F]+ 07 ' # port 27940 listening"]
+      test: ["CMD-SHELL", "cat /proc/net/tcp /proc/net/tcp6 2>/dev/null | grep -qE '^ *[0-9]+: [0-9A-F]+:6D06 [0-9A-F]+:[0-9A-F]+ 0A ' || cat /proc/net/udp /proc/net/udp6 2>/dev/null | grep -qE '^ *[0-9]+: [0-9A-F]+:6D06 [0-9A-F]+:[0-9A-F]+ 07 ' # port 27910 listening"]
       interval: 30s
       timeout: 10s
       retries: 3
-      start_period: 30s
+      start_period: 15m
     labels:
       - "traefik.enable=true"
       - "traefik.docker.network=proxy"
@@ -46,7 +48,7 @@ services:
       - "traefik.http.routers.aqtion-server-teamplay-rtr.tls.certresolver=cloudflare"
       - "traefik.http.routers.aqtion-server-teamplay-rtr.middlewares=chain-authelia@file"
       - "traefik.http.routers.aqtion-server-teamplay-rtr.service=aqtion-server-teamplay-svc"
-      - "traefik.http.services.aqtion-server-teamplay-svc.loadbalancer.server.port=27940"
+      - "traefik.http.services.aqtion-server-teamplay-svc.loadbalancer.server.port=27910"
 networks:
   proxy:
     driver: bridge

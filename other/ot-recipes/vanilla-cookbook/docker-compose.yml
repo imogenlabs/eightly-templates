@@ -3,10 +3,21 @@ services:
   vanilla-cookbook:
     image: jt196/vanilla-cookbook:latest
     container_name: vanilla-cookbook
+    hostname: vanilla-cookbook
     restart: unless-stopped
     environment:
       - PUID=${PUID:-1000}
       - PGID=${PGID:-1000}
-      - TZ=${TZ}
+      - TZ=${TZ:-UTC}
+      - ORIGIN=${VANILLA_COOKBOOK_ORIGIN}
+    ports:
+      - 3000:3000/tcp
+    networks:
+      - proxy
     volumes:
-      - ${APPFOLDER}/vanilla-cookbook:/config
+      - ${APPFOLDER}/vanilla-cookbook/db:/app/prisma/db
+      - ${APPFOLDER}/vanilla-cookbook/uploads:/app/uploads
+networks:
+  proxy:
+    driver: bridge
+    external: true

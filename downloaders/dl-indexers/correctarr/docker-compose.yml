@@ -1,0 +1,37 @@
+---
+services:
+  correctarr:
+    hostname: correctarr
+    container_name: correctarr
+    image: ghcr.io/flizzy27/correctarr:latest
+    restart: unless-stopped
+    environment:
+      - PGID=100
+      - PUID=99
+      - TZ=Europe/Berlin
+      - AUTH=on
+      - BASE_URL=
+      - UMASK=022
+      - LOGLEVEL=INFO
+      - RADARR_URL=
+      - RADARR_API_KEY=
+      - SONARR_URL=
+      - SONARR_API_KEY=
+      - SAB_URL=
+      - SAB_API_KEY=
+      - PROWLARR_URL=
+      - PROWLARR_API_KEY=
+    ports:
+      - 8099:8099/tcp
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/correctarr:/config:rw
+      - ${APPFOLDER}/correctarr/downloads:/downloads:rw
+      - ${APPFOLDER}/correctarr/incomplete:/incomplete:rw
+      - ${APPFOLDER}/correctarr/movies:/movies:ro
+      - ${APPFOLDER}/correctarr/series:/series:ro
+networks:
+  proxy:
+    driver: bridge
+    external: true

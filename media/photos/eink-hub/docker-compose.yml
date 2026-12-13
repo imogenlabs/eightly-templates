@@ -1,0 +1,28 @@
+---
+services:
+  eink-hub:
+    hostname: eink-hub
+    container_name: eink-hub
+    image: ghcr.io/yayitazale/eink-hub:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - ADMIN_PASSWORD=
+      - EXTERNAL_URL=
+      - IMMICH_URL=
+      - IMMICH_API_KEY=
+      - CLOUD_URL=
+      - AUTH_DISABLED=false
+      - LOCAL_URL=${LOCAL_URL}
+    ports:
+      - 8080:8080/tcp
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/eink-hub:/data:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

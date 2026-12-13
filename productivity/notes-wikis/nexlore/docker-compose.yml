@@ -1,0 +1,29 @@
+---
+services:
+  nexlore:
+    hostname: nexlore
+    container_name: nexlore
+    image: ghcr.io/derkezorm/nexlore:latest
+    restart: unless-stopped
+    environment:
+      - PGID=100
+      - PUID=99
+      - TZ=
+      - NEXLORE_SETUP_TOKEN=
+      - NEXLORE_PUBLIC_URL=
+      - NEXLORE_TRUSTED_PROXIES=
+      - NEXLORE_VAULT_DIR=
+      - NEXLORE_WATCH_POLLING=false
+      - NEXLORE_PORT=
+      - NEXLORE_SECRET_KEY=
+      - NEXLORE_COOKIE_SECURE=auto
+    ports:
+      - 8470:8000/tcp
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/nexlore:/data:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

@@ -1,0 +1,24 @@
+---
+services:
+  solidping:
+    hostname: solidping
+    container_name: solidping
+    image: ghcr.io/fclairamb/solidping:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - SP_BASE_URL=http://localhost:4000
+      - SP_AUTH_JWT_SECRET=${SP_AUTH_JWT_SECRET}
+    ports:
+      - 4000:4000/tcp
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/solidping:/data:rw
+    user: 99:100
+networks:
+  proxy:
+    driver: bridge
+    external: true

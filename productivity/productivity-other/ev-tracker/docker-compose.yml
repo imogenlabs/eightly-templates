@@ -1,0 +1,21 @@
+---
+services:
+  ev-tracker:
+    hostname: ev-tracker
+    container_name: ev-tracker
+    image: 19121412/ev-tracker:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=Europe/Berlin
+    ports:
+      - 8080:8080/tcp
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/ev-tracker:/data:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

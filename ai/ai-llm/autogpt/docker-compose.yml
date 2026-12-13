@@ -1,0 +1,37 @@
+---
+services:
+  autogpt:
+    hostname: autogpt
+    container_name: autogpt
+    image: significantgravitas/autogpt:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - AUTH_ALLOW_NEW_ACCOUNTS=true
+      - CHAT_DAILY_COST_LIMIT_MICRODOLLARS=-1
+      - CHAT_WEEKLY_COST_LIMIT_MICRODOLLARS=-1
+      - AUTOGPT_PUBLIC_URL=${AUTOGPT_PUBLIC_URL}
+      - AUTH_SIGNUP_ALLOWLIST=${AUTH_SIGNUP_ALLOWLIST}
+    ports:
+      - 3000:3000/tcp
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/autogpt:/data:rw
+    stop_grace_period: 360s
+    shm_size: 2g
+    ulimits:
+      nofile:
+        soft: 65536
+        hard: 65536
+    logging:
+      driver: json-file
+      options:
+        max-size: 50m
+        max-file: "1"
+networks:
+  proxy:
+    driver: bridge
+    external: true

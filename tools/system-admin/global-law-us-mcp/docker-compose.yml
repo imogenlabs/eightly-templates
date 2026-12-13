@@ -1,0 +1,27 @@
+---
+services:
+  global-law-us-mcp:
+    hostname: global-law-us-mcp
+    container_name: global-law-us-mcp
+    image: ghcr.io/catduckgnaf/global-law-us-mcp:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - JURISDICTIONS=united-states puerto-rico
+      - EXTRA_CORPORA=
+      - UPDATE_INTERVAL_HOURS=24
+      - NO_FILES_CORPORA=
+      - MCP_PROXY_AUTH_TOKEN=
+      - ALLOWED_HOSTS=${ALLOWED_HOSTS}
+    ports:
+      - 8096:8096/tcp
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/global-law-us-mcp:/data:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

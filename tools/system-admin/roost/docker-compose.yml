@@ -1,0 +1,35 @@
+---
+services:
+  roost:
+    hostname: roost
+    container_name: roost
+    image: ghcr.io/aronjanosch/roost:latest
+    restart: unless-stopped
+    environment:
+      - PGID=100
+      - PUID=99
+      - TZ=UTC
+      - HEELER_PAIRING=0
+      - HEELER_ADDRESSES=
+      - HEELER_PORT=2222
+      - GIT_USER_NAME=
+      - GIT_USER_EMAIL=
+      - GH_TOKEN=
+      - HARNESSES=claude codex opencode
+      - TOOLS=herdr uv gh glab npm:ccusage npm:playwright npm:@playwright/mcp
+      - PUBLIC_KEYS=${PUBLIC_KEYS}
+    ports:
+      - 2222:22/tcp
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/roost:/home/agent:rw
+      - ${APPFOLDER}/roost-ssh:/etc/roost/ssh:rw
+    init: true
+    shm_size: 1g
+    mem_limit: 6g
+    pids_limit: 2048
+networks:
+  proxy:
+    driver: bridge
+    external: true

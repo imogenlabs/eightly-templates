@@ -1,0 +1,20 @@
+---
+services:
+  trickwork:
+    hostname: trickwork
+    container_name: trickwork
+    image: ghcr.io/junkerderprovinz/trickwork:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - PORT=3210
+    ports:
+      - 3210:3210/tcp
+    networks:
+      - proxy
+networks:
+  proxy:
+    driver: bridge
+    external: true

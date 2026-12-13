@@ -1,0 +1,41 @@
+---
+services:
+  db-backup-nfrastack:
+    hostname: db-backup-nfrastack
+    container_name: db-backup-nfrastack
+    image: nfrastack/db-backup:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - DB01_NAME=
+      - DB01_AUTH=
+      - DB01_TYPE=mysql
+      - DB01_HOST=
+      - DB01_USER=
+      - DB01_PASS=
+      - DEFAULT_SPLIT_DB=TRUE
+      - DEFAULT_BACKUP_INTERVAL=
+      - DEFAULT_BACKUP_BEGIN=
+      - DEFAULT_CLEANUP_TIME=
+      - DEFAULT_COMPRESSION=ZSTD
+      - DEFAULT_COMPRESSION_LEVEL=3
+      - DEFAULT_GZ_RSYNCABLE=FALSE
+      - DEBUG_MODE=FALSE
+      - CONTAINER_ENABLE_MONITORING=FALSE
+      - DEFAULT_CHECKSUM=NONE
+      - DEFAULT_CREATE_LATEST_SYMLINK=FALSE
+      - DEFAULT_ENABLE_PARALLEL_COMPRESSION=autodetected
+      - USER_DBBACKUP=
+      - GROUP_DBBACKUP=
+      - DEFAULT_FILESYSTEM_PATH_PERMISSION=
+      - DEFAULT_FILESYSTEM_PERMISSION=777
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/db-backup-nfrastack/backup:/backup:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

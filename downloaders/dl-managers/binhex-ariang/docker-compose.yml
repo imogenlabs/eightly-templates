@@ -1,0 +1,31 @@
+---
+services:
+  binhex-ariang:
+    hostname: binhex-ariang
+    container_name: binhex-ariang
+    image: ghcr.io/binhex/arch-ariang:latest
+    restart: unless-stopped
+    environment:
+      - PGID=100
+      - PUID=99
+      - TZ=Etc/UTC
+      - ARIA2_RPC_SECRET=
+      - ENABLE_STARTUP_SCRIPTS=no
+      - STARTUP_SCRIPTS_MODE=wait
+      - ENABLE_HEALTHCHECK=yes
+      - HEALTHCHECK_COMMAND=
+      - HEALTHCHECK_ACTION=
+      - HEALTHCHECK_HOSTNAME=google.com
+      - UMASK=000
+    ports:
+      - 8127:8127/tcp
+      - 6800:6800/tcp
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/ariang:/config:rw
+      - ${APPFOLDER}/binhex-ariang/data:/data:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

@@ -1,0 +1,24 @@
+---
+services:
+  meshcore-self-hosted:
+    hostname: meshcore-self-hosted
+    container_name: meshcore-self-hosted
+    image: ghcr.io/lalexfrank/meshcore-selfhosted:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=America/Chicago
+      - UPDATE_INTERVAL=86400
+      - MESHCORE_VERSION=
+      - MESHCORE_BASE_URL=https://files.liamcottle.net/MeshCore
+    ports:
+      - 7171:80/tcp
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/meshcore-selfhosted:/app/data:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

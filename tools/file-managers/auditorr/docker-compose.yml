@@ -1,0 +1,26 @@
+---
+services:
+  auditorr:
+    hostname: auditorr
+    container_name: auditorr
+    image: ghcr.io/thrill-burn/auditorr:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - AUDITORR_PORT=8677
+      - AUDITORR_SECRET=
+      - AUDITORR_TRUSTED_NETWORKS=
+      - AUDITORR_REQUIRE_AUTH=
+    ports:
+      - 8677:8677/tcp
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/auditorr/data:/app/data:rw
+      - ${POOL_ROOT:-/mnt}/data:/data:ro
+networks:
+  proxy:
+    driver: bridge
+    external: true

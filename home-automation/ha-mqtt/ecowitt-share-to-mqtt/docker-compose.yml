@@ -1,0 +1,21 @@
+---
+services:
+  ecowitt-share-to-mqtt:
+    hostname: ecowitt-share-to-mqtt
+    container_name: ecowitt-share-to-mqtt
+    image: ghcr.io/kevlacross/ecowitt-share-to-mqtt:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=Etc/UTC
+    ports:
+      - 8080:8080/tcp
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/Ecowitt-share_to_MQTT:/config:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

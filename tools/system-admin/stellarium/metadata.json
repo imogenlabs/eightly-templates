@@ -1,0 +1,12 @@
+{
+  "author": "junkerderprovinz",
+  "description": "Stellarium, the free, open-source desktop planetarium, on a Selkies web desktop. Explore a photorealistic real-time sky in your browser: no VNC client, no local install. There is no maintained browser-desktop build of the actual Stellarium application (\"Stellarium Web\" is a separate, much lighter reimplementation), so this fills a genuine gap: a modern Selkies (WebRTC) build of the real thing for amd64 and arm64.\n\nWhat you get:\n• The full Stellarium desktop app, streamed as H.264 video (Selkies) so panning the sky, zooming into a nebula and scrubbing through time stay smooth, the continuously-rendered workload where the old noVNC containers feel laggy.\n• Installed from Debian trixie's stellarium package, so it tracks Debian security updates.\n• Software-GL (Mesa llvmpipe) fallback so the sky renders even without a GPU; a passed-through GPU is used when present.\n• Your location, downloaded star catalogues, landscapes, plugins and screenshots persist under /config.\n\nNotes:\n• WebUI opens via HTTPS on port 3001 (self-signed cert, accept it once). The Selkies web client requires a secure connection, so open the WebUI directly ONLY over HTTPS (3001). Port 3000 (HTTP) is for a reverse proxy that terminates TLS in front of the container; opening it directly shows a \"requires a secure connection (HTTPS)\" error.\n• PUID/PGID default to 99/100 (nobody/users on your server).\n• Auth: leave \"WebUI Username\" and \"Password\" EMPTY to run without login. Set both to enable HTTP-basic auth on the WebUI. Recommended whenever the container is reachable beyond your LAN.\n• GPU: a passed-through GPU is used when present; otherwise it falls back to software rendering.\n\nSource on GitHub: https://github.com/junkerderprovinz/stellarium",
+  "displayName": "Stellarium",
+  "iconUrl": "https://raw.githubusercontent.com/junkerderprovinz/unraid-apps/main/stellarium/icon.png",
+  "name": "stellarium",
+  "projectUrl": "https://stellarium.org/",
+  "publisher": "junkerderprovinz",
+  "source": "unraid-ca",
+  "iconSource": "https://raw.githubusercontent.com/junkerderprovinz/unraid-apps/main/stellarium/icon.png",
+  "iconSha256": "3a9599e37e8f33cf7b01c0d0d5a32ea43e11f5909c6e65fa119b0bf47888417f"
+}

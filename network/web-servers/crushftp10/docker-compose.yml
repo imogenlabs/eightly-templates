@@ -9,28 +9,29 @@ services:
       - PGID=${PGID:-1000}
       - PUID=${PUID:-1000}
       - TZ=${TZ:-UTC}
+      # The image installs CrushFTP into /config on first start; this template keeps version 10.
+      - CRUSHFTP_VERSION=10
       - CRUSH_ADMIN_USER=crushadmin
-      - CRUSH_ADMIN_PASSWORD=crushadmin
+      - CRUSH_ADMIN_PASSWORD=${CRUSHFTP10_ADMIN_PASSWORD}
       - CRUSH_ADMIN_PROTOCOL=http
       - CRUSH_ADMIN_PORT=8080
     ports:
       - 2121:21/tcp
-      - 443:443/tcp
-      - 2000-2100:2000-2100/tcp
+      # Host 443 and 8080 belong to the box, so CrushFTP's HTTPS and admin ports are published elsewhere.
+      - 8446:443/tcp
+      # CrushFTP's passive FTP range is 2000-2100. The box itself holds 2049 (NFS), so the range is published
+      # in two pieces around it; passive FTP never needs that one port.
+      - 2000-2048:2000-2048/tcp
+      - 2050-2100:2050-2100/tcp
       - 2222:2222/tcp
-      - 8080:8080/tcp
+      - 8095:8080/tcp
       - 9090:9090/tcp
     networks:
       - proxy
     volumes:
       - ${APPFOLDER}/crushftp10/opt/FTP/Shared:/opt/FTP/Shared:rw
-      - ${APPFOLDER}/crushftp:/var/opt/CrushFTP10:rw
-    healthcheck:
-      test: ["CMD-SHELL", "wget --no-verbose --tries=1 --spider http://127.0.0.1:8080/ || exit 1"]
-      interval: 30s
-      timeout: 10s
-      retries: 3
-      start_period: 30s
+      # The image keeps the program, settings and users in /config; /var/opt/CrushFTP10 was the old image's path.
+      - ${APPFOLDER}/crushftp:/config:rw
     labels:
       - "traefik.enable=true"
       - "traefik.docker.network=proxy"

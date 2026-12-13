@@ -10,6 +10,14 @@
   "iconSource": "https://raw.githubusercontent.com/nwithan8/unraid_templates/master/images/araa-icon.png",
   "iconSha256": "850546a45daacab39a55e82362609f7e001bb6c1be00261f623228e4754f50a2",
   "requiredEnv": [
-    "ARAA_DOMAIN"
+    "ARAA_SEARXNG_SECRET_KEY"
+  ],
+  "configFiles": [
+    {
+      "path": "/etc/searxng/settings.yml",
+      "seed": "seed/searxng-settings.yml",
+      "reason": "Araa's search companion (SearXNG) reads its engine list from this file; it is upstream's own araa-search resources/searxng-settings.yml without the secret, which comes from the environment.",
+      "docs": "https://github.com/Extravi/araa-search/blob/main/resources/searxng-settings.yml"
+    }
   ]
 }

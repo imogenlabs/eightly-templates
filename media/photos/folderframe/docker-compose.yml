@@ -1,0 +1,40 @@
+---
+services:
+  folderframe:
+    hostname: folderframe
+    container_name: folderframe
+    image: ghcr.io/the-grog/folderframe-deployment:stable
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - FOLDERFRAME_THUMBNAILS=true
+      - FOLDERFRAME_VIDEO_THUMBNAILS=true
+      - FOLDERFRAME_MANIFEST=true
+      - FOLDERFRAME_MANUAL_REFRESH=true
+      - FOLDERFRAME_THUMBNAIL_INTERVAL=3600
+      - FOLDERFRAME_VIDEO_TRANSCODE=true
+      - FOLDERFRAME_TRANSCODE_JOBS=2
+      - FOLDERFRAME_TRANSCODE_THREADS=2
+      - FOLDERFRAME_SOURCE_LABEL=
+      - FOLDERFRAME_STARTING_VIEW=
+      - FOLDERFRAME_DEFAULT_SORT=
+      - FOLDERFRAME_SLIDESHOW_INTERVAL=
+      - FOLDERFRAME_IMAGE_MODE=
+      - FOLDERFRAME_AUTOPLAY=
+      - FOLDERFRAME_SHUFFLE=
+      - FOLDERFRAME_GALLERY_REFRESH_INTERVAL=
+      - FOLDERFRAME_EMBED_REFRESH_INTERVAL=
+      - FOLDERFRAME_REMEMBER_PREFERENCES=
+    ports:
+      - 8088:8080/tcp
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/folderframe/media/Library:/media/Library:ro
+      - ${APPFOLDER}/folderframe:/config:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

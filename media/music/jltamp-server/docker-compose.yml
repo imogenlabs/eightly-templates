@@ -1,0 +1,32 @@
+---
+services:
+  jltamp-server:
+    hostname: jltamp-server
+    container_name: jltamp-server
+    image: ghcr.io/jltelectronics/jltamp-server:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - SERVER_NAME=JLTamp
+      - PUBLIC_URL=
+      - JLTAMP_OPEN_REGISTRATION=false
+      - JLTAMP_IMPORTERS=false
+      - RESCAN_INTERVAL_MIN=0
+      - SMTP_HOST=
+      - SMTP_PORT=587
+      - SMTP_USER=
+      - SMTP_PASSWORD=
+      - SMTP_FROM=
+    ports:
+      - 32400:32400/tcp
+    networks:
+      - proxy
+    volumes:
+      - ${POOL_ROOT:-/mnt}/Music:/music:ro
+      - ${APPFOLDER}/jltamp-server:/data:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

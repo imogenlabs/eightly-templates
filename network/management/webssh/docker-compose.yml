@@ -1,0 +1,42 @@
+---
+services:
+  webssh:
+    hostname: webssh
+    container_name: webssh
+    image: ghcr.io/bifrost0x/webssh:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - DEPLOYMENT_PROFILE=homelab
+      - CORS_ORIGINS=*
+      - ALLOW_CORS_WILDCARD=true
+      - TRUSTED_PROXIES=0
+      - SESSION_COOKIE_SECURE=false
+      - TMUX_SESSION_PREFIX=webssh
+      - TOTP_ENABLED=true
+      - OIDC_MFA_AMR_VALUES=
+      - OIDC_MFA_ACR_VALUES=
+      - OIDC_PHISHING_RESISTANT_AMR_VALUES=
+      - OIDC_PHISHING_RESISTANT_ACR_VALUES=
+      - OIDC_STEP_UP_ACR_VALUES=
+      - STEP_UP_MAX_AGE_SECONDS=300
+      - BACKUP_TEMP_DIR=/app/recovery
+      - BACKUP_RECOVERY_DURABLE=true
+    ports:
+      - 5000:5000/tcp
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/webssh/data:/app/data:rw
+      - ${APPFOLDER}/webssh/recovery:/app/recovery:rw
+    user: 99:100
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+networks:
+  proxy:
+    driver: bridge
+    external: true

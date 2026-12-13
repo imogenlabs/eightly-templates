@@ -1,0 +1,30 @@
+---
+services:
+  jellyglance:
+    hostname: jellyglance
+    container_name: jellyglance
+    image: ghcr.io/jellyglance/server:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=Europe/London
+      - POSTGRES_USER=postgres
+      - POSTGRES_IP=jellyglance-db
+      - POSTGRES_PORT=5432
+      - POSTGRES_DB=jellyglance
+      - CONFIG_DIR=/app/config
+      - BACKUP_DIR=/app/backups
+      - POSTGRES_PASSWORD=${POSTGRES_PASSWORD}
+      - JWT_SECRET=${JWT_SECRET}
+    ports:
+      - 3000:3000/tcp
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/jellyglance/config:/app/config:rw
+      - ${APPFOLDER}/jellyglance/backups:/app/backups:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

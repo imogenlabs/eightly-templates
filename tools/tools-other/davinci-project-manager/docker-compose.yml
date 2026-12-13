@@ -1,0 +1,27 @@
+---
+services:
+  davinci-project-manager:
+    hostname: davinci-project-manager
+    container_name: davinci-project-manager
+    image: ghcr.io/lukaszon/davinci-project-manager-web:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - PANEL_DB_PORT=5432
+      - PANEL_DB_NAME=postgres
+      - PANEL_DB_USER=resolve_panel_agent
+      - PANEL_DB_SSLMODE=prefer
+      - PANEL_SECURE_COOKIE=0
+      - PANEL_DB_HOST=${PANEL_DB_HOST}
+      - PANEL_DB_PASSWORD=${PANEL_DB_PASSWORD}
+      - PANEL_ADMIN_PASSWORD=${PANEL_ADMIN_PASSWORD}
+    ports:
+      - 3012:8080/tcp
+    networks:
+      - proxy
+networks:
+  proxy:
+    driver: bridge
+    external: true

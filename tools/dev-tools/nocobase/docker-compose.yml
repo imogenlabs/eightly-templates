@@ -1,12 +1,61 @@
-version: "3"
+---
 services:
   nocobase:
-    image: verdaccio/verdaccio
+    hostname: nocobase
     container_name: nocobase
+    image: nocobase/nocobase:latest
     restart: unless-stopped
+    init: true
+    depends_on:
+      nocobase-db:
+        condition: service_healthy
     environment:
-      - PUID=${PUID:-1000}
-      - PGID=${PGID:-1000}
-      - TZ=${TZ}
+      - TZ=${TZ:-UTC}
+      - APP_KEY=${NOCOBASE_SECRET_KEY}
+      - DB_DIALECT=postgres
+      - DB_HOST=nocobase-db
+      - DB_PORT=5432
+      - DB_DATABASE=nocobase
+      - DB_USER=nocobase
+      - DB_PASSWORD=${NOCOBASE_DB_PASSWORD}
+    ports:
+      - 13000:80/tcp
+    networks:
+      - proxy
     volumes:
-      - ${APPFOLDER}/nocobase:/config
+      - ${APPFOLDER}/nocobase/storage:/app/nocobase/storage:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.nocobase-rtr.entrypoints=https"
+      - "traefik.http.routers.nocobase-rtr.rule=Host(`nocobase.${DOMAIN}`)"
+      - "traefik.http.routers.nocobase-rtr.tls=true"
+      - "traefik.http.routers.nocobase-rtr.tls.certresolver=cloudflare"
+      - "traefik.http.routers.nocobase-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.nocobase-rtr.service=nocobase-svc"
+      - "traefik.http.services.nocobase-svc.loadbalancer.server.port=80"
+  nocobase-db:
+    hostname: nocobase-db
+    container_name: nocobase-db
+    image: postgres:17-alpine
+    restart: unless-stopped
+    # Upstream's own compose starts PostgreSQL with logical WAL for its data-sync plugins.
+    command: ["postgres", "-c", "wal_level=logical"]
+    environment:
+      - POSTGRES_USER=nocobase
+      - POSTGRES_PASSWORD=${NOCOBASE_DB_PASSWORD}
+      - POSTGRES_DB=nocobase
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/nocobase/db:/var/lib/postgresql/data:rw
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U nocobase -d nocobase"]
+      interval: 10s
+      timeout: 10s
+      retries: 5
+      start_period: 30s
+networks:
+  proxy:
+    driver: bridge
+    external: true

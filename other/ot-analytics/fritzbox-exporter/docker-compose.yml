@@ -3,13 +3,15 @@ services:
   fritzbox-exporter:
     hostname: fritzbox-exporter
     container_name: fritzbox-exporter
-    image: pdreker/fritz_exporter:2
+    image: pdreker/fritz_exporter:latest
     restart: unless-stopped
     environment:
       - PGID=${PGID:-1000}
       - PUID=${PUID:-1000}
       - TZ=${TZ:-UTC}
-      - FRITZ_HOSTNAME=192.168.178.1
+      # the owner's own router; upstream's default name fritz.box does not resolve inside a container
+      - FRITZ_HOSTNAME=${FRITZ_HOSTNAME}
+      - FRITZ_LISTEN_ADDRESS=0.0.0.0
       - FRITZ_USERNAME=${FRITZ_USERNAME}
       - FRITZ_PASSWORD=${FRITZ_PASSWORD}
     ports:
@@ -17,7 +19,7 @@ services:
     networks:
       - proxy
     healthcheck:
-      test: ["CMD-SHELL", "wget --no-verbose --tries=1 --spider http://127.0.0.1:9787/ || exit 1"]
+      test: ["CMD-SHELL", "wget --no-verbose --tries=1 --spider http://127.0.0.1:9787/metrics || exit 1"]
       interval: 30s
       timeout: 10s
       retries: 3

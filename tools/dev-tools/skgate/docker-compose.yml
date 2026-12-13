@@ -1,0 +1,35 @@
+---
+services:
+  skgate:
+    hostname: skgate
+    container_name: skgate
+    image: ghcr.io/helv-io/skgate:latest
+    restart: unless-stopped
+    environment:
+      - PGID=100
+      - PUID=99
+      - TZ=
+      - OIDC_CLIENT_ID=skgate
+      - OIDC_ALLOWED_EMAILS=
+      - OIDC_ALLOWED_GROUPS=
+      - LOG_LEVEL=info
+      - PUBLIC_URL=${PUBLIC_URL}
+      - OIDC_ISSUER=${OIDC_ISSUER}
+      - OIDC_CLIENT_SECRET=${OIDC_CLIENT_SECRET}
+    ports:
+      - 8080:8080/tcp
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/skgate:/data:rw
+    healthcheck:
+      test:
+        - CMD-SHELL
+        - /skgate healthcheck
+      interval: 30s
+      timeout: 5s
+      retries: 3
+networks:
+  proxy:
+    driver: bridge
+    external: true

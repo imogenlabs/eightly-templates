@@ -1,0 +1,29 @@
+---
+services:
+  kept:
+    hostname: kept
+    container_name: kept
+    image: ghcr.io/ericerkz/kept:latest
+    restart: unless-stopped
+    environment:
+      - PGID=100
+      - PUID=99
+      - TZ=Etc/UTC
+      - BASE_URL=
+      - NODE_ENV=production
+      - PORT=6767
+      - DATA_DIR=/app/data
+      - SQLITE_PATH=/app/data/kept.sqlite
+      - UPLOAD_DIR=/app/data/uploads
+      - ATTACHMENT_DIR=/app/data/attachments
+      - TAKEOUT_TMP_DIR=/app/data/imports/tmp
+    ports:
+      - 6767:6767/tcp
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/kept:/app/data:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

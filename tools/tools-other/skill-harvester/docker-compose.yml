@@ -1,0 +1,31 @@
+---
+services:
+  skill-harvester:
+    hostname: skill-harvester
+    container_name: skill-harvester
+    image: allornothing/skill-harvester:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - HARVEST_GITHUB_TOKEN=
+      - HARVEST_ALLOWED_HOSTS=*
+      - HARVEST_UI_PASSWORD=
+      - HARVEST_MCP_PORT=18766
+      - HARVEST_MCP_TOKEN=
+      - ABOUT_LLM_URL=
+    ports:
+      - 18765:18765/tcp
+      - 18766:18766/tcp
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/skill-harvester/skills:/skills:rw
+      - ${APPFOLDER}/skill-harvester/data:/data:rw
+    healthcheck:
+      start_period: 20s
+networks:
+  proxy:
+    driver: bridge
+    external: true

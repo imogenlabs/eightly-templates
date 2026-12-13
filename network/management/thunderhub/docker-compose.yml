@@ -1,0 +1,50 @@
+---
+services:
+  thunderhub:
+    hostname: thunderhub
+    container_name: thunderhub
+    image: apotdevin/thunderhub:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - HOST=0.0.0.0
+      - ACCOUNT_CONFIG_PATH=/data/thubConfig.yaml
+      - MASTER_PASSWORD_OVERRIDE=
+      - LOG_LEVEL=info
+      - THEME=dark
+      - CURRENCY=sat
+      - MEMPOOL_URL=https://mempool.space
+      - TOR_PROXY_SERVER=
+      - FETCH_PRICES=true
+      - FETCH_FEES=true
+      - DISABLE_LINKS=false
+      - NO_VERSION_CHECK=false
+      - DISABLE_ALL_SUBS=false
+      - SSO_SERVER_URL=
+      - SSO_CERT_PATH=
+      - SSO_MACAROON_PATH=
+      - SSO_NODE_TYPE=lnd
+      - DANGEROUS_NO_SSO_AUTH=false
+      - COOKIE_PATH=/data/.cookie
+      - YML_ENV_1=
+      - YML_ENV_2=
+      - YML_ENV_3=
+      - YML_ENV_4=
+      - DB_TYPE=
+      - DB_SQLITE_PATH=/data/thunderhub.db
+      - DB_POSTGRES_URL=
+      - DB_ENCRYPTION_KEY=
+    ports:
+      - 3000:3000/tcp
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/thunderhub:/data:rw
+      - ${APPFOLDER}/thunderhub/lnd:/lnd:ro
+      - ${APPFOLDER}/thunderhub/lit:/lit:ro
+networks:
+  proxy:
+    driver: bridge
+    external: true

@@ -1,0 +1,19 @@
+---
+services:
+  words:
+    hostname: words
+    container_name: words
+    image: ghcr.io/kevinatlee/words:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+    ports:
+      - 6532:6532/tcp
+    networks:
+      - proxy
+networks:
+  proxy:
+    driver: bridge
+    external: true

@@ -1,0 +1,29 @@
+---
+services:
+  notetrace:
+    hostname: notetrace
+    container_name: notetrace
+    image: ghcr.io/traceapps/notetrace:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - INSECURE_COOKIES=1
+      - BASE_URL=
+      - RECOVERY_TOKEN=
+      - LOG_LEVEL=info
+      - DB_PATH=/data/db/notetrace.db
+      - UPLOADS_PATH=/data/uploads
+      - JWT_SECRET=${JWT_SECRET}
+    ports:
+      - 3004:3004/tcp
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/notetrace/db:/data/db:rw
+      - ${APPFOLDER}/notetrace/uploads:/data/uploads:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

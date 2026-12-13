@@ -1,0 +1,27 @@
+---
+services:
+  droppedneedle:
+    hostname: droppedneedle
+    container_name: droppedneedle
+    image: droppedneedle/droppedneedle:latest
+    restart: unless-stopped
+    environment:
+      - PGID=100
+      - PUID=99
+      - TZ=Etc/UTC
+      - SLSKD_DOWNLOADS_PATH=/data/slskd/complete
+      - UMASK=027
+    ports:
+      - 8688:8688/tcp
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/droppedneedle/config:/app/config:rw
+      - /mnt/cache/appdata/droppedneedle/cache:/app/cache:rw
+      - ${APPFOLDER}/droppedneedle/plugins:/app/plugins:rw
+      - ${APPFOLDER}/droppedneedle/data:/data:rw
+      - ${APPFOLDER}/droppedneedle/imports:/app/imports:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

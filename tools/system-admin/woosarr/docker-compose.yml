@@ -1,0 +1,26 @@
+---
+services:
+  woosarr:
+    hostname: woosarr
+    container_name: woosarr
+    image: ghcr.io/woosarr/woosarr:latest
+    restart: unless-stopped
+    environment:
+      - PGID=100
+      - PUID=99
+      - TZ=UTC
+      - WOOSARR_LOG_LEVEL=INFO
+    ports:
+      - 31337:31337/tcp
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/woosarr:/config:rw
+    healthcheck:
+      start_period: 20s
+    security_opt:
+      - no-new-privileges:true
+networks:
+  proxy:
+    driver: bridge
+    external: true

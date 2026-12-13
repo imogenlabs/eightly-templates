@@ -1,0 +1,16 @@
+{
+  "author": "unraiduser-3287583290",
+  "description": "Portfolio management with market data, valuation, charts and tolerance-band rebalancing in your browser. Quotes, asset types and price history come from a separate StockInfo API. Trade plans are simulations; no orders are placed.\n\nNetwork access: Do not put StockPortfolio or StockInfo on the internet. Use both only in your home network. From outside, connect to your home network with a VPN, for example WireGuard or Tailscale. StockPortfolio forwards StockInfo requests only for signed-in users, but its login does not protect StockInfo's own address: anyone who reaches that address can use StockInfo.\n\nThe StockPortfolio API keeps accounts, sessions and private portfolios in the persistent /data directory. On first start, read the one-time setup code from the container log and create the first admin in the browser. Each account, including another admin, has its own portfolios; the same account loads them in another browser. Export individual backups under Settings - Backup and back up /data. Old browser portfolios require an explicit one-time import by the setup account. Keep the /data mapping stable when updating.\n\nSet STOCKINFO_API_URL to an address reachable from this container, such as the server LAN address or the StockInfo container name on a shared custom network. The browser only talks to StockPortfolio; StockInfo needs no CORS setting for it. If a reverse proxy in your home network serves the app over HTTPS, set the exact public origin and enable secure cookies. Behind a reverse proxy, pass the live update stream /api/data/events without buffering and keep its idle timeout above the 15-second keep-alive interval.\n\nThe container serves the web app and account API on port 8080 without root privileges. Older images used port 80: update existing port mappings when upgrading.\n\nSupport: StockPortfolio is built for its author's own use and shared free of charge. Issues are read, but there is no promise of a reply, a fix or a new feature.",
+  "displayName": "stockportfolio",
+  "iconUrl": "https://raw.githubusercontent.com/MikeMitterer/stockportfolio/master/frontend/public/stockportfolio-icon.png",
+  "name": "stockportfolio",
+  "projectUrl": "https://github.com/MikeMitterer/stockportfolio",
+  "publisher": "mangolila",
+  "requiredEnv": [
+    "STOCKINFO_API_URL"
+  ],
+  "source": "unraid-ca",
+  "supportUrl": "https://github.com/MikeMitterer/stockportfolio/issues",
+  "iconSource": "https://raw.githubusercontent.com/MikeMitterer/stockportfolio/master/frontend/public/stockportfolio-icon.png",
+  "iconSha256": "b98f3d6f8c4a6dbfb697c3aa240641f52523f4ac7fadea52dc3a5808cd72ac7f"
+}

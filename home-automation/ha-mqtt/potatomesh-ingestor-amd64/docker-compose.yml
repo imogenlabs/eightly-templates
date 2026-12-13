@@ -13,7 +13,9 @@ services:
       - FEDERATION=${FEDERATION:-1}
       - PRIVATE=${PRIVATE:-0}
       - CHANNEL_INDEX=0
-      - CONNECTION=/dev/ttyUSB0
+      - CONNECTION=${RADIO_CONNECTION:-/dev/ttyUSB0}
+      - INSTANCE_DOMAIN=${INSTANCE_DOMAIN}
+      - API_TOKEN=${INSTANCE_API_TOKEN}
       - DEBUG=${DEBUG:-0}
     networks:
       - proxy

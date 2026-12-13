@@ -1,0 +1,37 @@
+---
+services:
+  openclaw-cookiesncache:
+    hostname: openclaw-cookiesncache
+    container_name: openclaw-cookiesncache
+    image: ghcr.io/cookiesncache/openclaw:latest
+    restart: unless-stopped
+    environment:
+      - PGID=100
+      - PUID=99
+      - TZ=America/New_York
+      - UMASK=022
+      - ANTHROPIC_API_KEY=
+      - OPENCLAW_CONTROL_UI_ALLOWED_ORIGINS=
+      - OPENCLAW_GATEWAY_BIND=
+      - OPENCLAW_SQLITE_NOCOW=false
+      - OPENAI_API_KEY=
+      - OPENROUTER_API_KEY=
+      - GEMINI_API_KEY=
+      - GROQ_API_KEY=
+      - XAI_API_KEY=
+      - ZAI_API_KEY=
+      - COPILOT_GITHUB_TOKEN=
+      - DISCORD_BOT_TOKEN=
+      - TELEGRAM_BOT_TOKEN=
+      - BRAVE_API_KEY=
+      - OPENCLAW_GATEWAY_TOKEN=${OPENCLAW_GATEWAY_TOKEN}
+    ports:
+      - 18789:18789/tcp
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/openclaw:/config:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

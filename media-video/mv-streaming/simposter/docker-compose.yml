@@ -1,0 +1,29 @@
+---
+services:
+  simposter:
+    hostname: simposter
+    container_name: simposter
+    image: ghcr.io/pjgithub9/simposter:latest
+    restart: unless-stopped
+    environment:
+      - PGID=100
+      - PUID=99
+      - TZ=UTC
+      - TMDB_API_KEY=
+      - PLEX_URL=
+      - PLEX_TOKEN=
+      - JELLYFIN_URL=
+      - JELLYFIN_API_KEY=
+      - TVDB_API_KEY=
+      - FANART_API_KEY=
+      - UMASK=0000
+    ports:
+      - 8003:8003/tcp
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/simposter:/config:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

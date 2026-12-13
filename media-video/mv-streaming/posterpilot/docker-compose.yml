@@ -1,0 +1,39 @@
+---
+services:
+  posterpilot:
+    hostname: posterpilot
+    container_name: posterpilot
+    image: ghcr.io/diegopeixoto/posterpilot:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - SERVER_TYPE=plex
+      - TMDB_KEY=
+      - PLEX_URL=
+      - PLEX_TOKEN=
+      - JELLYFIN_URL=
+      - JELLYFIN_API_KEY=
+      - EMBY_URL=
+      - EMBY_API_KEY=
+      - FANART_KEY=
+      - KOMETA_CONFIG_PATH=
+      - KOMETA_CONFIG_MODE=
+      - KOMETA_METADATA_PATH_PREFIX=config
+      - LANGUAGE=en
+      - LOG_DIR=/data/logs
+      - EVENT_RETENTION=2000
+      - PORT=3000
+    ports:
+      - 3000:3000/tcp
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/posterpilot:/data:rw
+      - ${APPFOLDER}/kometa/config:/kometa:rw
+      - ${APPFOLDER}/posterpilot/kometa-config:/kometa-config:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

@@ -1,0 +1,24 @@
+---
+services:
+  hailfrequency:
+    hostname: hailfrequency
+    container_name: hailfrequency
+    image: ghcr.io/spaceinvaderone/hailfrequency:latest
+    restart: unless-stopped
+    environment:
+      - PGID=100
+      - PUID=99
+      - TZ=UTC
+      - HF_DATA_DIR=/data
+      - HF_ADMIN_RESET_PASSWORD=
+      - HF_TRUSTED_PROXIES=
+    ports:
+      - 8069:8069/tcp
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/hailfrequency:/data:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

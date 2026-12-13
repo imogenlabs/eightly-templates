@@ -1,0 +1,31 @@
+---
+services:
+  kikiri-tts-german-wyoming:
+    hostname: kikiri-tts-german-wyoming
+    container_name: kikiri-tts-german-wyoming
+    image: ghcr.io/marco-taylor/kikiri-tts-german-wyoming:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - KOKORO_THREADS=4
+      - KOKORO_VOICES=martin,victoria
+      - KOKORO_PRELOAD=martin,victoria
+      - KOKORO_EXTRA_VOICES=
+      - WYOMING_TTS_CONCURRENT_REQUESTS=1
+      - OMP_NUM_THREADS=4
+      - MKL_NUM_THREADS=4
+      - OPENBLAS_NUM_THREADS=4
+      - NUMEXPR_NUM_THREADS=4
+      - KIKIRI_TTS_SYNTH_SPEED=1.00
+    ports:
+      - 10203:10203/tcp
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/kikiri-tts-german-wyoming/models:/app/models:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

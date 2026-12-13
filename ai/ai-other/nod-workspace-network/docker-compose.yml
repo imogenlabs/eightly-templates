@@ -1,0 +1,41 @@
+---
+services:
+  nod-workspace-network:
+    hostname: nod-workspace-network
+    container_name: nod-workspace-network
+    image: ghcr.io/repires/nod-workspace:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+    networks:
+      - proxy
+    user: root
+    entrypoint: /usr/local/bin/nod-workspace-network
+    dns:
+      - 1.1.1.1
+      - 8.8.8.8
+    init: true
+    read_only: true
+    cap_drop:
+      - ALL
+    cap_add:
+      - NET_ADMIN
+    security_opt:
+      - no-new-privileges:true
+    pids_limit: 32
+    mem_limit: 64m
+    tmpfs:
+      - /tmp:size=1m
+    healthcheck:
+      test:
+        - CMD-SHELL
+        - test -f /tmp/network-ready
+      interval: 2s
+      timeout: 3s
+      retries: 10
+networks:
+  proxy:
+    driver: bridge
+    external: true

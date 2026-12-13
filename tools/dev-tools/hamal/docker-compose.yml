@@ -1,0 +1,26 @@
+---
+services:
+  hamal:
+    hostname: hamal
+    container_name: hamal
+    image: ghcr.io/i1k3r/hamal:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=Europe/Istanbul
+    ports:
+      - 7700:7700/tcp
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/hamal:/data:rw
+    read_only: true
+    tmpfs:
+      - /tmp
+    security_opt:
+      - no-new-privileges:true
+networks:
+  proxy:
+    driver: bridge
+    external: true

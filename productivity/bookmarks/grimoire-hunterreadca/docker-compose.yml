@@ -1,0 +1,28 @@
+---
+services:
+  grimoire-hunterreadca:
+    hostname: grimoire-hunterreadca
+    container_name: grimoire-hunterreadca
+    image: hunterreadca/grimoire:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - LIBRARY_PATH=/library
+      - DATA_PATH=/data
+      - WORKERS=2
+      - BASE_URL=
+      - OPDS_ENABLED=true
+      - SECRET_KEY=${SECRET_KEY}
+    ports:
+      - 9481:9481/tcp
+    networks:
+      - proxy
+    volumes:
+      - ${POOL_ROOT:-/mnt}/data/media/ttrpg:/library:ro
+      - ${APPFOLDER}/grimoire:/data:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

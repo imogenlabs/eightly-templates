@@ -1,0 +1,24 @@
+---
+services:
+  ledgerly:
+    hostname: ledgerly
+    container_name: ledgerly
+    image: ghcr.io/007darkmatter5/ledgerly:production
+    restart: unless-stopped
+    environment:
+      - PGID=100
+      - PUID=99
+      - TZ=UTC
+      - Ledgerly__Culture=en-US
+      - ASPNETCORE_FORWARDEDHEADERS_ENABLED=false
+    ports:
+      - 5005:8080/tcp
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/ledgerly/data:/data:rw
+      - ${APPFOLDER}/ledgerly/keys:/keys:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

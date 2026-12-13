@@ -5,5 +5,20 @@
   "publisher": "growchief",
   "iconSource": "https://cdn.jsdelivr.net/gh/selfhst/icons@main/webp/growchief.webp",
   "iconSha256": "77d48f9a7090dbef37716e944fef093f23247bf1f9b2a83cabcd55e41b07dabe",
-  "iconSourceKind": "selfh.st"
+  "iconSourceKind": "selfh.st",
+  "requiredEnv": [
+    "GROWCHIEF_DB_PASSWORD",
+    "GROWCHIEF_AUTH_SECRET",
+    "GROWCHIEF_TEMPORAL_DB_PASSWORD"
+  ],
+  "description": "Open-source social media outreach automation: build step-by-step workflows that send connection requests and follow-ups from your own accounts, driven by an API.",
+  "projectUrl": "https://github.com/growchief/growchief",
+  "configFiles": [
+    {
+      "path": "/etc/temporal/config/dynamicconfig/development-sql.yaml",
+      "seed": "seed/development-sql.yaml",
+      "reason": "The bundled Temporal server stops at start-up when the dynamic config file it is pointed at does not exist.",
+      "docs": "https://github.com/growchief/growchief/blob/main/dynamicconfig/development-sql.yaml"
+    }
+  ]
 }

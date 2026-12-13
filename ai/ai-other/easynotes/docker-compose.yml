@@ -1,0 +1,24 @@
+---
+services:
+  easynotes:
+    hostname: easynotes
+    container_name: easynotes
+    image: knex666/easynotes:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=Europe/Berlin
+      - PORT=3500
+      - OPENAI_API_KEY=
+      - AI_BASE_URL=
+    ports:
+      - 3500:3500/tcp
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/easynotes:/app/data:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

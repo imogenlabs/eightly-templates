@@ -6,7 +6,7 @@ published, and its GitHub release lists every app folder added, changed, hidden 
 
 A pull request that changes an app folder adds its entry here, under the next release's name.
 
-## catalog-2026.11.29
+## catalog-2026.12.12.2
 
 - **Hidden from the store:** Readarr, Enpass and Jellyplist, whose upstream is gone (Michael, 29 Nov: "The
   upstream doesn't exist anymore. Then it's gone. It's not an app."). They're marked `deprecated`, so new owners
@@ -17,6 +17,78 @@ A pull request that changes an app folder adds its entry here, under the next re
   their folders stay and anything already installed is untouched.
 - **Hidden from the store, can't run:** Librum (upstream's database setup is broken), Localess (no reachable port)
   and OnlyOffice Mail Server (exits at start).
+
+## catalog-2026.12.12
+
+188 apps that failed on Eight.ly v3.0.1, or had not been tested on their current template, now install and work.
+Each template was rewritten from its upstream project's own instructions and then installed through the App Store
+screens on a test box running Eight.ly v3.0.1, where it answered on its page or port (or, for an app with nothing
+to open, stayed up with its port checked). What ships here is exactly the template that was tested.
+
+- **Apps that need extra access**, as their upstream projects ask and as on Unraid: Zerobyte, SFTP with Fail2ban
+  and Gerbil need network or system capabilities; Runtipi, Docking Station, Nixopus and HomelabARR's backend use
+  Docker; ImageMaid cleans Plex's own data folder.
+
+- **AI (1):** Docling Serve.
+- **Backup (4):** Bitwarden Export, Borgserver, Garage S3 Simple, Zerobyte.
+- **Cloud and files (6):** Ente Photos, Filesync, Garage, Guacamole, Owncloud Client, Spliit.
+- **Crypto (1):** Prysm Beacon Ethereum.
+- **Downloaders (5):** Cross Seed Cleanup, Flexget, Qbittorrent Auto Port Forward, Yt Dlp Web Player, Ytptube.
+- **Game servers (34):** Americantrucksimulator, Americasarmy Pg, Aqtion Server Deathmatch, Aqtion Server Team
+  Deathmatch, Aqtion Server Teamplay, Archipelago Server, Barotrauma, Chivalry Medievalwarfare, Citadel
+  Forgedwithfire, Create_Above_Beyond, Creativerse, Dogwalk, Dontstarvetogether, Dosbox Staging,
+  Eurotrucksimulator2, Flycast, Ftbdirewolf20_118, Gameyfin, Garrysmod, Hurtworld, Infinityevolved1 7, Insurgency,
+  Insurgencysandstorm, Legend Of The Eyes, Modrinth, Phvalheim Server, Postscriptum, Ppsspp, Sevtechages,
+  Skyfactory25, Theforest, Tmodloader, V Rising, Xlink Kai Evolution.
+- **Home automation (4):** Homey, Potatomesh Ingestor Amd64, Ps5 Mqtt, Ring Mqtt.
+- **Media (13):** Airbridge, Azurarelay, Bonob, Calibre, Finscope, Immich Upload Optimizer, Rtlsdr Airband, Rw
+  Photonix, Sagetvopen Sagetv Server Java8, Sagetvopen Sagetv Server Opendct Java16, Spotube, Streamystats Aio,
+  Testerfy.
+- **Network (26):** Adguardhome Sync, Binhex Official Gluetun, Blocklist Mirror, Breitbandmessung De, Crushftp10,
+  Domain Locker, Gerbil, Mitmproxy, Munin Server, Oauth2 Proxy, Omada Controller, Pidgin, Pihole Dot Doh, Pihole V6
+  Unbound, Pocket Id, Pomerium, Postgres10, Postgres11, Postgresql13, Postgresql14, Sftp Fail2Ban, Sftpgo,
+  Speedflux, Spoofdpi, Timescaledb, Xpipe Webtop.
+- **Other (20):** Adsb Flightaware, Blender, Countly, Freecad, Fritzbox Exporter, Geoposler, Graylog, Inventree,
+  Kdenlive, Logchef, Manyfold, Nightscout, Paradedb, Portchecker, Prometheus, Runtipi, Self Hosted Metrics, Vanilla
+  Cookbook, Weblate, Wetty.
+- **Productivity (23):** Docuwiki, Invio, Leafwiki, Letterfeed, Mkfd, Notemark, Omnitools, Outline, Radicale
+  Unofficial, Scrutiny Web, Shared Moments, Simplelogin, Simplex Chat, Simplex Smp, Simplex Xftp, Siyuan, Spacebar,
+  Spendspentspent, Sure Worker, Terrateam, Typo3, Uvdesk, Zulip.
+- **Security (8):** Binhex Official Pihole, Hemmelig, Pihole, Secrover, Step Ca, Vaultls, Wger, Zitadel.
+- **Tools (36):** Adsb Radarbox, Araa, Atlas Cmms, Docking Station, Doublecommander, Ergonode, Ferdium, Fileflows
+  Node, Github Release Monitor, Gitsave, Growchief, H265Ize, Hawser, Homarr, Homelabarr Backend, Jetlog, Lab Dash,
+  Lowcoder, Mongodb, Morphos, Mp4Forge, Nixopus, Nocobase, Postgres Backup Local, Postgres12 5, Scrutiny Collector
+  Zfs, Servicecontrol Audit, Signserver Ce, Telegraf, Tooljet, Uptime Kuma Api, Velld, Vscode, Webhook,
+  Xteve_G2G_Owi, Yaak.
+- **Video (7):** Aiostreams, Cinephage, Go Vod, Imagemaid, Jellyswarrm, Mydia, Subatic.
+
+## catalog-2026.11.30.2
+
+- **Hidden from the store until fixed:** 16 apps added earlier today. They install and answer, but a search of
+  the new apps found the same faults the review had found in others: 11 keep their data in an Unraid folder
+  path (`/mnt/cache/...`, `/mnt/disk1/...`) that Eight.ly does not use (3d-print-pricing, ark-survival-ascended,
+  autoextract, dropbox-islamdiaa, droppedneedle, hermes-agent, iptvboss, n8n-medzin, pi-network-node, vynodeiptv,
+  zilcho-forge); 3 carry an address from the template author's own network (forge90, jellyfin-linuxserver,
+  webserver-php8-5); 2 carry an Unraid host name or an unfilled placeholder (infisical-aio, momentbackup-hub).
+  Their folders stay, and an app already installed is untouched. Each returns once its template is fixed and
+  tested again.
+
+## catalog-2026.11.30
+
+413 apps added from Community Apps and 12 apps already in the store updated. Every one installed and answered
+through the App Store screens on a test box running Eight.ly v3.0.1, on exactly the compose file and settings
+published here.
+
+- **New apps no longer turned away for ordinary settings.** The import now writes the plain Docker settings an
+  Unraid template asks for (restart policy, health check, CPU and process limits, host entries, DNS, a start
+  command) into the compose file, picks the first of a list of choices, and asks the owner only for settings the
+  template marks required. A blank optional setting stays blank, as on Unraid.
+- **Two companion tools** work on another app's own files, as their Unraid templates do: Media Preview Generator
+  writes into the Plex library folder, and PosterPilot writes into Kometa's config folder.
+- **Not in this release:** 28 new apps that ran on the test box but whose template the review found a fault in
+  (a folder path left over from Unraid, a file the install does not provide, or an unsafe default); 341 that did
+  not pass on the box, each with its result recorded; and 160 not yet tested on the new templates. Nothing
+  already in the store was removed.
 
 ## catalog-2026.11.28.2
 

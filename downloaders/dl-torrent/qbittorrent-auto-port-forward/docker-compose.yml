@@ -5,6 +5,9 @@ services:
     container_name: qbittorrent-auto-port-forward
     image: charlocharlie/qbittorrent-port-forward-file
     restart: unless-stopped
+    # The image runs main.sh once and exits if the port file or qBittorrent is not there yet, so cron
+    # (every 10 minutes) never starts. Run it once without failing, then hand over to cron as upstream does.
+    entrypoint: ["/bin/sh", "-c", "/usr/src/app/main.sh || true; exec /usr/sbin/crond -f -l 8"]
     environment:
       - PGID=${PGID:-1000}
       - PUID=${PUID:-1000}
@@ -14,11 +17,12 @@ services:
       # this template, and the first guess on any wordlist (EOS-1137).
       - QBT_PASSWORD=${QBITTORRENT_AUTO_PORT_FORWARD_QBT_PASSWORD}
       - QBT_ADDR=http://qbittorrent:8080
+      # the file gluetun writes (VPN_PORT_FORWARDING_STATUS_FILE=/gluetun/forwarded_port) in its data folder
       - PORT_FILE=/config/forwarded_port
     networks:
       - proxy
     volumes:
-      - ${APPFOLDER}/gluetun:/config:ro
+      - ${APPFOLDER}/gluetun/data:/config:ro
 networks:
   proxy:
     driver: bridge

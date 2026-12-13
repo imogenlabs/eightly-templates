@@ -1,0 +1,29 @@
+---
+services:
+  subwave:
+    hostname: subwave
+    container_name: subwave
+    image: ghcr.io/perminder-klair/subwave-aio:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=Europe/London
+      - ADMIN_USER=admin
+      - NVIDIA_VISIBLE_DEVICES=
+      - NVIDIA_DRIVER_CAPABILITIES=
+      - ANALYZE_DEVICE=
+      - ADMIN_PASS=${ADMIN_PASS}
+      - SITE_URL=${SITE_URL}
+    ports:
+      - 7700:80/tcp
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/subwave:/var/sub-wave:rw
+    extra_hosts:
+      - host.docker.internal:host-gateway
+networks:
+  proxy:
+    driver: bridge
+    external: true

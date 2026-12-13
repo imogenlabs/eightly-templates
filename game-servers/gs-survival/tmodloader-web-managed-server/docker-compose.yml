@@ -1,0 +1,100 @@
+---
+services:
+  tmodloader-web-managed-server:
+    hostname: tmodloader-web-managed-server
+    container_name: tmodloader-web-managed-server
+    image: ghcr.io/crosis47/tmodloader:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - TMOD_CONFIG_SOURCE=web
+      - TMOD_USECONFIGFILE=No
+      - TMOD_WEB_ORIGIN=
+      - TMOD_WEB_TRUSTED_PROXY=
+      - TMOD_WEB_TOKEN_FILE=
+      - TMOD_WORKSHOP_KEY_FILE=
+      - TMOD_PASS_FILE=
+      - TMOD_AUTO_UPDATE=1
+      - TMOD_UPDATE_CHANNEL=
+      - TMOD_UPDATE_VERSION=
+      - TMOD_UPDATE_MIN_FREE_MB=1024
+      - TMOD_UPDATE_TEST_TIMEOUT=600
+      - TMOD_GITHUB_TOKEN=
+      - TMOD_WEB_ENABLED=1
+      - TMOD_PASS=
+      - TMOD_MOTD=A tModLoader server powered by Docker!
+      - TMOD_MAXPLAYERS=8
+      - TMOD_LANGUAGE=en-US
+      - TMOD_SECURE=0
+      - TMOD_NPCSTREAM=60
+      - TMOD_UPNP=0
+      - TMOD_WORLDNAME=Docker
+      - TMOD_WORLDSIZE=3
+      - TMOD_WORLDEVIL=random
+      - TMOD_WORLDSEED=Docker
+      - TMOD_DIFFICULTY=1
+      - TMOD_MODS=
+      - TMOD_MOD_OFFLINE_POLICY=use-cache
+      - TMOD_COLLECTION_MAX_ITEMS=1000
+      - TMOD_DOWNLOAD_RETRIES=3
+      - TMOD_DOWNLOAD_RETRY_DELAY=10
+      - TMOD_AUTOSAVE_INTERVAL=10
+      - TMOD_AUTOSAVE_MESSAGE=Scheduled world save starting.
+      - TMOD_BACKUP_MODE=interval
+      - TMOD_BACKUP_INTERVAL=0
+      - TMOD_BACKUP_DAYS=7
+      - TMOD_BACKUP_WEEKDAY=sunday
+      - TMOD_BACKUP_MONTHDAY=1
+      - TMOD_BACKUP_TIME=03:00
+      - TMOD_BACKUP_TIMEZONE=UTC
+      - TMOD_BACKUP_KEEP=7
+      - TMOD_BACKUP_MIN_FREE_MB=1024
+      - TMOD_RESTART_MODE=disabled
+      - TMOD_RESTART_INTERVAL=0
+      - TMOD_RESTART_DAYS=7
+      - TMOD_RESTART_WEEKDAY=sunday
+      - TMOD_RESTART_MONTHDAY=1
+      - TMOD_RESTART_TIME=04:00
+      - TMOD_RESTART_TIMEZONE=UTC
+      - TMOD_RESTART_DELAY=60
+      - TMOD_RESTART_COUNTDOWN=300,60,10
+      - TMOD_RESTART_MESSAGE=Scheduled server restart soon. Please prepare to disconnect.
+      - TMOD_SHUTDOWN_MESSAGE=Server is shutting down NOW!
+      - TMOD_SHUTDOWN_DELAY=3
+      - TMOD_SHUTDOWN_TIMEOUT=90
+      - TMOD_LOG_LEVEL=normal
+      - TMOD_CRASH_LOG_LINES=200
+      - TMOD_LOG_RETENTION_DAYS=30
+      - TMOD_LOG_HISTORY_MAX_MB=512
+      - TMOD_LOG_ROTATE_MB=64
+      - TMOD_PRIORITY=1
+      - TMOD_JOURNEY_SETFROZEN=0
+      - TMOD_JOURNEY_SETDAWN=0
+      - TMOD_JOURNEY_SETNOON=0
+      - TMOD_JOURNEY_SETDUSK=0
+      - TMOD_JOURNEY_SETMIDNIGHT=0
+      - TMOD_JOURNEY_GODMODE=0
+      - TMOD_JOURNEY_WIND_STRENGTH=0
+      - TMOD_JOURNEY_RAIN_STRENGTH=0
+      - TMOD_JOURNEY_TIME_SPEED=0
+      - TMOD_JOURNEY_RAIN_FROZEN=0
+      - TMOD_JOURNEY_WIND_FROZEN=0
+      - TMOD_JOURNEY_PLACEMENT_RANGE=0
+      - TMOD_JOURNEY_SET_DIFFICULTY=0
+      - TMOD_JOURNEY_BIOME_SPREAD=0
+      - TMOD_JOURNEY_SPAWN_RATE=0
+    ports:
+      - 7777:7777/tcp
+      - 8080:8080/tcp
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/tmodloader-crosis47/data:/data:rw
+      - ${APPFOLDER}/tmodloader-crosis47/backups:/backups:rw
+    stop_grace_period: 120s
+networks:
+  proxy:
+    driver: bridge
+    external: true

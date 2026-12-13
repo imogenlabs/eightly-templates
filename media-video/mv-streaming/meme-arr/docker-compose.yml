@@ -1,0 +1,24 @@
+---
+services:
+  meme-arr:
+    hostname: meme-arr
+    container_name: meme-arr
+    image: ghcr.io/memearr/meme-arr:latest
+    restart: unless-stopped
+    environment:
+      - PGID=100
+      - PUID=99
+      - TZ=UTC
+      - INDEX_ON_START=true
+    ports:
+      - 8089:8080/tcp
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/meme-arr/data:/data:rw
+      - ${APPFOLDER}/meme-arr/output:/output:rw
+      - ${POOL_ROOT:-/mnt}/media:/media:ro
+networks:
+  proxy:
+    driver: bridge
+    external: true

@@ -1,0 +1,37 @@
+---
+services:
+  obsidian-junkerderprovinz:
+    hostname: obsidian-junkerderprovinz
+    container_name: obsidian-junkerderprovinz
+    image: junkerderprovinz/obsidian:latest
+    restart: unless-stopped
+    environment:
+      - PGID=100
+      - PUID=99
+      - TZ=Europe/Vienna
+      - LIVESYNC_COUCHDB_URL=
+      - LIVESYNC_COUCHDB_DATABASE=obsidian
+      - LIVESYNC_COUCHDB_USER=
+      - LIVESYNC_COUCHDB_PASSWORD=
+      - LIVESYNC_PASSPHRASE=
+      - REST_API_KEY=
+      - CUSTOM_USER=
+      - PASSWORD=
+      - UMASK=022
+    ports:
+      - 3001:3001/tcp
+      - 3000:3000/tcp
+      - 27123:27123/tcp
+      - 27124:27124/tcp
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/obsidian:/config:rw
+      - ${APPFOLDER}/obsidian-junkerderprovinz/config/vault:/config/vault:rw
+    shm_size: 1gb
+    mem_limit: 2g
+    cpus: 2
+networks:
+  proxy:
+    driver: bridge
+    external: true

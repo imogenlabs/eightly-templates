@@ -1,0 +1,26 @@
+---
+services:
+  naviclean:
+    hostname: naviclean
+    container_name: naviclean
+    image: ghcr.io/network-28/naviclean:latest
+    restart: unless-stopped
+    environment:
+      - PGID=100
+      - PUID=99
+      - TZ=America/New_York
+      - NAVICLEAN_TRUST_PROXY=1
+      - NAVICLEAN_SECURE_COOKIES=auto
+      - NAVICLEAN_COOKIE_SAMESITE=lax
+      - NAVICLEAN_ADVANCED_DIAGNOSTICS=0
+    ports:
+      - 8080:8080/tcp
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/naviclean:/data:rw
+      - ${POOL_ROOT:-/mnt}/music:/music:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

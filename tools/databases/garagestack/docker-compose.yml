@@ -1,0 +1,88 @@
+---
+services:
+  garagestack:
+    hostname: garagestack
+    container_name: garagestack
+    image: ghcr.io/joszz/garagestack:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - SAIC_REGION=eu
+      - POSTGRES_PASSWORD=
+      - CORS_ORIGIN=http://localhost:8080
+      - OIDC_AUTHORITY=
+      - OIDC_CLIENT_ID=
+      - OIDC_CLIENT_SECRET=
+      - OIDC_ALLOWED_GROUPS=
+      - OIDC_ALLOWED_EMAILS=
+      - OIDC_PROVIDER_NAME=SSO
+      - AUTH_PASSWORD_LOGIN_ENABLED=
+      - AUTH_USERNAME=
+      - AUTH_PASSWORD=
+      - AUTH_COOKIE_SECURE=auto
+      - AUTH_SESSION_LIFETIME_HOURS=168
+      - OIDC_AUTO_LOGIN=false
+      - OIDC_SCOPES=openid profile email
+      - OIDC_GROUPS_CLAIM=groups
+      - OIDC_REDIRECT_URI=
+      - OIDC_REQUIRE_HTTPS_METADATA=true
+      - HA_MQTT_USERNAME=
+      - HA_MQTT_PASSWORD=
+      - MQTT_BROKER_USERNAME=garagestack
+      - MQTT_BROKER_PASSWORD=
+      - SAIC_REST_URI=
+      - GATEWAY_REFRESH_DRIVING_SECONDS=
+      - GATEWAY_REFRESH_PARKED_SECONDS=
+      - GATEWAY_REFRESH_AFTER_SWITCH_OFF_SECONDS=
+      - GATEWAY_REFRESH_GRACE_SECONDS=
+      - VAPID_PUBLIC_KEY=
+      - VAPID_PRIVATE_KEY=
+      - VAPID_SUBJECT=
+      - NOTIFICATION_LANGUAGE=en
+      - API_REFERENCE_ENABLED=false
+      - UPDATE_CHECK_ENABLED=true
+      - WIDGET_API_KEY=
+      - OPENCHARGEMAP_API_KEY=
+      - RDW_ENABLED=false
+      - RDW_REFRESH_HOURS=24
+      - RDW_APP_TOKEN=
+      - DAWARICH_URL=
+      - DAWARICH_API_KEY=
+      - DAWARICH_FUSION_DELAY_MINUTES=15
+      - OVERPASS__BASEURL=https://overpass-api.de/api/interpreter
+      - SPEEDCAMERAS__ENABLED=true
+      - GEOCODING__ENABLED=true
+      - GEOCODING__BASEURL=https://nominatim.openstreetmap.org
+      - MAPMATCHING__ENABLED=true
+      - MAPMATCHING__BASEURL=https://valhalla1.openstreetmap.de
+      - TYRE_PRESSURE_LOW_BAR=2.2
+      - TYRE_PRESSURE_GOOD_BAR=2.6
+      - TYRE_PRESSURE_HIGH_BAR=3.2
+      - TYRE_PRESSURE_DROP_BAR=0.15
+      - AUX_BATTERY_LOW_VOLT=12.0
+      - LOW_FUEL_PERCENT=15
+      - LOW_EV_PERCENT=20
+      - STALE_DATA_HOURS=48
+      - CLIMATE_RUN_MINUTES=10
+      - HV_BATTERY_CAPACITY_KWH=
+      - TELEMETRY_FULL_DETAIL_DAYS=365
+      - RATE_LIMIT_GLOBAL_PER_MINUTE=120
+      - DEBUG_LOGS=false
+      - LOG_RETAINED_FILES=30
+      - POSTGRES_DB=garagestack
+      - POSTGRES_USER=garagestack
+      - SAIC_USER=${SAIC_USER}
+      - SAIC_PASSWORD=${SAIC_PASSWORD}
+    ports:
+      - 8080:80/tcp
+      - 1883:1883/tcp
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/garagestack:/data:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

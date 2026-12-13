@@ -10,9 +10,10 @@ services:
       - PUID=${PUID:-1000}
       - TZ=${TZ:-UTC}
       - DATABASE_URI=sqlite://./data/db.sqlite
-      - ADDON_NAME=AIOStreams
-      - ADDON_ID=aiostreams.viren070.com
-      - INTERNAL_URL=http://127.0.0.1:3000
+      # The app refuses to start without these two (upstream .env.sample).
+      # SECRET_KEY encrypts stored configs: 64 hex characters, fixed after first run.
+      - SECRET_KEY=${AIOSTREAMS_SECRET_KEY}
+      - BASE_URL=${AIOSTREAMS_BASE_URL:-http://localhost:3000}
     ports:
       - 3000:3000/tcp
     networks:
@@ -20,7 +21,7 @@ services:
     volumes:
       - ${APPFOLDER}/aiostreams/app/data:/app/data:rw
     healthcheck:
-      test: ["CMD-SHELL", "wget --no-verbose --tries=1 --spider http://127.0.0.1:3000/ || exit 1"]
+      test: ["CMD-SHELL", "wget --no-verbose --tries=1 --spider http://127.0.0.1:3000/api/v1/status || exit 1"]
       interval: 30s
       timeout: 10s
       retries: 3

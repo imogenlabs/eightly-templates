@@ -1,0 +1,12 @@
+{
+  "author": "junkerderprovinz",
+  "description": "Garage is a lightweight, S3-API-compatible object store built for small, self-hosted deployments - Rust, Apache-2.0, actively developed. This template bundles the official Garage server AND its web admin panel (garage-webui, also official/unmodified) into ONE container, running single-node mode.\n\nWhy one container: Garage's own Community Applications listings are split across three separate templates from another maintainer (the core server in two network variants, plus the admin panel as its own separate install). This template combines the core server and the admin panel - both official, unmodified upstream binaries - into one install.\n\nZero manual CLI setup:\n• Single-node cluster layout is created automatically at startup (Garage's own --single-node flag, v2.3.0+) - the manual \"garage layout assign / apply\" steps a bare install normally needs are not required here.\n• An S3 access key, secret key and bucket are pre-seeded from the fields below on first boot - no second CLI step to create them either.\n• garage-webui runs alongside it and talks to Garage's admin API over localhost - buckets, keys and cluster health are all browsable in the browser, no terminal needed.\n\nFirst start: watch the container log for \"GARAGE IS READY\" - first boot generates the config, this takes a few seconds.\n\nIMPORTANT: map BOTH the Data and Config volumes. Config holds the generated garage.toml (RPC secret, admin token) - losing it regenerates those secrets on next boot and breaks the admin panel's session.",
+  "displayName": "Garage",
+  "iconUrl": "https://raw.githubusercontent.com/junkerderprovinz/unraid-apps/main/garage/icon.png?v=3",
+  "name": "garage-junkerderprovinz",
+  "projectUrl": "https://git.deuxfleurs.fr/Deuxfleurs/garage",
+  "publisher": "junkerderprovinz",
+  "source": "unraid-ca",
+  "iconSource": "https://raw.githubusercontent.com/junkerderprovinz/unraid-apps/main/garage/icon.png?v=3",
+  "iconSha256": "a568d4b6dba9e1ea200b5231d0ff94af4628f6d898cabf13b52b3fae0160864e"
+}

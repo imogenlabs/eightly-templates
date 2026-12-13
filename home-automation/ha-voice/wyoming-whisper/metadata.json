@@ -1,0 +1,13 @@
+{
+  "author": "pureelectricity",
+  "description": "Wyoming Faster Whisper is the official Home Assistant speech-to-text server (the same engine as the Whisper add-on) for Assist voice pipelines, using the Wyoming protocol. Despite the name it includes several engines: faster-whisper (100 languages), NVIDIA Parakeet through sherpa-onnx (fast and accurate on CPU), Qwen3-ASR, GigaAM and Hugging Face transformers.\n\n**Setup**\n\n1. Start the container. The first start downloads the model into the Data folder (allow a few minutes; the health check waits 5 minutes).\n2. In Home Assistant go to Settings > Devices & services > Add integration > **Wyoming Protocol**, and enter your Eight.ly IP and port 10300.\n3. Settings > Voice assistants > your assistant > Speech-to-text: pick faster-whisper and your language.\n\n**Choosing a model**\n\nLeave Library and Model on `auto` for good defaults. For English, auto uses Parakeet TDT 0.6b v2 via sherpa-onnx, one of the best CPU options. For most other languages it uses faster-whisper `base-int8`. Better accuracy for other languages: `small-int8` or `medium-int8`, Parakeet v3 (`sherpa-onnx-nemo-parakeet-tdt-0.6b-v3-int8`, 25 European languages), `rhasspy/qwen3-asr-0.6b-onnx-int4-merged` (Qwen3-ASR, 31 languages), or any faster-whisper model from Hugging Face such as `Systran/faster-distil-whisper-small.en`. Bigger models are slower and need more RAM.\n\n**Configuration**\n\nEvery command-line option has a `WYO_WHISPER_*` variable (option name in capitals, dashes as underscores); the most useful ones are below. Add others with \"Add another Path, Port, Variable\", for example `WYO_WHISPER_VAD_CLIP` (trim silence before transcription; set to e.g. `sherpa` or `faster-whisper`) or `WYO_WHISPER_ZEROCONF` (mDNS discovery, needs host networking). Do not add those two empty: an empty value turns them on. Change the port with the port mapping (or `WYO_WHISPER_URI`), not Post Arguments, so the health check keeps working.\n\n**GPU:** the published image is CPU only (amd64 and arm64). A CUDA image can be built from `Dockerfile.gpu` in the repository.\n\nHome Assistant docs: https://www.home-assistant.io/integrations/wyoming/",
+  "displayName": "wyoming-whisper",
+  "iconUrl": "https://raw.githubusercontent.com/ds-sebastian/unraid-templates/main/icons/wyoming-whisper.png",
+  "name": "wyoming-whisper",
+  "projectUrl": "https://github.com/OHF-Voice/wyoming-faster-whisper",
+  "publisher": "rhasspy",
+  "source": "unraid-ca",
+  "supportUrl": "https://github.com/OHF-Voice/wyoming-faster-whisper/issues",
+  "iconSource": "https://raw.githubusercontent.com/ds-sebastian/unraid-templates/main/icons/wyoming-whisper.png",
+  "iconSha256": "dd56c6b6164c2d13c547cd25dc3679a1f68d4295b78dbda9e17184d63e988b79"
+}

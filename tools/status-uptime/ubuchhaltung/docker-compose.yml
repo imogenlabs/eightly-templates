@@ -1,0 +1,22 @@
+---
+services:
+  ubuchhaltung:
+    hostname: ubuchhaltung
+    container_name: ubuchhaltung
+    image: ghcr.io/nobsevomberg/ubuchhaltung:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - UBUCHHALTUNG_ALLOWED_HOSTS=
+    ports:
+      - 2824:2824/tcp
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/ubuchhaltung:/app/data:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

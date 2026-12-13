@@ -1,0 +1,25 @@
+---
+services:
+  appforgehub:
+    hostname: appforgehub
+    container_name: appforgehub
+    image: allornothing/appforge-hub:latest
+    restart: unless-stopped
+    environment:
+      - PGID=100
+      - PUID=99
+      - TZ=Etc/UTC
+      - AI_PROVIDER=none
+      - AI_API_KEY=
+      - AI_BASE_URL=
+      - AI_MODEL=
+    ports:
+      - 8000:8000/tcp
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/appforge-hub:/config:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

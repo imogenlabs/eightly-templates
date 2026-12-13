@@ -1,12 +1,24 @@
-version: "3"
+---
 services:
   docking-station:
-    image: loolzzz/docking-station:latest
+    hostname: docking-station
     container_name: docking-station
+    image: loolzzz/docking-station:latest
     restart: unless-stopped
     environment:
-      - PUID=${PUID:-1000}
-      - PGID=${PGID:-1000}
-      - TZ=${TZ}
+      - TZ=${TZ:-UTC}
+    # Host port 3320: upstream's 3000 is taken by other apps on the box. The app listens on 3000.
+    ports:
+      - 3320:3000/tcp
+    networks:
+      - proxy
     volumes:
       - ${APPFOLDER}/docking-station:/config
+      - ${APPFOLDER}/docking-station-data:/data
+      - ${APPFOLDER}/docking-station-logs:/logs
+      # Upstream mounts the Docker socket: it reads and recreates containers when it updates them.
+      - /var/run/docker.sock:/var/run/docker.sock
+networks:
+  proxy:
+    driver: bridge
+    external: true

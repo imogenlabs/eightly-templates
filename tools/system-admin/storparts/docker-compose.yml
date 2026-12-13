@@ -1,0 +1,24 @@
+---
+services:
+  storparts:
+    hostname: storparts
+    container_name: storparts
+    image: devzwf/storparts:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - DATABASE_URL=
+      - SECRET_KEY=
+    ports:
+      - 5055:5055/tcp
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/storparts/data:/app/data:rw
+      - ${APPFOLDER}/storparts/uploads:/app/uploads:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

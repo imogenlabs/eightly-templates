@@ -1,0 +1,29 @@
+---
+services:
+  openfault:
+    hostname: openfault
+    container_name: openfault
+    image: ghcr.io/openfault/openfault:0.1.0
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - OPENFAULT_BASE_URL=
+      - OPENFAULT_TRUST_PROXY=
+      - OPENFAULT_SETUP_TOKEN=
+    ports:
+      - 8080:8080/tcp
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/openfault:/data:rw
+    healthcheck:
+      test:
+        - CMD-SHELL
+        - /openfault healthcheck
+      interval: 30s
+networks:
+  proxy:
+    driver: bridge
+    external: true

@@ -1,0 +1,26 @@
+---
+services:
+  pi-network-node:
+    hostname: pi-network-node
+    container_name: pi-network-node
+    image: bitcryptic/pi-network-node:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - NODE_PRIVATE_KEY=
+      - POSTGRES_PASSWORD=${POSTGRES_PASSWORD}
+    ports:
+      - 31401:8000/tcp
+      - 31402:31402/tcp
+      - 31403:1570/tcp
+    networks:
+      - proxy
+    volumes:
+      - /mnt/cache/appdata/pi-node-mainnet/stellar:/opt/stellar:rw
+      - /mnt/cache/appdata/pi-node-mainnet/supervisor_logs:/var/log/supervisor:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

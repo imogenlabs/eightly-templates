@@ -1,18 +1,19 @@
 {
   "name": "ergonode",
   "displayName": "Ergonode",
-  "description": "https://ergoplatform.org/",
-  "projectUrl": "https://github.com/Mrlafontaine/Unraid-ErgoNode",
+  "description": "Full node for the Ergo blockchain (mainnet), with its wallet and REST API panel.",
+  "projectUrl": "https://github.com/ergoplatform/ergo",
   "iconUrl": "https://ergoplatform.org/img/uploads/1762.png",
   "author": "mrlafontaine",
+  "publisher": "ergoplatform",
+  "iconSource": "https://ergoplatform.org/img/uploads/1762.png",
+  "iconSha256": "15db7b5589138c50814f73d4dbfcad0340b157c31fef2cb5dfa60d1b67e42f30",
   "configFiles": [
     {
       "path": "/etc/myergo.conf",
-      "reason": "myergo.conf is what selects the network the node joins and, more importantly, sets scorex.restApi.apiKeyHash - the Blake2b hash of the API key that guards this node's wallet endpoints. Shipping a default there would give every Eight.ly OS install the same publicly known wallet API key, so only the operator can write this file.",
-      "docs": "https://docs.ergoplatform.com/node/install/manual/"
+      "seed": "seed/myergo.conf",
+      "reason": "The Ergo node image stops at start with 'Could not resolve substitution ${scorex.network.appVersion}' when it is given no config file; this minimal file makes it start on mainnet defaults.",
+      "docs": "https://docs.ergoplatform.com/node/install/docker/"
     }
-  ],
-  "publisher": "ergoplatform",
-  "iconSource": "https://ergoplatform.org/img/uploads/1762.png",
-  "iconSha256": "15db7b5589138c50814f73d4dbfcad0340b157c31fef2cb5dfa60d1b67e42f30"
+  ]
 }

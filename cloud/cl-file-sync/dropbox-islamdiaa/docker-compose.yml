@@ -1,0 +1,40 @@
+---
+services:
+  dropbox-islamdiaa:
+    hostname: dropbox-islamdiaa
+    container_name: dropbox-islamdiaa
+    image: islamdiaa/dropbox-docker:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=America/New_York
+      - DROPBOX_UID=99
+      - DROPBOX_GID=100
+      - SKIP_SET_PERMISSIONS=true
+      - DROPBOX_STARTUP_TIMEOUT=600
+      - DROPBOX_VERSION=
+      - DROPBOX_MAX_RESTARTS=20
+      - POLLING_INTERVAL=30
+      - OWNERSHIP_FIX_MODE=full
+      - ENABLE_MONITORING=true
+    ports:
+      - 17500:17500/tcp
+      - 8000:8000/tcp
+      - 8001:8001/tcp
+    networks:
+      - proxy
+    volumes:
+      - /mnt/disk1/Dropbox:/opt/dropbox/Dropbox:rw
+      - ${APPFOLDER}/dropbox:/opt/dropbox/.dropbox:rw
+      - ${APPFOLDER}/dropbox-islamdiaa/opt/dropbox/bin:/opt/dropbox/bin:rw
+    ulimits:
+      nofile:
+        soft: 1048576
+        hard: 1048576
+    extra_hosts:
+      - telemetry.dropbox.com:127.0.0.1
+networks:
+  proxy:
+    driver: bridge
+    external: true

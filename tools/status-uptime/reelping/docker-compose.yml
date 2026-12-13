@@ -1,0 +1,24 @@
+---
+services:
+  reelping:
+    hostname: reelping
+    container_name: reelping
+    image: ghcr.io/bgriffin63/reelping:latest
+    restart: unless-stopped
+    environment:
+      - PGID=100
+      - PUID=99
+      - TZ=America/New_York
+      - UMASK=022
+    ports:
+      - 8787:8787/tcp
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/reelping:/config:rw
+    security_opt:
+      - no-new-privileges:true
+networks:
+  proxy:
+    driver: bridge
+    external: true

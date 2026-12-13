@@ -1,0 +1,35 @@
+---
+services:
+  yopass:
+    hostname: yopass
+    container_name: yopass
+    image: ghcr.io/hoody424/yopass:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - DEFAULT_EXPIRY=1h
+      - FORCE_ONETIME_SECRETS=false
+      - DISABLE_UPLOAD=false
+      - DISABLE_ONE_CLICK_LINK=false
+      - IMPRINT_URL=
+      - PRIVACY_NOTICE_URL=
+      - MAX_FILE_SIZE=512KB
+      - MAX_LENGTH=10000
+      - ARGON2=false
+      - DISABLE_FEATURES=false
+      - TRUSTED_PROXIES=
+      - MEMCACHED_MEMORY=64
+      - DATABASE=memcached
+      - MEMCACHED=127.0.0.1:11211
+      - REDIS=
+      - LICENSE_KEY=
+    ports:
+      - 1337:1337/tcp
+    networks:
+      - proxy
+networks:
+  proxy:
+    driver: bridge
+    external: true

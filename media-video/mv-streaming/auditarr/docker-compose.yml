@@ -1,0 +1,38 @@
+---
+services:
+  auditarr:
+    hostname: auditarr
+    container_name: auditarr
+    image: ghcr.io/chrizantoz/auditarr:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=America/New_York
+      - RUN_AT=05:00
+      - SONARR_URL=
+      - SONARR_APIKEY=
+      - RADARR_URL=
+      - RADARR_APIKEY=
+      - BAZARR_URL=
+      - BAZARR_APIKEY=
+      - PLEX_URL=
+      - PLEX_TOKEN=
+      - NTFY_URL=
+      - PUBLIC_URL=
+      - PREFERRED_AUDIO=eng
+      - PREFERRED_SUBS=eng
+      - REMEDIATE=dryrun
+      - REMEDIATE_CONFIRM=
+    ports:
+      - 3091:3091/tcp
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/auditarr:/config:rw
+      - ${POOL_ROOT:-/mnt}/data/media:/data/media:rw
+    mem_limit: 1g
+networks:
+  proxy:
+    driver: bridge
+    external: true

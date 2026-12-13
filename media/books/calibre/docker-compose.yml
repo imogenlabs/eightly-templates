@@ -11,7 +11,8 @@ services:
       - TZ=${TZ:-UTC}
       - UMASK=022
     ports:
-      - 8080:8080/tcp
+      # 8080 belongs to the box itself, so the desktop UI is published on 8082.
+      - 8082:8080/tcp
       - 8181:8181/tcp
       - 8081:8081/tcp
     networks:

@@ -11,8 +11,11 @@ services:
       - TZ=${TZ:-UTC}
       - UMASK=022
     ports:
-      - 3000:3000/tcp
-      - 3001:3001/tcp
+      # Host 3000/3001 are taken by other apps on the box; the app still listens on 3000 (HTTP) and 3001 (HTTPS) inside.
+      - 3820:3000/tcp
+      - 3821:3001/tcp
+    # Upstream's example gives the desktop 1 GB of shared memory; browsers and emulators crash without it.
+    shm_size: "1gb"
     networks:
       - proxy
     volumes:

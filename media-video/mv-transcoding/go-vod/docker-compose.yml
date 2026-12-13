@@ -6,12 +6,13 @@ services:
     image: radialapps/go-vod:latest
     restart: unless-stopped
     environment:
-      - NEXTCLOUD_HOST=${NEXTCLOUD_HOST}
+      # The Nextcloud app from this store answers on http://nextcloud inside the proxy network; go-vod downloads its binary from it (needs the Memories app).
+      - NEXTCLOUD_HOST=${NEXTCLOUD_HOST:-http://nextcloud}
       - PGID=${PGID:-1000}
       - PUID=${PUID:-1000}
       - TZ=${TZ:-UTC}
       - NVIDIA_DRIVER_CAPABILITIES=compute,video,utility
-      - NEXTCLOUD_ALLOW_INSECURE=0
+      - NEXTCLOUD_ALLOW_INSECURE=1
     ports:
       - 47788:47788/tcp
     networks:
@@ -20,11 +21,11 @@ services:
       - ${APPFOLDER}/nextcloud:/ncdata:ro
       - ${APPFOLDER}/nextcloud/data/:/var/www/html/data/:ro
     healthcheck:
-      test: ["CMD-SHELL", "curl -fsS -o /dev/null 'http://127.0.0.1:47788/' || exit 1"]
+      test: ["CMD-SHELL", "curl -fsS -o /dev/null 'http://127.0.0.1:47788/health' || exit 1"]
       interval: 30s
       timeout: 10s
       retries: 3
-      start_period: 30s
+      start_period: 2m
     labels:
       - "traefik.enable=true"
       - "traefik.docker.network=proxy"

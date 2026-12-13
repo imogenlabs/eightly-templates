@@ -1,0 +1,25 @@
+---
+services:
+  steam-workshop-archiver:
+    hostname: steam-workshop-archiver
+    container_name: steam-workshop-archiver
+    image: ghcr.io/pairofcrocs/steam-workshop-archiver:latest
+    restart: unless-stopped
+    environment:
+      - PGID=100
+      - PUID=99
+      - TZ=America/New_York
+      - AUTH_PASSWORD=
+      - STEAM_API_KEY=
+      - ALLOWED_HOSTS=auto
+    ports:
+      - 8080:8080/tcp
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/steam-workshop-archiver:/meta:rw
+      - ${POOL_ROOT:-/mnt}/steam-workshop:/downloads:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

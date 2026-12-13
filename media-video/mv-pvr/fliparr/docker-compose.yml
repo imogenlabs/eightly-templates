@@ -1,0 +1,27 @@
+---
+services:
+  fliparr:
+    hostname: fliparr
+    container_name: fliparr
+    image: jamisonfitz/fliparr:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - RADARR_URL=http://host.docker.internal:7878
+      - RADARR_API_KEY=
+      - SEERR_URL=http://host.docker.internal:5055
+      - SEERR_API_KEY=
+    ports:
+      - 7979:3000/tcp
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/fliparr:/config:rw
+    extra_hosts:
+      - host.docker.internal:host-gateway
+networks:
+  proxy:
+    driver: bridge
+    external: true

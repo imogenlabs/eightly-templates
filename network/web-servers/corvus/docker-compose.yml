@@ -1,0 +1,25 @@
+---
+services:
+  corvus:
+    hostname: corvus
+    container_name: corvus
+    image: ghcr.io/corvus-gateway/gateway:latest
+    restart: unless-stopped
+    environment:
+      - PGID=100
+      - PUID=99
+      - TZ=UTC
+      - CORVUS_SETUP_TOKEN=
+      - CORVUS_ADMIN_HOSTS=
+    ports:
+      - 9443:9443/tcp
+      - 1880:80/tcp
+      - 18443:443/tcp
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/corvus:/data:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

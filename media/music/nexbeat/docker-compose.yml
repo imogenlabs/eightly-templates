@@ -1,0 +1,25 @@
+---
+services:
+  nexbeat:
+    hostname: nexbeat
+    container_name: nexbeat
+    image: ghcr.io/derkezorm/nexbeat:latest
+    restart: unless-stopped
+    environment:
+      - PGID=100
+      - PUID=99
+      - TZ=
+      - NEXBEAT_PORT=
+      - NEXBEAT_SECRET_KEY=
+      - NEXBEAT_COOKIE_SECURE=auto
+      - FORWARDED_ALLOW_IPS=
+    ports:
+      - 8030:8000/tcp
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/nexbeat:/data:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

@@ -1,0 +1,25 @@
+---
+services:
+  openwatchparty:
+    hostname: openwatchparty
+    container_name: openwatchparty
+    image: ghcr.io/edde746/owp-relay:1
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - OWP_STATE_DIR=/state
+      - OWP_TRUST_PROXY=false
+      - OWP_MAX_PARTICIPANTS=8
+    ports:
+      - 9977:8080/tcp
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/owp-relay:/state:rw
+    user: 0:0
+networks:
+  proxy:
+    driver: bridge
+    external: true

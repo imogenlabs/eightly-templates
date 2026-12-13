@@ -1,0 +1,26 @@
+---
+services:
+  fastcrw-aio:
+    hostname: fastcrw-aio
+    container_name: fastcrw-aio
+    image: dub19/fastcrw-aio:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - CRW_SEARCH__SEARXNG_URL=
+      - CRW_RENDERER__MODE=auto
+      - CRW_MEM_LIMIT=2g
+      - CRW_SEARCH__OPENALEX_API_KEY=
+      - CRW_SEARCH__OPENALEX_MAILTO=
+      - CRW_SEARCH__S2_API_KEY=
+      - CRW_AUTH__API_KEYS=
+    ports:
+      - 3000:3000/tcp
+    networks:
+      - proxy
+networks:
+  proxy:
+    driver: bridge
+    external: true

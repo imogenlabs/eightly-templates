@@ -1,0 +1,34 @@
+---
+services:
+  lune:
+    hostname: lune
+    container_name: lune
+    image: ghcr.io/luneserver/lune:latest
+    restart: unless-stopped
+    environment:
+      - PGID=100
+      - PUID=99
+      - TZ=UTC
+      - LUNE_EDGE_MODE=local
+      - LUNE_PUBLIC_URL=
+      - UMASK=002
+      - LUNE_DOMAIN=
+      - LUNE_ACME_EMAIL=
+      - LUNE_TRUSTED_PROXIES=
+      - LUNE_ACME_DNS_PROVIDER=
+      - LUNE_CF_API_TOKEN=
+      - LUNE_TMDB_API_KEY=
+      - LUNE_TMDB_BASE_URL=
+    ports:
+      - 5863:5863/tcp
+      - 443:443/tcp
+      - 80:80/tcp
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/lune:/data:rw
+      - ${POOL_ROOT:-/mnt}/media:/media:ro
+networks:
+  proxy:
+    driver: bridge
+    external: true

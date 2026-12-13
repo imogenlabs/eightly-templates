@@ -5,9 +5,14 @@ services:
     container_name: ergonode
     image: ergoplatform/ergo
     restart: unless-stopped
+    # Mainnet node started as upstream's docker docs do (https://docs.ergoplatform.com/node/install/docker/),
+    # with a small config file: without one the image dies resolving scorex.network.appVersion. The image's /home/ergo (holding ergo.jar)
+    # is private to uid 9052, so any other uid fails with "Unable to access jarfile"; and the data folder
+    # the box creates is not owned by 9052. Run as root inside the container so both work.
+    user: "0:0"
+    command: ["--mainnet", "-c", "/etc/myergo.conf"]
     environment:
-      - PGID=${PGID:-1000}
-      - PUID=${PUID:-1000}
+      - MAX_HEAP=3G
       - TZ=${TZ:-UTC}
     ports:
       - 9030:9030/tcp
@@ -16,13 +21,13 @@ services:
       - proxy
     volumes:
       - ${APPFOLDER}/ergo/data:/home/ergo/.ergo:rw
-      - ${APPFOLDER}/ergonode/etc/myergo.conf:/etc/myergo.conf:rw
+      - ${APPFOLDER}/ergonode/etc/myergo.conf:/etc/myergo.conf:ro
     healthcheck:
-      test: ["CMD-SHELL", "wget --no-verbose --tries=1 --spider http://127.0.0.1:9030/ || exit 1"]
+      test: ["CMD-SHELL", "curl -fsS http://127.0.0.1:9053/info > /dev/null || exit 1"]
       interval: 30s
       timeout: 10s
       retries: 3
-      start_period: 30s
+      start_period: 120s
     labels:
       - "traefik.enable=true"
       - "traefik.docker.network=proxy"
@@ -32,7 +37,7 @@ services:
       - "traefik.http.routers.ergonode-rtr.tls.certresolver=cloudflare"
       - "traefik.http.routers.ergonode-rtr.middlewares=chain-authelia@file"
       - "traefik.http.routers.ergonode-rtr.service=ergonode-svc"
-      - "traefik.http.services.ergonode-svc.loadbalancer.server.port=9030"
+      - "traefik.http.services.ergonode-svc.loadbalancer.server.port=9053"
 networks:
   proxy:
     driver: bridge

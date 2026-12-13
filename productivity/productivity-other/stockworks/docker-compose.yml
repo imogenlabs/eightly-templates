@@ -1,0 +1,38 @@
+---
+services:
+  stockworks:
+    hostname: stockworks
+    container_name: stockworks
+    image: ghcr.io/schartrand77/stockworks:latest
+    restart: unless-stopped
+    environment:
+      - PGID=100
+      - PUID=99
+      - TZ=Etc/UTC
+      - UMASK=002
+      - DATABASE_URL=
+      - STOCKWORKS_DB_SCHEMA=
+      - STOCKWORKS_DATA_DIR=/data
+      - STOCKWORKS_DB_FILENAME=app.db
+      - ADMIN_USERNAME=admin
+      - ADMIN_EMAIL=
+      - SESSION_HTTPS_ONLY=0
+      - PRINTLAB_BASE_URL=http://PrintLab:8080
+      - PRINTLAB_API_KEY=
+      - PRINTLAB_BEARER_TOKEN=
+      - PRINTLAB_USERNAME=
+      - PRINTLAB_PASSWORD=
+      - PRINTLAB_API_AUTH_HEADER=X-API-Key
+      - PRINTLAB_TRACE=0
+      - ADMIN_PASSWORD=${ADMIN_PASSWORD}
+      - SECRET_KEY=${SECRET_KEY}
+    ports:
+      - 8256:8000/tcp
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/stockworks:/data:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

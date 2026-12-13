@@ -1,0 +1,25 @@
+---
+services:
+  kin-crm-skyej:
+    hostname: kin-crm-skyej
+    container_name: kin-crm-skyej
+    image: skyej/kin-crm:latest
+    restart: unless-stopped
+    environment:
+      - PGID=100
+      - PUID=99
+      - TZ=UTC
+      - DISABLE_SCHEDULER=0
+      - DATABASE_URL=
+      - SESSION_SECRET=
+      - ALLOWED_HOSTS=*
+    ports:
+      - 8000:8000/tcp
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/kin-crm:/data:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

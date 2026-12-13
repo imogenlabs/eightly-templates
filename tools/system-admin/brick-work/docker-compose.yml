@@ -1,0 +1,23 @@
+---
+services:
+  brick-work:
+    hostname: brick-work
+    container_name: brick-work
+    image: ghcr.io/ulef1005/brick-work:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - BW_AUTHENTICATION_PASSWORD=${BW_AUTHENTICATION_PASSWORD}
+    ports:
+      - 3333:3333/tcp
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/brick-work:/app/data:rw
+    user: 99:100
+networks:
+  proxy:
+    driver: bridge
+    external: true

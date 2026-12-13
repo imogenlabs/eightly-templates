@@ -1,0 +1,30 @@
+---
+services:
+  siftr:
+    hostname: siftr
+    container_name: siftr
+    image: ghcr.io/daneng66/siftr:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - DEDUP_SIMILAR=false
+      - CZKAWKA_IMAGE_PRESET=High
+      - DEDUP_SIMILAR_VIDEO=false
+      - CZKAWKA_VIDEO_TOLERANCE=10
+      - SCAN_ON_STARTUP=true
+      - SCAN_CONCURRENCY=4
+      - THUMB_SIZE=256
+    ports:
+      - 8080:8080/tcp
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/siftr:/data:rw
+      - ${POOL_ROOT:-/mnt}/Photos:/data/photos:rw
+      - ${APPFOLDER}/siftr/.trash:/data/.trash:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

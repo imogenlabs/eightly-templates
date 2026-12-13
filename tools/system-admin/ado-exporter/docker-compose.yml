@@ -1,0 +1,26 @@
+---
+services:
+  ado-exporter:
+    hostname: ado-exporter
+    container_name: ado-exporter
+    image: louij2/ado-exporter:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - GITHUB_OWNER=
+      - ADO_ORG=${ADO_ORG}
+    ports:
+      - 9823:9823/tcp
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/ado-exporter/run/secrets/ado-pat:/run/secrets/ado-pat:ro
+      - ${APPFOLDER}/ado-exporter/run/secrets/github-token:/run/secrets/github-token:ro
+    mem_limit: 256m
+    cpus: 0.5
+networks:
+  proxy:
+    driver: bridge
+    external: true

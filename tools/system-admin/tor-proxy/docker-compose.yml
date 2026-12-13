@@ -1,0 +1,27 @@
+---
+services:
+  tor-proxy:
+    hostname: tor-proxy
+    container_name: tor-proxy
+    image: leplusorg/tor:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - SOCKS_HOSTNAME=0.0.0.0
+      - SOCKS_PORT=9050
+      - LOG_LEVEL=notice
+      - DEBUG=false
+      - SET_PERMISSIONS=false
+      - TORRC_APPEND=
+    ports:
+      - 9050:9050/tcp
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/tor-proxy:/var/lib/tor:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

@@ -1,0 +1,32 @@
+---
+services:
+  crema:
+    hostname: crema
+    container_name: crema
+    image: lowess/crema:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - CREMA_OWNER=Unraid
+      - CREMA_TRANSPORT=broker
+      - CREMA_EMBED_BROKER=1
+      - CREMA_BROKER_URL=ws://127.0.0.1:4000
+      - CREMA_BROKER_ADVERTISE=0
+      - CREMA_ALLOW_P2P_IN_EMBEDDED_BROKER=0
+      - CREMA_MDNS_RESOLVE_ADDRESSES=1
+      - CREMA_BROKER_TOKEN=
+      - CREMA_LAT=49.8941
+      - CREMA_LON=2.2958
+    ports:
+      - 3000:3000/tcp
+      - 4000:4000/tcp
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/crema:/app/data:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

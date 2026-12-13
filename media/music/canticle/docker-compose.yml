@@ -1,0 +1,31 @@
+---
+services:
+  canticle:
+    hostname: canticle
+    container_name: canticle
+    image: ghcr.io/sydlexius/canticle:latest
+    restart: unless-stopped
+    environment:
+      - PGID=100
+      - PUID=99
+      - TZ=
+      - MUSIXMATCH_TOKEN=
+      - MXLRC_TRUSTED_CIDRS=
+      - MXLRC_WEB_UI_ENABLED=true
+      - MXLRC_WEBHOOK_API_KEY=
+      - MXLRC_MASTER_KEY=
+      - MXLRC_API_COOLDOWN=60
+      - MXLRCGO_WATCH_ENABLED=false
+      - MXLRC_INSTRUMENTAL_DETECTOR_CLASSIFIER_URL=
+      - MXLRC_LOG_LEVEL=info
+    ports:
+      - 50705:50705/tcp
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/canticle/config:/config:rw
+      - ${APPFOLDER}/canticle/music:/music:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

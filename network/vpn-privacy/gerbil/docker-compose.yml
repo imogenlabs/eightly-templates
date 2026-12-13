@@ -5,21 +5,27 @@ services:
     container_name: gerbil
     image: fosrl/gerbil
     restart: unless-stopped
+    # Gerbil creates the WireGuard interface, so Pangolin's own compose gives it these two.
+    cap_add:
+      - NET_ADMIN
+      - SYS_MODULE
     environment:
+      # The address of the owner's Pangolin server, e.g. http://pangolin:3001/api/v1/
       - REMOTE_CONFIG=${GERBIL_REMOTE_CONFIG_URL}
+      - REACHABLE_AT=http://gerbil:3004
+      - GENERATE_AND_SAVE_KEY_TO=/var/config/key
       - PGID=${PGID:-1000}
       - PUID=${PUID:-1000}
       - TZ=${TZ:-UTC}
     ports:
-      - 51822:51822/udp
-      - 443:443/tcp
-      - 80:80/tcp
+      - 51820:51820/udp
+      - 21820:21820/udp
     networks:
       - proxy
     volumes:
       - ${APPFOLDER}/gerbil/var/config:/var/config:rw
     healthcheck:
-      test: ["CMD-SHELL", "cat /proc/net/tcp /proc/net/tcp6 2>/dev/null | grep -qE '^ *[0-9]+: [0-9A-F]+:CA6E [0-9A-F]+:[0-9A-F]+ 0A ' || cat /proc/net/udp /proc/net/udp6 2>/dev/null | grep -qE '^ *[0-9]+: [0-9A-F]+:CA6E [0-9A-F]+:[0-9A-F]+ 07 ' # port 51822 listening"]
+      test: ["CMD-SHELL", "cat /proc/net/tcp /proc/net/tcp6 2>/dev/null | grep -qE '^ *[0-9]+: [0-9A-F]+:0BBC [0-9A-F]+:[0-9A-F]+ 0A ' # port 3004 listening"]
       interval: 30s
       timeout: 10s
       retries: 3

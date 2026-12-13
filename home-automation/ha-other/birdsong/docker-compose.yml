@@ -1,0 +1,23 @@
+---
+services:
+  birdsong:
+    hostname: birdsong
+    container_name: birdsong
+    image: ghcr.io/dopeytree/birdsong:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - BIRDNET_URL=
+      - BIRDWEATHER_STATION=
+    ports:
+      - 8095:80/tcp
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/birdsong:/data:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

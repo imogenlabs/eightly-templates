@@ -1,0 +1,30 @@
+---
+services:
+  crossfade:
+    hostname: crossfade
+    container_name: crossfade
+    image: ghcr.io/tg099/crossfade:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - CROSSFADE_BASE_URL=
+      - CROSSFADE_SECRET_KEY=
+      - SPOTIFY_CLIENT_ID=
+      - SPOTIFY_CLIENT_SECRET=
+      - GOOGLE_CLIENT_ID=
+      - GOOGLE_CLIENT_SECRET=
+      - TIDAL_CLIENT_ID=
+      - TIDAL_CLIENT_SECRET=
+      - CROSSFADE_WORKER_THREADS=3
+    ports:
+      - 8765:8765/tcp
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/crossfade:/data:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

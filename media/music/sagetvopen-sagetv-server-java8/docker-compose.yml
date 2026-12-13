@@ -17,6 +17,10 @@ services:
       - OPT_SETPERMS=Y
       - OPT_LIRC=N
     network_mode: host
+    ports:
+      - 42024:42024
+      - 7818:7818
+      - 31099:31099
     volumes:
       - ${APPFOLDER}/sagetvopen-sagetv-server-java8/:/opt/sagetv:rw
       - ${POOL_ROOT:-/mnt}/data/sagetvopen-sagetv-server-java8/recordings:/var/media:rw

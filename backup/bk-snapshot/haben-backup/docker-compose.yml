@@ -1,0 +1,30 @@
+---
+services:
+  haben-backup:
+    hostname: haben-backup
+    container_name: haben-backup
+    image: tristanteu/haben-backup:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - RESTIC_REPOSITORY=/backups
+      - PGHOST=haben-db
+      - BACKUP_TIME=03:15
+      - RESTORE_CHECK_DAYS=7
+      - RCLONE_CONFIG=/var/lib/haben-backup/rclone.conf
+      - BACKUP_HOST=haben
+      - AWS_ACCESS_KEY_ID=
+      - AWS_SECRET_ACCESS_KEY=
+      - PGPASSWORD=${PGPASSWORD}
+      - RESTIC_PASSWORD=${RESTIC_PASSWORD}
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/haben/belege:/belege:ro
+      - ${APPFOLDER}/haben/backups:/backups:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

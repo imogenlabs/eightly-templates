@@ -1,0 +1,23 @@
+---
+services:
+  analysarr:
+    hostname: analysarr
+    container_name: analysarr
+    image: ghcr.io/sec844/analysarr:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - DATABASE_PATH=/config/analysarr.db
+    ports:
+      - 1818:1818/tcp
+    networks:
+      - proxy
+    volumes:
+      - ${POOL_ROOT:-/mnt}/data:/data:rw
+      - ${APPFOLDER}/analysarr:/config:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

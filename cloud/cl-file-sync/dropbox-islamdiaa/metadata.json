@@ -1,0 +1,14 @@
+{
+  "author": "itayar",
+  "description": "Run the official Dropbox headless daemon in Docker. Built for reliability — handles large accounts (1M+ files), auto-restarts on crash, and stays up-to-date by pulling the latest Dropbox client on every startup.\n\nSetup:\n1. Install and start the container\n2. Open the container log\n3. Wait for a Dropbox URL to appear\n4. Open the URL in your browser to link your account\n5. Sync starts automatically\n\nIMPORTANT: The Dropbox client does not support FUSE filesystems. You MUST use a direct disk path for your sync folder:\n\nIf your Dropbox share uses cache \"No\": /mnt/disk1/Dropbox\nIf your Dropbox share uses cache \"Only\": /mnt/cache/Dropbox\n\nDo NOT use /mnt/user — it will not work. The container log warns you if it detects this.\n\nIf Dropbox asks you to link again after every restart, put the config on a direct path too (e.g. /mnt/cache/appdata/dropbox).\n\nProblems? Check the container log first: it reports a sync folder Dropbox can't write to, and where your account actually syncs to.\n\nOpen the WebUI for a status page showing sync progress, account link, memory and restarts.\n\nFeatures: status page, process supervision, Docker HEALTHCHECK, JSON status API, Prometheus metrics, telemetry crash fix, graceful shutdown, large account support.\n\nBy Islam ElTayar — https://itayar.com",
+  "displayName": "Dropbox",
+  "iconUrl": "https://raw.githubusercontent.com/islamdiaa/dropbox-docker/main/icon.png",
+  "name": "dropbox-islamdiaa",
+  "projectUrl": "https://github.com/islamdiaa/dropbox-docker",
+  "publisher": "islamdiaa",
+  "source": "unraid-ca",
+  "supportUrl": "https://github.com/islamdiaa/dropbox-docker/issues",
+  "iconSource": "https://raw.githubusercontent.com/islamdiaa/dropbox-docker/main/icon.png",
+  "iconSha256": "370bfdd1a1827db57b014526a13e10defbc29cf9c4fbee5759dc3a15b28c67f7",
+  "deprecated": true
+}

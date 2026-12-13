@@ -1,0 +1,53 @@
+---
+services:
+  meshcentral-ylianst:
+    hostname: meshcentral-ylianst
+    container_name: meshcentral-ylianst
+    image: ghcr.io/ylianst/meshcentral:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - PORT=8443
+      - DYNAMIC_CONFIG=true
+      - ALLOW_NEW_ACCOUNTS=false
+      - WEBRTC=false
+      - ALLOW_PLUGINS=false
+      - IFRAME=false
+      - MINIFY=true
+      - LOCAL_SESSION_RECORDING=true
+      - REVERSE_PROXY=
+      - REVERSE_PROXY_TLS_PORT=443
+      - TLS_OFFLOAD=
+      - TRUSTED_PROXY=
+      - INSTALL_STYLISHUI=false
+      - USE_MONGODB=false
+      - MONGO_URL=
+      - USE_MARIADB=false
+      - MARIADB_HOST=
+      - MARIADB_PORT=3306
+      - MARIADB_USER=
+      - MARIADB_PASS=
+      - MARIADB_DATABASE=meshcentral
+      - USE_POSTGRESQL=false
+      - PSQL_HOST=
+      - PSQL_PORT=5432
+      - PSQL_USER=
+      - PSQL_PASS=
+      - PSQL_DATABASE=meshcentral
+      - HOSTNAME=${HOSTNAME}
+    ports:
+      - 8443:8443/tcp
+      - 8080:80/tcp
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/meshcentral/data:/opt/meshcentral/meshcentral-data:rw
+      - ${APPFOLDER}/meshcentral/files:/opt/meshcentral/meshcentral-files:rw
+      - ${APPFOLDER}/meshcentral/backups:/opt/meshcentral/meshcentral-backups:rw
+      - ${APPFOLDER}/meshcentral/web:/opt/meshcentral/meshcentral-web:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

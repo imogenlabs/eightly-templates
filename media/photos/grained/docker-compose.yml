@@ -1,0 +1,24 @@
+---
+services:
+  grained:
+    hostname: grained
+    container_name: grained
+    image: ghcr.io/revise0592/grained:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - AUTH_DISABLED=false
+      - UPLOAD_DIR=/data/uploads
+      - DATABASE_URL=file:/data/grained.db
+    ports:
+      - 3000:3000/tcp
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/grained:/data:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

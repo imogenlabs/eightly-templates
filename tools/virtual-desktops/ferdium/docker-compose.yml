@@ -5,6 +5,8 @@ services:
     container_name: ferdium
     image: lscr.io/linuxserver/ferdium
     restart: unless-stopped
+    # Electron needs a larger shared memory area (upstream: shm_size 1gb)
+    shm_size: "1gb"
     environment:
       - PGID=${PGID:-1000}
       - PUID=${PUID:-1000}

@@ -1,0 +1,26 @@
+---
+services:
+  bahi:
+    hostname: bahi
+    container_name: bahi
+    image: ghcr.io/bdlnaredi/bahi:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=IST-5:30
+      - BACKUP_TIME=02:30
+      - APP_PASSWORD=${APP_PASSWORD}
+      - SYNC_TOKEN=${SYNC_TOKEN}
+    ports:
+      - 8780:8780/tcp
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/bahi/data:/data:rw
+    security_opt:
+      - no-new-privileges:true
+networks:
+  proxy:
+    driver: bridge
+    external: true

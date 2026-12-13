@@ -1,0 +1,21 @@
+---
+services:
+  bladevault:
+    hostname: bladevault
+    container_name: bladevault
+    image: ghcr.io/dedkola/bladevault:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+    ports:
+      - 5500:3000/tcp
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/bladevault:/app/data:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

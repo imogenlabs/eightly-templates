@@ -1,7 +1,7 @@
 {
   "name": "ring-mqtt",
   "displayName": "Ring Mqtt",
-  "description": "Interact with Ring Inc products (cameras/alarms/smart lighting) via MQTT - See the project page for token auth procedure - https://github.com/tsightler/ring-mqtt#authentication",
+  "description": "Interact with Ring Inc products (cameras, alarms, smart lighting) via MQTT. Starts with a small built-in MQTT broker; open port 55123 to sign in to Ring and edit mqtt_url in config.json to use your own broker.",
   "projectUrl": "https://github.com/tsightler/ring-mqtt",
   "supportUrl": "https://github.com/tsightler/ring-mqtt/issues",
   "iconUrl": "https://raw.githubusercontent.com/tsightler/ring-mqtt/main/images/ring-mqtt-icon.png",
@@ -9,8 +9,12 @@
   "publisher": "tsightler",
   "iconSource": "https://raw.githubusercontent.com/tsightler/ring-mqtt/main/images/ring-mqtt-icon.png",
   "iconSha256": "966fcf124d11dfb220bd583eacfb7837ac686f576f869ddc074f288e3b52150a",
-  "requiredEnv": [
-    "MQTTHOST",
-    "RINGTOKEN"
+  "configFiles": [
+    {
+      "path": "/data/config.json",
+      "seed": "seed/config.json",
+      "reason": "ring-mqtt exits with \"No configuration file found at /data/config.json\" without it.",
+      "docs": "https://github.com/tsightler/ring-mqtt#configuration"
+    }
   ]
 }

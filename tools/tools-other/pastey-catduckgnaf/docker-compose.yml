@@ -1,0 +1,31 @@
+---
+services:
+  pastey-catduckgnaf:
+    hostname: pastey-catduckgnaf
+    container_name: pastey-catduckgnaf
+    image: ghcr.io/catduckgnaf/pastey:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - PASTEY_RESTRICT_PASTING=False
+      - PASTEY_RESTRICT_RAW_PASTING=True
+      - PASTEY_RATE_LIMIT=25/hour
+      - PASTEY_RECENT_PASTES=10
+      - PASTEY_BEHIND_PROXY=True
+      - PASTEY_USE_WHITELIST=True
+      - PASTEY_WHITELIST_CIDR=127.0.0.1/32
+      - PASTEY_DEFAULT_THEME=Dark
+      - PASTEY_DEFAULT_PASTE_EXPIRY=72
+      - PASTEY_GUESS_THRESHOLD=0.20
+    ports:
+      - 5000:5000/tcp
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/pastey:/app/data:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

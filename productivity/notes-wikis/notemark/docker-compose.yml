@@ -3,18 +3,17 @@ services:
   notemark:
     hostname: notemark
     container_name: notemark
-    image: ghcr.io/enchant97/note-mark-aio
+    # note-mark 1.0 renamed the image from note-mark-aio to note-mark.
+    image: ghcr.io/enchant97/note-mark
     restart: unless-stopped
     environment:
-      - PGID=${PGID:-1000}
-      - PUID=${PUID:-1000}
       - TZ=${TZ:-UTC}
-      # Base64 that must decode to at least 32 bytes: two made-up secrets side by
-      # side are 64 base64 characters, 48 bytes.
-      - JWT_SECRET=${NOTEMARK_JWT_SECRET}${NOTEMARK_SECOND_SECRET}
-      - PUBLIC_URL=${NOTEMARK_URL}
+      # Base64 that decodes to at least 32 bytes (the install form makes one up).
+      - AUTH_TOKEN__SECRET=${NOTEMARK_JWT_SECRET}
+      # No trailing slash; the owner can set NOTEMARK_URL to the address they reach it on.
+      - PUBLIC_URL=${NOTEMARK_URL:-http://localhost:8000}
     ports:
-      - 8000:8000/tcp
+      - 8000:8080/tcp
     networks:
       - proxy
     volumes:
@@ -31,7 +30,7 @@ services:
       - "traefik.http.routers.notemark-rtr.tls.certresolver=cloudflare"
       - "traefik.http.routers.notemark-rtr.middlewares=chain-authelia@file"
       - "traefik.http.routers.notemark-rtr.service=notemark-svc"
-      - "traefik.http.services.notemark-svc.loadbalancer.server.port=8000"
+      - "traefik.http.services.notemark-svc.loadbalancer.server.port=8080"
 networks:
   proxy:
     driver: bridge

@@ -1,0 +1,29 @@
+---
+services:
+  torlink-plusplus:
+    hostname: torlink-plusplus
+    container_name: torlink-plusplus
+    image: calmasacow/torlink-plusplus:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - TORLINK_API_KEY=
+      - TORLINK_WEBUI_TRUSTED=
+      - TORLINK_TORZNAB_EMPTY_QUERY=avatar
+      - TORLINK_QBIT_URL=
+      - TORLINK_QBIT_USERNAME=
+      - TORLINK_QBIT_PASSWORD=
+      - TORLINK_QBIT_CATEGORY=torlink
+      - TORLINK_QBIT_SAVE_PATH=
+    ports:
+      - 19117:9117/tcp
+    networks:
+      - proxy
+    volumes:
+      - ${POOL_ROOT:-/mnt}/downloads/torlink:/downloads:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

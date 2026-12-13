@@ -1,0 +1,33 @@
+---
+services:
+  ai-memory:
+    hostname: ai-memory
+    container_name: ai-memory
+    image: akitaonrails/ai-memory:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - AI_MEMORY_ALLOWED_HOSTS=localhost,127.0.0.1
+      - AI_MEMORY_LLM_PROVIDER=
+      - AI_MEMORY_LLM_BASE_URL=
+      - AI_MEMORY_LLM_MODEL=
+      - LLM_API_KEY=
+      - AI_MEMORY_EMBEDDING_PROVIDER=
+      - EMBEDDING_API_KEY=
+      - AI_MEMORY_AUTH__SECURE_COOKIE=false
+      - AI_MEMORY_AUTH__ROOT_USERNAME=
+      - AI_MEMORY_AUTH__INITIAL_ROOT_PASSWORD=
+      - AI_MEMORY_AUTH_TOKEN=${AI_MEMORY_AUTH_TOKEN}
+    ports:
+      - 49374:49374/tcp
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/ai-memory:/data:rw
+    user: 99:100
+networks:
+  proxy:
+    driver: bridge
+    external: true

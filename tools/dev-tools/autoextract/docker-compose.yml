@@ -1,0 +1,28 @@
+---
+services:
+  autoextract:
+    hostname: autoextract
+    container_name: autoextract
+    image: ghcr.io/rcodehub/autoextract:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=America/New_York
+      - UI_USERNAME=admin
+      - UI_PASSWORD=
+    ports:
+      - 8844:8080/tcp
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/autoextract:/data:rw
+      - ${POOL_ROOT:-/mnt}/downloads:/downloads:rw
+      - ${APPFOLDER}/autoextract/trash:/trash:rw
+      - ${APPFOLDER}/autoextract/mnt/user:/mnt/user:rw
+    security_opt:
+      - no-new-privileges:true
+networks:
+  proxy:
+    driver: bridge
+    external: true

@@ -1,0 +1,24 @@
+---
+services:
+  prusa-connect:
+    hostname: prusa-connect
+    container_name: prusa-connect
+    image: ghcr.io/kikkawaryu/prusa-connect:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+    ports:
+      - 8080:8080/tcp
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/prusa-connect/config:/config:rw
+      - ${APPFOLDER}/prusa-connect/data:/data:rw
+      - ${APPFOLDER}/prusa-connect/files:/files:rw
+      - ${APPFOLDER}/prusa-connect/storage:/storage:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

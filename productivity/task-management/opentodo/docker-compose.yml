@@ -1,0 +1,30 @@
+---
+services:
+  opentodo:
+    hostname: opentodo
+    container_name: opentodo
+    image: ghcr.io/opentodoapp/opentodo:stable
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - OPENTODO_BASE_URL=
+      - OPENTODO_SETUP_TOKEN=
+      - OPENTODO_ALLOW_SIGNUP=false
+      - OPENTODO_TRUSTED_PROXIES=
+      - OPENTODO_PUSH=on
+      - OPENTODO_SESSION_DAYS=90
+      - OPENTODO_TRASH_RETENTION_DAYS=30
+      - OPENTODO_IMPORT_MAX_MB=20
+      - OPENTODO_LOG_LEVEL=info
+    ports:
+      - 8080:8080/tcp
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/opentodo:/data:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

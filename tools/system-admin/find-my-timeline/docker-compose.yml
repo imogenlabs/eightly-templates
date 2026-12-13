@@ -1,0 +1,32 @@
+---
+services:
+  find-my-timeline:
+    hostname: find-my-timeline
+    container_name: find-my-timeline
+    image: ghcr.io/heckpiet/find-my-timeline-unraid:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=Europe/Berlin
+      - WEB_AUTH_DISABLED=false
+      - WEB_ADMIN_PASSWORD=
+      - AUTH_SESSION_LIFETIME_DAYS=90
+      - WEB_AUTH_FLOW_TIMEOUT_SECONDS=600
+      - POLL_MIN_INTERVAL=7
+      - POLL_MAX_INTERVAL=10
+      - AUTH_RETRY_INTERVAL_MINUTES=5
+      - DATABASE_PATH=/app/data/locations.db
+      - WEB_HOST=0.0.0.0
+      - WEB_PORT=5000
+    ports:
+      - 5000:5000/tcp
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/find-my-timeline/data:/app/data:rw
+      - ${APPFOLDER}/find-my-timeline/session:/root/.find-my-timeline:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

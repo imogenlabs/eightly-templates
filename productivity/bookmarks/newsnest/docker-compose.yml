@@ -1,0 +1,25 @@
+---
+services:
+  newsnest:
+    hostname: newsnest
+    container_name: newsnest
+    image: lucifix/newsnest:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - ANTHROPIC_API_KEY=
+      - NEWSNEST_PASSWORD=${NEWSNEST_PASSWORD}
+    ports:
+      - 3095:8080/tcp
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/newsnest/config:/config:rw
+      - ${APPFOLDER}/newsnest/data:/data:rw
+    user: 99:100
+networks:
+  proxy:
+    driver: bridge
+    external: true

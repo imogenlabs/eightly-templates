@@ -1,0 +1,31 @@
+---
+services:
+  zabbix-web-apache-pgsql:
+    hostname: zabbix-web-apache-pgsql
+    container_name: zabbix-web-apache-pgsql
+    image: zabbix/zabbix-web-apache-pgsql:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - DB_SERVER_PORT=5432
+      - PHP_TZ=
+      - ZBX_SERVER_NAME=
+      - DB_SERVER_HOST=${DB_SERVER_HOST}
+      - POSTGRES_USER=${POSTGRES_USER}
+      - POSTGRES_PASSWORD=${POSTGRES_PASSWORD}
+      - POSTGRES_DB=${POSTGRES_DB}
+      - ZBX_SERVER_HOST=${ZBX_SERVER_HOST}
+      - ZBX_SERVER_PORT=${ZBX_SERVER_PORT}
+    ports:
+      - 8080:8080/tcp
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/zabbix-web-apache-pgsql/usr/share/zabbix/local/conf:/usr/share/zabbix/local/conf:rw
+      - ${APPFOLDER}/zabbix-web-apache-pgsql/usr/share/zabbix/assets/img/rebrand:/usr/share/zabbix/assets/img/rebrand:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

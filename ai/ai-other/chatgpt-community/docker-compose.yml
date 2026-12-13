@@ -1,0 +1,31 @@
+---
+services:
+  chatgpt-community:
+    hostname: chatgpt-community
+    container_name: chatgpt-community
+    image: ghcr.io/jeffreymooiweer/chatgpt-community-docker:latest
+    restart: unless-stopped
+    environment:
+      - PGID=100
+      - PUID=99
+      - TZ=Europe/Amsterdam
+      - CUSTOM_USER=abc
+      - PASSWORD=
+      - PIXELFLUX_WAYLAND=true
+      - SELKIES_FRAMERATE=30
+      - ENABLE_HOST_SSH=false
+      - SSH_HOST=
+      - SSH_USER=root
+      - SSH_PORT=22
+    ports:
+      - 33443:3001/tcp
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/chatgpt-community:/config:rw
+      - ${APPFOLDER}/chatgpt-community/workspace/files:/workspace/files:ro
+    shm_size: 1g
+networks:
+  proxy:
+    driver: bridge
+    external: true

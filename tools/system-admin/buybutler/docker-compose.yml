@@ -1,0 +1,35 @@
+---
+services:
+  buybutler:
+    hostname: buybutler
+    container_name: buybutler
+    image: ghcr.io/tom-joad/buybutler:latest
+    restart: unless-stopped
+    environment:
+      - PGID=100
+      - PUID=99
+      - TZ=UTC
+      - UMASK=002
+      - BUYBUTLER_OFF_LANGUAGE=en
+      - BUYBUTLER_CURRENCY=EUR
+      - BUYBUTLER_PUBLIC_URL=
+      - BUYBUTLER_OFF_LOOKUP=true
+      - BUYBUTLER_SESSION_DAYS=90
+      - BUYBUTLER_MAX_UPLOAD_MB=10
+      - BUYBUTLER_EXPORT=true
+      - BUYBUTLER_EXPORT_SECONDS=60
+      - BUYBUTLER_TRASH_DAYS=30
+      - BUYBUTLER_TRUSTED_PROXIES=*
+      - BUYBUTLER_LOG_LEVEL=INFO
+    ports:
+      - 8080:8080/tcp
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/buybutler:/config:rw
+    security_opt:
+      - no-new-privileges:true
+networks:
+  proxy:
+    driver: bridge
+    external: true

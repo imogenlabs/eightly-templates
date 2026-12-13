@@ -1,0 +1,30 @@
+---
+services:
+  advanced-automations:
+    hostname: advanced-automations
+    container_name: advanced-automations
+    image: ghcr.io/jstnjx/uc-advanced-automations:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - UC_EXTERNAL=true
+      - UC_RUNTIME_MODE=external
+      - UC_DISABLE_MDNS_PUBLISH=true
+      - UC_AUTOMATIONS_DATA_DIR=/data
+      - UC_INTEGRATION_INTERFACE=0.0.0.0
+      - UC_INTEGRATION_HTTP_PORT=9090
+      - UC_AUTOMATIONS_WEB_HOST=0.0.0.0
+      - UC_AUTOMATIONS_WEB_PORT=9201
+    ports:
+      - 9201:9201/tcp
+      - 9090:9090/tcp
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/advanced_automations/data:/data:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

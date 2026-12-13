@@ -1,0 +1,16 @@
+{
+  "author": "allornothing",
+  "description": "Self-hosted step-by-step visual guide builder, with AI help from either a\nlocal model or a cloud provider.\n\nCapture a process two ways -- upload screenshots manually in the editor, or\ninstall the included Chrome extension and just click through the workflow;\nit auto-captures a screenshot and click position for every click and uploads\nthe whole walkthrough as a new guide in one step. From there, AI can describe\neach screenshot, write the guide's title and summary, rewrite step text for\nclarity, and answer questions about a guide in a chat panel -- all routed\nthrough one provider abstraction so local (Ollama) and cloud (Anthropic\nClaude, OpenAI, or any OpenAI-compatible endpoint) are interchangeable per\nrequest. Finished guides publish to a public read-only share link, or export\nstraight to PDF, HTML, or Markdown with embedded step images.\n\nEverything -- Postgres, the API, and the built frontend -- runs in this one\ncontainer. SET JWT_SECRET before starting (any long random string). AI is\noptional and defaults to a local Ollama instance you point it at (does not\nrun inside this container); set the Anthropic/OpenAI/custom variables\ninstead if you'd rather use a cloud provider, or skip AI entirely and use\nSOP-Hub as a plain guide editor.\n\nEverything lives under the single /config mount: the embedded Postgres\ndatabase and all uploaded step screenshots. Back that one directory up and\nyou've backed up the whole app.",
+  "displayName": "sop-hub",
+  "iconUrl": "https://raw.githubusercontent.com/aon082910/AoN-Unraid-Apps/main/SOP-Hub/icon.png",
+  "name": "sop-hub",
+  "projectUrl": "https://github.com/aon082910/sop-hub",
+  "publisher": "allornothing",
+  "requiredEnv": [
+    "JWT_SECRET"
+  ],
+  "source": "unraid-ca",
+  "supportUrl": "https://github.com/aon082910/sop-hub/issues",
+  "iconSource": "https://raw.githubusercontent.com/aon082910/AoN-Unraid-Apps/main/SOP-Hub/icon.png",
+  "iconSha256": "3751e2c04c47702d141df7596083740f7cd4bf59ed9a308db2a0b697d8e046fb"
+}

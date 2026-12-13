@@ -6,9 +6,15 @@ services:
     image: ghcr.io/ich777/steamcmd:garrysmod
     restart: unless-stopped
     environment:
-      - PGID=${PGID:-1000}
-      - PUID=${PUID:-1000}
+      - UID=${PUID:-1000}
+      - GID=${PGID:-1000}
       - TZ=${TZ:-UTC}
+      # The image ships GAME_ID, GAME_NAME and GAME_PARAMS as the word "template"; these are the values
+      # ich777's own README sets for Garry's Mod.
+      - GAME_ID=4020
+      - GAME_NAME=garrysmod
+      - GAME_PARAMS=-secure +maxplayers 12 +map gm_flatgrass
+      - GAME_PORT=27015
     ports:
       - 27015:27015/udp
       - 27015:27015/tcp
@@ -22,7 +28,7 @@ services:
       interval: 30s
       timeout: 10s
       retries: 3
-      start_period: 30s
+      start_period: 30m
 networks:
   proxy:
     driver: bridge

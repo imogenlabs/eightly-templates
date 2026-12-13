@@ -1,0 +1,29 @@
+---
+services:
+  cli-debrid:
+    hostname: cli-debrid
+    container_name: cli-debrid
+    image: godver3/cli_debrid:dev
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+    ports:
+      - 5000:5000/tcp
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/cli-debrid/user/config:/user/config:rw
+      - ${APPFOLDER}/cli-debrid/user/db_content:/user/db_content:rw
+      - ${APPFOLDER}/cli-debrid/user/logs:/user/logs:rw
+      - ${APPFOLDER}/cli-debrid/app/phalanx_db_hyperswarm/autobase_storage_v4:/app/phalanx_db_hyperswarm/autobase_storage_v4:rw
+      - ${APPFOLDER}/cli-debrid/media/mount:/media/mount:rw
+      - ${APPFOLDER}/cli-debrid/mnt/symlinked:/mnt/symlinked:rw
+      - ${APPFOLDER}/cli-debrid/plex_data:/plex_data:rw
+    stdin_open: true
+    tty: true
+networks:
+  proxy:
+    driver: bridge
+    external: true

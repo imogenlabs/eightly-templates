@@ -1,0 +1,29 @@
+---
+services:
+  garage-junkerderprovinz:
+    hostname: garage-junkerderprovinz
+    container_name: garage-junkerderprovinz
+    image: junkerderprovinz/garage:latest
+    restart: unless-stopped
+    environment:
+      - PGID=100
+      - PUID=99
+      - TZ=UTC
+      - ACCESS_KEY=
+      - SECRET_KEY=
+      - BUCKET=
+      - S3_REGION=
+      - DB_ENGINE=sqlite
+    ports:
+      - 3900:3900/tcp
+      - 3909:3909/tcp
+      - 3902:3902/tcp
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/garage/data:/data:rw
+      - ${APPFOLDER}/garage/config:/config:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

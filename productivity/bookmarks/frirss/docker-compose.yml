@@ -1,0 +1,28 @@
+---
+services:
+  frirss:
+    hostname: frirss
+    container_name: frirss
+    image: ghcr.io/fripix/frirss:latest
+    restart: unless-stopped
+    environment:
+      - PGID=100
+      - PUID=99
+      - TZ=
+      - NODE_ENV=production
+      - FRIRSS_DATA_DIR=/app/data
+      - FRIRSS_BASE_URL=
+      - REDIS_URL=
+      - CACHE_SYNC_INTERVAL=15
+      - PROXY_INTERNAL_HOSTS=
+      - PROXY_REWRITES=
+    ports:
+      - 8787:80/tcp
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/frirss:/app/data:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

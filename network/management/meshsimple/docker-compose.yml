@@ -1,0 +1,24 @@
+---
+services:
+  meshsimple:
+    hostname: meshsimple
+    container_name: meshsimple
+    image: ghcr.io/pross/meshsimple:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - MESHTASTIC_PORT=4403
+      - REACTION_EMOJIS=
+      - MESHTASTIC_HOST=${MESHTASTIC_HOST}
+    ports:
+      - 8080:8080/tcp
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/meshsimple:/app/data:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

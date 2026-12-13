@@ -9,6 +9,14 @@ services:
       - PGID=${PGID:-1000}
       - PUID=${PUID:-1000}
       - TZ=${TZ:-UTC}
+      - UID=${PUID:-1000}
+      - GID=${PGID:-1000}
+      - GAME_ID=405100
+      - GAME_PARAMS=;autosaveenabled 1
+      - SRV_NAME=Hurtworld Docker
+      - SRV_MAXPLAYERS=50
+      - GAME_PORT=12871
+      - QUERY_PORT=12881
     ports:
       - 12871:12871/udp
       - 12881:12881/udp
@@ -22,7 +30,7 @@ services:
       interval: 30s
       timeout: 10s
       retries: 3
-      start_period: 30s
+      start_period: 30m
 networks:
   proxy:
     driver: bridge

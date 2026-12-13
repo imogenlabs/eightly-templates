@@ -10,6 +10,12 @@ services:
       - PUID=${PUID:-1000}
       - TZ=${TZ:-UTC}
       - UMASK=022
+      # The image falls back to SQLite in /config when no DATABASE_URL is set; it generates and keeps its own SECRET_KEY_BASE in /config.
+      - DATABASE_URL=sqlite3:/config/manyfold.sqlite3
+      - REDIS_URL=redis://:${MANYFOLD_REDIS_PASSWORD}@manyfold-redis:6379/0
+    depends_on:
+      manyfold-redis:
+        condition: service_healthy
     ports:
       - 3214:3214/tcp
     networks:
@@ -33,6 +39,23 @@ services:
       - "traefik.http.routers.manyfold-rtr.middlewares=chain-authelia@file"
       - "traefik.http.routers.manyfold-rtr.service=manyfold-svc"
       - "traefik.http.services.manyfold-svc.loadbalancer.server.port=3214"
+  manyfold-redis:
+    hostname: manyfold-redis
+    container_name: manyfold-redis
+    image: redis:7-alpine
+    restart: unless-stopped
+    command: ["redis-server", "--requirepass", "${MANYFOLD_REDIS_PASSWORD}"]
+    environment:
+      - REDIS_PASSWORD=${MANYFOLD_REDIS_PASSWORD}
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/manyfold/redis:/data:rw
+    healthcheck:
+      test: ["CMD-SHELL", "redis-cli -a $$REDIS_PASSWORD ping | grep -q PONG"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
 networks:
   proxy:
     driver: bridge

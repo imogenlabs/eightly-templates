@@ -1,0 +1,42 @@
+---
+services:
+  digarr:
+    hostname: digarr
+    container_name: digarr
+    image: docker.io/iuliandita/digarr:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - DB_PATH=/app/data
+      - DATABASE_URL=
+      - DIGARR_INITIAL_USERNAME=
+      - DIGARR_INITIAL_PASSWORD=
+      - AI_PROVIDER=
+      - AI_MODEL=
+      - AI_API_KEY=
+      - AI_BASE_URL=
+      - LIDARR_URL=
+      - LIDARR_API_KEY=
+      - LISTENBRAINZ_USERNAME=
+      - LISTENBRAINZ_TOKEN=
+      - LASTFM_USERNAME=
+      - LASTFM_API_KEY=
+      - ALLOWED_ORIGIN=
+      - DIGARR_ALLOW_INSECURE_COOKIES=false
+      - DIGARR_ENCRYPTION_KEY=
+      - DIGARR_DISABLE_REGISTRATION=true
+      - SKIP_TLS_VERIFY=false
+      - WEBHOOK_URL=
+    ports:
+      - 3000:3000/tcp
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/digarr/data:/app/data:rw
+      - ${APPFOLDER}/digarr/backups:/app/backups:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

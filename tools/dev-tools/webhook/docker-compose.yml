@@ -5,6 +5,7 @@ services:
     container_name: webhook
     image: almir/webhook:latest
     restart: unless-stopped
+    command: ["-verbose", "-hooks=/etc/webhook/hooks.json", "-hotreload"]
     environment:
       - PGID=${PGID:-1000}
       - PUID=${PUID:-1000}
@@ -14,9 +15,9 @@ services:
     networks:
       - proxy
     volumes:
-      - ${APPFOLDER}/webhook:/etc/webhook:rw
+      - ${APPFOLDER}/webhook/etc/webhook/hooks.json:/etc/webhook/hooks.json:ro
     healthcheck:
-      test: ["CMD-SHELL", "wget --no-verbose --tries=1 --spider http://127.0.0.1:9000/ || exit 1"]
+      test: ["CMD-SHELL", "wget -qO /dev/null http://127.0.0.1:9000/hooks/hello || exit 1"]
       interval: 30s
       timeout: 10s
       retries: 3

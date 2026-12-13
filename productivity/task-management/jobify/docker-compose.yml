@@ -1,0 +1,28 @@
+---
+services:
+  jobify:
+    hostname: jobify
+    container_name: jobify
+    image: ghcr.io/esg450/jobify:latest
+    restart: unless-stopped
+    environment:
+      - PGID=100
+      - PUID=99
+      - TZ=UTC
+      - LOG_LEVEL=log
+      - AI_PROVIDER=
+      - AI_API_KEY=
+      - AI_MODEL=
+      - AI_BASE_URL=
+      - JOBSPY_URL=
+      - JOBSPY_API_KEY=
+    ports:
+      - 3000:3000/tcp
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/jobify:/data:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

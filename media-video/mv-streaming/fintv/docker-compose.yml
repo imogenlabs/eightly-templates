@@ -1,0 +1,30 @@
+---
+services:
+  fintv:
+    hostname: fintv
+    container_name: fintv
+    image: ghcr.io/solidprogramming/fintv:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - FinTV__Streaming__Encoder=libx264
+      - FinTV__Streaming__PreferredLanguage=ger
+      - FinTV__Streaming__MaxConcurrentStreams=3
+      - FinTV__StreamsBaseDirectory=
+      - FinTV__PathMappings__0__From=
+      - FinTV__PathMappings__0__To=
+      - FinTV__ApiKey=
+    ports:
+      - 8098:8098/tcp
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/fintv:/config:rw
+      - ${POOL_ROOT:-/mnt}/media:/media:ro
+    user: 99:100
+networks:
+  proxy:
+    driver: bridge
+    external: true

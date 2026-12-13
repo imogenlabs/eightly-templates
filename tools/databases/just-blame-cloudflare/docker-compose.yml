@@ -1,0 +1,26 @@
+---
+services:
+  just-blame-cloudflare:
+    hostname: just-blame-cloudflare
+    container_name: just-blame-cloudflare
+    image: ghcr.io/theodorecharles/just-blame-cloudflare:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - TRUST_PROXY=false
+      - FALLBACK_COLO=
+    ports:
+      - 18080:8080/tcp
+    networks:
+      - proxy
+    read_only: true
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+networks:
+  proxy:
+    driver: bridge
+    external: true

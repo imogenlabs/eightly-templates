@@ -1,0 +1,35 @@
+---
+services:
+  linearr:
+    hostname: linearr
+    container_name: linearr
+    image: ghcr.io/gillberg1111/linearr:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - PLEX_URL=
+      - PLEX_TOKEN=
+      - JELLYFIN_URL=
+      - JELLYFIN_USERNAME=
+      - JELLYFIN_PASSWORD=
+      - EMBY_URL=
+      - EMBY_API_KEY=
+      - EMBY_USERNAME=
+      - WATCHED_KEEP=2
+      - PRUNE_INTERVAL_MINUTES=10
+      - FRANCHISE_REFRESH_DAYS=7
+      - AUTO_SYNC=true
+      - TV_LIBRARIES=
+      - FLASK_SECRET=
+    ports:
+      - 5005:5005/tcp
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/linearr:/data:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

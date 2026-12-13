@@ -9,7 +9,9 @@ services:
       - PGID=${PGID:-1000}
       - PUID=${PUID:-1000}
       - TZ=${TZ:-UTC}
-      - DOMAIN=${ARAA_DOMAIN}
+      - DOMAIN=${ARAA_DOMAIN:-localhost}
+      - LOCAL_SEARXNG_ENABLED=false
+      - ARAA_LOCAL_SEARXNG_URL=http://araa-searxng:8080
       - SHEBANG=!
       - DEFAULT_THEME=${DEFAULT_THEME:-dark_default}
       - DEFAULT_METHOD=GET
@@ -17,8 +19,8 @@ services:
       - DEFAULT_LANG=english
       - ENABLE_API=${ENABLE_API:-False}
       - PIPED_INSTANCE=yt.extravi.dev
-      - PIPED_API=yt.extravi.dev
-      - PIPED_PROXY=yt.extravi.dev
+      - PIPED_API=ytapi.extravi.dev
+      - PIPED_PROXY=ytproxy.extravi.dev
       - ENABLE_TORRENTS=${ENABLE_TORRENTS:-True}
       - TORRENT_SITES=[ 'nyaa', 'torrentgalaxy', 'tpb', 'rutor' ]
       - TORRENTGALAXY_DOMAIN=torrentgalaxy.to
@@ -29,6 +31,8 @@ services:
       - 8000:8000/tcp
     networks:
       - proxy
+    depends_on:
+      - araa-searxng
     healthcheck:
       test: ["CMD-SHELL", "wget --no-verbose --tries=1 --spider http://127.0.0.1:8000/ || exit 1"]
       interval: 30s
@@ -45,6 +49,17 @@ services:
       - "traefik.http.routers.araa-rtr.middlewares=chain-authelia@file"
       - "traefik.http.routers.araa-rtr.service=araa-svc"
       - "traefik.http.services.araa-svc.loadbalancer.server.port=8000"
+  araa-searxng:
+    hostname: araa-searxng
+    container_name: araa-searxng
+    image: docker.io/searxng/searxng:latest
+    restart: unless-stopped
+    environment:
+      - SEARXNG_SECRET=${ARAA_SEARXNG_SECRET_KEY}
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/araa/searxng-settings.yml:/etc/searxng/settings.yml:ro
 networks:
   proxy:
     driver: bridge

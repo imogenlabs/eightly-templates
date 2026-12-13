@@ -1,13 +1,49 @@
-version: "3"
+---
 services:
   simplex-chat:
-    image: simplexchat/smp-server:latest
+    hostname: simplex-chat
     container_name: simplex-chat
+    image: simplexchat/smp-server:latest
     restart: unless-stopped
+    # Upstream's entrypoint refuses an address with no dot (and no colon), which stops the install on a plain
+    # hostname. A dotless name gets .local appended so it starts; a domain or an IP address is used as typed.
+    entrypoint: ["/bin/sh", "-c", "case \"$$ADDR\" in *.*|*:*) ;; *) ADDR=\"$$ADDR.local\"; export ADDR ;; esac; exec /usr/local/bin/entrypoint"]
     environment:
-      - PUID=${PUID:-1000}
       - PGID=${PGID:-1000}
-      - TZ=${TZ}
-      - ADDR=${ADDR}
+      - PUID=${PUID:-1000}
+      - TZ=${TZ:-UTC}
+      # The domain (smp.example.org) or IP address your phones reach this server at. The entrypoint
+      # refuses a bare hostname with no dot.
+      - ADDR=${SIMPLEX_CHAT_ADDR}
+      # Anyone creating a queue on this server needs this password.
+      - PASS=${SIMPLEX_CHAT_PASSWORD}
+      # Upstream's manual setup: no web page and no certificate files, just the queue server on 5223.
+      - WEB_MANUAL=1
+    ports:
+      # 5223 is taken by the SimpleX SMP template; point apps at this one as your-address:5224
+      - 5224:5223/tcp
+    networks:
+      - proxy
     volumes:
-      - ${APPFOLDER}/simplex-chat:/config
+      - ${APPFOLDER}/simplex-chat/config:/etc/opt/simplex:rw
+      - ${APPFOLDER}/simplex-chat/logs:/var/opt/simplex:rw
+    healthcheck:
+      test: ["CMD-SHELL", "for f in /proc/net/tcp /proc/net/tcp6; do [ -r $$f ] || continue; while read -r n a b s r; do case \"$$a/$$s\" in *:1467/0A) exit 0;; esac; done < $$f; done; exit 1 # port 5223 listening"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 120s
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.simplex-chat-rtr.entrypoints=https"
+      - "traefik.http.routers.simplex-chat-rtr.rule=Host(`simplex-chat.${DOMAIN}`)"
+      - "traefik.http.routers.simplex-chat-rtr.tls=true"
+      - "traefik.http.routers.simplex-chat-rtr.tls.certresolver=cloudflare"
+      - "traefik.http.routers.simplex-chat-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.simplex-chat-rtr.service=simplex-chat-svc"
+      - "traefik.http.services.simplex-chat-svc.loadbalancer.server.port=5223"
+networks:
+  proxy:
+    driver: bridge
+    external: true

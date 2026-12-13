@@ -5,6 +5,8 @@ services:
     container_name: vscode
     image: lscr.io/linuxserver/vscode
     restart: unless-stopped
+    # Electron needs shared memory (upstream's compose).
+    shm_size: "1gb"
     environment:
       - PGID=${PGID:-1000}
       - PUID=${PUID:-1000}
@@ -22,7 +24,7 @@ services:
       interval: 30s
       timeout: 10s
       retries: 3
-      start_period: 30s
+      start_period: 120s
     labels:
       - "traefik.enable=true"
       - "traefik.docker.network=proxy"

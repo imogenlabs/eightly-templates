@@ -1,0 +1,25 @@
+---
+services:
+  media-purge:
+    hostname: media-purge
+    container_name: media-purge
+    image: ghcr.io/ktordoff13/media-purge:latest
+    restart: unless-stopped
+    environment:
+      - PGID=
+      - PUID=
+      - TZ=UTC
+    ports:
+      - 8484:8484/tcp
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/media-purge:/config:rw
+      - ${POOL_ROOT:-/mnt}/media:/media:rw
+      - ${POOL_ROOT:-/mnt}/media/.media-purge-bin:/recycle-bin:rw
+      - ${APPFOLDER}/media-purge/plex-appdata:/plex-appdata:rw
+      - ${APPFOLDER}/media-purge/jellyfin-appdata:/jellyfin-appdata:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

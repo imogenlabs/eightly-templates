@@ -1,0 +1,33 @@
+---
+services:
+  flaresolverr-next:
+    hostname: flaresolverr-next
+    container_name: flaresolverr-next
+    image: ghcr.io/rix1337/flaresolverr-next:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=Europe/Berlin
+      - TWOCAPTCHA_API_KEY=
+      - LOG_LEVEL=info
+      - LOG_FILE=none
+      - BROWSER_WAIT_TIMEOUT=1
+      - PROXY_URL=
+      - PROXY_USERNAME=
+      - PROXY_PASSWORD=
+    ports:
+      - 8191:8191/tcp
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/flaresolverr-next:/config:rw
+    logging:
+      options:
+        max-size: 50m
+    tmpfs:
+      - /tmp:size=256M,mode=1777
+networks:
+  proxy:
+    driver: bridge
+    external: true

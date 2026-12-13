@@ -1,0 +1,32 @@
+---
+services:
+  itemized:
+    hostname: itemized
+    container_name: itemized
+    image: ghcr.io/itemizedapp/itemized:latest
+    restart: unless-stopped
+    environment:
+      - PGID=100
+      - PUID=99
+      - TZ=America/New_York
+      - BASE_URL=
+      - TRUST_PROXY=false
+      - OIDC_ISSUER=
+      - OIDC_CLIENT_ID=
+      - OIDC_CLIENT_SECRET=
+      - OIDC_AUTO_PROVISION=false
+      - OIDC_FORCE=false
+      - LLM_PROVIDER=
+      - LLM_MODEL=
+      - LLM_BASE_URL=
+      - LLM_API_KEY=
+    ports:
+      - 8080:8080/tcp
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/itemized:/data:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

@@ -1,0 +1,17 @@
+{
+  "author": "skylinar",
+  "description": "MCP server for Nginx Proxy Manager - manage your reverse proxy through AI assistants.\n\nThis container exposes an MCP (Model Context Protocol) endpoint on port 8000 that AI assistants can use to manage your Nginx Proxy Manager instance: list proxy hosts, create/update/delete hosts, manage SSL certificates, check system health and more.\n\nIt has no web interface - connect to it from an MCP client (e.g. Claude Desktop, Cursor, or any MCP-compatible agent) using the HTTP transport:\n\nhttp://YOUR-Eight.ly-IP:8000/mcp\n\nBefore Installing:\n1. Make sure you have Nginx Proxy Manager running and note its API URL (http://NPM-IP:81/api)\n2. Create an NPM user or use an existing admin account (email + password)\n3. Optional: enable the destructive tools (create/update/delete) by setting NPM_MCP_ENABLE_DESTRUCTIVE_TOOLS=true\n4. Optional: set NPM_MCP_AUTH_TOKEN to require a bearer token for MCP clients\n\nFor log access (get_proxy_host_logs tool), mount your NPM data directory read-only and set NPM_LOG_DIR accordingly - see the project documentation for details.",
+  "displayName": "Nginx-Proxy-Manager-MCP",
+  "iconUrl": "https://raw.githubusercontent.com/Skylinar/unraid_templates/refs/heads/main/images/npm-mcp.png?raw=true",
+  "name": "nginx-proxy-manager-mcp",
+  "projectUrl": "https://github.com/b3nw/nginx-proxy-manager-mcp",
+  "publisher": "b3nw",
+  "requiredEnv": [
+    "NPM_IDENTITY",
+    "NPM_SECRET"
+  ],
+  "source": "unraid-ca",
+  "supportUrl": "https://github.com/b3nw/nginx-proxy-manager-mcp/issues",
+  "iconSource": "https://raw.githubusercontent.com/Skylinar/unraid_templates/refs/heads/main/images/npm-mcp.png?raw=true",
+  "iconSha256": "4f3918676d7dff278d98bbfe3c5a83cfe8baca014b023c31b079099a81554218"
+}

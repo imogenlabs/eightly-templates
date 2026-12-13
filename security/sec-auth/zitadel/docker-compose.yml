@@ -5,30 +5,46 @@ services:
     container_name: zitadel
     image: ghcr.io/zitadel/zitadel:latest
     restart: unless-stopped
+    user: "0"
+    # the master key must be exactly 32 characters; the install form makes up 32 letters and digits
+    command: ["start-from-init", "--masterkeyFromEnv"]
+    depends_on:
+      zitadel-db:
+        condition: service_healthy
     environment:
-      - PGID=${PGID:-1000}
-      - PUID=${PUID:-1000}
       - TZ=${TZ:-UTC}
-      - ZITADEL_DATABASE_POSTGRES_HOST=db
-      - ZITADEL_DATABASE_POSTGRES_PORT=5432
-      - ZITADEL_DATABASE_POSTGRES_DATABASE=zitadel
-      - ZITADEL_DATABASE_POSTGRES_USER_USERNAME=zitadel
-      - ZITADEL_DATABASE_POSTGRES_USER_PASSWORD=zitadel
-      - ZITADEL_DATABASE_POSTGRES_USER_SSL_MODE=disable
-      - ZITADEL_DATABASE_POSTGRES_ADMIN_USERNAME=postgres
-      # Was the literal `postgres`: one credential shared by every install of
-      # this template, and the first guess on any wordlist (EOS-1137).
-      - ZITADEL_DATABASE_POSTGRES_ADMIN_PASSWORD=${ZITADEL_DATABASE_POSTGRES_ADMIN_PASSWORD}
-      - ZITADEL_DATABASE_POSTGRES_ADMIN_SSL_MODE=disable
-      - ZITADEL_EXTERNALSECURE=false
+      - ZITADEL_MASTERKEY=${ZITADEL_SECRET_KEY}
+      - ZITADEL_PORT=8080
       - ZITADEL_EXTERNALDOMAIN=localhost
+      - ZITADEL_EXTERNALPORT=8085
+      - ZITADEL_EXTERNALSECURE=false
+      - ZITADEL_TLS_ENABLED=false
+      - ZITADEL_DATABASE_POSTGRES_DSN=postgresql://postgres:${ZITADEL_DB_PASSWORD}@zitadel-db:5432/zitadel?sslmode=disable
+      - ZITADEL_FIRSTINSTANCE_ORG_HUMAN_PASSWORD=${ZITADEL_ADMIN_PASSWORD}
+      - ZITADEL_FIRSTINSTANCE_ORG_HUMAN_PASSWORDCHANGEREQUIRED=false
+      - ZITADEL_FIRSTINSTANCE_LOGINCLIENTPATPATH=/zitadel/bootstrap/login-client.pat
+      - ZITADEL_FIRSTINSTANCE_ORG_LOGINCLIENT_MACHINE_USERNAME=login-client
+      - ZITADEL_FIRSTINSTANCE_ORG_LOGINCLIENT_MACHINE_NAME=Automatically Initialized IAM_LOGIN_CLIENT
+      - ZITADEL_FIRSTINSTANCE_ORG_LOGINCLIENT_PAT_EXPIRATIONDATE=2099-01-01T00:00:00Z
+      - ZITADEL_DEFAULTINSTANCE_FEATURES_LOGINV2_REQUIRED=true
+      - ZITADEL_DEFAULTINSTANCE_FEATURES_LOGINV2_BASEURI=http://localhost:3000/ui/v2/login/
+      - ZITADEL_OIDC_DEFAULTLOGINURLV2=http://localhost:3000/ui/v2/login/login?authRequest=
+      - ZITADEL_OIDC_DEFAULTLOGOUTURLV2=http://localhost:3000/ui/v2/login/logout?post_logout_redirect=
+      - ZITADEL_SAML_DEFAULTLOGINURLV2=http://localhost:3000/ui/v2/login/login?samlRequest=
     ports:
-      - 8080:8080/tcp
+      # 8080 is the box's own, so the API answers on 8085 and ZITADEL_EXTERNALPORT says the same
+      - 8085:8080/tcp
+    volumes:
+      # The API writes the login screen's service token here; the login container reads it.
+      - ${APPFOLDER}/zitadel/bootstrap:/zitadel/bootstrap:rw
     networks:
       - proxy
-    # EOS-2715: no health check on purpose; the image has no shell and no health check of its own, so nothing can be run inside it to check the app.
     healthcheck:
-      disable: true
+      test: ["CMD", "/app/zitadel", "ready"]
+      interval: 10s
+      timeout: 30s
+      retries: 30
+      start_period: 180s
     labels:
       - "traefik.enable=true"
       - "traefik.docker.network=proxy"
@@ -39,6 +55,52 @@ services:
       - "traefik.http.routers.zitadel-rtr.middlewares=chain-authelia@file"
       - "traefik.http.routers.zitadel-rtr.service=zitadel-svc"
       - "traefik.http.services.zitadel-svc.loadbalancer.server.port=8080"
+  zitadel-login:
+    hostname: zitadel-login
+    container_name: zitadel-login
+    image: ghcr.io/zitadel/zitadel-login:latest
+    restart: unless-stopped
+    user: "0"
+    depends_on:
+      zitadel:
+        condition: service_healthy
+    environment:
+      - ZITADEL_API_URL=http://zitadel:8080
+      - NEXT_PUBLIC_BASE_PATH=/ui/v2/login
+      - ZITADEL_SERVICE_USER_TOKEN_FILE=/zitadel/bootstrap/login-client.pat
+      - ZITADEL_SESSION_COOKIE_SECRET=${ZITADEL_SESSION_COOKIE_SECRET}
+      - CUSTOM_REQUEST_HEADERS=Host:localhost,X-Forwarded-Proto:http
+    ports:
+      - 3000:3000/tcp
+    volumes:
+      - ${APPFOLDER}/zitadel/bootstrap:/zitadel/bootstrap:ro
+    networks:
+      - proxy
+    healthcheck:
+      test: ["CMD", "/bin/sh", "-c", "node /app/healthcheck.mjs http://127.0.0.1:3000/ui/v2/login/healthy"]
+      interval: 10s
+      timeout: 30s
+      retries: 12
+      start_period: 20s
+  zitadel-db:
+    hostname: zitadel-db
+    container_name: zitadel-db
+    image: postgres:17-alpine
+    restart: unless-stopped
+    environment:
+      - POSTGRES_USER=postgres
+      - POSTGRES_PASSWORD=${ZITADEL_DB_PASSWORD}
+      - POSTGRES_DB=zitadel
+    volumes:
+      - ${APPFOLDER}/zitadel/db:/var/lib/postgresql/data
+    networks:
+      - proxy
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres -d zitadel"]
+      interval: 10s
+      timeout: 30s
+      retries: 10
+      start_period: 20s
 networks:
   proxy:
     driver: bridge

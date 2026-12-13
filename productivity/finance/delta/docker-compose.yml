@@ -1,0 +1,26 @@
+---
+services:
+  delta:
+    hostname: delta
+    container_name: delta
+    image: ghcr.io/zeapsu/delta:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - DELTA_ALLOWED_NETWORKS=10.0.0.0/8,172.16.0.0/12,192.168.0.0/16,100.64.0.0/10
+      - DELTA_URL=
+      - DELTA_JOBS=on
+      - DELTA_INSTALL=stack
+    ports:
+      - 3000:3000/tcp
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/delta:/data:rw
+    user: 0:0
+networks:
+  proxy:
+    driver: bridge
+    external: true

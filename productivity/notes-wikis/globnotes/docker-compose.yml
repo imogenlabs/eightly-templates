@@ -1,0 +1,23 @@
+---
+services:
+  globnotes:
+    hostname: globnotes
+    container_name: globnotes
+    image: alexindigo/globnotes:latest
+    restart: unless-stopped
+    environment:
+      - PGID=100
+      - PUID=99
+      - TZ=UTC
+      - GLOBNOTES_INDEX_PATH=
+    ports:
+      - 8080:8080/tcp
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/globnotes:/data:rw
+      - ${APPFOLDER}/globnotes/state:/state:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

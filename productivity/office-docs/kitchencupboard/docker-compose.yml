@@ -1,0 +1,26 @@
+---
+services:
+  kitchencupboard:
+    hostname: kitchencupboard
+    container_name: kitchencupboard
+    image: finalbillybong/kitchen-cupboard:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - REGISTRATION_ENABLED=false
+      - PUBLIC_URL=http://localhost:8111
+      - INTEGRATION_LAN_HOSTS=
+      - CORS_ORIGINS=
+      - SECRET_KEY=${SECRET_KEY}
+    ports:
+      - 8111:8000/tcp
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/kitchen-cupboard:/app/data:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

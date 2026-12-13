@@ -1,0 +1,32 @@
+---
+services:
+  herdr-turkushan490:
+    hostname: herdr-turkushan490
+    container_name: herdr-turkushan490
+    image: ghcr.io/turkushan490/herdr-unraid:latest
+    restart: unless-stopped
+    environment:
+      - PGID=100
+      - PUID=99
+      - TZ=Europe/Amsterdam
+      - AUTHORIZED_KEYS=
+      - OVIS_TOKEN=
+      - TTYD_CREDENTIAL=
+      - ENABLE_WEBUI=true
+      - ENABLE_TTYD=true
+      - ENABLE_SUDO=true
+      - AUTO_UPDATE=false
+    ports:
+      - 2222:22/tcp
+      - 7317:7317/tcp
+      - 7681:7681/tcp
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/herdr/home:/home/herdr:rw
+      - ${APPFOLDER}/herdr/config:/config:rw
+      - ${APPFOLDER}/herdr/projects:/home/herdr/projects:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

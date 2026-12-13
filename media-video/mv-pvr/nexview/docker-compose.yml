@@ -1,0 +1,28 @@
+---
+services:
+  nexview:
+    hostname: nexview
+    container_name: nexview
+    image: ghcr.io/derkezorm/nexview:latest
+    restart: unless-stopped
+    environment:
+      - PGID=100
+      - PUID=99
+      - TZ=Etc/UTC
+      - NEXVIEW_PORT=
+      - NEXVIEW_SECRET_KEY=
+      - NEXVIEW_CLIENT_IP=
+      - NEXVIEW_LOG_LEVEL=
+      - NEXVIEW_URL_BASE=
+      - NEXVIEW_ACCESS_TOKEN_MINUTES=30
+      - NEXVIEW_REFRESH_TOKEN_DAYS=30
+    ports:
+      - 5173:8000/tcp
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/nexview:/data:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

@@ -1,0 +1,20 @@
+---
+services:
+  baton-sync:
+    hostname: baton-sync
+    container_name: baton-sync
+    image: registry.gitlab.com/crazyteddy00/baton/baton-sync:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - BATON_NAVIDROME_URL=${BATON_NAVIDROME_URL}
+    ports:
+      - 8081:8080/tcp
+    networks:
+      - proxy
+networks:
+  proxy:
+    driver: bridge
+    external: true

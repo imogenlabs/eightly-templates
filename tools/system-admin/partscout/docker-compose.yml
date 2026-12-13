@@ -1,0 +1,33 @@
+---
+services:
+  partscout:
+    hostname: partscout
+    container_name: partscout
+    image: devzwf/partscout:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - PARTSCOUT_TRUSTED_PROXY=
+      - PARTSCOUT_COOKIE_SECURE=auto
+      - PARTSCOUT_MASTER_KEY=${PARTSCOUT_MASTER_KEY}
+      - PARTSCOUT_SETUP_TOKEN=${PARTSCOUT_SETUP_TOKEN}
+    ports:
+      - 5070:8080/tcp
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/partscout/data:/data:rw
+    user: 99:100
+    read_only: true
+    tmpfs:
+      - /tmp
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+networks:
+  proxy:
+    driver: bridge
+    external: true

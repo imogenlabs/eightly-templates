@@ -3,15 +3,28 @@ services:
   logchef:
     image: ghcr.io/mr-karan/logchef:latest
     container_name: logchef
+    hostname: logchef
     restart: unless-stopped
     environment:
-      - PUID=${PUID:-1000}
-      - PGID=${PGID:-1000}
-      - TZ=${TZ}
+      - TZ=${TZ:-UTC}
+      # Upstream's config.toml: admin_emails and api_token_secret (32+ characters) are required.
+      - LOGCHEF_AUTH__ADMIN_EMAILS=${LOGCHEF_ADMIN_EMAIL}
       - LOGCHEF_AUTH__API_TOKEN_SECRET=${LOGCHEF_API_TOKEN_SECRET}
-      # No identity provider on a fresh box: sign in with a local admin instead of OIDC.
+      # No identity provider on a fresh box: sign in with a local admin instead of OIDC (password 10+ characters).
       - LOGCHEF_AUTH__LOCAL__ENABLED=true
       - LOGCHEF_AUTH__LOCAL__ADMIN_EMAIL=${LOGCHEF_ADMIN_EMAIL}
       - LOGCHEF_AUTH__LOCAL__ADMIN_PASSWORD=${LOGCHEF_ADMIN_PASSWORD}
+      # The sign-in cookie is dropped over plain HTTP unless this is false.
+      - LOGCHEF_SERVER__SECURE_COOKIE=false
+      # Keep the metadata database in the app folder (upstream's default is local.db in the working directory).
+      - LOGCHEF_SQLITE__PATH=/data/local.db
+    ports:
+      - 8125:8125/tcp
     volumes:
-      - ${APPFOLDER}/logchef:/config
+      - ${APPFOLDER}/logchef:/data
+    networks:
+      - proxy
+networks:
+  proxy:
+    driver: bridge
+    external: true

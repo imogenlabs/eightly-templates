@@ -5,12 +5,16 @@ services:
     container_name: borgserver
     image: nold360/borgserver:latest
     restart: unless-stopped
+    # run.sh refuses to start without at least one client key in /sshkeys/clients;
+    # the owner's public key comes in as a setting and becomes the client "backup"
+    entrypoint: ["/bin/sh", "-c", "mkdir -p /sshkeys/clients && printf '%s\\n' \"$$BORGSERVER_CLIENT_PUBKEY_LINE\" > /sshkeys/clients/backup && exec /run.sh"]
     environment:
       - PGID=${PGID:-1000}
       - PUID=${PUID:-1000}
       - TZ=${TZ:-UTC}
+      - BORGSERVER_CLIENT_PUBKEY_LINE=${BORGSERVER_CLIENT_PUBKEY_LINE}
     ports:
-      - 22:22/tcp
+      - 2222:22/tcp
     networks:
       - proxy
     volumes:

@@ -1,23 +1,179 @@
-version: "3"
+# Built from upstream's installer/selfhost compose files (github.com/nixopus/nixopus): API, sign-in service,
+# web app, PostgreSQL, Redis and the Caddy front door that routes /api/auth, /api/v1, /ws and the web app.
 services:
   nixopus:
-    image: ghcr.io/${GITHUB_REPOSITORY:-nixopus/nixopus}-api:latest
+    image: ghcr.io/nixopus/nixopus-api:latest
     container_name: nixopus
+    hostname: nixopus
     restart: unless-stopped
-    ports:
-      - 1:7443
+    depends_on:
+      nixopus-db:
+        condition: service_healthy
+      nixopus-redis:
+        condition: service_healthy
+      nixopus-auth:
+        condition: service_healthy
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
     environment:
-      - PUID=${PUID:-1000}
-      - PGID=${PGID:-1000}
-      - TZ=${TZ}
+      - TZ=${TZ:-UTC}
+      - PORT=8443
+      - DATABASE_URL=postgresql://nixopus:${NIXOPUS_DB_PASSWORD}@nixopus-db:5432/nixopus?sslmode=disable
+      - REDIS_URL=redis://:${NIXOPUS_REDIS_PASSWORD}@nixopus-redis:6379
+      - AUTH_SERVICE_URL=http://nixopus-auth:9090
+      - AUTH_SERVICE_SECRET=${NIXOPUS_AUTH_SECRET}
+      - JWT_SECRET=${NIXOPUS_JWT_SECRET}
+      - ALLOWED_ORIGIN=${NIXOPUS_BASE_URL:-http://localhost:8097}
+      - CADDY_PORT=2019
+      - CADDY_ENDPOINT=http://nixopus-caddy:2019
+      - SELF_HOSTED=true
+      - SSH_HOST=host.docker.internal
+      - SSH_PORT=22
+      - SSH_USER=root
+      - SSH_PRIVATE_KEY=/etc/nixopus/ssh/id_rsa
+      - DOCKER_HOST=unix:///var/run/docker.sock
+      - MOUNT_PATH=/etc/nixopus/configs
+      - DEPLOY_DOMAIN=localhost
+      - APP_VERSION=latest
+      - SECRET_MANAGER_ENABLED=false
+      - AGENT_URL=http://nixopus:8443
     volumes:
-      - ${APPFOLDER}/nixopus:/config
+      - ${APPFOLDER}/nixopus/home:/etc/nixopus:rw
+      # Nixopus builds and deploys the owner's apps as containers, so it must write to the Docker engine.
+      - /var/run/docker.sock:/var/run/docker.sock:rw
     networks:
       - proxy
     healthcheck:
-      test: ["CMD-SHELL", "wget --no-verbose --tries=1 --spider http://127.0.0.1:7443/ || exit 1"]
-      interval: 30s
-      timeout: 10s
+      test: ["CMD", "wget", "--no-verbose", "--tries=1", "--spider", "http://127.0.0.1:8443/api/v1/health"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 30s
+  nixopus-auth:
+    image: ghcr.io/nixopus/auth:latest
+    container_name: nixopus-auth
+    hostname: nixopus-auth
+    restart: unless-stopped
+    depends_on:
+      nixopus-db:
+        condition: service_healthy
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    environment:
+      - TZ=${TZ:-UTC}
+      - PORT=9090
+      - HOST=0.0.0.0
+      - NODE_ENV=production
+      - DATABASE_URL=postgresql://nixopus:${NIXOPUS_DB_PASSWORD}@nixopus-db:5432/nixopus?sslmode=disable
+      - AUTH_SERVICE_URL=${NIXOPUS_BASE_URL:-http://localhost:8097}
+      - AUTH_SERVICE_SECRET=${NIXOPUS_AUTH_SECRET}
+      - ALLOWED_ORIGIN=${NIXOPUS_BASE_URL:-http://localhost:8097}
+      - AUTH_SECURE_COOKIES=false
+      - SELF_HOSTED=true
+      - ADMIN_EMAIL=${NIXOPUS_ADMIN_EMAIL}
+      - ADMIN_PASSWORD=${NIXOPUS_ADMIN_PASSWORD}
+      - API_URL=http://nixopus:8443
+      - SECRET_MANAGER_ENABLED=false
+      - PASSWORD_LOGIN_ENABLED=true
+      - SSH_HOST=host.docker.internal
+      - SSH_PORT=22
+      - SSH_USER=root
+      - SSH_PRIVATE_KEY=/etc/nixopus/ssh/id_rsa
+      - LOG_LEVEL=info
+    volumes:
+      - ${APPFOLDER}/nixopus/home:/etc/nixopus:rw
+    networks:
+      - proxy
+    healthcheck:
+      test: ["CMD", "wget", "--no-verbose", "--tries=1", "--spider", "http://127.0.0.1:9090/health"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 30s
+  nixopus-view:
+    image: ghcr.io/nixopus/nixopus-view:latest
+    container_name: nixopus-view
+    hostname: nixopus-view
+    restart: unless-stopped
+    depends_on:
+      nixopus-auth:
+        condition: service_healthy
+    environment:
+      - TZ=${TZ:-UTC}
+      - HOSTNAME=0.0.0.0
+      - PORT=7443
+      - API_URL=${NIXOPUS_BASE_URL:-http://localhost:8097}/api
+      - AUTH_SERVICE_URL=http://nixopus-auth:9090
+      - NEXT_PUBLIC_PORT=7443
+      - PASSWORD_LOGIN_ENABLED=true
+      - SELF_HOSTED=true
+    networks:
+      - proxy
+    healthcheck:
+      test: ["CMD", "wget", "--no-verbose", "--tries=1", "--spider", "http://127.0.0.1:7443"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 30s
+  nixopus-db:
+    image: postgres:14-alpine
+    container_name: nixopus-db
+    hostname: nixopus-db
+    restart: unless-stopped
+    command: ["postgres", "-c", "password_encryption=scram-sha-256", "-c", "max_connections=100", "-c", "shared_buffers=256MB"]
+    environment:
+      - POSTGRES_USER=nixopus
+      - POSTGRES_PASSWORD=${NIXOPUS_DB_PASSWORD}
+      - POSTGRES_DB=nixopus
+      - POSTGRES_INITDB_ARGS=--auth-host=scram-sha-256
+    volumes:
+      - ${APPFOLDER}/nixopus/db:/var/lib/postgresql/data:rw
+    networks:
+      - proxy
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U nixopus -d nixopus"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+  nixopus-redis:
+    image: redis:7-alpine
+    container_name: nixopus-redis
+    hostname: nixopus-redis
+    restart: unless-stopped
+    command: ["redis-server", "--appendonly", "yes", "--requirepass", "${NIXOPUS_REDIS_PASSWORD}"]
+    environment:
+      - REDIS_PASSWORD=${NIXOPUS_REDIS_PASSWORD}
+    volumes:
+      - ${APPFOLDER}/nixopus/redis:/data:rw
+    networks:
+      - proxy
+    healthcheck:
+      test: ["CMD-SHELL", "redis-cli -a $$REDIS_PASSWORD ping | grep -q PONG"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+  nixopus-caddy:
+    image: caddy:2-alpine
+    container_name: nixopus-caddy
+    hostname: nixopus-caddy
+    restart: unless-stopped
+    depends_on:
+      - nixopus
+      - nixopus-view
+    ports:
+      # Host ports 80 and 443 belong to the box, so Nixopus is on 8097 (web) and 8447 (https); container side unchanged.
+      - "8097:80/tcp"
+      - "8447:443/tcp"
+    volumes:
+      - ${APPFOLDER}/nixopus/etc/caddy/Caddyfile:/etc/caddy/Caddyfile:rw
+      - ${APPFOLDER}/nixopus/caddy/data:/data:rw
+      - ${APPFOLDER}/nixopus/caddy/config:/config:rw
+    networks:
+      - proxy
+    healthcheck:
+      test: ["CMD", "wget", "--no-verbose", "--tries=1", "--spider", "http://127.0.0.1:80/"]
+      interval: 10s
+      timeout: 5s
       retries: 3
       start_period: 30s
     labels:
@@ -29,7 +185,7 @@ services:
       - "traefik.http.routers.nixopus-rtr.tls.certresolver=cloudflare"
       - "traefik.http.routers.nixopus-rtr.middlewares=chain-authelia@file"
       - "traefik.http.routers.nixopus-rtr.service=nixopus-svc"
-      - "traefik.http.services.nixopus-svc.loadbalancer.server.port=7443"
+      - "traefik.http.services.nixopus-svc.loadbalancer.server.port=80"
 networks:
   proxy:
     driver: bridge

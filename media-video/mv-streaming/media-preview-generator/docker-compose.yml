@@ -1,0 +1,36 @@
+---
+services:
+  media-preview-generator:
+    hostname: media-preview-generator
+    container_name: media-preview-generator
+    image: stevezzau/media_preview_generator:latest
+    restart: unless-stopped
+    environment:
+      - PGID=100
+      - PUID=99
+      - TZ=UTC
+      - PLEX_URL=
+      - PLEX_TOKEN=
+      - PLEX_LOCAL_VIDEOS_PATH_MAPPING=/media
+      - PLEX_VIDEOS_PATH_MAPPING=
+      - PLEX_BIF_FRAME_INTERVAL=5
+      - THUMBNAIL_QUALITY=4
+      - CPU_THREADS=1
+      - WEB_AUTH_TOKEN=
+      - WEB_PORT=8080
+      - UMASK=022
+      - NVIDIA_DRIVER_CAPABILITIES=all
+      - NVIDIA_VISIBLE_DEVICES=
+      - LOG_LEVEL=INFO
+    ports:
+      - 8080:8080/tcp
+    networks:
+      - proxy
+    volumes:
+      - ${POOL_ROOT:-/mnt}/media:/media:ro
+      - ${APPFOLDER}/plex/Library/Application Support/Plex Media Server:/plex:rw
+      - ${APPFOLDER}/media-preview-generator:/config:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

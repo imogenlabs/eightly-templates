@@ -1,0 +1,27 @@
+---
+services:
+  navidrome-stat:
+    hostname: navidrome-stat
+    container_name: navidrome-stat
+    image: stepaniah/navidrome-statistic:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - DATABASE_URL=/data/navidrome_stats.db
+      - STATS_READ_ONLY_TOKEN=
+      - SESSION_COOKIE_SECURE=false
+      - STATS_METRICS_AUTH=true
+      - STATS_SUPPORTER_KEY=
+      - STATS_API_TOKEN=${STATS_API_TOKEN}
+    ports:
+      - 39421:39421/tcp
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/navidrome-stat:/data:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

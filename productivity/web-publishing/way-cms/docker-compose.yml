@@ -1,0 +1,28 @@
+---
+services:
+  way-cms:
+    hostname: way-cms
+    container_name: way-cms
+    image: drumsergio/way-cms:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - CMS_USERNAME=admin
+      - WEBSITE_URL=
+      - WEBSITE_NAME=
+      - READ_ONLY_MODE=false
+      - CMS_PASSWORD=${CMS_PASSWORD}
+    ports:
+      - 5001:5000/tcp
+      - 8080:80/tcp
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/way-cms/website:/var/www/html:rw
+      - ${APPFOLDER}/way-cms/backups:/.way-cms-backups:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

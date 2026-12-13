@@ -1,0 +1,24 @@
+---
+services:
+  get-icon:
+    hostname: get-icon
+    container_name: get-icon
+    image: newterry/get-icon:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=Asia/Shanghai
+      - ALLOW_DNS_FAKE_IP=false
+      - MAX_OUTBOUND_REQUESTS=16
+      - RATE_LIMIT_PER_MINUTE=180
+      - TRUST_PROXY_HOPS=1
+    ports:
+      - 3080:3080/tcp
+    networks:
+      - proxy
+    init: true
+networks:
+  proxy:
+    driver: bridge
+    external: true

@@ -1,0 +1,50 @@
+---
+services:
+  v-rising-ferment9348:
+    hostname: v-rising-ferment9348
+    container_name: v-rising-ferment9348
+    image: ferment9348/v-rising:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - GAME_PORT=27015
+      - QUERY_PORT=27016
+      - RCON_PORT=25575
+      - SERVER_NAME=V Rising Server
+      - WORLD_NAME=world1
+      - MAX_PLAYERS=40
+      - SRV_PWD=
+      - SRV_ADMIN_PWD=
+      - SERVER_DESC=
+      - MAX_ADMINS=4
+      - GAME_PRESET=
+      - DIFFICULTY_PRESET=
+      - LIST_ON_STEAM=true
+      - LIST_ON_EOS=true
+      - SECURE=true
+      - GAME_PARAMS_EXTRA=
+      - VALIDATE=
+      - DEBUG=false
+      - PROTON_VERSION=GE-Proton10-34
+      - STOP_TIMEOUT=60
+      - USERNAME=
+      - PASSWRD=
+      - UID=99
+      - GID=100
+      - DATA_PERM=775
+      - UMASK=000
+    ports:
+      - 27015:27015/udp
+      - 27016:27016/udp
+      - 25575:25575/tcp
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/v-rising:/serverdata/serverfiles:rw
+      - ${APPFOLDER}/steamcmd:/serverdata/steamcmd:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

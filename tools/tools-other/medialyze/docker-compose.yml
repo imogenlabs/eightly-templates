@@ -1,0 +1,25 @@
+---
+services:
+  medialyze:
+    hostname: medialyze
+    container_name: medialyze
+    image: ghcr.io/frederikemmer/medialyze:latest
+    restart: unless-stopped
+    environment:
+      - PGID=100
+      - PUID=99
+      - TZ=UTC
+    ports:
+      - 8080:8080/tcp
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/medialyze:/config:rw
+      - ${POOL_ROOT:-/mnt}/media:/media/Media:ro
+      - ${APPFOLDER}/medialyze/media/Movies:/media/Movies:ro
+      - ${APPFOLDER}/medialyze/media/Shows:/media/Shows:ro
+      - ${APPFOLDER}/medialyze/media/Music:/media/Music:ro
+networks:
+  proxy:
+    driver: bridge
+    external: true

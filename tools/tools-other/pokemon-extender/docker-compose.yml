@@ -1,0 +1,24 @@
+---
+services:
+  pokemon-extender:
+    hostname: pokemon-extender
+    container_name: pokemon-extender
+    image: ghcr.io/racoon80/pokemon-extender:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - MAX_UPLOAD_MB=25
+      - MAX_JOBS=2
+      - OUTPUT_TTL_HOURS=72
+    ports:
+      - 8000:8000/tcp
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/pokemon-extender:/data:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

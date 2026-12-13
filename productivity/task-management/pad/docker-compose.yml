@@ -1,0 +1,27 @@
+---
+services:
+  pad:
+    hostname: pad
+    container_name: pad
+    image: ghcr.io/perpetualsoftware/pad:latest
+    restart: unless-stopped
+    environment:
+      - PGID=100
+      - PUID=99
+      - TZ=UTC
+      - PAD_LOG_LEVEL=info
+      - PAD_BYPASS_SETUP_TOKEN=false
+      - PAD_URL=
+      - PAD_MAILEROO_API_KEY=
+      - PAD_EMAIL_FROM=
+      - PAD_EMAIL_FROM_NAME=Pad
+    ports:
+      - 7777:7777/tcp
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/pad/:/data:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

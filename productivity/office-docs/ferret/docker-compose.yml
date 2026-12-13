@@ -1,0 +1,45 @@
+---
+services:
+  ferret:
+    hostname: ferret
+    container_name: ferret
+    image: ferretproject/ferret:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - AUTH_SECRET=
+      - FILES_KEY=
+      - VAPID_SUBJECT=
+      - ALLOW_SIGNUP=true
+      - BACKUP_DIR=
+      - TRUSTED_PROXIES=
+      - MAIL_URL=
+      - APPRISE_URL=
+      - OLLAMA_URL=
+      - CHAT_URL=
+      - QDRANT_URL=
+      - QDRANT_API_KEY=
+      - DOCLING_URL=
+      - BARCODE_LOOKUP=
+      - VAPID_PUBLIC_KEY=
+      - VAPID_PRIVATE_KEY=
+      - OIDC_ISSUER=
+      - OIDC_CLIENT_ID=
+      - OIDC_CLIENT_SECRET=
+      - OIDC_NAME=
+      - MAX_UPLOAD_MB=25
+      - PUBLIC_URL=${PUBLIC_URL}
+    ports:
+      - 8787:8787/tcp
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/ferret:/data:rw
+      - ${APPFOLDER}/ferret/backups:/backups:rw
+    user: 99:100
+networks:
+  proxy:
+    driver: bridge
+    external: true

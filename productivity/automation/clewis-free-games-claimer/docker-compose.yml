@@ -1,0 +1,31 @@
+---
+services:
+  clewis-free-games-claimer:
+    hostname: clewis-free-games-claimer
+    container_name: clewis-free-games-claimer
+    image: corylewis/free-games-claimer:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - EMAIL=
+      - EG_EMAIL=
+      - EG_PASSWORD=
+      - EG_OTPKEY=
+      - PG_EMAIL=
+      - PG_PASSWORD=
+      - PG_OTPKEY=
+      - GOG_EMAIL=
+      - GOG_PASSWORD=
+      - NOTIFY=
+    ports:
+      - 6080:6080/tcp
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/clewis-free-games-claimer:/fgc/data:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

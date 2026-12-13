@@ -1,0 +1,40 @@
+---
+services:
+  3d-print-pricing:
+    hostname: 3d-print-pricing
+    container_name: 3d-print-pricing
+    image: ghcr.io/flux76hq/3dprint_pricing:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - RP_ID=
+      - RP_ORIGINS=
+      - RP_NAME=3D Print Pricing
+      - SESSION_HOURS=24
+      - VAPID_PUBLIC_KEY=
+      - VAPID_PRIVATE_KEY=
+      - VAPID_SUBJECT=
+      - PROXY_HOPS=0
+      - WEB_CONCURRENCY=2
+      - WEB_THREADS=4
+      - MAX_UPLOAD_MB=50
+      - AI_IMAGES_ENABLED=FALSE
+      - FILAMENT_LIBRARY_URL=https://raw.githubusercontent.com/Flux76HQ/3dprint_pricing/main/library/filaments.json
+      - SPOOLMAN_URL=
+      - HASPELSYNC_URL=
+      - HASPELSYNC_API_KEY=
+      - PRINTPRICING_UPDATE_CHECK=true
+      - SETUP_CODE=${SETUP_CODE}
+      - SESSION_SECRET=${SESSION_SECRET}
+    ports:
+      - 6280:6080/tcp
+    networks:
+      - proxy
+    volumes:
+      - /mnt/cache/appdata/printpricing:/data:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

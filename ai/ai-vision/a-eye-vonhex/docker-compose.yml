@@ -1,0 +1,26 @@
+---
+services:
+  a-eye-vonhex:
+    hostname: a-eye-vonhex
+    container_name: a-eye-vonhex
+    image: ghcr.io/vonhex/a-eye:latest
+    restart: unless-stopped
+    environment:
+      - PGID=100
+      - PUID=99
+      - TZ=UTC
+      - OLLAMA_HOST=http://192.168.1.x:11434
+      - AI_API=ollama
+      - AI_API_KEY=
+      - AI_DISABLE_THINKING=true
+    ports:
+      - 8000:8000/tcp
+    networks:
+      - proxy
+    volumes:
+      - ${POOL_ROOT:-/mnt}/Photos/:/photos:rw
+      - ${APPFOLDER}/a-eye/:/app/data:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

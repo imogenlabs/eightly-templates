@@ -1,0 +1,29 @@
+---
+services:
+  lifttrace:
+    hostname: lifttrace
+    container_name: lifttrace
+    image: ghcr.io/traceapps/lifttrace:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - INSECURE_COOKIES=1
+      - BASE_URL=
+      - RECOVERY_TOKEN=
+      - LOG_LEVEL=info
+      - DB_PATH=/data/db/lifttrace.db
+      - UPLOADS_PATH=/data/uploads
+      - JWT_SECRET=${JWT_SECRET}
+    ports:
+      - 3002:3002/tcp
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/lifttrace/db:/data/db:rw
+      - ${APPFOLDER}/lifttrace/uploads:/data/uploads:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

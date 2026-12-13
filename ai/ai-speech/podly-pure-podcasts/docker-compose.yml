@@ -1,0 +1,27 @@
+---
+services:
+  podly-pure-podcasts:
+    hostname: podly-pure-podcasts
+    container_name: podly-pure-podcasts
+    image: ghcr.io/podly-pure-podcasts/podly-pure-podcasts:latest
+    restart: unless-stopped
+    environment:
+      - PGID=100
+      - PUID=99
+      - TZ=UTC
+      - REQUIRE_AUTH=true
+      - PODLY_ADMIN_USERNAME=podly_admin
+      - PODLY_SECRET_KEY=
+      - SERVER_THREADS=1
+      - PODLY_TRUSTED_PROXY=
+      - PODLY_ADMIN_PASSWORD=${PODLY_ADMIN_PASSWORD}
+    ports:
+      - 5001:5001/tcp
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/podly-pure-podcasts:/app/src/instance:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

@@ -1,0 +1,16 @@
+{
+  "author": "cookiesncache",
+  "description": "Unofficial, LinuxServer.io-style Docker image for the OpenClaw AI assistant gateway (upstream: https://github.com/openclaw/openclaw) - not affiliated with OpenClaw or LinuxServer.io. Uses the PUID/PGID + s6-overlay model so /config is owned by your chosen UID/GID with no manual chown; on your server keep PUID=99 / PGID=100 to match appdata ownership. Provide a gateway token and (optionally) an Anthropic API key. The Control UI is served on port 18789. The gateway serves plain HTTP and relies on a front TLS terminator (Tailscale serve or a reverse proxy) for HTTPS - do not expose port 18789 directly to the internet. Device pairing needs a secure context: open the UI via its https URL and set OPENCLAW_CONTROL_UI_ALLOWED_ORIGINS to that URL. amd64 only; image tracks upstream, checked daily and rebuilt only when something changed.",
+  "displayName": "openclaw",
+  "iconUrl": "https://raw.githubusercontent.com/selfhosters/unRAID-CA-templates/master/templates/img/openclaw.png",
+  "name": "openclaw-cookiesncache",
+  "projectUrl": "https://github.com/cookiesncache/docker-openclaw",
+  "publisher": "cookiesncache",
+  "requiredEnv": [
+    "OPENCLAW_GATEWAY_TOKEN"
+  ],
+  "source": "unraid-ca",
+  "supportUrl": "https://github.com/cookiesncache/docker-openclaw/issues",
+  "iconSource": "https://raw.githubusercontent.com/selfhosters/unRAID-CA-templates/master/templates/img/openclaw.png",
+  "iconSha256": "8a1229aa1e206cefbd64c19c73432e34a05ba0a7fed3589751643e746de603e7"
+}

@@ -1,0 +1,25 @@
+---
+services:
+  maintainerr-maintainerr:
+    hostname: maintainerr-maintainerr
+    container_name: maintainerr-maintainerr
+    image: ghcr.io/maintainerr/maintainerr:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - BASE_PATH=
+      - UI_HOSTNAME=
+      - GITHUB_TOKEN=
+    ports:
+      - 6246:6246/tcp
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/maintainerr:/opt/data:rw
+    user: 1000:1000
+networks:
+  proxy:
+    driver: bridge
+    external: true

@@ -3,10 +3,19 @@ services:
   vaultls:
     image: ghcr.io/7ritn/vaultls:latest
     container_name: vaultls
+    hostname: vaultls
     restart: unless-stopped
     environment:
-      - PUID=${PUID:-1000}
-      - PGID=${PGID:-1000}
-      - TZ=${TZ}
+      - TZ=${TZ:-UTC}
+      - VAULTLS_API_SECRET=${VAULTLS_API_SECRET}
+      - VAULTLS_INSECURE=true
+    ports:
+      - 5173:80/tcp
+    networks:
+      - proxy
     volumes:
-      - ${APPFOLDER}/vaultls:/config
+      - ${APPFOLDER}/vaultls/data:/app/data
+networks:
+  proxy:
+    driver: bridge
+    external: true

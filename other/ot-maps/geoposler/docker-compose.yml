@@ -1,16 +1,42 @@
-version: "3"
 services:
   geoposler:
     image: ghcr.io/garanda21/geoposler:latest
+    hostname: geoposler
     container_name: geoposler
     restart: unless-stopped
+    depends_on:
+      geoposler-db:
+        condition: service_healthy
     environment:
-      - DB_HOST=${GEOPOSLER_SQL_HOST}
-      - DB_USER=${GEOPOSLER_SQL_USER}
-      - DB_PASSWORD=${EXTERNAL_SQL_PASSWORD}
-      - DB_NAME=${GEOPOSLER_SQL_NAME}
-      - PUID=${PUID:-1000}
-      - PGID=${PGID:-1000}
-      - TZ=${TZ}
+      - DB_HOST=geoposler-db
+      - DB_USER=root
+      - DB_PASSWORD=${GEOPOSLER_DB_PASSWORD}
+      - DB_NAME=geoposler
+      - TZ=${TZ:-UTC}
+    ports:
+      - 3454:80
+    networks:
+      - proxy
+  geoposler-db:
+    image: mysql:8.0
+    hostname: geoposler-db
+    container_name: geoposler-db
+    restart: unless-stopped
+    environment:
+      - MYSQL_ROOT_PASSWORD=${GEOPOSLER_DB_PASSWORD}
+      - MYSQL_DATABASE=geoposler
+      - TZ=${TZ:-UTC}
     volumes:
-      - ${APPFOLDER}/geoposler:/config
+      - ${APPFOLDER}/geoposler/db:/var/lib/mysql
+    networks:
+      - proxy
+    healthcheck:
+      test: ["CMD-SHELL", "mysqladmin ping -h 127.0.0.1 -u root -p$$MYSQL_ROOT_PASSWORD"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+      start_period: 30s
+networks:
+  proxy:
+    driver: bridge
+    external: true

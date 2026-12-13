@@ -1,0 +1,28 @@
+---
+services:
+  enable-actual:
+    hostname: enable-actual
+    container_name: enable-actual
+    image: 2manyvcos/enable-actual:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=Europe/Paris
+      - SSL_ENABLED=true
+      - PORT=3000
+      - SSL_CERTIFICATE_FILE=
+      - SSL_PRIVATE_KEY_FILE=
+      - LOG_LEVEL=info
+      - HISTORY_LENGTH=10
+      - PUBLIC_URL=${PUBLIC_URL}
+    ports:
+      - 3000:3000/tcp
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/enable-actual:/data:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true
