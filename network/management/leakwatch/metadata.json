@@ -1,0 +1,13 @@
+{
+  "author": "tophat17",
+  "description": "LeakWatch teaches you which of your Docker containers should be behind a VPN - and shows you, at a glance, whether they actually are.\n\nBuilding an *arr stack and not sure what needs a VPN? LeakWatch lists every container, tells you whether a VPN is REQUIRED (torrent/usenet), RECOMMENDED (indexers, *arr apps) or NOT NEEDED (Plex, dashboards, databases), and explains WHY in plain language. Then it checks each container's real public IP and flags anything that should be protected but is leaking your server's real IP.\n\nZero configuration: just set the WebUI port and click Apply - everything else is preset. The scan runs automatically when you open the page.\n\nFor new users it is a guide to safe setup; for experienced users it is a single dashboard to confirm everything is configured as expected and to catch a VPN that silently dropped.\n\nHow it checks: a throwaway sidecar container runs inside each target's network namespace and reports the real exit IP (works even if the app has no curl/wget), cross-checked across several IP services. It best-effort names the VPN provider (Mullvad, NordVPN, Surfshark, Proton, PIA and more), detects tun/wg tunnels, recognises Tailscale/ZeroTier mesh networks, and includes an IPv6-leak and Tor-exit check.\n\nNeeds the Docker socket mounted (preset) so it can list and probe your containers. It only reads and tests - it never changes your containers.",
+  "displayName": "LeakWatch",
+  "iconUrl": "https://raw.githubusercontent.com/tophat17/LeakWatch/main/icon.png",
+  "name": "leakwatch",
+  "projectUrl": "https://github.com/tophat17/LeakWatch",
+  "publisher": "tophat17",
+  "source": "unraid-ca",
+  "supportUrl": "https://github.com/tophat17/LeakWatch/issues",
+  "iconSource": "https://raw.githubusercontent.com/tophat17/LeakWatch/main/icon.png",
+  "iconSha256": "c71000c4576a9d2ed203584b42efa1a63eac1436e5227592987316d845988d09"
+}

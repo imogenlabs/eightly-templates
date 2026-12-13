@@ -1,0 +1,24 @@
+---
+services:
+  pangolin-site:
+    hostname: pangolin-site
+    container_name: pangolin-site
+    image: fosrl/pangolin-cli:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - LOG_LEVEL=
+      - DOCKER_SOCKET=
+      - PANGOLIN_ENDPOINT=${PANGOLIN_ENDPOINT}
+      - SITE_ID=${SITE_ID}
+      - SITE_SECRET=${SITE_SECRET}
+    networks:
+      - proxy
+    volumes:
+      - /var/run/docker.sock:/var/run/docker.sock:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

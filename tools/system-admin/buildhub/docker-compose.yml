@@ -1,0 +1,40 @@
+---
+services:
+  buildhub:
+    hostname: buildhub
+    container_name: buildhub
+    image: allornothing/build-hub:latest
+    restart: unless-stopped
+    environment:
+      - PGID=100
+      - PUID=99
+      - TZ=Etc/UTC
+      - BUILDHUB_MODE=serve
+      - BUILDHUB_ADMIN_TOKEN=
+      - AI_PROVIDER=none
+      - AI_API_KEY=
+      - OLLAMA_BASE_URL=http://ollama:11434
+      - TRANSLATE_PROVIDER=none
+      - LLM_BASE_URL=
+      - LLM_MODEL=apps-default
+      - LLM_API_KEY=
+      - ANTHROPIC_API_KEY=
+      - OCTOPART_CLIENT_ID=
+      - OCTOPART_CLIENT_SECRET=
+      - MOUSER_API_KEY=
+      - DIGIKEY_CLIENT_ID=
+      - DIGIKEY_CLIENT_SECRET=
+      - EBAY_CLIENT_ID=
+      - EBAY_CLIENT_SECRET=
+      - BUILDHUB_PROXY=
+    ports:
+      - 8000:8000/tcp
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/build-hub:/config:rw
+    shm_size: 1g
+networks:
+  proxy:
+    driver: bridge
+    external: true

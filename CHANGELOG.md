@@ -6,6 +6,20 @@ published, and its GitHub release lists every app folder added, changed, hidden 
 
 A pull request that changes an app folder adds its entry here, under the next release's name.
 
+## catalog-2026.12.13.3
+
+44 apps added from Community Apps. Each installed and answered through the App Store screens on a test box running
+Eight.ly v3.0.1, on exactly the compose file and settings published here; the store's own copy of the icon was saved
+afterwards. None keeps data in an Unraid folder path or points at an address on its author's network. Apps that ask
+for extra access (the Docker socket, the host network, a capability, or privileged mode) show that request at install.
+
+- **New:** Arcane, Arrmada, Awesonix Mail, Beltr Intel, Blink Camera Relay, BuildHub, Cerious AASM, chitra frame,
+  CouchElephant, Cruncharr, DockRoute, Dubbarr, dupearr, factorio stack manager, Ferrite, glance editor, khoj aio,
+  lan orangutan, Lansweeper Network Discovery, LeakWatch, linkbreeze, Litmus NVR, MSF Docker, my echo server,
+  nemotron unified wyoming, ollama intel gpu, Pangolin Site, paperless printer, pellu home, PiAWG, rct manager,
+  Sara, Sentry Manager, signoz aio, Site Gateway, Slipmat, Sonora, Strix, subarr, Subarr, Tugtainer Agent, Vigilant
+  Vole, WatchMyMedia, xteve_vpn.
+
 ## catalog-2026.12.13.2
 
 55 apps added from Community Apps. Each installed and answered through the App Store screens on a test box running

@@ -1,0 +1,92 @@
+---
+services:
+  khoj-aio:
+    hostname: khoj-aio
+    container_name: khoj-aio
+    image: jsonbored/khoj-aio:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - KHOJ_ADMIN_EMAIL=admin@khoj.local
+      - KHOJ_ADMIN_PASSWORD=
+      - KHOJ_DJANGO_SECRET_KEY=
+      - KHOJ_ANONYMOUS_MODE=true
+      - KHOJ_USE_INTERNAL_POSTGRES=true
+      - KHOJ_HOST=0.0.0.0
+      - KHOJ_NON_INTERACTIVE=true
+      - KHOJ_EXTRA_ARGS=
+      - KHOJ_DEBUG=false
+      - PROMPTRACE_DIR=
+      - GUNICORN_WORKERS=
+      - GUNICORN_TIMEOUT=
+      - GUNICORN_GRACEFUL_TIMEOUT=
+      - GUNICORN_KEEP_ALIVE=
+      - KHOJ_LLM_SEED=
+      - KHOJ_RESEARCH_ITERATIONS=
+      - POSTGRES_HOST=
+      - POSTGRES_PORT=5432
+      - POSTGRES_DB=postgres
+      - POSTGRES_USER=postgres
+      - POSTGRES_PASSWORD=
+      - OPENAI_API_KEY=
+      - ANTHROPIC_API_KEY=
+      - GEMINI_API_KEY=
+      - OPENAI_BASE_URL=
+      - KHOJ_DEFAULT_CHAT_MODEL=
+      - KHOJ_SEARXNG_URL=
+      - SERPER_DEV_API_KEY=
+      - GOOGLE_SEARCH_API_KEY=
+      - GOOGLE_SEARCH_ENGINE_ID=
+      - OLOSTEP_API_KEY=
+      - OLOSTEP_API_URL=
+      - FIRECRAWL_API_KEY=
+      - FIRECRAWL_API_URL=
+      - EXA_API_KEY=
+      - EXA_API_URL=
+      - KHOJ_AUTO_READ_WEBPAGE=false
+      - KHOJ_TERRARIUM_URL=
+      - E2B_API_KEY=
+      - E2B_TEMPLATE=
+      - KHOJ_OPERATOR_ENABLED=false
+      - KHOJ_OPERATOR_ITERATIONS=
+      - KHOJ_CDP_URL=
+      - KHOJ_DOMAIN=
+      - KHOJ_ALLOWED_DOMAIN=
+      - KHOJ_NO_HTTPS=true
+      - RESEND_API_KEY=
+      - RESEND_EMAIL=
+      - RESEND_AUDIENCE_ID=
+      - GOOGLE_CLIENT_ID=
+      - GOOGLE_CLIENT_SECRET=
+      - ELEVEN_LABS_API_KEY=
+      - NOTION_OAUTH_CLIENT_ID=
+      - NOTION_OAUTH_CLIENT_SECRET=
+      - NOTION_REDIRECT_URI=
+      - AWS_ACCESS_KEY=
+      - AWS_SECRET_KEY=
+      - AWS_IMAGE_UPLOAD_BUCKET=
+      - AWS_USER_UPLOADED_IMAGES_BUCKET_NAME=
+      - TWILIO_ACCOUNT_SID=
+      - TWILIO_AUTH_TOKEN=
+      - TWILIO_VERIFICATION_SID=
+      - KHOJ_TELEMETRY_DISABLE=false
+      - STRIPE_API_KEY=
+      - STRIPE_SIGNING_SECRET=
+      - STRIPE_KHOJ_PRODUCT_ID=
+      - KHOJ_CLOUD_SUBSCRIPTION_URL=
+    ports:
+      - 42110:42110/tcp
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/khoj-aio/config:/root/.khoj:rw
+      - ${APPFOLDER}/khoj-aio/postgres:/var/lib/postgresql/data:rw
+      - ${APPFOLDER}/khoj-aio/models/huggingface:/root/.cache/huggingface:rw
+      - ${APPFOLDER}/khoj-aio/models/sentence-transformers:/root/.cache/torch/sentence_transformers:rw
+      - /var/run/docker.sock:/var/run/docker.sock:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

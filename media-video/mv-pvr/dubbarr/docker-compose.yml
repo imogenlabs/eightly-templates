@@ -1,0 +1,35 @@
+---
+services:
+  dubbarr:
+    hostname: dubbarr
+    container_name: dubbarr
+    image: ghcr.io/jetring1992/dubbarr:latest
+    restart: unless-stopped
+    environment:
+      - PGID=100
+      - PUID=99
+      - TZ=America/New_York
+      - SONARR_API_KEY=
+      - RADARR_API_KEY=
+    ports:
+      - 6363:6363/tcp
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/dubbarr:/config:rw
+      - ${POOL_ROOT:-/mnt}/Media:/media:ro
+    read_only: true
+    tmpfs:
+      - /tmp
+    security_opt:
+      - no-new-privileges:true
+    cap_drop:
+      - ALL
+    cap_add:
+      - CHOWN
+      - SETUID
+      - SETGID
+networks:
+  proxy:
+    driver: bridge
+    external: true

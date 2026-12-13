@@ -1,0 +1,21 @@
+---
+services:
+  litmus-nvr:
+    hostname: litmus-nvr
+    container_name: litmus-nvr
+    image: ghcr.io/grablo/litmus-nvr:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - LITMUS_AVAHI=0
+    network_mode: host
+    volumes:
+      - ${APPFOLDER}/litmus/data:/var/litmus:rw
+      - ${APPFOLDER}/litmus/config:/etc/litmus:rw
+      - ${APPFOLDER}/litmus/id:/data:rw
+      - ${APPFOLDER}/litmus/secure:/var/lib/.syscache-litmus:rw
+      - ${APPFOLDER}/litmus/log:/var/log/litmus:rw
+      - ${APPFOLDER}/litmus/zigbee:/usr/lib/litmus/zigbee:rw
+    stop_grace_period: 30s

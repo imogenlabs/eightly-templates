@@ -1,0 +1,44 @@
+---
+services:
+  arrmada:
+    hostname: arrmada
+    container_name: arrmada
+    image: ghcr.io/tristenlammi/arrmada:stable-aio
+    restart: unless-stopped
+    environment:
+      - PGID=100
+      - PUID=99
+      - TZ=UTC
+      - ARRMADA_BUNDLE_QBITTORRENT=true
+      - ARRMADA_BUNDLE_FLARESOLVERR=true
+      - ARRMADA_BUNDLE_SABNZBD=false
+      - ARRMADA_BUNDLE_PROWLARR=false
+      - ARRMADA_QBIT_PORT=56881
+      - ARRMADA_QBIT_WEBUI_HOST_PORT=8091
+      - ARRMADA_SABNZBD_HOST_PORT=8085
+      - ARRMADA_PROWLARR_HOST_PORT=9697
+      - ARRMADA_AUDIOBOOK_HOST_PORT=13379
+      - ARRMADA_LIBRARY_DIR=/storage
+      - ARRMADA_DOWNLOADS_DIR=/storage/downloads
+      - ARRMADA_FLARESOLVERR_URL=
+    ports:
+      - 7880:7878/tcp
+      - 56881:56881/tcp
+      - 56881:56881/udp
+      - 13379:13378/tcp
+      - 8091:8080/tcp
+      - 8085:8085/tcp
+      - 9697:9696/tcp
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/arrmada:/data:rw
+      - ${APPFOLDER}/arrmada/storage:/storage:rw
+      - ${APPFOLDER}/arrmada/transcode:/transcode:rw
+    cap_add:
+      - SYS_NICE
+    stop_grace_period: 30s
+networks:
+  proxy:
+    driver: bridge
+    external: true

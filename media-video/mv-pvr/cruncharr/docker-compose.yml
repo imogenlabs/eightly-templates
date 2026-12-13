@@ -1,0 +1,38 @@
+---
+services:
+  cruncharr:
+    hostname: cruncharr
+    container_name: cruncharr
+    image: ghcr.io/mediavybz/cruncharr:latest
+    restart: unless-stopped
+    environment:
+      - PGID=100
+      - PUID=99
+      - TZ=UTC
+      - UMASK=002
+      - CRUNCHARR_API_KEY=
+      - CRUNCHYROLL_EMAIL=
+      - CRUNCHYROLL_PASSWORD=
+      - CRUNCHYROLL_WEBHOOK_URL=
+    ports:
+      - 8585:8585/tcp
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/Cruncharr:/config:rw
+      - ${POOL_ROOT:-/mnt}/Media/Anime:/downloads:rw
+      - ${APPFOLDER}/Cruncharr/widevine:/widevine:rw
+    security_opt:
+      - no-new-privileges:true
+    cap_drop:
+      - ALL
+    cap_add:
+      - CHOWN
+      - SETUID
+      - SETGID
+      - DAC_OVERRIDE
+      - FOWNER
+networks:
+  proxy:
+    driver: bridge
+    external: true

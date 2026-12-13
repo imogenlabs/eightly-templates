@@ -1,0 +1,35 @@
+---
+services:
+  dupearr:
+    hostname: dupearr
+    container_name: dupearr
+    image: ghcr.io/sl0wz3r/dupearr:latest
+    restart: unless-stopped
+    environment:
+      - PGID=100
+      - PUID=99
+      - TZ=UTC
+      - UMASK=022
+      - DUPEARR__AUTH__TRUSTEDPROXIES=
+      - DUPEARR__AUTH__ALLOWEDHOSTS=
+    ports:
+      - 3873:3873/tcp
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/dupearr:/config:rw
+      - ${POOL_ROOT:-/mnt}/data:/data:rw
+    security_opt:
+      - no-new-privileges:true
+    cap_drop:
+      - ALL
+    cap_add:
+      - CHOWN
+      - DAC_OVERRIDE
+      - KILL
+      - SETGID
+      - SETUID
+networks:
+  proxy:
+    driver: bridge
+    external: true

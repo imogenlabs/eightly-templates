@@ -1,0 +1,26 @@
+---
+services:
+  arcane-getarcaneapp:
+    hostname: arcane-getarcaneapp
+    container_name: arcane-getarcaneapp
+    image: ghcr.io/getarcaneapp/arcane:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - APP_URL=http://localhost:3552
+      - ENCRYPTION_KEY=${ENCRYPTION_KEY}
+      - JWT_SECRET=${JWT_SECRET}
+    ports:
+      - 3552:3552/tcp
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/arcane:/app/data:rw
+      - /var/run/docker.sock:/var/run/docker.sock:rw
+      - ${POOL_ROOT:-/mnt}/projects:/app/data/projects:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

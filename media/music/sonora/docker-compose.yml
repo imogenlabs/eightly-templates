@@ -1,0 +1,18 @@
+---
+services:
+  sonora:
+    hostname: sonora
+    container_name: sonora
+    image: ghcr.io/bretteroo/sonora:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - SONORA_WEB_PORT=50205
+      - SONORA_EVENT_PORT=50206
+      - SONORA_ALLOWED_HOSTS=
+      - SONORA_LOG_LEVEL=INFO
+    network_mode: host
+    volumes:
+      - ${APPFOLDER}/sonora:/data:rw

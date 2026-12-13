@@ -1,0 +1,35 @@
+---
+services:
+  site-gateway:
+    hostname: site-gateway
+    container_name: site-gateway
+    image: ghcr.io/mfwadejr/site-gateway:latest
+    restart: unless-stopped
+    environment:
+      - PGID=100
+      - PUID=99
+      - TZ=UTC
+      - ADMIN_USERNAME=admin
+      - BACKUP_PASSWORD=
+      - ACME_EMAIL=
+      - ADMIN_PORT=8080
+      - SITE_PORT_MIN=9000
+      - SITE_PORT_MAX=9099
+      - DATA_DIR_LIMIT_GB=
+      - ADMIN_PASSWORD=${ADMIN_PASSWORD}
+      - SESSION_SECRET=${SESSION_SECRET}
+    ports:
+      - 8080:8080/tcp
+      - 80:80/tcp
+      - 443:443/tcp
+      - 9000-9099:9000-9099/tcp
+      - 25565:25565/tcp
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/site-gateway:/data:rw
+      - /var/run/docker.sock:/var/run/docker.sock:ro
+networks:
+  proxy:
+    driver: bridge
+    external: true

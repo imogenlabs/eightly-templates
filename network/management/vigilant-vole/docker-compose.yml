@@ -1,0 +1,27 @@
+---
+services:
+  vigilant-vole:
+    hostname: vigilant-vole
+    container_name: vigilant-vole
+    image: ghcr.io/ferdinand99/vigilant-vole:latest
+    restart: unless-stopped
+    environment:
+      - PGID=100
+      - PUID=99
+      - TZ=UTC
+      - VV_TRUST_PROXY=0
+      - VV_CONFIG_FILE=
+      - RUST_LOG=info
+    ports:
+      - 3001:3001/tcp
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/vigilant-vole:/data:rw
+      - /var/run/docker.sock:/var/run/docker.sock:ro
+    cap_add:
+      - NET_RAW
+networks:
+  proxy:
+    driver: bridge
+    external: true

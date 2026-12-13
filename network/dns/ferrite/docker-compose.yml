@@ -1,0 +1,33 @@
+---
+services:
+  ferrite:
+    hostname: ferrite
+    container_name: ferrite
+    image: ghcr.io/koroblabs/ferrite-server:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - FERRITE_SERVER_VERSION=latest
+      - FERRITE_WEB_VERSION=
+      - FERRITE_PANEL_IP=
+      - FERRITE_PANEL_DOMAIN=
+      - FERRITE_PANEL_URL=
+      - FERRITE_RELEASE_TOKEN=
+    ports:
+      - 53:53/tcp
+      - 53:53/udp
+      - 80:80/tcp
+      - 443:443/tcp
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/ferrite:/var/lib/ferrite:rw
+    cap_add:
+      - NET_BIND_SERVICE
+      - NET_ADMIN
+networks:
+  proxy:
+    driver: bridge
+    external: true

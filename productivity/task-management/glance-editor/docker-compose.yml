@@ -1,0 +1,24 @@
+---
+services:
+  glance-editor:
+    hostname: glance-editor
+    container_name: glance-editor
+    image: ghcr.io/gcarstoiu/glance-editor:latest
+    restart: unless-stopped
+    environment:
+      - PGID=100
+      - PUID=99
+      - TZ=UTC
+    ports:
+      - 8090:3000/tcp
+      - 8080:8080/tcp
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/glance-editor:/data:rw
+      - /var/run/docker.sock:/var/run/docker.sock:ro
+      - ${APPFOLDER}/glance-editor/photos:/photos:ro
+networks:
+  proxy:
+    driver: bridge
+    external: true

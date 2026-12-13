@@ -1,0 +1,20 @@
+---
+services:
+  my-echo-server:
+    hostname: my-echo-server
+    container_name: my-echo-server
+    image: ghcr.io/baardove/my-echo-server:latest
+    restart: unless-stopped
+    environment:
+      - PGID=100
+      - PUID=99
+      - TZ=
+      - ECHO_SERVER_NAME=My Echo Server
+      - ECHO_ADVERTISE_HOST=
+      - ECHO_PIN=
+      - ECHO_SCAN_INTERVAL=30m
+      - ECHO_LEGACY_PATH_PREFIX=
+    network_mode: host
+    volumes:
+      - ${APPFOLDER}/my-echo-server:/config:rw
+      - ${APPFOLDER}/my-echo-server/music:/music:rw

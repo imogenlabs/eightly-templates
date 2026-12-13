@@ -1,0 +1,26 @@
+---
+services:
+  leakwatch:
+    hostname: leakwatch
+    container_name: leakwatch
+    image: ghcr.io/tophat17/leakwatch:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - LEAKWATCH_HELPER_IMAGE=curlimages/curl:latest
+      - LEAKWATCH_PROBE_TIMEOUT=8
+      - LEAKWATCH_CONCURRENCY=4
+      - LEAKWATCH_PROXYCHECK_KEY=
+    ports:
+      - 8080:8080/tcp
+    networks:
+      - proxy
+    volumes:
+      - /var/run/docker.sock:/var/run/docker.sock:rw
+      - ${APPFOLDER}/leakwatch:/data:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

@@ -1,0 +1,31 @@
+---
+services:
+  factorio-stack-manager:
+    hostname: factorio-stack-manager
+    container_name: factorio-stack-manager
+    image: brennanwoodbury/factorio-stack-manager:latest
+    restart: unless-stopped
+    environment:
+      - PGID=845
+      - PUID=845
+      - TZ=UTC
+      - GAME_PORT_RANGE=34197-34297
+      - RCON_PORT_RANGE=27015-27115
+      - DATA_DIR=/data
+      - JWT_SECRET=
+      - FACTORIO_IMAGE=factoriotools/factorio:stable
+      - RESUME_SERVERS_ON_STARTUP=true
+      - STOP_SERVERS_ON_SHUTDOWN=false
+      - ADMIN_PASSWORD=${ADMIN_PASSWORD}
+    ports:
+      - 8080:8080/tcp
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/factorio-stack-manager:/data:rw
+      - /var/run/docker.sock:/var/run/docker.sock:rw
+    privileged: true
+networks:
+  proxy:
+    driver: bridge
+    external: true

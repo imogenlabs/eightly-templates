@@ -1,0 +1,24 @@
+---
+services:
+  slipmat:
+    hostname: slipmat
+    container_name: slipmat
+    image: ghcr.io/alexjsp/slipmat:latest
+    restart: unless-stopped
+    environment:
+      - PGID=100
+      - PUID=99
+      - TZ=UTC
+      - SLIPMAT_PORT=5544
+      - SLIPMAT_PASSWORD=
+      - SLIPMAT_ALLOWED_HOSTS=
+      - SLIPMAT_SEED_IP=
+      - SLIPMAT_TZ=
+      - SLIPMAT_HOMEKIT=0
+      - SLIPMAT_HOMEKIT_PIN=
+      - SLIPMAT_HOMEKIT_NAME=Slipmat
+      - SLIPMAT_CALLBACK_HOST=
+      - SLIPMAT_LOG_LEVEL=info
+    network_mode: host
+    volumes:
+      - ${APPFOLDER}/slipmat:/data:rw

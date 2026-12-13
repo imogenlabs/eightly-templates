@@ -1,0 +1,37 @@
+---
+services:
+  beltr-intel:
+    hostname: beltr-intel
+    container_name: beltr-intel
+    image: ghcr.io/casavargas/beltr:latest-openvino
+    restart: unless-stopped
+    environment:
+      - PGID=100
+      - PUID=99
+      - TZ=Etc/UTC
+      - BELTR_TLS=on
+      - BELTR_MDX_OPENVINO_DEVICE=GPU
+      - BELTR_MDX_OPENVINO_PRECISION=FP32
+      - BELTR_WARM_SEPARATION_IDLE_S=
+      - BELTR_MDX_OPENVINO_LOAD_CONFIG=
+      - BELTR_LICENSE_KEY=
+      - KARAOKE_HOST_PIN=
+      - AUTH_PASSWORD=
+      - BELTR_PUBLIC_URL=
+      - BELTR_FIX_PERMS=first-run
+    ports:
+      - 8477:8477/tcp
+      - 8478:8478/tcp
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/beltr:/config:rw
+      - ${POOL_ROOT:-/mnt}/beltr:/library:rw
+      - ${POOL_ROOT:-/mnt}/Music:/media:ro
+      - ${APPFOLDER}/beltr-cache:/cache:rw
+    devices:
+      - /dev/dri
+networks:
+  proxy:
+    driver: bridge
+    external: true
