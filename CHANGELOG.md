@@ -6,6 +6,16 @@ published, and its GitHub release lists every app folder added, changed, hidden 
 
 A pull request that changes an app folder adds its entry here, under the next release's name.
 
+## catalog-2026.12.13.9
+
+No app ships a password that is the same on every install any more. 108 fixed passwords, keys and tokens in 87
+apps (logins, and passwords between an app and its own bundled database) now come from a setting made or asked
+for at install. The catalogue check reports any new fixed value in a password-like setting until someone has
+reviewed it.
+
+- **Changed:** 87 apps, among them Kopia, Time Machine, rdiff-backup, OnlyOffice, phpIPAM and ClipCascade (whose
+  encrypted database takes a file key and a password, both made per install).
+
 ## catalog-2026.12.13.6
 
 23 apps added from Community Apps. Each installed and answered through the App Store screens on a test box running
