@@ -202,7 +202,7 @@ jobs:
           fi
           echo "base is main"
 
-      - name: 8. No self-hosted runner and no pull_request_target in any workflow
+      - name: 8. No workflow uses a runner or trigger that is unsafe for forks
         if: ${{ !cancelled() }}
         run: |
           set -u
@@ -210,7 +210,7 @@ jobs:
           hits=$(grep -rnE 'self-host[e]d|pull_request_targe[t]' .github 2>/dev/null | grep -vE '^[^:]+:[0-9]+:[[:space:]]*#' || true)
           if [ -n "$hits" ]; then
             echo "$hits"
-            echo "::error title=Fork safety::A workflow in this repository names a self-hosted runner or pull_request_target. Neither is allowed here; run such jobs from the private tools repository."
+            echo "::error title=Fork safety::A workflow in this repository uses a runner on our own machines, or the trigger that runs a fork's pull request with this repository's secrets. Neither is allowed here; run such jobs from the private tools repository."
             exit 1
           fi
-          echo "no self-hosted runner, no pull_request_target"
+          echo "no workflow uses a runner or trigger that is unsafe for forks"
