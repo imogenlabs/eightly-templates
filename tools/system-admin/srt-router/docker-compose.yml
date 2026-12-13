@@ -1,0 +1,15 @@
+---
+services:
+  srt-router:
+    hostname: srt-router
+    container_name: srt-router
+    image: ghcr.io/stoatworks-labs/srt-router:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+    network_mode: host
+    volumes:
+      - ${APPFOLDER}/srt-router/config:/app/config:rw
+      - ${APPFOLDER}/srt-router/data:/app/state:rw

@@ -6,6 +6,21 @@ published, and its GitHub release lists every app folder added, changed, hidden 
 
 A pull request that changes an app folder adds its entry here, under the next release's name.
 
+## catalog-2026.12.13.4
+
+38 apps added from Community Apps. Each installed and answered through the App Store screens on a test box running
+Eight.ly v3.0.1, on exactly the compose file and settings published here; the store's own copy of the icon was saved
+afterwards. Several had crashed on their first test and were rewritten to what their image needs today (a missing
+database, setting or folder), then tested again. None keeps data in an Unraid folder path or points at an address on
+its author's network. Apps that ask for extra access (the Docker socket, the host network, a capability, or privileged
+mode) show that request at install.
+
+- **New:** arc relay, AspireUI, Astro, Audiobind, bb, cadquery server, Cleanplex, Cloudroom, commonplace multi,
+  controlarr, cups label crop, DAKOSYS Overlay Only, deckcraft web, dockyard, dozzle, Euro Office, Eyeris, fclones
+  scheduler, fetchly, Feynman, Firefox, GameSync, lan device scanner, loglook, LogShed, LRCGET, masqueradarr aio,
+  Media Manager, Nestview, NetProbe, nexdeck, NextDash, Paseo Relay, ps5upload, rfutils, socket proxy, srt router,
+  TitleCardMaker.
+
 ## catalog-2026.12.13.3
 
 44 apps added from Community Apps. Each installed and answered through the App Store screens on a test box running

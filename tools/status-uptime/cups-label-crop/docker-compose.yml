@@ -1,0 +1,29 @@
+---
+services:
+  cups-label-crop:
+    hostname: cups-label-crop
+    container_name: cups-label-crop
+    image: ghcr.io/dyingmisery/cups-label-crop:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - CUPSADMIN=admin
+      - TARGET_PRINTER=Label_Printer
+      - CROP_QUEUE_NAME=Label_Crop
+      - CROP_QUEUE_DISPLAY_NAME=Label Crop
+      - LABEL_WIDTH_IN=4
+      - LABEL_HEIGHT_IN=6
+      - PADDING_PT=3
+      - ROTATE_MODE=auto
+      - DEFAULT_SHEET=A4
+      - PRINTER_URI=
+      - PRINTER_PPD=
+      - TARGET_MEDIA=
+      - ENABLE_AVAHI=true
+      - CUPS_LOG_LEVEL=warn
+      - CUPSPASSWORD=${CUPSPASSWORD}
+    network_mode: host
+    volumes:
+      - ${APPFOLDER}/cups-label-crop:/config:rw

@@ -1,0 +1,25 @@
+---
+services:
+  aspireui:
+    hostname: aspireui
+    container_name: aspireui
+    image: ghcr.io/fgilde/aspireui:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - ASPIREUI_ADMIN_USERNAME=admin
+      - ASPIREUI_ADMIN_PASSWORD=
+      - ASPIREUI_SET_PublicHost=
+    ports:
+      - 8080:8080/tcp
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/aspireui:/data:rw
+      - /var/run/docker.sock:/var/run/docker.sock:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

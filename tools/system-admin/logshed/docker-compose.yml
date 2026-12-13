@@ -1,0 +1,26 @@
+---
+services:
+  logshed:
+    hostname: logshed
+    container_name: logshed
+    image: ghcr.io/logshed/logshed:latest
+    restart: unless-stopped
+    environment:
+      - PGID=100
+      - PUID=99
+      - TZ=UTC
+      - AUTO_BACKUP_ON_MIGRATION=
+      - LOGSHED_INTERNAL_LOG_LEVEL=WARNING
+    ports:
+      - 8080:8080/tcp
+      - 1514:1514/udp
+      - 1514:1514/tcp
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/logshed:/data:rw
+      - /var/run/docker.sock:/var/run/docker.sock:ro
+networks:
+  proxy:
+    driver: bridge
+    external: true

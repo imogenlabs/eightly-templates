@@ -1,0 +1,19 @@
+---
+services:
+  paseo-relay:
+    hostname: paseo-relay
+    container_name: paseo-relay
+    image: originalbyteme/unraid-paseo-relay:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+    ports:
+      - 4000:4000/tcp
+    networks:
+      - proxy
+networks:
+  proxy:
+    driver: bridge
+    external: true

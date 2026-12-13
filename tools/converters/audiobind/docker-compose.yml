@@ -1,0 +1,75 @@
+---
+services:
+  audiobind:
+    hostname: audiobind
+    container_name: audiobind
+    image: ghcr.io/stinger303/audiobind:latest
+    restart: unless-stopped
+    environment:
+      - PGID=100
+      - PUID=99
+      - TZ=America/Denver
+      - WEB_PORT=8080
+      - ALLOWED_HOSTS=
+      - AUTH_TOKEN=
+      - TRUSTED_PROXY=false
+      - TRUSTED_PROXY_IPS=
+      - AUTO_CONVERT=high
+      - SCAN_INTERVAL_MIN=30
+      - AUDIO_BITRATE=128k
+      - AUDIO_CHANNELS=2
+      - NICE=10
+      - MAX_RUNTIME_DELTA=0.15
+      - REGION=us
+      - DRY_RUN=false
+      - LOG_FILE=/config/audiobind.log
+      - NOTIFY_URL=
+      - INGEST_DIR=
+      - TRACKER_URL=
+      - TRACKER_SEARCH_PATH=
+      - TRACKER_SEARCH_METHOD=
+      - TRACKER_SEARCH_CATEGORY=
+      - TRACKER_SEARCH_ENCODING=
+      - TRACKER_SEARCH_BODY=
+      - TRACKER_DOWNLOAD_PATH=
+      - TRACKER_DOWNLOAD_PARAM=
+      - TRACKER_FREELEECH_PARAM=
+      - TRACKER_COOKIE_NAME=
+      - TRACKER_SESSION=
+      - TRACKER_PROXY=
+      - TRACKER_USER_AGENT=
+      - TRACKER_VIP=false
+      - TRACKER_EXPECTED_EGRESS_IP=
+      - TRACKER_HOME_IP=
+      - WATCH_DRY_RUN=false
+      - WATCH_INTERVAL_MIN=60
+      - WATCH_MAX_PER_CYCLE=5
+      - WATCH_MAX_INCOMPLETE=10
+      - QBIT_URL=
+      - QBIT_CATEGORY=audiobooks
+      - QBIT_USER=
+      - QBIT_PASS=
+    ports:
+      - 8686:8080/tcp
+    networks:
+      - proxy
+    volumes:
+      - ${POOL_ROOT:-/mnt}/data/media/audiobooks:/library:rw
+      - ${POOL_ROOT:-/mnt}/data/media/audiobooks-fixed:/output:rw
+      - ${APPFOLDER}/audiobind:/config:rw
+      - ${APPFOLDER}/audiobind/ingest:/ingest:ro
+    read_only: true
+    tmpfs:
+      - /tmp
+    cap_drop:
+      - ALL
+    cap_add:
+      - CHOWN
+      - SETUID
+      - SETGID
+    security_opt:
+      - no-new-privileges:true
+networks:
+  proxy:
+    driver: bridge
+    external: true

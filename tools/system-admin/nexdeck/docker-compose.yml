@@ -1,0 +1,28 @@
+---
+services:
+  nexdeck:
+    hostname: nexdeck
+    container_name: nexdeck
+    image: ghcr.io/derkezorm/nexdeck:latest
+    restart: unless-stopped
+    environment:
+      - PGID=100
+      - PUID=99
+      - TZ=
+      - NEXDECK_PUBLIC_URL=
+      - NEXDECK_SECRET_KEY=
+      - DOCKER_GID=
+      - NEXDECK_PORT=
+      - NEXDECK_LOG_LEVEL=
+      - NEXDECK_TRUSTED_PROXIES=
+    ports:
+      - 5175:8000/tcp
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/nexdeck:/data:rw
+      - /var/run/docker.sock:/var/run/docker.sock:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

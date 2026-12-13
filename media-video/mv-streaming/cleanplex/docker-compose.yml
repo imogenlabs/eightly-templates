@@ -1,0 +1,23 @@
+---
+services:
+  cleanplex:
+    hostname: cleanplex
+    container_name: cleanplex
+    image: ghcr.io/nazmolla/cleanplex:latest
+    restart: unless-stopped
+    environment:
+      - PGID=
+      - PUID=
+      - TZ=UTC
+      - CLEANPLEX_PORT=7979
+      - CLEANPLEX_PLEX_DATA=/plex-config
+      - CLEANPLEX_REDIRECT=nft
+      - CLEANPLEX_FRONTDOOR=1
+      - CLEANPLEX_CONFIGURE_PLEX=1
+    network_mode: host
+    volumes:
+      - ${APPFOLDER}/cleanplex:/data:rw
+      - ${APPFOLDER}/plex:/plex-config:ro
+      - ${POOL_ROOT:-/mnt}/media:/mnt/user/media:ro
+    cap_add:
+      - NET_ADMIN

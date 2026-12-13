@@ -1,0 +1,43 @@
+---
+services:
+  eyeris:
+    hostname: eyeris
+    container_name: eyeris
+    image: ghcr.io/vonhex/eyeris:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - SMB_HOST=
+      - SMB_USERNAME=
+      - SMB_PASSWORD=
+      - SMB_SHARES=
+      - AEYE_URL=
+      - AEYE_USER=
+      - AEYE_PASS=
+      - SEARXNG_URL=
+      - SCAN_CONCURRENCY=2
+      - SCAN_INTERVAL_MINUTES=60
+      - SCAN_SCHEDULE_ENABLED=false
+      - SCAN_SCHEDULE_START=22:00
+      - SCAN_SCHEDULE_END=06:00
+      - DB_HOST=
+      - DB_PORT=3306
+      - DB_USER=root
+      - DB_PASSWORD=
+      - DB_NAME=image_catalog
+      - BLUR_TAGS=blurry,blur,blurred,out-of-focus,motion blur
+    ports:
+      - 8000:8000/tcp
+    networks:
+      - proxy
+    volumes:
+      - ${POOL_ROOT:-/mnt}/Pictures/:/data/images:rw
+      - ${APPFOLDER}/eyeris/thumbnails/:/data/thumbnails:rw
+      - ${APPFOLDER}/eyeris/db/:/data/db:rw
+      - ${APPFOLDER}/eyeris/eyeris.env:/app/.env:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

@@ -1,0 +1,25 @@
+---
+services:
+  ps5upload:
+    hostname: ps5upload
+    container_name: ps5upload
+    image: ghcr.io/phantomptr/ps5upload-engine-webui:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - PS5UPLOAD_ALLOW_IP=127.0.0.1
+      - PS5_ADDR=
+      - PS5UPLOAD_BROWSE_ROOTS=
+    network_mode: host
+    volumes:
+      - ${APPFOLDER}/ps5upload:/data:rw
+      - ${APPFOLDER}/ps5upload/pkgs/ps5:/pkgs/ps5:ro
+      - ${APPFOLDER}/ps5upload/pkgs/ps4:/pkgs/ps4:ro
+    user: 99:100
+    logging:
+      driver: json-file
+      options:
+        max-size: 10m
+        max-file: "3"

@@ -1,0 +1,26 @@
+---
+services:
+  dakosys-overlay-only:
+    hostname: dakosys-overlay-only
+    container_name: dakosys-overlay-only
+    image: ghcr.io/cglatot/dakosys-overlay-only:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+    # The image's entrypoint runs one CLI command and exits unless given "daemon" (scheduler + web dashboard on 8000).
+    command: ["daemon"]
+    ports:
+      - 3000:8000/tcp
+    networks:
+      - proxy
+    volumes:
+      # Bound at /app the empty folder hid the program itself (anime_trakt_manager.py); upstream binds only config and data.
+      - ${APPFOLDER}/dakosys/config:/app/config:rw
+      - ${APPFOLDER}/dakosys/data:/app/data:rw
+      - ${APPFOLDER}/Kometa:/kometa:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

@@ -1,0 +1,27 @@
+---
+services:
+  dozzle-prophetse7en:
+    hostname: dozzle-prophetse7en
+    container_name: dozzle-prophetse7en
+    image: ghcr.io/prophetse7en/dozzle:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - DOZZLE_BASE=/
+      - DOZZLE_LEVEL=info
+      - DOZZLE_TAILSIZE=300
+      - DOZZLE_AUTH_PROVIDER=none
+      - DOZZLE_NO_ANALYTICS=true
+    ports:
+      - 8080:8080/tcp
+    networks:
+      - proxy
+    volumes:
+      - /var/run/docker.sock:/var/run/docker.sock:ro
+      - ${APPFOLDER}/dozzle:/data:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

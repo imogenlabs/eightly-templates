@@ -1,0 +1,30 @@
+---
+services:
+  firefox-ich777:
+    hostname: firefox-ich777
+    container_name: firefox-ich777
+    image: ghcr.io/ich777/firefox:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - EXTRA_PARAMETERS=
+      - FIREFOX_V=latest
+      - FIREFOX_LANG=en-US
+      - CUSTOM_RES_W=1280
+      - CUSTOM_RES_H=768
+      - UID=99
+      - GID=100
+      - UMASK=000
+    ports:
+      - 8080:8080/tcp
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/firefox-ich777/firefox:/firefox:rw
+    shm_size: 2G
+networks:
+  proxy:
+    driver: bridge
+    external: true

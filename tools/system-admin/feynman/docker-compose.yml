@@ -1,0 +1,24 @@
+---
+services:
+  feynman:
+    hostname: feynman
+    container_name: feynman
+    image: ghcr.io/denisb508/unraid-feynman:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=Etc/UTC
+      - FEYNMAN_PORT=8787
+      - FEYNMAN_NO_AUTH=true
+    ports:
+      - 8787:8787/tcp
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/feynman/config:/config:rw
+      - ${APPFOLDER}/feynman/workspace:/workspace:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

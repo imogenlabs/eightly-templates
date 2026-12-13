@@ -1,0 +1,24 @@
+---
+services:
+  media-manager:
+    hostname: media-manager
+    container_name: media-manager
+    image: ghcr.io/dotumzane/media-manager:latest
+    restart: unless-stopped
+    environment:
+      - PGID=100
+      - PUID=99
+      - TZ=UTC
+      - WEB_PASSWORD=${WEB_PASSWORD}
+    ports:
+      - 18473:8080/tcp
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/media-manager:/state:rw
+      - /var/run/docker.sock:/var/run/docker.sock:rw
+      - ${POOL_ROOT:-/mnt}/data:/data:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

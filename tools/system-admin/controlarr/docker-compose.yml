@@ -1,0 +1,28 @@
+---
+services:
+  controlarr:
+    hostname: controlarr
+    container_name: controlarr
+    image: ghcr.io/p1zzm1ssile/controlarr:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - CONTROLARR_WEB_PASSWORD=
+      - CONTROLARR_NOTIFY_URL=
+      - CONTROLARR_START_DELAY=30
+      - CONTROLARR_HEALTH_TIMEOUT=300
+      - CONTROLARR_CATCH_UP=true
+      - CONTROLARR_DRY_RUN=false
+    ports:
+      - 8484:8080/tcp
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/controlarr:/config:rw
+      - /var/run/docker.sock:/var/run/docker.sock:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

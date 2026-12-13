@@ -1,0 +1,30 @@
+---
+services:
+  euro-office:
+    hostname: euro-office
+    container_name: euro-office
+    image: ghcr.io/junkerderprovinz/euro-office:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - WOPI_ENABLED=true
+      - JWT_ENABLED=true
+      - USE_UNAUTHORIZED_STORAGE=true
+      - ONLYOFFICE_HTTPS_HSTS_ENABLED=true
+      - JWT_SECRET=${JWT_SECRET}
+    ports:
+      - 9900:80/tcp
+      - 9943:443/tcp
+    networks:
+      - proxy
+    volumes:
+      # The image runs its own PostgreSQL 16 and logs inside the container (as upstream's compose does); an
+      # empty host folder over /var/lib/postgresql hides the database the image ships and it cannot start.
+      - ${APPFOLDER}/euro-office/data:/var/www/euro-office/Data:rw
+      - ${APPFOLDER}/euro-office/certs:/certs:ro
+networks:
+  proxy:
+    driver: bridge
+    external: true

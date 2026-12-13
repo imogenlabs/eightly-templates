@@ -1,0 +1,32 @@
+---
+services:
+  astro:
+    hostname: astro
+    container_name: astro
+    image: ghcr.io/devlindelfuego/astro-unraid:latest
+    restart: unless-stopped
+    environment:
+      - PGID=100
+      - PUID=99
+      - TZ=UTC
+      - ASTRO_MODE=dev
+      - ASTRO_AUTO_UPGRADE=auto
+      - ASTRO_ALLOWED_HOSTS=
+      - ASTRO_SITE=
+      - ASTRO_TEMPLATE=demo
+      - GIT_REPO=
+      - GIT_BRANCH=
+      - GIT_TOKEN=
+      - GIT_PULL=false
+      - ASTRO_WATCH_POLLING=false
+      - UMASK=002
+    ports:
+      - 4321:4321/tcp
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/astro:/app:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

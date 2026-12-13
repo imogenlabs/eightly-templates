@@ -1,0 +1,15 @@
+---
+services:
+  titlecardmaker-titlecardmaker:
+    hostname: titlecardmaker-titlecardmaker
+    container_name: titlecardmaker-titlecardmaker
+    image: ghcr.io/titlecardmaker/titlecardmaker:latest
+    restart: unless-stopped
+    environment:
+      - PGID=99
+      - PUID=100
+      - TZ=UTC
+      - UMASK=002
+    network_mode: host
+    volumes:
+      - ${APPFOLDER}/TitleCardMaker/config:/config:rw

@@ -1,0 +1,32 @@
+---
+services:
+  nextdash:
+    hostname: nextdash
+    container_name: nextdash
+    image: foobar1452/nextdash:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - NEXTDASH_WRITE_TOKEN=
+      - NEXTDASH_TRUSTED_PROXIES=
+      - NEXTDASH_ALLOWED_HOSTS=
+      - NEXTDASH_HOST_PROC=
+      - NEXTDASH_HOST_ROOT=
+      - NEXTDASH_DOCKER_SOCKET=
+      - NEXTDASH_DOCKER_CONTROL=0
+      - NEXTDASH_RUN_AS_ROOT=0
+    ports:
+      - 8103:8080/tcp
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/nextdash/:/app/data:rw
+      - ${APPFOLDER}/nextdash/host/proc:/host/proc:ro
+      - ${APPFOLDER}/nextdash/host/root/mnt:/host/root/mnt:ro,rslave
+      - /var/run/docker.sock:/var/run/docker.sock:ro
+networks:
+  proxy:
+    driver: bridge
+    external: true

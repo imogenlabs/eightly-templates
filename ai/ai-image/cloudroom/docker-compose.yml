@@ -1,0 +1,36 @@
+---
+services:
+  cloudroom:
+    hostname: cloudroom
+    container_name: cloudroom
+    image: originalbyteme/unraid-cloudroom:latest
+    restart: unless-stopped
+    environment:
+      - PGID=100
+      - PUID=99
+      - TZ=UTC
+      - CLOUDROOM_TOKEN=
+      - GH_TOKEN=
+      - GIT_REPOS=
+      - AGENTS=claude
+      - CLOUDROOM_CODEX_MODEL=
+      - CLOUDROOM_HARNESS=claude-code
+      - SHELL=bash
+      - OH_MY_ZSH=false
+      - GIT_USER_NAME=
+      - GIT_USER_EMAIL=
+      - CLOUDROOM_PI_PROVIDER=
+      - CLOUDROOM_PI_MODEL=
+    ports:
+      - 9840:9840/tcp
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/cloudroom:/home/cloudroom:rw
+      - ${APPFOLDER}/cloudroom/projects:/code:rw
+      - /var/run/docker.sock:/var/run/docker.sock:rw
+      - ${APPFOLDER}/cloudroom/var/run/libvirt/libvirt-sock:/var/run/libvirt/libvirt-sock:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true
