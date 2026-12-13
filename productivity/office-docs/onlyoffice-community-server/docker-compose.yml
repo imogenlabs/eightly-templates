@@ -9,16 +9,16 @@ services:
       - PGID=${PGID:-1000}
       - PUID=${PUID:-1000}
       - TZ=${TZ:-UTC}
-      - MYSQL_SERVER_ROOT_PASSWORD=my-secret-pw
+      - MYSQL_SERVER_ROOT_PASSWORD=${ONLYOFFICE_MYSQL_ROOT_PASSWORD}
       - MYSQL_SERVER_DB_NAME=onlyoffice
       - MYSQL_SERVER_HOST=localhost
       - MYSQL_SERVER_USER=onlyoffice_user
-      - MYSQL_SERVER_PASS=onlyoffice_pass
+      - MYSQL_SERVER_PASS=${ONLYOFFICE_MYSQL_USER_PASSWORD}
       - MAIL_SERVER_API_PORT=8081
       - MAIL_SERVER_DB_NAME=onlyoffice_mailserver
       - MAIL_SERVER_DB_PORT=3306
       - MAIL_SERVER_DB_USER=mail_admin
-      - MAIL_SERVER_DB_PASS=Isadmin123
+      - MAIL_SERVER_DB_PASS=${ONLYOFFICE_MAIL_MYSQL_USER_PASSWORD}
     ports:
       - 8080:80/tcp
       - 4431:443/tcp
