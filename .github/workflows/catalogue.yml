@@ -118,8 +118,22 @@ jobs:
           const Ajv = require('ajv');
           const validate = new Ajv({ strict: false, allErrors: true })
             .compile(JSON.parse(fs.readFileSync('schema/template.schema.json', 'utf8')));
-          let bad = 0, n = 0;
+          // An app marked "deprecated": true in its metadata.json is hidden from the store and never
+          // installed, so its compose file is not held to the schema.
+          const deprecated = (f) => {
+            try {
+              return JSON.parse(fs.readFileSync(f.replace(/docker-compose\.yml$/, 'metadata.json'), 'utf8')).deprecated === true;
+            } catch (e) {
+              return false;
+            }
+          };
+          let bad = 0, n = 0, skipped = 0;
           for (const f of fs.readFileSync(process.argv[2], 'utf8').split('\n').filter(Boolean)) {
+            if (deprecated(f)) {
+              skipped++;
+              console.log(`${f}: deprecated, hidden from the store; not checked`);
+              continue;
+            }
             n++;
             try {
               if (!validate(yaml.load(fs.readFileSync(f, 'utf8')))) {
@@ -132,7 +146,7 @@ jobs:
               console.log(`::error file=${f},title=Schema::cannot be read as YAML: ${String(e.message).split('\n')[0]}`);
             }
           }
-          console.log(`${n} compose file(s) checked, ${bad} failed`);
+          console.log(`${n} compose file(s) checked, ${skipped} deprecated skipped, ${bad} failed`);
           process.exit(bad ? 1 : 0);
           JS
 
