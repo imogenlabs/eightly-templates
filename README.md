@@ -2,9 +2,9 @@
   <img src="https://eight.ly/octopus-192.webp" alt="Eight.ly" width="120">
 </p>
 
-<h1 align="center">Eight.ly App Catalogue</h1>
+<h1 align="center">Eight.ly App Catalog</h1>
 
-Over 3,000 self-hosted apps, each ready to run from a Docker Compose file. One folder per app holds
+Over 4,000 self-hosted apps, each ready to run from a Docker Compose file. One folder per app holds
 the compose file, a listing and an icon, so you can read exactly what an app will do before you
 install it.
 
@@ -17,9 +17,9 @@ your own Docker host.
 ```mermaid
 flowchart LR
     authors["App authors and maintainers"] --> folder["One folder per app<br/>docker-compose.yml<br/>metadata.json<br/>icon.webp"]
-    folder --> catalogue["This catalogue"]
-    catalogue --> store["Eight.ly OS App Store<br/>one-click install"]
-    catalogue -.-> hl["HomelabARR CE<br/>meant to read it"]
+    folder --> catalog["This catalog"]
+    catalog --> store["Eight.ly OS App Store<br/>one-click install"]
+    catalog -.-> hl["HomelabARR CE<br/>meant to read it"]
     you["You<br/>or any Docker host"] --> folder
 ```
 
@@ -43,12 +43,12 @@ steps, the folder layout and the rules every template follows.
 ## HomelabARR
 
 [HomelabARR CE](https://github.com/imogenlabs/homelabarr-ce) is the free, open-source project that
-feeds Eight.ly. It is meant to read this catalogue. Today it ships its own set of apps and does not
+feeds Eight.ly. It is meant to read this catalog. Today it ships its own set of apps and does not
 yet use this one.
 
-## Licence
+## License
 
-The licence for Imogen Labs' work here is [Apache-2.0](LICENSE). It covers our own work only: the
+The license for Imogen Labs' work here is [Apache-2.0](LICENSE). It covers our own work only: the
 template format, the way apps are generated, grouped and checked, and our curation.
 
 It does not cover the apps. App names, icons, container images and much of each listing come from the

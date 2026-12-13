@@ -5,7 +5,7 @@ only branch that is published to Eight.ly boxes. Small fixes are as welcome as n
 
 ## If your template is already here
 
-Much of this catalogue comes from metadata the self-hosting community published (see [NOTICE](NOTICE)).
+Much of this catalog comes from metadata the self-hosting community published (see [NOTICE](NOTICE)).
 
 - You are credited in the app's `metadata.json`. If the credit is wrong, open an issue.
 - You can have your template removed. Open an issue; no reason needed.
