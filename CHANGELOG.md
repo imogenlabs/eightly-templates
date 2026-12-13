@@ -6,6 +6,17 @@ published, and its GitHub release lists every app folder added, changed, hidden 
 
 A pull request that changes an app folder adds its entry here, under the next release's name.
 
+## catalog-2026.12.13.11
+
+Three apps that installed the wrong program now install the right one. Appwrite had been installing Traefik, a reverse
+proxy; Thrifty also installed Traefik; and MKVPriority installed Sonarr. Each now runs the project it is named for,
+with the companions that project needs: Appwrite brings its whole stack (about twenty containers, including its
+database, Redis and the runner for functions), Thrifty brings its data service, and MKVPriority listens for Sonarr
+and Radarr imports on the same media folder they use.
+
+- **Changed:** Appwrite, MKVPriority, Thrifty.
+
+
 ## catalog-2026.12.13.10
 
 - **Changed:** the template schema now accepts what Docker Compose itself allows: top-level `configs`, top-level

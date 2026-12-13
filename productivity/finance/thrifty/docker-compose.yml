@@ -1,21 +1,22 @@
-version: "3"
 services:
   thrifty:
-    image: traefik:3.6
+    hostname: thrifty
     container_name: thrifty
+    image: tiehfood/thrifty-ui:latest
     restart: unless-stopped
-    ports:
-      - 9090:80
     environment:
-      - PUID=${PUID:-1000}
-      - PGID=${PGID:-1000}
-      - TZ=${TZ}
-    volumes:
-      - ${APPFOLDER}/thrifty:/config
+      - TZ=${TZ:-UTC}
+      - CURRENCY_ISO=${CURRENCY_ISO:-USD}
+      # The page asks the API at this port on the same address it was opened on.
+      - LOCAL_API_PORT=8081
+    ports:
+      - 9090:8080/tcp
     networks:
       - proxy
+    depends_on:
+      - thrifty-api
     healthcheck:
-      test: ["CMD", "traefik", "healthcheck", "--ping"]
+      test: ["CMD-SHELL", "wget --no-verbose --tries=1 --spider http://127.0.0.1:8080/ || exit 1"]
       interval: 30s
       timeout: 10s
       retries: 3
@@ -29,7 +30,20 @@ services:
       - "traefik.http.routers.thrifty-rtr.tls.certresolver=cloudflare"
       - "traefik.http.routers.thrifty-rtr.middlewares=chain-authelia@file"
       - "traefik.http.routers.thrifty-rtr.service=thrifty-svc"
-      - "traefik.http.services.thrifty-svc.loadbalancer.server.port=80"
+      - "traefik.http.services.thrifty-svc.loadbalancer.server.port=8080"
+  thrifty-api:
+    hostname: thrifty-api
+    image: tiehfood/thrifty-api:latest
+    restart: unless-stopped
+    environment:
+      - SQLITE_DB_PATH=/data/thrifty.sqlite
+    ports:
+      - 8081:8080/tcp
+    volumes:
+      - ${APPFOLDER}/thrifty/database:/data:rw
+    # The image holds one program and no shell, so there is nothing to run inside it to check it.
+    healthcheck:
+      disable: true
 networks:
   proxy:
     driver: bridge
