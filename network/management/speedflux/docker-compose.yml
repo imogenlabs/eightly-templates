@@ -5,11 +5,16 @@ services:
     container_name: speedflux
     image: ghcr.io/breadlysm/speedflux:latest
     restart: unless-stopped
+    depends_on:
+      speedflux-influxdb:
+        condition: service_healthy
     environment:
       - PGID=${PGID:-1000}
       - PUID=${PUID:-1000}
       - TZ=${TZ:-UTC}
+      - INFLUX_DB_ADDRESS=speedflux-influxdb
       - INFLUX_DB_PORT=8086
+      - INFLUX_DB_DATABASE=speedtests
       - SPEEDTEST_INTERVAL=150
       - INFLUX_DB_TAGS=isp, external_ip, server_id, server_name, server_location, speedtest_url
       - PING_INTERVAL=60
@@ -17,6 +22,23 @@ services:
       - LOG_TYPE=info
     networks:
       - proxy
+  speedflux-influxdb:
+    hostname: speedflux-influxdb
+    container_name: speedflux-influxdb
+    image: influxdb:1.8
+    restart: unless-stopped
+    environment:
+      - TZ=${TZ:-UTC}
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/speedflux/influxdb:/var/lib/influxdb:rw
+    healthcheck:
+      test: ["CMD-SHELL", "curl -sf http://127.0.0.1:8086/ping"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 30s
 networks:
   proxy:
     driver: bridge

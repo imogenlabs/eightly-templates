@@ -13,6 +13,8 @@ services:
       - POSTGRES_HOST=${POSTGRES_HOST}
       - POSTGRES_USER=${POSTGRES_USER}
       - POSTGRES_PASSWORD=${BACKUP_TARGET_PG_PASSWORD}
+      - SCHEDULE=@daily
+      - HEALTHCHECK_PORT=8080
     networks:
       - proxy
     volumes:
@@ -20,7 +22,8 @@ services:
       - ${APPFOLDER}/postgres-backup-local/var/lib/postgresql/data:/var/lib/postgresql/data:rw
       - ${APPFOLDER}/postgres-backup-local/backups:/backups:rw
     healthcheck:
-      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-postgres}"]
+      # This image holds no database; its cron scheduler answers on HEALTHCHECK_PORT.
+      test: ["CMD-SHELL", "curl -f http://127.0.0.1:8080/ || exit 1"]
       interval: 10s
       timeout: 5s
       retries: 5

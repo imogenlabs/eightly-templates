@@ -9,11 +9,17 @@
   "configFiles": [
     {
       "path": "/etc/telegraf/telegraf.conf",
-      "reason": "Telegraf refuses to run without an output, exiting with \"no outputs found, did you provide a valid config file?\"; the output is your InfluxDB URL and its database or bucket and token, which only you have.",
+      "seed": "seed/telegraf.conf",
+      "reason": "Telegraf refuses to run without an output, exiting with \"no outputs found, did you provide a valid config file?\"; this starter file sends host metrics to the InfluxDB 2 server named in the install form.",
       "docs": "https://docs.influxdata.com/telegraf/v1/configuration/"
     }
   ],
   "publisher": "docker-official",
   "iconSource": "https://github.com/atribe/unRAID-docker/raw/master/icons/telegraf.png",
-  "iconSha256": "478172e08d26e5a19cda33cb02cf6acbf760ef34837905c8ad9b67426102fbe7"
+  "iconSha256": "478172e08d26e5a19cda33cb02cf6acbf760ef34837905c8ad9b67426102fbe7",
+  "requiredEnv": [
+    "INFLUX_URL",
+    "INFLUX_WRITE_TOKEN",
+    "INFLUX_ORG"
+  ]
 }

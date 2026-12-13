@@ -5,5 +5,22 @@
   "publisher": "intelloop",
   "iconSource": "https://cdn.jsdelivr.net/gh/selfhst/icons@main/webp/atlas-cmms.webp",
   "iconSha256": "a56d9696dc07d52336c9108c0270b3ba809828c4ceb4b9412ec525942a5c405d",
-  "iconSourceKind": "selfh.st"
+  "iconSourceKind": "selfh.st",
+  "requiredEnv": [
+    "ATLAS_CMMS_DB_PASSWORD",
+    "ATLAS_CMMS_JWT_SECRET_KEY",
+    "ATLAS_CMMS_MINIO_PASSWORD"
+  ],
+  "secretFormats": {
+    "ATLAS_CMMS_JWT_SECRET_KEY": "base64-32"
+  },
+  "projectUrl": "https://github.com/Grashjs/cmms",
+  "configFiles": [
+    {
+      "path": "/etc/nginx/conf.d/default.conf",
+      "seed": "seed/nginx.conf",
+      "reason": "The web app, its /api and its /storage are served through this one nginx front door; without the file nginx shows its welcome page and the app cannot reach its API.",
+      "docs": "https://github.com/Grashjs/cmms/blob/main/nginx.conf"
+    }
+  ]
 }

@@ -6,9 +6,26 @@ services:
     image: ghcr.io/ich777/xlinkkaievolution
     restart: unless-stopped
     environment:
-      - PGID=${PGID:-1000}
-      - PUID=${PUID:-1000}
+      # the ich777 image reads UID and GID (not PUID/PGID) to pick the user that owns the data folder
+      - UID=${PUID:-1000}
+      - GID=${PGID:-1000}
       - TZ=${TZ:-UTC}
-    network_mode: host
+      - INTERFACE_NAME=eth0
+      - UDP_PORT=30000
+    # the engine opens a network adapter and the container exits the moment it stops (the image's watchdog
+    # ends the script). On the host network `eth0` is the box's own adapter, which is not called eth0 on most
+    # machines, so the engine quit at once; on the proxy network `eth0` is always the container's adapter.
+    cap_add:
+      - NET_ADMIN
+    networks:
+      - proxy
+    # upstream EXPOSE: web UI 34522, engine UDP 30000
+    ports:
+      - 34522:34522/tcp
+      - 30000:30000/udp
     volumes:
       - ${APPFOLDER}/xlink-kai-evolution/xlinkkaievolution:/xlinkkaievolution:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

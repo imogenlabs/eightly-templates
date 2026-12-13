@@ -9,11 +9,6 @@ services:
       - PGID=${PGID:-1000}
       - PUID=${PUID:-1000}
       - TZ=${TZ:-UTC}
-      - POMERIUM_DEBUG=false
-      - ADDRESS=:80
-      - INSECURE_SERVER=true
-      - FORWARD_AUTH_URL=http://fwdauth.domain.duckdns.org
-      - AUTHENTICATE_SERVICE_URL=https://authenticate.domain.duckdns.org
       # Both of these were LITERAL base64 secrets in this template, so every
       # Eight.ly box that installed pomerium shared one keypair published in a
       # git repo: anyone could forge a Pomerium session cookie (COOKIE_SECRET)
@@ -24,7 +19,6 @@ services:
       # Generate each with: head -c32 /dev/urandom | base64
       - COOKIE_SECRET=${POMERIUM_COOKIE_SECRET}
       - SHARED_SECRET=${POMERIUM_SHARED_SECRET}
-      - IDP_PROVIDER=google
     ports:
       - 8801:80/tcp
     networks:

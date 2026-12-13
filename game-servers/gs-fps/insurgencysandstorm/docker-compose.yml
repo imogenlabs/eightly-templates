@@ -9,6 +9,13 @@ services:
       - PGID=${PGID:-1000}
       - PUID=${PUID:-1000}
       - TZ=${TZ:-UTC}
+      - UID=${PUID:-1000}
+      - GID=${PGID:-1000}
+      - GAME_ID=581330
+      - SERVER_NAME=DockerServer
+      - GAME_PARAMS=Oilfield?Scenario=Scenario_Refinery_Push_Security?MaxPlayers=28
+      - GAME_PORT=27102
+      - QUERY_PORT=27131
     ports:
       - 27102:27102/udp
       - 27131:27131/udp
@@ -22,7 +29,7 @@ services:
       interval: 30s
       timeout: 10s
       retries: 3
-      start_period: 30s
+      start_period: 30m
 networks:
   proxy:
     driver: bridge

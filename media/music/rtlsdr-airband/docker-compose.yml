@@ -12,6 +12,8 @@ services:
       - RTLSDRAIRBAND_GAIN=25
       - RTLSDRAIRBAND_CORRECTION=0
       - RTLSDRAIRBAND_MODE=${RTLSDRAIRBAND_MODE:-multichannel}
+      # Required by upstream (the image exits 78 without it): the frequency to tune, in MHz. 123.9 is upstream's own example.
+      - RTLSDRAIRBAND_FREQS=${RTLSDRAIRBAND_FREQS:-123.9}
       - RTLSDRAIRBAND_NAME=Tower
       - RTLSDRAIRBAND_GENRE=ATC
       - RTLSDRAIRBAND_DESCRIPTION=Air traffic feed
@@ -19,23 +21,24 @@ services:
       - PROMETHEUS_PORT=8001
       - ICECAST_HOSTNAME=localhost
       - ICECAST_ADMIN_USERNAME=admin
-      - ICECAST_ADMIN_PASSWORD=rtlsdrairband
+      - ICECAST_ADMIN_PASSWORD=${RTLSDR_AIRBAND_ICECAST_ADMIN_PASSWORD}
       - ICECAST_LOCATION=earth
       - RTLSDRAIRBAND_RADIO_TYPE=rtlsdr
       - FFT_SIZE=2048
       - SAMPLE_RATE=2.56
       - ICECAST_MAX_CLIENTS=100
       - ICECAST_MAX_SOURCES=4
+    # Upstream's README gives the container the host USB bus and a cgroup rule for USB character devices
+    # (major 189) so rtl_airband can open the owner's RTL-SDR dongle, including after a hot-plug.
+    device_cgroup_rules:
+      - "c 189:* rwm"
+    devices:
+      - /dev/bus/usb:/dev/bus/usb
     ports:
       - 8000:8000/tcp
     networks:
       - proxy
-    healthcheck:
-      test: ["CMD-SHELL", "wget --no-verbose --tries=1 --spider http://127.0.0.1:8000/ || exit 1"]
-      interval: 30s
-      timeout: 10s
-      retries: 3
-      start_period: 30s
+    # No healthcheck here: the image ships its own (upstream's README disables the compose one).
     labels:
       - "traefik.enable=true"
       - "traefik.docker.network=proxy"

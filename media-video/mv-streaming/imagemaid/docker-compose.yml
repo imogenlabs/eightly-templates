@@ -21,13 +21,16 @@ services:
       - TIMEOUT=600
       - NO_VERIFY_SSL=${NO_VERIFY_SSL:-False}
       - SLEEP=60
+      # Stay up and run once a day (upstream suggests 07:00-09:00, after Plex's own scheduled tasks). The syntax is "time|frequency" (07:00|daily, 05:00|weekly(sunday)), a bare time is refused; without it the script runs once and exits.
+      - SCHEDULE=${SCHEDULE:-07:00|daily}
       - TRACE=${TRACE:-False}
       - LOG_REQUESTS=${LOG_REQUESTS:-False}
     networks:
       - proxy
     volumes:
       - ${APPFOLDER}/imagemaid/config:/config:rw
-      - ${PLEX_DATA_PATH}:/plex:rw
+      # The data folder of the Plex app installed from this store (holds Cache, Metadata, Plug-in Support).
+      - ${APPFOLDER}/plex/config/Library/Application Support/Plex Media Server:/plex:rw
     healthcheck:
       test: ["CMD-SHELL", "grep -qa '[p]ython' /proc/[0-9]*/cmdline || exit 1"]
       interval: 60s

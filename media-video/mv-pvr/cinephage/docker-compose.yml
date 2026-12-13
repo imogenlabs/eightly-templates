@@ -1,25 +1,29 @@
 version: "3"
 services:
   cinephage:
-    image: ghcr.io/moldytaint/cinephage:latest
+    image: ghcr.io/cinephage/cinephage:latest
     container_name: cinephage
     restart: unless-stopped
+    init: true
+    shm_size: 256m
     ports:
       - 3000:3000
     environment:
       - PUID=${PUID:-1000}
       - PGID=${PGID:-1000}
-      - TZ=${TZ}
+      - TZ=${TZ:-UTC}
+      - BETTER_AUTH_SECRET=${CINEPHAGE_AUTH_SECRET}
     volumes:
       - ${APPFOLDER}/cinephage:/config
+      - unionfs_data:/data
     networks:
       - proxy
     healthcheck:
-      test: ["CMD-SHELL", "wget --no-verbose --tries=1 --spider http://127.0.0.1:3000/ || exit 1"]
+      test: ["CMD-SHELL", "node -e \"fetch('http://127.0.0.1:3000/api/health').then((r)=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))\""]
       interval: 30s
       timeout: 10s
       retries: 3
-      start_period: 30s
+      start_period: 10m
     labels:
       - "traefik.enable=true"
       - "traefik.docker.network=proxy"
@@ -34,3 +38,10 @@ networks:
   proxy:
     driver: bridge
     external: true
+volumes:
+  unionfs_data:
+    driver: local
+    driver_opts:
+      type: none
+      o: bind
+      device: ${POOL_ROOT:-/mnt}/data

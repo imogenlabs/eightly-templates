@@ -5,36 +5,47 @@ services:
     container_name: rw-photonix
     image: photonixapp/photonix
     restart: unless-stopped
+    # The image runs as uid 2000, which cannot write the app folders the box creates (upstream's compose
+    # chowns them with an init container) and fails on /srv/supervisord.log as any other uid. Root can write them all.
+    user: "0:0"
+    depends_on:
+      rw-photonix-db:
+        condition: service_healthy
+      rw-photonix-redis:
+        condition: service_healthy
     environment:
-      - PGID=${PGID:-1000}
-      - PUID=${PUID:-1000}
       - TZ=${TZ:-UTC}
-      - ENV=prd
+      # ENV is left out: the box refuses a variable named ENV, and upstream's settings default it to prd
+      # Secure cookies would break sign-in on the plain http port 8888 the box opens
+      - HTTPS=false
       - DEMO=0
       - SAMPLE_DATA=0
       - ADMIN_USERNAME=admin
       # Was the literal `admin`: one credential shared by every install of
       # this template, and the first guess on any wordlist (EOS-1137).
       - ADMIN_PASSWORD=${RW_PHOTONIX_ADMIN_PASSWORD}
-      - POSTGRES_HOST=photonix_postgres11
+      - POSTGRES_HOST=rw-photonix-db
       - POSTGRES_DB=photonix
       - POSTGRES_USER=postgres
       # Was the literal `postgres`: one credential shared by every install of
       # this template, and the first guess on any wordlist (EOS-1137).
       - POSTGRES_PASSWORD=${RW_PHOTONIX_POSTGRES_PASSWORD}
       - POSTGRES_PORT=5432
-      - REDIS_HOST=photonix_redis
+      - REDIS_HOST=rw-photonix-redis
       - REDIS_PORT=6379
       - REDIS_DB=0
+      - REDIS_PASSWORD=${RW_PHOTONIX_REDIS_PASSWORD}
       - ALLOWED_HOSTS=*
       - LOG_LEVEL=INFO
       - DJANGO_LOG_LEVEL=WARNING
+      # one classifier process (README, Memory requirements): the default layout needs more than 6 GB
+      - LOW_MEMORY=1
     ports:
-      - 8080:80/tcp
+      - 8888:80/tcp
     networks:
       - proxy
     volumes:
-      - /opt/data:/data/photos:rw
+      - ${POOL_ROOT:-/mnt}/data/media/photos:/data/photos:rw
       - ${APPFOLDER}/rw-photonix/data/raw-photos-processed:/data/raw-photos-processed:rw
       - ${APPFOLDER}/rw-photonix/data/cache:/data/cache:rw
       - ${APPFOLDER}/rw-photonix/data/models:/data/models:rw
@@ -43,7 +54,7 @@ services:
       interval: 30s
       timeout: 10s
       retries: 3
-      start_period: 30s
+      start_period: 5m
     labels:
       - "traefik.enable=true"
       - "traefik.docker.network=proxy"
@@ -54,6 +65,43 @@ services:
       - "traefik.http.routers.rw-photonix-rtr.middlewares=chain-authelia@file"
       - "traefik.http.routers.rw-photonix-rtr.service=rw-photonix-svc"
       - "traefik.http.services.rw-photonix-svc.loadbalancer.server.port=80"
+  rw-photonix-db:
+    hostname: rw-photonix-db
+    container_name: rw-photonix-db
+    image: postgres:18-alpine
+    restart: unless-stopped
+    environment:
+      - POSTGRES_USER=postgres
+      - POSTGRES_PASSWORD=${RW_PHOTONIX_POSTGRES_PASSWORD}
+      - POSTGRES_DB=photonix
+    networks:
+      - proxy
+    volumes:
+      # PostgreSQL 18 keeps its data below /var/lib/postgresql, not /data
+      - ${APPFOLDER}/rw-photonix/db:/var/lib/postgresql:rw
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres -d photonix"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 30s
+  rw-photonix-redis:
+    hostname: rw-photonix-redis
+    container_name: rw-photonix-redis
+    image: redis:8-alpine
+    restart: unless-stopped
+    command: ["redis-server", "--requirepass", "${RW_PHOTONIX_REDIS_PASSWORD}"]
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/rw-photonix/redis:/data:rw
+    healthcheck:
+      test: ["CMD-SHELL", "redis-cli -a $$RW_PHOTONIX_REDIS_PASSWORD ping | grep -q PONG"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    environment:
+      - RW_PHOTONIX_REDIS_PASSWORD=${RW_PHOTONIX_REDIS_PASSWORD}
 networks:
   proxy:
     driver: bridge

@@ -13,7 +13,8 @@ services:
       - PHP_MEMORYLIMIT=256M
       - PHP_UPLOADLIMIT=128M
     ports:
-      - 8080:8080/tcp
+      # host 8080 belongs to the box; the app still listens on 8080 inside
+      - 8180:8080/tcp
     networks:
       - proxy
     volumes:

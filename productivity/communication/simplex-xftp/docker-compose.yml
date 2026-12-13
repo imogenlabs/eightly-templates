@@ -9,16 +9,20 @@ services:
       - PGID=${PGID:-1000}
       - PUID=${PUID:-1000}
       - TZ=${TZ:-UTC}
-      - ADDR=${ADDR}
+      # the domain or IP the XFTP server is reached at; the entrypoint rejects a name with no dot, so default to this app's own hostname
+      # (set SIMPLEX_XFTP_ADDR to use another address, e.g. xftp.example.org)
+      - ADDR=${SIMPLEX_XFTP_ADDR:-simplex-xftp.${DOMAIN:-localhost}}
+      # upload password: without one anyone who finds the server can fill its disk quota
+      - PASS=${SIMPLEX_XFTP_PASSWORD}
       - QUOTA=1gb
     ports:
       - 4443:443/tcp
     networks:
       - proxy
     volumes:
-      - ${APPFOLDER}/simplex/xftp/config:/etc/opt/simplex-xftp:rw,shared
-      - ${APPFOLDER}/simplex/xftp/logs:/var/opt/simplex-xftp:rw,shared
-      - ${APPFOLDER}/simplex/xftp/files:/srv/xftp:rw,shared
+      - ${APPFOLDER}/simplex/xftp/config:/etc/opt/simplex-xftp:rw
+      - ${APPFOLDER}/simplex/xftp/logs:/var/opt/simplex-xftp:rw
+      - ${APPFOLDER}/simplex/xftp/files:/srv/xftp:rw
     healthcheck:
       test: ["CMD-SHELL", "for f in /proc/net/tcp /proc/net/tcp6; do [ -r $$f ] || continue; while read -r n a b s r; do case \"$$a/$$s\" in *:01BB/0A) exit 0;; esac; done < $$f; done; exit 1 # port 443 listening"]
       interval: 30s

@@ -1,23 +1,23 @@
-version: "3"
 services:
   portchecker:
-    image: ghcr.io/dsgnr/portcheckerio-web:latest
+    hostname: portchecker
     container_name: portchecker
+    image: ghcr.io/dsgnr/portcheckerio-web:latest
     restart: unless-stopped
+    depends_on:
+      portchecker-api:
+        condition: service_healthy
     ports:
-      - 8080:80
-      - 8000:8000
-      - 1:8000
+      # 8080 belongs to the box, so the web page is published on 8285.
+      - 8285:80
     environment:
-      - PUID=${PUID:-1000}
-      - PGID=${PGID:-1000}
-      - TZ=${TZ}
-    volumes:
-      - ${APPFOLDER}/portchecker:/config
+      - TZ=${TZ:-UTC}
+      - API_URL=http://portchecker-api:8000
+      - DEFAULT_PORT=443
     networks:
       - proxy
     healthcheck:
-      test: ["CMD-SHELL", "wget --no-verbose --tries=1 --spider http://127.0.0.1:80/ || exit 1"]
+      test: ["CMD", "wget", "--spider", "-q", "http://127.0.0.1:80/"]
       interval: 30s
       timeout: 10s
       retries: 3
@@ -32,6 +32,22 @@ services:
       - "traefik.http.routers.portchecker-rtr.middlewares=chain-authelia@file"
       - "traefik.http.routers.portchecker-rtr.service=portchecker-svc"
       - "traefik.http.services.portchecker-svc.loadbalancer.server.port=80"
+  portchecker-api:
+    hostname: portchecker-api
+    container_name: portchecker-api
+    image: ghcr.io/dsgnr/portcheckerio-api:latest
+    restart: unless-stopped
+    environment:
+      - TZ=${TZ:-UTC}
+      - ALLOW_PRIVATE=false
+    networks:
+      - proxy
+    healthcheck:
+      test: ["CMD", "wget", "--spider", "-q", "http://127.0.0.1:8000/healthz"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 30s
 networks:
   proxy:
     driver: bridge

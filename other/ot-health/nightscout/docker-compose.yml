@@ -5,11 +5,22 @@ services:
     container_name: nightscout
     image: nightscout/cgm-remote-monitor:latest
     restart: unless-stopped
+    depends_on:
+      nightscout-db:
+        condition: service_healthy
     environment:
       - PGID=${PGID:-1000}
       - PUID=${PUID:-1000}
       - TZ=${TZ:-UTC}
-      - MONGO_CONNECTION=mongodb://db-user:db-password@mongodb-instance:port/db-name
+      - NODE_ENV=production
+      # Traefik terminates TLS, and Nightscout must listen on every container interface
+      - INSECURE_USE_HTTP=true
+      - NIGHTSCOUT_HOSTNAME=0.0.0.0
+      - MONGO_CONNECTION=mongodb://nightscout-db:27017/nightscout
+      # At least 12 characters; the owner signs in to Nightscout with it
+      - API_SECRET=${NIGHTSCOUT_API_SECRET}
+      - ENABLE=careportal rawbg iob
+      - AUTH_DEFAULT_ROLES=denied
     ports:
       - 1337:1337/tcp
     networks:
@@ -30,6 +41,22 @@ services:
       - "traefik.http.routers.nightscout-rtr.middlewares=chain-authelia@file"
       - "traefik.http.routers.nightscout-rtr.service=nightscout-svc"
       - "traefik.http.services.nightscout-svc.loadbalancer.server.port=1337"
+  nightscout-db:
+    hostname: nightscout-db
+    container_name: nightscout-db
+    # MongoDB 8 refuses kernels 6.19-7.0.13 (SERVER-121912); back to 8 once fixed or once boxes run kernel 7.2.15+.
+    image: mongo:7
+    restart: unless-stopped
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/nightscout/db:/data/db:rw
+    healthcheck:
+      test: ["CMD-SHELL", "mongosh --quiet --eval 'db.adminCommand(\"ping\")' || exit 1"]
+      interval: 10s
+      timeout: 10s
+      retries: 10
+      start_period: 30s
 networks:
   proxy:
     driver: bridge

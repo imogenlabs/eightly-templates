@@ -6,9 +6,11 @@ services:
     image: ghcr.io/ich777/steamcmd:creativerse
     restart: unless-stopped
     environment:
-      - PGID=${PGID:-1000}
-      - PUID=${PUID:-1000}
       - TZ=${TZ:-UTC}
+      - UID=${PUID:-1000}
+      - GID=${PGID:-1000}
+      - GAME_ID=1098260
+      - GAME_PARAMS=-worldId=unraid_world
     ports:
       - 26900:26900/udp
       - 26901:26901/udp
@@ -23,7 +25,7 @@ services:
       interval: 30s
       timeout: 10s
       retries: 3
-      start_period: 30s
+      start_period: 30m
 networks:
   proxy:
     driver: bridge

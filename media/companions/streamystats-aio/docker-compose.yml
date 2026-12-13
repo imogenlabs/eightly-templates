@@ -6,8 +6,6 @@ services:
     image: ghcr.io/fredrikburmester/streamystats-aio:latest
     restart: unless-stopped
     environment:
-      - PGID=${PGID:-1000}
-      - PUID=${PUID:-1000}
       - TZ=${TZ:-UTC}
       # Its own PostgreSQL runs inside the same container.
       - POSTGRES_USER=postgres
@@ -16,7 +14,16 @@ services:
       - POSTGRES_HOST_AUTH_METHOD=scram-sha-256
       - POSTGRES_INITDB_ARGS=--auth-host=scram-sha-256
       - SESSION_SECRET=${STREAMYSTATS_SESSION_SECRET}
+      - NEXT_SERVER_ACTIONS_ENCRYPTION_KEY=${STREAMYSTATS_ENCRYPTION_KEY}
       - NODE_ENV=production
-    network_mode: host
+    ports:
+      - 3000:3000/tcp
+    networks:
+      - proxy
+    stop_grace_period: 60s
     volumes:
       - ${APPFOLDER}/streamystats-aio/var/lib/postgresql/data:/var/lib/postgresql/data:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

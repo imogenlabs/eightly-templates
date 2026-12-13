@@ -12,7 +12,8 @@ services:
       - UMASK=022
     ports:
       - 3000:3000/tcp
-      - 3001:3001/tcp
+      # HTTPS port moved off 3001: a dozen desktop apps publish 3001 and collide on one box
+      - 13001:3001/tcp
     networks:
       - proxy
     volumes:

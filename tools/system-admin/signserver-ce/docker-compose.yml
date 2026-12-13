@@ -5,46 +5,21 @@ services:
     container_name: signserver-ce
     image: keyfactor/signserver-ce
     restart: unless-stopped
+    # The bind below is written by the image's own user (10001); an empty folder created by the box is root's, so run as root.
+    user: "0:0"
     environment:
-      - PGID=${PGID:-1000}
-      - PUID=${PUID:-1000}
       - TZ=${TZ:-UTC}
-      - JAVA_HOME=/usr/lib/jvm/java-11-slim
-      - LOG_LEVEL_APP=INFO
-      - LOG_LEVEL_SERVER=INFO
-      - LOG_LEVEL_SERVER_SUBSYSTEMS=WARN
-      - LOG_STORAGE_MAX_SIZE_MB=256
-      - LOG_AUDIT_TO_DB=1
-      - APPSERVER_DEPLOYMENT_TIMEOUT=300
-      - SMTP_DESTINATION=localhost
-      - SMTP_DESTINATION_PORT=25
-      - SMTP_TLS_ENABLED=1
-      - SMTP_SSL_ENABLED=1
-      - SMTP_USERNAME=mail-client
-      - SMTP_PASSWORD=gotmail
-      - ADMINWEB_ACCESS=1
-      - OBSERVABLE_BIND=127.0.0.1
-      - TLS_SETUP_ENABLED=1
-      - DATABASE_JDBC_URL=jdbc:h2:/opt/persistent/signserverdb
-      - DATABASE_USER=signserver
-      - DATABASE_PASSWORD=signserver
-      - APPSRV_HOME=/opt/keyfactor/appserver
+      # Upstream's mitigation for Java4Shell (CVE-2026-114938), from the image's Docker Hub page.
+      - JAVA_OPTS_CUSTOM=-XX:-UseBASE64Intrinsics
     ports:
-      - 8009:8009/tcp
-      - 8080:8080/tcp
-      - 8081:8081/tcp
-      - 8082:8082/tcp
-      - 8443:8443/tcp
+      # Host 8080 belongs to the box: SignServer's HTTP (8080) and HTTPS (8443) are published on 8096 and 8449.
+      - 8096:8080/tcp
+      - 8449:8443/tcp
     networks:
       - proxy
     volumes:
-      - ${APPFOLDER}/signserver-ce/opt/persistent:/opt/persistent:rw
-    healthcheck:
-      test: ["CMD-SHELL", "curl -fsS -o /dev/null 'http://127.0.0.1:8009/' || exit 1"]
-      interval: 30s
-      timeout: 10s
-      retries: 3
-      start_period: 30s
+      - ${APPFOLDER}/signserver-ce/opt/persistent:/mnt/persistent:rw
+    # No healthcheck: the image ships none and its tools are not documented; WildFly takes minutes to deploy.
     labels:
       - "traefik.enable=true"
       - "traefik.docker.network=proxy"
@@ -54,7 +29,7 @@ services:
       - "traefik.http.routers.signserver-ce-rtr.tls.certresolver=cloudflare"
       - "traefik.http.routers.signserver-ce-rtr.middlewares=chain-authelia@file"
       - "traefik.http.routers.signserver-ce-rtr.service=signserver-ce-svc"
-      - "traefik.http.services.signserver-ce-svc.loadbalancer.server.port=8009"
+      - "traefik.http.services.signserver-ce-svc.loadbalancer.server.port=8080"
 networks:
   proxy:
     driver: bridge

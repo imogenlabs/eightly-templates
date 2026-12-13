@@ -1,12 +1,137 @@
-version: "3"
+---
+# The image is simplelogin/app-ci: Docker Hub's simplelogin/app has not been rebuilt since 2020 and cannot run the
+# current migrations, while app-ci is what upstream's release workflow publishes (latest = newest release).
+# Built from upstream's README ("Run SimpleLogin Docker containers"): the web app, the email handler and the
+# job runner share one image and one setting block. Mail in and out goes through a Postfix the owner runs on their
+# own domain (see https://github.com/simple-login/app#postfix); until one points at port 20381 the web app works
+# but no mail flows.
+x-simplelogin-env: &simplelogin-env
+  - TZ=${TZ:-UTC}
+  - URL=https://simplelogin.${DOMAIN:-localhost}
+  - EMAIL_DOMAIN=${DOMAIN:-localhost}
+  - SUPPORT_EMAIL=support@${DOMAIN:-localhost}
+  - 'EMAIL_SERVERS_WITH_PRIORITY=[(10, "simplelogin.${DOMAIN:-localhost}.")]'
+  - DISABLE_ALIAS_SUFFIX=1
+  - DB_URI=postgresql://simplelogin:${SIMPLELOGIN_DB_PASSWORD}@simplelogin-db:5432/simplelogin
+  - FLASK_SECRET=${SIMPLELOGIN_SECRET_KEY}
+  - GNUPGHOME=/sl/pgp
+  - LOCAL_FILE_UPLOAD=1
+  - DKIM_PRIVATE_KEY_PATH=/sl/dkim.key
+x-simplelogin-volumes: &simplelogin-volumes
+  - ${APPFOLDER}/simplelogin/sl:/sl
+  - ${APPFOLDER}/simplelogin/upload:/code/static/upload
 services:
+  # one-shot: prepares the database and makes the signing key for outgoing mail on first start, so the web
+  # app below comes up in seconds instead of after the migrations
+  simplelogin-init:
+    hostname: simplelogin-init
+    container_name: simplelogin-init
+    image: simplelogin/app-ci:latest
+    restart: "no"
+    depends_on:
+      simplelogin-db:
+        condition: service_healthy
+    command:
+      - sh
+      - -c
+      - |
+        mkdir -p /sl/pgp && chmod 700 /sl/pgp
+        [ -s /sl/dkim.key ] || python -c "from cryptography.hazmat.primitives.asymmetric import rsa; from cryptography.hazmat.primitives import serialization as s; k = rsa.generate_private_key(65537, 2048); open('/sl/dkim.key', 'wb').write(k.private_bytes(s.Encoding.PEM, s.PrivateFormat.TraditionalOpenSSL, s.NoEncryption()))"
+        # the image no longer registers flask-migrate (KeyError: 'migrate'); SimpleLogin's self-hosting guide runs alembic
+        alembic upgrade head && python init_app.py
+    environment: *simplelogin-env
+    volumes: *simplelogin-volumes
+    networks:
+      - proxy
   simplelogin:
-    image: simplelogin/app:latest
+    hostname: simplelogin
     container_name: simplelogin
+    image: simplelogin/app-ci:latest
+    restart: unless-stopped
+    depends_on:
+      simplelogin-init:
+        condition: service_completed_successfully
+    command: ["gunicorn", "wsgi:app", "-b", "0.0.0.0:7777", "-w", "2", "--timeout", "30"]
+    environment: *simplelogin-env
+    ports:
+      - "7777:7777"
+    volumes: *simplelogin-volumes
+    networks:
+      - proxy
+    healthcheck:
+      test: ["CMD", "python", "-c", "import socket; socket.create_connection(('127.0.0.1', 7777), 3).close()"]
+      interval: 30s
+      timeout: 10s
+      retries: 5
+      start_period: 60s
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.simplelogin-rtr.entrypoints=https"
+      - "traefik.http.routers.simplelogin-rtr.rule=Host(`simplelogin.${DOMAIN}`)"
+      - "traefik.http.routers.simplelogin-rtr.tls=true"
+      - "traefik.http.routers.simplelogin-rtr.tls.certresolver=cloudflare"
+      - "traefik.http.routers.simplelogin-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.simplelogin-rtr.service=simplelogin-svc"
+      - "traefik.http.services.simplelogin-svc.loadbalancer.server.port=7777"
+  simplelogin-email:
+    hostname: simplelogin-email
+    container_name: simplelogin-email
+    image: simplelogin/app-ci:latest
+    restart: unless-stopped
+    depends_on:
+      simplelogin:
+        condition: service_healthy
+    command:
+      - sh
+      - -c
+      - |
+        exec python email_handler.py
+    environment: *simplelogin-env
+    # Postfix hands incoming mail to the email handler on this port
+    ports:
+      - "20381:20381"
+    volumes: *simplelogin-volumes
+    networks:
+      - proxy
+  simplelogin-job-runner:
+    hostname: simplelogin-job-runner
+    container_name: simplelogin-job-runner
+    image: simplelogin/app-ci:latest
+    restart: unless-stopped
+    depends_on:
+      simplelogin:
+        condition: service_healthy
+    command:
+      - sh
+      - -c
+      - |
+        exec python job_runner.py
+    environment: *simplelogin-env
+    volumes: *simplelogin-volumes
+    networks:
+      - proxy
+  simplelogin-db:
+    hostname: simplelogin-db
+    container_name: simplelogin-db
+    image: postgres:17-alpine
     restart: unless-stopped
     environment:
-      - PUID=${PUID:-1000}
-      - PGID=${PGID:-1000}
-      - TZ=${TZ}
+      - TZ=${TZ:-UTC}
+      - POSTGRES_USER=simplelogin
+      - POSTGRES_PASSWORD=${SIMPLELOGIN_DB_PASSWORD}
+      - POSTGRES_DB=simplelogin
     volumes:
-      - ${APPFOLDER}/simplelogin:/config
+      - ${APPFOLDER}/simplelogin/db:/var/lib/postgresql/data
+    networks:
+      - proxy
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U simplelogin -d simplelogin"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+      start_period: 20s
+networks:
+  proxy:
+    driver: bridge
+    external: true

@@ -9,6 +9,10 @@ services:
       - PGID=${PGID:-1000}
       - PUID=${PUID:-1000}
       - TZ=${TZ:-UTC}
+      # Phoenix needs two signing secrets (the image refuses to boot without them); the session key is two
+      # generated halves so it is at least the 64 bytes Phoenix wants.
+      - SECRET_KEY_BASE=${MYDIA_SECRET_KEY}${MYDIA_SESSION_SECRET}
+      - GUARDIAN_SECRET_KEY=${MYDIA_GUARDIAN_SECRET_KEY}
       - PHX_HOST=localhost
       - PORT=4000
       - MOVIES_PATH=/media/movies

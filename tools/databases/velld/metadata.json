@@ -1,9 +1,20 @@
 {
   "name": "velld",
   "displayName": "Velld",
-  "image": "ghcr.io/dendianugerah/velld/api:latest",
+  "description": "Velld backs up and restores your databases (PostgreSQL, MySQL, MariaDB, MongoDB, Redis) on a schedule, from one web page. The web page is on port 3318; the API behind it is on port 8318.",
+  "projectUrl": "https://github.com/dendianugerah/velld",
+  "supportUrl": "https://github.com/dendianugerah/velld/issues",
+  "image": "ghcr.io/dendianugerah/velld/web:latest",
   "publisher": "dendianugerah",
   "iconSource": "https://cdn.jsdelivr.net/gh/selfhst/icons@main/webp/velld.webp",
   "iconSha256": "03ba4d5b29c202304304a7e32a51ad78d604acd316c4b914eaeb6164d56dad6d",
-  "iconSourceKind": "selfh.st"
+  "iconSourceKind": "selfh.st",
+  "requiredEnv": [
+    "VELLD_JWT_SECRET",
+    "VELLD_ENCRYPTION_KEY",
+    "VELLD_ADMIN_PASSWORD"
+  ],
+  "secretFormats": {
+    "VELLD_ENCRYPTION_KEY": "hex-32"
+  }
 }

@@ -1,9 +1,17 @@
 {
   "name": "graylog",
   "displayName": "Graylog",
-  "description": "Free and open log management",
+  "description": "Free and open log management. Set the admin password hash (the SHA-256 of the password you choose) when installing; the first start opens a short setup page that connects the data node.",
   "publisher": "graylog",
   "iconSource": "https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons@main/webp/graylog.webp",
   "iconSha256": "5b33a5daaed30b9efcc914fa0b5dcf524d0e808fe34325f467cc044533fff7a4",
-  "iconSourceKind": "dashboard-icons"
+  "iconSourceKind": "dashboard-icons",
+  "projectUrl": "https://graylog.org/",
+  "requiredEnv": [
+    "GRAYLOG_PASSWORD_SECRET",
+    "GRAYLOG_ROOT_PASSWORD_SHA2"
+  ],
+  "secretFormats": {
+    "GRAYLOG_PASSWORD_SECRET": "base64-32"
+  }
 }

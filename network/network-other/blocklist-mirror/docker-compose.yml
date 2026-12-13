@@ -9,12 +9,18 @@ services:
       - PGID=${PGID:-1000}
       - PUID=${PUID:-1000}
       - TZ=${TZ:-UTC}
-      - CROWDSEC_LAPI_URL=${CROWDSEC_LAPI_URL}
-      - CROWDSEC_LAPI_KEY=${CROWDSEC_LAPI_KEY}
+      # Read by the seeded config. The key is shared with the CrowdSec companion below, which registers it as a bouncer.
+      - BLOCKLIST_MIRROR_LAPI_KEY=${BLOCKLIST_MIRROR_LAPI_KEY}
+    depends_on:
+      blocklist-mirror-crowdsec:
+        condition: service_healthy
     ports:
       - 41412:41412/tcp
     networks:
       - proxy
+    volumes:
+      # the image's own config listens on 127.0.0.1 only, so the published port never answers; this one listens on all addresses and reads the LAPI address and key from the settings above
+      - ${APPFOLDER}/blocklist-mirror/crowdsec-blocklist-mirror.yaml:/etc/crowdsec/bouncers/crowdsec-blocklist-mirror.yaml:rw
     healthcheck:
       test: ["CMD-SHELL", "for f in /proc/net/tcp /proc/net/tcp6; do [ -r $$f ] || continue; while read -r n a b s r; do case \"$$a/$$s\" in *:A1C4/0A) exit 0;; esac; done < $$f; done; exit 1 # port 41412 listening"]
       interval: 30s
@@ -31,6 +37,28 @@ services:
       - "traefik.http.routers.blocklist-mirror-rtr.middlewares=chain-authelia@file"
       - "traefik.http.routers.blocklist-mirror-rtr.service=blocklist-mirror-svc"
       - "traefik.http.services.blocklist-mirror-svc.loadbalancer.server.port=41412"
+  blocklist-mirror-crowdsec:
+    hostname: blocklist-mirror-crowdsec
+    container_name: blocklist-mirror-crowdsec
+    image: crowdsecurity/crowdsec:latest
+    restart: unless-stopped
+    environment:
+      - TZ=${TZ:-UTC}
+      # LAPI only: the mirror reads decisions from it; no log acquisition is configured here.
+      - DISABLE_AGENT=true
+      # Registers the mirror as a bouncer with this key (CrowdSec docker README, "BOUNCER_KEY_<name>").
+      - BOUNCER_KEY_blocklist_mirror=${BLOCKLIST_MIRROR_LAPI_KEY}
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/blocklist-mirror/crowdsec/config:/etc/crowdsec:rw
+      - ${APPFOLDER}/blocklist-mirror/crowdsec/data:/var/lib/crowdsec/data:rw
+    healthcheck:
+      test: ["CMD-SHELL", "wget -q -O /dev/null http://127.0.0.1:8080/health || exit 1"]
+      interval: 15s
+      timeout: 5s
+      retries: 10
+      start_period: 60s
 networks:
   proxy:
     driver: bridge

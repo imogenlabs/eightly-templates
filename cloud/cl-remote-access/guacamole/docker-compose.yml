@@ -6,8 +6,8 @@ services:
     environment:
       - "PGID=${PGID:-1000}"
       - "PUID=${PUID:-1000}"
-      - "TZ=${TZ}"
-      - "UMASK=${UMASK}"
+      - "TZ=${TZ:-UTC}"
+      - "UMASK=022"
       - "OPT_CAS=N"
       - "OPT_DUO=N"
       - "OPT_LDAP=N"
@@ -16,18 +16,18 @@ services:
       - "OPT_QUICKCONNECT=N"
       - "OPT_SQLSERVER=N"
       - "OPT_TOTP=N"
-    image: "jasonbean/guacamole:1.5.4"
-    restart: "${RESTARTAPP}"
+    image: "jasonbean/guacamole:latest"
+    restart: unless-stopped
+    ports:
+      # 8080 belongs to the box, so publish on 8486; the container still listens on 8080
+      - 8486:8080/tcp
     networks:
-      - ${DOCKERNETWORK}
-    security_opt:
-      - "${SECURITYOPS}:${SECURITYOPSSET}"
+      - proxy
     volumes:
       - "${APPFOLDER}/guacamole:/config:rw"
     labels:
       - "traefik.enable=true"
       - "traefik.docker.network=proxy"
-      - "dockupdater.enable=true"
       - "traefik.http.routers.guacamole-rtr.entrypoints=https"
       - "traefik.http.routers.guacamole-rtr.rule=Host(`guacamole.${DOMAIN}`)"
       - "traefik.http.routers.guacamole-rtr.tls=true"
@@ -40,4 +40,3 @@ networks:
   proxy:
     driver: bridge
     external: true
-#"

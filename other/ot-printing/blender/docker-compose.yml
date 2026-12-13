@@ -10,9 +10,12 @@ services:
       - PUID=${PUID:-1000}
       - TZ=${TZ:-UTC}
       - UMASK=022
+    # upstream's compose sets a 1 GB shared memory (the desktop streams from it)
+    shm_size: "1gb"
     ports:
-      - 3000:3000/tcp
-      - 3001:3001/tcp
+      # host ports 3000/3001 are the most contended on the box; the app still listens on 3000/3001 inside
+      - 3400:3000/tcp
+      - 3401:3001/tcp
     networks:
       - proxy
     volumes:

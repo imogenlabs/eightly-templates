@@ -5,6 +5,20 @@ services:
     container_name: h265ize
     image: ghcr.io/siwatinc/h265ize
     restart: unless-stopped
+    # The image's own start script runs `h265ize --watch -v ... <input>`: `--watch` takes a folder, so it swallowed `-v`,
+    # fell back to one-shot mode on the (empty) input folder, found no videos and exited. Start it in watch mode properly.
+    command:
+      - sh
+      - -c
+      - |
+        # h265ize 0.5 watches with chokidar 1; where that watcher cannot hold the process open (no log, clean exit) the container
+        # used to die. When the watch ends, encode what is in the input folder once, wait, and start watching again, so the
+        # container stays up and new videos are still picked up.
+        while true; do
+          h265ize --watch "$$input" -v -m "$$preset" -d "$$output" -q "$$qp" -f "$$format"
+          h265ize -v -m "$$preset" -d "$$output" -q "$$qp" -f "$$format" "$$input"
+          sleep 60
+        done
     environment:
       - PGID=${PGID:-1000}
       - PUID=${PUID:-1000}
@@ -17,7 +31,8 @@ services:
     networks:
       - proxy
     volumes:
-      - ${POOL_ROOT:-/mnt}/data/h265ize:/mnt:rw
+      - ${POOL_ROOT:-/mnt}/data/h265ize/input:/opt/h265ize/input:rw
+      - ${POOL_ROOT:-/mnt}/data/h265ize/output:/opt/h265ize/output:rw
       - ${APPFOLDER}/h265ize/temp:/tmp:rw
 networks:
   proxy:

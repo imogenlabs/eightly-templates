@@ -7,6 +7,20 @@
   "iconSha256": "82f07443e18749aae1cfc3e941d543f79f41dd972ac68ecd80c0cc4924536d5b",
   "iconSourceKind": "dashboard-icons",
   "requiredEnv": [
-    "INVENTREE_SITE_URL"
-  ]
+    "INVENTREE_SITE_URL",
+    "INVENTREE_DB_PASSWORD",
+    "INVENTREE_REDIS_PASSWORD",
+    "INVENTREE_ADMIN_PASSWORD",
+    "INVENTREE_ADMIN_EMAIL"
+  ],
+  "configFiles": [
+    {
+      "path": "/etc/caddy/Caddyfile",
+      "seed": "seed/Caddyfile",
+      "reason": "the Caddy proxy serves InvenTree's static and media files and passes the rest to the server; without a Caddyfile it serves nothing",
+      "docs": "https://docs.inventree.org/en/stable/start/docker/"
+    }
+  ],
+  "description": "InvenTree is an open-source inventory management system with parts tracking, stock control, purchasing and a plugin system. Sign in as admin with the admin password from the install form.",
+  "projectUrl": "https://inventree.org/"
 }

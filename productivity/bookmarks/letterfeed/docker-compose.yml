@@ -1,21 +1,37 @@
-version: "3"
+---
 services:
   letterfeed:
-    image: ghcr.io/leonmuscoden/letterfeed-backend:latest
+    hostname: letterfeed
     container_name: letterfeed
+    image: ghcr.io/leonmuscoden/letterfeed-backend:latest
     restart: unless-stopped
-    ports:
-      - 3000:3000
     environment:
-      - PUID=${PUID:-1000}
-      - PGID=${PGID:-1000}
-      - TZ=${TZ}
+      - TZ=${TZ:-UTC}
+      - LETTERFEED_DATABASE_URL=sqlite:////data/letterfeed.db
+      - LETTERFEED_APP_BASE_URL=http://${DOMAIN:-localhost}:3000
+      - LETTERFEED_SECRET_KEY=${LETTERFEED_SECRET_KEY}
+      - LETTERFEED_AUTH_USERNAME=admin
+      - LETTERFEED_AUTH_PASSWORD=${LETTERFEED_AUTH_PASSWORD}
+    networks:
+      - proxy
     volumes:
-      - ${APPFOLDER}/letterfeed:/config
+      - ${APPFOLDER}/letterfeed/data:/data:rw
+  letterfeed-frontend:
+    hostname: letterfeed-frontend
+    container_name: letterfeed-frontend
+    image: ghcr.io/leonmuscoden/letterfeed-frontend:latest
+    restart: unless-stopped
+    depends_on:
+      - letterfeed
+    environment:
+      - TZ=${TZ:-UTC}
+      - LETTERFEED_BACKEND_URL=http://letterfeed:8000
+    ports:
+      - 3000:3000/tcp
     networks:
       - proxy
     healthcheck:
-      test: ["CMD-SHELL", "wget --no-verbose --tries=1 --spider http://127.0.0.1:3000/ || exit 1"]
+      test: ["CMD-SHELL", "wget -q -O /dev/null http://127.0.0.1:3000/ || exit 1"]
       interval: 30s
       timeout: 10s
       retries: 3

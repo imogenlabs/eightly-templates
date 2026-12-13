@@ -5,17 +5,58 @@ services:
     container_name: terrateam
     image: ghcr.io/terrateamio/terrat-oss:latest
     restart: unless-stopped
+    stop_grace_period: 60s
+    depends_on:
+      terrateam-db:
+        condition: service_healthy
     environment:
-      - PGID=${PGID:-1000}
-      - PUID=${PUID:-1000}
       - TZ=${TZ:-UTC}
-      - NGROK_ENDPOINT=http://IP_ADDRESS:4040
-      - DB_HOST=IP_ADDRESS
+      - DB_HOST=terrateam-db
       - DB_PORT=5432
-      - DB_NAME=terrateam
       - DB_USER=terrateam
+      - DB_PASS=${TERRATEAM_DB_PASSWORD}
+      - DB_NAME=terrateam
+      # The owner's own GitHub App, made with the Terrateam Setup app; the form asks for its values.
+      - GITHUB_APP_ID=${GITHUB_APP_ID}
+      - GITHUB_APP_PEM=${GITHUB_APP_PEM}
+      - GITHUB_APP_URL=${GITHUB_APP_URL}
+      - GITHUB_APP_CLIENT_ID=${GITHUB_APP_CLIENT_ID}
+      - GITHUB_APP_CLIENT_SECRET=${GITHUB_APP_CLIENT_SECRET_VALUE}
+      - GITHUB_WEBHOOK_SECRET=${GITHUB_WEBHOOK_SIGNING_VALUE}
+      # The public address GitHub reaches this server on (the owner's own domain or tunnel).
+      - TERRAT_UI_BASE=${TERRAT_PUBLIC_URL}
+      - TERRAT_WEB_BASE_URL=${TERRAT_PUBLIC_URL}
+      - TERRAT_API_BASE=${TERRAT_PUBLIC_URL}
+    # Upstream publishes 8080, which belongs to the box, so it is published on 8083; the container side is unchanged.
+    ports:
+      - 8083:8080/tcp
     networks:
       - proxy
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://127.0.0.1:8080/health"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+      start_period: 1m
+
+  terrateam-db:
+    hostname: terrateam-db
+    container_name: terrateam-db
+    image: postgres:14-alpine
+    restart: unless-stopped
+    environment:
+      - POSTGRES_USER=terrateam
+      - POSTGRES_PASSWORD=${TERRATEAM_DB_PASSWORD}
+      - POSTGRES_DB=terrateam
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/terrateam/db:/var/lib/postgresql/data:rw
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U terrateam -d terrateam"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
 networks:
   proxy:
     driver: bridge

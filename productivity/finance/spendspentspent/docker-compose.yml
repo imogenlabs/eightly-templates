@@ -1,12 +1,59 @@
-version: "3"
 services:
   spendspentspent:
     image: gonzague/spendspentspent:latest
     container_name: spendspentspent
+    hostname: spendspentspent
     restart: unless-stopped
+    depends_on:
+      spendspentspent-db:
+        condition: service_healthy
     environment:
-      - PUID=${PUID:-1000}
-      - PGID=${PGID:-1000}
-      - TZ=${TZ}
+      - TZ=${TZ:-UTC}
+      - TIMEZONE=${TZ:-UTC}
+      # Set once and never change it (upstream docs): it salts stored data.
+      - SALT=${SPENDSPENTSPENT_SECRET_KEY}
+      - DB_PATH=jdbc:postgresql://spendspentspent-db:5432/sss
+      - DB_USER=postgres
+      - DB_PASSWORD=${SPENDSPENTSPENT_DB_PASSWORD}
+      - ALLOW_SIGNUP=1
+      - FILES_PATH=/app-files
+    ports:
+      # Host port 9021: etherpad also publishes 9001 by default.
+      - 9021:9001/tcp
+    networks:
+      - proxy
     volumes:
       - ${APPFOLDER}/spendspentspent:/config
+      - ${APPFOLDER}/spendspentspent/files:/app-files
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.spendspentspent-rtr.entrypoints=https"
+      - "traefik.http.routers.spendspentspent-rtr.rule=Host(`spendspentspent.${DOMAIN}`)"
+      - "traefik.http.routers.spendspentspent-rtr.tls=true"
+      - "traefik.http.routers.spendspentspent-rtr.tls.certresolver=cloudflare"
+      - "traefik.http.routers.spendspentspent-rtr.service=spendspentspent-svc"
+      - "traefik.http.services.spendspentspent-svc.loadbalancer.server.port=9001"
+  spendspentspent-db:
+    image: postgres:17-alpine
+    container_name: spendspentspent-db
+    hostname: spendspentspent-db
+    restart: unless-stopped
+    environment:
+      - POSTGRES_USER=postgres
+      - POSTGRES_PASSWORD=${SPENDSPENTSPENT_DB_PASSWORD}
+      - POSTGRES_DB=sss
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/spendspentspent/db:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres -d sss"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 20s
+networks:
+  proxy:
+    driver: bridge
+    external: true

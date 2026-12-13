@@ -3,12 +3,16 @@ services:
   mp4forge:
     hostname: mp4forge
     container_name: mp4forge
-    image: ghcr.io/jessielw/mp4forge
+    image: ghcr.io/jessielw/mp4forge:latest
     restart: unless-stopped
     environment:
       - PGID=${PGID:-1000}
       - PUID=${PUID:-1000}
       - TZ=${TZ:-UTC}
+      - PYTHONUNBUFFERED=1
+    # MP4Forge's working_dir.py reads sys._MEIPASS, which only a PyInstaller build has, so the web image
+    # stops at start with AttributeError. Setting it empty before uvicorn loads the app takes the plain-Python path.
+    command: ["python", "-c", "import sys; sys._MEIPASS = ''; import uvicorn; uvicorn.run('backend.main:app', host='0.0.0.0', port=8000)"]
     ports:
       - 8000:8000/tcp
     networks:
@@ -16,7 +20,7 @@ services:
     volumes:
       - ${APPFOLDER}/mp4forge/runtime:/app/runtime:rw
     healthcheck:
-      test: ["CMD-SHELL", "curl -fsS -o /dev/null 'http://127.0.0.1:8000/' || exit 1"]
+      test: ["CMD-SHELL", "curl -fsS -o /dev/null 'http://127.0.0.1:8000/api/health' || exit 1"]
       interval: 30s
       timeout: 10s
       retries: 3

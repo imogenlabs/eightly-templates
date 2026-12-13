@@ -1,9 +1,24 @@
 {
   "name": "garage",
   "displayName": "Garage",
-  "image": "dxflrs/garage:v2.3.0",
+  "image": "dxflrs/garage:v2.6.0",
   "publisher": "dxflrs",
   "iconSource": "https://raw.githubusercontent.com/junkerderprovinz/unraid-apps/main/garage/icon.png?v=3",
   "iconSha256": "a568d4b6dba9e1ea200b5231d0ff94af4628f6d898cabf13b52b3fae0160864e",
-  "iconSourceKind": "unraid-feed"
+  "iconSourceKind": "unraid-feed",
+  "requiredEnv": [
+    "GARAGE_RPC_SECRET",
+    "GARAGE_ADMIN_TOKEN"
+  ],
+  "secretFormats": {
+    "GARAGE_RPC_SECRET": "hex-32"
+  },
+  "configFiles": [
+    {
+      "path": "/etc/garage.toml",
+      "seed": "seed/garage.toml",
+      "reason": "Garage refuses to start without a configuration file that names its data folders and the S3, web and admin addresses.",
+      "docs": "https://garagehq.deuxfleurs.fr/documentation/reference-manual/configuration/"
+    }
+  ]
 }

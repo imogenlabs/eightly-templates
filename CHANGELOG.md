@@ -6,6 +6,51 @@ published, and its GitHub release lists every app folder added, changed, hidden 
 
 A pull request that changes an app folder adds its entry here, under the next release's name.
 
+## catalog-2026.12.12
+
+188 apps that failed on Eight.ly v3.0.1, or had not been tested on their current template, now install and work.
+Each template was rewritten from its upstream project's own instructions and then installed through the App Store
+screens on a test box running Eight.ly v3.0.1, where it answered on its page or port (or, for an app with nothing
+to open, stayed up with its port checked). What ships here is exactly the template that was tested.
+
+- **Apps that need extra access**, as their upstream projects ask and as on Unraid: Zerobyte, SFTP with Fail2ban
+  and
+  Gerbil need network or system capabilities; Runtipi, Docking Station, Nixopus and HomelabARR's backend use Docker;
+  ImageMaid cleans Plex's own data folder.
+
+- **AI (1):** Docling Serve.
+- **Backup (4):** Bitwarden Export, Borgserver, Garage S3 Simple, Zerobyte.
+- **Cloud and files (6):** Ente Photos, Filesync, Garage, Guacamole, Owncloud Client, Spliit.
+- **Crypto (1):** Prysm Beacon Ethereum.
+- **Downloaders (5):** Cross Seed Cleanup, Flexget, Qbittorrent Auto Port Forward, Yt Dlp Web Player, Ytptube.
+- **Game servers (34):** Americantrucksimulator, Americasarmy Pg, Aqtion Server Deathmatch, Aqtion Server Team
+  Deathmatch, Aqtion Server Teamplay, Archipelago Server, Barotrauma, Chivalry Medievalwarfare, Citadel
+  Forgedwithfire, Create_Above_Beyond, Creativerse, Dogwalk, Dontstarvetogether, Dosbox Staging,
+  Eurotrucksimulator2, Flycast, Ftbdirewolf20_118, Gameyfin, Garrysmod, Hurtworld, Infinityevolved1 7, Insurgency,
+  Insurgencysandstorm, Legend Of The Eyes, Modrinth, Phvalheim Server, Postscriptum, Ppsspp, Sevtechages,
+  Skyfactory25, Theforest, Tmodloader, V Rising, Xlink Kai Evolution.
+- **Home automation (4):** Homey, Potatomesh Ingestor Amd64, Ps5 Mqtt, Ring Mqtt.
+- **Media (13):** Airbridge, Azurarelay, Bonob, Calibre, Finscope, Immich Upload Optimizer, Rtlsdr Airband, Rw
+  Photonix, Sagetvopen Sagetv Server Java8, Sagetvopen Sagetv Server Opendct Java16, Spotube, Streamystats Aio,
+  Testerfy.
+- **Network (26):** Adguardhome Sync, Binhex Official Gluetun, Blocklist Mirror, Breitbandmessung De, Crushftp10,
+  Domain Locker, Gerbil, Mitmproxy, Munin Server, Oauth2 Proxy, Omada Controller, Pidgin, Pihole Dot Doh, Pihole V6
+  Unbound, Pocket Id, Pomerium, Postgres10, Postgres11, Postgresql13, Postgresql14, Sftp Fail2Ban, Sftpgo,
+  Speedflux, Spoofdpi, Timescaledb, Xpipe Webtop.
+- **Other (20):** Adsb Flightaware, Blender, Countly, Freecad, Fritzbox Exporter, Geoposler, Graylog, Inventree,
+  Kdenlive, Logchef, Manyfold, Nightscout, Paradedb, Portchecker, Prometheus, Runtipi, Self Hosted Metrics, Vanilla
+  Cookbook, Weblate, Wetty.
+- **Productivity (23):** Docuwiki, Invio, Leafwiki, Letterfeed, Mkfd, Notemark, Omnitools, Outline, Radicale
+  Unofficial, Scrutiny Web, Shared Moments, Simplelogin, Simplex Chat, Simplex Smp, Simplex Xftp, Siyuan, Spacebar,
+  Spendspentspent, Sure Worker, Terrateam, Typo3, Uvdesk, Zulip.
+- **Security (8):** Binhex Official Pihole, Hemmelig, Pihole, Secrover, Step Ca, Vaultls, Wger, Zitadel.
+- **Tools (36):** Adsb Radarbox, Araa, Atlas Cmms, Docking Station, Doublecommander, Ergonode, Ferdium, Fileflows
+  Node, Github Release Monitor, Gitsave, Growchief, H265Ize, Hawser, Homarr, Homelabarr Backend, Jetlog, Lab Dash,
+  Lowcoder, Mongodb, Morphos, Mp4Forge, Nixopus, Nocobase, Postgres Backup Local, Postgres12 5, Scrutiny Collector
+  Zfs, Servicecontrol Audit, Signserver Ce, Telegraf, Tooljet, Uptime Kuma Api, Velld, Vscode, Webhook,
+  Xteve_G2G_Owi, Yaak.
+- **Video (7):** Aiostreams, Cinephage, Go Vod, Imagemaid, Jellyswarrm, Mydia, Subatic.
+
 ## catalog-2026.11.30.2
 
 - **Hidden from the store until fixed:** 16 apps added earlier today. They install and answer, but a search of

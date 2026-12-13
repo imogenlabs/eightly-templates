@@ -11,8 +11,11 @@ services:
       - TZ=${TZ:-UTC}
       - UMASK=022
     ports:
-      - 3000:3000/tcp
-      - 3001:3001/tcp
+      # Host 3000 and 3001 are published by many other apps, so this one uses its own host ports.
+      - 3013:3000/tcp
+      - 3014:3001/tcp
+    # Upstream recommends 1 GB of shared memory for the desktop session's browser engine.
+    shm_size: 1gb
     networks:
       - proxy
     volumes:

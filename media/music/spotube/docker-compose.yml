@@ -5,14 +5,17 @@ services:
     container_name: spotube
     image: lscr.io/linuxserver/spotube
     restart: unless-stopped
+    # Electron needs a larger shared memory area (upstream: shm_size 1gb)
+    shm_size: "1gb"
     environment:
       - PGID=${PGID:-1000}
       - PUID=${PUID:-1000}
       - TZ=${TZ:-UTC}
       - UMASK=022
     ports:
-      - 3000:3000/tcp
-      - 3001:3001/tcp
+      # host ports 3000 and 3001 are taken by other apps and the box; the app still listens on 3000 (HTTP) and 3001 (HTTPS) inside
+      - 13010:3000/tcp
+      - 13011:3001/tcp
     networks:
       - proxy
     volumes:

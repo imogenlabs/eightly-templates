@@ -11,7 +11,8 @@ services:
       - PUID=${PUID:-1000}
       - TZ=${TZ:-UTC}
     ports:
-      - 8080:8080/tcp
+      # 8080 on the host belongs to the box, so Gameyfin's web UI is published on 8185
+      - 8185:8080/tcp
       - 6969:6969/tcp
       - 6881:6881/tcp
     networks:

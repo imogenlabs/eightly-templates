@@ -1,12 +1,82 @@
-version: "3"
+---
 services:
   wger:
-    image: wger/server:latest
+    hostname: wger
     container_name: wger
+    image: wger/server:latest
     restart: unless-stopped
+    # the app folders are created root-owned, so this runs as root; the image installs its Python packages in
+    # the wger user's home (pip --user), so HOME must point there or "import celery" fails
+    user: "0:0"
+    depends_on:
+      wger-db:
+        condition: service_healthy
     environment:
-      - PUID=${PUID:-1000}
-      - PGID=${PGID:-1000}
-      - TZ=${TZ}
+      - TZ=${TZ:-UTC}
+      - HOME=/home/wger
+      - SECRET_KEY=${WGER_SECRET_KEY}
+      - SITE_URL=http://localhost:8387
+      - TIME_ZONE=UTC
+      - DJANGO_DEBUG=False
+      - DJANGO_PERFORM_MIGRATIONS=True
+      - DJANGO_DB_ENGINE=django.db.backends.postgresql
+      - DJANGO_DB_HOST=wger-db
+      - DJANGO_DB_PORT=5432
+      - DJANGO_DB_DATABASE=wger
+      - DJANGO_DB_USER=wger
+      - DJANGO_DB_PASSWORD=${WGER_DB_PASSWORD}
+      - WGER_USE_GUNICORN=True
+      - ALLOW_REGISTRATION=True
+      - ALLOW_GUEST_USERS=False
+      - USE_CELERY=False
+    networks:
+      - proxy
     volumes:
-      - ${APPFOLDER}/wger:/config
+      - ${APPFOLDER}/wger/static:/home/wger/static:rw
+      - ${APPFOLDER}/wger/media:/home/wger/media:rw
+    healthcheck:
+      test: ["CMD", "wget", "--no-verbose", "--tries=1", "-O", "/dev/null", "http://127.0.0.1:8000/api/v2/version/"]
+      interval: 15s
+      timeout: 5s
+      retries: 5
+      start_period: 300s
+  wger-nginx:
+    hostname: wger-nginx
+    container_name: wger-nginx
+    image: nginx:stable
+    restart: unless-stopped
+    depends_on:
+      - wger
+    ports:
+      # host port 8000 is taken on the box ("port is already allocated"); the site is served on 8387
+      - 8387:80/tcp
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/wger/nginx/nginx.conf:/etc/nginx/conf.d/default.conf:ro
+      - ${APPFOLDER}/wger/static:/wger/static:ro
+      - ${APPFOLDER}/wger/media:/wger/media:ro
+  wger-db:
+    hostname: wger-db
+    container_name: wger-db
+    image: postgres:15-alpine
+    restart: unless-stopped
+    shm_size: 256mb
+    environment:
+      - POSTGRES_USER=wger
+      - POSTGRES_PASSWORD=${WGER_DB_PASSWORD}
+      - POSTGRES_DB=wger
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/wger/db:/var/lib/postgresql/data:rw
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U wger -d wger"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 30s
+networks:
+  proxy:
+    driver: bridge
+    external: true

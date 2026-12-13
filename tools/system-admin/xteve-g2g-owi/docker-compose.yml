@@ -9,7 +9,13 @@ services:
       - PGID=${PGID:-1000}
       - PUID=${PUID:-1000}
       - TZ=${TZ:-UTC}
-    network_mode: host
+    # upstream runs host mode, but xteve (34400) and the bundled web page (34500) work published,
+    # and publishing lets the box see a port clash instead of the app crashing on it.
+    ports:
+      - "34400:34400"
+      - "34500:34500"
+    networks:
+      - proxy
     volumes:
       - ${APPFOLDER}/xteve-g2g-owi/config:/config:rw
       - ${APPFOLDER}/xteve-g2g-owi/root/.xteve:/root/.xteve:rw
@@ -17,3 +23,7 @@ services:
       - ${APPFOLDER}/xteve-g2g-owi/owi2plex:/owi2plex:rw
       - ${APPFOLDER}/xteve-g2g-owi/tmp/xteve:/tmp/xteve:rw
       - ${APPFOLDER}/xteve-g2g-owi/TVH:/TVH:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true
