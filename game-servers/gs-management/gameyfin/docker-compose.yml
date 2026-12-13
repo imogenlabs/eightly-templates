@@ -18,7 +18,9 @@ services:
     networks:
       - proxy
     volumes:
-      - array_games:/games/my-video-game-library:rw
+      # The game library lives on the array beside media and downloads. A plain bind, not a named volume:
+      # Docker creates data/games on first install, where a named volume needs the folder to exist already.
+      - ${POOL_ROOT:-/mnt}/data/games:/games/my-video-game-library:rw
       - ${APPFOLDER}/gameyfin/db:/opt/gameyfin/db:rw
       - ${APPFOLDER}/gameyfin/data:/opt/gameyfin/data:rw
       - ${APPFOLDER}/gameyfin/plugindata:/opt/gameyfin/plugindata:rw
@@ -43,11 +45,3 @@ networks:
   proxy:
     driver: bridge
     external: true
-
-volumes:
-  array_games:
-    driver: local
-    driver_opts:
-      type: none
-      o: bind
-      device: ${POOL_ROOT:-/mnt}/data/games
