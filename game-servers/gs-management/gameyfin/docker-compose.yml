@@ -18,7 +18,7 @@ services:
     networks:
       - proxy
     volumes:
-      - ${APPFOLDER}/gameyfin/games:/games/my-video-game-library:rw
+      - array_games:/games/my-video-game-library:rw
       - ${APPFOLDER}/gameyfin/db:/opt/gameyfin/db:rw
       - ${APPFOLDER}/gameyfin/data:/opt/gameyfin/data:rw
       - ${APPFOLDER}/gameyfin/plugindata:/opt/gameyfin/plugindata:rw
@@ -43,3 +43,11 @@ networks:
   proxy:
     driver: bridge
     external: true
+
+volumes:
+  array_games:
+    driver: local
+    driver_opts:
+      type: none
+      o: bind
+      device: ${POOL_ROOT:-/mnt}/data/games

@@ -14,9 +14,17 @@ services:
     networks:
       - proxy
     volumes:
-      - ${APPFOLDER}/clamav/scan:/scan:ro
+      - unionfs_data:/scan:ro
       - ${APPFOLDER}/clamav/db:/var/lib/clamav:rw
 networks:
   proxy:
     driver: bridge
     external: true
+
+volumes:
+  unionfs_data:
+    driver: local
+    driver_opts:
+      type: none
+      o: bind
+      device: ${POOL_ROOT:-/mnt}/data
