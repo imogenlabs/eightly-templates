@@ -1,0 +1,23 @@
+---
+services:
+  opentubex:
+    hostname: opentubex
+    container_name: opentubex
+    image: ghcr.io/opentubex/opentubex-web:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - OPENTUBEX_INVIDIOUS=false
+    ports:
+      - 8443:443/tcp
+      - 8080:80/tcp
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/opentubex:/data:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

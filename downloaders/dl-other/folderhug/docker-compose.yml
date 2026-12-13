@@ -1,0 +1,43 @@
+---
+services:
+  folderhug:
+    hostname: folderhug
+    container_name: folderhug
+    image: ghcr.io/themartz90/folderhug:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - FOLDERHUG_PUBLIC_URL=
+    ports:
+      - 48321:8080/tcp
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/folderhug/data:/data:rw
+      - ${APPFOLDER}/folderhug/keys:/keys:rw
+      - ${POOL_ROOT:-/mnt}/downloads/folderhug:/downloads:rw
+      - ${APPFOLDER}/folderhug/cache:/cache:rw
+    read_only: true
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+    tmpfs:
+      - /tmp:size=64m,mode=1777
+    mem_limit: 512m
+    pids_limit: 128
+    stop_grace_period: 25s
+    healthcheck:
+      test:
+        - CMD-SHELL
+        - folderhug healthcheck
+      interval: 30s
+      timeout: 3s
+      retries: 3
+      start_period: 10s
+networks:
+  proxy:
+    driver: bridge
+    external: true

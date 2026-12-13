@@ -1,0 +1,32 @@
+---
+services:
+  sonarr-hardened:
+    hostname: sonarr-hardened
+    container_name: sonarr-hardened
+    image: ghcr.io/thedudearinoabides/sonarr:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+    ports:
+      - 8989:8989/tcp
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/sonarr-hardened:/config:rw
+      - ${POOL_ROOT:-/mnt}/data/:/data:rw
+      - ${APPFOLDER}/sonarr-hardened/downloads:/downloads:rw
+      - ${APPFOLDER}/sonarr-hardened/shows:/shows:rw
+    user: 99:100
+    read_only: true
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+    tmpfs:
+      - /tmp
+networks:
+  proxy:
+    driver: bridge
+    external: true

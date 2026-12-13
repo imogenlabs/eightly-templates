@@ -1,0 +1,31 @@
+---
+services:
+  sabnzbd-hardened:
+    hostname: sabnzbd-hardened
+    container_name: sabnzbd-hardened
+    image: ghcr.io/thedudearinoabides/sabnzbd:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+    ports:
+      - 8080:8080/tcp
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/sabnzbd-hardened:/config:rw
+      - ${POOL_ROOT:-/mnt}/data/usenet/complete/:/downloads:rw
+      - ${POOL_ROOT:-/mnt}/data/usenet/incomplete/:/incomplete-downloads:rw
+    user: 99:100
+    read_only: true
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+    tmpfs:
+      - /tmp
+networks:
+  proxy:
+    driver: bridge
+    external: true

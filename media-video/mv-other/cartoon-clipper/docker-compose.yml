@@ -1,0 +1,25 @@
+---
+services:
+  cartoon-clipper:
+    hostname: cartoon-clipper
+    container_name: cartoon-clipper
+    image: ghcr.io/tbritton0826/cartoon-clipper:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=Etc/UTC
+      - CARTOON_CLIPPER_MAX_UPLOAD_BYTES=268435456000
+      - CARTOON_CLIPPER_META_API_VERSION=v26.0
+      - CARTOON_CLIPPER_TRUST_PROXY=0
+      - CARTOON_CLIPPER_TRUSTED_PROXY_CIDRS=
+    ports:
+      - 1124:1124/tcp
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/cartoon-clipper:/data:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

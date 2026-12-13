@@ -1,0 +1,14 @@
+---
+services:
+  atem-overseer:
+    hostname: atem-overseer
+    container_name: atem-overseer
+    image: ghcr.io/stoatworks-labs/atem-overseer:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+    network_mode: host
+    volumes:
+      - ${APPFOLDER}/atem-overseer/config:/app/config:rw

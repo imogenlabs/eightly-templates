@@ -1,0 +1,27 @@
+---
+services:
+  smart-transcode:
+    hostname: smart-transcode
+    container_name: smart-transcode
+    image: aarondyck/smart-transcode:latest
+    restart: unless-stopped
+    environment:
+      - PGID=100
+      - PUID=99
+      - TZ=UTC
+      - UMASK=000
+      - SMART_TRANSCODE_ALLOWED_HOSTS=
+      - SMART_TRANSCODE_VAAPI_DEVICE=/dev/dri/renderD128
+      - NVIDIA_VISIBLE_DEVICES=
+      - NVIDIA_DRIVER_CAPABILITIES=compute,video,utility
+    ports:
+      - 8080:8080/tcp
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/smart-transcode:/config:rw
+      - ${POOL_ROOT:-/mnt}/media:/media:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

@@ -1,0 +1,25 @@
+---
+services:
+  couchlight-recorder:
+    hostname: couchlight-recorder
+    container_name: couchlight-recorder
+    image: ghcr.io/dj13990/couchlight-recorder:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - RECORD=on
+      - PREMAKE=on
+      - HOST_ADDRESSES=${HOST_ADDRESSES}
+    ports:
+      - 8790:8790/tcp
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/couchlight-recorder:/config:rw
+      - ${POOL_ROOT:-/mnt}/CouchLight Recordings:/recordings:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

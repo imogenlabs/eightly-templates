@@ -1,0 +1,30 @@
+---
+services:
+  datencollector:
+    hostname: datencollector
+    container_name: datencollector
+    image: ghcr.io/badfrog18/datacollector:latest
+    restart: unless-stopped
+    environment:
+      - PGID=100
+      - PUID=99
+      - TZ=Europe/Berlin
+      - HTTPS=0
+      - WEBUI_USER=admin
+      - WEBUI_PASSWORD=
+      - UPDATE_CHECK=1
+      - SESSION_HOURS=12
+      - BUFFER_MAX_MB=
+      - ALLOWED_HOSTS=
+      - FORWARDED_ALLOW_IPS=127.0.0.1
+      - LOG_LEVEL=INFO
+    ports:
+      - 8090:8080/tcp
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/datacollector:/data:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

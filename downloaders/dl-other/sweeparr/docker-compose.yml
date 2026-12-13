@@ -1,0 +1,25 @@
+---
+services:
+  sweeparr:
+    hostname: sweeparr
+    container_name: sweeparr
+    image: ghcr.io/raymunro/sweeparr:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - DOWNLOAD_ROOTS=/downloads
+      - WEB_PASSWORD=
+      - WEB_HOSTNAMES=
+    ports:
+      - 8115:8115/tcp
+    networks:
+      - proxy
+    volumes:
+      - ${POOL_ROOT:-/mnt}/downloads:/downloads:rw
+      - ${APPFOLDER}/sweeparr:/config:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

@@ -1,0 +1,22 @@
+---
+services:
+  asd-buddy:
+    hostname: asd-buddy
+    container_name: asd-buddy
+    image: ghcr.io/jakeshake/asd-buddy:latest
+    restart: unless-stopped
+    environment:
+      - PGID=100
+      - PUID=99
+      - TZ=UTC
+      - SYNC_KEY=
+    ports:
+      - 8420:8420/tcp
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/asd-buddy:/data:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

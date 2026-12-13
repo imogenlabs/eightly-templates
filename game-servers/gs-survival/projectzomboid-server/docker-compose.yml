@@ -1,0 +1,48 @@
+---
+services:
+  projectzomboid-server:
+    hostname: projectzomboid-server
+    container_name: projectzomboid-server
+    image: indifferentbroccoli/projectzomboid-server-docker:latest
+    restart: unless-stopped
+    environment:
+      - PGID=100
+      - PUID=99
+      - TZ=UTC
+      - ADMIN_USERNAME=admin
+      - SERVER_NAME=pzserver
+      - DEFAULT_PORT=16261
+      - UDP_PORT=16262
+      - MAX_PLAYERS=32
+      - MEMORY_XMX_GB=8
+      - FIX_MOD_CASE=true
+      - UPDATE_ON_START=true
+      - SERVER_BRANCH=
+      - STEAM_VAC=true
+      - USE_STEAM=true
+      - AUTO_MOD_UPDATE=false
+      - CHECK_MODS_INTERVAL=10
+      - RESTART_DELAY=5
+      - DISCORD_ENABLED=false
+      - HTTP_AUTH=
+      - HTTP_USERNAME=
+      - HTTP_URL=
+      - DISCORD_WEBHOOK=
+      - MEMORY_XMS_GB=
+      - VM_ARGS=
+      - RCON_PORT=27015
+      - ADMIN_PASSWORD=${ADMIN_PASSWORD}
+      - RCON_PASSWORD=${RCON_PASSWORD}
+    ports:
+      - 16261:16261/udp
+      - 16262:16262/udp
+      - 27015:27015/tcp
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/projectzomboid-server-docker/server-files/:/project-zomboid:rw
+      - ${APPFOLDER}/projectzomboid-server-docker/server-data/:/project-zomboid-config:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

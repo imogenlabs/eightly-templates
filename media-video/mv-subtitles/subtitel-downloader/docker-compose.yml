@@ -1,0 +1,25 @@
+---
+services:
+  subtitel-downloader:
+    hostname: subtitel-downloader
+    container_name: subtitel-downloader
+    image: pandacreatornl/subtitel-downloader:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - DISCORD_WEBHOOK=
+      - OS_API_KEYS=${OS_API_KEYS}
+      - OS_USERNAME=${OS_USERNAME}
+      - OS_PASSWORD=${OS_PASSWORD}
+    ports:
+      - 5000:5000/tcp
+    networks:
+      - proxy
+    volumes:
+      - ${POOL_ROOT:-/mnt}/media:/media:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

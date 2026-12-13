@@ -1,0 +1,21 @@
+---
+services:
+  swiftrecs:
+    hostname: swiftrecs
+    container_name: swiftrecs
+    image: ghcr.io/daivikpatel9/swiftrecs:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+    ports:
+      - 3233:3233/tcp
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/swiftrecs:/data:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

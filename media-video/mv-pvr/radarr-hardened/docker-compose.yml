@@ -1,0 +1,32 @@
+---
+services:
+  radarr-hardened:
+    hostname: radarr-hardened
+    container_name: radarr-hardened
+    image: ghcr.io/thedudearinoabides/radarr:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+    ports:
+      - 7878:7878/tcp
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/radarr-hardened:/config:rw
+      - ${POOL_ROOT:-/mnt}/data/:/data:rw
+      - ${APPFOLDER}/radarr-hardened/downloads:/downloads:rw
+      - ${APPFOLDER}/radarr-hardened/movies:/movies:rw
+    user: 99:100
+    read_only: true
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+    tmpfs:
+      - /tmp
+networks:
+  proxy:
+    driver: bridge
+    external: true

@@ -1,0 +1,27 @@
+---
+services:
+  emutracker-web:
+    hostname: emutracker-web
+    container_name: emutracker-web
+    image: ghcr.io/decimus476/emutracker-web:latest
+    restart: unless-stopped
+    environment:
+      - PGID=100
+      - PUID=99
+      - TZ=UTC
+      - EMUTRACKER_WEB_USER=admin
+      - EMUTRACKER_GITHUB_TOKEN=
+      - EMUTRACKER_WEB_TRUSTED_PROXIES=
+      - UMASK=000
+      - EMUTRACKER_WEB_PASSWORD=${EMUTRACKER_WEB_PASSWORD}
+    ports:
+      - 8476:8476/tcp
+    networks:
+      - proxy
+    volumes:
+      - ${POOL_ROOT:-/mnt}/emulation:/data:rw
+      - ${APPFOLDER}/emutracker-web:/config:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

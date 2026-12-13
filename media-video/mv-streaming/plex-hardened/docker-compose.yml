@@ -1,0 +1,33 @@
+---
+services:
+  plex-hardened:
+    hostname: plex-hardened
+    container_name: plex-hardened
+    image: ghcr.io/thedudearinoabides/plex:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+    ports:
+      - 32400:32400/tcp
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/plex-hardened:/config:rw
+      - ${APPFOLDER}/plex-hardened/transcode:/transcode:rw
+      - ${POOL_ROOT:-/mnt}/data/:/data:ro
+      - ${APPFOLDER}/plex-hardened/movies:/movies:ro
+      - ${APPFOLDER}/plex-hardened/shows:/shows:ro
+    user: 99:100
+    read_only: true
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+    tmpfs:
+      - /tmp
+networks:
+  proxy:
+    driver: bridge
+    external: true

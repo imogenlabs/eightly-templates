@@ -1,0 +1,18 @@
+---
+services:
+  ajazz-companion-bridge:
+    hostname: ajazz-companion-bridge
+    container_name: ajazz-companion-bridge
+    image: ghcr.io/dvortsis/ajazz-companion-bridge:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - COMPANION_HOST=127.0.0.1
+      - COMPANION_PORT=16622
+      - LOG_LEVEL=info
+      - HID_WRITE_DELAY_MS=0
+    network_mode: host
+    volumes:
+      - ${APPFOLDER}/ajazz-companion-bridge:/config:rw

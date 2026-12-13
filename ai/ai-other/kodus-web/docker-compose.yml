@@ -1,0 +1,33 @@
+---
+services:
+  kodus-web:
+    hostname: kodus-web
+    container_name: kodus-web
+    image: ghcr.io/kodustech/kodus-ai-web:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - NEXTAUTH_URL=https://kodus.local.repires.com
+      - GLOBAL_API_CONTAINER_NAME=kodus-api
+      - WEB_HOSTNAME_API=localhost
+      - WEB_PORT_API=3001
+      - API_FRONTEND_URL=https://kodus.local.repires.com
+      - GLOBAL_GITHUB_CLIENT_ID=
+      - API_GITHUB_CLIENT_SECRET=
+      - WEB_GITHUB_INSTALL_URL=
+      - NEXTAUTH_SECRET=${NEXTAUTH_SECRET}
+      - WEB_NEXTAUTH_SECRET=${WEB_NEXTAUTH_SECRET}
+    ports:
+      - 3000:3000/tcp
+    networks:
+      - proxy
+    security_opt:
+      - no-new-privileges:true
+    pids_limit: 512
+    mem_limit: 2g
+networks:
+  proxy:
+    driver: bridge
+    external: true

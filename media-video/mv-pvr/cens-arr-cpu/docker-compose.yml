@@ -1,0 +1,22 @@
+---
+services:
+  cens-arr-cpu:
+    hostname: cens-arr-cpu
+    container_name: cens-arr-cpu
+    image: ghcr.io/geoguy89/censarr:latest-cpu
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=America/New_York
+    ports:
+      - 8477:8477/tcp
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/censarr:/config:rw
+      - ${POOL_ROOT:-/mnt}/data:/data:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

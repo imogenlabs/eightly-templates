@@ -1,0 +1,38 @@
+---
+services:
+  optimizearr:
+    hostname: optimizearr
+    container_name: optimizearr
+    image: ghcr.io/brahhhndon/optimizearr:latest
+    restart: unless-stopped
+    environment:
+      - PGID=100
+      - PUID=99
+      - TZ=
+      - ARR_HOST=
+      - RADARR_API_KEY=
+      - SONARR_API_KEY=
+      - OPTIMIZEARR_TOKEN=
+      - PLEX_TOKEN=
+      - SEERR_API_KEY=
+      - BAZARR_API_KEY=
+      - SAB_API_KEY=
+      - TAUTULLI_API_KEY=
+      - JELLYFIN_API_KEY=
+      - EMBY_API_KEY=
+    ports:
+      - 8484:8484/tcp
+      - 8191:8191/tcp
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/optimizearr:/config:rw
+      - ${APPFOLDER}:/host/appdata:ro
+      - ${APPFOLDER}/optimizearr/host/run:/host/run:ro
+      - /mnt/cache:/host/cache:ro
+      - ${APPFOLDER}/optimizearr/host/media:/host/media:ro
+    stop_grace_period: 70s
+networks:
+  proxy:
+    driver: bridge
+    external: true

@@ -1,0 +1,31 @@
+---
+services:
+  debrid-hub:
+    hostname: debrid-hub
+    container_name: debrid-hub
+    image: ghcr.io/progiwell/debrid-hub:latest
+    restart: unless-stopped
+    environment:
+      - PGID=100
+      - PUID=99
+      - TZ=UTC
+      - API_AUTH_KEY=
+      - UMASK=002
+      - RD_API_KEY=
+      - ARIA2C_MAX_CONNECTIONS=16
+      - ARIA2C_SPLIT=16
+      - AUTO_EXTRACT=true
+      - CLEANUP_AFTER_EXTRACT=true
+    ports:
+      - 38415:8080/tcp
+    networks:
+      - proxy
+    volumes:
+      - ${POOL_ROOT:-/mnt}/data/downloads:/downloads:rw
+      - ${APPFOLDER}/debrid-hub:/config:rw
+    mem_limit: 256m
+    stop_grace_period: 30s
+networks:
+  proxy:
+    driver: bridge
+    external: true

@@ -6,6 +6,21 @@ published, and its GitHub release lists every app folder added, changed, hidden 
 
 A pull request that changes an app folder adds its entry here, under the next release's name.
 
+## catalog-2026.12.13
+
+41 apps added from Community Apps. Each installed and answered through the App Store screens on a test box running
+Eight.ly v3.0.1, on exactly the compose file and settings published here; the store's own copy of the icon was saved
+afterwards. None keeps data in an Unraid folder path or points at an address on its author's network.
+
+- **New:** ajazz companion bridge, asd buddy, atem overseer, bookarr, Cartoon Clipper, Cens Arr CPU, Cliparr,
+  CouchLight Recorder, Datencollector, debrid hub, delugecarousel, dimmarr, emutracker web, finmeta, Folderhug,
+  Highbarr, iventoy, kodus web, magnet bot, Magpie, MeshCore Map Uploader, OneQuestton, OpenTubeX, optimizearr,
+  plex hardened, procrustes, ProjectZomboid Server, radarr hardened, ROMarr, Rotatarr, sabnzbd hardened, seerr
+  hardened, smart transcode, sonarr hardened, sonorium, StreamForge, Subtitel Downloader, sweeparr, SwiftRecs,
+  VolumeVault, zorofin companion.
+- **Apps that need extra access**, as their Unraid templates ask, with the request shown at install: VolumeVault uses
+  Docker to back up container volumes; MeshCore Map Uploader and iVentoy run privileged for their hardware.
+
 ## catalog-2026.12.12.3
 
 20 apps added from Community Apps. Each installed and answered through the App Store screens on a test box running

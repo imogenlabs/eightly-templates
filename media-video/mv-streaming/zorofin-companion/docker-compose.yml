@@ -1,0 +1,27 @@
+---
+services:
+  zorofin-companion:
+    hostname: zorofin-companion
+    container_name: zorofin-companion
+    image: ghcr.io/zoraz01/zorofin-companion:latest
+    restart: unless-stopped
+    environment:
+      - PGID=100
+      - PUID=99
+      - TZ=UTC
+      - ZOROFIN_BRIDGE_SECRET=
+      - ZOROFIN_JELLYFIN_URL=
+      - ZOROFIN_JELLYFIN_API_KEY=
+      - ZOROFIN_SEERR_URL=
+      - ZOROFIN_SEERR_WEBHOOK_SECRET=
+      - ZOROFIN_MODULES=
+    ports:
+      - 9310:9310/tcp
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/zorofin-companion:/data:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

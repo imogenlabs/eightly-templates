@@ -1,0 +1,25 @@
+---
+services:
+  streamforge:
+    hostname: streamforge
+    container_name: streamforge
+    image: ghcr.io/ashveebee/streamforge:latest
+    restart: unless-stopped
+    environment:
+      - PGID=100
+      - PUID=99
+      - TZ=UTC
+      - TRUST_PROXY=
+      - NVIDIA_VISIBLE_DEVICES=
+    ports:
+      - 4000:4000/tcp
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/streamforge:/data:rw
+      - ${APPFOLDER}/streamforge/media:/media:ro
+      - ${APPFOLDER}/streamforge/kometa:/kometa:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true
