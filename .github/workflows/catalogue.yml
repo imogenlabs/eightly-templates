@@ -63,6 +63,7 @@ jobs:
           echo "$(wc -l < "$RUNNER_TEMP/changed.txt") changed path(s)"
 
       - name: 1. The root holds only what is allowed
+        if: ${{ !cancelled() }}
         run: |
           set -euo pipefail
           fail=0
@@ -76,6 +77,7 @@ jobs:
           exit $fail
 
       - name: 2. An app folder holds only a compose file, metadata, icons, seed/ and examples/
+        if: ${{ !cancelled() }}
         run: |
           set -euo pipefail
           python3 - <<'PY'
@@ -98,12 +100,14 @@ jobs:
           PY
 
       - name: Tools for the schema check (pinned, installed outside the repository)
+        if: ${{ !cancelled() }}
         run: |
           set -euo pipefail
           npm install --prefix "$RUNNER_TEMP/v" --no-audit --no-fund --no-package-lock ajv@8.17.1 js-yaml@4.1.0
           echo "NODE_PATH=$RUNNER_TEMP/v/node_modules" >> "$GITHUB_ENV"
 
       - name: 3. Changed compose files match the schema
+        if: ${{ !cancelled() }}
         run: |
           set -euo pipefail
           awk -F'\t' '$1 != "D" && $2 ~ /^[^\/]+\/[^\/]+\/[^\/]+\/docker-compose\.yml$/ {print $2}' "$RUNNER_TEMP/changed.txt" > "$RUNNER_TEMP/composes.txt"
@@ -133,6 +137,7 @@ jobs:
           JS
 
       - name: 4. Changed metadata.json parses and names the app
+        if: ${{ !cancelled() }}
         run: |
           set -euo pipefail
           python3 - <<'PY'
@@ -160,6 +165,7 @@ jobs:
           PY
 
       - name: 5. catalog-stats.json counts the app folders
+        if: ${{ !cancelled() }}
         run: |
           set -euo pipefail
           folders=$(git ls-files -- '*/*/*/docker-compose.yml' | wc -l | tr -d ' ')
@@ -171,7 +177,7 @@ jobs:
           fi
 
       - name: 6. A change to an app folder also changes CHANGELOG.md
-        if: github.event_name == 'pull_request'
+        if: ${{ !cancelled() && github.event_name == 'pull_request' }}
         run: |
           set -euo pipefail
           python3 - <<'PY'
@@ -186,7 +192,7 @@ jobs:
           PY
 
       - name: 7. A pull request is opened against main
-        if: github.event_name == 'pull_request'
+        if: ${{ !cancelled() && github.event_name == 'pull_request' }}
         env:
           BASE: ${{ github.base_ref }}
         run: |
@@ -197,6 +203,7 @@ jobs:
           echo "base is main"
 
       - name: 8. No self-hosted runner and no pull_request_target in any workflow
+        if: ${{ !cancelled() }}
         run: |
           set -u
           # Comment lines are not looked at, and the patterns use a bracket so this line does not match itself.
