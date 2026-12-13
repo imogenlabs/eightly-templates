@@ -1,12 +1,17 @@
 {
   "name": "appwrite",
   "displayName": "Appwrite",
-  "description": "A backend for web and mobile apps that you run yourself. It gives your apps sign-in, databases, file storage, functions that run your own code, realtime updates and messaging, all through one console and one set of tools for every major language.\n\nThis installs the whole Appwrite stack: the server, its console, a PostgreSQL database, Redis, ClickHouse for usage figures, and the runner that executes functions and sites. It starts about twenty containers, so give it room, and open the console on the gateway port. The first account you create becomes the owner.",
+  "description": "A backend for web and mobile apps that you run yourself. It gives your apps sign-in, databases, file storage, functions that run your own code, realtime updates and messaging, all through one console and one set of tools for every major language.\n\nThis installs the whole Appwrite stack: the server, its console, a PostgreSQL database, Redis, ClickHouse for usage figures, and the runner that executes functions and sites. It starts about twenty containers, so give it room, and open the console on port 8085 of the address you enter at install (the box's own address, as you will type it in the browser). The first account you create becomes the owner.",
   "author": "imogenlabs",
   "projectUrl": "https://appwrite.io",
   "supportUrl": "https://github.com/appwrite/appwrite/issues",
   "publisher": "appwrite",
-  "requiredEnv": ["APPWRITE_SECRET_KEY", "APPWRITE_SECRET", "APPWRITE_DB_PASSWORD"],
+  "requiredEnv": [
+    "APPWRITE_ADDRESS",
+    "APPWRITE_SECRET_KEY",
+    "APPWRITE_SECRET",
+    "APPWRITE_DB_PASSWORD"
+  ],
   "configFiles": [
     {
       "path": "/etc/clickhouse-server/config.d/appwrite.xml",

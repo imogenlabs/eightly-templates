@@ -110,8 +110,8 @@ services:
     - _APP_OPENSSL_KEY_CURRENT=${_APP_OPENSSL_KEY_CURRENT:-1}
     - _APP_OPENSSL_KEY_OLDEST=${_APP_OPENSSL_KEY_OLDEST:-1}
     - _APP_NOTIFICATIONS_TRACKING_SECRET=${APPWRITE_SECRET}
-    - _APP_DOMAIN=${HOST_IP:-localhost}
-    - _APP_CONSOLE_DOMAIN=${HOST_IP:-localhost}
+    - _APP_DOMAIN=${APPWRITE_ADDRESS}
+    - _APP_CONSOLE_DOMAIN=${APPWRITE_ADDRESS}
     - _APP_DOMAIN_TARGET_CNAME=${_APP_DOMAIN_TARGET_CNAME:-localhost}
     - _APP_DOMAIN_TARGET_AAAA=${_APP_DOMAIN_TARGET_AAAA:-::1}
     - _APP_DOMAIN_TARGET_A=${_APP_DOMAIN_TARGET_A:-127.0.0.1}
@@ -189,10 +189,10 @@ services:
     - traefik.docker.network=appwrite
     - traefik.http.services.appwrite_console.loadbalancer.server.port=3000
     - traefik.http.routers.appwrite_console_http.entrypoints=appwrite_web
-    - traefik.http.routers.appwrite_console_http.rule=Host(`${HOST_IP:-localhost}`) && !PathPrefix(`/v1`) && !PathPrefix(`/.well-known`) && !HeaderRegexp(`x-appwrite-hostname`, `.+`)
+    - traefik.http.routers.appwrite_console_http.rule=Host(`${APPWRITE_ADDRESS}`) && !PathPrefix(`/v1`) && !PathPrefix(`/.well-known`) && !HeaderRegexp(`x-appwrite-hostname`, `.+`)
     - traefik.http.routers.appwrite_console_http.service=appwrite_console
     - traefik.http.routers.appwrite_console_https.entrypoints=appwrite_websecure
-    - traefik.http.routers.appwrite_console_https.rule=Host(`${HOST_IP:-localhost}`) && !PathPrefix(`/v1`) && !PathPrefix(`/.well-known`) && !HeaderRegexp(`x-appwrite-hostname`, `.+`)
+    - traefik.http.routers.appwrite_console_https.rule=Host(`${APPWRITE_ADDRESS}`) && !PathPrefix(`/v1`) && !PathPrefix(`/.well-known`) && !HeaderRegexp(`x-appwrite-hostname`, `.+`)
     - traefik.http.routers.appwrite_console_https.service=appwrite_console
     - traefik.http.routers.appwrite_console_https.tls=true
   appwrite-realtime:
@@ -225,8 +225,8 @@ services:
     - _APP_WORKER_PER_CORE=${_APP_WORKER_PER_CORE:-6}
     - _APP_OPTIONS_ABUSE=${_APP_OPTIONS_ABUSE:-enabled}
     - _APP_OPTIONS_ROUTER_PROTECTION=${_APP_OPTIONS_ROUTER_PROTECTION:-disabled}
-    - _APP_CONSOLE_DOMAIN=${HOST_IP:-localhost}
-    - _APP_DOMAIN=${HOST_IP:-localhost}
+    - _APP_CONSOLE_DOMAIN=${APPWRITE_ADDRESS}
+    - _APP_DOMAIN=${APPWRITE_ADDRESS}
     - _APP_MIGRATION_HOST=${_APP_MIGRATION_HOST:-appwrite}
     - _APP_OPTIONS_FORCE_HTTPS=${_APP_OPTIONS_FORCE_HTTPS:-disabled}
     - _APP_REALTIME_BOOT_TIMEOUT=${_APP_REALTIME_BOOT_TIMEOUT:-30}
@@ -353,8 +353,8 @@ services:
     - _APP_REDIS_HOST=${_APP_REDIS_HOST:-redis}
     - _APP_REDIS_PORT=${_APP_REDIS_PORT:-6379}
     - _APP_LOGGING_FORMAT=${_APP_LOGGING_FORMAT:-pretty}
-    - _APP_CONSOLE_DOMAIN=${HOST_IP:-localhost}
-    - _APP_DOMAIN=${HOST_IP:-localhost}
+    - _APP_CONSOLE_DOMAIN=${APPWRITE_ADDRESS}
+    - _APP_DOMAIN=${APPWRITE_ADDRESS}
     - _APP_DOMAIN_TARGET_CNAME=${_APP_DOMAIN_TARGET_CNAME:-localhost}
     - _APP_DOMAIN_TARGET_AAAA=${_APP_DOMAIN_TARGET_AAAA:-::1}
     - _APP_DOMAIN_TARGET_A=${_APP_DOMAIN_TARGET_A:-127.0.0.1}
@@ -426,8 +426,8 @@ services:
     - _APP_OPENSSL_KEY_CURRENT=${_APP_OPENSSL_KEY_CURRENT:-1}
     - _APP_OPENSSL_KEY_OLDEST=${_APP_OPENSSL_KEY_OLDEST:-1}
     - _APP_OPTIONS_FORCE_HTTPS=${_APP_OPTIONS_FORCE_HTTPS:-disabled}
-    - _APP_DOMAIN=${HOST_IP:-localhost}
-    - _APP_CONSOLE_DOMAIN=${HOST_IP:-localhost}
+    - _APP_DOMAIN=${APPWRITE_ADDRESS}
+    - _APP_CONSOLE_DOMAIN=${APPWRITE_ADDRESS}
     - _APP_DOMAIN_FUNCTIONS=${_APP_DOMAIN_FUNCTIONS:-functions.localhost}
     - _APP_DOMAIN_SITES=${_APP_DOMAIN_SITES:-sites.localhost}
     - _APP_MIGRATION_HOST=${_APP_MIGRATION_HOST:-appwrite}
@@ -475,7 +475,7 @@ services:
     - _APP_WORKER_MAX_COROUTINES=6
     - _APP_SYSTEM_EMAIL_NAME=${_APP_SYSTEM_EMAIL_NAME:-Appwrite}
     - _APP_SYSTEM_EMAIL_ADDRESS=${_APP_SYSTEM_EMAIL_ADDRESS:-noreply@appwrite.io}
-    - _APP_CONSOLE_DOMAIN=${HOST_IP:-localhost}
+    - _APP_CONSOLE_DOMAIN=${APPWRITE_ADDRESS}
     - _APP_OPTIONS_FORCE_HTTPS=${_APP_OPTIONS_FORCE_HTTPS:-disabled}
     - _APP_REDIS_HOST=${_APP_REDIS_HOST:-redis}
     - _APP_REDIS_PORT=${_APP_REDIS_PORT:-6379}
@@ -496,7 +496,7 @@ services:
     - _APP_MEMORY_LIMIT=${_APP_MEMORY_LIMIT:-512M}
     - _APP_LOGGING_FORMAT=${_APP_LOGGING_FORMAT:-pretty}
     - _APP_WORKER_PER_CORE=${_APP_WORKER_PER_CORE:-6}
-    - _APP_DOMAIN=${HOST_IP:-localhost}
+    - _APP_DOMAIN=${APPWRITE_ADDRESS}
     - _APP_DOMAIN_TARGET_CNAME=${_APP_DOMAIN_TARGET_CNAME:-localhost}
     - _APP_DOMAIN_TARGET_AAAA=${_APP_DOMAIN_TARGET_AAAA:-::1}
     - _APP_DOMAIN_TARGET_A=${_APP_DOMAIN_TARGET_A:-127.0.0.1}
@@ -540,7 +540,7 @@ services:
     - _APP_MEMORY_LIMIT=${_APP_MEMORY_LIMIT:-512M}
     - _APP_LOGGING_FORMAT=${_APP_LOGGING_FORMAT:-pretty}
     - _APP_WORKER_PER_CORE=${_APP_WORKER_PER_CORE:-6}
-    - _APP_DOMAIN=${HOST_IP:-localhost}
+    - _APP_DOMAIN=${APPWRITE_ADDRESS}
     - _APP_DOMAIN_TARGET_CNAME=${_APP_DOMAIN_TARGET_CNAME:-localhost}
     - _APP_DOMAIN_TARGET_AAAA=${_APP_DOMAIN_TARGET_AAAA:-::1}
     - _APP_DOMAIN_TARGET_A=${_APP_DOMAIN_TARGET_A:-127.0.0.1}
