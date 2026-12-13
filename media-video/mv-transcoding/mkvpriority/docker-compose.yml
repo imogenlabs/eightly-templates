@@ -1,36 +1,42 @@
-version: "3"
 services:
   mkvpriority:
-    image: lscr.io/linuxserver/sonarr
+    hostname: mkvpriority
     container_name: mkvpriority
+    image: ghcr.io/kennethsible/mkvpriority:latest
     restart: unless-stopped
-    ports:
-      - 8989:8989
+    # The image does not drop privileges itself; it runs as whoever it is told to be and
+    # writes its settings to /config, so /config has to belong to that user.
+    user: "${PUID:-1000}:${PGID:-1000}"
     environment:
-      - PUID=${PUID:-1000}
-      - PGID=${PGID:-1000}
-      - TZ=${TZ}
-    volumes:
-      - ${APPFOLDER}/mkvpriority:/config
+      - TZ=${TZ:-UTC}
+      # Sonarr and Radarr call this listener when a file is imported.
+      - MKVPRIORITY_WEBHOOK_PORT=8080
+      # Remember which files were already scored, so none is scored twice.
+      - MKVPRIORITY_ARGUMENTS=--archive /config/archive.db
+    ports:
+      - 8080:8080/tcp
     networks:
       - proxy
+    volumes:
+      - ${APPFOLDER}/mkvpriority:/config:rw
+      # Same path Sonarr and Radarr see, so the file a webhook names is the file on disk.
+      - unionfs_data:/data
+    # The listener only answers POST /process, so a plain web request gets an error page;
+    # opening the port is the proof that it is up.
     healthcheck:
-      test: ["CMD-SHELL", "curl -f http://127.0.0.1:8989/ping || exit 1"]
+      test: ["CMD", "python", "-c", "import socket; socket.create_connection(('127.0.0.1', 8080), 3).close()"]
       interval: 30s
       timeout: 10s
       retries: 3
-      start_period: 60s
-    labels:
-      - "traefik.enable=true"
-      - "traefik.docker.network=proxy"
-      - "traefik.http.routers.mkvpriority-rtr.entrypoints=https"
-      - "traefik.http.routers.mkvpriority-rtr.rule=Host(`mkvpriority.${DOMAIN}`)"
-      - "traefik.http.routers.mkvpriority-rtr.tls=true"
-      - "traefik.http.routers.mkvpriority-rtr.tls.certresolver=cloudflare"
-      - "traefik.http.routers.mkvpriority-rtr.middlewares=chain-authelia@file"
-      - "traefik.http.routers.mkvpriority-rtr.service=mkvpriority-svc"
-      - "traefik.http.services.mkvpriority-svc.loadbalancer.server.port=8989"
+      start_period: 30s
 networks:
   proxy:
     driver: bridge
     external: true
+volumes:
+  unionfs_data:
+    driver: local
+    driver_opts:
+      type: none
+      o: bind
+      device: ${POOL_ROOT:-/mnt}/data

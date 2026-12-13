@@ -1,9 +1,31 @@
 {
   "name": "appwrite",
   "displayName": "Appwrite",
-  "author": "ibracorp",
-  "description": "Traefik, The Cloud Native Edge Router",
-  "publisher": "docker-official",
+  "description": "A backend for web and mobile apps that you run yourself. It gives your apps sign-in, databases, file storage, functions that run your own code, realtime updates and messaging, all through one console and one set of tools for every major language.\n\nThis installs the whole Appwrite stack: the server, its console, a PostgreSQL database, Redis, ClickHouse for usage figures, and the runner that executes functions and sites. It starts about twenty containers, so give it room, and open the console on port 8085 of the address you enter at install (the box's own address, as you will type it in the browser). The first account you create becomes the owner.",
+  "author": "imogenlabs",
+  "projectUrl": "https://appwrite.io",
+  "supportUrl": "https://github.com/appwrite/appwrite/issues",
+  "publisher": "appwrite",
+  "requiredEnv": [
+    "APPWRITE_ADDRESS",
+    "APPWRITE_SECRET_KEY",
+    "APPWRITE_SECRET",
+    "APPWRITE_DB_PASSWORD"
+  ],
+  "configFiles": [
+    {
+      "path": "/etc/clickhouse-server/config.d/appwrite.xml",
+      "seed": "seed/clickhouse-config.xml",
+      "reason": "ClickHouse keeps every row of its own log tables forever and fills the disk",
+      "docs": "https://github.com/appwrite/appwrite/blob/main/clickhouse-config.xml"
+    },
+    {
+      "path": "/docker-entrypoint-initdb.d/clickhouse-init.sh",
+      "seed": "seed/clickhouse-init.sh",
+      "reason": "ClickHouse's old log tables keep their rows forever without it",
+      "docs": "https://github.com/appwrite/appwrite/blob/main/clickhouse-init.sh"
+    }
+  ],
   "iconSource": "https://appwrite.io/assets/logomark/logo.png",
   "iconSha256": "99dcc33266c2aabd85e5489367b3b121fd0c4e8b5ceabe631d83791367ac7ec8",
   "iconSourceKind": "unraid-feed"

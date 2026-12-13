@@ -6,6 +6,44 @@ published, and its GitHub release lists every app folder added, changed, hidden 
 
 A pull request that changes an app folder adds its entry here, under the next release's name.
 
+## catalog-2026.12.13.15
+
+No app ships a password that is the same on every install any more. 108 fixed passwords, keys and tokens in 87
+apps (logins, and passwords between an app and its own bundled database) now come from a setting made or asked
+for at install. The catalogue check reports any new fixed value in a password-like setting until someone has
+reviewed it.
+
+- **Changed:** 87 apps, among them Kopia, Time Machine, rdiff-backup, OnlyOffice, phpIPAM and ClipCascade (whose
+  encrypted database takes a file key and a password, both made per install).
+
+## catalog-2026.12.13.11
+
+Three apps that installed the wrong program now install the right one. Appwrite had been installing Traefik, a reverse
+proxy; Thrifty also installed Traefik; and MKVPriority installed Sonarr. Each now runs the project it is named for,
+with the companions that project needs: Appwrite brings its whole stack (about twenty containers, including its
+database, Redis and the runner for functions), Thrifty brings its data service, and MKVPriority listens for Sonarr
+and Radarr imports on the same media folder they use.
+
+- **Changed:** Appwrite, MKVPriority, Thrifty.
+
+
+## catalog-2026.12.13.10
+
+- **Changed:** the template schema now accepts what Docker Compose itself allows: top-level `configs`, top-level
+  `x-` extension fields, and `extra_hosts` written as a mapping. UniFi OS Server writes its host-gateway entry in
+  the list form; it means the same thing, so the app behaves exactly as before.
+
+## catalog-2026.12.13.7
+
+Four apps keep what they work on where it belongs: on the storage array, not in the app's own settings folder.
+Each was installed and checked on an Eight.ly test box.
+
+- **Changed:** ClamAV and ClamAV Clamdscan scan the array read-only; AudioDeck reads the array's music folder;
+  Gameyfin keeps its game library in a games folder on the array, created on first install.
+- **Import:** a template whose feed default is a placeholder folder (such as /path/to/scan) can no longer be
+  imported with it; the generator falls back to the app's own folder and the import gate refuses the placeholder.
+
+
 ## catalog-2026.12.13.6
 
 23 apps added from Community Apps. Each installed and answered through the App Store screens on a test box running

@@ -2,50 +2,61 @@
   <img src="https://eight.ly/octopus-192.webp" alt="Eight.ly" width="120">
 </p>
 
-<h1 align="center">Eight.ly Docker Templates</h1>
+<h1 align="center">Eight.ly App Catalog</h1>
 
-The apps in the Eight.ly App Store. Each app is one folder holding a Docker Compose file, its listing
-and its icon. An owner picks an app, answers the few questions it asks, and Eight.ly runs it.
+Over 4,000 self-hosted apps, each ready to run from a Docker Compose file. One folder per app holds
+the compose file, a listing and an icon, so you can read exactly what an app will do before you
+install it.
 
-## How an app reaches a box
+[Eight.ly OS](https://eight.ly) installs these with one click from its App Store: pick an app, answer
+the few questions it asks, and it runs. You can also read any folder here and use the compose file on
+your own Docker host.
+
+## How it fits together
 
 ```mermaid
 flowchart LR
-    feeds["App feeds<br/>Unraid Community Apps,<br/>linuxserver, hotio"] --> import["Weekly import<br/>scripts/import.py"]
-    import --> testbox["Test box<br/>installs each waiting app<br/>through the App Store screens"]
-    hand["A fix or a new app<br/>written by hand"] --> pr
-    testbox -- "page or port answered" --> pr["Pull request to main<br/>checks + CHANGELOG entry"]
-    testbox -- "failed" --> held["Held back,<br/>with the reason"]
-    pr --> main["main"]
-    main --> publish["Publish to<br/>updates.eight.ly"]
-    publish --> release["GitHub release<br/>catalog-YYYY.MM.DD"]
-    publish --> boxes["Eight.ly boxes<br/>refresh their App Store"]
-    main --> image["Install image<br/>built with the catalogue"]
+    authors["App authors and maintainers"] --> folder["One folder per app<br/>docker-compose.yml<br/>metadata.json<br/>icon.webp"]
+    folder --> catalog["This catalog"]
+    catalog --> store["Eight.ly OS App Store<br/>one-click install"]
+    catalog -.-> hl["HomelabARR CE<br/>meant to read it"]
+    you["You<br/>or any Docker host"] --> folder
 ```
 
-Only `main` publishes. A green publish creates a release whose notes list every app added, changed,
-hidden or removed, and [CHANGELOG.md](CHANGELOG.md) says why.
+Only `main` is published to Eight.ly boxes. Every change reaches it through a pull request.
+
+## Use an app yourself
+
+1. Find the app in its folder: `{group}/{subcategory}/{app-name}/`.
+2. Open `docker-compose.yml`. Settings written as `${NAME}` are yours to fill in.
+3. Run it with `docker compose up -d`.
+
+Apps that keep content (media, downloads) expect it on one shared storage path, so your download
+client and media tools see the same files. App settings and databases live in a separate app folder.
+Both locations are variables you can point anywhere.
 
 ## Add or fix an app
 
-1. Put three files in `{group}/{subcategory}/{app-name}/`:
-   - `docker-compose.yml`, built from the app's own current upstream compose;
-   - `metadata.json`, its name, description, links, author and publisher;
-   - `icon.webp`, its icon.
-2. Run the checks in `scripts/` that cover what you changed. CI runs all of them.
-3. Prove it installs: start it on a test box running the current Eight.ly release, through the App Store.
-4. Add a line to `CHANGELOG.md` under the next release's heading.
-5. Open a pull request against `main`.
+Authors are welcome to submit and correct their own apps. [CONTRIBUTING.md](CONTRIBUTING.md) has the
+steps, the folder layout and the rules every template follows.
 
-To hide an app from the store without breaking installs, set `"deprecated": true` in its metadata.json.
-To move an app to another category, `git mv` its folder: nothing about an app lives anywhere else.
+## HomelabARR
 
-## More
+[HomelabARR CE](https://github.com/imogenlabs/homelabarr-ce) is the free, open-source project that
+feeds Eight.ly. It is meant to read this catalog. Today it ships its own set of apps and does not
+yet use this one.
 
-- [How templates are written](docs/templates.md): folders, groups, metadata.json, storage paths
-- [Releases and the changelog](docs/releases.md)
-- [The importer and its test box](scripts/README.md)
-- [Contributing](CONTRIBUTING.md) · [Security](SECURITY.md)
+## License
+
+The license for Imogen Labs' work here is [Apache-2.0](LICENSE). It covers our own work only: the
+template format, the way apps are generated, grouped and checked, and our curation.
+
+It does not cover the apps. App names, icons, container images and much of each listing come from the
+apps' authors and from the metadata published by Unraid Community Applications, each under its own
+terms. [NOTICE](NOTICE) says where things come from and how to ask for a credit to be fixed or an app
+to be removed.
+
+Security reports: [SECURITY.md](SECURITY.md).
 
 ---
 
