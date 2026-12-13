@@ -1,0 +1,23 @@
+---
+services:
+  duplicatearr:
+    hostname: duplicatearr
+    container_name: duplicatearr
+    image: ghcr.io/p1zzm1ssile/duplicatearr:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+    ports:
+      - 9894:9894/tcp
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/duplicatearr:/config:rw
+      - ${APPFOLDER}/duplicatearr/movies:/movies:rw
+      - ${APPFOLDER}/duplicatearr/tv:/tv:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

@@ -1,0 +1,21 @@
+---
+services:
+  bytebase:
+    hostname: bytebase
+    container_name: bytebase
+    image: bytebase/bytebase:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+    ports:
+      - 8080:8080/tcp
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/bytebase/var/opt/bytebase:/var/opt/bytebase:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

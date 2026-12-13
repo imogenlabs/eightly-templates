@@ -1,0 +1,21 @@
+---
+services:
+  zettelrobbe:
+    hostname: zettelrobbe
+    container_name: zettelrobbe
+    image: admonstrator/zettelrobbe:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+    ports:
+      - 3000:3000/tcp
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/paperless-ai:/app/data:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

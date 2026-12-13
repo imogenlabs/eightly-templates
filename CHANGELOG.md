@@ -6,6 +6,17 @@ published, and its GitHub release lists every app folder added, changed, hidden 
 
 A pull request that changes an app folder adds its entry here, under the next release's name.
 
+## catalog-2026.12.12.3
+
+20 apps added from Community Apps. Each installed and answered through the App Store screens on a test box running
+Eight.ly v3.0.1, on exactly the compose file and settings published here; the store's own copy of the icon was saved
+afterwards. None of them keeps data in an Unraid folder path or points at an address on its author's network.
+
+- **New:** AoNarr, AppFlowy Admin, BackIssue, Bytebase, Cleanarr, Cloud Billing Exporter, Duplicatearr, HaspelSync
+  (beta), PatchMon Exporter, PlexBridge, Reclaimerr, Semaphore Exporter, Stillwater, Talearr, Themerr, Zettelrobbe.
+- **A second publisher of an app already in the store:** Caddy with DNS modules (edbfi), Chrome (LinuxServer),
+  Kavita (LinuxServer), Redis (Bitnami Secure).
+
 ## catalog-2026.12.12.2
 
 - **Hidden from the store:** Readarr, Enpass and Jellyplist, whose upstream is gone (Michael, 29 Nov: "The

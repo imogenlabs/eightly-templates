@@ -1,0 +1,25 @@
+---
+services:
+  chrome-linuxserver:
+    hostname: chrome-linuxserver
+    container_name: chrome-linuxserver
+    image: lscr.io/linuxserver/chrome:latest
+    restart: unless-stopped
+    environment:
+      - PGID=100
+      - PUID=99
+      - TZ=UTC
+      - CHROME_CLI=https://www.linuxserver.io/
+      - UMASK=022
+    ports:
+      - 3000:3000/tcp
+      - 3001:3001/tcp
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/chrome-linuxserver/config:/config:rw
+    shm_size: 1gb
+networks:
+  proxy:
+    driver: bridge
+    external: true

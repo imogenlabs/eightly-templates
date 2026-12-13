@@ -1,0 +1,19 @@
+---
+services:
+  appflowy-admin:
+    hostname: appflowy-admin
+    container_name: appflowy-admin
+    image: appflowyinc/admin_frontend:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - APPFLOWY_GOTRUE_BASE_URL=http://AppFlowy-GoTrue:9999
+      - APPFLOWY_BASE_URL=http://AppFlowy-Cloud:8000
+    networks:
+      - proxy
+networks:
+  proxy:
+    driver: bridge
+    external: true
