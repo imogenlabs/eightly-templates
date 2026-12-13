@@ -1,0 +1,13 @@
+{
+  "author": "slowz3r",
+  "description": "Dupearr finds duplicate movies and TV episodes in your Plex libraries, keeps the best copy according to your own rules and removes the others. It adds what Radarr and Sonarr know about every copy (quality, source, custom-format score, release group, which instance tracks it), ranks the copies with an ordered decision profile (for example: highest resolution, then HDR, then remux) and explains every decision before anything happens.\n\n**This app deletes media files.** It starts in its safest state: dry run is ON, so approved removals are only simulated and logged, and manual approval is ON, so nothing is queued until you approve a duplicate group yourself. Files are only removed after you turn dry run off (Settings - Media Management) AND approve a group. More guards: files younger than 7 days are never removed, each run stops at 25 files or 500 GB, the kept copy is re-verified right before every removal, a group always keeps at least one copy, suspicious matches are held for review and never auto-approved, and every action is logged and marked permanent or restorable. Turn on the recycle bin in Radarr/Sonarr and in Dupearr before you switch dry run off, and keep backups of anything you cannot replace.\n\nWhat sets it apart: removals go through the Radarr or Sonarr instance that owns the file (so it is not downloaded again), through Plex, or into Dupearr's own recycle bin with one-click restore. Hardlinked copies that are still seeding are recognised and count as 0 bytes reclaimable, a 4K and a 1080p copy managed by separate Radarr/Sonarr instances are kept on purpose, Plex optimized versions are never touched, editions (Director's Cut, Extended), 3D and different-language copies are kept apart, and full Blu-ray/DVD disc backups count as one copy and are kept by default.\n\nArr-style web UI and API on port 3873: login, API key, scheduled scans, backups, notifications and webhooks. The first login asks for a one-time setup code printed in the container log. Map /data to the same host folder your Plex and Radarr/Sonarr containers use (TRaSH layout: ${POOL_ROOT:-/mnt}/data) for filesystem removals, the recycle bin and hardlink detection. Beta: pre-1.0 software.",
+  "displayName": "dupearr",
+  "iconUrl": "https://raw.githubusercontent.com/sl0wz3r/dupearr/main/unraid/icon.png",
+  "name": "dupearr",
+  "projectUrl": "https://github.com/sl0wz3r/dupearr",
+  "publisher": "sl0wz3r",
+  "source": "unraid-ca",
+  "supportUrl": "https://github.com/sl0wz3r/dupearr/issues",
+  "iconSource": "https://raw.githubusercontent.com/sl0wz3r/dupearr/main/unraid/icon.png",
+  "iconSha256": "1d19de51ddde7c20d85e79a76406448c1bec10af34619a181ae62499ec9947d7"
+}

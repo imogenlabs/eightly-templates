@@ -1,0 +1,21 @@
+---
+services:
+  watchmymedia:
+    hostname: watchmymedia
+    container_name: watchmymedia
+    image: ghcr.io/watchmymedia/watchmymedia:latest
+    restart: unless-stopped
+    environment:
+      - PGID=100
+      - PUID=99
+      - TZ=UTC
+      - UMASK=022
+      - NVIDIA_VISIBLE_DEVICES=
+      - NVIDIA_DRIVER_CAPABILITIES=all
+    network_mode: host
+    volumes:
+      - ${APPFOLDER}/watchmymedia:/config:rw
+      - ${POOL_ROOT:-/mnt}/Movies:/movies:ro
+      - ${POOL_ROOT:-/mnt}/TV:/tv:ro
+      - ${POOL_ROOT:-/mnt}/Recordings:/recordings:rw
+      - ${APPFOLDER}/watchmymedia/transcode:/transcode:rw

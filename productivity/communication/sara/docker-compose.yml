@@ -1,0 +1,38 @@
+---
+services:
+  sara:
+    hostname: sara
+    container_name: sara
+    image: ghcr.io/farena-ai/sara:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - SARA_SECURE_COOKIES=0
+      - SARA_TRUST_PROXY=0
+    ports:
+      - 7860:7860/tcp
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/sara:/data:rw
+    cap_drop:
+      - ALL
+    cap_add:
+      - SETUID
+      - SETGID
+      - CHOWN
+      - FOWNER
+      - DAC_OVERRIDE
+      - KILL
+    security_opt:
+      - no-new-privileges:true
+    logging:
+      options:
+        max-size: 10m
+        max-file: "3"
+networks:
+  proxy:
+    driver: bridge
+    external: true

@@ -1,0 +1,39 @@
+---
+services:
+  rct-manager:
+    hostname: rct-manager
+    container_name: rct-manager
+    image: giiibates/rct-manager:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - BIND_ADDRESS=0.0.0.0
+      - BIND_PORT=8000
+      - ALLOW_NON_LOOPBACK_BIND=true
+      - DOCS_PUBLIC=false
+      - LOG_LEVEL=INFO
+      - HMAC_SECRET=${HMAC_SECRET}
+    ports:
+      - 8000:8000/tcp
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/rct-manager/data:/app/data:rw
+    stop_grace_period: 60s
+    security_opt:
+      - no-new-privileges:true
+    cap_drop:
+      - ALL
+    cap_add:
+      - CHOWN
+      - SETUID
+      - SETGID
+    read_only: true
+    tmpfs:
+      - /tmp:rw,noexec,nosuid,nodev,size=1m,mode=1777
+networks:
+  proxy:
+    driver: bridge
+    external: true

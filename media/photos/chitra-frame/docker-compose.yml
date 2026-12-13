@@ -1,0 +1,21 @@
+---
+services:
+  chitra-frame:
+    hostname: chitra-frame
+    container_name: chitra-frame
+    image: ghcr.io/233-solutions-inc/chitra-frame:latest
+    restart: unless-stopped
+    environment:
+      - PGID=100
+      - PUID=99
+      - TZ=
+      - CHITRA_FRAME_WEB_PASSWORD=
+      - CHITRA_FRAME_WEB=on
+      - CHITRA_FRAME_WEB_PORT=8099
+      - CHITRA_FRAME_TV_HOST=
+    network_mode: host
+    volumes:
+      - ${APPFOLDER}/chitra-frame:/config:rw
+      - ${APPFOLDER}/chitra-frame/photos:/photos:ro
+    tmpfs:
+      - /tmp:rw,exec,nosuid,size=512m

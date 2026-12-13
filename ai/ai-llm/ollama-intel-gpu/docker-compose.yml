@@ -1,0 +1,28 @@
+---
+services:
+  ollama-intel-gpu:
+    hostname: ollama-intel-gpu
+    container_name: ollama-intel-gpu
+    image: spaceinvaderone/ollama-intel-gpu:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - OLLAMA_ORIGINS=*
+      - ONEAPI_DEVICE_SELECTOR=level_zero:0
+      - OLLAMA_NUM_PARALLEL=1
+      - OLLAMA_NUM_CTX=4096
+      - OLLAMA_KEEP_ALIVE=5m
+    ports:
+      - 11434:11434/tcp
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/ollama-intel-gpu:/root/.ollama:rw
+    devices:
+      - /dev/dri
+networks:
+  proxy:
+    driver: bridge
+    external: true

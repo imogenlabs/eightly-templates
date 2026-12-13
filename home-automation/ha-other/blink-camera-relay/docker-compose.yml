@@ -1,0 +1,19 @@
+---
+services:
+  blink-camera-relay:
+    hostname: blink-camera-relay
+    container_name: blink-camera-relay
+    image: ghcr.io/centauri/blink-camera-relay:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - BRIDGE_HOST=
+      - BRIDGE_ADMIN_PASSWORD=${BRIDGE_ADMIN_PASSWORD}
+    network_mode: host
+    volumes:
+      - ${APPFOLDER}/blink-camera-relay:/data:rw
+    stop_grace_period: 90s
+    tmpfs:
+      - /run/blink:mode=0700

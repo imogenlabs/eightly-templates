@@ -1,0 +1,54 @@
+---
+services:
+  paperless-printer:
+    hostname: paperless-printer
+    container_name: paperless-printer
+    image: ghcr.io/jak/paperless-printer:2
+    restart: unless-stopped
+    environment:
+      - PGID=100
+      - PUID=99
+      - TZ=UTC
+      - CUPS_ADMIN_PASSWORD=
+      - PRINTER_NAME=Paperless Printer
+      - PRINTER_LOCATION=
+      - PAPER_SIZE=A4
+      - UMASK=0000
+      - CUPS_ALLOW_FROM=@LOCAL
+      - OUTPUT_LABEL=2
+      - PRINTER_ID=Paperless_Printer
+      - CUPS_ADMIN_USER=admin
+      - ADVERTISED_HOST=
+      - CUPS_SERVER_ALIAS=*
+      - CUPS_WEB_INTERFACE=yes
+      - AVAHI_ENABLED=yes
+      - AVAHI_IPV6=no
+      - CUPS_LOG_LEVEL=warn
+    ports:
+      - 631:631/tcp
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/paperless-printer/output:/mnt/output:rw
+      - ${APPFOLDER}/paperless-printer/spool:/var/spool:rw
+    cap_drop:
+      - ALL
+    cap_add:
+      - CHOWN
+      - DAC_OVERRIDE
+      - FOWNER
+      - SETUID
+      - SETGID
+      - KILL
+      - NET_BIND_SERVICE
+      - SYS_CHROOT
+    security_opt:
+      - no-new-privileges:true
+    read_only: true
+    tmpfs:
+      - /run
+      - /tmp
+networks:
+  proxy:
+    driver: bridge
+    external: true

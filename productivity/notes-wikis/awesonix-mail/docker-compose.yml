@@ -1,0 +1,53 @@
+---
+services:
+  awesonix-mail:
+    hostname: awesonix-mail
+    container_name: awesonix-mail
+    image: ghcr.io/awesonix-com/awesonix-mail:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - AWESONIX_MAIL_DATABASE_HOST=
+      - AWESONIX_MAIL_DATABASE_PORT=3306
+      - AWESONIX_MAIL_DATABASE_NAME=awesonix_mail
+      - AWESONIX_MAIL_DATABASE_USER=awesonix
+      - AWESONIX_MAIL_DATABASE_PASSWORD=
+      - AWESONIX_MAIL_ATTACHMENT_LIMIT_MIB=20
+      - AWESONIX_MAIL_SETUP_TOKEN_MINUTES=30
+      - AWESONIX_MAIL_AI_DURABLE_ANALYSIS=true
+      - AWESONIX_MAIL_AI_DURABLE_BRIEFINGS=true
+      - AWESONIX_MAIL_AI_COMPLETION_NOTIFICATIONS=true
+      - AWESONIX_MAIL_TRUSTED_PROXIES=
+      - AWESONIX_MAIL_ENV=production
+      - AWESONIX_MAIL_DEBUG_LOG_ADDRESS=off
+      - AWESONIX_MAIL_DEBUG_TOKEN_MINUTES=60
+      - AWESONIX_MAIL_LOCAL_DIAGNOSTICS=off
+      - AWESONIX_MAIL_LOCAL_DIAGNOSTICS_OWNER=
+    ports:
+      - 8180:8180/tcp
+      - 8182:8182/tcp
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/awesonix-mail/mail:/srv/mail:rw
+      - ${APPFOLDER}/awesonix-mail/secrets:/srv/secrets:rw
+      - ${APPFOLDER}/awesonix-mail/logs:/srv/logs:rw
+    read_only: true
+    security_opt:
+      - no-new-privileges:true
+    cap_drop:
+      - ALL
+    cap_add:
+      - CHOWN
+      - SETGID
+      - SETUID
+    mem_limit: 2g
+    cpus: 2
+    pids_limit: 512
+    stop_grace_period: 120s
+networks:
+  proxy:
+    driver: bridge
+    external: true

@@ -1,0 +1,28 @@
+---
+services:
+  msf-docker:
+    hostname: msf-docker
+    container_name: msf-docker
+    image: ghcr.io/scoltzero/msf:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - MSF_RUNTIME=docker
+      - MSF_DATA_DIR=/opt/msf
+      - MSF_DOCKER_NETWORK_MODE=macvlan-tun
+      - MSF_DOCKER_CLEANUP_NETWORK_ON_EXIT=false
+    ports:
+      - 7777:7777/tcp
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/msf-docker:/opt/msf:rw
+    cap_add:
+      - NET_ADMIN
+      - NET_RAW
+networks:
+  proxy:
+    driver: bridge
+    external: true

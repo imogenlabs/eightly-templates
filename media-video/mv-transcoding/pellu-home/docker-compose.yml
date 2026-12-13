@@ -1,0 +1,18 @@
+---
+services:
+  pellu-home:
+    hostname: pellu-home
+    container_name: pellu-home
+    image: ghcr.io/yonikrispil/pellu-home:latest
+    restart: unless-stopped
+    environment:
+      - PGID=100
+      - PUID=99
+      - TZ=UTC
+      - PELLU_ADMIN_PASSWORD=
+      - PELLU_NAME=
+      - PELLU_ADVERTISE_ADDRESS=
+    network_mode: host
+    volumes:
+      - ${APPFOLDER}/pellu-home:/config:rw
+      - ${APPFOLDER}/pellu-home/media/Media:/media/Media:ro

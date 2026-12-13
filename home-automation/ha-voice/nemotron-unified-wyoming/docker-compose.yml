@@ -1,0 +1,45 @@
+---
+services:
+  nemotron-unified-wyoming:
+    hostname: nemotron-unified-wyoming
+    container_name: nemotron-unified-wyoming
+    image: ghcr.io/marco-taylor/nemotron-unified-wyoming:latest
+    restart: unless-stopped
+    environment:
+      - PGID=100
+      - PUID=99
+      - TZ=UTC
+      - THREADS=2
+      - MAX_AUDIO_SECONDS=120
+      - MAX_CONNECTIONS=8
+      - CLIENT_TIMEOUT_SECONDS=30
+      - LOG_LEVEL=info
+      - LOG_TRANSCRIPTS=false
+    ports:
+      - 10310:10300/tcp
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/nemotron-unified-wyoming/models/L37-runtime:/models:rw
+    read_only: true
+    cap_drop:
+      - ALL
+    cap_add:
+      - SETUID
+      - SETGID
+    security_opt:
+      - no-new-privileges:true
+    mem_limit: 4g
+    cpus: 4
+    pids_limit: 128
+    stop_grace_period: 60s
+    tmpfs:
+      - /tmp:size=16m,noexec,nosuid,nodev
+    logging:
+      options:
+        max-size: 10m
+        max-file: "3"
+networks:
+  proxy:
+    driver: bridge
+    external: true

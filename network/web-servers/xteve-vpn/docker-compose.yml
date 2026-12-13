@@ -1,0 +1,26 @@
+---
+services:
+  xteve-vpn:
+    hostname: xteve-vpn
+    container_name: xteve-vpn
+    image: alturismo/xteve_vpn:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - LOCAL_NET=${LOCAL_NET}
+      - OPENVPN_FILE=${OPENVPN_FILE}
+    ports:
+      - 34400:34400/tcp
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/xteve-vpn/root/.xteve:/root/.xteve:rw
+      - ${APPFOLDER}/xteve-vpn/config:/config:rw
+      - ${APPFOLDER}/xteve-vpn/tmp/xteve:/tmp/xteve:rw
+    privileged: true
+networks:
+  proxy:
+    driver: bridge
+    external: true

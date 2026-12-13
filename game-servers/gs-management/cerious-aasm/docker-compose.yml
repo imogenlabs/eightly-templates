@@ -1,0 +1,22 @@
+---
+services:
+  cerious-aasm:
+    hostname: cerious-aasm
+    container_name: cerious-aasm
+    image: ghcr.io/ryoucerious/cerious-aasm:latest
+    restart: unless-stopped
+    environment:
+      - PGID=100
+      - PUID=99
+      - TZ=UTC
+      - UMASK=000
+      - AASM_PORT=3000
+      - AASM_AUTH_ENABLED=false
+      - AASM_USERNAME=admin
+      - AASM_PASSWORD=
+      - AASM_NETWORK=host
+      - NODE_ENV=production
+    network_mode: host
+    volumes:
+      - ${APPFOLDER}/cerious-aasm/data:/home/aasm/.local/share/cerious-aasm:rw
+      - ${APPFOLDER}/cerious-aasm/config:/home/aasm/.config:rw

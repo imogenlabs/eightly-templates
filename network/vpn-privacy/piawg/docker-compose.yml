@@ -1,0 +1,38 @@
+---
+services:
+  piawg:
+    hostname: piawg
+    container_name: piawg
+    image: ghcr.io/kevinkvcc/piawg:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - PIAWG_ENDPOINT_PORT=
+      - PIAWG_DNS1=1.1.1.1
+      - PIAWG_DNS2=
+      - PIAWG_PORT=443
+      - PIAWG_SUBNET=10.8.1
+      - PIAWG_MTU=1350
+      - PIAWG_ALLOWED_IPS=0.0.0.0/0
+      - PIAWG_KEEPALIVE=25
+      - PIAWG_USE_PSK=1
+      - PIAWG_LAN_BYPASS=
+      - PIAWG_EGRESS_DEV=
+      - PIAWG_HOST=${PIAWG_HOST}
+    ports:
+      - 443:443/udp
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/piawg:/etc/amnezia/amneziawg:rw
+    cap_add:
+      - NET_ADMIN
+    devices:
+      - /dev/net/tun
+    init: true
+networks:
+  proxy:
+    driver: bridge
+    external: true

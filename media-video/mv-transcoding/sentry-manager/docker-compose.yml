@@ -1,0 +1,43 @@
+---
+services:
+  sentry-manager:
+    hostname: sentry-manager
+    container_name: sentry-manager
+    image: ghcr.io/sentry-six/sentry-manager:latest
+    restart: unless-stopped
+    environment:
+      - PGID=100
+      - PUID=99
+      - TZ=UTC
+      - FOOTAGE_PATH=/footage/tesla
+      - VEHICLE_NAME=Tesla
+      - NVIDIA_VISIBLE_DEVICES=
+      - NVIDIA_DRIVER_CAPABILITIES=compute,video,utility
+      - TLS_HOSTNAMES=
+      - UPDATE_CHECK=on
+    ports:
+      - 9000:9000/tcp
+      - 10000:10000/tcp
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/sentry-six-manager:/data:rw
+      - ${POOL_ROOT:-/mnt}/tesla/:/footage/tesla:rw
+    stop_grace_period: 60s
+    cap_drop:
+      - ALL
+    cap_add:
+      - SYS_ADMIN
+      - DAC_READ_SEARCH
+      - DAC_OVERRIDE
+      - SETUID
+      - SETGID
+      - SETPCAP
+      - CHOWN
+      - KILL
+    security_opt:
+      - no-new-privileges:true
+networks:
+  proxy:
+    driver: bridge
+    external: true

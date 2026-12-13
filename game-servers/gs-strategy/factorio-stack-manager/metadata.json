@@ -1,0 +1,16 @@
+{
+  "author": "factorio-stack-manager",
+  "description": "Run and manage **many Factorio dedicated servers** from one web UI.\n\nThis container is the manager only. It creates each Factorio server as its own\nsibling container through the Docker socket, so servers keep running across a\nmanager update and are managed entirely from the UI: create, start/stop, live\nRCON console and container logs, saves and backups, mods and shared modpacks,\nmap-generation settings with per-planet previews, whitelists, and per-server\nFactorio version.\n\nOptionally, each server can be reachable at its own subdomain with no port number\nto type (for example factory1.yourdomain.com), using Cloudflare DNS SRV records\nplus a built-in DDNS job. That is configured in the UI, not here, and the app\nworks fine without it.\n\nBefore you start\n\nPick a contiguous UDP port range for your games (default 34197-34297) and\nforward it on your router to this server, using the SAME external and internal\nports. The manager only ever hands out ports from that range, so every server it\ncreates is reachable.\nSet ADMIN_PASSWORD below. It is the only required setting.\n\nNotes\n\nThe manager runs in privileged mode and controls the host Docker daemon through\nthe Docker socket. This is required to create and manage sibling Factorio\ncontainers. Treat access to its web UI as equivalent to host administrator access,\nand do not expose it directly to the internet.\nGame ports are published by the individual server containers, not by this one,\nso there are no game ports to map here.\nThe Factorio servers it creates appear in the Docker tab without their own\ntemplates. That is expected — manage them from this app's UI.\nRCON is never exposed off the host and never appears in DNS.\nThe Space Age mods ship with the game and require the DLC; they are enabled,\nnever downloaded.",
+  "displayName": "factorio-stack-manager",
+  "iconUrl": "https://raw.githubusercontent.com/BrennanWoodbury/factorio-stack-manager/main/icon.png",
+  "name": "factorio-stack-manager",
+  "projectUrl": "https://github.com/BrennanWoodbury/factorio-stack-manager",
+  "publisher": "brennanwoodbury",
+  "requiredEnv": [
+    "ADMIN_PASSWORD"
+  ],
+  "source": "unraid-ca",
+  "supportUrl": "https://github.com/BrennanWoodbury/factorio-stack-manager/issues/new?template=unraid-support.yml",
+  "iconSource": "https://raw.githubusercontent.com/BrennanWoodbury/factorio-stack-manager/main/icon.png",
+  "iconSha256": "4050dac69415435beaff55c7cbf4d39def99f250f7ace37041ae764e04532697"
+}

@@ -1,0 +1,26 @@
+---
+services:
+  lansweeper-network-discovery:
+    hostname: lansweeper-network-discovery
+    container_name: lansweeper-network-discovery
+    image: ghcr.io/007darkmatter5/lansweeper-network-discovery:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=Etc/UTC
+      - LINKING_CODE=
+      - HUB_PORT=59525
+      - SETUP_PORT=59526
+      - PASSIVE_ONLY=
+      - ENABLE_SENSOR=true
+      - HUB_CODE=
+      - HUB_HOSTNAME=
+      - LOG_LEVEL=Information
+    network_mode: host
+    volumes:
+      - ${APPFOLDER}/lansweeper-network-discovery:/config:rw
+    cap_add:
+      - NET_RAW
+      - NET_ADMIN
+    stop_grace_period: 60s

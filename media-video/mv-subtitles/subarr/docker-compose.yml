@@ -1,0 +1,36 @@
+---
+services:
+  subarr:
+    hostname: subarr
+    container_name: subarr
+    image: ghcr.io/jetring1992/subarr:latest
+    restart: unless-stopped
+    environment:
+      - PGID=100
+      - PUID=99
+      - TZ=America/New_York
+      - NVIDIA_VISIBLE_DEVICES=
+      - SONARR_API_KEY=
+      - RADARR_API_KEY=
+    ports:
+      - 6464:6464/tcp
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/subarr:/config:rw
+      - ${POOL_ROOT:-/mnt}/Media:/media:rw
+    read_only: true
+    tmpfs:
+      - /tmp:size=2g
+    security_opt:
+      - no-new-privileges:true
+    cap_drop:
+      - ALL
+    cap_add:
+      - CHOWN
+      - SETUID
+      - SETGID
+networks:
+  proxy:
+    driver: bridge
+    external: true

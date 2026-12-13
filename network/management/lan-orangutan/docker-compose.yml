@@ -1,0 +1,19 @@
+---
+services:
+  lan-orangutan:
+    hostname: lan-orangutan
+    container_name: lan-orangutan
+    image: ghcr.io/291-group/lan-orangutan:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=Europe/Berlin
+      - ORANGUTAN_PORT=291
+    network_mode: host
+    volumes:
+      - ${APPFOLDER}/lan-orangutan:/var/lib/lan-orangutan:rw
+    cap_add:
+      - NET_RAW
+      - NET_ADMIN
+      - NET_BIND_SERVICE
