@@ -1,41 +1,37 @@
-version: "3"
 services:
   atlas-cmms:
-    image: intelloop/atlas-cmms-frontend:latest
+    hostname: atlas-cmms
     container_name: atlas-cmms
+    image: intelloop/atlas-cmms-frontend:latest
     restart: unless-stopped
-    ports:
-      - 3000:3000
+    depends_on:
+      - atlas-cmms-api
     environment:
-      - PUID=${PUID:-1000}
-      - PGID=${PGID:-1000}
-      - TZ=${TZ}
-      - API_URL=${API_URL:-/api}
-      - NODE_ENV=${NODE_ENV:-production}
-      - ENABLE_SSO=${ENABLE_SSO:-false}
-      - INVITATION_VIA_EMAIL=${INVITATION_VIA_EMAIL:-false}
-      - CLOUD_VERSION=${CLOUD_VERSION:-false}
-      - LDAP_ENABLED=${LDAP_ENABLED:-false}
+      - TZ=${TZ:-UTC}
+      - API_URL=/api
+      - NODE_ENV=production
+      - ENABLE_SSO=false
+      - INVITATION_VIA_EMAIL=false
+      - CLOUD_VERSION=false
+      - LDAP_ENABLED=false
+      - HOME_URL=https://atlas-cmms.com
+      - PADDLE_ENVIRONMENT=sandbox
+      - SENTRY_ENVIRONMENT=production
       # The front end's start script (runtime-env-cra) fails on any name from the
       # image's .env that is unset or empty, so "nothing" is a single space, as in
       # upstream's compose file.
-      - "GOOGLE_TRACKING_ID= "
-      - HOME_URL=https://atlas-cmms.com
       - "GOOGLE_KEY= "
+      - "GOOGLE_TRACKING_ID= "
       - "OAUTH2_PROVIDER= "
       - "LOGO_PATHS= "
       - "CUSTOM_COLORS= "
       - "BRAND_CONFIG= "
       - "DEMO_LINK= "
       - "PADDLE_SECRET_TOKEN= "
-      - PADDLE_ENVIRONMENT=production
       - "RECAPTCHA_SITE_KEY= "
       - "CLARITY_ID= "
       - "SENTRY_DSN= "
-      - SENTRY_ENVIRONMENT=production
       - "SENTRY_RELEASE= "
-    volumes:
-      - ${APPFOLDER}/atlas-cmms:/config
     networks:
       - proxy
     healthcheck:
@@ -44,6 +40,132 @@ services:
       timeout: 5s
       retries: 5
       start_period: 30s
+  atlas-cmms-api:
+    hostname: atlas-cmms-api
+    container_name: atlas-cmms-api
+    image: intelloop/atlas-cmms-backend:latest
+    restart: unless-stopped
+    depends_on:
+      atlas-cmms-db:
+        condition: service_healthy
+      atlas-cmms-minio:
+        condition: service_started
+    environment:
+      - TZ=${TZ:-UTC}
+      - DB_URL=atlas-cmms-db/atlas
+      - DB_USER=atlas
+      - DB_PWD=${ATLAS_CMMS_DB_PASSWORD}
+      # Where the browser reaches the app. Change it to the address you open it at
+      # (for example http://192.168.1.20:3187) so links and attachments resolve.
+      - PUBLIC_API_URL=${PUBLIC_SERVER_URL:-http://localhost:3187}/api
+      - PUBLIC_FRONT_URL=${PUBLIC_SERVER_URL:-http://localhost:3187}
+      - PUBLIC_MINIO_ENDPOINT=${PUBLIC_SERVER_URL:-http://localhost:3187}/storage
+      - JWT_SECRET_KEY=${ATLAS_CMMS_JWT_SECRET_KEY}
+      - MINIO_ENDPOINT=http://atlas-cmms-minio:9000
+      - MINIO_BUCKET=atlas-bucket
+      - MINIO_ACCESS_KEY=atlas
+      - MINIO_SECRET_KEY=${ATLAS_CMMS_MINIO_PASSWORD}
+      - STORAGE_TYPE=minio
+      - INVITATION_VIA_EMAIL=false
+      - ENABLE_EMAIL_NOTIFICATIONS=false
+      - ENABLE_SSO=false
+      - LICENSE_FINGERPRINT_REQUIRED=false
+      - PADDLE_ENVIRONMENT=sandbox
+      - ENABLE_CORS=false
+      - MAIL_TYPE=smtp
+      - SINGLE_INGRESS=true
+      - LDAP_ENABLED=false
+      - LDAP_SYNC_ENABLED=false
+      - LDAP_SYNC_CREATE=false
+      - LDAP_SYNC_UPDATE=false
+      - LDAP_SYNC_DISABLE=false
+      - GCP_BUCKET_NAME=${GCP_BUCKET_NAME:-}
+      - GCP_JSON=${GCP_JSON:-}
+      - GCP_PROJECT_ID=${GCP_PROJECT_ID:-}
+      - MAIL_RECIPIENTS=${MAIL_RECIPIENTS:-}
+      - SMTP_PWD=${SMTP_PWD:-}
+      - SMTP_USER=${SMTP_USER:-}
+      - SMTP_FROM=${SMTP_FROM:-}
+      - SMTP_HOST=${SMTP_HOST:-}
+      - SMTP_PORT=${SMTP_PORT:-}
+      - OAUTH2_PROVIDER=${OAUTH2_PROVIDER:-}
+      - OAUTH2_CLIENT_ID=${OAUTH2_CLIENT_ID:-}
+      - OAUTH2_CLIENT_SECRET=${OAUTH2_CLIENT_SECRET:-}
+      - LICENSE_KEY=${LICENSE_KEY:-}
+      - ALLOWED_ORGANIZATION_ADMINS=${ALLOWED_ORGANIZATION_ADMINS:-}
+      - LOGO_PATHS=${LOGO_PATHS:-}
+      - CUSTOM_COLORS=${CUSTOM_COLORS:-}
+      - BRAND_CONFIG=${BRAND_CONFIG:-}
+      - PADDLE_API_KEY=${PADDLE_API_KEY:-}
+      - PADDLE_WEBHOOK_SECRET_KEY=${PADDLE_WEBHOOK_SECRET_KEY:-}
+      - KEYGEN_PRODUCT_TOKEN=${KEYGEN_PRODUCT_TOKEN:-}
+      - SENDGRID_API_KEY=${SENDGRID_API_KEY:-}
+      - SENDGRID_FROM_EMAIL=${SENDGRID_FROM_EMAIL:-}
+      - SENDGRID_CONTACT_LIST_ID=${SENDGRID_CONTACT_LIST_ID:-}
+      - RECAPTCHA_SECRET_KEY=${RECAPTCHA_SECRET_KEY:-}
+      - TRUSTED_PROXY_IPS=${TRUSTED_PROXY_IPS:-}
+    volumes:
+      - ${APPFOLDER}/atlas-cmms/logo:/app/static/images
+      - ${APPFOLDER}/atlas-cmms/config:/app/static/config
+    networks:
+      - proxy
+  atlas-cmms-db:
+    hostname: atlas-cmms-db
+    container_name: atlas-cmms-db
+    image: postgres:16-alpine
+    restart: unless-stopped
+    environment:
+      - POSTGRES_DB=atlas
+      - POSTGRES_USER=atlas
+      - POSTGRES_PASSWORD=${ATLAS_CMMS_DB_PASSWORD}
+    volumes:
+      - ${APPFOLDER}/atlas-cmms/db:/var/lib/postgresql/data
+    networks:
+      - proxy
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U atlas -d atlas"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+  atlas-cmms-minio:
+    hostname: atlas-cmms-minio
+    container_name: atlas-cmms-minio
+    # MinIO stopped publishing free images; upstream's compose uses this maintained fork.
+    image: pgsty/silo:latest
+    restart: unless-stopped
+    # Upstream runs it as root so it can write the bind folder.
+    user: "0:0"
+    command: server --address ":9000" --console-address ":9001" /data
+    environment:
+      - MINIO_ROOT_USER=atlas
+      - MINIO_ROOT_PASSWORD=${ATLAS_CMMS_MINIO_PASSWORD}
+    volumes:
+      - ${APPFOLDER}/atlas-cmms/minio:/data
+    networks:
+      - proxy
+  atlas-cmms-nginx:
+    hostname: atlas-cmms-nginx
+    container_name: atlas-cmms-nginx
+    image: nginx:alpine
+    restart: unless-stopped
+    depends_on:
+      - atlas-cmms
+      - atlas-cmms-api
+      - atlas-cmms-minio
+    # One address for the web app, /api and /storage, as upstream's compose does.
+    # 3000 is taken by another app on the box, so it is opened on 3187.
+    ports:
+      - 3187:80/tcp
+    volumes:
+      - ${APPFOLDER}/atlas-cmms/nginx/default.conf:/etc/nginx/conf.d/default.conf:ro
+    networks:
+      - proxy
+    healthcheck:
+      test: ["CMD-SHELL", "wget -q -O /dev/null http://127.0.0.1:80/ || exit 1"]
+      interval: 15s
+      timeout: 5s
+      retries: 5
+      start_period: 90s
     labels:
       - "traefik.enable=true"
       - "traefik.docker.network=proxy"
@@ -53,7 +175,7 @@ services:
       - "traefik.http.routers.atlas-cmms-rtr.tls.certresolver=cloudflare"
       - "traefik.http.routers.atlas-cmms-rtr.middlewares=chain-authelia@file"
       - "traefik.http.routers.atlas-cmms-rtr.service=atlas-cmms-svc"
-      - "traefik.http.services.atlas-cmms-svc.loadbalancer.server.port=3000"
+      - "traefik.http.services.atlas-cmms-svc.loadbalancer.server.port=80"
 networks:
   proxy:
     driver: bridge

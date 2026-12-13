@@ -3,13 +3,16 @@ services:
   aqtion-server-team-deathmatch:
     hostname: aqtion-server-team-deathmatch
     container_name: aqtion-server-team-deathmatch
-    image: aqtiongame/server:v51-bot27
+    image: aqtiongame/server:v53
     restart: unless-stopped
     environment:
       - PGID=${PGID:-1000}
       - PUID=${PUID:-1000}
       - TZ=${TZ:-UTC}
-      - PORT=27940
+      - PORT=27930
+      # The image rewrites motd.txt from this on every start.
+      - "MOTD=Welcome to AQtion Team Deathmatch. Play fair and have fun."
+      - RCON_PASSWORD=${AQTION_SERVER_TEAM_DEATHMATCH_RCON_PASSWORD}
       - HOSTNAME=AQtion TDM Server
       - TEAM_1_NAME=Red
       - TEAM_1_SKIN=male/ctf_r
@@ -18,26 +21,25 @@ services:
       - ROTATION=deepcanyon,cliff2,urban2,bwcity2p,tjt,murder,tokyo,passin,urban3remix,lumber,beer,actcity3,riot,urban
       - MAXCLIENTS=16
       - LOGFILE_NAME=tdm
-      - "ADDSTUFFCMD_BEGIN=say vers: $version gdrv: $gl_driver="
+      - "ADDSTUFFCMD_BEGIN=say vers: $$version gdrv: $$gl_driver="
       - TEAMDM=${TEAMDM:-1}
       - TEAM_3_NAME=UNUSED
       - TEAM_3_SKIN=UNUSED
     ports:
-      - 27940:27940/tcp
-      - 27940:27940/udp
+      - 27930:27930/tcp
+      - 27930:27930/udp
     networks:
       - proxy
     volumes:
-      - ${APPFOLDER}/aqtion-server-team-deathmatch/aq2server/action/motd.txt:/aq2server/action/motd.txt:ro
-      - ${APPFOLDER}/aqtion_server_tdm/maps:/aq2server/action/maps:rw
-      - ${APPFOLDER}/aqtion_server_tdm/logs:/aq2server/action/logs:rw
-      - ${APPFOLDER}/aqtion_server_tdm/demos:/aq2server/action/demos:rw
+      - ${APPFOLDER}/aqtion-server-team-deathmatch/maps:/aq2server/action/maps:rw
+      - ${APPFOLDER}/aqtion-server-team-deathmatch/logs:/aq2server/action/logs:rw
+      - ${APPFOLDER}/aqtion-server-team-deathmatch/demos:/aq2server/action/demos:rw
     healthcheck:
-      test: ["CMD-SHELL", "cat /proc/net/tcp /proc/net/tcp6 2>/dev/null | grep -qE '^ *[0-9]+: [0-9A-F]+:6D24 [0-9A-F]+:[0-9A-F]+ 0A ' || cat /proc/net/udp /proc/net/udp6 2>/dev/null | grep -qE '^ *[0-9]+: [0-9A-F]+:6D24 [0-9A-F]+:[0-9A-F]+ 07 ' # port 27940 listening"]
+      test: ["CMD-SHELL", "cat /proc/net/tcp /proc/net/tcp6 2>/dev/null | grep -qE '^ *[0-9]+: [0-9A-F]+:6D1A [0-9A-F]+:[0-9A-F]+ 0A ' || cat /proc/net/udp /proc/net/udp6 2>/dev/null | grep -qE '^ *[0-9]+: [0-9A-F]+:6D1A [0-9A-F]+:[0-9A-F]+ 07 ' # port 27930 listening"]
       interval: 30s
       timeout: 10s
       retries: 3
-      start_period: 30s
+      start_period: 15m
     labels:
       - "traefik.enable=true"
       - "traefik.docker.network=proxy"
@@ -47,7 +49,7 @@ services:
       - "traefik.http.routers.aqtion-server-team-deathmatch-rtr.tls.certresolver=cloudflare"
       - "traefik.http.routers.aqtion-server-team-deathmatch-rtr.middlewares=chain-authelia@file"
       - "traefik.http.routers.aqtion-server-team-deathmatch-rtr.service=aqtion-server-team-deathmatch-svc"
-      - "traefik.http.services.aqtion-server-team-deathmatch-svc.loadbalancer.server.port=27940"
+      - "traefik.http.services.aqtion-server-team-deathmatch-svc.loadbalancer.server.port=27930"
 networks:
   proxy:
     driver: bridge

@@ -1,17 +1,161 @@
-version: "3"
+---
+# InvenTree as upstream's docker-compose.yml runs it: server, background worker, PostgreSQL,
+# Redis cache and a Caddy proxy that serves the static and media files.
 services:
   inventree:
     image: ghcr.io/inventree/inventree:latest
     container_name: inventree
+    hostname: inventree
     restart: unless-stopped
+    depends_on:
+      inventree-db:
+        condition: service_healthy
+      inventree-redis:
+        condition: service_healthy
     environment:
-      # InvenTree's built-in SQLite database, kept in its data folder.
-      - INVENTREE_DB_ENGINE=sqlite3
-      - INVENTREE_DB_NAME=/home/inventree/data/database.sqlite3
-      - PUID=${PUID:-1000}
-      - PGID=${PGID:-1000}
-      - TZ=${TZ}
+      - TZ=${TZ:-UTC}
       - INVENTREE_SITE_URL=${INVENTREE_SITE_URL}
+      - INVENTREE_WEB_PORT=8000
+      - INVENTREE_USE_X_FORWARDED_HOST=True
+      - INVENTREE_USE_X_FORWARDED_PORT=True
+      - INVENTREE_USE_X_FORWARDED_PROTO=True
+      - INVENTREE_LOG_LEVEL=WARNING
+      - INVENTREE_PLUGINS_ENABLED=True
       - INVENTREE_AUTO_UPDATE=True
+      - INVENTREE_DB_ENGINE=postgresql
+      - INVENTREE_DB_NAME=inventree
+      - INVENTREE_DB_HOST=inventree-db
+      - INVENTREE_DB_PORT=5432
+      - INVENTREE_DB_USER=inventree
+      - INVENTREE_DB_PASSWORD=${INVENTREE_DB_PASSWORD}
+      - INVENTREE_CACHE_ENABLED=True
+      - INVENTREE_CACHE_HOST=inventree-redis
+      - INVENTREE_CACHE_PORT=6379
+      - INVENTREE_CACHE_PASSWORD=${INVENTREE_REDIS_PASSWORD}
+      - INVENTREE_GUNICORN_TIMEOUT=90
+      # The first sign-in; change the password after
+      - INVENTREE_ADMIN_USER=admin
+      - INVENTREE_ADMIN_PASSWORD=${INVENTREE_ADMIN_PASSWORD}
+      - INVENTREE_ADMIN_EMAIL=${INVENTREE_ADMIN_EMAIL}
     volumes:
       - ${APPFOLDER}/inventree:/home/inventree/data
+    networks:
+      - proxy
+    healthcheck:
+      test: ["CMD-SHELL", "invoke server-health --address http://127.0.0.1:8000"]
+      interval: 20s
+      timeout: 10s
+      retries: 10
+      start_period: 120s
+
+  inventree-worker:
+    image: ghcr.io/inventree/inventree:latest
+    container_name: inventree-worker
+    hostname: inventree-worker
+    restart: unless-stopped
+    command: invoke worker
+    depends_on:
+      inventree:
+        condition: service_healthy
+    environment:
+      - TZ=${TZ:-UTC}
+      - INVENTREE_SITE_URL=${INVENTREE_SITE_URL}
+      - INVENTREE_WEB_PORT=8000
+      - INVENTREE_LOG_LEVEL=WARNING
+      - INVENTREE_PLUGINS_ENABLED=True
+      - INVENTREE_DB_ENGINE=postgresql
+      - INVENTREE_DB_NAME=inventree
+      - INVENTREE_DB_HOST=inventree-db
+      - INVENTREE_DB_PORT=5432
+      - INVENTREE_DB_USER=inventree
+      - INVENTREE_DB_PASSWORD=${INVENTREE_DB_PASSWORD}
+      - INVENTREE_CACHE_ENABLED=True
+      - INVENTREE_CACHE_HOST=inventree-redis
+      - INVENTREE_CACHE_PORT=6379
+      - INVENTREE_CACHE_PASSWORD=${INVENTREE_REDIS_PASSWORD}
+    volumes:
+      - ${APPFOLDER}/inventree:/home/inventree/data
+    networks:
+      - proxy
+    healthcheck:
+      test: ["CMD-SHELL", "invoke worker-health"]
+      interval: 60s
+      timeout: 10s
+      retries: 3
+      start_period: 180s
+
+  inventree-proxy:
+    image: caddy:alpine
+    container_name: inventree-proxy
+    hostname: inventree-proxy
+    restart: unless-stopped
+    depends_on:
+      inventree:
+        condition: service_healthy
+    # 80 and 443 belong to the box, so InvenTree is opened on 8295
+    ports:
+      - 8295:80/tcp
+    volumes:
+      - ${APPFOLDER}/inventree/caddy/Caddyfile:/etc/caddy/Caddyfile
+      - ${APPFOLDER}/inventree/static:/var/www/static:ro
+      - ${APPFOLDER}/inventree/media:/var/www/media:ro
+    networks:
+      - proxy
+    healthcheck:
+      test: ["CMD", "wget", "--spider", "-q", "http://127.0.0.1:9090/api/system/health/"]
+      interval: 20s
+      timeout: 5s
+      retries: 10
+      start_period: 20s
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.inventree-rtr.entrypoints=https"
+      - "traefik.http.routers.inventree-rtr.rule=Host(`inventree.${DOMAIN}`)"
+      - "traefik.http.routers.inventree-rtr.tls=true"
+      - "traefik.http.routers.inventree-rtr.tls.certresolver=cloudflare"
+      - "traefik.http.routers.inventree-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.inventree-rtr.service=inventree-svc"
+      - "traefik.http.services.inventree-svc.loadbalancer.server.port=80"
+
+  inventree-db:
+    image: postgres:17-alpine
+    container_name: inventree-db
+    hostname: inventree-db
+    restart: unless-stopped
+    environment:
+      - POSTGRES_USER=inventree
+      - POSTGRES_PASSWORD=${INVENTREE_DB_PASSWORD}
+      - POSTGRES_DB=inventree
+    volumes:
+      - ${APPFOLDER}/inventree/db:/var/lib/postgresql/data
+    networks:
+      - proxy
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U inventree -d inventree"]
+      interval: 15s
+      timeout: 5s
+      retries: 10
+      start_period: 20s
+
+  inventree-redis:
+    image: redis:7-alpine
+    container_name: inventree-redis
+    hostname: inventree-redis
+    restart: unless-stopped
+    command: ["redis-server", "--requirepass", "${INVENTREE_REDIS_PASSWORD}", "--save", "", "--appendonly", "no"]
+    volumes:
+      - ${APPFOLDER}/inventree/redis:/data
+    networks:
+      - proxy
+    healthcheck:
+      test: ["CMD-SHELL", "redis-cli -a $$REDIS_PASSWORD ping | grep -q PONG"]
+      interval: 15s
+      timeout: 5s
+      retries: 10
+    environment:
+      - REDIS_PASSWORD=${INVENTREE_REDIS_PASSWORD}
+networks:
+  proxy:
+    driver: bridge
+    external: true

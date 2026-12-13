@@ -8,5 +8,18 @@
   "author": "dyon",
   "publisher": "dyonr",
   "iconSource": "https://raw.githubusercontent.com/DyonR/docker-templates/master/Icons/owncloud-client/owncloud-client-icon.jpg",
-  "iconSha256": "13bab5890bdd02f9fbe5168a0bac01cbc655b97cc29c7c393438de35406d62be"
+  "iconSha256": "13bab5890bdd02f9fbe5168a0bac01cbc655b97cc29c7c393438de35406d62be",
+  "requiredEnv": [
+    "REMOTE_SERVER",
+    "REMOTE_ACCOUNT_USER",
+    "REMOTE_ACCOUNT_PASSWORD"
+  ],
+  "configFiles": [
+    {
+      "path": "/opt/ownCloud/run.sh",
+      "seed": "seed/run.sh",
+      "reason": "upstream's run.sh exits on the first failed sync, so the container restarts in a loop whenever the owner's server is unreachable or the login is wrong; this copy logs the failure and retries.",
+      "docs": "https://github.com/DyonR/docker-owncloud-client"
+    }
+  ]
 }

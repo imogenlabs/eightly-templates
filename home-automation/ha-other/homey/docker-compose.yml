@@ -9,7 +9,11 @@ services:
       - PGID=${PGID:-1000}
       - PUID=${PUID:-1000}
       - TZ=${TZ:-UTC}
+    # host network: Homey finds devices by mDNS. Its web app answers on 4859 (https 4860, bridges 4861-4862).
     network_mode: host
+    ports:
+      - 4859:4859/tcp
     volumes:
       - ${APPFOLDER}/homey-shs:/homey/user:rw
+    # upstream: privileged is required for dbus and avahi-daemon
     privileged: true

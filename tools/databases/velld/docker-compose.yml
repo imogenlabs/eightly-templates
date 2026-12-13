@@ -1,12 +1,43 @@
-version: "3"
+---
 services:
   velld:
-    image: ghcr.io/dendianugerah/velld/api:latest
+    hostname: velld
     container_name: velld
+    image: ghcr.io/dendianugerah/velld/web:latest
+    restart: unless-stopped
+    depends_on:
+      - velld-api
+    environment:
+      - TZ=${TZ:-UTC}
+      # The browser calls the API at this address (the API's published port on this box).
+      - NEXT_PUBLIC_API_URL=${VELLD_API_URL:-http://localhost:8318}
+      - ALLOW_REGISTER=false
+    ports:
+      - 3318:3000/tcp
+    networks:
+      - proxy
+  velld-api:
+    hostname: velld-api
+    container_name: velld-api
+    image: ghcr.io/dendianugerah/velld/api:latest
     restart: unless-stopped
     environment:
-      - PUID=${PUID:-1000}
-      - PGID=${PGID:-1000}
-      - TZ=${TZ}
+      - TZ=${TZ:-UTC}
+      - JWT_SECRET=${VELLD_JWT_SECRET}
+      # Must be exactly 64 hex characters; the API exits at start-up otherwise.
+      - ENCRYPTION_KEY=${VELLD_ENCRYPTION_KEY}
+      - ADMIN_USERNAME_CREDENTIAL=${VELLD_ADMIN_USERNAME:-admin}
+      - ADMIN_PASSWORD_CREDENTIAL=${VELLD_ADMIN_PASSWORD}
+      - ALLOW_REGISTER=false
+    ports:
+      # 8080 belongs to the box, so the API is published on 8318.
+      - 8318:8080/tcp
+    networks:
+      - proxy
     volumes:
-      - ${APPFOLDER}/velld:/config
+      - ${APPFOLDER}/velld/data:/app/data:rw
+      - ${APPFOLDER}/velld/backups:/app/backups:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

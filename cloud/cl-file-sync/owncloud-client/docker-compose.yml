@@ -19,10 +19,15 @@ services:
       - SYNC_HIDDEN=0
       - SILENCE_OUTPUT=1
       - RUN_INTERVAL=30
+      - OC_SERVER=${REMOTE_SERVER}
+      - OC_USER=${REMOTE_ACCOUNT_USER}
+      - OC_PASS=${REMOTE_ACCOUNT_PASSWORD}
     networks:
       - proxy
     volumes:
       - ${APPFOLDER}/owncloud-client/ocdata:/ocdata:rw
+      # upstream's run.sh with its set -e removed, so a failed sync is logged and retried instead of ending the container
+      - ${APPFOLDER}/owncloud-client/run.sh:/opt/ownCloud/run.sh:ro
 networks:
   proxy:
     driver: bridge

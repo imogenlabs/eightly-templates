@@ -3,30 +3,31 @@ services:
   watchtower:
     hostname: "watchtower"
     container_name: "watchtower"
-    image: "ghcr.io/containrrr/watchtower:1.7.1"
+    # containrrr/watchtower is archived (Dec 2025) and its last image cannot talk to current Docker.
+    # nickfedor/watchtower is the maintained fork and keeps the same WATCHTOWER_* settings.
+    image: "nickfedor/watchtower:latest"
     environment:
-      - "PUID=${PUID:-1000}"
-      - "PGID=${PGID:-1000}"
-      - "TZ=${TZ}"
-      - "WATCHTOWER_CLEANUP=${WATCHTOWER_CLEANUP}"
-      - "WATCHTOWER_REMOVE_VOLUMES=${WATCHTOWER_REMOVE_VOLUMES}"
-      - "WATCHTOWER_INCLUDE_STOPPED=${WATCHTOWER_INCLUDE_STOPPED}"
-      - "WATCHTOWER_NO_STARTUP_MESSAGE=${WATCHTOWER_NO_STARTUP_MESSAGE}"
-      - "WATCHTOWER_POLL_INTERVAL=${WATCHTOWER_POLL_INTERVAL}"
-      - "WATCHTOWER_LABEL_ENABLE=${WATCHTOWER_LABEL_ENABLE}"
-      - "WATCHTOWER_ROLLING_RESTART=${WATCHTOWER_ROLLING_RESTART}"
-      - "WATCHTOWER_TIMEOUT=${WATCHTOWER_TIMEOUT}"
-    restart: "${RESTARTAPP}"
-    # EOS-2715: no health check on purpose; the image has no shell and no health check of its own, so nothing can be run inside it to check the app.
-    healthcheck:
-      disable: true
+      - "TZ=${TZ:-UTC}"
+      - "WATCHTOWER_CLEANUP=${WATCHTOWER_CLEANUP:-true}"
+      - "WATCHTOWER_REMOVE_VOLUMES=${WATCHTOWER_REMOVE_VOLUMES:-false}"
+      - "WATCHTOWER_INCLUDE_STOPPED=${WATCHTOWER_INCLUDE_STOPPED:-false}"
+      - "WATCHTOWER_NO_STARTUP_MESSAGE=${WATCHTOWER_NO_STARTUP_MESSAGE:-false}"
+      - "WATCHTOWER_POLL_INTERVAL=${WATCHTOWER_POLL_INTERVAL:-86400}"
+      - "WATCHTOWER_LABEL_ENABLE=${WATCHTOWER_LABEL_ENABLE:-false}"
+      - "WATCHTOWER_ROLLING_RESTART=${WATCHTOWER_ROLLING_RESTART:-false}"
+      - "WATCHTOWER_TIMEOUT=${WATCHTOWER_TIMEOUT:-10s}"
+      - "WATCHTOWER_HTTP_API_METRICS=true"
+      - "WATCHTOWER_HTTP_API_TOKEN=${WATCHTOWER_HTTP_API_TOKEN}"
+    restart: unless-stopped
     labels:
       - "com.centurylinklabs.watchtower.enable=true"
-    security_opt:
-      - "${SECURITYOPS}:${SECURITYOPSSET}"
+    # The metrics API listens on 8080 in the container, which the box itself uses on the host; publish it on 8085.
+    ports:
+      - 8085:8080/tcp
     networks:
-      - ${DOCKERNETWORK}
+      - proxy
     volumes:
+      # Watchtower stops, pulls and recreates containers through the Docker API.
       - "/var/run/docker.sock:/var/run/docker.sock:ro"
 networks:
   proxy:

@@ -18,9 +18,13 @@ services:
     ports:
       - 53:53/tcp
       - 53:53/udp
-      - 67:67/udp
-      - 80:80/tcp
-      - 443:443/tcp
+      # DHCP (67/udp) is left unpublished, as in upstream's own compose (devzwf/pihole-dot-doh README):
+      # it is only for using Pi-hole as the DHCP server, and the box's own DHCP client holds the 67/68
+      # UDP ports, which made the install fail on "failed to bind host port 0.0.0.0:68/udp".
+      # 80 and 443 belong to the box's own web server, so the web UI and HTTPS
+      # are published on 8081 and 8443; the container side is unchanged.
+      - 8081:80/tcp
+      - 8443:443/tcp
     networks:
       - proxy
     volumes:

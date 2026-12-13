@@ -5,19 +5,57 @@ services:
     container_name: create-above-beyond
     image: ratomas/createa-b
     restart: unless-stopped
+    # The image's own user (uid 99/1000) cannot write the app folder the host creates, so install and start run as root.
+    user: "0:0"
+    # The published image ships neither the modpack nor a working start: its launch.sh ends with
+    # "java -jar server-1.3.jar nogui", but server-1.3.jar is the Forge installer (Main-Class
+    # net.minecraftforge.installer.SimpleInstaller), so the container exits as soon as it has installed and
+    # restarts forever. Fetch the server folder from the project's repository on first start, run the installer
+    # once, then start the server from the forge jar it produces (forge-1.16.5-36.2.20, per the installer).
+    command:
+      - bash
+      - -c
+      - |
+        cd /data
+        if [ "$$EULA" = "TRUE" ] || [ "$$EULA" = "true" ] || grep -qi 'eula=true' eula.txt 2>/dev/null; then
+          echo "eula=true" > eula.txt
+        else
+          echo "You must accept the EULA in the app settings."; exit 9
+        fi
+        # a first start that stopped half way (download cut off, installer interrupted) leaves server-1.3.jar behind without the
+        # mods, so "is the jar there" cannot tell a finished install from a broken one: the forge jar is the finished-install mark
+        if [ ! -f forge-1.16.5-36.2.20.jar ]; then
+          # the download (a large repository archive) and the Forge installer (libraries from the Forge and Mojang servers) both
+          # depend on the network; try three times here instead of exiting, so a dropped connection does not restart the container
+          for try in 1 2 3; do
+            echo "First start: downloading the Create Above and Beyond server files (try $$try of 3)."
+            curl -fSL https://github.com/Ratomas/CreateA-B/archive/refs/heads/master.tar.gz | tar -xz -C /data --strip-components=2 CreateA-B-master/server || { echo "Download of the server files failed."; sleep 15; continue; }
+            echo "Installing Forge 1.16.5-36.2.20 (takes several minutes)."
+            java -jar server-1.3.jar --installServer && break
+            echo "Forge installer failed."; sleep 15
+          done
+          [ -f forge-1.16.5-36.2.20.jar ] || { echo "Install did not finish."; exit 1; }
+        fi
+        curl -fsSL -o log4j2_112-116.xml https://launcher.mojang.com/v1/objects/02937d122c86ce73319ef9975b58896fc1b491d1/log4j2_112-116.xml || true
+        exec java $$JVM_OPTS -Dlog4j.configurationFile=log4j2_112-116.xml -jar forge-1.16.5-36.2.20.jar nogui
     environment:
       - PGID=${PGID:-1000}
       - PUID=${PUID:-1000}
       - TZ=${TZ:-UTC}
-      # Set to true only after reading and accepting the Minecraft EULA.
       - EULA=${EULA}
-      - JVM_OPTS=-Xms2048m -Xmx4096m
+      - JVM_OPTS=-Xms2048m -Xmx6144m
     ports:
       - 25565:25565/tcp
     networks:
       - proxy
     volumes:
       - ${APPFOLDER}/create-above-beyond/:/data:rw
+    healthcheck:
+      test: ["CMD-SHELL", "bash -c '</dev/tcp/127.0.0.1/25565'"]
+      interval: 60s
+      timeout: 10s
+      retries: 5
+      start_period: 30m
 networks:
   proxy:
     driver: bridge

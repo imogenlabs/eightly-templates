@@ -5,11 +5,35 @@ services:
     container_name: skyfactory25
     image: goobaroo/ftbskyfactory25:latest
     restart: unless-stopped
+    # The image's own launch.sh downloads FTB's old installer (api.modpacks.ch). That installer writes start.sh with
+    # "-javaagent:log4jfix/Log4jPatcher-1.0.0.jar", but its download of that jar from media.forgecdn.net now answers 403,
+    # so start.sh points at a jar that is not there and java dies at once ("agent library failed to init: instrument"),
+    # restarting forever. Upstream's current launch.sh uses FTB's current installer, which needs no patcher jar. Run that
+    # installer here (same pack and version as this image), then hand over to the image's launch.sh, which finds the install
+    # marker and goes straight to settings and start. A start.sh left behind by the old installer is installed again.
+    command:
+      - /bin/bash
+      - -c
+      - |
+        cd /data
+        # exported: the image's /launch.sh reads ID and VER to find the install; unexported it looks for
+        # serverinstall__ and runs FTB's old installer with no pack, which fails \"Modpack not found\"
+        # written "$$ID", not in braces: Eight.ly v3.0.1 fills a braced ID with its own value even when escaped (EOS-2983)
+        export ID=19
+        export VER=97
+        if [ ! -f serverinstall_"$$ID"_"$$VER" ] || { [ -f start.sh ] && grep -q log4jfix start.sh && [ ! -s log4jfix/Log4jPatcher-1.0.0.jar ]; }; then
+          rm -f serverinstall_"$$ID"_"$$VER" run.sh start.sh
+          curl -fSLo serverinstall_"$$ID"_"$$VER" https://api.feed-the-beast.com/v1/modpacks/public/modpack/"$$ID"/"$$VER"/server/linux || { rm -f serverinstall_"$$ID"_"$$VER"; exit 1; }
+          chmod +x serverinstall_"$$ID"_"$$VER"
+          ./serverinstall_"$$ID"_"$$VER" -dir /data -no-java -auto -force || { rm -f serverinstall_"$$ID"_"$$VER"; exit 1; }
+        fi
+        exec /launch.sh
     environment:
       - PGID=${PGID:-1000}
       - PUID=${PUID:-1000}
       - TZ=${TZ:-UTC}
       - EULA=${EULA}
+      # upstream's own heap; the modpack runs out of memory and the server crash-loops with less
       - JVM_OPTS=-Xms4096m -Xmx4096m
       - LEVEL=world
     ports:
@@ -18,6 +42,12 @@ services:
       - proxy
     volumes:
       - ${APPFOLDER}/ftbskyfactory25/:/data:rw
+    healthcheck:
+      test: ["CMD-SHELL", "bash -c '</dev/tcp/127.0.0.1/25565'"]
+      interval: 60s
+      timeout: 10s
+      retries: 5
+      start_period: 30m
 networks:
   proxy:
     driver: bridge

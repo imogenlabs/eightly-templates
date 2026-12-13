@@ -13,6 +13,11 @@ services:
       - HOST_SYS=/rootfs/sys
       - HOST_ETC=/rootfs/etc
       - HOST_MOUNT_PREFIX=/rootfs
+      # Read by the config file's output section; your own InfluxDB 2 server.
+      - INFLUX_URL=${INFLUX_URL}
+      - INFLUX_WRITE_TOKEN=${INFLUX_WRITE_TOKEN}
+      - INFLUX_ORG=${INFLUX_ORG}
+      - INFLUX_BUCKET=${INFLUX_BUCKET:-telegraf}
     network_mode: host
     volumes:
       - /var/run/utmp:/var/run/utmp:ro

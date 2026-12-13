@@ -1,18 +1,21 @@
-version: "3"
+---
 services:
   self-hosted-metrics:
     image: ghcr.io/kolapsis/shm:latest
     container_name: self-hosted-metrics
     restart: unless-stopped
+    hostname: self-hosted-metrics
+    depends_on:
+      self-hosted-metrics-db:
+        condition: service_healthy
     ports:
       - 8080:8080
-      - 5432:5432
     environment:
       - PUID=${PUID:-1000}
       - PGID=${PGID:-1000}
-      - TZ=${TZ}
-    volumes:
-      - ${APPFOLDER}/self-hosted-metrics:/config
+      - TZ=${TZ:-UTC}
+      - PORT=8080
+      - SHM_DB_DSN=postgres://shm:${SELF_HOSTED_METRICS_DB_PASSWORD}@self-hosted-metrics-db:5432/metrics?sslmode=disable
     networks:
       - proxy
     healthcheck:
@@ -31,6 +34,27 @@ services:
       - "traefik.http.routers.self-hosted-metrics-rtr.middlewares=chain-authelia@file"
       - "traefik.http.routers.self-hosted-metrics-rtr.service=self-hosted-metrics-svc"
       - "traefik.http.services.self-hosted-metrics-svc.loadbalancer.server.port=8080"
+  self-hosted-metrics-db:
+    hostname: self-hosted-metrics-db
+    container_name: self-hosted-metrics-db
+    image: postgres:18-alpine
+    restart: unless-stopped
+    environment:
+      - POSTGRES_USER=shm
+      - POSTGRES_PASSWORD=${SELF_HOSTED_METRICS_DB_PASSWORD}
+      - POSTGRES_DB=metrics
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/self-hosted-metrics/db:/var/lib/postgresql:rw
+      - ${APPFOLDER}/self-hosted-metrics/migrations/001_init.sql:/docker-entrypoint-initdb.d/001_init.sql:ro
+      - ${APPFOLDER}/self-hosted-metrics/migrations/002_applications.sql:/docker-entrypoint-initdb.d/002_applications.sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U shm -d metrics"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 30s
 networks:
   proxy:
     driver: bridge

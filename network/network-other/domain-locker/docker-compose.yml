@@ -1,20 +1,29 @@
-version: "3"
+---
 services:
   domain-locker:
-    image: lissy93/domain-locker:0.2.1
+    hostname: domain-locker
     container_name: domain-locker
+    image: lissy93/domain-locker:latest
     restart: unless-stopped
-    ports:
-      - 3000:3000
+    # Runs as the owner's user so it can write its SQLite file into the bind below.
+    user: "${PUID:-1000}:${PGID:-1000}"
     environment:
-      - PUID=${PUID:-1000}
-      - PGID=${PGID:-1000}
-      - TZ=${TZ}
-      - DL_ENV_TYPE=${DL_ENV_TYPE:-selfHosted}
-      - DL_PG_HOST=${DL_PG_HOST:-postgres}
-      - DL_PG_PORT=${DL_PG_PORT:-5432}
-      - DL_PG_USER=${DL_PG_USER:-postgres}
-      - DL_PG_PASSWORD=${DL_PG_PASSWORD}
-      - DL_PG_NAME=${DL_PG_NAME:-domain_locker}
+      - TZ=${TZ:-UTC}
+      - DL_ENV_TYPE=selfHosted
+    ports:
+      - 3000:3000/tcp
+    networks:
+      - proxy
     volumes:
-      - ${APPFOLDER}/domain-locker:/config
+      - ${APPFOLDER}/domain-locker:/data
+    # The image's own check calls localhost, which can resolve to IPv6 and fail.
+    healthcheck:
+      test: ["CMD-SHELL", "wget --spider -q http://127.0.0.1:3000/api/health || exit 1"]
+      interval: 15s
+      timeout: 5s
+      retries: 5
+      start_period: 30s
+networks:
+  proxy:
+    driver: bridge
+    external: true

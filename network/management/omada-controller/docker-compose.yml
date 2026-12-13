@@ -10,6 +10,9 @@ services:
       - PUID=${PUID:-1000}
       - TZ=${TZ:-UTC}
     network_mode: host
+    ports:
+      - "8088:8088"
+      - "8043:8043"
     volumes:
       - ${APPFOLDER}/omada-controller/opt/tplink/EAPController/data:/opt/tplink/EAPController/data:rw,slave
       - ${APPFOLDER}/omada-controller/opt/tplink/EAPController/work:/opt/tplink/EAPController/work:rw,slave

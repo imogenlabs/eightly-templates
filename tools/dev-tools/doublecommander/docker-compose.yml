@@ -11,8 +11,9 @@ services:
       - TZ=${TZ:-UTC}
       - UMASK=022
     ports:
-      - 3000:3000/tcp
-      - 3001:3001/tcp
+      # 3000/3001 are taken by many other apps and the box itself, so publish on its own host ports
+      - 3480:3000/tcp
+      - 3481:3001/tcp
     networks:
       - proxy
     volumes:

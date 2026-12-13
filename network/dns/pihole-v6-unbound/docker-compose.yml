@@ -3,25 +3,26 @@ services:
   pihole-v6-unbound:
     hostname: pihole-v6-unbound
     container_name: pihole-v6-unbound
-    image: mpgirro/docker-pihole-unbound
+    image: mpgirro/pihole-unbound:latest
     restart: unless-stopped
     environment:
       - PGID=${PGID:-1000}
       - PUID=${PUID:-1000}
       - TZ=${TZ:-UTC}
+      - FTLCONF_webserver_api_password=${PIHOLE_V6_UNBOUND_ADMIN_PASSWORD}
       - FTLCONF_webserver_interface_theme=default-auto
       - FTLCONF_dns_upstreams=127.0.0.1#5335
       - FTLCONF_dns_listeningMode=single
       - FTLCONF_misc_etc_dnsmasq_d=false
       - FTLCONF_dns_revServers=false
     ports:
-      - 80:80/tcp
-      - 443:443/tcp
+      # Host 80 and 443 belong to the box, so the Pi-hole web interface is published on 8097 and 8448.
+      - 8097:80/tcp
+      - 8448:443/tcp
       - 53:53/tcp
       - 53:53/udp
       - 5335:5335/tcp
-      - 67:67/udp
-      - 123:123/udp
+      # DHCP (67/udp) and NTP (123/udp) are left unpublished: the box's own network services hold those host ports, and Pi-hole's DHCP server cannot answer broadcasts from behind Docker's bridge anyway
     networks:
       - proxy
     volumes:

@@ -1,27 +1,53 @@
-version: "3"
 services:
   tooljet:
-    image: tooljet/tooljet:v3.20.198-lts
+    hostname: tooljet
     container_name: tooljet
+    image: tooljet/tooljet:ee-lts-latest
     restart: unless-stopped
-    ports:
-      - 8082:8082
-      - 3000:3000
-      - 6379:6379
+    depends_on:
+      tooljet-db:
+        condition: service_healthy
+    # LOCKBOX_MASTER_KEY must be 32 bytes of hex; the install form makes up plain letters and
+    # digits, so it is hashed into hex here before ToolJet's own entrypoint runs.
+    # The current ee-lts image has no tini; its own entrypoint is ./server/ee-entrypoint.sh, which
+    # takes the start command as its arguments (the image sets no default command).
+    entrypoint:
+      - sh
+      - -c
+      - export LOCKBOX_MASTER_KEY=$$(printf '%s' "$$TOOLJET_LOCKBOX_MASTER_KEY" | sha256sum | cut -d' ' -f1); exec ./server/ee-entrypoint.sh npm run start:prod
     environment:
-      - PUID=${PUID:-1000}
-      - PGID=${PGID:-1000}
-      - TZ=${TZ}
-    volumes:
-      - ${APPFOLDER}/tooljet:/config
+      - TZ=${TZ:-UTC}
+      - SERVE_CLIENT=true
+      - PORT=80
+      - TOOLJET_HOST=${TOOLJET_HOST:-http://localhost:8082}
+      - TOOLJET_LOCKBOX_MASTER_KEY=${TOOLJET_LOCKBOX_MASTER_KEY}
+      - SECRET_KEY_BASE=${TOOLJET_SECRET_KEY}
+      - PG_DB=tooljet_production
+      - PG_USER=postgres
+      - PG_HOST=tooljet-db
+      - PG_PASS=${TOOLJET_DB_PASSWORD}
+      - TOOLJET_DB=tooljet_db
+      - TOOLJET_DB_USER=postgres
+      - TOOLJET_DB_HOST=tooljet-db
+      - TOOLJET_DB_PASS=${TOOLJET_DB_PASSWORD}
+      # the image runs its own PostgREST on this port for the ToolJet Database feature
+      - PGRST_HOST=localhost:3002
+      - PGRST_SERVER_PORT=3002
+      - PGRST_DB_PRE_CONFIG=postgrest.pre_config
+      - PGRST_DB_URI=postgres://postgres:${TOOLJET_DB_PASSWORD}@tooljet-db:5432/tooljet_db
+      - PGRST_JWT_SECRET=${TOOLJET_JWT_SECRET}
+      - CHECK_FOR_UPDATES=true
+      - DEPLOYMENT_PLATFORM=docker
+    ports:
+      - 8082:80/tcp
     networks:
       - proxy
     healthcheck:
-      test: ["CMD-SHELL", "wget --no-verbose --tries=1 --spider http://127.0.0.1:8082/ || exit 1"]
+      test: ["CMD-SHELL", "wget --no-verbose --tries=1 --spider http://127.0.0.1:80/ || exit 1"]
       interval: 30s
       timeout: 10s
-      retries: 3
-      start_period: 30s
+      retries: 5
+      start_period: 5m
     labels:
       - "traefik.enable=true"
       - "traefik.docker.network=proxy"
@@ -31,7 +57,25 @@ services:
       - "traefik.http.routers.tooljet-rtr.tls.certresolver=cloudflare"
       - "traefik.http.routers.tooljet-rtr.middlewares=chain-authelia@file"
       - "traefik.http.routers.tooljet-rtr.service=tooljet-svc"
-      - "traefik.http.services.tooljet-svc.loadbalancer.server.port=8082"
+      - "traefik.http.services.tooljet-svc.loadbalancer.server.port=80"
+  tooljet-db:
+    hostname: tooljet-db
+    container_name: tooljet-db
+    image: postgres:16
+    restart: unless-stopped
+    environment:
+      - POSTGRES_USER=postgres
+      - POSTGRES_PASSWORD=${TOOLJET_DB_PASSWORD}
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/tooljet/db:/var/lib/postgresql/data:rw
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+      start_period: 30s
 networks:
   proxy:
     driver: bridge

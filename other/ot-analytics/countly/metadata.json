@@ -5,5 +5,14 @@
   "publisher": "countly",
   "iconSource": "https://cdn.jsdelivr.net/gh/selfhst/icons@main/webp/countly.webp",
   "iconSha256": "a35610550a6dbfd8311fd53582e31125d672b8f1a9332f8d2d55816d752a7b3c",
-  "iconSourceKind": "selfh.st"
+  "iconSourceKind": "selfh.st",
+  "configFiles": [
+    {
+      "path": "/etc/nginx/conf.d/default.conf",
+      "seed": "seed/countly.conf",
+      "reason": "Countly's web address is served by this nginx, which sends the SDK routes /i and /o to the Countly API and everything else to the dashboard; without it nothing answers on the app's port.",
+      "docs": "https://github.com/Countly/countly-server/blob/master/bin/docker/nginx.server.conf"
+    }
+  ],
+  "projectUrl": "https://github.com/Countly/countly-server"
 }

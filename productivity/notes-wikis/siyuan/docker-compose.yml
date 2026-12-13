@@ -1,12 +1,38 @@
-version: "3"
 services:
   siyuan:
-    image: b3log/siyuan:latest
+    hostname: siyuan
     container_name: siyuan
+    image: b3log/siyuan:latest
     restart: unless-stopped
+    # Since SiYuan 3.7 the serve subcommand must be passed when command is overridden
+    command: ["serve", "--workspace=/siyuan/workspace/", "--accessAuthCode=${SIYUAN_ADMIN_PASSWORD}"]
     environment:
       - PUID=${PUID:-1000}
       - PGID=${PGID:-1000}
-      - TZ=${TZ}
+      - TZ=${TZ:-UTC}
+    ports:
+      - 6806:6806/tcp
+    networks:
+      - proxy
     volumes:
-      - ${APPFOLDER}/siyuan:/config
+      - ${APPFOLDER}/siyuan:/siyuan/workspace
+    healthcheck:
+      test: ["CMD-SHELL", "wget --no-verbose --tries=1 --spider http://127.0.0.1:6806/ || exit 1"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 60s
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.siyuan-rtr.entrypoints=https"
+      - "traefik.http.routers.siyuan-rtr.rule=Host(`siyuan.${DOMAIN}`)"
+      - "traefik.http.routers.siyuan-rtr.tls=true"
+      - "traefik.http.routers.siyuan-rtr.tls.certresolver=cloudflare"
+      - "traefik.http.routers.siyuan-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.siyuan-rtr.service=siyuan-svc"
+      - "traefik.http.services.siyuan-svc.loadbalancer.server.port=6806"
+networks:
+  proxy:
+    driver: bridge
+    external: true

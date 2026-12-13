@@ -1,11 +1,14 @@
 {
   "name": "borgserver",
   "displayName": "Borgserver",
-  "description": "Debian based container image, running openssh-daemon only accessable by user named \"borg\" using SSH-Publickey Auth &amp; \"borgbackup\" as client.",
+  "description": "Debian based container image, running openssh-daemon only accessable by user named \"borg\" using SSH-Publickey Auth and \"borgbackup\" as client. Paste the public SSH key of the machine you back up from at install; its repository is created as \"backup\". SSH listens on port 2222.",
   "projectUrl": "https://www.borgbackup.org",
   "iconUrl": "https://raw.githubusercontent.com/Balya/unraid-templates/main/borgserver/icon-200.png",
   "author": "balya",
   "publisher": "nold360",
   "iconSource": "https://raw.githubusercontent.com/Balya/unraid-templates/main/borgserver/icon-200.png",
-  "iconSha256": "ba32443bd2b44ccf2ff10dca46ce280ee6ecea34eb8d43c48aa10f2b18ff2073"
+  "iconSha256": "ba32443bd2b44ccf2ff10dca46ce280ee6ecea34eb8d43c48aa10f2b18ff2073",
+  "requiredEnv": [
+    "BORGSERVER_CLIENT_PUBKEY_LINE"
+  ]
 }

@@ -10,5 +10,7 @@ services:
       - PUID=${PUID:-1000}
       - TZ=${TZ:-UTC}
     network_mode: host
+    ports:
+      - 8200:8200 # web admin at /admin; host network needs it listed for the Open link
     volumes:
       - ${APPFOLDER}/airbridge:/data:rw

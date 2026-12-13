@@ -9,6 +9,17 @@ services:
       - PGID=${PGID:-1000}
       - PUID=${PUID:-1000}
       - TZ=${TZ:-UTC}
-    network_mode: host
+      - JELLYSWARRM_USERNAME=admin
+      - JELLYSWARRM_PASSWORD=${JELLYSWARRM_ADMIN_PASSWORD}
+      - JELLYSWARRM_PUBLIC_ADDRESS=${DOMAIN:-localhost}:3140
+    ports:
+      # Host port 3140: port 3000 is taken by other apps (and host networking made them collide).
+      - 3140:3000/tcp
+    networks:
+      - proxy
     volumes:
       - ${APPFOLDER}/jellyswarrm/app/data:/app/data:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

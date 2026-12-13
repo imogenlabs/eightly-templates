@@ -10,6 +10,7 @@ services:
       - PGID=${PGID:-1000}
       - PUID=${PUID:-1000}
       - TZ=${TZ:-UTC}
+    # Hawser refuses to start on a non-loopback bind without a TOKEN, so the owner's token is required above.
     ports:
       - 2376:2376/tcp
     networks:
@@ -17,7 +18,7 @@ services:
     volumes:
       - /var/run/docker.sock:/var/run/docker.sock:rw
     healthcheck:
-      test: ["CMD-SHELL", "wget --no-verbose --tries=1 --spider http://127.0.0.1:2376/ || exit 1"]
+      test: ["CMD-SHELL", "wget -q --spider http://127.0.0.1:2376/_hawser/health || exit 1"]
       interval: 30s
       timeout: 10s
       retries: 3

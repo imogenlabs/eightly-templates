@@ -1,12 +1,146 @@
 version: "3"
 services:
-  runtipi:
-    image: ghcr.io/runtipi/runtipi:latest
-    container_name: runtipi
+  runtipi-reverse-proxy:
+    image: traefik:v3
+    container_name: runtipi-reverse-proxy
+    hostname: runtipi-reverse-proxy
+    restart: unless-stopped
+    command: --providers.docker
+    # upstream waits for the dashboard to be healthy; here the proxy only has to be up, so a slow first start (database migrations,
+    # app-store clone) does not fail the whole install while the dashboard is still coming up
+    depends_on:
+      runtipi:
+        condition: service_started
+    ports:
+      # 80 and 443 belong to the box, so Runtipi's own proxy is published on 8280 (HTTP) and 8243 (HTTPS)
+      - 8280:80
+      - 8243:443
+    volumes:
+      - ${APPFOLDER}/runtipi/traefik:/etc/traefik
+      - ${APPFOLDER}/runtipi/traefik/shared:/shared
+      # Runtipi's proxy finds the apps Runtipi installs through the Docker socket (read-only, as upstream)
+      - /var/run/docker.sock:/var/run/docker.sock:ro
+    networks:
+      - tipi_main_network
+
+  runtipi-db:
+    image: postgres:14
+    container_name: runtipi-db
+    hostname: runtipi-db
+    restart: unless-stopped
+    stop_grace_period: 1m
+    environment:
+      - POSTGRES_PASSWORD=${RUNTIPI_DB_PASSWORD}
+      - POSTGRES_USER=tipi
+      - POSTGRES_DB=tipi
+    volumes:
+      - ${APPFOLDER}/runtipi/db:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -d tipi -U tipi"]
+      interval: 5s
+      timeout: 10s
+      retries: 20
+      start_period: 5s
+    networks:
+      - tipi_core_network
+
+  runtipi-queue:
+    image: rabbitmq:4-alpine
+    container_name: runtipi-queue
+    hostname: runtipi-queue
     restart: unless-stopped
     environment:
-      - PUID=${PUID:-1000}
-      - PGID=${PGID:-1000}
-      - TZ=${TZ}
+      - RABBITMQ_DEFAULT_USER=tipi
+      - RABBITMQ_DEFAULT_PASS=${RUNTIPI_QUEUE_PASSWORD}
     volumes:
-      - ${APPFOLDER}/runtipi:/config
+      - ${APPFOLDER}/runtipi/queue:/var/lib/rabbitmq
+    # Runtipi connects to the queue while it starts; wait until the broker answers instead of racing it
+    healthcheck:
+      test: ["CMD-SHELL", "rabbitmq-diagnostics -q ping"]
+      interval: 5s
+      timeout: 10s
+      retries: 30
+      start_period: 15s
+    networks:
+      - tipi_core_network
+
+  runtipi:
+    image: ghcr.io/runtipi/runtipi:latest
+    # upstream's image has no USER line, so it runs as root; say so, because Runtipi refuses to start unless /data/.secrets is owned by root or the user it runs as
+    user: "0:0"
+    container_name: runtipi
+    hostname: runtipi
+    restart: unless-stopped
+    stop_grace_period: 1m
+    depends_on:
+      runtipi-db:
+        condition: service_healthy
+      runtipi-queue:
+        condition: service_healthy
+    environment:
+      - NODE_ENV=production
+      - LOG_LEVEL=info
+      - TZ=${TZ:-UTC}
+      - TIPI_VERSION=latest
+      # the host folder that /data stands for: Runtipi hands these paths to the Docker daemon for the apps it installs
+      - ROOT_FOLDER_HOST=${APPFOLDER}/runtipi
+      - NGINX_PORT=8280
+      - NGINX_PORT_SSL=8243
+      - POSTGRES_HOST=runtipi-db
+      - POSTGRES_DBNAME=tipi
+      - POSTGRES_USERNAME=tipi
+      - POSTGRES_PASSWORD=${RUNTIPI_DB_PASSWORD}
+      - RABBITMQ_HOST=runtipi-queue
+      - RABBITMQ_USERNAME=tipi
+      - RABBITMQ_PASSWORD=${RUNTIPI_QUEUE_PASSWORD}
+    volumes:
+      - ${APPFOLDER}/runtipi/media:/data/media
+      - ${APPFOLDER}/runtipi/state:/data/state
+      - ${APPFOLDER}/runtipi/repos:/data/repos
+      - ${APPFOLDER}/runtipi/apps:/data/apps
+      - ${APPFOLDER}/runtipi/logs:/data/logs
+      - ${APPFOLDER}/runtipi/traefik:/data/traefik
+      - ${APPFOLDER}/runtipi/user-config:/data/user-config
+      - ${APPFOLDER}/runtipi/app-data:/app-data
+      - ${APPFOLDER}/runtipi/backups:/data/backups
+      # /data/.secrets holds the key the Runtipi CLI uses to talk to the backend. Runtipi refuses to start unless that folder is owned by
+      # root or the user it runs as, and a folder the box creates on the host is owned by neither, so it is left inside the container
+      # (created by Runtipi itself as root); a fresh key is made on each recreate, which only the CLI uses.
+      - ${APPFOLDER}/runtipi/cache:/cache
+      # Runtipi installs, starts and stops the apps in its store by driving Docker, so it needs the Docker socket (read-only, as upstream)
+      - /var/run/docker.sock:/var/run/docker.sock:ro
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://127.0.0.1:3000/api/health"]
+      # first start runs the database migrations and clones the app store before the dashboard answers
+      interval: 10s
+      timeout: 10s
+      retries: 60
+      start_period: 60s
+    networks:
+      tipi_main_network:
+        gw_priority: 1
+      tipi_core_network:
+      proxy:
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=runtipi_tipi_main_network"
+      - "traefik.http.middlewares.redirect-to-https.redirectscheme.scheme=https"
+      - "traefik.http.middlewares.runtipi.forwardauth.address=http://runtipi:3000/api/auth/traefik"
+      - "traefik.http.middlewares.runtipi.forwardauth.authRequestHeaders=Cookie"
+      - "traefik.http.middlewares.runtipi.forwardauth.trustForwardHeader=false"
+      - "traefik.http.middlewares.runtipi.forwardauth.maxResponseBodySize=8192"
+      - "traefik.http.services.dashboard.loadbalancer.server.port=3000"
+      - "traefik.http.routers.dashboard.rule=PathPrefix(`/`)"
+      - "traefik.http.routers.dashboard.service=dashboard"
+      - "traefik.http.routers.dashboard.entrypoints=web"
+networks:
+  tipi_core_network:
+    driver: bridge
+    internal: true
+    name: runtipi_tipi_core_network
+  tipi_main_network:
+    driver: bridge
+    name: runtipi_tipi_main_network
+  proxy:
+    driver: bridge
+    external: true

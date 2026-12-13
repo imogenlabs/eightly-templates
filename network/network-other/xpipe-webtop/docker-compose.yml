@@ -4,6 +4,8 @@ services:
     hostname: xpipe-webtop
     container_name: xpipe-webtop
     image: ghcr.io/xpipe-io/xpipe-webtop:latest
+    # Upstream's own compose gives the KasmVNC desktop 256 MB of shared memory; the 64 MB default crashes browsers and Java apps in it.
+    shm_size: 256mb
     restart: unless-stopped
     environment:
       - PGID=${PGID:-1000}

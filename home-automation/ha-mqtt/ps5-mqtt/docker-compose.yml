@@ -17,8 +17,10 @@ services:
       - ACCOUNT_CHECK_INTERVAL=5000
       - INCLUDE_PS4_DEVICES=false
       - FRONTEND_PORT=8645
-      - CREDENTIALS_STORAGE_PATH=/config/credentials.json
+      - CREDENTIAL_STORAGE_PATH=/config/credentials.json
       - DEBUG=@ha:ps5:*
     network_mode: host
+    ports:
+      - 8645:8645 # web UI for signing in to PlayStation Network (host network)
     volumes:
       - ${APPFOLDER}/ps5_mqtt/config:/config:rw

@@ -6,28 +6,20 @@ services:
     image: quay.io/docling-project/docling-serve
     restart: unless-stopped
     environment:
-      - PGID=${PGID:-1000}
-      - PUID=${PUID:-1000}
       - TZ=${TZ:-UTC}
-      - DOCLING_SERVE_ENABLE_UI=1
-      - DOCLING_SERVE_IMAGE_TO_TEXT_MODEL=HuggingFaceTB/SmolVLM-256M-Instruct
-      - DOCLING_SERVE_PICTURE_CLASSIFICATION_MODEL=ds4sd/DocumentFigureClassifier
-      - NVIDIA_VISIBLE_DEVICES=all
-      - NVIDIA_DRIVER_CAPABILITIES=compute,utility
+      - DOCLING_SERVE_ENABLE_UI=true
     ports:
       - 5001:5001/tcp
     networks:
       - proxy
-    volumes:
-      - ${APPFOLDER}/docling/models:/opt/app-root/src/.cache/docling/models:rw
-      - ${APPFOLDER}/docling/huggingface_cache:/opt/app-root/src/.cache/huggingface:rw
-      - ${APPFOLDER}/docling/easyocr_cache:/opt/app-root/.EasyOCR:rw
+    # No model binds: the image ships its models under /opt/app-root/src/.cache/docling/models and
+    # loads them at boot. An empty host folder over that path hides them and the app fails to start.
     healthcheck:
-      test: ["CMD-SHELL", "wget --no-verbose --tries=1 --spider http://127.0.0.1:5001/ || exit 1"]
+      test: ["CMD-SHELL", "python3 -c \"import urllib.request; urllib.request.urlopen('http://127.0.0.1:5001/health', timeout=5)\""]
       interval: 30s
       timeout: 10s
-      retries: 3
-      start_period: 30s
+      retries: 5
+      start_period: 5m
     labels:
       - "traefik.enable=true"
       - "traefik.docker.network=proxy"

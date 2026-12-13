@@ -3,15 +3,17 @@ services:
   spliit:
     image: ghcr.io/spliit-app/spliit:latest
     container_name: spliit
+    hostname: spliit
     restart: unless-stopped
     ports:
       - 3000:3000
+    depends_on:
+      spliit-db:
+        condition: service_healthy
     environment:
-      - PUID=${PUID:-1000}
-      - PGID=${PGID:-1000}
-      - TZ=${TZ}
-    volumes:
-      - ${APPFOLDER}/spliit:/config
+      - TZ=${TZ:-UTC}
+      - POSTGRES_PRISMA_URL=postgresql://postgres:${SPLIIT_DB_PASSWORD}@spliit-db:5432/spliit
+      - POSTGRES_URL_NON_POOLING=postgresql://postgres:${SPLIIT_DB_PASSWORD}@spliit-db:5432/spliit
     networks:
       - proxy
     healthcheck:
@@ -30,6 +32,26 @@ services:
       - "traefik.http.routers.spliit-rtr.middlewares=chain-authelia@file"
       - "traefik.http.routers.spliit-rtr.service=spliit-svc"
       - "traefik.http.services.spliit-svc.loadbalancer.server.port=3000"
+  spliit-db:
+    image: postgres:18-alpine
+    container_name: spliit-db
+    hostname: spliit-db
+    restart: unless-stopped
+    environment:
+      - POSTGRES_USER=postgres
+      - POSTGRES_PASSWORD=${SPLIIT_DB_PASSWORD}
+      - POSTGRES_DB=spliit
+    volumes:
+      # PostgreSQL 18 keeps its data under /var/lib/postgresql
+      - ${APPFOLDER}/spliit/db:/var/lib/postgresql
+    networks:
+      - proxy
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres -d spliit"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 20s
 networks:
   proxy:
     driver: bridge

@@ -6,21 +6,40 @@ services:
     image: tsightler/ring-mqtt
     restart: unless-stopped
     environment:
-      - PGID=${PGID:-1000}
-      - PUID=${PUID:-1000}
       - TZ=${TZ:-UTC}
-      - MQTTPORT=1883
-      - ENABLECAMERAS=false
-      - SNAPSHOTMODE=disabled
-      - ENABLEMODES=false
-      - ENABLEPANIC=false
-      - BEAMDURATION=0
-      - RINGTOKEN=${RINGTOKEN}
-      - MQTTHOST=${MQTTHOST}
+    ports:
+      # Web page where the owner signs in to Ring (no token is needed to start)
+      - "55123:55123"
+      # RTSP live streams from the cameras
+      - "8554:8554"
     networks:
       - proxy
     volumes:
+      # config.json (seeded) and ring-state.json (the Ring token) live here
       - ${APPFOLDER}/ring-mqtt:/data:rw
+    depends_on:
+      ring-mqtt-mosquitto:
+        condition: service_healthy
+
+  # Small MQTT broker so ring-mqtt has somewhere to publish. Owners with their own
+  # broker (Home Assistant's, say) edit mqtt_url in config.json and may remove this.
+  ring-mqtt-mosquitto:
+    hostname: ring-mqtt-mosquitto
+    container_name: ring-mqtt-mosquitto
+    image: eclipse-mosquitto:2
+    restart: unless-stopped
+    command:
+      - sh
+      - -c
+      - printf 'listener 1883\nallow_anonymous true\n' > /tmp/mosquitto.conf && exec mosquitto -c /tmp/mosquitto.conf
+    networks:
+      - proxy
+    healthcheck:
+      test: ["CMD-SHELL", "mosquitto_sub -h 127.0.0.1 -t '$$SYS/#' -C 1 -W 3 > /dev/null || exit 1"]
+      interval: 15s
+      timeout: 5s
+      retries: 5
+      start_period: 10s
 networks:
   proxy:
     driver: bridge

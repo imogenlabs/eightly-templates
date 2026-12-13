@@ -5,24 +5,35 @@ services:
     container_name: homelabarr-backend
     image: smashingtags/homelabarr-backend:latest
     restart: unless-stopped
+    # starts as root so start.sh can take ownership of the bound data folders, then drops itself to uid 1001
+    user: "0:0"
     environment:
       - PGID=${PGID:-1000}
       - PUID=${PUID:-1000}
       - TZ=${TZ:-UTC}
       - NODE_ENV=production
       - CORS_ORIGIN=*
-      - PORT=3001
-      - DOCKER_SOCKET=/var/run/docker.sock
+      - PORT=8092
+      - BIND_ADDRESS=0.0.0.0
+      # upstream's own homelabarr.yml reaches Docker through a socket proxy, not the raw socket
+      - DOCKER_HOST=tcp://homelabarr-backend-socket-proxy:2375
+      # the server refuses to start with a JWT secret under 32 characters
       - JWT_SECRET=${HOMELABARR_JWT_SECRET}
+      # the dashboard is opened over plain http://<ip>:8092 until a proxy sits in front of it
+      - ALLOW_PLAIN_HTTP=true
     ports:
-      - 3001:3001/tcp
+      - 8092:8092/tcp
     networks:
       - proxy
     volumes:
-      - /var/run/docker.sock:/var/run/docker.sock:rw
-    privileged: true
+      - ${APPFOLDER}/homelabarr-backend/data:/app/data:rw
+      - ${APPFOLDER}/homelabarr-backend/config:/app/server/config:rw
+      - ${APPFOLDER}/homelabarr-backend/activity-data:/app/server/activity-data:rw
+    depends_on:
+      homelabarr-backend-socket-proxy:
+        condition: service_healthy
     healthcheck:
-      test: ["CMD-SHELL", "wget --no-verbose --tries=1 --spider http://127.0.0.1:3001/ || exit 1"]
+      test: ["CMD-SHELL", "wget --no-verbose --tries=1 --spider http://127.0.0.1:8092/health || exit 1"]
       interval: 30s
       timeout: 10s
       retries: 3
@@ -36,7 +47,56 @@ services:
       - "traefik.http.routers.homelabarr-backend-rtr.tls.certresolver=cloudflare"
       - "traefik.http.routers.homelabarr-backend-rtr.middlewares=chain-authelia@file"
       - "traefik.http.routers.homelabarr-backend-rtr.service=homelabarr-backend-svc"
-      - "traefik.http.services.homelabarr-backend-svc.loadbalancer.server.port=3001"
+      - "traefik.http.services.homelabarr-backend-svc.loadbalancer.server.port=8092"
+
+  # Docker API proxy, as in upstream's homelabarr.yml: allow-listed calls only, no exec or build
+  homelabarr-backend-socket-proxy:
+    hostname: homelabarr-backend-socket-proxy
+    container_name: homelabarr-backend-socket-proxy
+    image: lscr.io/linuxserver/socket-proxy:latest
+    restart: unless-stopped
+    environment:
+      - LOG_LEVEL=warning
+      - CONTAINERS=1
+      - IMAGES=1
+      - NETWORKS=1
+      - VOLUMES=1
+      - INFO=1
+      - VERSION=1
+      - PING=1
+      - EVENTS=1
+      - POST=1
+      - ALLOW_START=1
+      - ALLOW_STOP=1
+      - ALLOW_RESTARTS=1
+      - ALLOW_LOGS=1
+      - BUILD=0
+      - COMMIT=0
+      - CONFIGS=0
+      - EXEC=0
+      - GRPC=0
+      - PLUGINS=0
+      - SECRETS=0
+      - SESSION=0
+      - SWARM=0
+      - SYSTEM=0
+      - NODES=0
+      - SERVICES=0
+      - TASKS=0
+      - DISTRIBUTION=0
+    read_only: true
+    tmpfs:
+      - /run
+    networks:
+      - proxy
+    volumes:
+      # read-only: the proxy only reads the socket and forwards the allowed calls
+      - /var/run/docker.sock:/var/run/docker.sock:ro
+    healthcheck:
+      test: ["CMD", "wget", "-qO-", "http://127.0.0.1:2375/_ping"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
 networks:
   proxy:
     driver: bridge

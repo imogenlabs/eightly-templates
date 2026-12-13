@@ -3,10 +3,45 @@ services:
   typo3:
     image: martinhelmich/typo3:latest
     container_name: typo3
+    hostname: typo3
     restart: unless-stopped
+    depends_on:
+      typo3-db:
+        condition: service_healthy
     environment:
-      - PUID=${PUID:-1000}
-      - PGID=${PGID:-1000}
-      - TZ=${TZ}
+      - TZ=${TZ:-UTC}
+    ports:
+      - 8092:80/tcp
+    networks:
+      - proxy
     volumes:
-      - ${APPFOLDER}/typo3:/config
+      - ${APPFOLDER}/typo3/fileadmin:/var/www/html/fileadmin
+      - ${APPFOLDER}/typo3/typo3conf:/var/www/html/typo3conf
+      - ${APPFOLDER}/typo3/typo3temp:/var/www/html/typo3temp
+  typo3-db:
+    image: mariadb:11
+    container_name: typo3-db
+    hostname: typo3-db
+    restart: unless-stopped
+    command:
+      - --character-set-server=utf8mb4
+      - --collation-server=utf8mb4_unicode_ci
+    environment:
+      - MARIADB_DATABASE=typo3
+      - MARIADB_USER=typo3
+      - MARIADB_PASSWORD=${TYPO3_DB_PASSWORD}
+      - MARIADB_ROOT_PASSWORD=${TYPO3_DB_PASSWORD}
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/typo3/db:/var/lib/mysql
+    healthcheck:
+      test: ["CMD-SHELL", "mariadb-admin ping -h 127.0.0.1 -u root -p$$MARIADB_ROOT_PASSWORD"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+      start_period: 30s
+networks:
+  proxy:
+    driver: bridge
+    external: true

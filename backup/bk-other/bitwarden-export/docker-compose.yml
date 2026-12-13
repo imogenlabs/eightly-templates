@@ -13,11 +13,14 @@ services:
       - BW_CLIENTSECRET=${BW_CLIENTSECRET}
       - BW_PASSWORD=${BW_PASSWORD}
       - EXPORT_PASSWORD=${BW_EXPORT_FILE_PASSWORD}
+      # without CRON the container backs up once and exits, which restart would loop
+      - CRON=0 3 * * *
+      - KEEP_LAST_BACKUPS=7
     networks:
       - proxy
     volumes:
-      - ${APPFOLDER}/bw-export:/var/data:rw
-      - ${APPFOLDER}/bw-export:/var/attachments:rw
+      - ${APPFOLDER}/bw-export/data:/var/data:rw
+      - ${APPFOLDER}/bw-export/attachments:/var/attachments:rw
 networks:
   proxy:
     driver: bridge

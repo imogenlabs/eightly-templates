@@ -5,5 +5,16 @@
   "publisher": "spacebarchat",
   "iconSource": "https://cdn.jsdelivr.net/gh/selfhst/icons@main/webp/spacebar.webp",
   "iconSha256": "a328d39a5dee0e2c4fe90dcfedfb9502a1bb7887f8ed7177a25f0797ef9ac92e",
-  "iconSourceKind": "selfh.st"
+  "iconSourceKind": "selfh.st",
+  "requiredEnv": [
+    "SPACEBAR_DB_PASSWORD"
+  ],
+  "configFiles": [
+    {
+      "path": "/data/config.json",
+      "seed": "seed/config.json",
+      "reason": "Spacebar validates its endpoint URLs at start and exits with \"Your config has invalid values\" while they are unset. The seed points them at localhost:3001 (upstream's own hint for a first test); change them to the address clients use.",
+      "docs": "https://docs.spacebar.chat/setup/server/configuration"
+    }
+  ]
 }

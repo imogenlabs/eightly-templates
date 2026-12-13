@@ -4,6 +4,9 @@ services:
     image: smallstep/step-ca:latest
     container_name: step-ca
     restart: unless-stopped
+    # The image runs as the step user (1000); the app folder on the box is created by root,
+    # so init could not write ca.json there. Run as root so first start can create the CA.
+    user: "0:0"
     environment:
       - PUID=${PUID:-1000}
       - PGID=${PGID:-1000}
@@ -13,7 +16,7 @@ services:
       - DOCKER_STEPCA_INIT_NAME=Home CA
       # The names this CA answers on, comma-separated (for example the box's
       # hostname and address); certificates are issued only for clients that reach it by one.
-      - DOCKER_STEPCA_INIT_DNS_NAMES=${STEPCA_DNS_NAMES}
+      - DOCKER_STEPCA_INIT_DNS_NAMES=${STEPCA_DNS_NAMES:-localhost,step-ca}
     ports:
       - 9043:9000
     volumes:

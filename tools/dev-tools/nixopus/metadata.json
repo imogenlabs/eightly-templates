@@ -1,9 +1,27 @@
 {
   "name": "nixopus",
   "displayName": "Nixopus",
-  "image": "ghcr.io/${GITHUB_REPOSITORY:-nixopus/nixopus}-api:latest",
+  "image": "ghcr.io/nixopus/nixopus-api:latest",
   "publisher": "docker-official",
   "iconSource": "https://cdn.jsdelivr.net/gh/selfhst/icons@main/webp/nixopus.webp",
   "iconSha256": "3a3b668800c4be800e3a6c6e3d06c48eb4ab46a960b5b71663531deb66bb3d3d",
-  "iconSourceKind": "selfh.st"
+  "iconSourceKind": "selfh.st",
+  "description": "Open-source platform for deploying and managing your own apps, with a web dashboard.",
+  "projectUrl": "https://github.com/nixopus/nixopus",
+  "requiredEnv": [
+    "NIXOPUS_ADMIN_EMAIL",
+    "NIXOPUS_ADMIN_PASSWORD",
+    "NIXOPUS_AUTH_SECRET",
+    "NIXOPUS_DB_PASSWORD",
+    "NIXOPUS_JWT_SECRET",
+    "NIXOPUS_REDIS_PASSWORD"
+  ],
+  "configFiles": [
+    {
+      "path": "/etc/caddy/Caddyfile",
+      "seed": "seed/Caddyfile",
+      "reason": "The front door routes /api/auth, /api/v1, /ws and the web app to their services; without the file Caddy serves nothing useful.",
+      "docs": "https://github.com/nixopus/nixopus/blob/master/installer/selfhost/Caddyfile"
+    }
+  ]
 }

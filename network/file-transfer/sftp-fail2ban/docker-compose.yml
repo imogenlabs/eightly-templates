@@ -12,10 +12,16 @@ services:
       - AUTO_UPDATE=true
       - LOG_STREAMS=auth,fail2ban,whois
       - ADMIN_USER=admin
+      # Without a valid ADMIN_PASS the image has no user and sshd refuses to start (crash loop).
+      - ADMIN_PASS=${SFTP_FAIL2BAN_ADMIN_PASSWORD}
       - DEBUG_TESTING=false
       - TAIL_LOGS=true
       - CLEAR_LOGS=false
       - F2B_CONFIG_MODE=noclobber
+    # Fail2ban bans offenders through the firewall; upstream's own compose grants these two.
+    cap_add:
+      - NET_ADMIN
+      - NET_RAW
     ports:
       - 22:22/tcp
     networks:

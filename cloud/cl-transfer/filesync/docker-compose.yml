@@ -1,13 +1,38 @@
-version: "3"
+---
 services:
   filesync:
-    image: poliuscorp/filesync:latest
+    hostname: filesync
     container_name: filesync
+    image: poliuscorp/filesync:latest
     restart: unless-stopped
     environment:
       - PUID=${PUID:-1000}
       - PGID=${PGID:-1000}
-      - TZ=${TZ}
+      - TZ=${TZ:-UTC}
+      # signs the relay credentials handed to browsers; the app refuses to start without it
       - SECRET_KEY=${FILESYNC_SECRET_KEY}
-    volumes:
-      - ${APPFOLDER}/filesync:/config
+    ports:
+      # the app listens on 80, which belongs to the box
+      - 8412:80/tcp
+    networks:
+      - proxy
+    healthcheck:
+      test: ["CMD-SHELL", "wget -qO /dev/null http://127.0.0.1/healthz || exit 1"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 30s
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.filesync-rtr.entrypoints=https"
+      - "traefik.http.routers.filesync-rtr.rule=Host(`filesync.${DOMAIN}`)"
+      - "traefik.http.routers.filesync-rtr.tls=true"
+      - "traefik.http.routers.filesync-rtr.tls.certresolver=cloudflare"
+      - "traefik.http.routers.filesync-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.filesync-rtr.service=filesync-svc"
+      - "traefik.http.services.filesync-svc.loadbalancer.server.port=80"
+networks:
+  proxy:
+    driver: bridge
+    external: true

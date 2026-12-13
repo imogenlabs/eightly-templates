@@ -1,7 +1,7 @@
 {
   "name": "blocklist-mirror",
   "displayName": "Blocklist Mirror",
-  "description": "This bouncer exposes CrowdSec's active decisions via provided HTTP endpoints in pre-defined formats. It can be used by network appliances which support consumption of blocklists via HTTP. mkdir /mn...",
+  "description": "This bouncer exposes CrowdSec's active decisions via provided HTTP endpoints in pre-defined formats. It can be used by network appliances which support consumption of blocklists via HTTP.",
   "projectUrl": "https://docs.crowdsec.net/docs/bouncers/blocklist-mirror",
   "iconUrl": "https://raw.githubusercontent.com/crowdsecurity/crowdsec-docs/main/crowdsec-docs/static/img/crowdsec_logo.png",
   "author": "josywong",
@@ -9,7 +9,14 @@
   "iconSource": "https://raw.githubusercontent.com/crowdsecurity/crowdsec-docs/main/crowdsec-docs/static/img/crowdsec_logo.png",
   "iconSha256": "ea4d2104a007aeac8098cf8bde9e88ce6b0585e74c53b594d1d220ac38cb841d",
   "requiredEnv": [
-    "CROWDSEC_LAPI_KEY",
-    "CROWDSEC_LAPI_URL"
+    "BLOCKLIST_MIRROR_LAPI_KEY"
+  ],
+  "configFiles": [
+    {
+      "path": "/etc/crowdsec/bouncers/crowdsec-blocklist-mirror.yaml",
+      "seed": "seed/crowdsec-blocklist-mirror.yaml",
+      "reason": "The config inside the image makes the mirror listen on 127.0.0.1 only and write its log to a file, so the published port never answers; this one listens on all addresses, reads decisions from the bundled CrowdSec companion and takes its bouncer key from the settings.",
+      "docs": "https://github.com/crowdsecurity/cs-blocklist-mirror/blob/main/docker/README.md"
+    }
   ]
 }

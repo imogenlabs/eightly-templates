@@ -5,35 +5,23 @@ services:
     container_name: uvdesk
     image: dietermartens/uvdesk:latest
     restart: unless-stopped
+    depends_on:
+      uvdesk-db:
+        condition: service_healthy
     environment:
-      - PGID=${PGID:-1000}
-      - PUID=${PUID:-1000}
-      - TZ=America/New_York
-      - MYSQL_HOST=[IP]
-      - MYSQL_PORT=3306
-      - MYSQL_USER=uvdesk
-      - MYSQL_PASSWORD=whateveryoumadethepassworddude
-      - MYSQL_ROOT_PASSWORD=yourmysqlrootpassword
-      - ServerName=https://youripordomainname.here
+      - TZ=${TZ:-UTC}
+      - APP_TIMEZONE=${TZ:-UTC}
+      # Run in dev until the web installer has finished (upstream: in prod it never completes),
+      # then the owner may switch it to prod. Installer database: host uvdesk-db, database
+      # uvdesk, user root, password = the UVDESK_DB_PASSWORD setting.
       - APP_ENV=dev
-      # Symfony's APP_SECRET signs session cookies and CSRF tokens. Shipped as
-      # a literal, so every install could have its sessions forged by anyone
-      # holding the catalog (EOS-1104).
-      # Generate with: openssl rand -hex 20
+      # Symfony's APP_SECRET signs session cookies and CSRF tokens (EOS-1104).
       - APP_SECRET=${UVDESK_APP_SECRET}
       - APP_CURRENCY=USD
     ports:
       - 6744:80/tcp
     networks:
       - proxy
-    volumes:
-      - ${APPFOLDER}/uvdesk:/app:rw
-    healthcheck:
-      test: ["CMD-SHELL", "wget --no-verbose --tries=1 --spider http://127.0.0.1:80/ || exit 1"]
-      interval: 30s
-      timeout: 10s
-      retries: 3
-      start_period: 30s
     labels:
       - "traefik.enable=true"
       - "traefik.docker.network=proxy"
@@ -44,6 +32,24 @@ services:
       - "traefik.http.routers.uvdesk-rtr.middlewares=chain-authelia@file"
       - "traefik.http.routers.uvdesk-rtr.service=uvdesk-svc"
       - "traefik.http.services.uvdesk-svc.loadbalancer.server.port=80"
+  uvdesk-db:
+    hostname: uvdesk-db
+    container_name: uvdesk-db
+    image: mariadb:11
+    restart: unless-stopped
+    environment:
+      - MARIADB_ROOT_PASSWORD=${UVDESK_DB_PASSWORD}
+      - MARIADB_DATABASE=uvdesk
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/uvdesk/db:/var/lib/mysql:rw
+    healthcheck:
+      test: ["CMD-SHELL", "mariadb-admin ping -h 127.0.0.1 -u root -p$$MARIADB_ROOT_PASSWORD"]
+      interval: 15s
+      timeout: 10s
+      retries: 5
+      start_period: 30s
 networks:
   proxy:
     driver: bridge

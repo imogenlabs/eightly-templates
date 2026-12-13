@@ -1,12 +1,129 @@
-version: "3"
 services:
   zulip:
     image: ghcr.io/zulip/zulip-server:latest
     container_name: zulip
+    hostname: zulip
+    restart: unless-stopped
+    depends_on:
+      zulip-db:
+        condition: service_healthy
+      zulip-memcached:
+        condition: service_started
+      zulip-rabbitmq:
+        condition: service_healthy
+      zulip-redis:
+        condition: service_healthy
+    environment:
+      - TZ=${TZ:-UTC}
+      # The name people type into their browser (upstream: required)
+      - SETTING_EXTERNAL_HOST=zulip.${DOMAIN:-localhost}
+      - SETTING_ZULIP_ADMINISTRATOR=${ZULIP_ADMINISTRATOR_EMAIL}
+      - SETTING_REMOTE_POSTGRES_HOST=zulip-db
+      - SETTING_MEMCACHED_LOCATION=zulip-memcached:11211
+      - SETTING_RABBITMQ_HOST=zulip-rabbitmq
+      - SETTING_REDIS_HOST=zulip-redis
+      - SECRETS_postgres_password=${ZULIP_DB_PASSWORD}
+      - SECRETS_memcached_password=${ZULIP_MEMCACHED_PASSWORD}
+      - SECRETS_rabbitmq_password=${ZULIP_RABBITMQ_PASSWORD}
+      - SECRETS_redis_password=${ZULIP_REDIS_PASSWORD}
+      # Traefik (or the box's proxy) terminates TLS; Zulip serves plain HTTP and
+      # trusts the Docker gateway as its reverse proxy (upstream compose-ssl docs).
+      - TRUST_GATEWAY_IP=True
+    ports:
+      # Host port 8184: 80 belongs to the box.
+      - 8184:80/tcp
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/zulip:/data
+    ulimits:
+      nofile:
+        soft: 1000000
+        hard: 1048576
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.zulip-rtr.entrypoints=https"
+      - "traefik.http.routers.zulip-rtr.rule=Host(`zulip.${DOMAIN}`)"
+      - "traefik.http.routers.zulip-rtr.tls=true"
+      - "traefik.http.routers.zulip-rtr.tls.certresolver=cloudflare"
+      - "traefik.http.routers.zulip-rtr.service=zulip-svc"
+      - "traefik.http.services.zulip-svc.loadbalancer.server.port=80"
+  zulip-db:
+    image: zulip/zulip-postgresql:14
+    container_name: zulip-db
+    hostname: zulip-db
     restart: unless-stopped
     environment:
-      - PUID=${PUID:-1000}
-      - PGID=${PGID:-1000}
-      - TZ=${TZ}
+      - POSTGRES_DB=zulip
+      - POSTGRES_USER=zulip
+      - POSTGRES_PASSWORD=${ZULIP_DB_PASSWORD}
+    networks:
+      - proxy
     volumes:
-      - ${APPFOLDER}/zulip:/config
+      - ${APPFOLDER}/zulip/db:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U zulip -d zulip"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 30s
+  zulip-memcached:
+    image: memcached:alpine
+    container_name: zulip-memcached
+    hostname: zulip-memcached
+    restart: unless-stopped
+    # Upstream's own SASL setup, with the password from the environment.
+    command:
+      - "sh"
+      - "-euc"
+      - |
+        echo 'mech_list: plain' > "$$SASL_CONF_PATH"
+        echo "zulip@$$HOSTNAME:$$MEMCACHED_PASSWORD" > "$$MEMCACHED_SASL_PWDB"
+        echo "zulip@localhost:$$MEMCACHED_PASSWORD" >> "$$MEMCACHED_SASL_PWDB"
+        exec memcached -S
+    environment:
+      - SASL_CONF_PATH=/home/memcache/memcached.conf
+      - MEMCACHED_SASL_PWDB=/home/memcache/memcached-sasl-db
+      - MEMCACHED_PASSWORD=${ZULIP_MEMCACHED_PASSWORD}
+    networks:
+      - proxy
+  zulip-rabbitmq:
+    image: rabbitmq:4.2
+    container_name: zulip-rabbitmq
+    hostname: zulip-rabbitmq
+    restart: unless-stopped
+    environment:
+      - RABBITMQ_DEFAULT_USER=zulip
+      - RABBITMQ_DEFAULT_PASS=${ZULIP_RABBITMQ_PASSWORD}
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/zulip/rabbitmq:/var/lib/rabbitmq
+    healthcheck:
+      test: ["CMD-SHELL", "rabbitmq-diagnostics -q ping"]
+      interval: 15s
+      timeout: 10s
+      retries: 8
+      start_period: 60s
+  zulip-redis:
+    image: redis:alpine
+    container_name: zulip-redis
+    hostname: zulip-redis
+    restart: unless-stopped
+    command: ["redis-server", "--requirepass", "${ZULIP_REDIS_PASSWORD}"]
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/zulip/redis:/data
+    healthcheck:
+      test: ["CMD-SHELL", "redis-cli -a $$REDIS_PASSWORD ping | grep -q PONG"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    environment:
+      - REDIS_PASSWORD=${ZULIP_REDIS_PASSWORD}
+networks:
+  proxy:
+    driver: bridge
+    external: true

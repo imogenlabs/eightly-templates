@@ -9,6 +9,9 @@ services:
       - PGID=${PGID:-1000}
       - PUID=${PUID:-1000}
       - TZ=${TZ:-UTC}
+      # upstream: two different 64-character hex values; the DB migrations stop without them
+      - AUTH_SECRET=${HOMARR_AUTH_SECRET}
+      - SECRET_ENCRYPTION_KEY=${HOMARR_SECRET_ENCRYPTION_KEY}
       - AUTH_PROVIDERS=credentials
       - AUTH_SESSION_EXPIRY_TIME=30d
       - DB_DRIVER=${DB_DRIVER:-better-sqlite3}

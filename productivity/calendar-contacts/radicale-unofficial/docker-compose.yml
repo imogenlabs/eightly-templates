@@ -5,19 +5,32 @@ services:
     container_name: radicale-unofficial
     image: tomsquest/docker-radicale
     restart: unless-stopped
+    # Writes the login file (user admin) from the password you were given, then runs the image's own
+    # entrypoint, which applies the RADICALE_CONFIG_* settings below and starts Radicale as its own user.
+    entrypoint:
+      - sh
+      - -c
+      - |
+        printf 'admin:%s\n' "$$RADICALE_ADMIN_PASSWORD" > /data/users
+        exec docker-entrypoint.sh "$$@"
+      - radicale-entrypoint
+    command: ["/venv/bin/radicale", "--config", "/config/config"]
     environment:
-      - PGID=${PGID:-1000}
-      - PUID=${PUID:-1000}
       - TZ=${TZ:-UTC}
+      - RADICALE_CONFIG_SERVER_HOSTS=0.0.0.0:5232
+      - RADICALE_CONFIG_AUTH_TYPE=htpasswd
+      - RADICALE_CONFIG_AUTH_HTPASSWD_FILENAME=/data/users
+      - RADICALE_CONFIG_AUTH_HTPASSWD_ENCRYPTION=plain
+      - RADICALE_ADMIN_PASSWORD=${RADICALE_UNOFFICIAL_ADMIN_PASSWORD}
+      - RADICALE_CONFIG_STORAGE_FILESYSTEM_FOLDER=/data/collections
     ports:
       - 5232:5232/tcp
     networks:
       - proxy
     volumes:
-      - ${APPFOLDER}/radicale/config:/config:ro
-      - ${APPFOLDER}/radicale/data:/data:rw
+      - ${APPFOLDER}/radicale-unofficial/data:/data:rw
     healthcheck:
-      test: ["CMD-SHELL", "wget --no-verbose --tries=1 --spider http://127.0.0.1:5232/ || exit 1"]
+      test: ["CMD-SHELL", "curl -s -o /dev/null http://127.0.0.1:5232/ || exit 1"]
       interval: 30s
       timeout: 10s
       retries: 3

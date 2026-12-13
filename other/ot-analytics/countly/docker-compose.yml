@@ -1,30 +1,25 @@
-version: "3"
+---
 services:
   countly:
-    image: countly/countly-server:25.03.50
+    hostname: countly
     container_name: countly
+    image: nginx:alpine
     restart: unless-stopped
+    depends_on:
+      - countly-api
+      - countly-frontend
     ports:
-      - 8083:80
-    environment:
-      - PUID=${PUID:-1000}
-      - PGID=${PGID:-1000}
-      - TZ=${TZ}
-      - COUNTLY_CONFIG__MONGODB_HOST=${COUNTLY_CONFIG__MONGODB_HOST:-mongodb}
-      - COUNTLY_CONFIG__FILESTORAGE=${COUNTLY_CONFIG__FILESTORAGE:-gridfs}
-      - COUNTLY_CONFIG_API_API_WORKERS=${COUNTLY_CONFIG_API_API_WORKERS:-4}
-      - COUNTLY_PLUGINS=${COUNTLY_PLUGINS:-mobile,web,desktop,plugins,density,locale,browser,sources,views,logger,systemlogs,populator,reports,crashes,push,star-rating,slipping-away-users,compare,server-stats,dbviewer,times-of-day,compliance-hub,alerts,onboarding,consolidate,remote-config,hooks,dashboards,sdk,data-manager}
-      - NODE_OPTIONS=${NODE_OPTIONS:---max-old-space-size=2048}
-    volumes:
-      - ${APPFOLDER}/countly:/config
+      - 8083:80/tcp
     networks:
       - proxy
+    volumes:
+      - ${APPFOLDER}/countly/etc/nginx/conf.d/default.conf:/etc/nginx/conf.d/default.conf:ro
     healthcheck:
-      test: ["CMD", "mongosh", "--eval", "db.adminCommand('ping')"]
-      interval: 10s
-      timeout: 5s
-      retries: 5
-      start_period: 30s
+      test: ["CMD-SHELL", "wget -q -O /dev/null http://127.0.0.1/ || exit 1"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 90s
     labels:
       - "traefik.enable=true"
       - "traefik.docker.network=proxy"
@@ -35,6 +30,51 @@ services:
       - "traefik.http.routers.countly-rtr.middlewares=chain-authelia@file"
       - "traefik.http.routers.countly-rtr.service=countly-svc"
       - "traefik.http.services.countly-svc.loadbalancer.server.port=80"
+  countly-api:
+    hostname: countly-api
+    container_name: countly-api
+    image: countly/api:latest
+    restart: unless-stopped
+    depends_on:
+      countly-mongodb:
+        condition: service_healthy
+    environment:
+      - TZ=${TZ:-UTC}
+      - COUNTLY_PLUGINS=mobile,web,desktop,plugins,density,locale,browser,sources,views,logger,systemlogs,populator,reports,crashes,push,star-rating,slipping-away-users,compare,server-stats,dbviewer,times-of-day,compliance-hub,alerts,onboarding,consolidate,remote-config,hooks,dashboards,sdk,data-manager
+      - COUNTLY_CONFIG__MONGODB_HOST=countly-mongodb
+      - COUNTLY_CONFIG_API_API_WORKERS=4
+      - COUNTLY_CONFIG__FILESTORAGE=gridfs
+    networks:
+      - proxy
+  countly-frontend:
+    hostname: countly-frontend
+    container_name: countly-frontend
+    image: countly/frontend:latest
+    restart: unless-stopped
+    depends_on:
+      countly-mongodb:
+        condition: service_healthy
+    environment:
+      - TZ=${TZ:-UTC}
+      - COUNTLY_PLUGINS=mobile,web,desktop,plugins,density,locale,browser,sources,views,logger,systemlogs,populator,reports,crashes,push,star-rating,slipping-away-users,compare,server-stats,dbviewer,times-of-day,compliance-hub,alerts,onboarding,consolidate,remote-config,hooks,dashboards,sdk,data-manager
+      - COUNTLY_CONFIG__MONGODB_HOST=countly-mongodb
+    networks:
+      - proxy
+  countly-mongodb:
+    hostname: countly-mongodb
+    container_name: countly-mongodb
+    image: mongo:7
+    restart: unless-stopped
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/countly/mongodb:/data/db:rw
+    healthcheck:
+      test: ["CMD-SHELL", "mongosh --quiet --eval 'db.adminCommand(\"ping\")'"]
+      interval: 10s
+      timeout: 10s
+      retries: 5
+      start_period: 30s
 networks:
   proxy:
     driver: bridge

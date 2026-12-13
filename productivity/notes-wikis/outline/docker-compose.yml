@@ -5,11 +5,27 @@ services:
     container_name: outline
     image: outlinewiki/outline:latest
     restart: unless-stopped
+    # the image's data folder is owned by uid 1001; run as the box's app user so the bind below is writable
+    user: "${PUID:-1000}:${PGID:-1000}"
+    depends_on:
+      outline-db:
+        condition: service_healthy
+      outline-redis:
+        condition: service_healthy
     environment:
-      - PGID=${PGID:-1000}
-      - PUID=${PUID:-1000}
       - TZ=${TZ:-UTC}
       - NODE_ENV=production
+      - URL=https://outline.${DOMAIN:-localhost}
+      # TLS is terminated by Traefik; with the default (true) the direct port redirects to https
+      - FORCE_HTTPS=false
+      - SECRET_KEY=${OUTLINE_SECRET_KEY}
+      - UTILS_SECRET=${OUTLINE_UTILS_SECRET}
+      - DATABASE_URL=postgres://outline:${OUTLINE_DB_PASSWORD}@outline-db:5432/outline
+      # the bundled PostgreSQL does not speak TLS (upstream docker docs)
+      - PGSSLMODE=disable
+      - REDIS_URL=redis://:${OUTLINE_REDIS_PASSWORD}@outline-redis:6379
+      - FILE_STORAGE=local
+      - FILE_STORAGE_LOCAL_ROOT_DIR=/var/lib/outline/data
     ports:
       - 3000:3000/tcp
     networks:
@@ -32,6 +48,42 @@ services:
       - "traefik.http.routers.outline-rtr.middlewares=chain-authelia@file"
       - "traefik.http.routers.outline-rtr.service=outline-svc"
       - "traefik.http.services.outline-svc.loadbalancer.server.port=3000"
+  outline-db:
+    hostname: outline-db
+    container_name: outline-db
+    image: postgres:17-alpine
+    restart: unless-stopped
+    environment:
+      - POSTGRES_USER=outline
+      - POSTGRES_PASSWORD=${OUTLINE_DB_PASSWORD}
+      - POSTGRES_DB=outline
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/outline/db:/var/lib/postgresql/data:rw
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U outline -d outline"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 30s
+  outline-redis:
+    hostname: outline-redis
+    container_name: outline-redis
+    image: redis:7-alpine
+    restart: unless-stopped
+    command: ["redis-server", "--requirepass", "${OUTLINE_REDIS_PASSWORD}"]
+    environment:
+      - OUTLINE_REDIS_PASSWORD=${OUTLINE_REDIS_PASSWORD}
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/outline/redis:/data:rw
+    healthcheck:
+      test: ["CMD-SHELL", "redis-cli -a $$OUTLINE_REDIS_PASSWORD ping | grep -q PONG"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
 networks:
   proxy:
     driver: bridge

@@ -6,5 +6,20 @@
   "publisher": "wger",
   "iconSource": "https://raw.githubusercontent.com/rorar/unraid-templates/main/templates/docker_icons/wger-logo.png",
   "iconSha256": "7a05d73375aca86261ba93ae0740952fe96528b65190feec3cab2cd704e5eaf6",
-  "iconSourceKind": "unraid-feed"
+  "iconSourceKind": "unraid-feed",
+  "description": "wger is a free workout, nutrition and weight tracker. Installs with its own PostgreSQL database and a small web server for the site's styles and images. Sign in with the default admin account (admin / adminadmin) and change the password straight away.",
+  "projectUrl": "https://github.com/wger-project/wger",
+  "supportUrl": "https://github.com/wger-project/wger/issues",
+  "requiredEnv": [
+    "WGER_DB_PASSWORD",
+    "WGER_SECRET_KEY"
+  ],
+  "configFiles": [
+    {
+      "path": "/etc/nginx/conf.d/default.conf",
+      "seed": "seed/nginx.conf",
+      "reason": "wger's app server does not serve its own styles and images; nginx must serve /static and /media and pass everything else to the app.",
+      "docs": "https://github.com/wger-project/docker/blob/master/config/nginx.conf"
+    }
+  ]
 }

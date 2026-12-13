@@ -9,10 +9,12 @@ services:
     environment:
       - PUID=${PUID:-1000}
       - PGID=${PGID:-1000}
-      - TZ=${TZ}
+      - TZ=${TZ:-UTC}
       - SECRET_KEY=${SHARED_MOMENTS_SECRET_KEY}
     volumes:
-      - ${APPFOLDER}/shared-moments:/config
+      # v2 keeps its SQLite database and uploads under /app/app (the old /config folder is gone)
+      - ${APPFOLDER}/shared-moments/database:/app/app/database
+      - ${APPFOLDER}/shared-moments/uploads:/app/app/uploads
     networks:
       - proxy
     healthcheck:

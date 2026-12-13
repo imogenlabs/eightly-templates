@@ -8,8 +8,9 @@
   "configFiles": [
     {
       "path": "/pomerium/config.yaml",
-      "reason": "Pomerium proxies nothing until config.yaml lists the routes to protect and the identity provider client id and secret used to log people in; those routes are your own hostnames and the IdP credentials come from your Google, Okta or Azure tenant.",
-      "docs": "https://www.pomerium.com/docs/internals/configuration"
+      "reason": "Pomerium reads its address, sign-in service and routes from config.yaml; this starter file serves on port 80 behind the box's proxy and signs people in through Pomerium's hosted authenticate service, so it starts without any identity provider of your own.",
+      "docs": "https://www.pomerium.com/docs/internals/configuration",
+      "seed": "seed/config.yaml"
     }
   ],
   "requiredEnv": [
@@ -18,5 +19,9 @@
   ],
   "publisher": "pomerium",
   "iconSource": "https://raw.githubusercontent.com/Lowess/docker-templates-unraid/main/Lowess/images/pomerium.png",
-  "iconSha256": "0171c3b72e0ff61782038ffd348c1b8d8215e2f3c06ab8c0b2ae7e7c657977b0"
+  "iconSha256": "0171c3b72e0ff61782038ffd348c1b8d8215e2f3c06ab8c0b2ae7e7c657977b0",
+  "secretFormats": {
+    "POMERIUM_COOKIE_SECRET": "base64-32",
+    "POMERIUM_SHARED_SECRET": "base64-32"
+  }
 }

@@ -5,14 +5,19 @@ services:
     container_name: mitmproxy
     image: mitmproxy/mitmproxy
     restart: unless-stopped
+    # the image's default command is the terminal UI, which exits without a TTY; mitmweb is the web UI (upstream docs)
+    # block_list drops any request aimed back at the proxy's own published port: opening that port in a browser makes the proxy
+    # fetch itself over and over until it is killed and restarted
+    command: ["mitmweb", "--web-host", "0.0.0.0", "--set", "web_password=${MITMPROXY_WEB_PASSWORD}", "--set", "block_list=/~u :18080/444"]
     environment:
       - PGID=${PGID:-1000}
       - PUID=${PUID:-1000}
       - TZ=${TZ:-UTC}
     ports:
-      - 8080:8080/tcp
+      # the web interface comes first so the Open link lands on it, not on the proxy port
       - 8081:8081/tcp
-      - 51820:51820/udp
+      # host port 8080 belongs to the box; the proxy still listens on 8080 inside
+      - 18080:8080/tcp
     networks:
       - proxy
     volumes:

@@ -9,6 +9,8 @@ services:
       - PGID=${PGID:-1000}
       - PUID=${PUID:-1000}
       - TZ=${TZ:-UTC}
+      # required since upstream dropped the built-in key: signs logins and encrypts widget passwords (32+ characters)
+      - SECRET=${LAB_DASH_SECRET_KEY}
     ports:
       - 2022:2022/tcp
     networks:

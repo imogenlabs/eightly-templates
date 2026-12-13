@@ -1,12 +1,55 @@
-version: "3"
+---
 services:
   spacebar:
-    image: ghcr.io/spacebarchat/server:latest
+    hostname: spacebar
     container_name: spacebar
+    image: ghcr.io/spacebarchat/server:latest
+    restart: unless-stopped
+    depends_on:
+      spacebar-db:
+        condition: service_healthy
+    environment:
+      - TZ=${TZ:-UTC}
+      - PORT=3001
+      # JSON config in the data folder: the server writes its defaults and jwt keys there on first start
+      - CONFIG_PATH=/data/config.json
+      - DATABASE=postgres://postgres:${SPACEBAR_DB_PASSWORD}@spacebar-db:5432/spacebar
+    ports:
+      - 3001:3001/tcp
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/spacebar/data:/data
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.spacebar-rtr.entrypoints=https"
+      - "traefik.http.routers.spacebar-rtr.rule=Host(`spacebar.${DOMAIN}`)"
+      - "traefik.http.routers.spacebar-rtr.tls=true"
+      - "traefik.http.routers.spacebar-rtr.tls.certresolver=cloudflare"
+      - "traefik.http.routers.spacebar-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.spacebar-rtr.service=spacebar-svc"
+      - "traefik.http.services.spacebar-svc.loadbalancer.server.port=3001"
+  spacebar-db:
+    hostname: spacebar-db
+    container_name: spacebar-db
+    image: postgres:18-alpine
     restart: unless-stopped
     environment:
-      - PUID=${PUID:-1000}
-      - PGID=${PGID:-1000}
-      - TZ=${TZ}
+      - POSTGRES_USER=postgres
+      - POSTGRES_PASSWORD=${SPACEBAR_DB_PASSWORD}
+      - POSTGRES_DB=spacebar
+    networks:
+      - proxy
     volumes:
-      - ${APPFOLDER}/spacebar:/config
+      - ${APPFOLDER}/spacebar/db:/var/lib/postgresql
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres -d spacebar"]
+      interval: 10s
+      timeout: 10s
+      retries: 5
+      start_period: 30s
+networks:
+  proxy:
+    driver: bridge
+    external: true

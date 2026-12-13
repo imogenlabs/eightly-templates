@@ -1,12 +1,84 @@
-version: "3"
+---
 services:
   graylog:
-    image: graylog/graylog:7.1.6
+    hostname: graylog
     container_name: graylog
+    image: graylog/graylog:7.2
     restart: unless-stopped
+    entrypoint: ["/usr/bin/tini", "--", "/docker-entrypoint.sh"]
+    depends_on:
+      graylog-db:
+        condition: service_healthy
+      graylog-datanode:
+        condition: service_started
     environment:
-      - PUID=${PUID:-1000}
-      - PGID=${PGID:-1000}
-      - TZ=${TZ}
+      - TZ=${TZ:-UTC}
+      - GRAYLOG_NODE_ID_FILE=/usr/share/graylog/data/data/node-id
+      - GRAYLOG_PASSWORD_SECRET=${GRAYLOG_PASSWORD_SECRET}
+      - GRAYLOG_ROOT_PASSWORD_SHA2=${GRAYLOG_ROOT_PASSWORD_SHA2}
+      - GRAYLOG_HTTP_BIND_ADDRESS=0.0.0.0:9000
+      - GRAYLOG_HTTP_EXTERNAL_URI=http://localhost:9000/
+      - GRAYLOG_MONGODB_URI=mongodb://graylog-db:27017/graylog
+    ports:
+      - 9000:9000/tcp
+      - 12201:12201/tcp
+      - 12201:12201/udp
+      - 5140:5140/tcp
+      - 5140:5140/udp
+    networks:
+      - proxy
     volumes:
-      - ${APPFOLDER}/graylog:/config
+      - ${APPFOLDER}/graylog/data:/usr/share/graylog/data:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.graylog-rtr.entrypoints=https"
+      - "traefik.http.routers.graylog-rtr.rule=Host(`graylog.${DOMAIN}`)"
+      - "traefik.http.routers.graylog-rtr.tls=true"
+      - "traefik.http.routers.graylog-rtr.tls.certresolver=cloudflare"
+      - "traefik.http.routers.graylog-rtr.service=graylog-svc"
+      - "traefik.http.services.graylog-svc.loadbalancer.server.port=9000"
+  graylog-datanode:
+    hostname: graylog-datanode
+    container_name: graylog-datanode
+    image: graylog/graylog-datanode:7.2
+    restart: unless-stopped
+    depends_on:
+      graylog-db:
+        condition: service_healthy
+    environment:
+      - GRAYLOG_DATANODE_NODE_ID_FILE=/var/lib/graylog-datanode/node-id
+      - GRAYLOG_DATANODE_PASSWORD_SECRET=${GRAYLOG_PASSWORD_SECRET}
+      - GRAYLOG_DATANODE_MONGODB_URI=mongodb://graylog-db:27017/graylog
+    ulimits:
+      memlock:
+        hard: -1
+        soft: -1
+      nofile:
+        soft: 65536
+        hard: 65536
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/graylog/datanode:/var/lib/graylog-datanode:rw
+  graylog-db:
+    hostname: graylog-db
+    container_name: graylog-db
+    # MongoDB 8 refuses kernels 6.19-7.0.13 (SERVER-121912); back to 8 once fixed or once boxes run kernel 7.2.15+.
+    image: mongo:7.0
+    restart: unless-stopped
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/graylog/db:/data/db:rw
+      - ${APPFOLDER}/graylog/dbconfig:/data/configdb:rw
+    healthcheck:
+      test: ["CMD-SHELL", "mongosh --quiet --eval 'db.adminCommand(\"ping\")' || exit 1"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+      start_period: 20s
+networks:
+  proxy:
+    driver: bridge
+    external: true

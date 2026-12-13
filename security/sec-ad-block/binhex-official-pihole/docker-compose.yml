@@ -9,12 +9,15 @@ services:
       - PGID=${PGID:-1000}
       - PUID=${PUID:-1000}
       - TZ=${TZ:-UTC}
-      - DNSMASQ_LISTENING=all
+      # Pi-hole v6 setting name (DNSMASQ_LISTENING is v5); answers DNS from other hosts when run in a bridge network
+      - FTLCONF_dns_listeningMode=ALL
+      - FTLCONF_webserver_api_password=${BINHEX_OFFICIAL_PIHOLE_PASSWORD}
     ports:
       - 8155:80/tcp
       - 53:53/tcp
       - 53:53/udp
-      - 67:67/udp
+      # DHCP (67/udp) is not published: upstream leaves it off unless Pi-hole is the network's DHCP server,
+      # and the box's own DHCP client already holds 67/68 udp.
     networks:
       - proxy
     volumes:

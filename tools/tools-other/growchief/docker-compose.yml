@@ -1,27 +1,45 @@
-version: "3"
+---
 services:
   growchief:
-    image: ghcr.io/growchief/growchief:latest
+    hostname: growchief
     container_name: growchief
+    image: ghcr.io/growchief/growchief:latest
     restart: unless-stopped
-    ports:
-      - 5002:5000
-      - 7233:7233
-      - 1:3000
+    # The image's own start command runs `pnpm dlx prisma db push`, which fetches the newest Prisma
+    # CLI. Prisma 7 rejects the `url = env(...)` line in Growchief's schema and the container exits,
+    # so the same steps run here with the CLI at 6, the major its @prisma/client is on.
+    command:
+      - bash
+      - -lc
+      - nginx && (pm2 delete all || true) && pnpm dlx prisma@6 db push --schema ./schema.prisma && pnpm run --parallel pm2 && pm2 logs
+    depends_on:
+      growchief-db:
+        condition: service_healthy
+      growchief-temporal:
+        condition: service_healthy
     environment:
       - PUID=${PUID:-1000}
       - PGID=${PGID:-1000}
-      - TZ=${TZ}
-    volumes:
-      - ${APPFOLDER}/growchief:/config
+      - TZ=${TZ:-UTC}
+      - DATABASE_URL=postgresql://growchief:${GROWCHIEF_DB_PASSWORD}@growchief-db:5432/growchief
+      - AUTH_SECRET=${GROWCHIEF_AUTH_SECRET}
+      - TEMPORAL_ADDRESS=growchief-temporal:7233
+      - STORAGE_PROVIDER=local
+      - UPLOAD_DIRECTORY=/uploads
+      - NEXT_PUBLIC_UPLOAD_DIRECTORY=/uploads
+    ports:
+      - 5002:5000/tcp
     networks:
       - proxy
+    volumes:
+      - ${APPFOLDER}/growchief/config:/config:rw
+      - ${APPFOLDER}/growchief/uploads:/uploads:rw
     healthcheck:
       test: ["CMD-SHELL", "for f in /proc/net/tcp /proc/net/tcp6; do [ -r $$f ] || continue; while read -r n a b s r; do case \"$$a/$$s\" in *:1388/0A) exit 0;; esac; done < $$f; done; exit 1 # port 5000 listening"]
       interval: 30s
       timeout: 10s
       retries: 3
-      start_period: 30s
+      start_period: 60s
     labels:
       - "traefik.enable=true"
       - "traefik.docker.network=proxy"
@@ -32,6 +50,100 @@ services:
       - "traefik.http.routers.growchief-rtr.middlewares=chain-authelia@file"
       - "traefik.http.routers.growchief-rtr.service=growchief-svc"
       - "traefik.http.services.growchief-svc.loadbalancer.server.port=5000"
+  growchief-db:
+    hostname: growchief-db
+    container_name: growchief-db
+    image: postgres:16
+    restart: unless-stopped
+    environment:
+      - POSTGRES_USER=growchief
+      - POSTGRES_PASSWORD=${GROWCHIEF_DB_PASSWORD}
+      - POSTGRES_DB=growchief
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/growchief/db:/var/lib/postgresql/data:rw
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U growchief -d growchief"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 20s
+  growchief-temporal-db:
+    hostname: growchief-temporal-db
+    container_name: growchief-temporal-db
+    image: postgres:16
+    restart: unless-stopped
+    environment:
+      - POSTGRES_USER=temporal
+      - POSTGRES_PASSWORD=${GROWCHIEF_TEMPORAL_DB_PASSWORD}
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/growchief/temporal-db:/var/lib/postgresql/data:rw
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U temporal"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 20s
+  growchief-elasticsearch:
+    hostname: growchief-elasticsearch
+    container_name: growchief-elasticsearch
+    image: elasticsearch:7.17.27
+    restart: unless-stopped
+    # Elasticsearch refuses to run as root; 1000:0 is the user and group the image runs as.
+    user: "1000:0"
+    environment:
+      - cluster.routing.allocation.disk.threshold_enabled=true
+      - cluster.routing.allocation.disk.watermark.low=512mb
+      - cluster.routing.allocation.disk.watermark.high=256mb
+      - cluster.routing.allocation.disk.watermark.flood_stage=128mb
+      - discovery.type=single-node
+      - ES_JAVA_OPTS=-Xms256m -Xmx256m
+      - xpack.security.enabled=false
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/growchief/elasticsearch:/usr/share/elasticsearch/data:rw
+    healthcheck:
+      test: ["CMD-SHELL", "curl -fsS http://127.0.0.1:9200/_cluster/health || exit 1"]
+      interval: 15s
+      timeout: 10s
+      retries: 10
+      start_period: 40s
+  growchief-temporal:
+    hostname: growchief-temporal
+    container_name: growchief-temporal
+    image: temporalio/auto-setup:1.28.1
+    restart: unless-stopped
+    depends_on:
+      growchief-temporal-db:
+        condition: service_healthy
+      growchief-elasticsearch:
+        condition: service_healthy
+    environment:
+      - DB=postgres12
+      - DB_PORT=5432
+      - POSTGRES_USER=temporal
+      - POSTGRES_PWD=${GROWCHIEF_TEMPORAL_DB_PASSWORD}
+      - POSTGRES_SEEDS=growchief-temporal-db
+      - DYNAMIC_CONFIG_FILE_PATH=config/dynamicconfig/development-sql.yaml
+      - ENABLE_ES=true
+      - ES_SEEDS=growchief-elasticsearch
+      - ES_VERSION=v7
+      - TEMPORAL_NAMESPACE=default
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/growchief/temporal/dynamicconfig/development-sql.yaml:/etc/temporal/config/dynamicconfig/development-sql.yaml:ro
+    # Growchief's workers stop when Temporal is not answering yet; setting up its schema takes a while
+    healthcheck:
+      test: ["CMD-SHELL", "tctl --address growchief-temporal:7233 cluster health | grep -q SERVING"]
+      interval: 15s
+      timeout: 10s
+      retries: 20
+      start_period: 90s
 networks:
   proxy:
     driver: bridge

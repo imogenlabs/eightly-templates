@@ -6,17 +6,20 @@ services:
     image: waazaafr/garage-s3-simple:latest
     restart: unless-stopped
     environment:
-      - NODE_IP=${GARAGE_NODE_IP}
+      # address this node advertises for cluster RPC; a single node is reachable on loopback
+      - NODE_IP=${GARAGE_NODE_IP:-127.0.0.1}
       - PGID=${PGID:-1000}
       - PUID=${PUID:-1000}
       - TZ=${TZ:-UTC}
       - GATEWAY=0.0.0.0
       - ADMIN_TOKEN=${GARAGE_ADMIN_TOKEN}
+      - WEBUI_ENABLED=true
     ports:
       - 9000:9000/tcp
       - 3901:3901/tcp
       - 3902:3902/tcp
       - 3903:3903/tcp
+      - 4080:4080/tcp
     networks:
       - proxy
     volumes:
@@ -24,7 +27,7 @@ services:
       - ${APPFOLDER}/garage-s3-simple/data:/data:rw
       - ${APPFOLDER}/garage-s3-simple/config:/config:rw
     healthcheck:
-      test: ["CMD-SHELL", "wget --no-verbose --tries=1 --spider http://127.0.0.1:9000/ || exit 1"]
+      test: ["CMD-SHELL", "nc -z 127.0.0.1 9000 || exit 1"]
       interval: 30s
       timeout: 10s
       retries: 3

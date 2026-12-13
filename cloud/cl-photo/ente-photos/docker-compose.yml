@@ -1,12 +1,138 @@
-version: "3"
+---
 services:
   ente-photos:
-    image: ghcr.io/ente/web:latest
+    hostname: ente-photos
     container_name: ente-photos
+    image: ghcr.io/ente/web:latest
+    restart: unless-stopped
+    depends_on:
+      - ente-photos-server
+    environment:
+      - ENTE_API_ORIGIN=${ENTE_PHOTOS_API_ORIGIN:-http://localhost:8082}
+    ports:
+      - "3010:3000/tcp"
+    networks:
+      - proxy
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.ente-photos-rtr.entrypoints=https"
+      - "traefik.http.routers.ente-photos-rtr.rule=Host(`ente-photos.${DOMAIN}`)"
+      - "traefik.http.routers.ente-photos-rtr.tls=true"
+      - "traefik.http.routers.ente-photos-rtr.tls.certresolver=cloudflare"
+      - "traefik.http.routers.ente-photos-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.ente-photos-rtr.service=ente-photos-svc"
+      - "traefik.http.services.ente-photos-svc.loadbalancer.server.port=3000"
+  # The API (museum). Host 8080 belongs to the box, so it is published on 8082.
+  ente-photos-server:
+    hostname: ente-photos-server
+    container_name: ente-photos-server
+    image: ghcr.io/ente/server:latest
+    restart: unless-stopped
+    depends_on:
+      ente-photos-db:
+        condition: service_healthy
+      ente-photos-minio:
+        condition: service_started
+    environment:
+      - TZ=${TZ:-UTC}
+      - ENTE_DB_HOST=ente-photos-db
+      - ENTE_DB_PORT=5432
+      - ENTE_DB_NAME=ente_db
+      - ENTE_DB_USER=pguser
+      - ENTE_DB_PASSWORD=${ENTE_PHOTOS_DB_PASSWORD}
+      - ENTE_KEY_ENCRYPTION=${ENTE_PHOTOS_ENCRYPTION_KEY}
+      - ENTE_KEY_HASH=${ENTE_PHOTOS_HASH_KEY}
+      - ENTE_JWT_SECRET=${ENTE_PHOTOS_JWT_SECRET}
+      - ENTE_S3_ARE_LOCAL_BUCKETS=true
+      - ENTE_S3_USE_PATH_STYLE_URLS=true
+      - ENTE_S3_B2_EU_CEN_KEY=ente
+      - ENTE_S3_B2_EU_CEN_SECRET=${ENTE_PHOTOS_S3_PASSWORD}
+      - ENTE_S3_B2_EU_CEN_ENDPOINT=${ENTE_PHOTOS_S3_ENDPOINT:-localhost:3210}
+      - ENTE_S3_B2_EU_CEN_REGION=eu-central-2
+      - ENTE_S3_B2_EU_CEN_BUCKET=b2-eu-cen
+      - ENTE_S3_WASABI_EU_CENTRAL_2_V3_KEY=ente
+      - ENTE_S3_WASABI_EU_CENTRAL_2_V3_SECRET=${ENTE_PHOTOS_S3_PASSWORD}
+      - ENTE_S3_WASABI_EU_CENTRAL_2_V3_ENDPOINT=${ENTE_PHOTOS_S3_ENDPOINT:-localhost:3210}
+      - ENTE_S3_WASABI_EU_CENTRAL_2_V3_REGION=eu-central-2
+      - ENTE_S3_WASABI_EU_CENTRAL_2_V3_BUCKET=wasabi-eu-central-2-v3
+      - ENTE_S3_WASABI_EU_CENTRAL_2_V3_COMPLIANCE=false
+      - ENTE_S3_SCW_EU_FR_V3_KEY=ente
+      - ENTE_S3_SCW_EU_FR_V3_SECRET=${ENTE_PHOTOS_S3_PASSWORD}
+      - ENTE_S3_SCW_EU_FR_V3_ENDPOINT=${ENTE_PHOTOS_S3_ENDPOINT:-localhost:3210}
+      - ENTE_S3_SCW_EU_FR_V3_REGION=eu-central-2
+      - ENTE_S3_SCW_EU_FR_V3_BUCKET=scw-eu-fr-v3
+    ports:
+      - "8082:8080/tcp"
+    networks:
+      - proxy
+    healthcheck:
+      test: ["CMD-SHELL", "wget --no-verbose --tries=1 --spider http://127.0.0.1:8080/ping || exit 1"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 60s
+  # Lets the API reach the storage at the address it hands to apps in upload links (localhost:3210 by default).
+  # Set ENTE_PHOTOS_S3_ENDPOINT to this box's address and port 3210 when apps connect from other devices.
+  # No hostname here: a container that shares the API's network cannot set its own.
+  ente-photos-socat:
+    container_name: ente-photos-socat
+    image: alpine/socat:latest
+    restart: unless-stopped
+    network_mode: service:ente-photos-server
+    depends_on:
+      - ente-photos-server
+    command: "TCP-LISTEN:3210,fork,reuseaddr TCP:ente-photos-minio:3210"
+  ente-photos-db:
+    hostname: ente-photos-db
+    container_name: ente-photos-db
+    image: postgres:15
     restart: unless-stopped
     environment:
-      - PUID=${PUID:-1000}
-      - PGID=${PGID:-1000}
-      - TZ=${TZ}
+      - POSTGRES_USER=pguser
+      - POSTGRES_PASSWORD=${ENTE_PHOTOS_DB_PASSWORD}
+      - POSTGRES_DB=ente_db
+    networks:
+      - proxy
     volumes:
-      - ${APPFOLDER}/ente-photos:/config
+      - ${APPFOLDER}/ente-photos/db:/var/lib/postgresql/data:rw
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -q -U pguser -d ente_db"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 40s
+  ente-photos-minio:
+    hostname: ente-photos-minio
+    container_name: ente-photos-minio
+    image: pgsty/silo:latest
+    restart: unless-stopped
+    command: server /data --address ":3210" --console-address ":3211"
+    environment:
+      - MINIO_ROOT_USER=ente
+      - MINIO_ROOT_PASSWORD=${ENTE_PHOTOS_S3_PASSWORD}
+    ports:
+      - "3210:3210/tcp"
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/ente-photos/minio:/data:rw
+  # Makes the three buckets the API expects, then idles so it is not restarted in a loop.
+  ente-photos-init:
+    hostname: ente-photos-init
+    container_name: ente-photos-init
+    image: pgsty/silo:latest
+    restart: unless-stopped
+    entrypoint: ["sh", "-c"]
+    command:
+      - "until mc alias set h0 http://ente-photos-minio:3210 ente $$ENTE_PHOTOS_S3_PASSWORD; do sleep 1; done; mc mb -p h0/b2-eu-cen h0/wasabi-eu-central-2-v3 h0/scw-eu-fr-v3; while true; do sleep 3600; done"
+    environment:
+      - ENTE_PHOTOS_S3_PASSWORD=${ENTE_PHOTOS_S3_PASSWORD}
+    depends_on:
+      - ente-photos-minio
+    networks:
+      - proxy
+networks:
+  proxy:
+    driver: bridge
+    external: true

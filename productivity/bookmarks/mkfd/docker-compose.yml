@@ -9,12 +9,19 @@ services:
       - PGID=${PGID:-1000}
       - PUID=${PUID:-1000}
       - TZ=${TZ:-UTC}
+      # Current mkfd refuses to start without these three (upstream README, "docker run")
+      - PASSKEY=${MKFD_PASSKEY}
+      - COOKIE_SECRET=${MKFD_COOKIE_SECRET}
+      - ENCRYPTION_KEY=${MKFD_ENCRYPTION_KEY}
+      - SSL=false
+      - SERVER_URL=${MKFD_SERVER_URL:-http://localhost:5000}
     ports:
       - 5000:5000/tcp
     networks:
       - proxy
     volumes:
       - ${APPFOLDER}/mkfd/feeds:/public/feeds:rw
+      - ${APPFOLDER}/mkfd/configs:/app/configs:rw
     healthcheck:
       test: ["CMD-SHELL", "curl -fsS -o /dev/null 'http://127.0.0.1:5000/' || exit 1"]
       interval: 30s

@@ -9,8 +9,12 @@ services:
       - PGID=${PGID:-1000}
       - PUID=${PUID:-1000}
       - TZ=${TZ:-UTC}
+      - SCRUTINY_WEB_INFLUXDB_HOST=scrutiny-web-influxdb
       - SCRUTINY_WEB_INFLUXDB_PORT=8086
       - SCRUTINY_WEB_MQTT_ENABLED=false
+    depends_on:
+      scrutiny-web-influxdb:
+        condition: service_healthy
     ports:
       - 8080:8080/tcp
     networks:
@@ -18,7 +22,7 @@ services:
     volumes:
       - ${APPFOLDER}/scrutiny-web/config:/opt/scrutiny/config:rw
     healthcheck:
-      test: ["CMD-SHELL", "curl -fsS -o /dev/null 'http://127.0.0.1:8080/' || exit 1"]
+      test: ["CMD-SHELL", "curl -fsS -o /dev/null 'http://127.0.0.1:8080/api/health' || exit 1"]
       interval: 30s
       timeout: 10s
       retries: 3
@@ -33,6 +37,22 @@ services:
       - "traefik.http.routers.scrutiny-web-rtr.middlewares=chain-authelia@file"
       - "traefik.http.routers.scrutiny-web-rtr.service=scrutiny-web-svc"
       - "traefik.http.services.scrutiny-web-svc.loadbalancer.server.port=8080"
+  scrutiny-web-influxdb:
+    hostname: scrutiny-web-influxdb
+    container_name: scrutiny-web-influxdb
+    image: influxdb:2.9
+    restart: unless-stopped
+    environment:
+      - INFLUXD_USE_HASHED_TOKENS=false
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/scrutiny-web/influxdb:/var/lib/influxdb2:rw
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://127.0.0.1:8086/health"]
+      interval: 5s
+      timeout: 10s
+      retries: 20
 networks:
   proxy:
     driver: bridge

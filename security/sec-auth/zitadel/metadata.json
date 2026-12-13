@@ -1,15 +1,21 @@
 {
   "name": "zitadel",
   "displayName": "Zitadel",
-  "description": "ZITADEL as identity experience platform provides all the features for identity management, secure authentication, and access management for your customers, employees, devices or services. Our platform makes it easy to deploy a hosted, multi-factor secured login, offer single sign-on, allow users to bring existing identities, integrate with our APIs, and keep informed with our event-based audit trail.\n\nWorking with Postgres 16 and 17.\n\nPlease replace --masterkey \u201cMasterkeyNeedsToHave32Characters\u201d in Post Arguments with a safe one.\n\nDefault username: zitadel-admin@zitadel.localhost\nDefault password: Password1!\nIn the above username, replace localhost with your configured external domain, if any. e.g. with zitadel-admin@zitadel.sso.my.domain.tld",
-  "projectUrl": "https://github.com/zitadel/",
+  "description": "ZITADEL as identity experience platform provides all the features for identity management, secure authentication, and access management for your customers, employees, devices or services. Our platform makes it easy to deploy a hosted, multi-factor secured login, offer single sign-on, allow users to bring existing identities, integrate with our APIs, and keep informed with our event-based audit trail.\n\nOpen http://localhost:8085 on the machine running it (the login screen is the second container, on port 3000). To use another address, set ZITADEL_EXTERNALDOMAIN and the login URLs in the compose file.\n\nSign in as zitadel-admin@zitadel.localhost with the ZITADEL_ADMIN_PASSWORD you were given on the install form.",
+  "projectUrl": "https://github.com/zitadel/zitadel",
   "supportUrl": "https://zitadel.com/docs/guides/overview",
   "iconUrl": "https://raw.githubusercontent.com/jcesclapez/unraid-templates/refs/heads/main/zitadel/zitadel-logo-darkdesign.png",
   "author": "darklesc",
   "requiredEnv": [
-    "ZITADEL_DATABASE_POSTGRES_ADMIN_PASSWORD"
+    "ZITADEL_SECRET_KEY",
+    "ZITADEL_SESSION_COOKIE_SECRET",
+    "ZITADEL_DB_PASSWORD",
+    "ZITADEL_ADMIN_PASSWORD"
   ],
   "publisher": "zitadel",
   "iconSource": "https://raw.githubusercontent.com/jcesclapez/unraid-templates/refs/heads/main/zitadel/zitadel-logo-darkdesign.png",
-  "iconSha256": "bf7966cca35413fba30605b186042056f420d5d9533900d4c70c8e632bbf471c"
+  "iconSha256": "bf7966cca35413fba30605b186042056f420d5d9533900d4c70c8e632bbf471c",
+  "secretFormats": {
+    "ZITADEL_ADMIN_PASSWORD": "password-symbols-24"
+  }
 }

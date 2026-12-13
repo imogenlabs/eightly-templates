@@ -3,14 +3,20 @@ services:
   adsb-flightaware:
     hostname: adsb-flightaware
     container_name: adsb-flightaware
-    image: mikenye/piaware
+    # mikenye/piaware is deprecated; upstream now publishes this image.
+    image: ghcr.io/sdr-enthusiasts/docker-piaware:latest
     restart: unless-stopped
+    devices:
+      - /dev/bus/usb:/dev/bus/usb
+    ports:
+      # Status page and SkyAware map (container port 80; 80 is taken by the box itself).
+      - "8196:80"
     environment:
-      - PGID=${PGID:-1000}
-      - PUID=${PUID:-1000}
       - TZ=${TZ:-UTC}
       - RECEIVER_TYPE=rtlsdr
-      - BEASTPORT=30005
+    tmpfs:
+      - /run:exec,size=64M
+      - /var/log
     networks:
       - proxy
 networks:

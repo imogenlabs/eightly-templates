@@ -5,14 +5,20 @@ services:
     container_name: spoofdpi
     image: ne0ark/spoofdpi:main
     restart: unless-stopped
+    # The image's wrapper script (/entrypoint.sh) builds flags from the old v1 option names and
+    # dies before starting; run the binary directly with the current flags from
+    # https://spoofdpi.xvzc.dev (DNS over HTTPS as before). SpoofDPI 1.4 and newer start a terminal
+    # screen unless told `--no-tui`, while older builds of the image reject that flag ("flag provided
+    # but not defined"), so it is added only when the binary lists it.
+    entrypoint:
+      - sh
+      - -c
+      - |
+        extra=""
+        if /usr/local/bin/spoofdpi --help 2>&1 | grep -q -- '--no-tui'; then extra="--no-tui"; fi
+        exec /usr/local/bin/spoofdpi --listen-addr 0.0.0.0:8080 --dns-mode https --log-level warn $$extra
     environment:
-      - PGID=${PGID:-1000}
-      - PUID=${PUID:-1000}
       - TZ=${TZ:-UTC}
-      - DEBUG=true
-      - UMASK=022
-      - DOH=true
-      - LOG_LEVEL=warn
     ports:
       - 8080:8080/tcp
     networks:

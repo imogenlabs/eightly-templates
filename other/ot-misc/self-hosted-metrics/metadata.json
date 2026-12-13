@@ -1,9 +1,27 @@
 {
   "name": "self-hosted-metrics",
   "displayName": "Self Hosted Metrics",
-  "description": "🛡️ Privacy-first, Agnostic Telemetry for Self-Hosted Software.",
+  "description": "Privacy-first, agnostic telemetry for self-hosted software: see how many installs of your own software are running and which versions.",
   "publisher": "kolapsis",
   "iconSource": "https://cdn.jsdelivr.net/gh/selfhst/icons@main/webp/self-hosted-metrics.webp",
   "iconSha256": "c9df162ee4eff4b0bc369d0e2233806549dc718fd0fce1d8a2eadfb9d355f418",
-  "iconSourceKind": "selfh.st"
+  "iconSourceKind": "selfh.st",
+  "projectUrl": "https://github.com/kolapsis/shm",
+  "requiredEnv": [
+    "SELF_HOSTED_METRICS_DB_PASSWORD"
+  ],
+  "configFiles": [
+    {
+      "path": "/docker-entrypoint-initdb.d/001_init.sql",
+      "seed": "seed/001_init.sql",
+      "reason": "The app does not create its own tables; the database only runs these SQL files when it is first initialised, and without them the app logs 'database connection failed' or queries missing tables.",
+      "docs": "https://github.com/kolapsis/shm/blob/main/docs/DEPLOYMENT.md"
+    },
+    {
+      "path": "/docker-entrypoint-initdb.d/002_applications.sql",
+      "seed": "seed/002_applications.sql",
+      "reason": "Second migration (applications table) the app expects.",
+      "docs": "https://github.com/kolapsis/shm/blob/main/docs/DEPLOYMENT.md"
+    }
+  ]
 }

@@ -1,12 +1,88 @@
-version: "3"
+---
 services:
   weblate:
-    image: ghcr.io/weblateorg/weblate:latest
+    hostname: weblate
     container_name: weblate
+    image: ghcr.io/weblateorg/weblate:latest
+    restart: unless-stopped
+    depends_on:
+      weblate-db:
+        condition: service_healthy
+      weblate-redis:
+        condition: service_healthy
+    environment:
+      - TZ=${TZ:-UTC}
+      - WEBLATE_SITE_DOMAIN=weblate.${DOMAIN:-localhost}
+      - WEBLATE_ALLOWED_HOSTS=*
+      - WEBLATE_ADMIN_NAME=Weblate Admin
+      - WEBLATE_ADMIN_EMAIL=${WEBLATE_ADMIN_EMAIL:-admin@localhost.localdomain}
+      - WEBLATE_ADMIN_PASSWORD=${WEBLATE_ADMIN_PASSWORD}
+      - WEBLATE_REGISTRATION_OPEN=1
+      - POSTGRES_HOST=weblate-db
+      - POSTGRES_PORT=5432
+      - POSTGRES_USER=weblate
+      - POSTGRES_PASSWORD=${WEBLATE_DB_PASSWORD}
+      - POSTGRES_DB=weblate
+      - POSTGRES_DATABASE=weblate
+      - REDIS_HOST=weblate-redis
+      - REDIS_PORT=6379
+      - REDIS_PASSWORD=${WEBLATE_REDIS_PASSWORD}
+    # Weblate listens on 8080 inside the container; 8080 on the host belongs to the box.
+    ports:
+      - 8197:8080/tcp
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/weblate/data:/app/data:rw
+      - ${APPFOLDER}/weblate/cache:/app/cache:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.weblate-rtr.entrypoints=https"
+      - "traefik.http.routers.weblate-rtr.rule=Host(`weblate.${DOMAIN}`)"
+      - "traefik.http.routers.weblate-rtr.tls=true"
+      - "traefik.http.routers.weblate-rtr.tls.certresolver=cloudflare"
+      - "traefik.http.routers.weblate-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.weblate-rtr.service=weblate-svc"
+      - "traefik.http.services.weblate-svc.loadbalancer.server.port=8080"
+  weblate-db:
+    hostname: weblate-db
+    container_name: weblate-db
+    image: postgres:19-alpine
     restart: unless-stopped
     environment:
-      - PUID=${PUID:-1000}
-      - PGID=${PGID:-1000}
-      - TZ=${TZ}
+      - POSTGRES_USER=weblate
+      - POSTGRES_PASSWORD=${WEBLATE_DB_PASSWORD}
+      - POSTGRES_DB=weblate
+    networks:
+      - proxy
     volumes:
-      - ${APPFOLDER}/weblate:/config
+      # PostgreSQL 18+ keeps its data in a versioned folder under /var/lib/postgresql.
+      - ${APPFOLDER}/weblate/db:/var/lib/postgresql:rw
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U weblate -d weblate"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 30s
+  weblate-redis:
+    hostname: weblate-redis
+    container_name: weblate-redis
+    image: redis:7-alpine
+    restart: unless-stopped
+    command: ["redis-server", "--requirepass", "${WEBLATE_REDIS_PASSWORD}"]
+    environment:
+      - REDIS_PASSWORD=${WEBLATE_REDIS_PASSWORD}
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/weblate/redis:/data:rw
+    healthcheck:
+      test: ["CMD-SHELL", "redis-cli -a $$REDIS_PASSWORD ping | grep -q PONG"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+networks:
+  proxy:
+    driver: bridge
+    external: true

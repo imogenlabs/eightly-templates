@@ -8,8 +8,9 @@ services:
     environment:
       - PGID=${PGID:-1000}
       - PUID=${PUID:-1000}
-      - TZ=Pacific/Auckland
-      - ServerUrl=http://tower:5000/
+      - TZ=${TZ:-UTC}
+      # The owner's own FileFlows server, e.g. http://192.168.1.5:19200
+      - ServerUrl=${FILEFLOWS_NODE_SERVER_URL}
       - NodeName=DockerNode
     networks:
       - proxy

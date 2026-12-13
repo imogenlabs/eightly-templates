@@ -11,6 +11,14 @@ services:
       - TZ=${TZ:-UTC}
       - CRON=0 */2 * * *
       - RUN_ON_START=true
+      - API_PORT=8080
+      # The two AdGuard Home servers to keep in step are the owner's own; the sync stops at start without them.
+      - ORIGIN_URL=${ADGUARDHOME_SYNC_ORIGIN_URL}
+      - ORIGIN_USERNAME=${ADGUARDHOME_SYNC_ORIGIN_USER:-}
+      - ORIGIN_PASSWORD=${ADGUARDHOME_SYNC_ORIGIN_PASS:-}
+      - REPLICA1_URL=${ADGUARDHOME_SYNC_REPLICA_URL}
+      - REPLICA1_USERNAME=${ADGUARDHOME_SYNC_REPLICA_USER:-}
+      - REPLICA1_PASSWORD=${ADGUARDHOME_SYNC_REPLICA_PASS:-}
     ports:
       - 8080:8080/tcp
     networks:

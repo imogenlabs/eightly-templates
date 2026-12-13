@@ -5,17 +5,23 @@ services:
     container_name: simplex-smp
     image: simplexchat/smp-server
     restart: unless-stopped
+    # Upstream's entrypoint refuses an address with no dot (and no colon), which stops the install on a plain
+    # hostname. A dotless name gets .local appended so it starts; a domain or an IP address is used as typed.
+    entrypoint: ["/bin/sh", "-c", "case \"$$ADDR\" in *.*|*:*) ;; *) ADDR=\"$$ADDR.local\"; export ADDR ;; esac; exec /usr/local/bin/entrypoint"]
     environment:
       - PGID=${PGID:-1000}
       - PUID=${PUID:-1000}
       - TZ=${TZ:-UTC}
-      - ADDR=${ADDR}
+      # The domain (smp.example.org) or IP address your phones reach this server at. The entrypoint
+      # refuses a bare hostname with no dot.
+      - ADDR=${SIMPLEX_SMP_ADDR}
       # Was the literal `change_me`, which nothing made anyone change,
       # so every install of this template shared it (EOS-1137).
-      - PASS=${SIMPLEX_SMP_PASS}
+      - PASS=${SIMPLEX_SMP_PASSWORD}
+      # Upstream's manual setup: no web page and no certificate files, just the queue server on 5223.
+      - WEB_MANUAL=1
     ports:
       - 5223:5223/tcp
-      - 8181:8000/tcp
     networks:
       - proxy
     volumes:

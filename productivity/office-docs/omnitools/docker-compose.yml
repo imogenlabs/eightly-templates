@@ -10,7 +10,8 @@ services:
       - PUID=${PUID:-1000}
       - TZ=${TZ:-UTC}
     ports:
-      - 80:80/tcp
+      # host port 80 belongs to the box; nginx still listens on 80 inside
+      - 8097:80/tcp
     networks:
       - proxy
     healthcheck:
