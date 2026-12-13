@@ -1,0 +1,57 @@
+---
+services:
+  mailguard:
+    hostname: mailguard
+    container_name: mailguard
+    image: ghcr.io/thomasbeckert-mab/mailguard:latest
+    restart: unless-stopped
+    environment:
+      - PGID=100
+      - PUID=99
+      - TZ=Europe/Berlin
+      - ADMIN_USER=admin
+      - SPAM_RETENTION_DAYS=30
+      - SPAM_DELETE_SCOPE=mailguard
+      - TRASH_BEFORE_DELETE=true
+      - DELETE_SAFETY_LIMIT=500
+      - POLL_INTERVAL_MINUTES=5
+      - DRY_RUN=false
+      - LOG_RETENTION_DAYS=90
+      - DIGEST_HOUR=7
+      - MQTT_HOST=
+      - MQTT_PORT=1883
+      - MQTT_USER=
+      - MQTT_PASSWORD=
+      - MQTT_TLS=false
+      - MQTT_PREFIX=mailguard
+      - METRICS_ENABLED=false
+      - METRICS_TOKEN=
+      - RSPAMD_URL=
+      - RSPAMD_PASSWORD=
+      - ALLOW_REGISTRATION=false
+      - ALLOW_USER_SUBSCRIPTIONS=true
+      - BASE_URL=
+      - GOOGLE_CLIENT_ID=
+      - GOOGLE_CLIENT_SECRET=
+      - MS_CLIENT_ID=
+      - MS_TENANT=consumers
+      - OIDC_ISSUER=
+      - OIDC_CLIENT_ID=
+      - OIDC_CLIENT_SECRET=
+      - AUTH_PROXY_HEADER=
+      - DNSBL_RESOLVER=
+      - SPAMHAUS_DQS_KEY=
+      - LOG_LEVEL=INFO
+      - MAILGUARD_SECRET_KEY=${MAILGUARD_SECRET_KEY}
+      - ADMIN_PASSWORD=${ADMIN_PASSWORD}
+    ports:
+      - 8080:8080/tcp
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/mailguard:/config:rw
+    stop_grace_period: 30s
+networks:
+  proxy:
+    driver: bridge
+    external: true

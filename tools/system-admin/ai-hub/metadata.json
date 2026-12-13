@@ -1,0 +1,13 @@
+{
+  "author": "allornothing",
+  "description": "One endpoint for free AI. AI-Hub is a small gateway (one Go binary, about 15 MB of RAM) that speaks the OpenAI API (/v1/chat/completions, /v1/models) and the Anthropic API (/v1/messages, so Claude Code works through it). Behind it, each request goes to the first free source that can answer, and falls back to the next one when a source is rate limited or down.\n\nWorks with no account at all: keyless public endpoints (Pollinations, Kilo, OVH AI Endpoints) and a local Ollama. Add free-tier API keys (Groq, Gemini, OpenRouter, NVIDIA, Cerebras) as variables below, or later with \"aihub keys set\" in the container console, and AI-Hub routes to them too.\n\nThe provider list is built in. \"aihub catalog sync\" in the console updates it from public catalogs (freellmpool, Free-LLM, OmniRoute), then restart the container. Providers that sync finds start off until you run \"aihub catalog enable NAME\".\n\nUse model \"auto\", \"auto:fast\", \"auto:smart\" or \"auto:coding\" to let AI-Hub pick, or \"provider/model\" to pin one. Every reply carries an X-AIHub-Routed-Via header that names the source that answered. Free-tier limits are learned from the providers' rate-limit headers and daily counts survive restarts. Keys are stored encrypted (AES-256-GCM) in the appdata folder.\n\nApps send the AI-Hub client key: set it below, or leave it empty and read the generated one with \"aihub client-key\" in the container console. The same key logs in to the web dashboard (WebUI button), where you can add provider keys, sync the catalog and test models. Base URL for apps: http://:20140/v1 (OpenAI style) or http://:20140 (Anthropic style).\n\nNo OAuth or subscription pooling: AI-Hub uses only API keys and official keyless endpoints. Free sources may log prompts; do not send private data to keyless providers.",
+  "displayName": "AI-Hub",
+  "iconUrl": "https://raw.githubusercontent.com/aon082910/AoN-Unraid-Apps/main/AI-Hub/icon.png",
+  "name": "ai-hub",
+  "projectUrl": "https://github.com/aon082910/AoN-Unraid-Apps/tree/main/AI-Hub",
+  "publisher": "allornothing",
+  "source": "unraid-ca",
+  "supportUrl": "https://github.com/aon082910/AoN-Unraid-Apps/issues",
+  "iconSource": "https://raw.githubusercontent.com/aon082910/AoN-Unraid-Apps/main/AI-Hub/icon.png",
+  "iconSha256": "495f9ab8f7e7aec24870268a1c14a34653d25f62b43f6cd7ef2a147a462a63fe"
+}

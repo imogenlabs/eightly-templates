@@ -1,0 +1,21 @@
+---
+services:
+  stevefax:
+    hostname: stevefax
+    container_name: stevefax
+    image: ghcr.io/seeburginrun/stevefax:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+    ports:
+      - 8750:8750/tcp
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/stevefax:/data:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

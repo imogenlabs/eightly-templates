@@ -1,0 +1,28 @@
+---
+services:
+  easy-reader:
+    hostname: easy-reader
+    container_name: easy-reader
+    image: dls7788/easy-reader:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=Asia/Shanghai
+      - JWT_SECRET=
+      - TRUST_PROXY=
+      - USAGE_STATS=
+    ports:
+      - 8080:3000/tcp
+      - 8443:3443/tcp
+    networks:
+      - proxy
+    volumes:
+      - ${POOL_ROOT:-/mnt}/books:/app/books:rw
+      - ${APPFOLDER}/easy-reader:/app/data:rw
+    extra_hosts:
+      - host.docker.internal:host-gateway
+networks:
+  proxy:
+    driver: bridge
+    external: true

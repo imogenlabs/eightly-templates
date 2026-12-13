@@ -1,0 +1,23 @@
+---
+services:
+  sable:
+    hostname: sable
+    container_name: sable
+    image: git.sable.moe/sableclient/sable-next:26.12.3
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+    ports:
+      - 8076:8080/tcp
+    networks:
+      - proxy
+    security_opt:
+      - no-new-privileges:true
+    cap_drop:
+      - ALL
+networks:
+  proxy:
+    driver: bridge
+    external: true

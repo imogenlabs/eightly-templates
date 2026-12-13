@@ -1,0 +1,19 @@
+---
+services:
+  prism-stage:
+    hostname: prism-stage
+    container_name: prism-stage
+    image: ghcr.io/cephyrixzyth/prism-stage:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+    ports:
+      - 4863:4863/tcp
+    networks:
+      - proxy
+networks:
+  proxy:
+    driver: bridge
+    external: true

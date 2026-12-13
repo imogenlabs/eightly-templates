@@ -1,0 +1,22 @@
+---
+services:
+  subtitle-remover:
+    hostname: subtitle-remover
+    container_name: subtitle-remover
+    image: pandacreatornl/subtitle-remover:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - DISCORD_WEBHOOK=
+    ports:
+      - 5050:5000/tcp
+    networks:
+      - proxy
+    volumes:
+      - ${POOL_ROOT:-/mnt}/media/:/media:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

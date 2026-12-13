@@ -1,0 +1,24 @@
+---
+services:
+  marqius-kern:
+    hostname: marqius-kern
+    container_name: marqius-kern
+    image: marqius/kern:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - MARQIUS_LICENCE=
+      - KERN_GOTENBERG_VERSION=8.40.0
+      - API_ENABLE_BASIC_AUTH=false
+      - GOTENBERG_API_BASIC_AUTH_USERNAME=
+      - GOTENBERG_API_BASIC_AUTH_PASSWORD=
+    ports:
+      - 3000:3000/tcp
+    networks:
+      - proxy
+networks:
+  proxy:
+    driver: bridge
+    external: true

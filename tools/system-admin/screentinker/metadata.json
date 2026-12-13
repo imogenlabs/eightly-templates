@@ -1,0 +1,13 @@
+{
+  "author": "skythes",
+  "description": "ScreenTinker is open-source digital signage management software. Control content on TVs, displays and kiosks from anywhere: upload media, build playlists, schedule them and push them to your screens (Android, web player, Raspberry Pi and more).\n\nFIRST START: open the WebUI and register. With SELF_HOSTED=true the first account you create becomes the platform admin and there is no billing.\n\nHTTP ONLY: the container serves plain HTTP on port 3001 and has no TLS. Put it behind a TLS-terminating reverse proxy if you expose it outside your LAN. If you upload large files through a reverse proxy, its upload limit must be at least MAX_FILE_SIZE (for nginx: client_max_body_size).\n\nDATA: everything that must survive an upgrade lives in /data: the SQLite database (db/), uploaded content (uploads/) and the generated JWT secret (certs/). Back up the whole Data path. Leave JWT_SECRET unset: one is generated on first boot. Changing it later signs everyone out and makes saved secrets unreadable.\n\nOPTIONAL VARIABLES: Eight.ly passes blank variables to the container as empty strings. Delete the rows you do not use (APP_URL, OUTBOUND_ALLOW_HOSTS) instead of leaving them empty.\n\nLAN TARGETS: by default the server refuses to fetch private-network addresses (calendars, data sources, webhooks). Add the hosts, IPs or CIDRs it may reach to OUTBOUND_ALLOW_HOSTS (for example 192.168.1.0/24).\n\nLOCKED OUT: run in the Eight.ly terminal: docker exec ScreenTinker node ../scripts/reset-admin.js\n\nVERSION: this template uses the latest tag. For predictable upgrades pin a release tag in the Repository field (for example ghcr.io/screentinker/screentinker:3.2.6).\n\nNot included: the optional go2rtc sidecar for sub-second live video and the one-click updater (it needs docker.sock). Both need their own containers; see the upstream docs.\n\nTemplate issues go to the Eight.ly-templates repo; application issues go to the upstream ScreenTinker repo.",
+  "displayName": "ScreenTinker",
+  "iconUrl": "https://raw.githubusercontent.com/SkyThes/unraid-templates/main/icons/screentinker.png",
+  "name": "screentinker",
+  "projectUrl": "https://github.com/screentinker/screentinker",
+  "publisher": "screentinker",
+  "source": "unraid-ca",
+  "supportUrl": "https://github.com/screentinker/screentinker/issues",
+  "iconSource": "https://raw.githubusercontent.com/SkyThes/unraid-templates/main/icons/screentinker.png",
+  "iconSha256": "15d9858ef55b3d6fa0b4a2f30b333b919da62109e7345be01e7d20b91c32ea29"
+}

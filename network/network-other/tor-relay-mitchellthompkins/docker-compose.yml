@@ -1,0 +1,28 @@
+---
+services:
+  tor-relay-mitchellthompkins:
+    hostname: tor-relay-mitchellthompkins
+    container_name: tor-relay-mitchellthompkins
+    image: mitchellthompkins/tor-relay:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - NICKNAME=
+      - ACCOUNTING_MAX=300 GBytes
+      - RELAY_BANDWIDTH_RATE=512 KBytes
+      - RELAY_BANDWIDTH_BURST=1024 KBytes
+      - ENABLE_METRICS=0
+    ports:
+      - 9001:9001/tcp
+      - 9030:9030/tcp
+      - 9035:9035/tcp
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/tor-relay/data/:/var/lib/tor/:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

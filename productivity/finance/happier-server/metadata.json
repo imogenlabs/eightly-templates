@@ -1,0 +1,16 @@
+{
+  "author": "junkerderprovinz",
+  "description": "Happier lets you follow and steer coding agents such as Claude Code, Codex and OpenCode from your phone, the desktop app or a browser, while the agents keep running on your own computers. This template runs the relay, the small server that keeps those devices in sync, and it serves the Happier web app as well. Session content is encrypted on your devices before it leaves them, so the relay stores ciphertext it cannot read. This is the official happierdev/relay-server image on the stable tag, with its SQLite database in appdata and nothing else to set up, on port 3005.\n\nThe web app and the phone apps need the relay at an HTTPS address. Put it behind your reverse proxy with WebSocket support, or behind Tailscale Serve, and enter that address as Public URL and Web App URL. Then create your account there, add your phone, and point every computer that runs agents at the relay with: happier setup --relay https://your-relay-address\n\nAnyone who can reach the relay can create an account on it. Keep it on your LAN or behind a VPN, and do not forward port 3005. The appdata folder holds the database and the master secret, so keep your backups of it private.\n\nDetailed README (HTTPS, connecting the phone and the CLI, security, backups): https://github.com/junkerderprovinz/Eight.ly-apps/blob/main/happier/README.md",
+  "displayName": "Happier-Server",
+  "iconUrl": "https://raw.githubusercontent.com/junkerderprovinz/unraid-apps/main/happier/icon.png",
+  "name": "happier-server",
+  "projectUrl": "https://happier.dev",
+  "publisher": "happierdev",
+  "requiredEnv": [
+    "HAPPIER_PUBLIC_SERVER_URL",
+    "HAPPIER_WEBAPP_URL"
+  ],
+  "source": "unraid-ca",
+  "iconSource": "https://raw.githubusercontent.com/junkerderprovinz/unraid-apps/main/happier/icon.png",
+  "iconSha256": "1fe91031c1e638e7b4bd00c239a65d56b5396376869e85fcb44eb0662bf38fa6"
+}

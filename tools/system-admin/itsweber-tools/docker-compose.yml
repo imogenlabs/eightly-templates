@@ -1,0 +1,21 @@
+---
+services:
+  itsweber-tools:
+    hostname: itsweber-tools
+    container_name: itsweber-tools
+    image: ghcr.io/itsweber-official/itsweber-tools:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+    ports:
+      - 8088:80/tcp
+    networks:
+      - proxy
+    security_opt:
+      - no-new-privileges:true
+networks:
+  proxy:
+    driver: bridge
+    external: true

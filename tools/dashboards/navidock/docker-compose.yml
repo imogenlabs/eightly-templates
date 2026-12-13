@@ -1,0 +1,26 @@
+---
+services:
+  navidock:
+    hostname: navidock
+    container_name: navidock
+    image: ghcr.io/juanfranem/navidock:1
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - NAVIDOCK_ALLOWED_HOSTS=
+      - NAVIDOCK_SECURE_COOKIES=false
+      - NAVIDOCK_TRUSTED_PROXIES=
+      - NAVIDOCK_AUTH_HEADER=
+    ports:
+      - 8080:8080/tcp
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/navidock:/data:rw
+    user: 99:100
+networks:
+  proxy:
+    driver: bridge
+    external: true

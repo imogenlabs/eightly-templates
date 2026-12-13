@@ -1,0 +1,21 @@
+---
+services:
+  docket:
+    hostname: docket
+    container_name: docket
+    image: ghcr.io/akshaybhandare/docket:latest
+    restart: unless-stopped
+    environment:
+      - PGID=100
+      - PUID=99
+      - TZ=UTC
+    ports:
+      - 8090:8090/tcp
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/docket:/pb_data:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

@@ -1,0 +1,29 @@
+---
+services:
+  remote-keyfile-keyserver:
+    hostname: remote-keyfile-keyserver
+    container_name: remote-keyfile-keyserver
+    image: ghcr.io/maxandcheeses/remote-keyfile-keyserver:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - CA_YEARS=20
+      - ALLOWED_IPS=
+      - PUBLIC_URL=
+      - APPROVAL_MINUTES=30
+      - WEB_CERT=
+      - RATE_LIMIT=10
+      - SERVER_NAMES=${SERVER_NAMES}
+    ports:
+      - 8443:8443/tcp
+      - 8444:8444/tcp
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/remote-keyfile-keyserver:/data:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

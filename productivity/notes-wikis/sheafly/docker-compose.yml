@@ -1,0 +1,26 @@
+---
+services:
+  sheafly:
+    hostname: sheafly
+    container_name: sheafly
+    image: ghcr.io/alexswensen/sheafly:latest
+    restart: unless-stopped
+    environment:
+      - PGID=100
+      - PUID=99
+      - TZ=UTC
+      - HTTPS_ENABLED=true
+      - ALLOW_SIGNUP=true
+      - TRUST_PROXY=false
+      - AUTH_SECRET=
+      - TLS_HOST=${TLS_HOST}
+    ports:
+      - 3000:3000/tcp
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/sheafly:/data:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

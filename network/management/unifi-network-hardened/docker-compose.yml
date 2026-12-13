@@ -1,0 +1,44 @@
+---
+services:
+  unifi-network-hardened:
+    hostname: unifi-network-hardened
+    container_name: unifi-network-hardened
+    image: ghcr.io/thedudearinoabides/unifi-network:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - MONGO_PORT=27017
+      - MONGO_USER=unifi
+      - MONGO_DBNAME=unifi
+      - MONGO_AUTHSOURCE=admin
+      - MONGO_TLS=false
+      - MEM_LIMIT=1024
+      - MEM_STARTUP=1024
+      - MONGO_HOST=${MONGO_HOST}
+      - MONGO_PASS=${MONGO_PASS}
+    ports:
+      - 8443:8443/tcp
+      - 8080:8080/tcp
+      - 3478:3478/udp
+      - 10001:10001/udp
+      - 6789:6789/tcp
+      - 8880:8880/tcp
+      - 8843:8843/tcp
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/unifi-network-hardened:/config:rw
+    user: 99:100
+    read_only: true
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+    tmpfs:
+      - /tmp
+networks:
+  proxy:
+    driver: bridge
+    external: true

@@ -1,0 +1,32 @@
+---
+services:
+  audiobook-wizarrd:
+    hostname: audiobook-wizarrd
+    container_name: audiobook-wizarrd
+    image: ghcr.io/moritzfrey95-beep/audiobook-wizarrd:latest
+    restart: unless-stopped
+    environment:
+      - PGID=100
+      - PUID=99
+      - TZ=UTC
+      - ABW_ADMIN_USER=
+      - ABW_ADMIN_PASSWORD=
+      - LIBRARY_EN_ROOT=/library-root/audiobooks-en
+      - LIBRARY_DE_ROOT=/library-root/audiobooks-de
+      - LIBRARY_FR_ROOT=/library-root/audiobooks-fr
+      - LIBRARY_NL_ROOT=/library-root/audiobooks-nl
+      - LIBRARY_TRASH=/library-root/.abw-trash
+    ports:
+      - 8790:8790/tcp
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/audiobook-wizarrd:/data:rw
+      - ${APPFOLDER}/audiobook-wizarrd/library-root:/library-root:rw
+      - ${APPFOLDER}/audiobook-wizarrd/usenet-complete:/usenet-complete:rw
+      - ${APPFOLDER}/audiobook-wizarrd/torrent-complete:/torrent-complete:rw
+      - ${APPFOLDER}/audiobook-wizarrd/import:/import:ro
+networks:
+  proxy:
+    driver: bridge
+    external: true

@@ -1,0 +1,28 @@
+---
+services:
+  screentinker:
+    hostname: screentinker
+    container_name: screentinker
+    image: ghcr.io/screentinker/screentinker:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - SELF_HOSTED=true
+      - APP_URL=
+      - DISABLE_REGISTRATION=false
+      - DISABLE_HOMEPAGE=false
+      - MAX_FILE_SIZE=500MB
+      - OUTBOUND_ALLOW_HOSTS=
+    ports:
+      - 3001:3001/tcp
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/screentinker:/data:rw
+    init: true
+networks:
+  proxy:
+    driver: bridge
+    external: true

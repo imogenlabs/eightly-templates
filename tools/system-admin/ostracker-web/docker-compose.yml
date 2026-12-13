@@ -1,0 +1,27 @@
+---
+services:
+  ostracker-web:
+    hostname: ostracker-web
+    container_name: ostracker-web
+    image: ghcr.io/decimus476/ostracker-web:latest
+    restart: unless-stopped
+    environment:
+      - PGID=100
+      - PUID=99
+      - TZ=UTC
+      - OSTRACKER_WEB_USER=admin
+      - OSTRACKER_GITHUB_TOKEN=
+      - OSTRACKER_WEB_TRUSTED_PROXIES=
+      - UMASK=000
+      - OSTRACKER_WEB_PASSWORD=${OSTRACKER_WEB_PASSWORD}
+    ports:
+      - 8356:8356/tcp
+    networks:
+      - proxy
+    volumes:
+      - ${POOL_ROOT:-/mnt}/isos:/data:rw
+      - ${APPFOLDER}/ostracker-web:/config:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

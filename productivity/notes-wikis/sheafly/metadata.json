@@ -1,0 +1,16 @@
+{
+  "author": "alexswensen",
+  "description": "Sheafly is a self-hosted, Notion-style notes app with cloud sync across your devices, offline support (PWA) and instant full-text search. Enter the server's LAN IP or a hostname that resolves to it in HTTPS address, without the scheme or port. On first startup Sheafly creates a local certificate authority in the data folder. Securely copy only tls-ca.crt from the data folder (default ${APPFOLDER}/sheafly) to each device and install it as a trusted root certificate before signing in; some browsers require their own trust store, and iOS requires enabling full trust. Never share tls-ca.key. Create your account on first visit, then set \"Allow sign-up\" to false so nobody else can register. To change the IP or hostname, first sync pending notes at the old address. On the Eight.ly Docker tab, select the Sheafly container and choose Edit, update HTTPS address, then click Apply to recreate the container with the new setting; restarting the existing container alone does not apply it. Sheafly issues a new server certificate using the same CA, so devices that already trust it do not need to trust it again. Open the new HTTPS address and configured port. The Web UI link uses the Eight.ly IP; if HTTPS address is a hostname, open that hostname directly instead. Changing the IP, hostname, scheme or port changes the browser origin, so locally stored notes and pending edits do not move automatically. For an existing TLS reverse proxy, disable built-in HTTPS and enable Trust proxy; restrict direct server access and ensure the proxy replaces forwarded headers.",
+  "displayName": "sheafly",
+  "iconUrl": "https://raw.githubusercontent.com/AlexSwensen/sheafly/main/apps/client/public/pwa-512x512.png",
+  "name": "sheafly",
+  "projectUrl": "https://github.com/AlexSwensen/sheafly",
+  "publisher": "alexswensen",
+  "requiredEnv": [
+    "TLS_HOST"
+  ],
+  "source": "unraid-ca",
+  "supportUrl": "https://github.com/AlexSwensen/sheafly/issues",
+  "iconSource": "https://raw.githubusercontent.com/AlexSwensen/sheafly/main/apps/client/public/pwa-512x512.png",
+  "iconSha256": "39b3f6180e92470e29cb29a1dfddf8ae89dbfca9094d220b0e161e5045a4683b"
+}

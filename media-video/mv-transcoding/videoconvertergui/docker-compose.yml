@@ -1,0 +1,22 @@
+---
+services:
+  videoconvertergui:
+    hostname: videoconvertergui
+    container_name: videoconvertergui
+    image: pandacreatornl/videoconvertergui:latest
+    restart: unless-stopped
+    environment:
+      - PGID=100
+      - PUID=99
+      - TZ=Europe/Amsterdam
+      - DISCORD_WEBHOOK=
+    ports:
+      - 5053:5000/tcp
+    networks:
+      - proxy
+    volumes:
+      - ${POOL_ROOT:-/mnt}/media/:/videos:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

@@ -1,0 +1,23 @@
+---
+services:
+  muse-browser:
+    hostname: muse-browser
+    container_name: muse-browser
+    image: theshulk/muse-browser:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - SSH_PUBLIC_KEY=${SSH_PUBLIC_KEY}
+    ports:
+      - 2222:22/tcp
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/muse-browser/home/browser/data:/home/browser/data:rw
+    shm_size: 1g
+networks:
+  proxy:
+    driver: bridge
+    external: true

@@ -1,0 +1,31 @@
+---
+services:
+  hushbang:
+    hostname: hushbang
+    container_name: hushbang
+    image: repositories.geekorium.au/screenbeard/hushbang:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - HUSHBANG_PUBLIC_URL=
+      - HUSHBANG_BANGS__ENABLED=true
+      - HUSHBANG_BANGS__DEFAULT=ddg
+      - HUSHBANG_SEARCH_REDIRECT=
+      - HUSHBANG_BANGS__UPDATE_URL=
+      - HUSHBANG_TOKEN=
+      - HUSHBANG_CORS_ORIGINS=
+      - HUSHBANG_ENTITIES__SOURCE=all-titles
+      - HUSHBANG_LOG=info,tower_http=warn
+      - HUSHBANG_FETCH__USER_AGENT_CONTACT=${HUSHBANG_FETCH__USER_AGENT_CONTACT}
+    ports:
+      - 8080:8080/tcp
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/hushbang:/data:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true
