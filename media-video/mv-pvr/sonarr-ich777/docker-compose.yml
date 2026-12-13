@@ -1,0 +1,37 @@
+---
+services:
+  sonarr-ich777:
+    hostname: sonarr-ich777
+    container_name: sonarr-ich777
+    image: ghcr.io/ich777/sonarr:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - CONNECTED_CONTAINERS=
+      - MONO_START_PARAMS=
+      - SONARR_REL=latest
+      - UID=1000
+      - GID=1000
+      - UMASK=0022
+      - DATA_PERM=770
+    ports:
+      - 8989:8989/tcp
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/sonarr-ich777/sonarr:/sonarr:rw
+      # content on the array, same /data as the rest of the media chain (Sonarr's root folder: /data/media/tv)
+      - unionfs_data:/data
+networks:
+  proxy:
+    driver: bridge
+    external: true
+volumes:
+  unionfs_data:
+    driver: local
+    driver_opts:
+      type: none
+      o: bind
+      device: ${POOL_ROOT:-/mnt}/data

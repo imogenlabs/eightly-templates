@@ -1,0 +1,27 @@
+---
+services:
+  tessera:
+    hostname: tessera
+    container_name: tessera
+    image: ghcr.io/maxgramser/homeassistant_espscreen:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - HA_API=http://127.0.0.1:8123/api
+      - HA_TOKEN_FILE=/data/ha_token
+      - HOME_ASSISTANT_TOKEN=${HOME_ASSISTANT_TOKEN}
+      - SCREEN_DEV=1
+      - ESPHOME_CONFIG=/config
+      - SCREEN_DATA=/data
+      - SCREEN_CAMERA_URL=
+      - SCREEN_CAMERA_PORT=
+    # Tessera reads the token from a file only: write the owner's Home Assistant token into /data/ha_token at start, then run the app.
+    command: ["sh", "-c", "umask 077 && printf '%s' \"$$HOME_ASSISTANT_TOKEN\" > /data/ha_token && exec python3 /app/server.py"]
+    network_mode: host
+    volumes:
+      - ${APPFOLDER}/tessera/esphome:/config:rw
+      - ${APPFOLDER}/tessera/data:/data:rw
+    healthcheck:
+      start_period: 60s

@@ -1,0 +1,37 @@
+---
+services:
+  plexmind:
+    hostname: plexmind
+    container_name: plexmind
+    image: ghcr.io/finechainesium/plexmind:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      # Where the dashboard keeps its state. The API runs as user 1000 and refuses to start
+      # when this folder is not writable, so it must be a mounted folder, not the image's own.
+      - DATA_DIR=/app/data
+      - PLEXMIND_SCRIPT_MODE=remote
+      # Your own Plex server; you sign in with Plex on the dashboard.
+      - PLEX_URL=http://host.docker.internal:32400
+      - LLAMA_CPP_URL=http://llama-cpp:8080
+      - WHISPER_API_URL=http://whisper:9000/asr
+      - MOVIES_DIR=/media/movies
+      - TV_DIR=/media/tv
+    # So the default Plex address resolves on Linux too (upstream's own compose file).
+    extra_hosts:
+      - host.docker.internal:host-gateway
+    ports:
+      - 8000:8000/tcp
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/plexmind/data:/app/data:rw
+      - ${POOL_ROOT:-/mnt}/media/movies:/media/movies:rw
+      - ${POOL_ROOT:-/mnt}/media/tv:/media/tv:rw
+    stop_grace_period: 40s
+networks:
+  proxy:
+    driver: bridge
+    external: true

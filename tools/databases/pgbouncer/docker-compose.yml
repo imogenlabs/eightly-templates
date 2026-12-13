@@ -1,0 +1,49 @@
+---
+services:
+  pgbouncer:
+    hostname: pgbouncer
+    container_name: pgbouncer
+    image: edoburu/pgbouncer:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      # The owner's own PostgreSQL server that PgBouncer pools connections for.
+      # Without a host the image writes a half-made config and then cannot load it.
+      - DB_HOST=${PG_SERVER_HOST}
+      - DB_PORT=5432
+      - DB_USER=${PG_SERVER_USER}
+      - DB_PASSWORD=${PG_SERVER_PASSWORD}
+      - DB_NAME=
+      - AUTH_TYPE=scram-sha-256
+      - POOL_MODE=session
+      - LISTEN_PORT=6432
+      - MAX_CLIENT_CONN=200
+      - DEFAULT_POOL_SIZE=20
+      - MIN_POOL_SIZE=
+      - RESERVE_POOL_SIZE=
+      - MAX_DB_CONNECTIONS=
+      - ADMIN_USERS=
+      - STATS_USERS=
+      - AUTH_USER=
+      - AUTH_QUERY=
+    ports:
+      - 6432:6432/tcp
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/pgbouncer:/etc/pgbouncer:rw
+    stop_signal: SIGINT
+    healthcheck:
+      test:
+        - CMD-SHELL
+        - nc -z 127.0.0.1 6432
+      interval: 30s
+      timeout: 5s
+      start_period: 15s
+      retries: 3
+networks:
+  proxy:
+    driver: bridge
+    external: true

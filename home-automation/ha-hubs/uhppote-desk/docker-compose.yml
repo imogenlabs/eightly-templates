@@ -1,0 +1,36 @@
+---
+services:
+  uhppote-desk:
+    hostname: uhppote-desk
+    container_name: uhppote-desk
+    image: ghcr.io/alexbn71/uhppote-desk:1
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=Europe/Rome
+      # Host network: port 8080 is taken by the Eight.ly box itself, so the web page is on 8139.
+      - HTTP_PORT=8139
+      - UHPPOTE_BIND_ADDR=0.0.0.0
+      - UHPPOTE_BROADCAST=255.255.255.255:60000
+      - UHPPOTE_LISTEN=0.0.0.0:60001
+      - SECURE_COOKIES=false
+      - UHPPOTE_DEBUG=false
+      - MQTT_DOOR_CONTROL=true
+      - MQTT_LANGUAGE=en
+      - MQTT_BASE_TOPIC=uhppote-desk
+      - MQTT_DISCOVERY_PREFIX=homeassistant
+      - UHPPOTE_TIMEOUT_MS=2500
+      - UHPPOTE_RETRIES=1
+      - HEALTH_INTERVAL_SEC=15
+      - COLLECT_INTERVAL_SEC=300
+      - TIME_SYNC_THRESHOLD_SEC=30
+      - INITIAL_BACKFILL=5000
+      - SESSION_HOURS=12
+      - BACKUP_HOUR=2
+      - BACKUP_KEEP=14
+      - LOG_LEVEL=info
+      - UHPPOTE_LISTENER_PUBLIC=${UHPPOTE_LISTENER_PUBLIC}
+    network_mode: host
+    volumes:
+      - ${APPFOLDER}/uhppote-desk:/data:rw

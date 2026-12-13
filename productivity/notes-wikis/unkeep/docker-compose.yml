@@ -1,0 +1,37 @@
+---
+services:
+  unkeep:
+    hostname: unkeep
+    container_name: unkeep
+    image: ghcr.io/brettkinny/unkeep:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - UNKEEP_LINK_PREVIEWS=0
+      - UNKEEP_TRUST_PROXY=0
+      - UNKEEP_SETUP_TOKEN=${UNKEEP_SETUP_TOKEN}
+      - UNKEEP_RECOVERY_TOKEN=${UNKEEP_RECOVERY_TOKEN}
+    ports:
+      - 3000:3000/tcp
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/unkeep:/data:rw
+    user: 0:0
+    read_only: true
+    tmpfs:
+      - /tmp:size=16m,mode=1777
+    cap_drop:
+      - ALL
+    cap_add:
+      - CHOWN
+      - SETUID
+      - SETGID
+    security_opt:
+      - no-new-privileges:true
+networks:
+  proxy:
+    driver: bridge
+    external: true

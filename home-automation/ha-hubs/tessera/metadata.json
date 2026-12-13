@@ -1,0 +1,16 @@
+{
+  "author": "skythes",
+  "description": "Tessera Screen Manager (formerly ESP Screens) designs and flashes ESP32 touch panels that show and control Home Assistant. This template runs it standalone (Home Assistant Container, without Supervisor).\n\nBEFORE FIRST START: in Home Assistant open your profile > Security tab > Long-lived access tokens > Create token, copy it (it is only shown once) and paste it into the Home Assistant token setting on the install form. The template writes it to ha_token in the Data path for you. HA_API is http://127.0.0.1:8123/api by default; if Home Assistant runs elsewhere, change it to an http address reachable from this container, ending in /api. Check the log for \"Home Assistant connected\".\n\nNETWORK AND PORTS: the container uses host networking. Port 8099 is the web UI: it has no login and listens on 127.0.0.1 only, so reach it through a reverse proxy/ingress on the Eight.ly host or an SSH tunnel, and never expose it. Port 8098 serves camera images and album covers and must be reachable from the screens (check your firewall if screens are on another VLAN).\n\nUSB FLASHING: to flash a screen over USB, add a Device entry (for example /dev/ttyUSB0) to this container. Otherwise flash from Chrome or Edge on your own computer.\n\nBACKUP: back up screens.json and updates.json in the Data path, and the ESPHome config path (screen files and Wi-Fi secrets). The build, esphome, idf and platformio folders in Data are caches.\n\nTemplate issues go to the Eight.ly-templates repo; application issues go to the upstream Tessera repo.",
+  "displayName": "Tessera",
+  "iconUrl": "https://raw.githubusercontent.com/SkyThes/unraid-templates/main/icons/tessera.png",
+  "name": "tessera",
+  "projectUrl": "https://github.com/MaxGramser/homeassistant_espscreen",
+  "publisher": "maxgramser",
+  "source": "unraid-ca",
+  "supportUrl": "https://github.com/MaxGramser/homeassistant_espscreen/issues",
+  "requiredEnv": [
+    "HOME_ASSISTANT_TOKEN"
+  ],
+  "iconSource": "https://raw.githubusercontent.com/SkyThes/unraid-templates/main/icons/tessera.png",
+  "iconSha256": "c8736210a638c9a304a27cbf42b856b4472a22aaa720a986681616eb7d318a4f"
+}

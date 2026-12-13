@@ -1,0 +1,29 @@
+---
+services:
+  wordcraft-web:
+    hostname: wordcraft-web
+    container_name: wordcraft-web
+    image: ghcr.io/mikapst/wordcraft-web:latest
+    restart: unless-stopped
+    # The image starts nginx with its own "pid" setting on top of the one the base nginx.conf now has, which stops nginx
+    # ("pid directive is duplicate"). Start it without the extra setting, as root so it can write the base pid file.
+    user: "0:0"
+    command: ["nginx", "-g", "daemon off;"]
+    environment:
+      - PGID=${PGID:-1000}
+      - PUID=${PUID:-1000}
+      - TZ=${TZ:-UTC}
+    ports:
+      - 8093:8080/tcp
+    networks:
+      - proxy
+    healthcheck:
+      test: ["CMD-SHELL", "wget -q -O /dev/null http://127.0.0.1:8080/healthz || exit 1"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 10s
+networks:
+  proxy:
+    driver: bridge
+    external: true

@@ -1,0 +1,39 @@
+---
+services:
+  envoryx:
+    hostname: envoryx
+    container_name: envoryx
+    image: ghcr.io/envoryx/envoryx:latest
+    restart: unless-stopped
+    environment:
+      - PGID=100
+      - PUID=99
+      - TZ=UTC
+      - ENVORYX_PORT_RANGE_START=20000
+      - ENVORYX_PORT_RANGE_END=20999
+      - ENVORYX_NETWORK_POOL=10.213.0.0/16
+      - ENVORYX_PUBLIC_HOST=
+      - ENVORYX_PROJECTS_HOST_PATH=
+      - ENVORYX_SHUTDOWN_GRACE=8s
+      - ENVORYX_CONFIG_HOST_PATH=
+      - ENVORYX_ADMIN_USER=
+      - ENVORYX_ADMIN_PASSWORD=
+      - ENVORYX_SECRET_KEY=
+      - ENVORYX_SECRET_KEY_OLD=
+      - ENVORYX_HOST_PORTS=
+    ports:
+      - 8787:8787/tcp
+      - 80:80/tcp
+      - 2222:2222/tcp
+      - 443:443/tcp
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/envoryx:/config:rw
+      - ${POOL_ROOT:-/mnt}/development:/projects:rw
+      - ${APPFOLDER}/envoryx/backups:/backups:rw
+      - /var/run/docker.sock:/var/run/docker.sock:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

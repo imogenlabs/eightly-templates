@@ -1,0 +1,32 @@
+---
+services:
+  homeweb:
+    hostname: homeweb
+    container_name: homeweb
+    image: ghcr.io/marcvandecoevering/homeweb:latest
+    restart: unless-stopped
+    # HomeWeb refuses to start unless TZ is a PHP zone name (or UTC); a host that hands in a name PHP does not
+    # list (for example Etc/UTC) would stop it, so fall back to UTC and run the image's own entrypoint
+    entrypoint:
+      - /bin/sh
+      - -c
+      - 'php -r ''exit(in_array(getenv("TZ"), timezone_identifiers_list(), true) ? 0 : 1);'' || export TZ=UTC; exec /opt/homeweb/entrypoint.sh "$$@"'
+      - sh
+    command: ["apache2-foreground"]
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=Europe/Amsterdam
+      - PHP_MEMORY_LIMIT=256M
+      - PHP_UPLOAD_LIMIT=32M
+    ports:
+      - 8080:8080/tcp
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/homeweb/www:/var/www/html:rw
+      - ${APPFOLDER}/homeweb/config:/config:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

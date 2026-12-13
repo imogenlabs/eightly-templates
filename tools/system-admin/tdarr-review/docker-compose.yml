@@ -1,0 +1,45 @@
+---
+services:
+  tdarr-review:
+    hostname: tdarr-review
+    container_name: tdarr-review
+    image: ghcr.io/desadius/tdarr-review:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - TDARR_API_KEY=
+      - RECOVERY_MODE=off
+      - MEDIA_ROOT=/media/movies
+      - REVIEW_ROOT=/review
+      - PUBLIC_ORIGIN=http://${DOMAIN:-localhost}:8270
+      - TDARR_URL=http://tdarr:8266
+    ports:
+      - 8270:8270/tcp
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/tdarr-review/data:/data:rw
+      - ${POOL_ROOT:-/mnt}/media:/media:rw
+      - ${POOL_ROOT:-/mnt}/tdarr-review-output:/review:rw
+      - ${APPFOLDER}/tdarr/server/Tdarr/DB2:/tdarr:ro
+    user: 1000:1000
+    read_only: true
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+    cpus: 2
+    mem_limit: 2g
+    pids_limit: 256
+    tmpfs:
+      - /tmp:rw,noexec,nosuid,size=128m
+    logging:
+      options:
+        max-size: 10m
+        max-file: "3"
+networks:
+  proxy:
+    driver: bridge
+    external: true

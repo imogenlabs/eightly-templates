@@ -1,0 +1,13 @@
+{
+  "author": "geiserx",
+  "description": "Self-hosted transcription server. A program uploads an audio file and reads back the text with word and segment times and speaker labels, as JSON, SRT or VTT, by long-poll, an event feed or a signed webhook. It also answers the OpenAI transcription endpoint (POST /v1/audio/transcriptions). A web page shows the job queue, the API keys, the models and the settings. This is the server mode of akou, a call recorder for macOS, with the same core.\n\nFirst use: the speech models (about 3 GB) download on the first job. Set the web page's admin password from the Eight.ly terminal, at least 12 characters (this reads it without echo): read -rs P && printf '%s' \"$P\" | docker exec -i -u 1000:1000 akou akou admin set-password; unset P then log in and create one API key per program on the Keys page.\n\nFolders: Eight.ly creates the appdata folders as root, and akou runs as uid 1000. The container starts as root only to hand the Data and Models folders to uid 1000, then drops to that user before akou starts; that is what the extra parameters and post arguments do.\n\nNetwork: akou has no TLS of its own and listens on the network only with AKOU_BEHIND_PROXY set to true. Keep it on your LAN, or put a reverse proxy with TLS in front before you reach it from outside.\n\nThe image tag is the akou version; there is no latest tag. For a GPU use the -cuda or -vulkan tag (see the docs). More info: https://geiserx.github.io/akou/server/",
+  "displayName": "akou",
+  "iconUrl": "https://raw.githubusercontent.com/GeiserX/docker-templates/main/drumsergio/images/akou.png",
+  "name": "akou",
+  "projectUrl": "https://github.com/GeiserX/akou",
+  "publisher": "drumsergio",
+  "source": "unraid-ca",
+  "supportUrl": "https://github.com/GeiserX/akou/issues",
+  "iconSource": "https://raw.githubusercontent.com/GeiserX/docker-templates/main/drumsergio/images/akou.png",
+  "iconSha256": "4b9b5fcaf913147e7cefa5118aafe4bb445f64a9d39092f69aed8cd0fc14b4e2"
+}

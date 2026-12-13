@@ -1,0 +1,22 @@
+---
+services:
+  pinchflat-ngx:
+    hostname: pinchflat-ngx
+    container_name: pinchflat-ngx
+    image: ghcr.io/thebadfella/pinchflat-ngx:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+    ports:
+      - 8945:8945/tcp
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/pinchflat-ngx/config:/config:rw
+      - ${APPFOLDER}/pinchflat-ngx/downloads:/downloads:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

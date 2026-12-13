@@ -1,0 +1,29 @@
+---
+services:
+  ungoogled-chromium-ich777:
+    hostname: ungoogled-chromium-ich777
+    container_name: ungoogled-chromium-ich777
+    image: ghcr.io/ich777/ungoogled-chromium:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - UG_CHROMIUM_V=latest
+      - UID=99
+      - GID=100
+      - CUSTOM_RES_W=1024
+      - CUSTOM_RES_H=768
+      - UMASK=000
+    ports:
+      # Host port 8141: the Eight.ly box itself uses 8080. The app listens on 8080 inside the container.
+      - 8141:8080/tcp
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/ungoogled-chromium-ich777/ungoogledchromium:/ungoogledchromium:rw
+    shm_size: 2G
+networks:
+  proxy:
+    driver: bridge
+    external: true

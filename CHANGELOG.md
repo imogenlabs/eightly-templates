@@ -6,6 +6,24 @@ published, and its GitHub release lists every app folder added, changed, hidden 
 
 A pull request that changes an app folder adds its entry here, under the next release's name.
 
+## catalog-2026.12.13.5
+
+58 apps added from Community Apps. Each installed and answered through the App Store screens on a test box running
+Eight.ly v3.0.1, on exactly the compose file and settings published here; the store's own copy of the icon was saved
+afterwards. Most had crashed on their first test and were rewritten to what their image needs today (a missing
+database, setting, folder or free port), then tested again. None keeps data in an Unraid folder path or points at an
+address on its author's network. Apps that ask for extra access (the Docker socket, the host network, a capability, or
+privileged mode) show that request at install.
+
+- **New:** actual mcp server, akou, Amcrest PTZ Bridge, Avenvail OCR, bambu controller, baton server, Campertron,
+  Claper, electric, Envoryx, Excaliself, flock, Fontego, freesize hub, FTB Skies 2 Aero, gangway, gramps web mcp,
+  gunkly, ha pass invitations, HitRadar, HomeWeb, IdPVault, immich local backup, KaraokeDock, Krusader (ich777),
+  mosbot, Multi Coin Paper Daytrader, njMule, NoteMark, NZBHydra2 (ich777), paperless ngx dedupe, pgbouncer, pgedge
+  postgres mcp, pinchflat ngx, PlexMind, PrintLab, Pullbox Provider Annas Archive, Pullbox Provider GetComics,
+  pypiron, QuestarrNG, Radarr (ich777), SABnzbd (ich777), SelfMailer, Sonarr (ich777), tdarr review, Tessera,
+  torrentng, torrentng webui, Typr, uhppote desk, Ungoogled Chromium (ich777), UnKeep, vettarr, VGC shelf, Weaver,
+  Windrose, wordcraft web, yourspotify mcp.
+
 ## catalog-2026.12.13.4
 
 38 apps added from Community Apps. Each installed and answered through the App Store screens on a test box running

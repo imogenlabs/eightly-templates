@@ -1,0 +1,30 @@
+---
+services:
+  pullbox-provider-annas-archive:
+    hostname: pullbox-provider-annas-archive
+    container_name: pullbox-provider-annas-archive
+    image: ghcr.io/pullboxapp/pullbox-provider-annas-archive:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      # At least 32 characters (the provider refuses to start with less); the install form makes
+      # one up. Enter the same value in Pullbox, Settings, Direct Downloads.
+      - PULLBOX_PROVIDER_TOKEN=${PULLBOX_PROVIDER_ANNAS_ARCHIVE_TOKEN}
+    ports:
+      - 8780:8780/tcp
+    networks:
+      - proxy
+    user: 65532:65532
+    read_only: true
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+    tmpfs:
+      - /tmp:rw,noexec,nosuid,size=16m
+networks:
+  proxy:
+    driver: bridge
+    external: true

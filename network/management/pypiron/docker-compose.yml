@@ -1,0 +1,26 @@
+---
+services:
+  pypiron:
+    hostname: pypiron
+    container_name: pypiron
+    image: ghcr.io/blackthorn-interstellar/pypiron:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      # The admin account must have a password or pypiron refuses to start; made up on the install form.
+      - PYPIRON_ADMIN_PASS=${PYPIRON_ADMIN_PASSWORD}
+      - PYPIRON_ADMIN_USER=admin
+      - PYPIRON_SPOOL_DIR=/data/spool
+    ports:
+      - 8080:8080/tcp
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/pypiron:/data:rw
+    user: 99:100
+networks:
+  proxy:
+    driver: bridge
+    external: true

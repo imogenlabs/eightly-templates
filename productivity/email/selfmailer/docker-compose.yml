@@ -1,0 +1,44 @@
+---
+services:
+  selfmailer:
+    hostname: selfmailer
+    container_name: selfmailer
+    image: ghcr.io/s3lfcod3r/selfmailer:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - SELFMAILER_TLS_CERT=
+      - SELFMAILER_TLS_KEY=
+      - SELFMAILER_COOKIE_SECURE=auto
+      - SELFMAILER_TRUSTED_PROXIES=
+      - SELFMAILER_HSTS_MAX_AGE=0
+      - SELFMAILER_ADMIN_TOKEN=
+      - SELFMAILER_BASE_URL=
+      - SELFMAILER_BACKUP_DIR=
+      - SELFMAILER_DB_PATH=/data/selfmailer.db
+      - SELFMAILER_FCM_CREDENTIALS=/data/fcm-service-account.json
+      - SELFMAILER_TRANSLATE_URL=
+      - SELFMAILER_CLAMAV=
+      - SELFMAILER_RSPAMD_URL=
+      - SELFMAILER_RSPAMD_CONTROLLER_URL=
+      - SELFMAILER_RSPAMD_PASSWORD=
+      - SELFMAILER_TRANSLATE_API_KEY=
+      - SELFMAILER_SECRET=${SELFMAILER_SECRET}
+    ports:
+      - 8090:8090/tcp
+      - 8443:8443/tcp
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/selfmailer/data:/data:rw
+    mem_limit: 1g
+    security_opt:
+      - no-new-privileges:true
+    cap_drop:
+      - ALL
+networks:
+  proxy:
+    driver: bridge
+    external: true

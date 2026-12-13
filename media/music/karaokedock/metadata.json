@@ -1,0 +1,18 @@
+{
+  "author": "haggardj2-karaokedock",
+  "description": "KaraokeDock is a self-hosted karaoke system with singer requests, live host controls, rotation and history, MP4 and CDG+MP3 playback, online karaoke search, optional KaraFun catalog, and break-music playlists.\n\nKaraFun is optional and needs a KaraFun subscription. Enter the account in Admin under KaraFun, then enable it under System, Library Availability and Requests. No extra paths or variables are needed; the container needs outbound HTTPS to KaraFun. Songs are mixed on the server when requested and kept in memory only (up to 256 MB), never saved to your shares.\n\nComes with its own PostgreSQL database.\n\nSet WEB_APP_URL and ORIGIN to the actual browser-facing URL, not localhost. Trusted HTTPS is required for Google/Facebook sign-in and Host PWA installation. OIDC and optional social login are configured in Admin.\n\nFirst startup runs database migrations and logs a generated administrator password when creating the initial account. The WebUI opens Admin; use /host for show controls, /player for the display, and /requests for singers. Add /media/karaoke and /media/breakmusic in Admin, then scan. Periodic scanning is enabled separately in Admin.\n\nKeep downloads, uploaded images, exported playlists, and PostgreSQL data on persistent storage. Back up the database before upgrades. Setup and troubleshooting: https://github.com/haggardj2/KaraokeDock/blob/main/docs/Unraid_readme.md",
+  "displayName": "KaraokeDock",
+  "iconUrl": "https://raw.githubusercontent.com/haggardj2/KaraokeDock/main/src/web/public/android-chrome-512x512.png",
+  "name": "karaokedock",
+  "projectUrl": "https://github.com/haggardj2/KaraokeDock",
+  "publisher": "haggardj2",
+  "requiredEnv": [
+    "KARAOKEDOCK_DB_PASSWORD",
+    "ORIGIN",
+    "WEB_APP_URL"
+  ],
+  "source": "unraid-ca",
+  "supportUrl": "https://github.com/haggardj2/KaraokeDock/issues",
+  "iconSource": "https://raw.githubusercontent.com/haggardj2/KaraokeDock/main/src/web/public/android-chrome-512x512.png",
+  "iconSha256": "07ec050cdde974fe4abe97a4f3649d042b3019941ad90e411a42ebd13e03c7b1"
+}

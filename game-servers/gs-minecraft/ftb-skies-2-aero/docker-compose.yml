@@ -1,0 +1,28 @@
+---
+services:
+  ftb-skies-2-aero:
+    hostname: ftb-skies-2-aero
+    container_name: ftb-skies-2-aero
+    image: jonaxio/ftb-skies-2-aero:latest
+    restart: unless-stopped
+    environment:
+      - PGID=100
+      - PUID=99
+      - TZ=UTC
+      - EULA=${EULA}
+      - JVM_OPTS=-Xms6G -Xmx8G
+      - OPS=
+      - "MOTD=FTB Skies 2: Aero"
+      - LEVEL=world
+      - FTB_VERSION_ID=
+    ports:
+      - 25565:25565/tcp
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/ftb-skies-2-aero:/data:rw
+    stop_grace_period: 120s
+networks:
+  proxy:
+    driver: bridge
+    external: true

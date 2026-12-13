@@ -1,0 +1,26 @@
+---
+services:
+  akou:
+    hostname: akou
+    container_name: akou
+    # akou publishes release tags only (no latest tag exists), so this follows the current release.
+    image: drumsergio/akou:1.8.2
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - AKOU_BEHIND_PROXY=true
+    ports:
+      - 8476:8476/tcp
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/akou/data:/data:rw
+      - ${APPFOLDER}/akou/models:/models:rw
+    # The image runs as uid 1000, but the empty host folders below belong to root, so run as root to write /data and /models.
+    user: 0:0
+networks:
+  proxy:
+    driver: bridge
+    external: true

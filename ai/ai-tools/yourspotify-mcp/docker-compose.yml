@@ -1,0 +1,51 @@
+---
+services:
+  yourspotify-mcp:
+    hostname: yourspotify-mcp
+    container_name: yourspotify-mcp
+    image: ghcr.io/niclas3332/yourspotify-mcp:latest
+    restart: unless-stopped
+    depends_on:
+      yourspotify-mcp-db:
+        condition: service_healthy
+    environment:
+      - PGID=${PGID:-1000}
+      - PUID=${PUID:-1000}
+      - TZ=${TZ:-UTC}
+      - TIMEZONE=${TZ:-UTC}
+      - TELEMETRY=false
+      - SKIP_TRACKER=true
+      - PLAYLIST_BACKUP_INTERVAL=6h
+      - BASE_URL=${BASE_URL}
+      - DATABASE_URL=postgres://yourspotify:${YOURSPOTIFY_MCP_DB_PASSWORD}@yourspotify-mcp-db:5432/yourspotify?sslmode=disable
+      - SPOTIFY_CLIENT_ID=${SPOTIFY_CLIENT_ID}
+      - SPOTIFY_CLIENT_SECRET=${SPOTIFY_CLIENT_SECRET}
+      - SESSION_KEY=${YOURSPOTIFY_MCP_SESSION_KEY}
+    ports:
+      - 8080:8080/tcp
+    networks:
+      - proxy
+    stop_grace_period: 30s
+  yourspotify-mcp-db:
+    hostname: yourspotify-mcp-db
+    container_name: yourspotify-mcp-db
+    image: postgres:18
+    restart: unless-stopped
+    environment:
+      - POSTGRES_USER=yourspotify
+      - POSTGRES_PASSWORD=${YOURSPOTIFY_MCP_DB_PASSWORD}
+      - POSTGRES_DB=yourspotify
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/yourspotify-mcp/db:/var/lib/postgresql:rw
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U yourspotify -d yourspotify"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+      start_period: 20s
+networks:
+  proxy:
+    driver: bridge
+    external: true

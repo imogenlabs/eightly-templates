@@ -1,0 +1,33 @@
+---
+services:
+  campertron:
+    hostname: campertron
+    container_name: campertron
+    image: ghcr.io/shaunanthonyhathaway/campertronconsole:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+    # Without an argument the container only monitors and stops unless Email or Ntfy is already set up; --web starts the web UI (which also runs monitoring).
+    command: ["--web"]
+    ports:
+      - 8790:8790/tcp
+      - 8791:8791/tcp
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/campertron/config:/config:rw
+      - ${APPFOLDER}/campertron/cache:/cache:rw
+    # Upstream supports --user 99:100 for folders Unraid-style (the box's app folders); the sweep wrote its cache fine as 99:100.
+    user: 99:100
+    healthcheck:
+      test: ["CMD", "dotnet", "CampertronConsole.dll", "--healthcheck"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 60s
+networks:
+  proxy:
+    driver: bridge
+    external: true

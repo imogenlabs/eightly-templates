@@ -1,0 +1,38 @@
+---
+services:
+  baton-server:
+    hostname: baton-server
+    container_name: baton-server
+    image: registry.gitlab.com/crazyteddy00/baton/baton-server:latest
+    restart: unless-stopped
+    environment:
+      - PGID=100
+      - PUID=99
+      - TZ=UTC
+      - BATON_ADMIN_USER=admin
+      - BATON_ADMIN_PASSWORD=${BATON_ADMIN_PASSWORD}
+      - BATON_WORKER_TOKEN=
+      - BATON_ACOUSTID_KEY=
+      - BATON_SCAN_INTERVAL=
+      - BATON_WATCH=on
+      - BATON_SCAN_IGNORE=
+      - BATON_TRANSCODE_CACHE_MB=2048
+      - BATON_RELEASES_PROJECT=Crazyteddy00/baton
+      - BATON_LIBRARY_PATH=/music
+      - BATON_INBOX_PATH=/inbox
+      - UMASK=
+      - BATON_SECRET_KEY=${BATON_SECRET_KEY}
+    ports:
+      # Host port 8080 belongs to the Eight.ly box, so the web port is published on 8482.
+      - 8482:8080/tcp
+      - 4534:4534/tcp
+    networks:
+      - proxy
+    volumes:
+      - ${POOL_ROOT:-/mnt}/data/media/music:/music:rw
+      - ${APPFOLDER}/baton-server:/data:rw
+      - ${POOL_ROOT:-/mnt}/data/media/inbox:/inbox:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

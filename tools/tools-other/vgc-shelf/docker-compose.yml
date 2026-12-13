@@ -1,0 +1,50 @@
+---
+services:
+  vgc-shelf:
+    hostname: vgc-shelf
+    container_name: vgc-shelf
+    image: ghcr.io/mstrlargo/vgc-shelf:latest
+    restart: unless-stopped
+    depends_on:
+      vgc-shelf-db:
+        condition: service_healthy
+    environment:
+      - PGID=${PGID:-1000}
+      - PUID=${PUID:-1000}
+      - TZ=${TZ:-UTC}
+      - DATABASE_URL=postgresql://vgc:${VGC_SHELF_DB_PASSWORD}@vgc-shelf-db:5432/vgcshelf?schema=public
+      - JWT_SECRET=${VGC_SHELF_JWT_SECRET}
+      - API_PORT=4000
+      - FRONTEND_PORT=3000
+      - UPLOAD_DIR=/app/uploads
+      - PUBLIC_UPLOAD_BASE_URL=/uploads
+    ports:
+      - 3000:3000/tcp
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/vgc-shelf/app/uploads:/app/uploads:rw
+      - ${APPFOLDER}/vgc-shelf/app/data:/app/data:rw
+  vgc-shelf-db:
+    hostname: vgc-shelf-db
+    container_name: vgc-shelf-db
+    image: postgres:16-alpine
+    restart: unless-stopped
+    environment:
+      - POSTGRES_USER=vgc
+      - POSTGRES_PASSWORD=${VGC_SHELF_DB_PASSWORD}
+      - POSTGRES_DB=vgcshelf
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/vgc-shelf/db:/var/lib/postgresql/data:rw
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U vgc -d vgcshelf"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+      start_period: 20s
+networks:
+  proxy:
+    driver: bridge
+    external: true

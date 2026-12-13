@@ -1,0 +1,13 @@
+{
+  "author": "mrquentinet",
+  "description": "Self-hosted web app to monitor and control Bambu Lab 3D printers in LAN Only Mode - no cloud, no account.\n\nLive camera (A1/P1 JPEG, X1/H2/P2S RTSPS), print job control, temperatures, fans, lights, motion, AMS, HMS alerts, SD card browser with timelapse player, a library on the server for print files and timelapses moved off the printers (printable on any printer), G-code console, accounts with roles (viewer / operator / admin) and invitation links, two-factor authentication (authenticator app or passkeys, can be required by role), passwordless sign-in with passkeys, optional single sign-on (OIDC: Authentik, Keycloak, Authelia...), optional email (invitations, password resets, sign-in by email) and a security audit log.\n\nBefore the first start:\n1. Set APP_SECRET to a long random string (e.g. openssl rand -base64 32), or APP_SECRET_FILE to a file holding it. It encrypts the printers' access codes; keep a copy, the database can't be decrypted without it.\n2. The container runs as nobody:users (99:100). If the appdata folder already exists with another owner, run: chown -R 99:100 ${APPFOLDER}/bambu-controller\n\nOn each printer enable LAN Only Mode (and Developer Mode on recent firmware); on X1-series printers also enable LAN Mode Liveview. Then open the web UI, create the first account and add the printers (they are discovered automatically).\n\nOptional library: map Library: print files and Library: timelapses to shares (e.g. ${POOL_ROOT:-/mnt}/3d/prints) to keep the files moved off the printers there instead of in appdata. The shares must be writable by nobody:users (99:100).\n\nOptional email: fill in the SMTP fields and Public URL (advanced view) to send invitations and password reset links, and to enable \"Forgot password?\".\n\nOptional single sign-on: fill in the OIDC fields and Public URL (advanced view), and register Public URL/api/auth/oidc/callback as redirect URI at your provider.\n\nPasskeys need the UI reached over HTTPS by a host name (e.g. through a reverse proxy), not http://<ip>:18090.",
+  "displayName": "bambu-controller",
+  "iconUrl": "https://raw.githubusercontent.com/mrquentin/bambu-controller/main/web/public/icon-512.png",
+  "name": "bambu-controller",
+  "projectUrl": "https://github.com/mrquentin/bambu-controller",
+  "publisher": "mrquentin",
+  "source": "unraid-ca",
+  "supportUrl": "https://github.com/mrquentin/bambu-controller/issues",
+  "iconSource": "https://raw.githubusercontent.com/mrquentin/bambu-controller/main/web/public/icon-512.png",
+  "iconSha256": "d0dbd09cab96dedbdc53a1074c29be50a691de6a6d2117f437d2766fd2151b72"
+}

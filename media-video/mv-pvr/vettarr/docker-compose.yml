@@ -1,0 +1,51 @@
+---
+services:
+  vettarr:
+    hostname: vettarr
+    container_name: vettarr
+    image: drumsergio/vettarr:1.5.0
+    restart: unless-stopped
+    depends_on:
+      vettarr-db:
+        condition: service_healthy
+    environment:
+      - PGID=${PGID:-1000}
+      - PUID=${PUID:-1000}
+      - TZ=${TZ:-UTC}
+      - CONFIG_PATH=/data/config.yaml
+      - POSTGRES_HOST=vettarr-db
+      - POSTGRES_PORT=5432
+      - POSTGRES_USER=vettarr
+      - POSTGRES_DB=vettarr
+      - POSTGRES_PASSWORD=${VETTARR_DB_PASSWORD}
+    ports:
+      - 4850:4850/tcp
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/vettarr/config.yaml:/data/config.yaml:rw
+      - ${APPFOLDER}/vettarr/sessions:/data/sessions:rw
+      - ${APPFOLDER}/vettarr/torrents:/data/torrents:rw
+  vettarr-db:
+    hostname: vettarr-db
+    container_name: vettarr-db
+    image: postgres:17-alpine
+    restart: unless-stopped
+    environment:
+      - POSTGRES_USER=vettarr
+      - POSTGRES_PASSWORD=${VETTARR_DB_PASSWORD}
+      - POSTGRES_DB=vettarr
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/vettarr/db:/var/lib/postgresql/data:rw
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U vettarr -d vettarr"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 20s
+networks:
+  proxy:
+    driver: bridge
+    external: true

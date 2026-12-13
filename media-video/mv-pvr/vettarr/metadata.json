@@ -1,0 +1,24 @@
+{
+  "author": "geiserx",
+  "description": "vettarr takes a link, a Telegram post, a magnet, a .torrent file or a Seerr request, checks the title against your rules (certification, IMDb parents guide, TMDB genres and keywords, size, seeders, what your library already has) and approves it, holds it for you or refuses it. Approved items go to qBittorrent, Radarr, Sonarr or back to Seerr. Every decision keeps its reasons; shadow mode decides without acting so you can watch it first. Web UI that works from a phone, plus a Telegram bot.\n\nOne file configures it: config.yaml in the app folder, started from the project's example with every integration off. Edit it to add Telegram, TMDB, Prowlarr, qBittorrent, Radarr, Sonarr or Seerr. The schema is created in the empty Postgres database on the first start and upgraded on every later one.\n\nA PostgreSQL database is included. Telegram, TMDB, Prowlarr, qBittorrent, Radarr, Sonarr and Seerr are each optional and start only when the config names them.\n\nLicence AGPL-3.0-or-later. Docs: https://github.com/GeiserX/vettarr/blob/main/docs/CONFIG.md",
+  "displayName": "vettarr",
+  "iconUrl": "https://raw.githubusercontent.com/GeiserX/docker-templates/main/drumsergio/images/vettarr.png",
+  "name": "vettarr",
+  "projectUrl": "https://github.com/GeiserX/vettarr",
+  "publisher": "drumsergio",
+  "requiredEnv": [
+    "VETTARR_DB_PASSWORD"
+  ],
+  "source": "unraid-ca",
+  "supportUrl": "https://github.com/GeiserX/vettarr/issues",
+  "configFiles": [
+    {
+      "path": "/data/config.yaml",
+      "seed": "seed/config.yaml",
+      "reason": "vettarr reads every setting from this file; with no file it boots from environment variables and stops unless a Telegram account is set up. The seed is the project's example: web UI and policy in shadow mode, every integration off.",
+      "docs": "https://github.com/GeiserX/vettarr/blob/main/docs/CONFIG.md"
+    }
+  ],
+  "iconSource": "https://raw.githubusercontent.com/GeiserX/docker-templates/main/drumsergio/images/vettarr.png",
+  "iconSha256": "4145424227973a05238b5c316b70ea703e3ae63696c7b8b7100b039420ab16d8"
+}

@@ -1,0 +1,77 @@
+---
+services:
+  bambu-controller:
+    hostname: bambu-controller
+    container_name: bambu-controller
+    image: ghcr.io/mrquentin/bambu-controller:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - APP_SECRET=
+      - APP_SECRET_FILE=
+      # Host networking: this port is taken on the host itself, and 8080 belongs to the Eight.ly box.
+      - PORT=18090
+      - COOKIE_SECURE=false
+      - TRUST_PROXY=false
+      - SESSION_IDLE_HOURS=72
+      - SESSION_TTL_DAYS=30
+      - ALLOW_PUBLIC_PRINTER_HOSTS=false
+      - VAPID_SUBJECT=
+      - PUBLIC_URL=
+      - SMTP_HOST=
+      - SMTP_PORT=
+      - SMTP_TLS=auto
+      - SMTP_USER=
+      - SMTP_PASSWORD=
+      - SMTP_PASSWORD_FILE=
+      - SMTP_FROM=
+      - OIDC_ISSUER=
+      - OIDC_CLIENT_ID=
+      - OIDC_CLIENT_SECRET=
+      - OIDC_CLIENT_SECRET_FILE=
+      - OIDC_LABEL=SSO
+      - OIDC_SCOPES=
+      - OIDC_USERNAME_CLAIM=
+      - OIDC_AUTO_CREATE=false
+      - OIDC_DEFAULT_ROLE=viewer
+      - OIDC_GROUPS_CLAIM=
+      - OIDC_ADMIN_GROUPS=
+      - OIDC_OPERATOR_GROUPS=
+      - OIDC_VIEWER_GROUPS=
+      - OIDC_2FA=local
+      - AUTH_PROXY_HEADER=
+      - AUTH_PROXY_TRUSTED=
+      - AUTH_PROXY_AUTO_CREATE=false
+      - AUTH_PROXY_DEFAULT_ROLE=viewer
+      - AUTH_PROXY_EMAIL_HEADER=
+      - AUTH_PROXY_GROUPS_HEADER=
+      - AUTH_PROXY_ADMIN_GROUPS=
+      - AUTH_PROXY_OPERATOR_GROUPS=
+      - AUTH_PROXY_VIEWER_GROUPS=
+      - DATABASE_URL=
+      - DATABASE_PASSWORD=
+      - MQTT_URL=
+      - MQTT_USERNAME=
+      - MQTT_PASSWORD=
+      - MQTT_TOPIC_PREFIX=bambu-controller
+      - MQTT_HA_DISCOVERY=true
+      - AUDIT_RETENTION_DAYS=90
+      - LOG_LEVEL=info
+    # Host networking so SSDP discovery (UDP 2021/1990) can see the printers on the LAN.
+    network_mode: host
+    volumes:
+      - ${APPFOLDER}/bambu-controller:/data:rw
+      - ${APPFOLDER}/bambu-controller/data/library/prints:/data/library/prints:rw
+      - ${APPFOLDER}/bambu-controller/data/library/timelapses:/data/library/timelapses:rw
+    user: 99:100
+    read_only: true
+    tmpfs:
+      - /tmp:size=64m
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+    pids_limit: 256
+    mem_limit: 1g

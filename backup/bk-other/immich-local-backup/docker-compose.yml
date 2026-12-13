@@ -1,0 +1,41 @@
+---
+services:
+  immich-local-backup:
+    hostname: immich-local-backup
+    container_name: immich-local-backup
+    image: ghcr.io/cozened/immich-local-backup:beta
+    restart: unless-stopped
+    environment:
+      - PGID=100
+      - PUID=99
+      - TZ=UTC
+      - ILB_ADMIN_USERNAME=admin
+      - ILB_ADMIN_PASSWORD=${IMMICH_LOCAL_BACKUP_ADMIN_PASSWORD}
+      - ILB_COOKIE_SECURE=false
+    ports:
+      - 8097:8080/tcp
+    networks:
+      - proxy
+    volumes:
+      # The app refuses a config folder that holds anything else, so config and archive are separate folders.
+      - ${APPFOLDER}/immich-local-backup/config:/config:rw
+      - ${POOL_ROOT:-/mnt}/immich-local-backup:/backups:rw
+    user: 0:0
+    read_only: true
+    cap_drop:
+      - ALL
+    cap_add:
+      - CHOWN
+      - SETUID
+      - SETGID
+      - KILL
+    security_opt:
+      - no-new-privileges:true
+    tmpfs:
+      - /tmp:rw,size=64m,mode=1777
+    stop_grace_period: 90s
+    init: true
+networks:
+  proxy:
+    driver: bridge
+    external: true

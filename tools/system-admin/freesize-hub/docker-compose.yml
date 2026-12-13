@@ -1,0 +1,33 @@
+---
+services:
+  freesize-hub:
+    hostname: freesize-hub
+    container_name: freesize-hub
+    image: ghcr.io/mcgeaverbeaver/freesize-hub:latest
+    restart: unless-stopped
+    environment:
+      - PGID=100
+      - PUID=99
+      - TZ=UTC
+      - FREESIZE_HUB_NAME=FreeSize Hub
+      - FREESIZE_ADMIN_GROUP=freesize-admins
+      - FREESIZE_VIEWER_GROUP=freesize-viewers
+      - FREESIZE_HUB_LISTEN=0.0.0.0:9090
+      # An empty FREESIZE_TLS_CERT_FILE / FREESIZE_TLS_KEY_FILE makes the Hub exit ("a value is required for --tls-cert-file"):
+      # leave them unset and it makes its own certificate (FREESIZE_TLS=auto).
+      - FREESIZE_TLS=auto
+      - FREESIZE_HUB_LOG=info
+      - FREESIZE_HUB_URL=${FREESIZE_HUB_URL}
+      - FREESIZE_OIDC_ISSUER=${FREESIZE_OIDC_ISSUER}
+      - FREESIZE_OIDC_CLIENT_ID=${FREESIZE_OIDC_CLIENT_ID}
+      - FREESIZE_OIDC_CLIENT_SECRET=${FREESIZE_OIDC_CLIENT_SECRET}
+    ports:
+      - 9090:9090/tcp
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/freesize-hub:/data:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

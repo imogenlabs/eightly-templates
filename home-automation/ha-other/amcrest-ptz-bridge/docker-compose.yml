@@ -1,0 +1,39 @@
+---
+services:
+  amcrest-ptz-bridge:
+    hostname: amcrest-ptz-bridge
+    container_name: amcrest-ptz-bridge
+    image: ghcr.io/gaming09/amcrest-ptz-bridge:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - CAMERA_NAME=amcrest-camera
+      - CAMERA_USERNAME=admin
+      - CAMERA_PASSWORD=${CAMERA_PASSWORD}
+      - CAMERA_PASSWORD_FILE=
+      - CAMERA_PORT=37777
+      - CAMERA_MODEL=Amcrest SmartHome PTZ
+      - CAMERA_CHANNEL=0
+      - MAX_MOVE_SECONDS=1.25
+      - ALLOWED_CLIENTS=
+      - LOG_LEVEL=INFO
+      - CAMERA_HOST=${CAMERA_HOST}
+    ports:
+      - 18880:18880/tcp
+    networks:
+      - proxy
+    # The optional password-file bind is left out: the camera password comes from CAMERA_PASSWORD, and a bind of a
+    # file that does not exist would be created as an empty folder.
+    read_only: true
+    tmpfs:
+      - /tmp:rw,noexec,nosuid,size=16m
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+networks:
+  proxy:
+    driver: bridge
+    external: true

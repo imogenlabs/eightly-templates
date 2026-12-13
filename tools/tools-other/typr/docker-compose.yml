@@ -1,0 +1,33 @@
+---
+services:
+  typr:
+    hostname: typr
+    container_name: typr
+    image: ghcr.io/max-prime-math/typr:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+    ports:
+      # Host port 8128: the Eight.ly box itself uses 8080. The app listens on 8080 inside the container.
+      - 8128:8080/tcp
+    networks:
+      - proxy
+    # No volumes: the full image carries its compiler assets in /compiler-assets, and projects live in the browser.
+    user: 101:101
+    read_only: true
+    tmpfs:
+      - /tmp:rw,nosuid,nodev,noexec,size=33554432
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+    pids_limit: 64
+    mem_limit: 256m
+    memswap_limit: 256m
+    cpus: 1
+networks:
+  proxy:
+    driver: bridge
+    external: true

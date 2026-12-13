@@ -1,0 +1,34 @@
+---
+services:
+  hitradar:
+    hostname: hitradar
+    container_name: hitradar
+    image: ghcr.io/helmerznl/hitradar:latest
+    restart: unless-stopped
+    environment:
+      - TZ=UTC
+      - HITRADAR_PASSWORD_ENABLED=true
+      - HITRADAR_OIDC_ISSUER=
+      - HITRADAR_OIDC_CLIENT_ID=
+      - HITRADAR_OIDC_CLIENT_SECRET=
+      - HITRADAR_ARTIST_LOOKUP=true
+      - HITRADAR_MCP_ENABLED=true
+      - HITRADAR_MCP_ORIGINS=
+      - HITRADAR_UPDATE_CHECK=true
+      # must be an https:// address with a hostname (or http://localhost); set your own public address for passkeys
+      - HITRADAR_ORIGIN=${HITRADAR_ORIGIN:-http://localhost:7272}
+      # first-owner code, 32+ characters (made up by the install form)
+      - HITRADAR_SETUP_CODE=${HITRADAR_SETUP_SECRET}
+    ports:
+      - 7272:7272/tcp
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/hitradar:/data:rw
+    # the image runs as 10001
+    user: 10001:10001
+    stop_grace_period: 60s
+networks:
+  proxy:
+    driver: bridge
+    external: true

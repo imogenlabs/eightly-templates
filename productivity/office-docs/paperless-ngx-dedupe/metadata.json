@@ -1,0 +1,17 @@
+{
+  "author": "skylinar",
+  "description": "Duplicate finder for Paperless-ngx. Syncs your documents via the Paperless API, finds exact and near-duplicates (MinHash/LSH with Jaccard + fuzzy scoring and a discriminative penalty against template look-alikes such as monthly invoices) and lets you review each group side by side before anything is removed. Deleted documents go to the Paperless trash.\n\nSECURITY: the app has NO built-in authentication. Anyone who can reach the port can review and delete documents with the permissions of the configured Paperless user. Do not expose it to the internet - put it behind a reverse proxy with access control or keep it LAN-only.\n\nBefore Installing:\n1. Create an API token in Paperless-ngx (user menu - My Profile - API Auth Token). The user needs delete permissions on the documents you want to clean up.\n2. Set Paperless URL to the address the container can reach, e.g. http://192.168.1.10:8000 (no trailing path).\n3. If you access the UI through a reverse proxy (HTTPS domain), set Origin to that exact URL (e.g. https://dedupe.example.com), otherwise saving and actions fail with a CSRF / cross-site POST error. Leave it empty for direct access via http://YOUR-Eight.ly-IP:3000.\n4. After the first start open the Web UI, run a sync and then the analysis. Thresholds can be tuned under Settings.",
+  "displayName": "paperless-ngx-dedupe",
+  "iconUrl": "https://raw.githubusercontent.com/Skylinar/unraid_templates/refs/heads/main/images/paperless-ngx-dedupe.png?raw=true",
+  "name": "paperless-ngx-dedupe",
+  "projectUrl": "https://github.com/rknightion/paperless-ngx-dedupe",
+  "publisher": "rknightion",
+  "source": "unraid-ca",
+  "supportUrl": "https://github.com/rknightion/paperless-ngx-dedupe/issues",
+  "requiredEnv": [
+    "PAPERLESS_URL",
+    "PAPERLESS_API_TOKEN"
+  ],
+  "iconSource": "https://raw.githubusercontent.com/Skylinar/unraid_templates/refs/heads/main/images/paperless-ngx-dedupe.png?raw=true",
+  "iconSha256": "4eaf7ad94f3075745d366dd9c19078b3f0f903cff46668a53b2e7fe53dcaa8c7"
+}

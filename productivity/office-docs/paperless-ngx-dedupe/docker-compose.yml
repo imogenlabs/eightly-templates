@@ -1,0 +1,27 @@
+---
+services:
+  paperless-ngx-dedupe:
+    hostname: paperless-ngx-dedupe
+    container_name: paperless-ngx-dedupe
+    image: ghcr.io/rknightion/paperless-ngx-dedupe:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      # The owner's own Paperless-ngx: an address this container can reach, and an API token from its profile.
+      - PAPERLESS_URL=${PAPERLESS_URL}
+      - PAPERLESS_API_TOKEN=${PAPERLESS_API_TOKEN}
+      - LOG_LEVEL=info
+      - AI_ENABLED=false
+      - OTEL_PROMETHEUS_ENABLED=false
+    ports:
+      - 3000:3000/tcp
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/paperless-ngx-dedupe/data:/app/data:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

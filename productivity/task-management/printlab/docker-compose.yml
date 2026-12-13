@@ -1,0 +1,63 @@
+---
+services:
+  printlab:
+    hostname: printlab
+    container_name: printlab
+    image: ghcr.io/schartrand77/printlab:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=Etc/UTC
+      - LOG_LEVEL=INFO
+      - PRINTERS_JSON=
+      - PRINTER_NAME=
+      - PRINTER_HOST=
+      - PRINTER_SERIAL=
+      - PRINTER_ACCESS_CODE=
+      - PRINTER_DEVICE_TYPE=unknown
+      - PRINTER_LOCAL_MQTT=true
+      - PRINTER_ENABLE_CAMERA=true
+      - PRINTER_DISABLE_SSL_VERIFY=false
+      - FILE_CACHE_PATH=/data/cache
+      - PRINT_CACHE_COUNT=1
+      - TIMELAPSE_CACHE_COUNT=1
+      - BAMBU_REGION=
+      - BAMBU_EMAIL=
+      - BAMBU_USERNAME=
+      - BAMBU_AUTH_TOKEN=
+      - REQUIRE_AUTH=true
+      - ADMIN_USERNAME=admin
+      - ADMIN_EMAIL=
+      - SESSION_COOKIE_SECURE=false
+      - MAKERWORKS_BASE_URL=http://MakerWorks-v2:3000
+      - MAKERWORKS_API_KEY=
+      - MAKERWORKS_BEARER_TOKEN=
+      - MAKERWORKS_AUTH_HEADER=X-API-Key
+      - MAKERWORKS_WEBHOOK_SECRET=
+      - MAKERWORKS_SUBMIT_API_KEY=
+      - MAKERWORKS_ALLOWED_PATHS=/health,/api/models
+      - MAKERWORKS_JOB_CALLBACK_ENABLED=false
+      - MAKERWORKS_JOB_CALLBACK_PATH_TEMPLATE=
+      - STOCKWORKS_BASE_URL=http://StockWorks:8000
+      - STOCKWORKS_API_KEY=
+      - YOUTUBE_UPLOAD_ENABLED=false
+      - YOUTUBE_CLIENT_ID=
+      - YOUTUBE_CLIENT_SECRET=
+      - YOUTUBE_REFRESH_TOKEN=
+      # PrintLab only takes a ready-made scrypt hash unless this switch is on; with it on it
+      # hashes the admin password itself at start, so the install form can make one up.
+      - ALLOW_LEGACY_PLAINTEXT_PASSWORDS=true
+      - ADMIN_PASSWORD=${PRINTLAB_ADMIN_PASSWORD}
+      - SESSION_SECRET=${PRINTLAB_SESSION_SECRET}
+    ports:
+      - 8983:8080/tcp
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/printlab/data:/data:rw
+      - ${APPFOLDER}/printlab/config:/config:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true
