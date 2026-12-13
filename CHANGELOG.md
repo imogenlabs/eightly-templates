@@ -6,6 +6,12 @@ published, and its GitHub release lists every app folder added, changed, hidden 
 
 A pull request that changes an app folder adds its entry here, under the next release's name.
 
+## catalog-2026.12.13.10
+
+- **Changed:** the template schema now accepts what Docker Compose itself allows: top-level `configs`, top-level
+  `x-` extension fields, and `extra_hosts` written as a mapping. UniFi OS Server writes its host-gateway entry in
+  the list form; it means the same thing, so the app behaves exactly as before.
+
 ## catalog-2026.12.13.8
 
 Three apps that installed the wrong program now install the right one. Appwrite had been installing Traefik, a reverse
@@ -15,6 +21,7 @@ database, Redis and the runner for functions), Thrifty brings its data service, 
 and Radarr imports on the same media folder they use.
 
 - **Changed:** Appwrite, MKVPriority, Thrifty.
+
 
 ## catalog-2026.12.13.7
 
