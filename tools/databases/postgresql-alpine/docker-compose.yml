@@ -12,7 +12,7 @@ services:
       - POSTGRES_DB=postgres
       - POSTGRES_USER=postgres
       # Was the literal `postgres`: one credential shared by every install of
-      # this template, and the first guess on any wordlist (EOS-1137).
+      # this template, and the first guess on any wordlist.
       - POSTGRES_PASSWORD=${POSTGRESQL_ALPINE_POSTGRES_PASSWORD}
     ports:
       - 5432:5432/tcp
@@ -21,7 +21,7 @@ services:
     volumes:
       # PostgreSQL 18 and later keep their data in a per-version folder under
       # /var/lib/postgresql and refuse a volume at /var/lib/postgresql/data, so
-      # the current image needs the mount here (TMPL-47).
+      # the current image needs the mount here.
       - ${APPFOLDER}/postgresql_alpine:/var/lib/postgresql:rw
     healthcheck:
       test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-postgres}"]

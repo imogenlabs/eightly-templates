@@ -1,5 +1,5 @@
 ---
-# Postal as Postal ships it (EOS-2646). The image's own command is `postal`,
+# Postal as Postal ships it. The image's own command is `postal`,
 # which only prints its help and exits, so each part is started by name the way
 # postalserver/install's templates/docker-compose.v3.yml does: `postal
 # web-server`, `postal smtp-server` and `postal worker`, all from one image,
@@ -18,7 +18,7 @@
 # through the proxy. Create the first admin with `postal make-user` in the
 # postal container's console.
 #
-# Open and click tracking is off out of the box (EOS-2666). Postal tracks
+# Open and click tracking is off out of the box. Postal tracks
 # through a host per sending domain (click.<their domain>, CNAMEd to
 # DNS_TRACK_DOMAIN below), and that host must reach the web server with no
 # login in front and the header X-Postal-Track-Host: 1 (postalserver/install
@@ -34,7 +34,7 @@ services:
       - TZ=${TZ:-UTC}
       - MARIADB_DATABASE=postal
       # Postal creates one database per mail server, so it connects as root,
-      # as its install guide does. No shared default (EOS-1137).
+      # as its install guide does. No shared default.
       - MARIADB_ROOT_PASSWORD=${POSTAL_DB_PASSWORD}
     volumes:
       - ${APPFOLDER}/postal/db:/var/lib/mysql
@@ -112,7 +112,7 @@ services:
       - POSTAL_SIGNING_KEY_PATH=/config/signing.key
       - RAILS_SECRET_KEY=${POSTAL_SECRET_KEY}
       # Postal binds its web server to 127.0.0.1 unless told otherwise, which
-      # the proxy cannot reach (EOS-2641). It listens on 5000.
+      # the proxy cannot reach. It listens on 5000.
       - WEB_SERVER_DEFAULT_BIND_ADDRESS=0.0.0.0
     ports:
       - 8089:5000/tcp

@@ -1,5 +1,5 @@
 ---
-# Authgear as authgear/authgear-example-docker-compose ships it (EOS-2645): the
+# Authgear as authgear/authgear-example-docker-compose ships it: the
 # server, the images server and the portal, with PostgreSQL (with pg_partman),
 # Redis and MinIO. The template used to run only a PgBouncer image.
 #
@@ -21,7 +21,7 @@ services:
       - TZ=${TZ:-UTC}
       - POSTGRES_USER=authgear
       - POSTGRES_DB=authgear
-      # No shared default credential (EOS-1137): the owner sets it at install.
+      # No shared default credential: the owner sets it at install.
       # Letters and numbers only, at least 8: it goes into connection addresses
       # and MinIO refuses anything shorter.
       - POSTGRES_PASSWORD=${AUTHGEAR_PASSWORD}

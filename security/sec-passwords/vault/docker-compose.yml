@@ -9,7 +9,7 @@ services:
     # -config=/vault/config on top. So vault brought up the dev listener on
     # 8200 and then tried to open the listener in the mounted config.hcl on the
     # same port, dying with `bind: address already in use` on a restart loop
-    # (EOS-1106). Dropping -dev leaves exactly one listener: the configured one.
+    #. Dropping -dev leaves exactly one listener: the configured one.
     # Do not add -config here - the entrypoint already points at /vault/config.
     command: server
     environment:

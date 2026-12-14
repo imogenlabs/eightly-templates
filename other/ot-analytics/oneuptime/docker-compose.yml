@@ -1,5 +1,5 @@
 ---
-# OneUptime as its own docker-compose.yml ships it (EOS-2647): Postgres, Valkey,
+# OneUptime as its own docker-compose.yml ships it: Postgres, Valkey,
 # ClickHouse, the app, the nginx ingress that is its front door, and one probe.
 # The template used to run only oneuptime/app:${APP_TAG} with no tag and none of
 # the services the app cannot start without. Upstream's second probe and the
@@ -13,7 +13,7 @@ services:
     environment:
       - TZ=${TZ:-UTC}
       - POSTGRES_USER=postgres
-      # No shared default credential (EOS-1137): the owner sets it at install.
+      # No shared default credential: the owner sets it at install.
       - POSTGRES_PASSWORD=${ONEUPTIME_DB_PASSWORD}
       - POSTGRES_DB=oneuptimedb
     volumes:

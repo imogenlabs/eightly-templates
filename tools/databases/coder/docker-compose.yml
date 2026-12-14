@@ -51,7 +51,7 @@ services:
       # this service's environment with every placeholder resolved, and a
       # password it has not been told yet resolves to nothing -- so a URL
       # carrying ${...} came back from the wizard as "coder:@coder-db" and
-      # replaced this line (EOS-2424). Coder's Postgres driver (lib/pq) reads
+      # replaced this line. Coder's Postgres driver (lib/pq) reads
       # PGPASSWORD from the environment, and PGPASSWORD is the one name the
       # owner is asked for, so the database and the app always get the same
       # password.
@@ -83,7 +83,7 @@ services:
       # ~/.cache/coder); templates are stored in Postgres. There is no
       # /opt/coder/templates mount: /opt/coder is the coder program itself, a
       # FILE in the image, and Docker cannot mount a folder inside a file
-      # (EOS-2424 -- every install failed and rolled back on it).
+      # (every install failed and rolled back on it).
       - "${APPFOLDER}/coder/config:/home/coder:rw"
       - "/var/run/docker.sock:/var/run/docker.sock:rw"
       - "/etc/localtime:/etc/localtime:ro"

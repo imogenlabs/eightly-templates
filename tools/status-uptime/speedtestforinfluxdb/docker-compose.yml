@@ -16,7 +16,7 @@ services:
       - proxy
     volumes:
       - ${APPFOLDER}/speedtestforinfluxdb/config.ini:/src/config.ini:rw
-    # EOS-2715: no health check on purpose; the check ran a tool this image does not contain, and the template publishes no web port and names no process that a shell check could look for.
+    # No health check on purpose; the check ran a tool this image does not contain, and the template publishes no web port and names no process that a shell check could look for.
     healthcheck:
       disable: true
   speedtestforinfluxdb-influxdb:

@@ -10,7 +10,7 @@ services:
       - PUID=${PUID:-1000}
       - TZ=${TZ:-UTC}
       # Was the literal `Your secret key - change me!`, which nothing made anyone change,
-      # so every install of this template shared it (EOS-1137).
+      # so every install of this template shared it.
       - AUTH_SECRET=${TASKTROVE_AUTH_SECRET}
     ports:
       - 3000:3000/tcp
@@ -18,7 +18,7 @@ services:
       - proxy
     volumes:
       - ${APPFOLDER}/tasktrove:/app/data:rw
-    # EOS-2715: no health check on purpose; the image has no shell and no health check of its own, so nothing can be run inside it to check the app.
+    # No health check on purpose; the image has no shell and no health check of its own, so nothing can be run inside it to check the app.
     healthcheck:
       disable: true
     labels:

@@ -1,5 +1,5 @@
 ---
-# Budget Board as teelur/budget-board's own compose.yml ships it (EOS-2645):
+# Budget Board as teelur/budget-board's own compose.yml ships it:
 # the web client, the API server and PostgreSQL. The template used to run only
 # the API server, with nothing for it to connect to and no page to open. The
 # client is the web page (its nginx proxies the API to the server), so it is
@@ -13,7 +13,7 @@ services:
     command: ["-c", "timezone=${TZ:-UTC}"]
     environment:
       - POSTGRES_USER=budgetboard
-      # No shared default credential (EOS-1137): the owner sets it at install.
+      # No shared default credential: the owner sets it at install.
       - POSTGRES_PASSWORD=${BUDGET_BOARD_DB_PASSWORD}
       - POSTGRES_DB=budgetboard
     volumes:

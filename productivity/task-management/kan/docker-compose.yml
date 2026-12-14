@@ -1,5 +1,5 @@
 ---
-# Kan as kanbn/kan's own docker-compose.yml ships it (EOS-2645): the web app,
+# Kan as kanbn/kan's own docker-compose.yml ships it: the web app,
 # a one-shot migration job and PostgreSQL. The template used to run only the
 # migration image (ghcr.io/kanbn/kan-migrate), which exits once the schema is
 # in place, so the board itself never ran.
@@ -13,7 +13,7 @@ services:
       - TZ=${TZ:-UTC}
       - POSTGRES_DB=kan_db
       - POSTGRES_USER=kan
-      # No shared default credential (EOS-1137): the owner sets it at install.
+      # No shared default credential: the owner sets it at install.
       - POSTGRES_PASSWORD=${KAN_DB_PASSWORD}
     volumes:
       - ${APPFOLDER}/kan/db:/var/lib/postgresql/data
@@ -34,7 +34,7 @@ services:
     environment:
       # The password stays out of the URL, so any character works: both
       # images connect with node-postgres (pg), which reads PGPASSWORD when
-      # the URL carries none (the EOS-2424 shape).
+      # the URL carries none.
       - POSTGRES_URL=postgresql://kan@kan-db:5432/kan_db
       - PGPASSWORD=${KAN_DB_PASSWORD}
     networks:
@@ -54,7 +54,7 @@ services:
       - BETTER_AUTH_SECRET=${KAN_AUTH_SECRET}
       # The password stays out of the URL, so any character works: both
       # images connect with node-postgres (pg), which reads PGPASSWORD when
-      # the URL carries none (the EOS-2424 shape).
+      # the URL carries none.
       - POSTGRES_URL=postgresql://kan@kan-db:5432/kan_db
       - PGPASSWORD=${KAN_DB_PASSWORD}
       # Email and password sign-in, as kan's README compose turns on.
