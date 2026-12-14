@@ -1,25 +1,30 @@
-version: "3"
 services:
   quetre:
-    image: docker.io/redis:alpine
+    hostname: quetre
     container_name: quetre
+    # Quetre publishes no image of its own; this is the one its README points to (PussTheCat.org's).
+    image: quay.io/pussthecatorg/quetre:latest
     restart: unless-stopped
-    ports:
-      - 3000:3000
+    depends_on:
+      quetre-redis:
+        condition: service_healthy
     environment:
-      - PUID=${PUID:-1000}
-      - PGID=${PGID:-1000}
-      - TZ=${TZ}
-    volumes:
-      - ${APPFOLDER}/quetre:/config
+      - TZ=${TZ:-UTC}
+      - NODE_ENV=production
+      - PORT=3000
+      - CACHE_PERIOD=1h
+      - REDIS_URL=quetre-redis:6379
+      - REDIS_TTL=3600
+    ports:
+      - 3000:3000/tcp
     networks:
       - proxy
     healthcheck:
-      test: ["CMD", "redis-cli", "ping"]
-      interval: 10s
-      timeout: 5s
-      retries: 5
-      start_period: 10s
+      test: ["CMD-SHELL", "wget --no-verbose --tries=1 --spider http://127.0.0.1:3000/ || exit 1"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 30s
     labels:
       - "traefik.enable=true"
       - "traefik.docker.network=proxy"
@@ -30,6 +35,21 @@ services:
       - "traefik.http.routers.quetre-rtr.middlewares=chain-authelia@file"
       - "traefik.http.routers.quetre-rtr.service=quetre-svc"
       - "traefik.http.services.quetre-svc.loadbalancer.server.port=3000"
+  quetre-redis:
+    hostname: quetre-redis
+    container_name: quetre-redis
+    image: docker.io/redis:alpine
+    restart: unless-stopped
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/quetre/redis:/data:rw
+    healthcheck:
+      test: ["CMD-SHELL", "redis-cli ping | grep -q PONG"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 10s
 networks:
   proxy:
     driver: bridge

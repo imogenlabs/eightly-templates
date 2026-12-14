@@ -1,27 +1,19 @@
-version: "3"
 services:
   rybbit:
-    image: caddy:2.10.0
+    hostname: rybbit
     container_name: rybbit
+    # The dashboard. Reached through rybbit-caddy (port 3080), which sends /api to rybbit-backend.
+    image: ghcr.io/rybbit-io/rybbit-client:latest
     restart: unless-stopped
-    ports:
-      - 80:80
-      - 443:443
-      - 443:443
+    depends_on:
+      - rybbit-backend
     environment:
-      - PUID=${PUID:-1000}
-      - PGID=${PGID:-1000}
-      - TZ=${TZ}
-    volumes:
-      - ${APPFOLDER}/rybbit:/config
+      - TZ=${TZ:-UTC}
+      - NODE_ENV=production
+      - NEXT_PUBLIC_BACKEND_URL=${RYBBIT_BASE_URL:-http://localhost:3080}
+      - NEXT_PUBLIC_DISABLE_SIGNUP=${RYBBIT_DISABLE_SIGNUP:-false}
     networks:
       - proxy
-    healthcheck:
-      test: ["CMD-SHELL", "wget -q -O /dev/null 'http://127.0.0.1:443/config/' || exit 1"]
-      interval: 30s
-      timeout: 10s
-      retries: 3
-      start_period: 30s
     labels:
       - "traefik.enable=true"
       - "traefik.docker.network=proxy"
@@ -31,8 +23,203 @@ services:
       - "traefik.http.routers.rybbit-rtr.tls.certresolver=cloudflare"
       - "traefik.http.routers.rybbit-rtr.middlewares=chain-authelia@file"
       - "traefik.http.routers.rybbit-rtr.service=rybbit-svc"
-      - "traefik.http.services.rybbit-svc.loadbalancer.server.port=80"
+      - "traefik.http.services.rybbit-svc.loadbalancer.server.port=3002"
+    # The image holds a Node program with no tool to ask it a question from inside.
+    healthcheck:
+      disable: true
+  rybbit-caddy:
+    hostname: rybbit-caddy
+    container_name: rybbit-caddy
+    # Rybbit's own front door: /api goes to the backend, everything else to the dashboard.
+    image: caddy:2.11.9
+    restart: unless-stopped
+    depends_on:
+      - rybbit
+      - rybbit-backend
+    ports:
+      - 3080:80/tcp
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/rybbit/caddy:/data:rw
+    configs:
+      - source: rybbit_caddyfile
+        target: /etc/caddy/Caddyfile
+    healthcheck:
+      test: ["CMD-SHELL", "wget --no-verbose --tries=1 --spider http://127.0.0.1:80/ || exit 1"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 30s
+  rybbit-backend:
+    hostname: rybbit-backend
+    container_name: rybbit-backend
+    image: ghcr.io/rybbit-io/rybbit-backend:latest
+    restart: unless-stopped
+    depends_on:
+      rybbit-clickhouse:
+        condition: service_healthy
+      rybbit-postgres:
+        condition: service_healthy
+      rybbit-redis:
+        condition: service_healthy
+    environment:
+      - TZ=${TZ:-UTC}
+      - NODE_ENV=production
+      - CLICKHOUSE_HOST=http://rybbit-clickhouse:8123
+      - CLICKHOUSE_DB=analytics
+      - CLICKHOUSE_PASSWORD=${RYBBIT_CLICKHOUSE_DB_PASSWORD}
+      - CLICKHOUSE_QUERY_PASSWORD=${RYBBIT_CLICKHOUSE_DB_PASSWORD}
+      - POSTGRES_HOST=rybbit-postgres
+      - POSTGRES_PORT=5432
+      - POSTGRES_DB=analytics
+      - POSTGRES_USER=rybbit
+      - POSTGRES_PASSWORD=${RYBBIT_POSTGRES_DB_PASSWORD}
+      - REDIS_HOST=rybbit-redis
+      - REDIS_PORT=6379
+      - REDIS_PASSWORD=${RYBBIT_REDIS_DB_PASSWORD}
+      - BETTER_AUTH_SECRET=${RYBBIT_AUTH_SECRET}
+      # The address people open Rybbit at (the front door, port 3080 unless you put your own proxy in front).
+      - BASE_URL=${RYBBIT_BASE_URL:-http://localhost:3080}
+      - DISABLE_SIGNUP=${RYBBIT_DISABLE_SIGNUP:-false}
+      - DISABLE_TELEMETRY=true
+      - CLUSTER_WORKERS=4
+      - DASHBOARD_CACHE_TTL_SECONDS=30
+    networks:
+      - proxy
+    healthcheck:
+      test: ["CMD", "wget", "--no-verbose", "--tries=1", "--spider", "http://127.0.0.1:3001/api/health"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 20s
+  rybbit-clickhouse:
+    hostname: rybbit-clickhouse
+    container_name: rybbit-clickhouse
+    image: clickhouse/clickhouse-server:26.3.62.3
+    restart: unless-stopped
+    environment:
+      - TZ=${TZ:-UTC}
+      - CLICKHOUSE_DB=analytics
+      - CLICKHOUSE_USER=default
+      - CLICKHOUSE_PASSWORD=${RYBBIT_CLICKHOUSE_DB_PASSWORD}
+      # Lets the backend create its read-only query user at start-up.
+      - CLICKHOUSE_DEFAULT_ACCESS_MANAGEMENT=1
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/rybbit/clickhouse:/var/lib/clickhouse:rw
+    configs:
+      - source: rybbit_clickhouse_network
+        target: /etc/clickhouse-server/config.d/network.xml
+      - source: rybbit_clickhouse_resource_limits
+        target: /etc/clickhouse-server/config.d/resource_limits.xml
+      - source: rybbit_clickhouse_user_settings
+        target: /etc/clickhouse-server/users.d/user_settings.xml
+    healthcheck:
+      test: ["CMD", "wget", "--no-verbose", "--tries=1", "--spider", "http://127.0.0.1:8123/ping"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+      start_period: 15s
+  rybbit-postgres:
+    hostname: rybbit-postgres
+    container_name: rybbit-postgres
+    image: postgres:17.4
+    restart: unless-stopped
+    environment:
+      - TZ=${TZ:-UTC}
+      - POSTGRES_USER=rybbit
+      - POSTGRES_PASSWORD=${RYBBIT_POSTGRES_DB_PASSWORD}
+      - POSTGRES_DB=analytics
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/rybbit/postgres:/var/lib/postgresql/data:rw
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U rybbit -d analytics"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+      start_period: 10s
+  rybbit-redis:
+    hostname: rybbit-redis
+    container_name: rybbit-redis
+    image: redis:8.6.4-alpine
+    restart: unless-stopped
+    # Session tracking and bot counters; noeviction and append-only keep them from being lost.
+    command:
+      - redis-server
+      - --requirepass
+      - ${RYBBIT_REDIS_DB_PASSWORD}
+      - --appendonly
+      - "yes"
+      - --appendfsync
+      - everysec
+      - --maxmemory-policy
+      - noeviction
+    environment:
+      - REDISCLI_AUTH=${RYBBIT_REDIS_DB_PASSWORD}
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/rybbit/redis:/data:rw
+    healthcheck:
+      test: ["CMD-SHELL", "redis-cli ping | grep -q PONG"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+      start_period: 5s
 networks:
   proxy:
     driver: bridge
     external: true
+configs:
+  rybbit_caddyfile:
+    content: |
+      :80 {
+          encode zstd gzip
+          request_body {
+              max_size 50MiB
+          }
+          handle /api/* {
+              reverse_proxy rybbit-backend:3001
+          }
+          handle /.well-known/oauth-* {
+              reverse_proxy rybbit-backend:3001
+          }
+          handle /.well-known/openid-configuration* {
+              reverse_proxy rybbit-backend:3001
+          }
+          handle {
+              reverse_proxy rybbit:3002
+          }
+      }
+  rybbit_clickhouse_network:
+    content: |
+      <clickhouse>
+          <listen_host>0.0.0.0</listen_host>
+      </clickhouse>
+  rybbit_clickhouse_resource_limits:
+    content: |
+      <clickhouse>
+        <max_server_memory_usage_to_ram_ratio>0.80</max_server_memory_usage_to_ram_ratio>
+        <concurrent_threads_soft_limit_ratio_to_cores>1</concurrent_threads_soft_limit_ratio_to_cores>
+        <merges_mutations_memory_usage_to_ram_ratio>0.25</merges_mutations_memory_usage_to_ram_ratio>
+      </clickhouse>
+  rybbit_clickhouse_user_settings:
+    content: |
+      <clickhouse>
+        <profiles>
+          <default>
+            <enable_json_type>1</enable_json_type>
+            <async_insert>1</async_insert>
+            <wait_for_async_insert>1</wait_for_async_insert>
+            <log_queries>0</log_queries>
+            <log_query_threads>0</log_query_threads>
+            <log_processors_profiles>0</log_processors_profiles>
+            <max_memory_usage>32000000000</max_memory_usage>
+            <max_threads>16</max_threads>
+          </default>
+        </profiles>
+      </clickhouse>

@@ -6,6 +6,17 @@ published, and its GitHub release lists every app folder added, changed, hidden 
 
 A pull request that changes an app folder adds its entry here, under the next release's name.
 
+## catalog-2026.12.13.20
+
+Eight more apps that installed another program now install the one they are named for. Easy Appointments, Bar
+Assistant, RecipeSage and Rybbit each ran only a web server, and Quetre ran only a cache; each now brings the real
+app with its own database, search or cache. VueTorrent now adds its modern web page on top of qBittorrent, with
+downloads on your array. Fli So and Guardian could not be written honestly (Fli So is published only as source code,
+and Guardian reads an Unraid server's flash drive), so they are hidden from the store.
+
+- **Changed:** Bar Assistant, Easy Appointments, Quetre, RecipeSage, Rybbit, VueTorrent.
+- **Hidden:** Fli So, Guardian.
+
 ## catalog-2026.12.13.19
 
 Four more apps now install the program they are named for, and three that cannot yet are hidden from the store.

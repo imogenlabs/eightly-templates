@@ -1,27 +1,38 @@
-version: "3"
 services:
   easy-appointments:
-    image: nginx:1.23.3-alpine
+    hostname: easy-appointments
     container_name: easy-appointments
+    image: alextselegidis/easyappointments:latest
     restart: unless-stopped
-    ports:
-      - 80:80
-      - 3306:3306
-      - 8080:80
+    depends_on:
+      easy-appointments-db:
+        condition: service_healthy
     environment:
-      - PUID=${PUID:-1000}
-      - PGID=${PGID:-1000}
-      - TZ=${TZ}
-    volumes:
-      - ${APPFOLDER}/easy-appointments:/config
+      - TZ=${TZ:-UTC}
+      # The address people type to reach the page; links in e-mails are built from it.
+      - BASE_URL=${EASY_APPOINTMENTS_BASE_URL:-http://localhost:8087}
+      - DEBUG_MODE=FALSE
+      - DB_HOST=easy-appointments-db
+      - DB_NAME=easyappointments
+      - DB_USERNAME=root
+      - DB_PASSWORD=${EASY_APPOINTMENTS_DB_ROOT_PASSWORD}
+      - MAIL_PROTOCOL=${EASY_APPOINTMENTS_MAIL_PROTOCOL:-mail}
+      - MAIL_SMTP_HOST=${EASY_APPOINTMENTS_SMTP_HOST:-}
+      - MAIL_SMTP_USER=${EASY_APPOINTMENTS_SMTP_USER:-}
+      - MAIL_SMTP_PASS=${EASY_APPOINTMENTS_SMTP_PASS:-}
+      - MAIL_SMTP_CRYPTO=${EASY_APPOINTMENTS_SMTP_CRYPTO:-tls}
+      - MAIL_SMTP_PORT=${EASY_APPOINTMENTS_SMTP_PORT:-587}
+      - MAIL_FROM_ADDRESS=${EASY_APPOINTMENTS_MAIL_FROM:-}
+    ports:
+      - 8087:80/tcp
     networks:
       - proxy
     healthcheck:
-      test: ["CMD-SHELL", "wget --no-verbose --tries=1 --spider http://127.0.0.1:80/ || exit 1"]
+      test: ["CMD-SHELL", "curl -f http://127.0.0.1:80/ || exit 1"]
       interval: 30s
       timeout: 10s
       retries: 3
-      start_period: 30s
+      start_period: 60s
     labels:
       - "traefik.enable=true"
       - "traefik.docker.network=proxy"
@@ -32,6 +43,25 @@ services:
       - "traefik.http.routers.easy-appointments-rtr.middlewares=chain-authelia@file"
       - "traefik.http.routers.easy-appointments-rtr.service=easy-appointments-svc"
       - "traefik.http.services.easy-appointments-svc.loadbalancer.server.port=80"
+  easy-appointments-db:
+    hostname: easy-appointments-db
+    container_name: easy-appointments-db
+    image: mysql:8.0
+    restart: unless-stopped
+    environment:
+      - TZ=${TZ:-UTC}
+      - MYSQL_ROOT_PASSWORD=${EASY_APPOINTMENTS_DB_ROOT_PASSWORD}
+      - MYSQL_DATABASE=easyappointments
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/easy-appointments/db:/var/lib/mysql:rw
+    healthcheck:
+      test: ["CMD-SHELL", "mysqladmin ping -h 127.0.0.1 -uroot -p$${MYSQL_ROOT_PASSWORD} --silent"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+      start_period: 30s
 networks:
   proxy:
     driver: bridge
