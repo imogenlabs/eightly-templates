@@ -70,7 +70,7 @@ jobs:
           while IFS= read -r entry; do
             case "$entry" in
               ai|backup|cloud|crypto|downloaders|game-servers|home-automation|media|media-video|network|other|productivity|security|tools) ;;
-              .github|schema|LICENSE|NOTICE|README.md|CONTRIBUTING.md|SECURITY.md|CHANGELOG.md|.gitignore|.gitleaksignore|catalog-stats.json|arch-support.json) ;;
+              .github|schema|LICENSE|NOTICE|README.md|CONTRIBUTING.md|SECURITY.md|CHANGELOG.md|.gitignore|.gitleaksignore|.coderabbit.yaml|catalog-stats.json|arch-support.json) ;;
               *) echo "::error title=Not allowed at the root::$entry. This repository holds the app folders, schema/ and a few front-door files only. Tools, tests and docs live in imogenlabs/eightly."; fail=1 ;;
             esac
           done < <(git ls-tree --name-only HEAD)
