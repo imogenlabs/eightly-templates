@@ -13,12 +13,12 @@ services:
       - DB_SERVER=${DB_SERVER:-prestashop-db}
       - DB_NAME=${DB_NAME:-prestashop}
       - DB_USER=${DB_USER:-prestashop}
-      - DB_PASSWD=${DB_PASSWD:-prestashop}
+      - DB_PASSWD=${PRESTASHOP_DB_PASSWORD}
       - DB_PREFIX=${DB_PREFIX:-ps_}
       - PS_INSTALL_AUTO=${PS_INSTALL_AUTO:-1}
       - PS_DOMAIN=${PS_DOMAIN:-localhost:80}
       - ADMIN_MAIL=${ADMIN_MAIL}
-      - ADMIN_PASSWD=${ADMIN_PASSWD:-prestashop_demo}
+      - ADMIN_PASSWD=${PRESTASHOP_ADMIN_PASSWD}
     volumes:
       - ${APPFOLDER}/prestashop:/config
     networks:
