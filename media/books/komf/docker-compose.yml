@@ -18,12 +18,18 @@ services:
       - KOMF_KOMGA_USER=${KOMGA_USER}
       - KOMF_KOMGA_PASSWORD=${KOMGA_PASSWORD}
       - KOMF_LOG_LEVEL=INFO
+      - KOMF_KAVITA_BASE_URI=
+      - KOMF_KAVITA_API_KEY=
+      - KOMF_METADATA_PROVIDERS_MAL_CLIENT_ID=
+      - KOMF_METADATA_PROVIDERS_COMIC_VINE_API_KEY=
     ports:
       - 8085:8085/tcp
     networks:
       - proxy
     volumes:
       - ${APPFOLDER}/komf:/config:rw
+      - ${POOL_ROOT:-/mnt}/Media/books:/books:rw
+      - ${POOL_ROOT:-/mnt}/Media/books:/library:rw
     labels:
       - "traefik.enable=true"
       - "traefik.docker.network=proxy"

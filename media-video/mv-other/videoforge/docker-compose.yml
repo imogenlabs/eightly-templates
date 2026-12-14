@@ -1,0 +1,27 @@
+---
+services:
+  videoforge:
+    hostname: videoforge
+    container_name: videoforge
+    image: ghcr.io/jessielw/videoforge:latest
+    restart: unless-stopped
+    environment:
+      - PGID=100
+      - PUID=99
+      - TZ=UTC
+      - VIDEOFORGE_ALLOW_HOST=
+      - VIDEOFORGE_PLUGIN_MANAGEMENT=false
+      - UMASK=002
+    ports:
+      - 8765:8765/tcp
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/videoforge:/data:rw
+      - ${APPFOLDER}/videoforge/tools:/tools:rw
+      - ${APPFOLDER}/videoforge/downloads:/downloads:rw
+      - ${APPFOLDER}/videoforge/encoding:/encoding:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

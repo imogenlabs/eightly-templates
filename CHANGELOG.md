@@ -6,6 +6,13 @@ published, and its GitHub release lists every app folder added, changed, hidden 
 
 A pull request that changes an app folder adds its entry here, under the next release's name.
 
+## catalog-2026.12.14.3
+
+New apps from the Unraid community list, and apps whose settings now match their Unraid template. Each one was installed on an Eight.ly test box through the App Store screens and its page or port answered before it was added.
+
+- **New:** Collectabase-Beta, Dell-Multi-Fan-Controller, hugging-raid, Kontolupe, markLaniscan, mithrandir, NarratorForge, nightlight, PlatinVault, Playmat, PlexAutoRemover, subwave-request-radio, VideoForge, webosbrew-apps-json.
+- **Changed:** Channelwatch, Eight.ly Backup Server, Epicgames Freegames, Foundry, Gerbil, Insurgencysandstorm, Junctionrelay, Komf, Kyoo, Onlyoffice, Plexiglassmountain, Serviio, slskdn, Solarflow Statuspage Online, Tvheadend, Umtk.
+
 ## catalog-2026.12.14.2
 
 Four VPN download apps from binhex are withdrawn from the store: their maker retired the images on 29 November 2026 and removes them on 1 March 2027. Owners who have one keep it running until then; for a new install, use the plain app with Gluetun for the VPN.

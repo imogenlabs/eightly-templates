@@ -1,0 +1,24 @@
+---
+services:
+  mithrandir:
+    hostname: mithrandir
+    container_name: mithrandir
+    image: ghcr.io/silmarilsoftware/mithrandir:latest
+    restart: unless-stopped
+    environment:
+      - PGID=100
+      - PUID=99
+      - TZ=UTC
+      - UMASK=022
+      - MITHRANDIR_SERVER_PUBLIC_URL=
+      - MITHRANDIR_DEPLOYMENT_KEY=
+    ports:
+      - 8484:8080/tcp
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/mithrandir:/config:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

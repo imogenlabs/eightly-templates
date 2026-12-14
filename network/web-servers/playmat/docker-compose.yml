@@ -1,0 +1,28 @@
+---
+services:
+  playmat:
+    hostname: playmat
+    container_name: playmat
+    image: ghcr.io/arcanite24/playmat:latest
+    restart: unless-stopped
+    environment:
+      - PGID=100
+      - PUID=99
+      - TZ=UTC
+      - XMAGE_MEMORY=2g
+      - XMAGE_ADMIN_PASSWORD=
+      - XMAGE_SERVER_NAME=Playmat
+      - XMAGE_ACCESS=open
+      - XMAGE_CAREER=on
+      - XMAGE_ALLOWED_ORIGINS=
+      - XMAGE_PUBLIC_URL=
+    ports:
+      - 8080:8080/tcp
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/playmat:/data:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

@@ -11,10 +11,17 @@ services:
       - TZ=${TZ:-UTC}
       - CRON=0 2 * * *
       - DOCKER=true
-    network_mode: host
+    ports:
+      - 2120:2120/tcp
+    networks:
+      - proxy
     volumes:
-      - ${APPFOLDER}/umtk/app/kometa:/app/kometa:rw
-      - ${APPFOLDER}/umtk/video:/video:rw
-      - ${APPFOLDER}/umtk/data/media/tv:/data/media/tv:rw
-      - ${APPFOLDER}/umtk/data/media/movies:/data/media/movies:rw
       - ${APPFOLDER}/umtk/config:/app/config:rw
+      - ${APPFOLDER}/umtk/kometa:/app/kometa:rw
+      - ${APPFOLDER}/umtk/video:/video:rw
+      - ${APPFOLDER}/umtk/movies:/umtkmovies:rw
+      - ${APPFOLDER}/umtk/tv:/umtktv:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

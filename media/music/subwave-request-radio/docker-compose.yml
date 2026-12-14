@@ -1,0 +1,58 @@
+---
+services:
+  subwave-request-radio:
+    hostname: subwave-request-radio
+    container_name: subwave-request-radio
+    image: ghcr.io/blender50/subwave-request-radio:latest
+    restart: unless-stopped
+    environment:
+      - PGID=100
+      - PUID=99
+      - TZ=UTC
+      - SUBWAVE_STATION_PASS=
+      - SHOW_MATCH=Request Radio
+      - UI_PASSWORD=
+      - OPERATOR_NAME=
+      - LIDARR_MODE=suggest
+      - LIDARR_URL=
+      - LIDARR_API_KEY=
+      - LIDARR_ALBUM_PICK=popular
+      - LIDARR_ADDS_PER_REQUEST=1
+      - LIDARR_MAX_ADDS_PER_DAY=3
+      - LIDARR_ROOT_FOLDER=
+      - LIDARR_QUALITY_PROFILE=
+      - LIDARR_METADATA_PROFILE=
+      - LIDARR_TAG=request-radio
+      - REPORT_TO=
+      - SMTP_HOST=
+      - SMTP_PORT=587
+      - SMTP_SECURE=
+      - SMTP_USER=
+      - SMTP_PASS=
+      - REPORT_FROM=
+      - REPORT_TIME=07:30
+      - LASTFM_API_KEY=
+      - SIMILAR_LISTENBRAINZ=true
+      - INTENT_LLM_URL=
+      - INTENT_MODEL=
+      - ANNOUNCE_MODE=raw
+      - QUEUE_AHEAD=2
+      - DRY_RUN=false
+      - LOG_LEVEL=info
+      - HOOK_TOKEN=${HOOK_TOKEN}
+      - SUBWAVE_URL=${SUBWAVE_URL}
+      - SUBWAVE_ADMIN_USER=${SUBWAVE_ADMIN_USER}
+      - SUBWAVE_ADMIN_PASS=${SUBWAVE_ADMIN_PASS}
+      - NAVIDROME_URL=${NAVIDROME_URL}
+      - NAVIDROME_USER=${NAVIDROME_USER}
+      - NAVIDROME_PASS=${NAVIDROME_PASS}
+    ports:
+      - 7711:7711/tcp
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/subwave-request-radio:/data:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

@@ -1,0 +1,24 @@
+---
+services:
+  webosbrew-apps-json:
+    hostname: webosbrew-apps-json
+    container_name: webosbrew-apps-json
+    image: ghcr.io/dodert/webosbrew-apps-json:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - CHECK_INTERVAL_MINUTES=60
+      - KEEP_FAILED=true
+      - LOG_LEVEL=INFO
+    ports:
+      - 8087:80/tcp
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/webosbrew-apps-json:/data:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

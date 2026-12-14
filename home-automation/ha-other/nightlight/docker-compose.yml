@@ -1,0 +1,32 @@
+---
+services:
+  nightlight:
+    hostname: nightlight
+    container_name: nightlight
+    image: sauso/nightlight:latest
+    restart: unless-stopped
+    environment:
+      - PGID=100
+      - PUID=99
+      - TZ=UTC
+      - PORT=
+      - MDNS_ANNOUNCE=
+      - CLIPS_DIR=
+      - UMASK=077
+      - SESSION_TTL_DAYS=
+      - JWT_SECRET=
+      - PUBLIC_HOST=
+      - CUSTOM_URL=
+      - WEBRTC_UDP_PORT=
+      - CLOUDFLARE_ANALYTICS=
+      - TRUST_PROXY=
+      - STUN_SERVERS=stun:stun.l.google.com:19302
+    network_mode: host
+    volumes:
+      - ${APPFOLDER}/nightlight:/app/data:rw
+      - ${APPFOLDER}/nightlight/recordings:/recordings:rw
+    logging:
+      options:
+        max-size: 10m
+        max-file: "3"
+    stop_grace_period: 30s

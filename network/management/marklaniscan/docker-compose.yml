@@ -1,0 +1,28 @@
+---
+services:
+  marklaniscan:
+    hostname: marklaniscan
+    container_name: marklaniscan
+    image: ghcr.io/seeburginrun/marklaniscan:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - SCAN_RANGE=192.168.1.0/24
+      - ADMIN_PASSWORD=
+      - PORT=4000
+      - SCAN_INTERVAL_MINUTES=15
+      - ALERT_WEBHOOK_URL=
+      - PING_TIMEOUT_MS=800
+      - PING_CONCURRENCY=32
+      - DNS_LOOKUP_ENABLED=true
+      - VENDOR_LOOKUP_ONLINE=false
+      - UNIFI_ENABLED=false
+      - UNIFI_HOST=
+      - UNIFI_API_KEY=
+      - UNIFI_SITE_ID=default
+      - UNIFI_VERIFY_SSL=false
+    network_mode: host
+    volumes:
+      - ${APPFOLDER}/marklaniscan:/data:rw

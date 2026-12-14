@@ -5,10 +5,14 @@ services:
     container_name: channelwatch
     image: coderluii/channelwatch:latest
     restart: unless-stopped
+    # Upstream's compose (deploy/compose/default.yml) sets init: true and host networking.
+    init: true
     environment:
       - PGID=${PGID:-1000}
       - PUID=${PUID:-1000}
-      - TZ=America/New_York
+      - TZ=${TZ:-UTC}
     network_mode: host
+    ports:
+      - 8501:8501 # web UI; host network ignores it, listed so the Open link has a port
     volumes:
       - ${APPFOLDER}/channelwatch:/config:rw
