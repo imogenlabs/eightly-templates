@@ -6,6 +6,12 @@ published, and its GitHub release lists every app folder added, changed, hidden 
 
 A pull request that changes an app folder adds its entry here, under the next release's name.
 
+## catalog-2026.12.14.2
+
+From the weekly import of community apps: 2 updated apps, each installed and checked on an Eight.ly test box first.
+
+- **Changed:** Backblaze64, Card-Hub.
+
 ## catalog-2026.12.14
 
 Wording only: comments inside the app files no longer carry internal ticket numbers. No app changes how it installs or runs.
