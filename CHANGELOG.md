@@ -6,6 +6,12 @@ published, and its GitHub release lists every app folder added, changed, hidden 
 
 A pull request that changes an app folder adds its entry here, under the next release's name.
 
+## catalog-2026.12.14.2
+
+Four VPN download apps from binhex are withdrawn from the store: their maker retired the images on 29 November 2026 and removes them on 1 March 2027. Owners who have one keep it running until then; for a new install, use the plain app with Gluetun for the VPN.
+
+- **Hidden:** Binhex Delugevpn, Binhex Privoxyvpn, Binhex Qbittorrentvpn, Binhex Sabnzbdvpn.
+
 ## catalog-2026.12.14
 
 Wording only: comments inside the app files no longer carry internal ticket numbers. No app changes how it installs or runs.
