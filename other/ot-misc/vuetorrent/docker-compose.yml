@@ -22,7 +22,8 @@ services:
       - proxy
     volumes:
       - ${APPFOLDER}/vuetorrent/config:/config:rw
-      - unionfs_data:/data
+      # Content on the array: a plain bind, because Eight.ly 3.0.1 fails some named-volume installs.
+      - ${POOL_ROOT:-/mnt}/data:/data
     healthcheck:
       test: ["CMD-SHELL", "curl -f http://127.0.0.1:8080/ || exit 1"]
       interval: 30s
@@ -43,10 +44,3 @@ networks:
   proxy:
     driver: bridge
     external: true
-volumes:
-  unionfs_data:
-    driver: local
-    driver_opts:
-      type: none
-      o: bind
-      device: ${POOL_ROOT:-/mnt}/data
