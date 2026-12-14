@@ -6,6 +6,10 @@ published, and its GitHub release lists every app folder added, changed, hidden 
 
 A pull request that changes an app folder adds its entry here, under the next release's name.
 
+## catalog-2026.12.14
+
+Wording only: comments inside the app files no longer carry internal ticket numbers. No app changes how it installs or runs.
+
 ## catalog-2026.12.13.20
 
 Eight more apps that installed another program now install the one they are named for. Easy Appointments, Bar
