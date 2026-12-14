@@ -1,6 +1,6 @@
 ---
 # Stoat (the chat service formerly called Revolt) as stoatchat/self-hosted ships it
-# (EOS-2645, compose.yml at release v0.15.5): MongoDB, Valkey, RabbitMQ, MinIO, the API,
+# (compose.yml at release v0.15.5): MongoDB, Valkey, RabbitMQ, MinIO, the API,
 # the events (websocket) service, the file server, the metadata and image proxy,
 # the scheduled-task daemon, the web app and Caddy as the one front door. The
 # template used to run only a KeyDB image.
@@ -25,7 +25,7 @@ services:
     environment:
       - TZ=${TZ:-UTC}
       - MONGO_INITDB_ROOT_USERNAME=stoat
-      # No shared default credential (EOS-1137): the owner sets it at install.
+      # No shared default credential: the owner sets it at install.
       # Letters and numbers only, at least 8: it is written into connection
       # addresses and MinIO refuses anything shorter.
       - MONGO_INITDB_ROOT_PASSWORD=${STOAT_PASSWORD}

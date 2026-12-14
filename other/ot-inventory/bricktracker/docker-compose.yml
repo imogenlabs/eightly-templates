@@ -49,8 +49,8 @@ services:
       # list is bricktracker's set of allowed page sizes, not a value. It casts
       # this to int at boot, so the app died on every start with
       #   ValueError: invalid literal for int() with base 10: '25|10|50|100|500|1000'
-      # and gunicorn shut down (EOS-1106). Same shape as webdav's AUTH_TYPE in
-      # EOS-1088: take the first option as the default, leave the rest overridable.
+      # and gunicorn shut down. Same shape as webdav's AUTH_TYPE in
+      # Take the first option as the default, leave the rest overridable.
       - BK_DEFAULT_TABLE_PER_PAGE=${BK_DEFAULT_TABLE_PER_PAGE:-25}
       - BK_HOST=0.0.0.0
       - BK_PORT=3333

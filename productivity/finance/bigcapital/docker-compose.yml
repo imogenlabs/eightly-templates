@@ -1,6 +1,6 @@
 ---
 # Bigcapital as bigcapitalhq/bigcapital's docker-compose.prod.yml ships it
-# (EOS-2645): an Envoy front proxy, the web app, the API server, a one-shot
+#: an Envoy front proxy, the web app, the API server, a one-shot
 # database migration, MariaDB, Redis and Gotenberg for PDFs. The template used
 # to run only gotenberg/gotenberg:7, the PDF helper, under Bigcapital's name.
 #
@@ -27,7 +27,7 @@ services:
       - TZ=${TZ:-UTC}
       - MARIADB_DATABASE=bigcapital_system
       # Bigcapital creates a database per organisation, so it connects with
-      # the root user. No shared default (EOS-1137).
+      # the root user. No shared default.
       - MARIADB_ROOT_PASSWORD=${BIGCAPITAL_DB_PASSWORD}
     volumes:
       - ${APPFOLDER}/bigcapital/mysql:/var/lib/mysql

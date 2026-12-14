@@ -1,5 +1,5 @@
 ---
-# SeerrBridge as its own docker-compose.yml ships it (EOS-2647): one "unified"
+# SeerrBridge as its own docker-compose.yml ships it: one "unified"
 # image that carries MySQL, the Python backend and the Nuxt dashboard together
 # (woahai321/SeerrBridge docker-compose.yml, Dockerfile.unified). The template
 # used to give it none of the settings or folders that compose file does, so
@@ -19,7 +19,7 @@ services:
     environment:
       - TZ=${TZ:-UTC}
       # The database runs inside this container on localhost and is never
-      # published. No shared default password (EOS-1137).
+      # published. No shared default password.
       # Letters and numbers only: scripts/start-unified.sh in the image writes
       # these into SQL inside single quotes and onto the mysql command line
       # without quoting or escaping.
@@ -53,7 +53,7 @@ services:
     healthcheck:
       # The image's own check asks the backend on 8777, which opens only after
       # the owner finishes setup in the dashboard, so every fresh install read
-      # unhealthy (EOS-2647). The dashboard answers /api/health from its first
+      # unhealthy. The dashboard answers /api/health from its first
       # start (server/api/health.get.ts). Until /api/setup-status says setup
       # is done that is the whole check; after it, the backend must answer
       # too, as the image's own check asks. Timings are the image's own.

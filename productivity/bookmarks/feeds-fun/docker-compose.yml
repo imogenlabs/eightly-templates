@@ -1,6 +1,6 @@
 ---
-# Feeds Fun as Tiendil/feeds.fun's single-user example ships it (EOS-2645,
-# docs/examples/single-user at release-1.29.3): PostgreSQL, the API, the
+# Feeds Fun as Tiendil/feeds.fun's single-user example ships it
+# (docs/examples/single-user at release-1.29.3): PostgreSQL, the API, the
 # background workers, a one-shot job that builds the web page into a shared
 # folder, and Caddy serving that page and proxying /spa/api to the API. The
 # template used to run only the backend image, with no database and nothing
@@ -19,7 +19,7 @@ services:
     environment:
       - POSTGRES_DB=ffun
       - POSTGRES_USER=ffun
-      # No shared default credential (EOS-1137): the owner sets it at install.
+      # No shared default credential: the owner sets it at install.
       # Letters and numbers only: the backend builds its database URL from the
       # parts without escaping them (ffun/application/settings.py, PostgreSQL.dsn),
       # so a / ? # @ or : in the password breaks the connection.

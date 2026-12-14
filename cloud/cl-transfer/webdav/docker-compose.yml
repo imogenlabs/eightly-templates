@@ -13,7 +13,7 @@ services:
       # "Digest" and exits 1 on its first line, before it ever touches
       # /var/lib/dav. This template shipped the DOCUMENTATION string - "Basic|
       # Digest" meaning "one of these" - as the literal value, so the container
-      # died with `Basic|Digest: Unknown AuthType` every start (EOS-1088).
+      # died with `Basic|Digest: Unknown AuthType` every start.
       - AUTH_TYPE=${WEBDAV_AUTH_TYPE:-Basic}
       # Bare ${...} with no default, so the required-setting guard asks for them
       # rather than publishing a writable WebDAV share with no credentials.

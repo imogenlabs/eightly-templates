@@ -13,7 +13,7 @@ services:
       # Eight.ly box that installed pomerium shared one keypair published in a
       # git repo: anyone could forge a Pomerium session cookie (COOKIE_SECRET)
       # or impersonate a Pomerium service to the others (SHARED_SECRET).
-      # EOS-1104. Compose cannot generate a value, so these are bare ${...}
+      # Compose cannot generate a value, so these are bare ${...}
       # with no default: the required-setting guard refuses the install and
       # asks for each one, which makes them per-install by construction.
       # Generate each with: head -c32 /dev/urandom | base64
@@ -25,7 +25,7 @@ services:
       - proxy
     volumes:
       - ${APPFOLDER}/Pomerium/config.yaml:/pomerium/config.yaml:ro
-    # EOS-2715: no health check on purpose; the image has no shell and no health check of its own, so nothing can be run inside it to check the app.
+    # No health check on purpose; the image has no shell and no health check of its own, so nothing can be run inside it to check the app.
     healthcheck:
       disable: true
     labels:

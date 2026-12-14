@@ -20,7 +20,7 @@ services:
         cd /data
         # exported: the image's /launch.sh reads ID and VER to find the install; unexported it looks for
         # serverinstall__ and runs FTB's old installer with no pack, which fails \"Modpack not found\"
-        # written "$$ID", not in braces: Eight.ly v3.0.1 fills a braced ID with its own value even when escaped (EOS-2983)
+        # written "$$ID", not in braces: Eight.ly v3.0.1 fills a braced ID with its own value even when escaped
         export ID=95
         export VER=6434
         if [ ! -f serverinstall_"$$ID"_"$$VER" ] || { [ -f start.sh ] && grep -q log4jfix start.sh && [ ! -s log4jfix/Log4jPatcher-1.0.0.jar ]; }; then
