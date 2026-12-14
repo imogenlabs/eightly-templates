@@ -6,7 +6,19 @@ published, and its GitHub release lists every app folder added, changed, hidden 
 
 A pull request that changes an app folder adds its entry here, under the next release's name.
 
-## catalog-2026.12.13.18
+## catalog-2026.12.13.19
+
+Four more apps now install the program they are named for, and three that cannot yet are hidden from the store.
+Redis Commander had been installing plain Redis; it now runs the Redis Commander web page together with its own Redis,
+behind a login. Dockman had been installing the Caddy web server; it now runs Dockman. AnyAppStart and Invoice Builder
+had been installing unrelated helper images (a bootstrap helper, and Docker-in-Docker); each now runs its own app.
+Revel (a mail-testing tool, not Revel), Notesnook (an empty shell) and Huly Transactor (Huly's front end under a back-end
+part's name) are hidden until their full stacks are written.
+
+- **Changed:** AnyAppStart, Dockman, Invoice Builder, Redis Commander.
+- **Hidden:** Huly Transactor, Notesnook, Revel.
+
+## catalog-2026.12.13.20
 
 Eight more apps that installed another program now install the one they are named for. Easy Appointments, Bar
 Assistant, RecipeSage and Rybbit each ran only a web server, and Quetre ran only a cache; each now brings the real
@@ -16,6 +28,21 @@ and Guardian reads an Unraid server's flash drive), so they are hidden from the 
 
 - **Changed:** Bar Assistant, Easy Appointments, Quetre, RecipeSage, Rybbit, VueTorrent.
 - **Hidden:** Fli So, Guardian.
+
+## catalog-2026.12.13.17
+
+Three more apps that installed another program now install the right one. AudioBookRequest had been installing
+Gotify, a notification server; DockFlare had been installing a Docker helper instead of itself; and Middleware
+Manager had been installing a plain web server. Each now runs the project it is named for. DockFlare brings
+the helper it needs to see your containers, plus Redis.
+
+Five apps that could not be installed correctly are hidden from the store until they can be: GPT4All, Torrra,
+MQTT Web Interface, BookWyrm and Apache Superset. Each was installing an unrelated program, and its makers do
+not offer a ready-made container for a one-click install.
+
+- **Changed:** AudioBookRequest, DockFlare, Middleware Manager.
+- **Hidden:** Apache Superset, BookWyrm, GPT4All, MQTT Web Interface, Torrra.
+
 
 ## catalog-2026.12.13.15
 

@@ -1,22 +1,29 @@
-version: "3"
+---
 services:
   invoice-builder:
-    image: docker
+    hostname: invoice-builder
     container_name: invoice-builder
+    image: ghcr.io/piratuks/invoice-builder:latest
     restart: unless-stopped
-    ports:
-      - 3000:3000
-      - 3001:3001
     environment:
-      - PUID=${PUID:-1000}
-      - PGID=${PGID:-1000}
-      - TZ=${TZ}
-    volumes:
-      - ${APPFOLDER}/invoice-builder:/config
+      - TZ=${TZ:-UTC}
+      - SERVICE=all
+      - NODE_ENV=docker
+      - DB_DIRECTORY=/app-data
+      - PORT=3000
+      - DEV_SERVER_URL=0.0.0.0
+      - FE_SERVER_URL=${INVOICE_BUILDER_URL:-http://localhost:3001}
+      - MIGRATIONS_PATH=/app/dist-migrations
+      - BACKEND_HOST=localhost
+      - BACKEND_PORT=3000
+    ports:
+      - 3001:3001/tcp
     networks:
       - proxy
+    volumes:
+      - ${APPFOLDER}/invoice-builder/data:/app-data:rw
     healthcheck:
-      test: ["CMD-SHELL", "wget --no-verbose --tries=1 --spider http://127.0.0.1:3000/ || exit 1"]
+      test: ["CMD", "node", "-e", "const net=require('net');const c=net.createConnection(3000,'127.0.0.1');c.on('connect',()=>{c.destroy();process.exit(0)});c.on('error',()=>process.exit(1))"]
       interval: 30s
       timeout: 10s
       retries: 3
@@ -30,7 +37,7 @@ services:
       - "traefik.http.routers.invoice-builder-rtr.tls.certresolver=cloudflare"
       - "traefik.http.routers.invoice-builder-rtr.middlewares=chain-authelia@file"
       - "traefik.http.routers.invoice-builder-rtr.service=invoice-builder-svc"
-      - "traefik.http.services.invoice-builder-svc.loadbalancer.server.port=3000"
+      - "traefik.http.services.invoice-builder-svc.loadbalancer.server.port=3001"
 networks:
   proxy:
     driver: bridge

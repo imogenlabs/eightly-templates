@@ -1,25 +1,28 @@
-version: "3"
+---
 services:
   redis-commander:
-    image: redis
+    hostname: redis-commander
     container_name: redis-commander
+    image: ghcr.io/joeferner/redis-commander:latest
     restart: unless-stopped
-    ports:
-      - 8081:8081
+    depends_on:
+      redis-commander-redis:
+        condition: service_healthy
     environment:
-      - PUID=${PUID:-1000}
-      - PGID=${PGID:-1000}
-      - TZ=${TZ}
-    volumes:
-      - ${APPFOLDER}/redis-commander:/config
+      - TZ=${TZ:-UTC}
+      - REDIS_HOSTS=local:redis-commander-redis:6379:0:${REDIS_COMMANDER_DB_PASSWORD}
+      - HTTP_USER=${REDIS_COMMANDER_ADMIN_USER:-admin}
+      - HTTP_PASSWORD=${REDIS_COMMANDER_ADMIN_PASSWORD}
+    ports:
+      - 8081:8081/tcp
     networks:
       - proxy
     healthcheck:
-      test: ["CMD", "redis-cli", "ping"]
-      interval: 10s
-      timeout: 5s
-      retries: 5
-      start_period: 10s
+      test: ["CMD-SHELL", "wget --no-verbose --tries=1 --spider http://127.0.0.1:8081/favicon.png || exit 1"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 30s
     labels:
       - "traefik.enable=true"
       - "traefik.docker.network=proxy"
@@ -30,6 +33,23 @@ services:
       - "traefik.http.routers.redis-commander-rtr.middlewares=chain-authelia@file"
       - "traefik.http.routers.redis-commander-rtr.service=redis-commander-svc"
       - "traefik.http.services.redis-commander-svc.loadbalancer.server.port=8081"
+  redis-commander-redis:
+    hostname: redis-commander-redis
+    container_name: redis-commander-redis
+    image: redis:alpine
+    restart: unless-stopped
+    command: ["redis-server", "--appendonly", "yes", "--requirepass", "${REDIS_COMMANDER_DB_PASSWORD}"]
+    environment:
+      - REDIS_PASSWORD=${REDIS_COMMANDER_DB_PASSWORD}
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/redis-commander/redis:/data:rw
+    healthcheck:
+      test: ["CMD-SHELL", "redis-cli -a $$REDIS_PASSWORD ping | grep -q PONG"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
 networks:
   proxy:
     driver: bridge
