@@ -189,8 +189,7 @@ afterwards. None of them keeps data in an Unraid folder path or points at an add
 
 ## catalog-2026.12.12.2
 
-- **Hidden from the store:** Readarr, Enpass and Jellyplist, whose upstream is gone (Michael, 29 Nov: "The
-  upstream doesn't exist anymore. Then it's gone. It's not an app."). They're marked `deprecated`, so new owners
+- **Hidden from the store:** Readarr, Enpass and Jellyplist, whose upstream projects no longer exist. They're marked `deprecated`, so new owners
   never see them, and anyone who already runs one, including someone coming from Unraid, keeps a matching entry.
   Readarr's maintained fork, Readarr Redux (readarr-redux), and Bookshelf stay in the store.
 - **Hidden from the store:** CapRover, httpYac, Immich CLI, JBOPS, stress and Zimit. Each one is a command-line tool or
@@ -278,7 +277,7 @@ changes. Every added or fixed app installed and answered through the App Store s
 Eight.ly v3.0.1, on exactly the compose file and settings published; for an added app, the store's own copy of
 its icon was saved afterwards.
 
-- **MongoDB on the 7 line (Michael, 28 Nov):** MongoDB 8 refuses the kernels Eight.ly v3.0.1 ships (MongoDB
+- **MongoDB on the 7 line:** MongoDB 8 refuses the kernels Eight.ly v3.0.1 ships (MongoDB
   SERVER-121912), so these apps' MongoDB moved to `mongo:7`, each with a note to go back to 8 once fixed or
   once boxes run kernel 7.2.15 or later: ackee, checkmate, heyform, librechat, mydrive, opensign, rocket-chat, squirrel-servers-manager, stoat. New installs only. Overleaf needs MongoDB 8 and
   stays on it.

@@ -1,26 +1,4 @@
-# gitleaks baseline for eightly-templates — reviewed 2026-08-31.
-#
-# All 40 findings across 13 commits were opened and judged individually before
-# this file existed. NONE is a credential of ours. They fall in three groups:
-#
-#  1. Example secrets published in third-party apps' OWN documentation, carried
-#     in through the catalog import — pomerium COOKIE_SECRET/SHARED_SECRET,
-#     opensearch initial admin password, uvdesk APP_SECRET, joal token. These
-#     are what those projects' docs show you.
-#  2. A public Google Sheets read key in datoso's own published config, used to
-#     fetch its ROM-system list from a public sheet. The app author's, not ours.
-#  3. Outright false positives: a GitBook CDN image URL read as a token, and a
-#     COMMENTED-OUT line carrying Meshtastic's well-known public channel key.
-#
-# Checked against the credential formats for every service we actually use —
-# GitHub, Atlassian, Stripe, LemonSqueezy, Cloudflare, AWS, Slack, Docker, npm,
-# AI providers, private keys, JWTs. Zero matches.
-#
-# 23 of the 25 flagged files no longer exist at HEAD; they were generated index
-# files retired in April.
-#
-# A scan that always shouts is a scan nobody reads. This baseline exists so the
-# next real finding is visible. Add to it only after opening the finding.
+# Reviewed false positives.
 4cdd1c1f83e5bb229ea10039b594c7c0658c4ca7:tools/tools-other/malla/seed/config.yaml:generic-api-key:48
 b2449bcda589172c121aa310cc9e22ac60b98d9a:tools/system-admin/k2d/metadata.json:generic-api-key:7
 a1bbf9f728537470787743b1a7d9b37bed3f8887:CATALOG.md:sourcegraph-access-token:2859
