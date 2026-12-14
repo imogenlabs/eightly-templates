@@ -324,8 +324,8 @@ Fixed (90), by category:
 
 597 App Store apps that failed to install or start were rewritten from each app's upstream files,
 then installed one at a time through the App Store screens on test boxes running Eight.ly v3.0.1;
-each passed on exactly the files published (PR #169, TMPL-58). The weekly import can test waiting
-apps on a real v3 box again (TMPL-61).
+each passed on exactly the files published. The weekly import can test waiting
+apps on a real v3 box again.
 
 - **AI (20):** anythingllm, aperture, classifarr, comfyui, edit-mind, flowise, invokeai, kokoro-fastapi-cpu, langflow, llama-cpp, mesh-api, openclaw, pricecious, stable-diffusion-webui, surfsense-backend, surfsense-frontend, text-generation-webui, typebot, whisper-cpp-server, willow-application-server
 - **Backup (8):** bacula-server, cubebackup-microsoft365, nacho-rclone-native-gui, pg-back-web, proxmox-backup-server, rsync-server, tailvault, urbackup
