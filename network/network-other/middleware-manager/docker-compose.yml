@@ -1,20 +1,25 @@
-version: "3"
+---
 services:
   middleware-manager:
-    image: nginx:alpine
+    hostname: middleware-manager
     container_name: middleware-manager
+    image: hhftechnology/middleware-manager:latest
     restart: unless-stopped
-    ports:
-      - 3456:3456
-      - 3001:80
     environment:
-      - PUID=${PUID:-1000}
-      - PGID=${PGID:-1000}
-      - TZ=${TZ}
-    volumes:
-      - ${APPFOLDER}/middleware-manager:/config
+      - TZ=${TZ:-UTC}
+      - ACTIVE_DATA_SOURCE=traefik
+      - TRAEFIK_API_URL=${MIDDLEWARE_MANAGER_TRAEFIK_API_URL:-http://traefik:8080}
+      - TRAEFIK_CONF_DIR=/conf
+      - DB_PATH=/data/middleware.db
+      - PORT=3456
+    ports:
+      - 3456:3456/tcp
     networks:
       - proxy
+    volumes:
+      - ${APPFOLDER}/middleware-manager/data:/data:rw
+      - ${APPFOLDER}/middleware-manager/conf:/conf:rw
+      - ${APPFOLDER}/middleware-manager/config:/app/config:rw
     healthcheck:
       test: ["CMD-SHELL", "wget --no-verbose --tries=1 --spider http://127.0.0.1:3456/ || exit 1"]
       interval: 30s

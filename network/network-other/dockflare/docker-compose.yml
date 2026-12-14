@@ -1,25 +1,35 @@
-version: "3"
+---
 services:
   dockflare:
-    image: tecnativa/docker-socket-proxy:v0.4.1
+    hostname: dockflare
     container_name: dockflare
+    image: alplat/dockflare:stable
     restart: unless-stopped
-    ports:
-      - 5000:5000
+    depends_on:
+      dockflare-init:
+        condition: service_completed_successfully
+      dockflare-socket-proxy:
+        condition: service_started
+      dockflare-redis:
+        condition: service_started
     environment:
-      - PUID=${PUID:-1000}
-      - PGID=${PGID:-1000}
-      - TZ=${TZ}
-    volumes:
-      - ${APPFOLDER}/dockflare:/config
+      - TZ=${TZ:-UTC}
+      - REDIS_URL=redis://dockflare-redis:6379/0
+      - REDIS_DB_INDEX=0
+      - DOCKER_HOST=tcp://dockflare-socket-proxy:2375
+      - INTERNAL_BOOTSTRAP_SECRET=${DOCKFLARE_BOOTSTRAP_SECRET}
+    ports:
+      - 5000:5000/tcp
     networks:
       - proxy
+    volumes:
+      - ${APPFOLDER}/dockflare/data:/app/data:rw
     healthcheck:
-      test: ["CMD-SHELL", "wget --no-verbose --tries=1 --spider http://127.0.0.1:5000/ || exit 1"]
+      test: ["CMD-SHELL", "python -c \"import urllib.request; urllib.request.urlopen('http://127.0.0.1:5000/', timeout=5)\" || exit 1"]
       interval: 30s
       timeout: 10s
       retries: 3
-      start_period: 30s
+      start_period: 60s
     labels:
       - "traefik.enable=true"
       - "traefik.docker.network=proxy"
@@ -30,6 +40,42 @@ services:
       - "traefik.http.routers.dockflare-rtr.middlewares=chain-authelia@file"
       - "traefik.http.routers.dockflare-rtr.service=dockflare-svc"
       - "traefik.http.services.dockflare-svc.loadbalancer.server.port=5000"
+  dockflare-init:
+    hostname: dockflare-init
+    container_name: dockflare-init
+    image: alpine:3.20
+    restart: "no"
+    command: ["sh", "-c", "chown -R 65532:65532 /app/data"]
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/dockflare/data:/app/data:rw
+  dockflare-socket-proxy:
+    hostname: dockflare-socket-proxy
+    container_name: dockflare-socket-proxy
+    image: tecnativa/docker-socket-proxy:v0.4.1
+    restart: unless-stopped
+    environment:
+      - CONTAINERS=1
+      - EVENTS=1
+      - NETWORKS=1
+      - IMAGES=1
+      - POST=1
+      - PING=1
+      - INFO=1
+      - EXEC=1
+    networks:
+      - proxy
+    volumes:
+      - /var/run/docker.sock:/var/run/docker.sock:ro
+  dockflare-redis:
+    hostname: dockflare-redis
+    container_name: dockflare-redis
+    image: redis:7-alpine
+    restart: unless-stopped
+    command: ["redis-server", "--save", "", "--appendonly", "no"]
+    networks:
+      - proxy
 networks:
   proxy:
     driver: bridge
