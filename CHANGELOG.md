@@ -6,7 +6,7 @@ published, and its GitHub release lists every app folder added, changed, hidden 
 
 A pull request that changes an app folder adds its entry here, under the next release's name.
 
-## catalog-2026.12.13.14
+## catalog-2026.12.13.19
 
 Four more apps now install the program they are named for, and three that cannot yet are hidden from the store.
 Redis Commander had been installing plain Redis; it now runs the Redis Commander web page together with its own Redis,
@@ -17,6 +17,16 @@ part's name) are hidden until their full stacks are written.
 
 - **Changed:** AnyAppStart, Dockman, Invoice Builder, Redis Commander.
 - **Hidden:** Huly Transactor, Notesnook, Revel.
+
+## catalog-2026.12.13.15
+
+No app ships a password that is the same on every install any more. 108 fixed passwords, keys and tokens in 87
+apps (logins, and passwords between an app and its own bundled database) now come from a setting made or asked
+for at install. The catalogue check reports any new fixed value in a password-like setting until someone has
+reviewed it.
+
+- **Changed:** 87 apps, among them Kopia, Time Machine, rdiff-backup, OnlyOffice, phpIPAM and ClipCascade (whose
+  encrypted database takes a file key and a password, both made per install).
 
 ## catalog-2026.12.13.11
 
@@ -44,6 +54,7 @@ Each was installed and checked on an Eight.ly test box.
   Gameyfin keeps its game library in a games folder on the array, created on first install.
 - **Import:** a template whose feed default is a placeholder folder (such as /path/to/scan) can no longer be
   imported with it; the generator falls back to the app's own folder and the import gate refuses the placeholder.
+
 
 ## catalog-2026.12.13.6
 

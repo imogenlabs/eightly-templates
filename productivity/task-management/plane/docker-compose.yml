@@ -15,8 +15,8 @@ services:
       - REDIS_URL=${REDIS_URL:-redis://plane-redis:6379}
       - AMQP_URL=${AMQP_URL:-amqp://plane:plane@plane-mq:5672/plane}
       - AWS_REGION=${AWS_REGION:-us-east-1}
-      - AWS_ACCESS_KEY_ID=${AWS_ACCESS_KEY_ID:-access-key}
-      - AWS_SECRET_ACCESS_KEY=${AWS_SECRET_ACCESS_KEY:-secret-key}
+      - AWS_ACCESS_KEY_ID=${PLANE_INTERNAL_S3_ACCESS_KEY}
+      - AWS_SECRET_ACCESS_KEY=${PLANE_INTERNAL_S3_SECRET_KEY}
       - AWS_S3_BUCKET_NAME=${AWS_S3_BUCKET_NAME:-uploads}
       - AWS_S3_ENDPOINT_URL=${AWS_S3_ENDPOINT_URL:-http://plane-minio:9000}
     volumes:

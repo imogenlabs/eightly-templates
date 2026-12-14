@@ -1,0 +1,230 @@
+name: Catalogue
+
+# TMPL-57. The catalogue holds apps, the schema and a few front-door files; its tools, importer and
+# scheduled jobs live in private repositories. This is the only workflow here. It must be safe to run
+# on a pull request from a fork:
+#   * GitHub-hosted runner only, read-only token, no secrets, nothing from the pull request is executed
+#     (it is read as data: file names, YAML, JSON);
+#   * no self-hosted runner and no pull_request_target anywhere in this repository (checked below).
+#
+# Eight checks, all inline:
+#   1. the repository root holds only what is allowed
+#   2. a changed app folder holds only docker-compose.yml, metadata.json, icon.*, seed/, examples/
+#   3. a changed compose file matches schema/template.schema.json
+#   4. a changed metadata.json parses and has name, displayName, description
+#   5. catalog-stats.json "apps" equals the number of app folders
+#   6. a change to an app folder also changes CHANGELOG.md
+#   7. a pull request is opened against main
+#   8. no workflow uses a self-hosted runner or pull_request_target
+# The deeper audit (images, healthchecks, ports, mounts, companions) runs in the private tools repository
+# against every pull request opened from a branch of this repository.
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: catalogue-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  catalogue:
+    name: Catalogue structure
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@08c6903cd8c0fde910a37f88322edcfb5dd907a8 # v5.0.0
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+
+      # What this change touches, as "status<TAB>path", in $RUNNER_TEMP/changed.txt.
+      # A pull request: the merge result against its base. A push: before..after.
+      # No usable range (a new branch): every tracked file counts as added.
+      - name: What changed
+        env:
+          EVENT: ${{ github.event_name }}
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+          BEFORE_SHA: ${{ github.event.before }}
+        run: |
+          set -euo pipefail
+          range=""
+          if [ "$EVENT" = "pull_request" ]; then range="$BASE_SHA"; fi
+          if [ "$EVENT" = "push" ] && [ "${BEFORE_SHA#0000000}" != "$BEFORE_SHA" ]; then range=""; elif [ "$EVENT" = "push" ]; then range="$BEFORE_SHA"; fi
+          if [ -n "$range" ]; then
+            git diff --name-status --no-renames "$range" HEAD | sed 's/^\([A-Z]\)[[:space:]]*/\1\t/' > "$RUNNER_TEMP/changed.txt"
+          else
+            git ls-files | sed 's/^/A\t/' > "$RUNNER_TEMP/changed.txt"
+          fi
+          echo "$(wc -l < "$RUNNER_TEMP/changed.txt") changed path(s)"
+
+      - name: 1. The root holds only what is allowed
+        if: ${{ !cancelled() }}
+        run: |
+          set -euo pipefail
+          fail=0
+          while IFS= read -r entry; do
+            case "$entry" in
+              ai|backup|cloud|crypto|downloaders|game-servers|home-automation|media|media-video|network|other|productivity|security|tools) ;;
+              .github|schema|LICENSE|NOTICE|README.md|CONTRIBUTING.md|SECURITY.md|CHANGELOG.md|.gitignore|.gitleaksignore|catalog-stats.json|arch-support.json) ;;
+              *) echo "::error title=Not allowed at the root::$entry. This repository holds the app folders, schema/ and a few front-door files only. Tools, tests and docs live in imogenlabs/eightly."; fail=1 ;;
+            esac
+          done < <(git ls-tree --name-only HEAD)
+          exit $fail
+
+      - name: 2. An app folder holds only a compose file, metadata, icons, seed/ and examples/
+        if: ${{ !cancelled() }}
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          import os, re, sys
+          groups = set("ai backup cloud crypto downloaders game-servers home-automation media media-video network other productivity security tools".split())
+          name_ok = re.compile(r"^(docker-compose\.yml|metadata\.json|icon(-dark)?\.[A-Za-z0-9]+)$")
+          bad = []
+          for line in open(os.environ["RUNNER_TEMP"] + "/changed.txt"):
+              status, path = line.rstrip("\n").split("\t", 1)
+              parts = path.split("/")
+              if status == "D" or parts[0] not in groups:
+                  continue
+              if len(parts) < 4:
+                  bad.append((path, "a file inside a group must sit in group/subcategory/app/"))
+              elif not ((len(parts) == 4 and name_ok.match(parts[3])) or parts[3] in ("seed", "examples")):
+                  bad.append((path, "an app folder holds only docker-compose.yml, metadata.json, icon.* (and seed/, examples/)"))
+          for path, why in bad:
+              print(f"::error file={path},title=Wrong shape::{why}")
+          sys.exit(1 if bad else 0)
+          PY
+
+      - name: Tools for the schema check (pinned, installed outside the repository)
+        if: ${{ !cancelled() }}
+        run: |
+          set -euo pipefail
+          npm install --prefix "$RUNNER_TEMP/v" --no-audit --no-fund --no-package-lock ajv@8.17.1 js-yaml@4.1.0
+          echo "NODE_PATH=$RUNNER_TEMP/v/node_modules" >> "$GITHUB_ENV"
+
+      - name: 3. Changed compose files match the schema
+        if: ${{ !cancelled() }}
+        run: |
+          set -euo pipefail
+          awk -F'\t' '$1 != "D" && $2 ~ /^[^\/]+\/[^\/]+\/[^\/]+\/docker-compose\.yml$/ {print $2}' "$RUNNER_TEMP/changed.txt" > "$RUNNER_TEMP/composes.txt"
+          echo "$(wc -l < "$RUNNER_TEMP/composes.txt") compose file(s) to check"
+          node - "$RUNNER_TEMP/composes.txt" <<'JS'
+          const fs = require('fs');
+          const yaml = require('js-yaml');
+          const Ajv = require('ajv');
+          const validate = new Ajv({ strict: false, allErrors: true })
+            .compile(JSON.parse(fs.readFileSync('schema/template.schema.json', 'utf8')));
+          // An app marked "deprecated": true in its metadata.json is hidden from the store and never
+          // installed, so its compose file is not held to the schema.
+          const deprecated = (f) => {
+            try {
+              return JSON.parse(fs.readFileSync(f.replace(/docker-compose\.yml$/, 'metadata.json'), 'utf8')).deprecated === true;
+            } catch (e) {
+              return false;
+            }
+          };
+          let bad = 0, n = 0, skipped = 0;
+          for (const f of fs.readFileSync(process.argv[2], 'utf8').split('\n').filter(Boolean)) {
+            if (deprecated(f)) {
+              skipped++;
+              console.log(`${f}: deprecated, hidden from the store; not checked`);
+              continue;
+            }
+            n++;
+            try {
+              if (!validate(yaml.load(fs.readFileSync(f, 'utf8')))) {
+                bad++;
+                const why = validate.errors.slice(0, 3).map(e => `${e.instancePath || '/'} ${e.message}`).join('; ');
+                console.log(`::error file=${f},title=Schema::does not match schema/template.schema.json: ${why}`);
+              }
+            } catch (e) {
+              bad++;
+              console.log(`::error file=${f},title=Schema::cannot be read as YAML: ${String(e.message).split('\n')[0]}`);
+            }
+          }
+          console.log(`${n} compose file(s) checked, ${skipped} deprecated skipped, ${bad} failed`);
+          process.exit(bad ? 1 : 0);
+          JS
+
+      - name: 4. Changed metadata.json parses and names the app
+        if: ${{ !cancelled() }}
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          import json, os, re, sys
+          bad = 0
+          n = 0
+          for line in open(os.environ["RUNNER_TEMP"] + "/changed.txt"):
+              status, path = line.rstrip("\n").split("\t", 1)
+              if status == "D" or not re.fullmatch(r"[^/]+/[^/]+/[^/]+/metadata\.json", path):
+                  continue
+              n += 1
+              try:
+                  meta = json.load(open(path, encoding="utf-8"))
+                  missing = [k for k in ("name", "displayName", "description")
+                             if not isinstance(meta, dict) or not isinstance(meta.get(k), str) or not meta[k].strip()]
+              except (OSError, ValueError) as e:
+                  print(f"::error file={path},title=metadata.json::cannot be read as JSON: {e}")
+                  bad += 1
+                  continue
+              if missing:
+                  print(f"::error file={path},title=metadata.json::missing or empty: {', '.join(missing)}")
+                  bad += 1
+          print(f"{n} metadata.json file(s) checked, {bad} failed")
+          sys.exit(1 if bad else 0)
+          PY
+
+      - name: 5. catalog-stats.json counts the app folders
+        if: ${{ !cancelled() }}
+        run: |
+          set -euo pipefail
+          folders=$(git ls-files -- '*/*/*/docker-compose.yml' | wc -l | tr -d ' ')
+          stated=$(python3 -c 'import json; print(json.load(open("catalog-stats.json"))["apps"])')
+          echo "app folders: $folders, catalog-stats.json says: $stated"
+          if [ "$folders" != "$stated" ]; then
+            echo "::error file=catalog-stats.json,title=Count::catalog-stats.json says $stated apps but there are $folders app folders. The import and the tools repository regenerate it; a hand edit is wrong."
+            exit 1
+          fi
+
+      - name: 6. A change to an app folder also changes CHANGELOG.md
+        if: ${{ !cancelled() && github.event_name == 'pull_request' }}
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          import os, sys
+          groups = set("ai backup cloud crypto downloaders game-servers home-automation media media-video network other productivity security tools".split())
+          paths = [l.rstrip("\n").split("\t", 1)[1] for l in open(os.environ["RUNNER_TEMP"] + "/changed.txt")]
+          touches_app = any(p.split("/")[0] in groups and len(p.split("/")) >= 4 for p in paths)
+          if touches_app and "CHANGELOG.md" not in paths:
+              print("::error file=CHANGELOG.md,title=Changelog::This change touches an app folder but not CHANGELOG.md. Add what it changes under a new '## catalog-YYYY.MM.DD' heading at the top.")
+              sys.exit(1)
+          print("changelog rule: ok")
+          PY
+
+      - name: 7. A pull request is opened against main
+        if: ${{ !cancelled() && github.event_name == 'pull_request' }}
+        env:
+          BASE: ${{ github.base_ref }}
+        run: |
+          if [ "$BASE" != "main" ]; then
+            echo "::error title=Wrong base::This pull request targets $BASE. Only main is published; open it against main."
+            exit 1
+          fi
+          echo "base is main"
+
+      - name: 8. No workflow uses a runner or trigger that is unsafe for forks
+        if: ${{ !cancelled() }}
+        run: |
+          set -u
+          # Comment lines are not looked at, and the patterns use a bracket so this line does not match itself.
+          hits=$(grep -rnE 'self-host[e]d|pull_request_targe[t]' .github 2>/dev/null | grep -vE '^[^:]+:[0-9]+:[[:space:]]*#' || true)
+          if [ -n "$hits" ]; then
+            echo "$hits"
+            echo "::error title=Fork safety::A workflow in this repository uses a runner on our own machines, or the trigger that runs a fork's pull request with this repository's secrets. Neither is allowed here; run such jobs from the private tools repository."
+            exit 1
+          fi
+          echo "no workflow uses a runner or trigger that is unsafe for forks"
