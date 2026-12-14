@@ -2,14 +2,6 @@
 *.swp
 *.swo
 
-# Python bytecode from the catalog import scripts
-__pycache__/
-*.pyc
-
-# scripts/audit-catalog.py output — regenerated on demand, CI uploads it as an
-# artifact. Committing 11k findings would make every catalog PR unreviewable.
+# The audit tool (in imogenlabs/eightly, tools/templates) writes its report here when it is pointed at
+# a checkout of this repository. Never committed: the root allowlist in catalogue.yml refuses it.
 audit/
-
-# The weekly import installs its generator's npm packages into the checkout;
-# they once rode into the import pull request (31f9730c3).
-node_modules/
