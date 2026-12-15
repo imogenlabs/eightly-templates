@@ -1,32 +1,28 @@
+---
 services:
   dasharr:
     hostname: dasharr
     container_name: dasharr
-    image: ghcr.io/arcadia-solutions/dasharr:latest
+    image: ghcr.io/frenchgithubuser/dasharr:latest
     restart: unless-stopped
-    depends_on:
-      dasharr-db:
-        condition: service_healthy
     environment:
+      - PGID=${PGID:-1000}
+      - PUID=${PUID:-1000}
       - TZ=${TZ:-UTC}
-      - ENV=Docker
-      - RUST_LOG=info,sqlx=info
-      # The API port behind the image's own web server; the project says never change it
-      - WEB_SERVER_PORT=8080
-      - POSTGRES_USER=dasharr
-      - POSTGRES_PASSWORD=${DASHARR_DB_PASSWORD}
-      - POSTGRES_HOST=dasharr-db
-      - POSTGRES_PORT=5432
-      - POSTGRES_DB=dasharr
-      - DATABASE_URL=postgresql://dasharr:${DASHARR_DB_PASSWORD}@dasharr-db:5432/dasharr
-      # Dasharr's own login password (not an indexer's key); the install makes one up
-      - API_KEY=${DASHARR_API_KEY}
     ports:
       - 3000:80/tcp
     networks:
       - proxy
+    volumes:
+      # Bind Prowlarr's OWN config directory, read-only. Two reasons
+      # it is the directory and not the .db file: the database is in WAL mode,
+      # so prowlarr.db-wal and prowlarr.db-shm must come with it or a reader
+      # sees stale data; and the path exists already on any box running
+      # Prowlarr, so nobody has to copy a database by hand to install this.
+      - ${APPFOLDER}/prowlarr:/backend/prowlarr:ro
+      - ${APPFOLDER}/dasharr/backend/config:/backend/config:rw
     healthcheck:
-      test: ["CMD-SHELL", "curl -fsS http://127.0.0.1:80/ >/dev/null || exit 1"]
+      test: ["CMD-SHELL", "wget --no-verbose --tries=1 --spider http://127.0.0.1:80/ || exit 1"]
       interval: 30s
       timeout: 10s
       retries: 3
@@ -41,30 +37,6 @@ services:
       - "traefik.http.routers.dasharr-rtr.middlewares=chain-authelia@file"
       - "traefik.http.routers.dasharr-rtr.service=dasharr-svc"
       - "traefik.http.services.dasharr-svc.loadbalancer.server.port=80"
-
-  dasharr-db:
-    hostname: dasharr-db
-    container_name: dasharr-db
-    image: postgres:18
-    restart: unless-stopped
-    shm_size: 128mb
-    environment:
-      - TZ=${TZ:-UTC}
-      - POSTGRES_USER=dasharr
-      - POSTGRES_PASSWORD=${DASHARR_DB_PASSWORD}
-      - POSTGRES_DB=dasharr
-    networks:
-      - proxy
-    volumes:
-      # PostgreSQL 18 keeps its data in a versioned folder under this one
-      - ${APPFOLDER}/dasharr/db:/var/lib/postgresql:rw
-    healthcheck:
-      test: ["CMD-SHELL", "pg_isready -U dasharr -d dasharr"]
-      interval: 5s
-      timeout: 5s
-      retries: 10
-      start_period: 10s
-
 networks:
   proxy:
     driver: bridge

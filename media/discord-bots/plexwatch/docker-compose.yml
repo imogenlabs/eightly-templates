@@ -3,31 +3,19 @@ services:
   plexwatch:
     hostname: plexwatch
     container_name: plexwatch
-    image: ghcr.io/nichtlegacy/mediawatch:latest
+    image: ghcr.io/nichtlegacy/plexwatch:latest
     restart: unless-stopped
     environment:
-      - PUID=${PUID:-1000}
       - PGID=${PGID:-1000}
+      - PUID=${PUID:-1000}
       - TZ=${TZ:-UTC}
       - RUNNING_IN_DOCKER=true
       - DISCORD_TOKEN=${DISCORD_TOKEN}
-      - DISCORD_GUILD_ID=${DISCORD_GUILD_ID}
-      - CHANNEL_ID=${CHANNEL_ID}
-      - DISCORD_AUTHORIZED_USERS=${DISCORD_AUTHORIZED_USERS}
-      - PLEX_URL=${PLEX_URL}
-      - PLEX_TOKEN=${PLEX_TOKEN}
-      - TAUTULLI_URL=${TAUTULLI_URL:-}
-      - TAUTULLI_API_KEY=${TAUTULLI_API_KEY:-}
-      - SABNZBD_URL=${SABNZBD_URL:-}
-      - SABNZBD_API_KEY=${SABNZBD_API_KEY:-}
-      - UPTIME_URL=${UPTIME_URL:-}
-      - UPTIME_USERNAME=${UPTIME_USERNAME:-}
-      - UPTIME_PASSWORD=${UPTIME_PASSWORD:-}
-      - UPTIME_MONITOR_ID=${UPTIME_MONITOR_ID:-}
     networks:
       - proxy
     volumes:
       - ${APPFOLDER}/plex_watch/data:/app/data:rw
+      - ${APPFOLDER}/plex_watch/logs:/app/logs:rw
 networks:
   proxy:
     driver: bridge

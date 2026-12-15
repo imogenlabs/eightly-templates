@@ -6,16 +6,9 @@ services:
     image: th0masdb14/enet2mqtt
     restart: unless-stopped
     environment:
+      - PGID=${PGID:-1000}
+      - PUID=${PUID:-1000}
       - TZ=${TZ:-UTC}
-      - enet_ip=${enet_ip}
-      - enet_user=${enet_user}
-      - enet_pass=${enet_pass}
-      - mqtt_ip=${mqtt_ip}
-      - mqtt_user=${mqtt_user}
-      - mqtt_pass=${mqtt_pass}
-      - mqtt_port=1883
-      - uri_scheme=http
-      - verify_ssl_cert=TRUE
     networks:
       - proxy
 networks:
