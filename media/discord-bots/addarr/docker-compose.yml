@@ -6,17 +6,111 @@ services:
     image: waterboy1602/addarr
     restart: unless-stopped
     environment:
-      - PGID=${PGID:-1000}
-      - PUID=${PUID:-1000}
       - TZ=${TZ:-UTC}
     networks:
       - proxy
     volumes:
-      - ${APPFOLDER}/addarr/config.yaml:/app/config.yaml:ro
+      # chatid.txt is written by the bot itself (seeded empty); logs are optional
       - ${APPFOLDER}/addarr/chatid.txt:/app/chatid.txt:rw
-      - ${APPFOLDER}/addarr/admin.txt:/app/admin.txt:ro
       - ${APPFOLDER}/addarr/logs:/app/logs:rw
+    # config.yaml and admin.txt are built from the install form (the project has no environment settings)
+    configs:
+      - source: addarr_config
+        target: /app/config.yaml
+      - source: addarr_admin
+        target: /app/admin.txt
 networks:
   proxy:
     driver: bridge
     external: true
+configs:
+  addarr_admin:
+    content: |
+      ${ADDARR_ADMIN_USER}
+  addarr_config:
+    content: |
+      sonarr:
+        server:
+          addr: "${ADDARR_SONARR_HOST}"
+          port: 8989
+          path: /
+          ssl: false
+        auth:
+          apikey: "${ADDARR_SONARR_API}"
+          username:
+          password:
+        search: true
+        seasonFolder: true
+        excludedRootFolders:
+          -
+        narrowRootFolderNames: true
+        excludedQualityProfiles:
+          -
+        defaultTags:
+          - telegram
+        addRequesterIdTag: true
+        adminRestrictions: false
+
+      radarr:
+        server:
+          addr: "${ADDARR_RADARR_HOST}"
+          port: 7878
+          path: /
+          ssl: false
+        auth:
+          apikey: "${ADDARR_RADARR_API}"
+          username:
+          password:
+        search: true
+        minimumAvailability: announced
+        excludedRootFolders:
+          -
+        narrowRootFolderNames: true
+        excludedQualityProfiles:
+          -
+        defaultTags:
+          - telegram
+        addRequesterIdTag: true
+        adminRestrictions: false
+
+      telegram:
+        token: "${ADDARR_TELEGRAM_BOT_API}"
+        password: "${ADDARR_BOT_PASSWORD}"
+
+      transmission:
+        enable: false
+        onlyAdmin: true
+        host:
+        authentication: false
+        username:
+        password:
+
+      sabnzbd:
+        enable: false
+        onlyAdmin: true
+        server:
+          addr:
+          port: 8090
+          path: /
+          ssl: false
+        auth:
+          apikey:
+          username:
+          password:
+
+      language: en-us
+
+      entrypointAuth: auth
+      entrypointHelp: help
+      entrypointAdd: start
+      entrypointAllSeries: allSeries
+      entrypointAllMovies: allMovies
+      entrypointTransmission: transmission
+      entrypointSabnzbd: sabnzbd
+
+      enableAdmin: true
+      enableAllowlist: false
+
+      logToConsole: true
+      debugLogging: false
+      adminNotifyId:

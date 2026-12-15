@@ -3,19 +3,21 @@ services:
   pict-rs:
     hostname: pict-rs
     container_name: pict-rs
-    image: asonix/pictrs:0.5.16
+    image: asonix/pictrs:latest
     restart: unless-stopped
+    # The image keeps its data in /mnt and runs as an ordinary user (Lemmy's own setup uses the same line).
+    user: "${PUID:-1000}:${PGID:-1000}"
     environment:
-      - PGID=${PGID:-1000}
-      - PUID=${PUID:-1000}
       - TZ=${TZ:-UTC}
-      # Was the literal `changeme`, which nothing made anyone change,
-      # so every install of this template shared it.
-      - PICTRS__API_KEY=${PICTRS__API_KEY}
+      # The internal import/purge/delete endpoints stay off unless a key exists; the store makes one up.
+      # (pict-rs reads PICTRS__SERVER__API_KEY, the old template's PICTRS__API_KEY did nothing.)
+      - PICTRS__SERVER__API_KEY=${PICTRS_API_KEY}
+    ports:
+      - 8080:8080/tcp
     networks:
       - proxy
     volumes:
-      - ${APPFOLDER}/lemmy/pictrs:/mnt:rw
+      - ${APPFOLDER}/pict-rs:/mnt:rw
 networks:
   proxy:
     driver: bridge

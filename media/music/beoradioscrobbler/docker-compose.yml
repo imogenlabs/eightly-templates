@@ -3,19 +3,17 @@ services:
   beoradioscrobbler:
     hostname: beoradioscrobbler
     container_name: beoradioscrobbler
-    image: cptpijun/beo_radio_scrobbler:latest
+    image: cptpijun/beo_radio_scrobbler
     restart: unless-stopped
-    user: "${PUID:-1000}:${PGID:-1000}"
     environment:
+      - PGID=${PGID:-1000}
+      - PUID=${PUID:-1000}
       - TZ=${TZ:-UTC}
-      - LOCAL_TIMEZONE=${TZ:-UTC}
-      - RUN_MODE=production
-      - LOGLEVEL=INFO
-      - BEO_IP=${BEO_IP}
-      - LASTFM_API_KEY=${LASTFM_API_KEY}
-      - LASTFM_API_SECRET=${LASTFM_API_SECRET}
-      - LASTFM_USERNAME=${LASTFM_USERNAME}
-      - LASTFM_PASSWORD=${LASTFM_PASSWORD}
-    network_mode: host
+    networks:
+      - proxy
     volumes:
       - ${APPFOLDER}/beoradioscrobbler/app/appdata:/app/appdata:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

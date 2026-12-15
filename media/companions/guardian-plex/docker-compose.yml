@@ -1,12 +1,18 @@
-version: "3"
 services:
   guardian:
-    image: hydroshieldmkii/guardian-backend:latest
-    container_name: guardian
+    container_name: guardian-plex
+    image: hydroshieldmkii/guardian:latest
     restart: unless-stopped
     environment:
-      - PUID=${PUID:-1000}
-      - PGID=${PGID:-1000}
-      - TZ=${TZ}
+      # Guardian's own setting: one reverse proxy in front of it. Set 0 when browsers connect to port 3000 directly.
+      - TRUST_PROXY_HOPS=${GUARDIAN_PROXY_HOPS:-1}
+    ports:
+      - 3000:3000
+    networks:
+      - proxy
     volumes:
-      - ${APPFOLDER}/guardian:/config
+      - ${APPFOLDER}/guardian:/app/data:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

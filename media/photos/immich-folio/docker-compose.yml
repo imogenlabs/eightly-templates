@@ -3,19 +3,21 @@ services:
   immich-folio:
     hostname: immich-folio
     container_name: immich-folio
-    image: ghcr.io/ralksta/immich-folio:latest
+    # The project moved from ralksta/ to phareworks/; the old image address now refuses pulls.
+    image: ghcr.io/phareworks/immich-folio:latest
     restart: unless-stopped
     environment:
       - PGID=1000
       - PUID=1000
       - TZ=UTC
+      # Session secret: only needs to exist, the store makes it up.
       - AUTH_SECRET=${AUTH_SECRET}
-      - ADMIN_PASSWORD=${ADMIN_PASSWORD}
     ports:
       - 7211:7211/tcp
     networks:
       - proxy
     volumes:
+      # Must be read-write: the setup wizard, admin panel and backups write here.
       - ${APPFOLDER}/immich-folio/content:/app/content:rw
 networks:
   proxy:

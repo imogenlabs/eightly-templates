@@ -3,27 +3,25 @@ services:
   twitch-channel-points-miner-v2:
     hostname: twitch-channel-points-miner-v2
     container_name: twitch-channel-points-miner-v2
-    image: rdavidoff/twitch-channel-points-miner-v2
+    image: rdavidoff/twitch-channel-points-miner-v2:latest
     restart: unless-stopped
+    stdin_open: true
+    tty: true
     environment:
-      - PGID=${PGID:-1000}
-      - PUID=${PUID:-1000}
-      - TZ=${TZ:-UTC}
+      - TERM=xterm-256color
     ports:
       - 5000:5000/tcp
     networks:
       - proxy
     volumes:
-      - ${APPFOLDER}/twitch-miner-v2/run.py:/usr/src/app/run.py:ro
-      - ${APPFOLDER}/twitch-channel-points-miner-v2/analytics/:/usr/src/app/analytics/:rw
-      - ${APPFOLDER}/twitch-channel-points-miner-v2/usr/src/app/cookies/:/usr/src/app/cookies/:rw
-      - ${APPFOLDER}/twitch-miner-v2/logs/:/usr/src/app/logs/:rw
-    healthcheck:
-      test: ["CMD-SHELL", "wget --no-verbose --tries=1 --spider http://127.0.0.1:5000/ || exit 1"]
-      interval: 30s
-      timeout: 10s
-      retries: 3
-      start_period: 30s
+      - ${APPFOLDER}/twitch-channel-points-miner-v2/analytics:/usr/src/app/analytics
+      - ${APPFOLDER}/twitch-channel-points-miner-v2/cookies:/usr/src/app/cookies
+      - ${APPFOLDER}/twitch-channel-points-miner-v2/logs:/usr/src/app/logs
+    # run.py is the miner's own starter script (the project mounts it read-only). It is written here
+    # from the project's example.py with the owner's Twitch name and streamers taken from the install form.
+    configs:
+      - source: twitch_miner_run
+        target: /usr/src/app/run.py
     labels:
       - "traefik.enable=true"
       - "traefik.docker.network=proxy"
@@ -38,3 +36,51 @@ networks:
   proxy:
     driver: bridge
     external: true
+configs:
+  twitch_miner_run:
+    content: |
+      # -*- coding: utf-8 -*-
+      import logging
+      from TwitchChannelPointsMiner import TwitchChannelPointsMiner
+      from TwitchChannelPointsMiner.logger import LoggerSettings
+      from TwitchChannelPointsMiner.classes.Chat import ChatPresence
+      from TwitchChannelPointsMiner.classes.Settings import Priority, FollowersOrder
+      from TwitchChannelPointsMiner.classes.entities.Bet import Strategy, BetSettings
+      from TwitchChannelPointsMiner.classes.entities.Streamer import StreamerSettings
+
+      # No password is given: the first start prints a code in the log, which the owner enters at
+      # https://www.twitch.tv/activate; the login is then kept in the cookies folder.
+      twitch_miner = TwitchChannelPointsMiner(
+          username="${TWITCH_USERNAME}",
+          claim_drops_startup=False,
+          priority=[Priority.STREAK, Priority.DROPS, Priority.ORDER],
+          enable_analytics=True,
+          logger_settings=LoggerSettings(
+              save=True,
+              console_level=logging.INFO,
+              file_level=logging.DEBUG,
+              emoji=True,
+              less=False,
+              colored=True,
+          ),
+          streamer_settings=StreamerSettings(
+              make_predictions=True,
+              follow_raid=True,
+              claim_drops=True,
+              claim_moments=True,
+              watch_streak=True,
+              community_goals=False,
+              chat=ChatPresence.ONLINE,
+              bet=BetSettings(strategy=Strategy.SMART, percentage=5, percentage_gap=20, max_points=50000),
+          ),
+      )
+
+      twitch_miner.analytics(host="0.0.0.0", port=5000, refresh=5, days_ago=7)
+
+      # TWITCH_STREAMERS is a comma list of channel names; left empty, the channels the account follows are watched.
+      streamers = [s.strip() for s in "${TWITCH_STREAMERS:-}".split(",") if s.strip()]
+      twitch_miner.mine(
+          streamers,
+          followers=not streamers,
+          followers_order=FollowersOrder.ASC,
+      )

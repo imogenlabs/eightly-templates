@@ -1,15 +1,17 @@
-version: "3"
 services:
   openspeedtest:
-    image: openspeedtest/latest:latest
+    hostname: openspeedtest
     container_name: openspeedtest
+    image: openspeedtest/latest:latest
     restart: unless-stopped
     environment:
-      - PUID=${PUID:-1000}
-      - PGID=${PGID:-1000}
       - TZ=${TZ:-UTC}
     ports:
       - 3000:3000/tcp
-      - 3443:3001/tcp
-    volumes:
-      - ${APPFOLDER}/openspeedtest:/config
+      - 3001:3001/tcp
+    networks:
+      - proxy
+networks:
+  proxy:
+    driver: bridge
+    external: true
