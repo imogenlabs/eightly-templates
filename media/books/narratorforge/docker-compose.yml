@@ -1,0 +1,24 @@
+---
+services:
+  narratorforge:
+    hostname: narratorforge
+    container_name: narratorforge
+    image: ghcr.io/thymystifiedsky/narratorforge:latest
+    restart: unless-stopped
+    environment:
+      - PGID=100
+      - PUID=99
+      - TZ=UTC
+      - NARRATORFORGE_API_TOKEN=
+      - NARRATORFORGE_LOG=info,sqlx=warn,tower_http=warn
+    ports:
+      - 7878:7878/tcp
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/narratorforge:/data:rw
+      - ${POOL_ROOT:-/mnt}/media/audiobooks:/library:ro
+networks:
+  proxy:
+    driver: bridge
+    external: true

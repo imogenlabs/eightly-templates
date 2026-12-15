@@ -3,7 +3,7 @@ services:
   insurgencysandstorm:
     hostname: insurgencysandstorm
     container_name: insurgencysandstorm
-    image: ghcr.io/ich777/steamcmd:insurgencysandstorm
+    image: ghcr.io/ich777/steamcmd:insurgency
     restart: unless-stopped
     environment:
       - PGID=${PGID:-1000}
@@ -16,9 +16,14 @@ services:
       - GAME_PARAMS=Oilfield?Scenario=Scenario_Refinery_Push_Security?MaxPlayers=28
       - GAME_PORT=27102
       - QUERY_PORT=27131
+      - USERNAME=
+      - VALIDATE=
+      - PASSWRD=
     ports:
       - 27102:27102/udp
       - 27131:27131/udp
+      - 27015:27015/udp
+      - 27015:27015/tcp
     networks:
       - proxy
     volumes:

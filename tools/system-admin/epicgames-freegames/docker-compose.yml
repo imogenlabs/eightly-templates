@@ -5,22 +5,23 @@ services:
     container_name: epicgames-freegames
     image: charlocharlie/epicgames-freegames:latest
     restart: unless-stopped
+    init: true
+    # Docs ask for ipc: host and a 2 GB memory limit; the appliance refuses host IPC,
+    # so Chromium gets its own shared memory instead.
+    shm_size: 1gb
+    mem_limit: 2g
     environment:
       - PGID=${PGID:-1000}
       - PUID=${PUID:-1000}
       - TZ=${TZ:-UTC}
+      - EMAIL=${EPICGAMES_EMAIL}
+      - BASE_URL=${EPICGAMES_BASE_URL}
     ports:
       - 3055:3000/tcp
     networks:
       - proxy
     volumes:
       - ${APPFOLDER}/epicgames-freegames/:/usr/app/config:rw
-    healthcheck:
-      test: ["CMD-SHELL", "wget --no-verbose --tries=1 --spider http://127.0.0.1:3000/ || exit 1"]
-      interval: 30s
-      timeout: 10s
-      retries: 3
-      start_period: 30s
     labels:
       - "traefik.enable=true"
       - "traefik.docker.network=proxy"

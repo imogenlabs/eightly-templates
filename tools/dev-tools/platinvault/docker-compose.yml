@@ -1,0 +1,23 @@
+---
+services:
+  platinvault:
+    hostname: platinvault
+    container_name: platinvault
+    image: ghcr.io/sushiflux/platinvault:latest
+    restart: unless-stopped
+    environment:
+      - PGID=100
+      - PUID=99
+      - TZ=UTC
+      - PLATINVAULT_ALLOWED_HOSTS=
+      - PLATINVAULT_ALLOWED_ORIGINS=
+    ports:
+      - 5233:8080/tcp
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/platinvault:/data:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

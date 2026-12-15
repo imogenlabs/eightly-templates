@@ -1,5 +1,7 @@
 ---
 services:
+  # Kyoo's own compose file routes its services by path with a Traefik that reads the Docker socket;
+  # this Caddy does the same job with fixed addresses (see seed/Caddyfile).
   kyoo:
     hostname: kyoo
     container_name: kyoo
@@ -24,12 +26,6 @@ services:
       - proxy
     volumes:
       - ${APPFOLDER}/kyoo/Caddyfile:/etc/caddy/Caddyfile:ro
-    healthcheck:
-      test: ["CMD-SHELL", "wget -qO- http://127.0.0.1:8901/health | grep -q ok"]
-      interval: 30s
-      timeout: 10s
-      retries: 3
-      start_period: 30s
     labels:
       - "traefik.enable=true"
       - "traefik.docker.network=proxy"
@@ -49,23 +45,17 @@ services:
       - TZ=${TZ:-UTC}
     networks:
       - proxy
-    healthcheck:
-      test: ["CMD-SHELL", "for f in /proc/net/tcp /proc/net/tcp6; do [ -r $$f ] || continue; while read -r n a b s r; do case \"$$a/$$s\" in *:22C5/0A) exit 0;; esac; done < $$f; done; exit 1 # port 8901 listening"]
-      interval: 30s
-      timeout: 10s
-      retries: 3
-      start_period: 60s
   kyoo-auth:
     hostname: kyoo-auth
     container_name: kyoo-auth
     image: ghcr.io/zoriya/kyoo_auth:edge
     restart: unless-stopped
-    user: "${PUID:-1000}:${PGID:-1000}"
     depends_on:
       kyoo-db:
         condition: service_healthy
     environment:
       - TZ=${TZ:-UTC}
+      - EXTRA_OIDC_REDIRECT_URLS=kyoo
       - PGHOST=kyoo-db
       - PGPORT=5432
       - PGUSER=kyoo
@@ -101,6 +91,7 @@ services:
       - PGPASSWORD=${KYOO_DB_PASSWORD}
       - PGDATABASE=kyoo
       - JWT_ISSUER=https://kyoo.${DOMAIN:-localhost}
+      - PUBLIC_URL=https://kyoo.${DOMAIN:-localhost}
       - IMAGES_PATH=/images
       - AUTH_SERVER=http://kyoo-auth:4568
       - TRANSCODER_SERVER=http://kyoo-transcoder:7666
@@ -109,12 +100,6 @@ services:
       - proxy
     volumes:
       - ${APPFOLDER}/kyoo/images:/images:rw
-    healthcheck:
-      test: ["CMD-SHELL", "for f in /proc/net/tcp /proc/net/tcp6; do [ -r $$f ] || continue; while read -r n a b s r; do case \"$$a/$$s\" in *:0DEF/0A) exit 0;; esac; done < $$f; done; exit 1 # port 3567 listening"]
-      interval: 30s
-      timeout: 10s
-      retries: 3
-      start_period: 60s
   kyoo-scanner:
     hostname: kyoo-scanner
     container_name: kyoo-scanner
@@ -133,20 +118,14 @@ services:
       - PGPASSWORD=${KYOO_DB_PASSWORD}
       - PGDATABASE=kyoo
       - KYOO_URL=http://kyoo:8901/api
-      - AUTH_SERVER=http://kyoo-auth:4568
       - JWKS_URL=http://kyoo-auth:4568/.well-known/jwks.json
       - JWT_ISSUER=https://kyoo.${DOMAIN:-localhost}
+      - PUBLIC_URL=https://kyoo.${DOMAIN:-localhost}
       - LIBRARY_IGNORE_PATTERN=.*/[dD]ownloads?/.*
     networks:
       - proxy
     volumes:
-      - array_media:/video:ro
-    healthcheck:
-      test: ["CMD-SHELL", "for f in /proc/net/tcp /proc/net/tcp6; do [ -r $$f ] || continue; while read -r n a b s r; do case \"$$a/$$s\" in *:1125/0A) exit 0;; esac; done < $$f; done; exit 1 # port 4389 listening"]
-      interval: 30s
-      timeout: 10s
-      retries: 3
-      start_period: 60s
+      - ${POOL_ROOT:-/mnt}/data/media:/video:ro
   kyoo-transcoder:
     hostname: kyoo-transcoder
     container_name: kyoo-transcoder
@@ -170,7 +149,7 @@ services:
     networks:
       - proxy
     volumes:
-      - array_media:/video:ro
+      - ${POOL_ROOT:-/mnt}/data/media:/video:ro
       - ${APPFOLDER}/kyoo/cache:/cache:rw
       - ${APPFOLDER}/kyoo/metadata:/metadata:rw
   kyoo-db:
@@ -188,18 +167,10 @@ services:
       - ${APPFOLDER}/kyoo/db:/var/lib/postgresql:rw
     healthcheck:
       test: ["CMD-SHELL", "pg_isready -U kyoo -d kyoo"]
-      interval: 10s
-      timeout: 10s
+      interval: 5s
+      timeout: 5s
       retries: 5
-      start_period: 30s
 networks:
   proxy:
     driver: bridge
     external: true
-volumes:
-  array_media:
-    driver: local
-    driver_opts:
-      type: none
-      o: bind
-      device: ${POOL_ROOT:-/mnt}/data/media

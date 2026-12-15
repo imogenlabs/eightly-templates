@@ -1,0 +1,28 @@
+---
+services:
+  hugging-raid:
+    hostname: hugging-raid
+    container_name: hugging-raid
+    image: ghcr.io/glitchrook/hugging-raid:latest
+    restart: unless-stopped
+    environment:
+      - PGID=100
+      - PUID=99
+      - TZ=UTC
+      - HF_TOKEN=
+      - UMASK=022
+      - HFRAID_DOWNLOAD_WORKERS=4
+      - HFRAID_UPDATE_CHECK_HOURS=0
+      - HFRAID_ACCESS_LOG=quiet
+      - HFRAID_LOG_LEVEL=INFO
+    ports:
+      - 8080:8080/tcp
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/hugging-raid:/config:rw
+      - ${APPFOLDER}/hugging-raid/models:/models:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

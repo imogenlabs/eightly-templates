@@ -1,46 +1,33 @@
 ---
 services:
   onlyoffice:
-    container_name: "onlyoffice"
-    hostname: "onlyoffice"
-    image: "kasmweb/only-office:1.16.0"
-    restart: "${RESTARTAPP}"
+    hostname: onlyoffice
+    container_name: onlyoffice
+    image: lscr.io/linuxserver/onlyoffice:latest
+    restart: unless-stopped
+    shm_size: "1gb"
     environment:
-      - "PGID=${PGID:-1000}"
-      - "PUID=${PUID:-1000}"
-      - "TZ=${TZ}"
-      - "UMASK=${UMASK}"
-      - "VNC_PW=${VNC_PW}"
-      - "VNC_RESOLUTION=${VNC_RESOLUTION}"
+      - PGID=${PGID:-1000}
+      - PUID=${PUID:-1000}
+      - TZ=${TZ:-UTC}
+    ports:
+      - 3000:3000/tcp
+      - 3001:3001/tcp
     networks:
-      - ${DOCKERNETWORK}
-    security_opt:
-      - "${SECURITYOPS}:${SECURITYOPSSET}"
+      - proxy
     volumes:
-      - "/etc/localtime:/etc/localtime:ro"
-      - "${APPFOLDER}/onlyoffice:/config:rw"
-      - "unionfs:/mnt:rw"
-    shm_size: "512m"
+      - ${APPFOLDER}/onlyoffice:/config:rw
     labels:
       - "traefik.enable=true"
       - "traefik.docker.network=proxy"
-      - "dockupdater.enable=true"
       - "traefik.http.routers.onlyoffice-rtr.entrypoints=https"
       - "traefik.http.routers.onlyoffice-rtr.rule=Host(`onlyoffice.${DOMAIN}`)"
       - "traefik.http.routers.onlyoffice-rtr.tls=true"
       - "traefik.http.routers.onlyoffice-rtr.tls.certresolver=cloudflare"
       - "traefik.http.routers.onlyoffice-rtr.middlewares=chain-authelia@file"
       - "traefik.http.routers.onlyoffice-rtr.service=onlyoffice-svc"
-      - "traefik.http.services.onlyoffice-svc.loadbalancer.server.scheme=https"
-      - "traefik.http.services.onlyoffice-svc.loadbalancer.server.port=6901"
+      - "traefik.http.services.onlyoffice-svc.loadbalancer.server.port=3000"
 networks:
   proxy:
     driver: bridge
     external: true
-volumes:
-  unionfs:
-    driver: local
-    driver_opts:
-      type: none
-      o: bind
-      device: ${POOL_ROOT:-/mnt}

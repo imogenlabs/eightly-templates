@@ -1,0 +1,25 @@
+---
+services:
+  dell-multi-fan-controller:
+    hostname: dell-multi-fan-controller
+    container_name: dell-multi-fan-controller
+    image: ghcr.io/blueblock/dell-multi-fan-controller:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - CONFIG_PATH=/app/config/servers.json
+      - IDRAC_PW_MAIN=
+    ports:
+      - 8080:8080/tcp
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/dell-multi-fan-controller/config:/app/config:ro
+      - ${APPFOLDER}/dell-multi-fan-controller/logs:/logs:rw
+    user: 99:100
+networks:
+  proxy:
+    driver: bridge
+    external: true

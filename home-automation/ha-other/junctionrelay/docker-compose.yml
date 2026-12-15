@@ -6,10 +6,18 @@ services:
     image: catapultcase/junctionrelay:latest
     restart: unless-stopped
     environment:
-      - PGID=${PGID:-1000}
-      - PUID=${PUID:-1000}
       - TZ=${TZ:-UTC}
-    network_mode: host
+    ports:
+      - 7180:7180/tcp
+    networks:
+      - proxy
+    device_cgroup_rules:
+      - "c 166:* rmw"
+      - "c 188:* rmw"
     volumes:
-      - ${APPFOLDER}/junctionrelay/dev:/dev:rw
+      - /dev:/dev:rw
       - ${APPFOLDER}/junctionrelay/app/data:/app/data:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true
