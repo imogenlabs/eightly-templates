@@ -6,7 +6,19 @@
   "supportUrl": "https://guides.platerecognizer.com/docs/other-apps/people-tracker/docker-configuration",
   "iconUrl": "https://app.parkpow.com/static/images/Icon_ParkPow_100x100.jpg",
   "author": "grtgbln",
+  "configFiles": [
+    {
+      "path": "/people-data/people-config.ini",
+      "seed": "seed/people-config.ini",
+      "reason": "PeopleTracker reads its cameras from this file. The starting copy runs it as a web service that takes video uploads on port 8081, so it starts without a camera; add your camera's address and webhook to it afterwards and restart.",
+      "docs": "https://guides.platerecognizer.com/docs/other-apps/people-tracker/configuration"
+    }
+  ],
   "publisher": "platerecognizer",
   "iconSource": "https://app.parkpow.com/static/images/Icon_ParkPow_100x100.jpg",
-  "iconSha256": "22dfac02aabd5dad4f83ed113e695b99e265bf41df4f00ab615285cc853a595a"
+  "iconSha256": "22dfac02aabd5dad4f83ed113e695b99e265bf41df4f00ab615285cc853a595a",
+  "requiredEnv": [
+    "PEOPLE_TRACKER_LICENSE_KEY",
+    "PEOPLE_TRACKER_TOKEN"
+  ]
 }
