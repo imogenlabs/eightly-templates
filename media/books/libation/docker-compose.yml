@@ -1,19 +1,20 @@
+---
 services:
   libation:
     hostname: libation
     container_name: libation
     image: rmcrackan/libation:latest
     restart: unless-stopped
-    # The project says the image runs as user 1001 by default and that the
-    # mounted folders must be writable by whoever it runs as (-u <uid>:<gid>).
-    user: "${PUID:-1000}:${PGID:-1000}"
     environment:
+      - PGID=${PGID:-1000}
+      - PUID=${PUID:-1000}
       - TZ=${TZ:-UTC}
       - SLEEP_TIME=30m
+      - LIBATION_CONFIG_DIR=/config
+      - LIBATION_BOOKS_DIR=/data
+      - LIBATION_CREATE_DB=true
     networks:
       - proxy
-    # /config must hold AccountsSettings.json (copied from a desktop Libation
-    # or created with LibationCli login-external --libationFiles /config).
     volumes:
       - ${APPFOLDER}/libation/config:/config:rw
       - ${APPFOLDER}/libation/books:/data:rw

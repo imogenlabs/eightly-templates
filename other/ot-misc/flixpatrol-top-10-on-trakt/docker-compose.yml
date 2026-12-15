@@ -3,9 +3,11 @@ services:
   flixpatrol-top-10-on-trakt:
     hostname: flixpatrol-top-10-on-trakt
     container_name: flixpatrol-top-10-on-trakt
-    image: ghcr.io/navino16/flixpatrol-top10:latest
+    image: ghcr.io/navino16/flixpatrol-top10-on-trakt:latest
     restart: unless-stopped
     environment:
+      - PGID=${PGID:-1000}
+      - PUID=${PUID:-1000}
       - TZ=${TZ:-UTC}
       - LOG_LEVEL=${LOG_LEVEL:-info}
     networks:

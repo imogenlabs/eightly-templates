@@ -6,11 +6,12 @@ services:
     image: waterboy1602/addarr
     restart: unless-stopped
     environment:
+      - PGID=${PGID:-1000}
+      - PUID=${PUID:-1000}
       - TZ=${TZ:-UTC}
     networks:
       - proxy
     volumes:
-      # the three files below are the ones the project's Docker page maps; the owner writes config.yaml and admin.txt
       - ${APPFOLDER}/addarr/config.yaml:/app/config.yaml:ro
       - ${APPFOLDER}/addarr/chatid.txt:/app/chatid.txt:rw
       - ${APPFOLDER}/addarr/admin.txt:/app/admin.txt:ro

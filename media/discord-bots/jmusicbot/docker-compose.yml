@@ -6,11 +6,12 @@ services:
     image: criscrafter/jmusicbot:latest
     restart: unless-stopped
     environment:
+      - PGID=${PGID:-1000}
+      - PUID=${PUID:-1000}
       - TZ=${TZ:-UTC}
     networks:
       - proxy
     volumes:
-      # first start copies a starter config.txt here (token = BOT_TOKEN_HERE, owner = 0); the owner edits it
       - ${APPFOLDER}/JMusicBot:/app/config:rw
 networks:
   proxy:

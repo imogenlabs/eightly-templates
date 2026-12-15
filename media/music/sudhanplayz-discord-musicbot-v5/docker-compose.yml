@@ -5,20 +5,24 @@ services:
     container_name: sudhanplayz-discord-musicbot-v5
     image: chongzhijie/sudhanplayz-discord-musicbot-v5:latest
     restart: unless-stopped
-    depends_on:
-      - sudhanplayz-lavalink
     environment:
+      - PGID=${PGID:-1000}
+      - PUID=${PUID:-1000}
       - TZ=${TZ:-UTC}
-      # the image's page: ip and port are the Lavalink server the bot streams through
-      - ip=sudhanplayz-lavalink
-      - port=2333
+      - ip=lavalink.oops.wtf
+      - port=2000
     ports:
       - 4200:4200/tcp
     networks:
       - proxy
     volumes:
-      # config.js (token, clientId, clientSecret, adminId, Lavalink node password) is written by the owner
-      - ${APPFOLDER}/sudhanplayz-discord-musicbot-v5/usr/src/app/config.js:/usr/src/app/config.js:ro
+      - ${APPFOLDER}/sudhanplayz-discord-musicbot-v5/usr/src/app/config.js:/usr/src/app/config.js:rw
+    healthcheck:
+      test: ["CMD-SHELL", "wget --no-verbose --tries=1 --spider http://127.0.0.1:4200/ || exit 1"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 30s
     labels:
       - "traefik.enable=true"
       - "traefik.docker.network=proxy"
@@ -29,17 +33,6 @@ services:
       - "traefik.http.routers.sudhanplayz-discord-musicbot-v5-rtr.middlewares=chain-authelia@file"
       - "traefik.http.routers.sudhanplayz-discord-musicbot-v5-rtr.service=sudhanplayz-discord-musicbot-v5-svc"
       - "traefik.http.services.sudhanplayz-discord-musicbot-v5-svc.loadbalancer.server.port=4200"
-  sudhanplayz-lavalink:
-    hostname: sudhanplayz-lavalink
-    container_name: sudhanplayz-lavalink
-    # the bot's own compose file uses Lavalink 3.x (its client speaks the v3 protocol)
-    image: fredboat/lavalink:3.7.12
-    restart: unless-stopped
-    environment:
-      - SERVER_PORT=2333
-      - LAVALINK_SERVER_PASSWORD=${LAVALINK_PASSWORD}
-    networks:
-      - proxy
 networks:
   proxy:
     driver: bridge

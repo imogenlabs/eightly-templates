@@ -3,27 +3,27 @@ services:
   pushbits:
     hostname: pushbits
     container_name: pushbits
-    image: ghcr.io/pushbits/server:latest
+    image: ghcr.io/pushbits/server
     restart: unless-stopped
     environment:
+      - PGID=${PGID:-1000}
+      - PUID=${PUID:-1000}
       - TZ=${TZ:-UTC}
-      - PUSHBITS_DATABASE_DIALECT=sqlite3
-      # Matrix account that receives the admin's notifications.
       - PUSHBITS_ADMIN_MATRIXID=${PUSHBITS_ADMIN_MATRIXID}
-      # Login for the PushBits web API (user name is "admin").
-      - PUSHBITS_ADMIN_PASSWORD=${PUSHBITS_ADMIN_PASSWORD}
-      # Matrix account PushBits sends from, and its homeserver.
-      - PUSHBITS_MATRIX_HOMESERVER=${PUSHBITS_MATRIX_HOMESERVER:-https://matrix.org}
       - PUSHBITS_MATRIX_USERNAME=${PUSHBITS_MATRIX_USERNAME}
-      - PUSHBITS_MATRIX_PASSWORD=${PUSHBITS_MATRIX_PASSWORD}
+      - PUSHBITS_MATRIX_PASSWORD=${PUSHBITS_BOT_MATRIX_PASSWORD}
     ports:
       - 8080:8080/tcp
     networks:
       - proxy
     volumes:
-      # Holds config.yml and pushbits.db; the image runs as uid 1000 and the folder
-      # must be writable by it.
       - ${APPFOLDER}/pushbits/data:/data:rw
+    healthcheck:
+      test: ["CMD-SHELL", "wget --no-verbose --tries=1 --spider http://127.0.0.1:8080/ || exit 1"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 30s
     labels:
       - "traefik.enable=true"
       - "traefik.docker.network=proxy"
