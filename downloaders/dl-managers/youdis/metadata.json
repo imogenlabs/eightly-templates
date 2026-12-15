@@ -9,6 +9,14 @@
   "iconSource": "https://github.com/eulaly/youdis/blob/c978a2326984efa9670678687ed1a1473478d753/yt_dlp.png?raw=1",
   "iconSha256": "07793d348eb6995e122913ff26aeebd49037bb7da71b276b7e4cc866842ac569",
   "requiredEnv": [
-    "api_token"
+    "DISCORD_BOT_TOKEN"
+  ],
+  "configFiles": [
+    {
+      "path": "/config/users.json",
+      "seed": "seed/users.json",
+      "reason": "youdis.py touches /config/users.json and then runs json.load() on it, crashing with JSONDecodeError on an empty file unless users.json exists with valid JSON.",
+      "docs": "https://github.com/eulaly/youdis"
+    }
   ]
 }

@@ -1,17 +1,13 @@
 {
   "name": "windowsindocker",
   "displayName": "Windowsindocker",
-  "description": "Needs at least 2 GB of memory for its Windows VM. Windows inside a Docker container. IMPORTANT: Might not work correctly (or at all) with BTRFS filesystems . See the FAQ on the Github page for support. More Information: https://github.com...",
+  "description": "Windows inside a Docker container. Set VERSION to the Windows edition to install (for example 11, 10, 2025, or xp). Windows 10 and 11 require at least 2 GB of available memory. Might not work correctly with BTRFS filesystems; see the project FAQ for details.",
   "projectUrl": "https://github.com/dockur/windows",
   "supportUrl": "https://github.com/dockur/windows/issues",
   "iconUrl": "https://github.com/dockur/windows/raw/master/.github/logo.png",
   "author": "joly0",
-  "configFiles": [
-    {
-      "path": "/boot.iso",
-      "reason": "dockurr/windows boots its VM from /boot.iso when that file is present, so a directory there leaves qemu with unusable installation media. Supply your own Windows ISO here, or remove the mount entirely and let the container download the edition named by the VERSION variable.",
-      "docs": "https://github.com/dockur/windows"
-    }
+  "requiredEnv": [
+    "VERSION"
   ],
   "publisher": "dockurr",
   "iconSource": "https://github.com/dockur/windows/raw/master/.github/logo.png",

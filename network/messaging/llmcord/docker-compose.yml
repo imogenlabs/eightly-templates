@@ -5,14 +5,114 @@ services:
     container_name: llmcord
     image: ghcr.io/jakeshirley/llmcord:main
     restart: unless-stopped
+    user: "${PUID:-1000}:${PGID:-1000}"
     environment:
-      - PGID=${PGID:-1000}
-      - PUID=${PUID:-1000}
       - TZ=${TZ:-UTC}
+      - LLMCORD_BOT_TOKEN=${LLMCORD_BOT_TOKEN}
+      - LLMCORD_CLIENT_ID=${LLMCORD_CLIENT_ID:-}
+      - LLMCORD_PROVIDER=${LLMCORD_PROVIDER:-openai}
+      - LLMCORD_BASE_URL=${LLMCORD_BASE_URL:-https://api.openai.com/v1}
+      - LLMCORD_API_KEY=${LLMCORD_API_KEY:-}
+      - LLMCORD_MODEL=${LLMCORD_MODEL:-gpt-5}
+      - LLMCORD_ADMIN_IDS=${LLMCORD_ADMIN_IDS:-}
+      - LLMCORD_STATUS_MESSAGE=${LLMCORD_STATUS_MESSAGE:-}
+      - LLMCORD_SYSTEM_PROMPT=${LLMCORD_SYSTEM_PROMPT:-}
+    command:
+      - python
+      - -u
+      - -c
+      - |
+        import os, pathlib, signal, subprocess, sys, time, yaml
+        p = pathlib.Path("/config/config.yaml")
+        stop = False
+        proc = None
+
+        def on_signal(_signum, _frame):
+            global stop
+            stop = True
+            if proc is not None and proc.poll() is None:
+                proc.terminate()
+
+        signal.signal(signal.SIGTERM, on_signal)
+        signal.signal(signal.SIGINT, on_signal)
+
+        def ensure_config():
+            if p.exists() and p.stat().st_size > 0:
+                return
+            provider = (os.environ.get("LLMCORD_PROVIDER") or "openai").strip()
+            base_url = (os.environ.get("LLMCORD_BASE_URL") or "https://api.openai.com/v1").strip()
+            api_key = (os.environ.get("LLMCORD_API_KEY") or "").strip()
+            model = (os.environ.get("LLMCORD_MODEL") or "gpt-5").strip()
+            model_key = model if model.startswith(provider + "/") else f"{provider}/{model}"
+            cid_raw = (os.environ.get("LLMCORD_CLIENT_ID") or "").strip()
+            client_id = int(cid_raw) if cid_raw.isdigit() else (cid_raw or None)
+            admin_ids = [int(x.strip()) for x in (os.environ.get("LLMCORD_ADMIN_IDS") or "").split(",") if x.strip().isdigit()]
+            prov = {"base_url": base_url}
+            if api_key:
+                prov["api_key"] = api_key
+            prompt = os.environ.get("LLMCORD_SYSTEM_PROMPT") or (
+                "You are a helpful Discord chatbot. Optimize for brevity.\n\n"
+                "Today's date is {date}. The current time is {time}.\n\n"
+                "User messages are prefixed with their Discord ID as <@ID>. Use this format to mention users."
+            )
+            cfg = {
+                "bot_token": os.environ.get("LLMCORD_BOT_TOKEN", "").strip(),
+                "client_id": client_id,
+                "status_message": (os.environ.get("LLMCORD_STATUS_MESSAGE") or "").strip() or None,
+                "max_text": 100000,
+                "max_images": 5,
+                "max_messages": 25,
+                "use_plain_responses": False,
+                "allow_dms": True,
+                "permissions": {
+                    "users": {"admin_ids": admin_ids, "allowed_ids": [], "blocked_ids": []},
+                    "roles": {"allowed_ids": [], "blocked_ids": []},
+                    "channels": {"allowed_ids": [], "blocked_ids": []},
+                },
+                "providers": {provider: prov},
+                "models": {model_key: None},
+                "system_prompt": prompt,
+            }
+            p.parent.mkdir(parents=True, exist_ok=True)
+            p.write_text(yaml.safe_dump(cfg, sort_keys=False), encoding="utf-8")
+
+        def file_sig():
+            try:
+                st = p.stat()
+                return (st.st_mtime_ns, st.st_size)
+            except FileNotFoundError:
+                return None
+
+        backoff = 60
+        while not stop:
+            ensure_config()
+            before_sig = file_sig()
+            started = time.monotonic()
+            proc = subprocess.Popen(["python", "-u", "llmcord.py", "--config", str(p)])
+            rc = proc.wait()
+            proc = None
+            if stop or rc == 0:
+                sys.exit(0 if stop else rc)
+            if time.monotonic() - started >= 60:
+                backoff = 10
+            print(
+                f"llmcord exited with code {rc}. Verify bot_token and settings in {p}; "
+                f"watching {p} for changes and retrying in {backoff}s...",
+                file=sys.stderr,
+                flush=True,
+            )
+            deadline = time.monotonic() + backoff
+            changed = False
+            while not stop and time.monotonic() < deadline:
+                if file_sig() != before_sig:
+                    changed = True
+                    break
+                time.sleep(1)
+            backoff = 60 if changed else min(backoff * 2, 300)
     networks:
       - proxy
     volumes:
-      - ${APPFOLDER}/llmcord:/config:r
+      - ${APPFOLDER}/llmcord:/config:rw
 networks:
   proxy:
     driver: bridge

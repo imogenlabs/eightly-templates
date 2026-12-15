@@ -1,30 +1,48 @@
-version: "3"
+---
 services:
   neodb:
-    image: neodb/neodb:0.17.4
+    hostname: neodb
     container_name: neodb
+    image: neodb/neodb:latest
     restart: unless-stopped
-    ports:
-      - 8000:8000
+    user: "root:root"
+    command: nginx-start
     environment:
-      - PUID=${PUID:-1000}
-      - PGID=${PGID:-1000}
-      - TZ=${TZ}
+      - TZ=${TZ:-UTC}
       - NEODB_SITE_NAME=${NEODB_SITE_NAME:-NeoDB}
       - NEODB_SITE_DOMAIN=${NEODB_SITE_DOMAIN:-neodb.localhost}
-      - NEODB_SECRET_KEY=${NEODB_SECRET_KEY}
       - NEODB_DEBUG=${NEODB_DEBUG:-False}
-      - NEODB_DATA=${NEODB_DATA:-/data}
+      - NEODB_ADMIN_HANDLES=${NEODB_ADMIN_HANDLES:-}
+      - NEODB_WEB_SERVER=neodb-web:8000
+      - NEODB_API_SERVER=neodb-web-api:8000
+      - TAKAHE_WEB_SERVER=neodb-takahe-web:8000
+      - TAKAHE_STREAMING_SERVER=neodb-takahe-streaming:8000
+      - NGINX_CONF=/neodb/misc/nginx.conf.d/neodb.conf
+    ports:
+      - 8000:8000
     volumes:
-      - ${APPFOLDER}/neodb:/config
+      - ${APPFOLDER}/neodb/data/neodb-media:/www/m
+      - ${APPFOLDER}/neodb/data/takahe-media:/www/media
+      - ${APPFOLDER}/neodb/data/takahe-cache:/www/cache
+      - ${APPFOLDER}/neodb/data/www-root:/www/root
+    depends_on:
+      neodb-web:
+        condition: service_started
+      neodb-web-api:
+        condition: service_started
+      neodb-takahe-web:
+        condition: service_started
+      neodb-takahe-streaming:
+        condition: service_started
     networks:
       - proxy
+      - default
     healthcheck:
-      test: ["CMD-SHELL", "wget --no-verbose --tries=1 --spider http://127.0.0.1:8000/ || exit 1"]
+      test: ["CMD", "wget", "-qO/dev/null", "http://127.0.0.1:8000/nodeinfo/2.0/"]
       interval: 30s
       timeout: 10s
       retries: 3
-      start_period: 30s
+      start_period: 60s
     labels:
       - "traefik.enable=true"
       - "traefik.docker.network=proxy"
@@ -35,7 +53,464 @@ services:
       - "traefik.http.routers.neodb-rtr.middlewares=chain-authelia@file"
       - "traefik.http.routers.neodb-rtr.service=neodb-svc"
       - "traefik.http.services.neodb-svc.loadbalancer.server.port=8000"
+
+  neodb-migration:
+    hostname: neodb-migration
+    container_name: neodb-migration
+    image: neodb/neodb:latest
+    restart: "no"
+    command: /bin/neodb-init
+    environment:
+      - TZ=${TZ:-UTC}
+      - NEODB_DEBUG=${NEODB_DEBUG:-False}
+      - NEODB_SECRET_KEY=${NEODB_SECRET_KEY}
+      - NEODB_SITE_NAME=${NEODB_SITE_NAME:-NeoDB}
+      - NEODB_SITE_DOMAIN=${NEODB_SITE_DOMAIN:-neodb.localhost}
+      - NEODB_ADMIN_HANDLES=${NEODB_ADMIN_HANDLES:-}
+      - NEODB_DB_URL=postgres://neodb:${NEODB_DB_PASSWORD}@neodb-db/neodb
+      - TAKAHE_DB_URL=postgres://takahe:${TAKAHE_DB_PASSWORD}@neodb-takahe-db/takahe
+      - NEODB_REDIS_URL=redis://neodb-redis:6379/0
+      - NEODB_SEARCH_URL=typesense://user:${NEODB_TYPESENSE_SECRET}@neodb-typesense:8108/catalog
+      - NEODB_MEDIA_ROOT=/www/m
+      - NEODB_MEDIA_URL=/m/
+      - NEODB_VENV=/neodb-venv
+      - TAKAHE_ENVIRONMENT=production
+      - TAKAHE_SECRET_KEY=${NEODB_SECRET_KEY}
+      - TAKAHE_MAIN_DOMAIN=${NEODB_SITE_DOMAIN:-neodb.localhost}
+      - TAKAHE_DATABASE_SERVER=postgres://takahe:${TAKAHE_DB_PASSWORD}@neodb-takahe-db/takahe
+      - TAKAHE_CACHES_DEFAULT=redis://neodb-redis:6379/0
+      - TAKAHE_MEDIA_BACKEND=local://
+      - TAKAHE_MEDIA_ROOT=/www/media
+      - TAKAHE_MEDIA_URL=https://${NEODB_SITE_DOMAIN:-neodb.localhost}/media/
+      - TAKAHE_USE_PROXY_HEADERS=true
+      - TAKAHE_STREAMING_ENABLED=${TAKAHE_STREAMING_ENABLED:-False}
+      - TAKAHE_DEBUG=${NEODB_DEBUG:-False}
+      - TAKAHE_VENV=/neodb-venv
+    volumes:
+      - ${APPFOLDER}/neodb/data/neodb-media:/www/m
+      - ${APPFOLDER}/neodb/data/takahe-media:/www/media
+      - ${APPFOLDER}/neodb/data/takahe-cache:/www/cache
+      - ${APPFOLDER}/neodb/data/www-root:/www/root
+    depends_on:
+      neodb-db:
+        condition: service_healthy
+      neodb-takahe-db:
+        condition: service_healthy
+      neodb-redis:
+        condition: service_healthy
+      neodb-typesense:
+        condition: service_started
+    networks:
+      - default
+
+  neodb-web:
+    hostname: neodb-web
+    container_name: neodb-web
+    image: neodb/neodb:latest
+    restart: unless-stopped
+    command: /neodb-venv/bin/gunicorn boofilsic.wsgi -w ${NEODB_WEB_WORKER_NUM:-2} --preload --max-requests 2000 --timeout 60 -b 0.0.0.0:8000
+    environment:
+      - TZ=${TZ:-UTC}
+      - NEODB_DEBUG=${NEODB_DEBUG:-False}
+      - NEODB_SECRET_KEY=${NEODB_SECRET_KEY}
+      - NEODB_SITE_NAME=${NEODB_SITE_NAME:-NeoDB}
+      - NEODB_SITE_DOMAIN=${NEODB_SITE_DOMAIN:-neodb.localhost}
+      - NEODB_ADMIN_HANDLES=${NEODB_ADMIN_HANDLES:-}
+      - NEODB_DB_URL=postgres://neodb:${NEODB_DB_PASSWORD}@neodb-db/neodb
+      - TAKAHE_DB_URL=postgres://takahe:${TAKAHE_DB_PASSWORD}@neodb-takahe-db/takahe
+      - NEODB_REDIS_URL=redis://neodb-redis:6379/0
+      - NEODB_SEARCH_URL=typesense://user:${NEODB_TYPESENSE_SECRET}@neodb-typesense:8108/catalog
+      - NEODB_MEDIA_ROOT=/www/m
+      - NEODB_MEDIA_URL=/m/
+      - NEODB_VENV=/neodb-venv
+      - TAKAHE_ENVIRONMENT=production
+      - TAKAHE_SECRET_KEY=${NEODB_SECRET_KEY}
+      - TAKAHE_MAIN_DOMAIN=${NEODB_SITE_DOMAIN:-neodb.localhost}
+      - TAKAHE_DATABASE_SERVER=postgres://takahe:${TAKAHE_DB_PASSWORD}@neodb-takahe-db/takahe
+      - TAKAHE_CACHES_DEFAULT=redis://neodb-redis:6379/0
+      - TAKAHE_MEDIA_BACKEND=local://
+      - TAKAHE_MEDIA_ROOT=/www/media
+      - TAKAHE_MEDIA_URL=https://${NEODB_SITE_DOMAIN:-neodb.localhost}/media/
+      - TAKAHE_USE_PROXY_HEADERS=true
+      - TAKAHE_STREAMING_ENABLED=${TAKAHE_STREAMING_ENABLED:-False}
+      - TAKAHE_DEBUG=${NEODB_DEBUG:-False}
+      - TAKAHE_VENV=/neodb-venv
+    volumes:
+      - ${APPFOLDER}/neodb/data/neodb-media:/www/m
+      - ${APPFOLDER}/neodb/data/takahe-media:/www/media
+      - ${APPFOLDER}/neodb/data/takahe-cache:/www/cache
+      - ${APPFOLDER}/neodb/data/www-root:/www/root
+    depends_on:
+      neodb-migration:
+        condition: service_completed_successfully
+      neodb-db:
+        condition: service_healthy
+      neodb-takahe-db:
+        condition: service_healthy
+      neodb-redis:
+        condition: service_healthy
+      neodb-typesense:
+        condition: service_started
+    networks:
+      - default
+    healthcheck:
+      test: ["CMD", "wget", "-qO/dev/null", "--header", "X-Forwarded-Proto: https", "http://127.0.0.1:8000/nodeinfo/2.0/"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 60s
+
+  neodb-web-api:
+    hostname: neodb-web-api
+    container_name: neodb-web-api
+    image: neodb/neodb:latest
+    restart: unless-stopped
+    command: /neodb-venv/bin/gunicorn boofilsic.wsgi -w ${NEODB_API_WORKER_NUM:-2} --preload --max-requests 2000 --timeout 30 -b 0.0.0.0:8000
+    environment:
+      - TZ=${TZ:-UTC}
+      - NEODB_DEBUG=${NEODB_DEBUG:-False}
+      - NEODB_SECRET_KEY=${NEODB_SECRET_KEY}
+      - NEODB_SITE_NAME=${NEODB_SITE_NAME:-NeoDB}
+      - NEODB_SITE_DOMAIN=${NEODB_SITE_DOMAIN:-neodb.localhost}
+      - NEODB_ADMIN_HANDLES=${NEODB_ADMIN_HANDLES:-}
+      - NEODB_DB_URL=postgres://neodb:${NEODB_DB_PASSWORD}@neodb-db/neodb
+      - TAKAHE_DB_URL=postgres://takahe:${TAKAHE_DB_PASSWORD}@neodb-takahe-db/takahe
+      - NEODB_REDIS_URL=redis://neodb-redis:6379/0
+      - NEODB_SEARCH_URL=typesense://user:${NEODB_TYPESENSE_SECRET}@neodb-typesense:8108/catalog
+      - NEODB_MEDIA_ROOT=/www/m
+      - NEODB_MEDIA_URL=/m/
+      - NEODB_VENV=/neodb-venv
+      - TAKAHE_ENVIRONMENT=production
+      - TAKAHE_SECRET_KEY=${NEODB_SECRET_KEY}
+      - TAKAHE_MAIN_DOMAIN=${NEODB_SITE_DOMAIN:-neodb.localhost}
+      - TAKAHE_DATABASE_SERVER=postgres://takahe:${TAKAHE_DB_PASSWORD}@neodb-takahe-db/takahe
+      - TAKAHE_CACHES_DEFAULT=redis://neodb-redis:6379/0
+      - TAKAHE_MEDIA_BACKEND=local://
+      - TAKAHE_MEDIA_ROOT=/www/media
+      - TAKAHE_MEDIA_URL=https://${NEODB_SITE_DOMAIN:-neodb.localhost}/media/
+      - TAKAHE_USE_PROXY_HEADERS=true
+      - TAKAHE_STREAMING_ENABLED=${TAKAHE_STREAMING_ENABLED:-False}
+      - TAKAHE_DEBUG=${NEODB_DEBUG:-False}
+      - TAKAHE_VENV=/neodb-venv
+    volumes:
+      - ${APPFOLDER}/neodb/data/neodb-media:/www/m
+      - ${APPFOLDER}/neodb/data/takahe-media:/www/media
+      - ${APPFOLDER}/neodb/data/takahe-cache:/www/cache
+      - ${APPFOLDER}/neodb/data/www-root:/www/root
+    depends_on:
+      neodb-migration:
+        condition: service_completed_successfully
+      neodb-db:
+        condition: service_healthy
+      neodb-takahe-db:
+        condition: service_healthy
+      neodb-redis:
+        condition: service_healthy
+      neodb-typesense:
+        condition: service_started
+    networks:
+      - default
+    healthcheck:
+      test: ["CMD", "wget", "-qO/dev/null", "--header", "X-Forwarded-Proto: https", "http://127.0.0.1:8000/nodeinfo/2.0/"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 60s
+
+  neodb-worker:
+    hostname: neodb-worker
+    container_name: neodb-worker
+    image: neodb/neodb:latest
+    restart: unless-stopped
+    command: neodb-manage rqworker-pool --num-workers ${NEODB_RQ_WORKER_NUM:-2} mastodon fetch ap crawl import export cron webhook
+    environment:
+      - TZ=${TZ:-UTC}
+      - NEODB_DEBUG=${NEODB_DEBUG:-False}
+      - NEODB_SECRET_KEY=${NEODB_SECRET_KEY}
+      - NEODB_SITE_NAME=${NEODB_SITE_NAME:-NeoDB}
+      - NEODB_SITE_DOMAIN=${NEODB_SITE_DOMAIN:-neodb.localhost}
+      - NEODB_ADMIN_HANDLES=${NEODB_ADMIN_HANDLES:-}
+      - NEODB_DB_URL=postgres://neodb:${NEODB_DB_PASSWORD}@neodb-db/neodb
+      - TAKAHE_DB_URL=postgres://takahe:${TAKAHE_DB_PASSWORD}@neodb-takahe-db/takahe
+      - NEODB_REDIS_URL=redis://neodb-redis:6379/0
+      - NEODB_SEARCH_URL=typesense://user:${NEODB_TYPESENSE_SECRET}@neodb-typesense:8108/catalog
+      - NEODB_MEDIA_ROOT=/www/m
+      - NEODB_MEDIA_URL=/m/
+      - NEODB_VENV=/neodb-venv
+      - TAKAHE_ENVIRONMENT=production
+      - TAKAHE_SECRET_KEY=${NEODB_SECRET_KEY}
+      - TAKAHE_MAIN_DOMAIN=${NEODB_SITE_DOMAIN:-neodb.localhost}
+      - TAKAHE_DATABASE_SERVER=postgres://takahe:${TAKAHE_DB_PASSWORD}@neodb-takahe-db/takahe
+      - TAKAHE_CACHES_DEFAULT=redis://neodb-redis:6379/0
+      - TAKAHE_MEDIA_BACKEND=local://
+      - TAKAHE_MEDIA_ROOT=/www/media
+      - TAKAHE_MEDIA_URL=https://${NEODB_SITE_DOMAIN:-neodb.localhost}/media/
+      - TAKAHE_USE_PROXY_HEADERS=true
+      - TAKAHE_STREAMING_ENABLED=${TAKAHE_STREAMING_ENABLED:-False}
+      - TAKAHE_DEBUG=${NEODB_DEBUG:-False}
+      - TAKAHE_VENV=/neodb-venv
+    volumes:
+      - ${APPFOLDER}/neodb/data/neodb-media:/www/m
+      - ${APPFOLDER}/neodb/data/takahe-media:/www/media
+      - ${APPFOLDER}/neodb/data/takahe-cache:/www/cache
+      - ${APPFOLDER}/neodb/data/www-root:/www/root
+    depends_on:
+      neodb-migration:
+        condition: service_completed_successfully
+      neodb-db:
+        condition: service_healthy
+      neodb-takahe-db:
+        condition: service_healthy
+      neodb-redis:
+        condition: service_healthy
+      neodb-typesense:
+        condition: service_started
+    networks:
+      - default
+
+  neodb-takahe-web:
+    hostname: neodb-takahe-web
+    container_name: neodb-takahe-web
+    image: neodb/neodb:latest
+    restart: unless-stopped
+    command: /neodb-venv/bin/gunicorn --chdir /takahe takahe.wsgi -w ${TAKAHE_WEB_WORKER_NUM:-2} --max-requests 2000 --timeout 60 --preload -b 0.0.0.0:8000
+    environment:
+      - TZ=${TZ:-UTC}
+      - NEODB_DEBUG=${NEODB_DEBUG:-False}
+      - NEODB_SECRET_KEY=${NEODB_SECRET_KEY}
+      - NEODB_SITE_NAME=${NEODB_SITE_NAME:-NeoDB}
+      - NEODB_SITE_DOMAIN=${NEODB_SITE_DOMAIN:-neodb.localhost}
+      - NEODB_DB_URL=postgres://neodb:${NEODB_DB_PASSWORD}@neodb-db/neodb
+      - TAKAHE_DB_URL=postgres://takahe:${TAKAHE_DB_PASSWORD}@neodb-takahe-db/takahe
+      - NEODB_REDIS_URL=redis://neodb-redis:6379/0
+      - NEODB_SEARCH_URL=typesense://user:${NEODB_TYPESENSE_SECRET}@neodb-typesense:8108/catalog
+      - NEODB_MEDIA_ROOT=/www/m
+      - NEODB_MEDIA_URL=/m/
+      - NEODB_VENV=/neodb-venv
+      - TAKAHE_ENVIRONMENT=production
+      - TAKAHE_SECRET_KEY=${NEODB_SECRET_KEY}
+      - TAKAHE_MAIN_DOMAIN=${NEODB_SITE_DOMAIN:-neodb.localhost}
+      - TAKAHE_DATABASE_SERVER=postgres://takahe:${TAKAHE_DB_PASSWORD}@neodb-takahe-db/takahe
+      - TAKAHE_CACHES_DEFAULT=redis://neodb-redis:6379/0
+      - TAKAHE_MEDIA_BACKEND=local://
+      - TAKAHE_MEDIA_ROOT=/www/media
+      - TAKAHE_MEDIA_URL=https://${NEODB_SITE_DOMAIN:-neodb.localhost}/media/
+      - TAKAHE_USE_PROXY_HEADERS=true
+      - TAKAHE_STREAMING_ENABLED=${TAKAHE_STREAMING_ENABLED:-False}
+      - TAKAHE_DEBUG=${NEODB_DEBUG:-False}
+      - TAKAHE_VENV=/neodb-venv
+    volumes:
+      - ${APPFOLDER}/neodb/data/neodb-media:/www/m
+      - ${APPFOLDER}/neodb/data/takahe-media:/www/media
+      - ${APPFOLDER}/neodb/data/takahe-cache:/www/cache
+      - ${APPFOLDER}/neodb/data/www-root:/www/root
+    depends_on:
+      neodb-migration:
+        condition: service_completed_successfully
+      neodb-db:
+        condition: service_healthy
+      neodb-takahe-db:
+        condition: service_healthy
+      neodb-redis:
+        condition: service_healthy
+      neodb-typesense:
+        condition: service_started
+    networks:
+      - default
+    healthcheck:
+      test: ["CMD", "wget", "-qO/dev/null", "--header", "X-Forwarded-Proto: https", "http://127.0.0.1:8000/api/v1/instance"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 60s
+
+  neodb-takahe-streaming:
+    hostname: neodb-takahe-streaming
+    container_name: neodb-takahe-streaming
+    image: neodb/neodb:latest
+    restart: unless-stopped
+    command: /neodb-venv/bin/uvicorn --app-dir /takahe takahe.asgi:application --workers ${TAKAHE_STREAMING_WORKER_NUM:-1} --host 0.0.0.0 --port 8000 --lifespan off --no-access-log --log-level warning --timeout-graceful-shutdown 5
+    environment:
+      - TZ=${TZ:-UTC}
+      - NEODB_DEBUG=${NEODB_DEBUG:-False}
+      - NEODB_SECRET_KEY=${NEODB_SECRET_KEY}
+      - NEODB_SITE_NAME=${NEODB_SITE_NAME:-NeoDB}
+      - NEODB_SITE_DOMAIN=${NEODB_SITE_DOMAIN:-neodb.localhost}
+      - NEODB_DB_URL=postgres://neodb:${NEODB_DB_PASSWORD}@neodb-db/neodb
+      - TAKAHE_DB_URL=postgres://takahe:${TAKAHE_DB_PASSWORD}@neodb-takahe-db/takahe
+      - NEODB_REDIS_URL=redis://neodb-redis:6379/0
+      - NEODB_SEARCH_URL=typesense://user:${NEODB_TYPESENSE_SECRET}@neodb-typesense:8108/catalog
+      - NEODB_MEDIA_ROOT=/www/m
+      - NEODB_MEDIA_URL=/m/
+      - NEODB_VENV=/neodb-venv
+      - TAKAHE_ENVIRONMENT=production
+      - TAKAHE_SECRET_KEY=${NEODB_SECRET_KEY}
+      - TAKAHE_MAIN_DOMAIN=${NEODB_SITE_DOMAIN:-neodb.localhost}
+      - TAKAHE_DATABASE_SERVER=postgres://takahe:${TAKAHE_DB_PASSWORD}@neodb-takahe-db/takahe
+      - TAKAHE_CACHES_DEFAULT=redis://neodb-redis:6379/0
+      - TAKAHE_MEDIA_BACKEND=local://
+      - TAKAHE_MEDIA_ROOT=/www/media
+      - TAKAHE_MEDIA_URL=https://${NEODB_SITE_DOMAIN:-neodb.localhost}/media/
+      - TAKAHE_USE_PROXY_HEADERS=true
+      - TAKAHE_STREAMING_ENABLED=${TAKAHE_STREAMING_ENABLED:-False}
+      - TAKAHE_STREAMING_DB_THREADS=${TAKAHE_STREAMING_DB_THREADS:-4}
+      - TAKAHE_DEBUG=${NEODB_DEBUG:-False}
+      - TAKAHE_VENV=/neodb-venv
+    volumes:
+      - ${APPFOLDER}/neodb/data/neodb-media:/www/m
+      - ${APPFOLDER}/neodb/data/takahe-media:/www/media
+      - ${APPFOLDER}/neodb/data/takahe-cache:/www/cache
+      - ${APPFOLDER}/neodb/data/www-root:/www/root
+    depends_on:
+      neodb-migration:
+        condition: service_completed_successfully
+      neodb-db:
+        condition: service_healthy
+      neodb-takahe-db:
+        condition: service_healthy
+      neodb-redis:
+        condition: service_healthy
+      neodb-typesense:
+        condition: service_started
+    networks:
+      - default
+    healthcheck:
+      test: ["CMD", "wget", "-qO/dev/null", "http://127.0.0.1:8000/api/v1/streaming/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 60s
+
+  neodb-takahe-stator:
+    hostname: neodb-takahe-stator
+    container_name: neodb-takahe-stator
+    image: neodb/neodb:latest
+    restart: unless-stopped
+    command: takahe-manage runstator
+    stop_signal: SIGINT
+    ulimits:
+      nofile:
+        soft: 65536
+        hard: 65536
+    environment:
+      - TZ=${TZ:-UTC}
+      - NEODB_DEBUG=${NEODB_DEBUG:-False}
+      - NEODB_SECRET_KEY=${NEODB_SECRET_KEY}
+      - NEODB_SITE_NAME=${NEODB_SITE_NAME:-NeoDB}
+      - NEODB_SITE_DOMAIN=${NEODB_SITE_DOMAIN:-neodb.localhost}
+      - NEODB_DB_URL=postgres://neodb:${NEODB_DB_PASSWORD}@neodb-db/neodb
+      - TAKAHE_DB_URL=postgres://takahe:${TAKAHE_DB_PASSWORD}@neodb-takahe-db/takahe
+      - NEODB_REDIS_URL=redis://neodb-redis:6379/0
+      - NEODB_SEARCH_URL=typesense://user:${NEODB_TYPESENSE_SECRET}@neodb-typesense:8108/catalog
+      - NEODB_MEDIA_ROOT=/www/m
+      - NEODB_MEDIA_URL=/m/
+      - NEODB_VENV=/neodb-venv
+      - TAKAHE_ENVIRONMENT=production
+      - TAKAHE_SECRET_KEY=${NEODB_SECRET_KEY}
+      - TAKAHE_MAIN_DOMAIN=${NEODB_SITE_DOMAIN:-neodb.localhost}
+      - TAKAHE_DATABASE_SERVER=postgres://takahe:${TAKAHE_DB_PASSWORD}@neodb-takahe-db/takahe
+      - TAKAHE_CACHES_DEFAULT=redis://neodb-redis:6379/0
+      - TAKAHE_MEDIA_BACKEND=local://
+      - TAKAHE_MEDIA_ROOT=/www/media
+      - TAKAHE_MEDIA_URL=https://${NEODB_SITE_DOMAIN:-neodb.localhost}/media/
+      - TAKAHE_USE_PROXY_HEADERS=true
+      - TAKAHE_STREAMING_ENABLED=${TAKAHE_STREAMING_ENABLED:-False}
+      - TAKAHE_STATOR_CONCURRENCY=${TAKAHE_STATOR_CONCURRENCY:-4}
+      - TAKAHE_STATOR_CONCURRENCY_PER_MODEL=${TAKAHE_STATOR_CONCURRENCY_PER_MODEL:-2}
+      - TAKAHE_DEBUG=${NEODB_DEBUG:-False}
+      - TAKAHE_VENV=/neodb-venv
+    volumes:
+      - ${APPFOLDER}/neodb/data/neodb-media:/www/m
+      - ${APPFOLDER}/neodb/data/takahe-media:/www/media
+      - ${APPFOLDER}/neodb/data/takahe-cache:/www/cache
+      - ${APPFOLDER}/neodb/data/www-root:/www/root
+    depends_on:
+      neodb-migration:
+        condition: service_completed_successfully
+      neodb-db:
+        condition: service_healthy
+      neodb-takahe-db:
+        condition: service_healthy
+      neodb-redis:
+        condition: service_healthy
+      neodb-typesense:
+        condition: service_started
+    networks:
+      - default
+
+  neodb-db:
+    hostname: neodb-db
+    container_name: neodb-db
+    image: postgres:18-alpine
+    restart: unless-stopped
+    environment:
+      - POSTGRES_DB=neodb
+      - POSTGRES_USER=neodb
+      - POSTGRES_PASSWORD=${NEODB_DB_PASSWORD}
+      - PGDATA=/var/lib/postgresql/data
+    volumes:
+      - ${APPFOLDER}/neodb/data/neodb-db:/var/lib/postgresql/data
+    networks:
+      - default
+    healthcheck:
+      test: ["CMD", "pg_isready", "-U", "neodb"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 15s
+
+  neodb-takahe-db:
+    hostname: neodb-takahe-db
+    container_name: neodb-takahe-db
+    image: postgres:18-alpine
+    restart: unless-stopped
+    environment:
+      - POSTGRES_DB=takahe
+      - POSTGRES_USER=takahe
+      - POSTGRES_PASSWORD=${TAKAHE_DB_PASSWORD}
+      - PGDATA=/var/lib/postgresql/data
+    volumes:
+      - ${APPFOLDER}/neodb/data/takahe-db:/var/lib/postgresql/data
+    networks:
+      - default
+    healthcheck:
+      test: ["CMD", "pg_isready", "-U", "takahe"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 15s
+
+  neodb-redis:
+    hostname: neodb-redis
+    container_name: neodb-redis
+    image: redis:alpine
+    restart: unless-stopped
+    command: redis-server --save 60 1 --loglevel warning
+    volumes:
+      - ${APPFOLDER}/neodb/data/redis:/data
+    networks:
+      - default
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  neodb-typesense:
+    hostname: neodb-typesense
+    container_name: neodb-typesense
+    image: docker.io/typesense/typesense:30.2
+    restart: unless-stopped
+    command: "--data-dir /data --api-key=${NEODB_TYPESENSE_SECRET}"
+    environment:
+      - GLOG_minloglevel=2
+    volumes:
+      - ${APPFOLDER}/neodb/data/typesense:/data
+    networks:
+      - default
+
 networks:
   proxy:
     driver: bridge
     external: true
+  default:

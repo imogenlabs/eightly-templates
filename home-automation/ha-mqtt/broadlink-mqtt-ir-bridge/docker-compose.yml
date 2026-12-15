@@ -1,22 +1,69 @@
 ---
 services:
+  mosquitto:
+    image: eclipse-mosquitto:2
+    container_name: broadlink-mqtt-ir-bridge-mosquitto
+    hostname: mosquitto
+    restart: unless-stopped
+    command: ["mosquitto", "-c", "/mosquitto-no-auth.conf"]
+    volumes:
+      - ${APPFOLDER}/broadlink-mqtt-ir-bridge/mosquitto/data:/mosquitto/data:rw
+      - ${APPFOLDER}/broadlink-mqtt-ir-bridge/mosquitto/log:/mosquitto/log:rw
+    networks:
+      - internal
+    healthcheck:
+      test: ["CMD-SHELL", "mosquitto_pub -h 127.0.0.1 -p 1883 -t healthcheck -m ok || exit 1"]
+      interval: 15s
+      timeout: 5s
+      retries: 5
+      start_period: 10s
+
   broadlink-mqtt-ir-bridge:
     hostname: broadlink-mqtt-ir-bridge
     container_name: broadlink-mqtt-ir-bridge
     image: dmitriy/broadlink-mqtt
     restart: unless-stopped
+    depends_on:
+      mosquitto:
+        condition: service_healthy
+    # mqtt.py calls device.auth() once at startup without catching socket.timeout;
+    # retry in-container so a temporarily unreachable Broadlink device does not crash-loop the stack.
+    command:
+      - /bin/bash
+      - -c
+      - |
+        trap 'kill $$pid 2>/dev/null; exit 0' TERM INT
+        eval "echo \"$$(cat /app/mqtt.conf.template)\"" > /app/mqtt.conf
+        while true; do
+          python -u /app/mqtt.py &
+          pid=$$!
+          wait $$pid
+          echo "broadlink-mqtt exited (waiting for Broadlink device at $$DEVICE_HOST); retrying in 30s..." >&2
+          sleep 30 &
+          pid=$$!
+          wait $$pid
+        done
     environment:
       - PGID=${PGID:-1000}
       - PUID=${PUID:-1000}
       - TZ=${TZ:-UTC}
-      - MQTT_PORT=1883
-      - MQTT_TOPIC_PREFIX=broadlink/
+      - MQTT_SERVER=${MQTT_SERVER:-mosquitto}
+      - MQTT_PORT=${MQTT_PORT:-1883}
+      - MQTT_USER=${MQTT_USER:-}
+      - MQTT_PASS=${MQTT_PASS:-}
+      - MQTT_TOPIC_PREFIX=${MQTT_TOPIC_PREFIX:-broadlink/}
+      - DEVICE_HOST=${DEVICE_HOST}
+      - DEVICE_MAC=${DEVICE_MAC}
     networks:
+      - internal
       - proxy
     volumes:
-      - ${APPFOLDER}/broadlink-mqtt-ir-bridge/app/commands/:/app/commands/:rw
-      - ${APPFOLDER}/broadlink-mqtt-ir-bridge/app/custom.conf:/app/custom.conf:rw
+      - ${APPFOLDER}/broadlink-mqtt-ir-bridge/app/commands:/app/commands:rw
+      - ${APPFOLDER}/broadlink-mqtt-ir-bridge/app/macros:/app/macros:rw
+
 networks:
+  internal:
+    driver: bridge
   proxy:
     driver: bridge
     external: true

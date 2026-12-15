@@ -6,17 +6,34 @@ services:
     image: shayaantx/botdarr
     restart: unless-stopped
     environment:
-      - PGID=${PGID:-1000}
-      - PUID=${PUID:-1000}
       - TZ=${TZ:-UTC}
-      - RADARR_DEFAULT_PROFILE=HD-1080p
-      - RADARR_PATH=/media
-      - COMMAND_PREFIX=!
+      - TELEGRAM_TOKEN=${TELEGRAM_TOKEN}
+      - TELEGRAM_PRIVATE_CHANNELS=${TELEGRAM_PRIVATE_CHANNELS}
+      - COMMAND_PREFIX=${COMMAND_PREFIX:-!}
+      - MAX_DOWNLOADS_TO_SHOW=${MAX_DOWNLOADS_TO_SHOW:-20}
+      - MAX_RESULTS_TO_SHOW=${MAX_RESULTS_TO_SHOW:-20}
+      - NOTIFICATION_INTERVAL=${NOTIFICATION_INTERVAL:-20}
+      - TIMEOUT=${TIMEOUT:-5000}
+      - LOG_LEVEL=${LOG_LEVEL:-INFO}
+      - RADARR_URL=${RADARR_URL:-}
+      - RADARR_TOKEN=${RADARR_TOKEN:-}
+      - RADARR_DEFAULT_PROFILE=${RADARR_DEFAULT_PROFILE:-HD-1080p}
+      - RADARR_PATH=${RADARR_PATH:-/data/media/movies}
+      - SONARR_URL=${SONARR_URL:-}
+      - SONARR_TOKEN=${SONARR_TOKEN:-}
+      - SONARR_DEFAULT_PROFILE=${SONARR_DEFAULT_PROFILE:-HD-1080p}
+      - SONARR_PATH=${SONARR_PATH:-/data/media/tv}
+      - SONARR_V4=${SONARR_V4:-false}
+      - LIDARR_URL=${LIDARR_URL:-}
+      - LIDARR_TOKEN=${LIDARR_TOKEN:-}
+      - LIDARR_DEFAULT_QUALITY_PROFILE=${LIDARR_DEFAULT_QUALITY_PROFILE:-Standard}
+      - LIDARR_DEFAULT_METADATA_PROFILE=${LIDARR_DEFAULT_METADATA_PROFILE:-Standard}
+      - LIDARR_PATH=${LIDARR_PATH:-/data/media/music}
     networks:
       - proxy
     volumes:
-      - ${APPFOLDER}/botdarr/home/botdarr/logs:/home/botdarr/logs:rw
-      - ${APPFOLDER}/botdarr/home/botdarr/database:/home/botdarr/database:rw
+      - ${APPFOLDER}/botdarr/logs:/home/botdarr/logs:rw
+      - ${APPFOLDER}/botdarr/database:/home/botdarr/database:rw
 networks:
   proxy:
     driver: bridge

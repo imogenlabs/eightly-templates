@@ -5,14 +5,63 @@ services:
     container_name: unifi-cam-proxy
     image: keshavdv/unifi-cam-proxy:dev
     restart: unless-stopped
+    depends_on:
+      unifi-cam-proxy-cert:
+        condition: service_completed_successfully
+    entrypoint: ["/bin/sh", "-c"]
+    command:
+      - |
+        exec unifi-cam-proxy \
+          --host "$$UNIFI_NVR_HOST" \
+          --name "$$CAMERA_NAME" \
+          --mac "$$CAMERA_MAC" \
+          --cert /config/client.pem \
+          --token "$$UNIFI_ADOPTION_TOKEN" \
+          rtsp -s "$$CAMERA_RTSP_URL"
     environment:
-      - PGID=${PGID:-1000}
-      - PUID=${PUID:-1000}
       - TZ=${TZ:-UTC}
+      - UNIFI_NVR_HOST=${UNIFI_NVR_HOST}
+      - UNIFI_ADOPTION_TOKEN=${UNIFI_ADOPTION_TOKEN}
+      - CAMERA_RTSP_URL=${CAMERA_RTSP_URL}
+      - CAMERA_NAME=${CAMERA_NAME:-unifi-cam-proxy}
+      - CAMERA_MAC=${CAMERA_MAC:-AA:BB:CC:00:11:22}
     networks:
       - proxy
     volumes:
-      - ${APPFOLDER}/unifi-cam-proxy/client.pem:/client.pem:rw
+      - ${APPFOLDER}/unifi-cam-proxy:/config:rw
+    healthcheck:
+      test: ["CMD", "python3", "-c", "import ssl; s=ssl.create_default_context(); s.load_cert_chain('/config/client.pem','/config/client.pem'); assert b'unifi-cam-proxy' in open('/proc/1/cmdline','rb').read()"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 15s
+
+  unifi-cam-proxy-cert:
+    container_name: unifi-cam-proxy-cert
+    image: alpine/openssl:latest
+    restart: "no"
+    entrypoint: ["/bin/sh", "-c"]
+    command:
+      - |
+        set -eu
+        if [ -d /config/client.pem ]; then
+          rmdir /config/client.pem 2>/dev/null || true
+        fi
+        if [ ! -s /config/client.pem ]; then
+          openssl ecparam -out /tmp/private.key -name prime256v1 -genkey -noout
+          openssl req -new -sha256 -key /tmp/private.key -out /tmp/server.csr -subj "/C=TW/L=Taipei/O=Ubiquiti Networks Inc./OU=devint/CN=camera.ubnt.dev/emailAddress=support@ubnt.com"
+          openssl x509 -req -sha256 -days 36500 -in /tmp/server.csr -signkey /tmp/private.key -out /tmp/public.key
+          cat /tmp/private.key /tmp/public.key > /config/client.pem.tmp
+          chmod 600 /config/client.pem.tmp
+          mv /config/client.pem.tmp /config/client.pem
+          rm -f /tmp/private.key /tmp/public.key /tmp/server.csr
+          echo "Generated /config/client.pem"
+        else
+          echo "Using existing /config/client.pem"
+        fi
+    volumes:
+      - ${APPFOLDER}/unifi-cam-proxy:/config:rw
+
 networks:
   proxy:
     driver: bridge
