@@ -6,25 +6,27 @@ services:
     image: waazaafr/syncthing-inactivity-notification:latest
     restart: unless-stopped
     environment:
-      - PGID=${PGID:-1000}
       - PUID=${PUID:-1000}
+      - PGID=${PGID:-1000}
       - TZ=${TZ:-UTC}
-      - SYNCTHING_URL=http://syncthing
-      - SYNCTHING_API_KEY=${SYNCTHING_API_KEY}
-      - SYNCTHING_DAYS_INACTIVE=30
-      - SMTP_ENABLE=true
-      - SMTP_SERVER=mail.domain.com
-      - SMTP_PORT=587
-      - SMTP_USERNAME=${SMTP_USERNAME}
-      - SMTP_PASSWORD=${SMTP_PASSWORD}
-      - SMTP_SENDER=${SMTP_SENDER}
-      - SMTP_RECEIVER=${SMTP_RECEIVER}
-      - GOTIFY_ENABLE=false
-      - GOTIFY_URL=http://gotify
-      - GOTIFY_TOKEN=${GOTIFY_TOKEN}
-      - DISCORD_ENABLE=false
-      - DISCORD_WEBHOOK=https://discordapp.com/api/webhooks/xxxxxx
-    network_mode: host
+      - SECRET_KEY=${SYNCTHING_DAILY_REPORTS_SECRET_KEY}
+    ports:
+      - 8182:8080/tcp
+    networks:
+      - proxy
     volumes:
-      - ${APPFOLDER}/syncthing-daily-reports/config/:/config:rw
-      - ${APPFOLDER}/syncthing-daily-reports/logs/:/logs:rw
+      - ${APPFOLDER}/syncthing-daily-reports/data:/data:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.syncthing-daily-reports-rtr.entrypoints=https"
+      - "traefik.http.routers.syncthing-daily-reports-rtr.rule=Host(`syncthing-daily-reports.${DOMAIN}`)"
+      - "traefik.http.routers.syncthing-daily-reports-rtr.tls=true"
+      - "traefik.http.routers.syncthing-daily-reports-rtr.tls.certresolver=cloudflare"
+      - "traefik.http.routers.syncthing-daily-reports-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.syncthing-daily-reports-rtr.service=syncthing-daily-reports-svc"
+      - "traefik.http.services.syncthing-daily-reports-svc.loadbalancer.server.port=8080"
+networks:
+  proxy:
+    driver: bridge
+    external: true

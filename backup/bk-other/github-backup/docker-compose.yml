@@ -5,20 +5,22 @@ services:
     container_name: github-backup
     image: lnxd/github-backup
     restart: unless-stopped
+    # Upstream image defaults to USER 99:98 (Unraid nobody:users); run as the
+    # appfolder owner so backup.sh can write config.json and clones cleanly.
+    user: "${PUID:-1000}:${PGID:-1000}"
     environment:
       - PGID=${PGID:-1000}
       - PUID=${PUID:-1000}
       - TZ=${TZ:-UTC}
-      # A GitHub personal access token with repo scope. It was shipped as a
-      # literal, which every install of this template then shared.
-      # Create one at https://github.com/settings/tokens.
+      # GitHub personal access token with repo scope (or public_repo for public
+      # repos only). Create one at https://github.com/settings/tokens.
       - TOKEN=${GITHUB_BACKUP_TOKEN}
       - SCHEDULE=3600
     networks:
       - proxy
     volumes:
-      - /opt/backup/github:/home/docker/backups:rw
-      - ${APPFOLDER}/github-backup/home/docker/github-backup/config/:/home/docker/github-backup/config/:rw
+      - ${APPFOLDER}/github-backup/backups:/home/docker/backups:rw
+      - ${APPFOLDER}/github-backup/config:/home/docker/github-backup/config:rw
 networks:
   proxy:
     driver: bridge

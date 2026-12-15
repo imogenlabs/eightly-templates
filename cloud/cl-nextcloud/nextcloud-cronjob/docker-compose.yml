@@ -5,19 +5,46 @@ services:
     container_name: nextcloud-cronjob
     image: rcdailey/nextcloud-cronjob
     restart: unless-stopped
+    depends_on:
+      nextcloud:
+        condition: service_healthy
     environment:
-      - PGID=${PGID:-1000}
-      - PUID=${PUID:-1000}
       - TZ=${TZ:-UTC}
-      - NEXTCLOUD_CONTAINER_NAME=${NEXTCLOUD_CONTAINER_NAME}
-      - NEXTCLOUD_CRON_MINUTE_INTERVAL=15
-      - NEXTCLOUD_EXEC_USER=www-data
-      - NEXTCLOUD_EXEC_SHELL=bash
+      - NEXTCLOUD_CONTAINER_NAME=${NEXTCLOUD_CONTAINER_NAME:-nextcloud-cronjob-nextcloud}
+      - NEXTCLOUD_PROJECT_NAME=${NEXTCLOUD_PROJECT_NAME:-}
+      - NEXTCLOUD_CRON_MINUTE_INTERVAL=${NEXTCLOUD_CRON_MINUTE_INTERVAL:-15}
+      - NEXTCLOUD_EXEC_USER=${NEXTCLOUD_EXEC_USER:-www-data}
+      - NEXTCLOUD_EXEC_SHELL=${NEXTCLOUD_EXEC_SHELL:-bash}
     networks:
       - proxy
     volumes:
       - /var/run/docker.sock:/var/run/docker.sock:ro
       - ${APPFOLDER}/nextcloud-cronjob/cron-scripts:/cron-scripts:ro
+    healthcheck:
+      test: ["CMD", "/healthcheck.sh"]
+      interval: 15s
+      timeout: 5s
+      retries: 3
+      start_period: 15s
+
+  nextcloud:
+    hostname: nextcloud-cronjob-nextcloud
+    container_name: nextcloud-cronjob-nextcloud
+    image: nextcloud:apache
+    restart: unless-stopped
+    environment:
+      - TZ=${TZ:-UTC}
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/nextcloud-cronjob/nextcloud:/var/www/html:rw
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://127.0.0.1:80/status.php"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+      start_period: 120s
+
 networks:
   proxy:
     driver: bridge
