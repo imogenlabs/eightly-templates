@@ -1,0 +1,39 @@
+---
+services:
+  seerrcompanion:
+    hostname: seerrcompanion
+    container_name: seerrcompanion
+    image: ghcr.io/poag/seerrcompanion:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - WEBUI_USERNAME=
+      - WEBUI_PASSWORD=
+      - DRY_RUN=true
+      - TAUTULLI_URL=
+      - TAUTULLI_API_KEY=
+      - APPRISE_URLS=
+      - WEBUI_URL=
+      - SEERR_PUBLIC_URL=
+      - TRIM_SEASONS=true
+      - APPROVE_AFTER_TRIM=true
+      - FLAG_UNWATCHED=true
+      - PURGE_AFTER_DAYS=
+      - IGNORE_USER_IDS=
+      - POLL_INTERVAL=60
+      - LOG_LEVEL=INFO
+      - SEERR_URL=${SEERR_URL}
+      - SEERR_API_KEY=${SEERR_API_KEY}
+    ports:
+      - 8080:8080/tcp
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/seerrcompanion:/config:rw
+    user: 99:100
+networks:
+  proxy:
+    driver: bridge
+    external: true

@@ -1,0 +1,30 @@
+---
+services:
+  indexarr:
+    hostname: indexarr
+    container_name: indexarr
+    image: gabryk83/indexarr:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=Europe/Rome
+      - Indexarr__ConfigPath=/config
+      - Indexarr__BackupPath=/backups
+      - Indexarr__LogsPath=/logs
+      - Indexarr__Prowlarr__Url=http://prowlarr:9696
+      - Indexarr__Automation__Enabled=true
+      - Indexarr__Automation__IntervalMinutes=60
+      - Indexarr__Prowlarr__ApiKey=${Indexarr__Prowlarr__ApiKey}
+    ports:
+      - 9697:8080/tcp
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/indexarr/config:/config:rw
+      - ${APPFOLDER}/indexarr/backups:/backups:rw
+      - ${APPFOLDER}/indexarr/logs:/logs:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

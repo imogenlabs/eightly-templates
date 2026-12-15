@@ -1,0 +1,35 @@
+---
+services:
+  uchiyomi:
+    hostname: uchiyomi
+    container_name: uchiyomi
+    image: ghcr.io/angelosha/uchiyomi:latest
+    restart: unless-stopped
+    environment:
+      - PGID=100
+      - PUID=99
+      - TZ=UTC
+      - FLARESOLVERR_URL=
+      - SUWAYOMI_URL=
+      - SUWAYOMI_USERNAME=uchiyomi
+      - SUWAYOMI_PASSWORD=
+      - SUWAYOMI_AUTH_MODE=auto
+      - UCHIYOMI_PLATFORM=unraid
+      - BACKUP_KEEP=14
+      - PUBLIC_ORIGIN=${PUBLIC_ORIGIN}
+    ports:
+      - 8080:3000/tcp
+    networks:
+      - proxy
+    volumes:
+      - ${POOL_ROOT:-/mnt}/media/comics:/library:rw
+      - ${APPFOLDER}/uchiyomi/data:/data:rw
+      - ${APPFOLDER}/uchiyomi/config:/config:rw
+      - ${APPFOLDER}/uchiyomi/downloads:/library-dl:rw
+      - ${APPFOLDER}/uchiyomi/cache:/cache:rw
+      - ${APPFOLDER}/uchiyomi/backups:/backups:rw
+    stop_grace_period: 40s
+networks:
+  proxy:
+    driver: bridge
+    external: true

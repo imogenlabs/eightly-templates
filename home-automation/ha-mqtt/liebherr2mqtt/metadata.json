@@ -1,0 +1,17 @@
+{
+  "author": "ripleyxlr8",
+  "description": "Bridges connected Liebherr fridges and freezers (SmartDeviceBox) to your MQTT broker, using Home Assistant style discovery.\n\nThe appliance then shows up on its own in Jeedom, Home Assistant, or any other MQTT Discovery consumer: temperature, setpoint, SuperCool, SuperFrost, Party Mode, Night Mode, presentation light, ice maker, HydroBreeze, BioFresh-Plus and auto door - whichever your own appliance actually exposes. Multi-zone appliances get one entity per zone.\n\nREAL TIME, NO POLLING:\nState changes arrive as a push over Server-Sent Events, so the Liebherr cloud is never polled in a loop. That avoids the API rate limits and the IP blocks people have run into. The bridge is built on pyliebherrhomeapi, the library behind the official Home Assistant integration.\n\nROBUST:\nDiscovery, states and command subscriptions are replayed on every reconnection to the broker, so a broker restart cannot leave the bridge publishing states while silently ignoring commands. An MQTT Last Will reports the bridge going down.\n\nREQUIREMENTS:\nAn MQTT broker, and a HomeAPI key generated in the Liebherr SmartDevice mobile app: Settings > Become a beta tester > Activate the HomeAPI interface > Generate a new key. Note that the key can only be copied once.\n\nDoor state and door alarms are not available: they are not part of the Liebherr HomeAPI.\n\nNot affiliated with, endorsed by, or supported by Liebherr.",
+  "displayName": "liebherr2mqtt",
+  "iconUrl": "https://raw.githubusercontent.com/ripleyXLR8/liebherr2mqtt/main/liebherr2mqtt-icon.png",
+  "name": "liebherr2mqtt",
+  "projectUrl": "https://github.com/ripleyXLR8/liebherr2mqtt",
+  "publisher": "ripleyxlr8",
+  "requiredEnv": [
+    "LIEBHERR_API_KEY",
+    "MQTT_HOST"
+  ],
+  "source": "unraid-ca",
+  "supportUrl": "https://github.com/ripleyXLR8/liebherr2mqtt/issues",
+  "iconSource": "https://raw.githubusercontent.com/ripleyXLR8/liebherr2mqtt/main/liebherr2mqtt-icon.png",
+  "iconSha256": "36c6db74b8513d090ef52c8580f45a5ba1c0a51dbbe98958dc742d17b0a1ddab"
+}

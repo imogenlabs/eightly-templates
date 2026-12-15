@@ -1,0 +1,115 @@
+# Sample Config file
+#
+# Note: the !ENV ${VAR:default} syntax is some syntactic sugar used by https://pypi.org/project/pyaml-env/
+# This allows variables to be passed through either in this config file or as environment variables
+#
+crontab: !ENV ${CRONTAB}   # If set, this runs the script on a schedule. Should be in crontab format e.g. `0 0 5 * *`
+timezone: !ENV ${TZ}   # Timezone the crontab operates on.
+jellyfin:
+  server_url: !ENV ${JELLYFIN_SERVER_URL:https://www.jellyfin.example.com}
+  api_key: !ENV ${JELLYFIN_API_KEY:1a1111aa1a1a1aaaa11a11aa111aaa11}         # Create an API key by going to: Admin>Dashboard>Advanced>API Keys
+  user_id: !ENV ${JELLYFIN_USER_ID:111111111111aaaaaaaa11111111111a}         #ID of your jellyfin user. Found in the URL when you navigate to your user in the Dashboard.
+
+# jellyseerr:
+#   server_url: https://jellyseerr.example.com
+#   email: collections@example.com
+#   password: mypassword
+#   user_type: local
+
+plugins:
+  imdb_chart:
+    enabled: true
+    list_ids:
+      - top
+      - boxoffice
+      - moviemeter
+      - tvmeter
+    clear_collection: true   # If set, this empties out the collection before re-adding. Useful for lists which change often.
+  imdb_list:
+    enabled: true
+    list_ids:
+      - ls055592025
+      - ls068305490
+      - ls087301829
+  trakt:
+    enabled: false
+    clear_poster: true      #Clears poster before importing items (causes new generation)
+    clear_collection: true  #Clears collection before importing items
+    max_items: 20           #Sets a limit of the number of items pulled from Trakt. It does not take into account if finds a match for the item. if not set it pulls all.
+    list_ids:
+      - movies/trending     #The most watched movies right now.
+      - movies/popular      #The most popular movies of all time.
+      - movies/favorited    #The most favorited movies for the last week.
+      - movies/watched      #The most watched movies for the last week.
+      - movies/collected    #The most collected movies for the last week.
+      - movies/played       #The most played movies for the last week.
+      - movies/anticipated  #The most anticipated movies based on the number of lists a movie appears on.
+      - movies/boxoffice    #The top 10 movies in the US box office last weekend.
+      - shows/trending      #The most watched shows right now.
+      - shows/popular       #The most popular shows of all time. Popularity is calculated using the rating percentage and the number of ratings.
+      - shows/favorited     #The most favorited shows for the last week.
+      - shows/watched       #The most watched shows for the last week.
+      - shows/collected     #Most Collected Shows
+      - shows/played        #The most played (a single user can watch multiple episodes multiple times) shows for the last week.
+      - shows/anticipated   #The most anticipated shows based on the number of lists a show appears on.
+      - users/draackje/lists/pixar-feature-films # Add user lists by adding the last part of the url (if private it has to be the same user that has the api)
+      #- 20124699          # Custom list ID for a user's list. (deprecated)
+    client_id: aaaaaaa111111111 # Trakt API client ID. Create an app at https://trakt.tv/oauth/applications/new and copy the client ID
+    client_secret: aaaaaaa111111111  # Trakt API client secret. Create an app at https://trakt.tv/oauth/applications/new and copy the client secret
+  letterboxd:
+    enabled: true
+    # Optional: sign in to read your own private lists.
+    # username: !ENV ${LETTERBOXD_USERNAME}
+    # password: !ENV ${LETTERBOXD_PASSWORD}
+    imdb_id_filter: true # Uses the imdb id for better matching. This does slow the script down though!
+    list_ids:
+      - fcbarcelona/list/movies-everyone-should-watch-at-least-once
+      - dave/list/official-top-250-narrative-feature-films
+      # - yourname/likes/films
+      # - yourname/list/your-private-list
+  mdblist:
+    enabled: false
+    list_ids:
+      - hdlists/crazy-plot-twists
+  tspdt:
+    enabled: true
+    list_ids:
+      - 1000-greatest-films
+  arr:
+    enabled: false
+    server_configs:
+      - base_url: https://radarr.example.com
+        api_key: aaaaaaaaaaaaaaaa1111111111111111
+      - base_url: https://sonarr.example.com
+        api_key: aaaaaaaaaaaaaaaa1111111111111111
+    list_ids:
+      - my_tag
+  jellyfin_api:
+    enabled: false
+    list_ids:
+      - minCriticRating: ["9"]
+        limit: ["3"]
+        sortBy: ["Random"]
+        includeItemTypes: ["Movie"]
+        list_name: "Random Highly-Rated Movies" # Optional human-readable collection name
+        list_desc: "A random selection of highly popular movies"
+      - genres: ["Mystery"]
+  popular_movies: # popular-movies-data.stevenlu.com
+    enabled: false
+    list_ids:
+      - movies
+  criterion_channel:
+    enabled: false
+    list_ids:
+      - hong-kong-hits
+      - british-new-wave
+  listmania:
+    enabled: false
+    list_ids:
+      - wonderful-movies-you-might-have-missed
+      - 40-must-have-mafiacrime-movies
+  bfi:
+    enabled: true
+    list_ids:
+      - 10-great-films-featuring-dual-performances
+      - 5-things-watch-this-weekend-24-26-january-2025

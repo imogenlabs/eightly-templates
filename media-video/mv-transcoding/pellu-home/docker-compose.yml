@@ -1,18 +1,25 @@
----
 services:
   pellu-home:
     hostname: pellu-home
     container_name: pellu-home
     image: ghcr.io/yonikrispil/pellu-home:latest
     restart: unless-stopped
-    environment:
-      - PGID=100
-      - PUID=99
-      - TZ=UTC
-      - PELLU_ADMIN_PASSWORD=
-      - PELLU_NAME=
-      - PELLU_ADVERTISE_ADDRESS=
+    # Host network, as the project's own compose file has it: Bonjour and the
+    # real address shown in your Pellu account. The settings page is at
+    # http://<address>:8484/admin; the setup code is in `docker logs pellu-home`.
     network_mode: host
+    environment:
+      - PUID=${PUID:-1000}
+      - PGID=${PGID:-1000}
+      - TZ=${TZ:-UTC}
+      - PELLU_NAME=${PELLU_NAME:-Eight.ly Home Server}
     volumes:
       - ${APPFOLDER}/pellu-home:/config:rw
-      - ${APPFOLDER}/pellu-home/media/Media:/media/Media:ro
+      - unionfs_data:/media/video:ro
+volumes:
+  unionfs_data:
+    driver: local
+    driver_opts:
+      type: none
+      o: bind
+      device: ${POOL_ROOT:-/mnt}/data

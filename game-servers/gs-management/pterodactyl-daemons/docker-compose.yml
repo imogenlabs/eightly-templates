@@ -5,9 +5,8 @@ services:
     container_name: pterodactyl-deamons
     image: ghcr.io/pterodactyl/wings:latest
     restart: unless-stopped
+    tty: true
     environment:
-      - PGID=${PGID:-1000}
-      - PUID=${PUID:-1000}
       - TZ=${TZ:-UTC}
       - WINGS_UID=988
       - WINGS_GID=988
@@ -18,12 +17,18 @@ services:
     networks:
       - proxy
     volumes:
-      - ${APPFOLDER}/pterodactyldeamons/lib/:${APPFOLDER}/pterodactyldeamons/lib/:rw
-      - ${APPFOLDER}/pterodactyldeamons/logs:/var/log/pterodactyl/:rw
-      - ${APPFOLDER}/pterodactyldeamons/etc:/etc/pterodactyl/:rw
-      - ${APPFOLDER}/pterodactyl-deamons/etc/letsencrypt/live/:/etc/letsencrypt/live/:rw
-      - ${APPFOLDER}/pterodactyldeamons/tmp/:${APPFOLDER}/pterodactyldeamons/tmp/:rw
+      # Wings hands these paths to Docker as host paths, so inside and outside must be the same path.
+      # /etc/pterodactyl/config.yml comes from the Pterodactyl panel (Nodes, Configuration) and its
+      # root_directory, log_directory, data, archive_directory and backup_directory must point into
+      # ${APPFOLDER}/pterodactyl-deamons/lib, logs and tmp.
       - /var/run/docker.sock:/var/run/docker.sock:rw
+      - /var/lib/docker/containers/:/var/lib/docker/containers/:rw
+      - ${APPFOLDER}/pterodactyl-deamons/etc:/etc/pterodactyl/:rw
+      - ${APPFOLDER}/pterodactyl-deamons/lib:${APPFOLDER}/pterodactyl-deamons/lib:rw
+      - ${APPFOLDER}/pterodactyl-deamons/logs:/var/log/pterodactyl/:rw
+      - ${APPFOLDER}/pterodactyl-deamons/tmp:${APPFOLDER}/pterodactyl-deamons/tmp:rw
+      - ${APPFOLDER}/pterodactyl-deamons/run:/run/wings:rw
+      - /etc/ssl/certs:/etc/ssl/certs:ro
     # No health check on purpose; the image has no shell and no health check of its own, so nothing can be run inside it to check the app.
     healthcheck:
       disable: true

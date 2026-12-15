@@ -1,0 +1,43 @@
+---
+services:
+  hikvision-unifi-fire-bridge:
+    hostname: hikvision-unifi-fire-bridge
+    container_name: hikvision-unifi-fire-bridge
+    image: ghcr.io/pacman-clyde/hikvision-unifi-fire-bridge:0.1.1
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - HIKVISION_SCHEME=http
+      - PROTECT_WEBHOOK_URL=
+      - FIRE_EVENT_TYPES=
+      - FIRE_COOLDOWN_SECONDS=60
+      - FIRE_REALERT_SECONDS=60
+      - FIRE_ACTIVE_TTL_SECONDS=300
+      - PROTECT_PROBE_SECONDS=60
+      - STREAM_IDLE_TIMEOUT_SECONDS=90
+      - WEBHOOK_TIMEOUT_SECONDS=5
+      - WEBHOOK_ATTEMPTS=3
+      - RUST_LOG=info
+      - HIKVISION_HOST=${HIKVISION_HOST}
+      - HIKVISION_USER=${HIKVISION_USER}
+      - HIKVISION_PASS=${HIKVISION_PASS}
+      - PROTECT_BASE_URL=${PROTECT_BASE_URL}
+      - PROTECT_WEBHOOK_ID=${PROTECT_WEBHOOK_ID}
+      - PROTECT_API_KEY=${PROTECT_API_KEY}
+    ports:
+      - 8080:8080/tcp
+    networks:
+      - proxy
+    read_only: true
+    tmpfs:
+      - /tmp:rw,noexec,nosuid,size=16m
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+networks:
+  proxy:
+    driver: bridge
+    external: true

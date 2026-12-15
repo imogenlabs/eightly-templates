@@ -1,0 +1,34 @@
+---
+services:
+  screen-clash:
+    hostname: screen-clash
+    container_name: screen-clash
+    image: ghcr.io/minhaferzz/screen-clash:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - CF_ACCESS_TEAM_DOMAIN=
+      - CF_ACCESS_AUD=
+      - AUTH_MODE=cloudflare
+      - AUTH_HEADER=
+      - AUTH_TRUSTED_PROXIES=
+      - BACKUP_KEEP_DAYS=14
+      - DATABASE_URL=
+      - RADARR_URL=
+      - RADARR_API_KEY=
+      - RADARR_ROOT_FOLDER=
+      - RADARR_QUALITY_PROFILE=
+      - TMDB_API_KEY=${TMDB_API_KEY}
+      - APP_URL=${APP_URL}
+    ports:
+      - 3000:3000/tcp
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/screen-clash/data:/data:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

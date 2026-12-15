@@ -1,0 +1,24 @@
+---
+services:
+  paperless-ngx-mcp:
+    hostname: paperless-ngx-mcp
+    container_name: paperless-ngx-mcp
+    image: ghcr.io/paulmeier/paperless-ngx-mcp-container:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=
+      - PAPERLESS_URL=https://paperless.example.com
+      - PAPERLESS_PUBLIC_URL=
+      - PAPERLESS_API_KEY=${PAPERLESS_API_KEY}
+    ports:
+      - 3000:3000/tcp
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/paperless-ngx-mcp:/appdata:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

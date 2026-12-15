@@ -1,0 +1,25 @@
+---
+services:
+  hoyo-code-sender:
+    hostname: hoyo-code-sender
+    container_name: hoyo-code-sender
+    image: ghcr.io/bomberpilot1/hoyo-bot:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - LIVESTREAM_TRACKING_ENABLED=true
+      - OWNER_ID=
+      - YOUTUBE_API_KEY=
+      - DISCORD_TOKEN=${DISCORD_TOKEN}
+      - CLIENT_ID=${CLIENT_ID}
+      - MONGODB_URI=${MONGODB_URI}
+    ports:
+      - 3000:3000/tcp
+    networks:
+      - proxy
+networks:
+  proxy:
+    driver: bridge
+    external: true

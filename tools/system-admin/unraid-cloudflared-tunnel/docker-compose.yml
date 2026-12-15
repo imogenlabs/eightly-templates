@@ -1,0 +1,32 @@
+---
+services:
+  unraid-cloudflared-tunnel:
+    hostname: unraid-cloudflared-tunnel
+    container_name: unraid-cloudflared-tunnel
+    image: figro/unraid-cloudflared-tunnel:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - NO_AUTOUPDATE=
+      - TUNNEL_RETRIES=5
+      - TUNNEL_REGION=
+      - TUNNEL_TRANSPORT_PROTOCOL=
+      - TUNNEL_EDGE_BIND_ADDRESS=
+      - TUNNEL_EDGE_IP_VERSION=
+      - TUNNEL_GRACE_PERIOD=
+      - TUNNEL_ORIGIN_CERT=
+      - TUNNEL_METRICS=
+      - TUNNEL_LOGLEVEL=
+      - TUNNEL_TOKEN=${TUNNEL_TOKEN}
+    ports:
+      - 46495:46495/tcp
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/cloudflared:/appdata:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

@@ -1,0 +1,34 @@
+---
+services:
+  plex-language-sync:
+    hostname: plex-language-sync
+    container_name: plex-language-sync
+    image: cplieger/plex-language-sync:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - UPDATE_LEVEL=show
+      - UPDATE_STRATEGY=all
+      - TRIGGER_ON_PLAY=true
+      - TRIGGER_ON_SCAN=true
+      - LEARN_LANGUAGE_PROFILES=true
+      - SUBTITLE_MATCH_TIER=other-region
+      - DEEP_SCAN_INTERVAL=24h
+      - IGNORE_LABELS=PAL_IGNORE,PLS_IGNORE
+      - IGNORE_LIBRARIES=
+      - LOG_LEVEL=info
+      - METRICS_LISTEN_ADDR=
+      - PLEX_CA_CERT_PATH=
+      - PLEX_URL=${PLEX_URL}
+      - PLEX_TOKEN=${PLEX_TOKEN}
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/plex-language-sync:/config:rw
+    user: 99:100
+networks:
+  proxy:
+    driver: bridge
+    external: true

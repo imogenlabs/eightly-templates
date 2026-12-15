@@ -1,4 +1,3 @@
----
 services:
   dooropener:
     hostname: dooropener
@@ -10,20 +9,26 @@ services:
       - PUID=${PUID:-1000}
       - TZ=${TZ:-UTC}
       - DOOROPENER_PORT=6532
+      - DOOROPENER_TRUSTED_PROXIES=1
+      # Required by the project: signs admin sessions, at least 16 characters, placeholders are refused.
+      - FLASK_SECRET_KEY=${FLASK_SECRET_KEY}
+      # The project's default is true (HTTPS behind the reverse proxy). Set false only to log in over plain http on the port.
+      - SESSION_COOKIE_SECURE=${SESSION_COOKIE_SECURE:-true}
     ports:
       - 6532:6532/tcp
     networks:
       - proxy
     volumes:
-      - ${APPFOLDER}/door_opener/config.ini:/app/config.ini:ro
+      # Owner's own file: Home Assistant address, long-lived token, door entity, admin password.
+      - ${APPFOLDER}/door_opener/config.ini:/app/config.ini:rw
       - ${APPFOLDER}/door_opener/users.json:/app/users.json:rw
       - ${APPFOLDER}/door_opener/logs:/app/logs:rw
     healthcheck:
-      test: ["CMD-SHELL", "curl -fsS -o /dev/null 'http://127.0.0.1:6532/' || exit 1"]
-      interval: 30s
+      test: ["CMD", "curl", "-f", "http://127.0.0.1:6532/health"]
+      interval: 1m
       timeout: 10s
       retries: 3
-      start_period: 30s
+      start_period: 10s
     labels:
       - "traefik.enable=true"
       - "traefik.docker.network=proxy"

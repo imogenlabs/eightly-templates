@@ -1,0 +1,52 @@
+---
+services:
+  mediaops:
+    hostname: mediaops
+    container_name: mediaops
+    image: ghcr.io/miakkia/mediaops:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - MEDIAOPS_BOT_NAME=MediaOps Bot
+      - MEDIAOPS_SERVER_NAME=My Media Server
+      - MEDIAOPS_DEMO_MODE=false
+      - MEDIA_PROVIDER=emby
+      - EMBY_URL=
+      - EMBY_API_KEY=
+      - JELLYFIN_URL=
+      - JELLYFIN_API_KEY=
+      - REQUEST_PROVIDER=none
+      - OMBI_URL=
+      - OMBI_API_KEY=
+      - SEERR_URL=
+      - SEERR_API_KEY=
+      - MEDIA_REQUESTS_FORUM_ID=
+      - MEDIA_REQUESTS_WEBHOOK_ID=
+      - MEDIA_TAG_REQUESTED=
+      - MEDIA_TAG_PROCESSING=
+      - MEDIA_TAG_AVAILABLE=
+      - MEDIA_TAG_FAILED=
+      - MEDIA_TAG_DENIED=
+      - MEDIA_TAG_MOVIE=
+      - MEDIA_TAG_SERIES=
+      - WATCHPARTY_INTERNAL_URL=
+      - WATCHPARTY_EMBY_USER=
+      - WATCHPARTY_EMBY_PASSWORD=
+      - WATCHPARTY_RETENTION_DAYS=30
+      - MEDIAOPS_LOCALE=en
+      - MEDIAOPS_TIMEZONE=America/Toronto
+      - MEDIAOPS_DATA_DIR=/data
+      - DISCORD_TOKEN=${DISCORD_TOKEN}
+      - DISCORD_CLIENT_ID=${DISCORD_CLIENT_ID}
+      - DISCORD_GUILD_ID=${DISCORD_GUILD_ID}
+      - WATCHPARTY_URL=${WATCHPARTY_URL}
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/mediaops:/data:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

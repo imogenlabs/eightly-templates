@@ -1,0 +1,28 @@
+---
+services:
+  vpn-sentinel-server:
+    hostname: vpn-sentinel-server
+    container_name: vpn-sentinel-server
+    image: agigante80/vpn-sentinel-server:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - TELEGRAM_BOT_TOKEN=
+      - TELEGRAM_CHAT_ID=
+      - VPN_SENTINEL_METRICS_TOKEN=
+      - VPN_SENTINEL_APPRISE_URLS=
+      - VPN_SENTINEL_API_PATH=/api/v1
+      - VPN_SENTINEL_SERVER_WEB_DASHBOARD_ENABLED=true
+      - VPN_SENTINEL_API_KEY=${VPN_SENTINEL_API_KEY}
+    ports:
+      - 5000:5000/tcp
+      - 8080:8080/tcp
+      - 8081:8081/tcp
+    networks:
+      - proxy
+networks:
+  proxy:
+    driver: bridge
+    external: true

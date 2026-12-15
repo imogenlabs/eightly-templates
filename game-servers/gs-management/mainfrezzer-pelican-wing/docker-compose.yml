@@ -5,10 +5,12 @@ services:
     container_name: mainfrezzer-pelican-wing
     image: ghcr.io/mainfrezzer/pelican-wing:latest
     restart: unless-stopped
+    tty: true
     environment:
-      - PGID=${PGID:-1000}
-      - PUID=${PUID:-1000}
       - TZ=${TZ:-UTC}
+      - WINGS_UID=${PUID:-1000}
+      - WINGS_GID=${PGID:-1000}
+      - WINGS_USERNAME=pelican
     ports:
       - 8080:8080/tcp
       - 2022:2022/tcp
@@ -16,9 +18,15 @@ services:
       - proxy
     volumes:
       - /var/run/docker.sock:/var/run/docker.sock:rw
+      - /var/lib/docker/containers/:/var/lib/docker/containers/:rw
+      # config.yml for this node: created in the Pelican Panel (Nodes, Configuration) and saved here
       - ${APPFOLDER}/mainfrezzer-pelican-wing/etc/pelican:/etc/pelican:rw
-      - ${APPFOLDER}/mainfrezzer-pelican-wing/tmp/pelican/:/tmp/pelican/:rw
-      - ${APPFOLDER}/mainfrezzer-pelican-wing${APPFOLDER}/pelican-wing/data:${APPFOLDER}/pelican-wing/data:rw
+      - ${APPFOLDER}/mainfrezzer-pelican-wing/log/pelican:/var/log/pelican:rw
+      - ${APPFOLDER}/mainfrezzer-pelican-wing/tmp/pelican:/tmp/pelican:rw
+      - /etc/ssl/certs:/etc/ssl/certs:ro
+      # game server files: Wings starts game servers as sibling containers, so this folder must have the same path
+      # inside and outside the container, and the same path in config.yml (system.data and system.root_directory)
+      - ${APPFOLDER}/mainfrezzer-pelican-wing/data:${APPFOLDER}/mainfrezzer-pelican-wing/data:rw
     # No health check on purpose; the image has no shell and no health check of its own, so nothing can be run inside it to check the app.
     healthcheck:
       disable: true

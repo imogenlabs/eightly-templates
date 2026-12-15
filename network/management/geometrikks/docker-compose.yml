@@ -1,0 +1,101 @@
+---
+services:
+  geometrikks:
+    hostname: geometrikks
+    container_name: geometrikks
+    image: ghcr.io/gilbn/geometrikks:latest
+    restart: unless-stopped
+    environment:
+      - PGID=100
+      - PUID=99
+      - TZ=UTC
+      - LOGPARSER_LOG_PATHS=/var/log/access/access.log
+      - APP_ADMIN_USER=admin
+      - APP_ADMIN_PASSWORD=
+      - LOGPARSER_IGNORE_IPS=
+      - DB_PORT=5432
+      - DB_USER=geouser
+      - DB_DATABASE=geometrikks
+      - LOG_LEVEL=INFO
+      - LOGPARSER_SERVER_NAME=Unraid
+      - LOGPARSER_LOG_FORMATS=auto
+      - APP_INSTANCE_NAME=
+      - APP_SESSION_SECURE=false
+      - APP_TRUSTED_PROXIES=
+      - APP_AUTH_DISABLED=false
+      - MAP_ESRI_API_KEY=
+      - ANALYTICS_RAW_RETENTION_DAYS=180
+      - LOGPARSER_ERROR_LOG_PATHS=
+      - LOGPARSER_ERROR_LOG_FORMATS=nginx
+      - CROWDSEC_LAPI_URL=
+      - CROWDSEC_BOUNCER_API_KEY=
+      - CROWDSEC_MACHINE_ID=
+      - CROWDSEC_MACHINE_PASSWORD=
+      - DROP_ENABLED=true
+      - ABUSEIPDB_API_KEY=
+      - ABUSEIPDB_REPORTING_ENABLED=false
+      - ABUSEIPDB_BLACKLIST_ENABLED=false
+      - OIDC_ISSUER=
+      - OIDC_CLIENT_ID=
+      - OIDC_CLIENT_SECRET=
+      - OIDC_REDIRECT_URI=
+      - OIDC_ALLOWED_USERS=
+      - OIDC_ALLOWED_GROUPS=
+      - OIDC_SCOPES=openid profile email groups
+      - CROWDSEC_DEFAULT_BAN_DURATION=4h
+      - CROWDSEC_REQUEST_TIMEOUT=10.0
+      - CROWDSEC_VERIFY_TLS=true
+      - CROWDSEC_STREAM_POLL_INTERVAL=15.0
+      - ABUSEIPDB_BLACKLIST_FILE=
+      - ABUSEIPDB_BLACKLIST_REFRESH_HOURS=24
+      - OIDC_GROUPS_CLAIM=groups
+      - OIDC_PROVIDER_NAME=SSO
+      - OIDC_LOGOUT_IDP=false
+      - OIDC_CA_BUNDLE=
+      - LOGPARSER_ENABLED=true
+      - LOGPARSER_POLL_INTERVAL=10
+      - LOGPARSER_BATCH_SIZE=100
+      - LOGPARSER_COMMIT_INTERVAL=5.0
+      - LOGPARSER_STORE_DEBUG_LINES=false
+      - LOGPARSER_ERROR_LOG_TIMEZONES=
+      - LOGPARSER_ERROR_LOG_SERVER_NAMES=
+      - GEOIP_ASN_ENABLED=true
+      - GEOIP_REFRESH_DAYS=7
+      - GEOIP_LOCALES=[&quot;en&quot;]
+      - MAP_DEFAULT_VIEW=
+      - MAP_AUTO_DETECT_SERVER_LOCATION=true
+      - MAP_PUBLIC_IP_URL=https://api64.ipify.org?format=json
+      - MAP_SERVER_LOCATION_REFRESH_HOURS=24
+      - MAP_SERVER_LOCATIONS={}
+      - ANALYTICS_DEBUG_RETENTION_DAYS=30
+      - ANALYTICS_HOURLY_RETENTION_DAYS=60
+      - ANALYTICS_CAGG_REFRESH_INTERVAL_MINUTES=5
+      - ANALYTICS_COMPRESSION_AFTER_DAYS=7
+      - SCHEDULER_ENABLED=true
+      - LOG_MAIN_MAX_BYTES=10485760
+      - LOG_MAIN_BACKUP_COUNT=5
+      - LOG_LOGIN_MAX_BYTES=10485760
+      - LOG_LOGIN_BACKUP_COUNT=5
+      - DB_STARTUP_WAIT_SECONDS=30
+      - APP_MODE=full
+      - APP_SESSION_MAX_AGE_DAYS=7
+      - APP_UPDATE_CHECK=true
+      - APP_PROXY_ADVISORY=true
+      - DB_HOST=${DB_HOST}
+      - DB_PASSWORD=${DB_PASSWORD}
+      - MAXMINDDB_USER_ID=${MAXMINDDB_USER_ID}
+      - MAXMINDDB_LICENSE_KEY=${MAXMINDDB_LICENSE_KEY}
+      - MAP_CARTO_API_KEY=${MAP_CARTO_API_KEY}
+    ports:
+      - 8000:8000/tcp
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/swag/log/nginx:/var/log/access:ro
+      - ${APPFOLDER}/geometrikks/geoip:/app/data/geoip:rw
+      - ${APPFOLDER}/geometrikks/logs:/app/logs:rw
+    stop_grace_period: 20s
+networks:
+  proxy:
+    driver: bridge
+    external: true

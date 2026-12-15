@@ -1,0 +1,29 @@
+---
+services:
+  liebherr2mqtt:
+    hostname: liebherr2mqtt
+    container_name: liebherr2mqtt
+    image: ghcr.io/ripleyxlr8/liebherr2mqtt:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=Europe/Paris
+      - MQTT_PORT=1883
+      - MQTT_USER=
+      - MQTT_PASSWORD=
+      - MQTT_DISCOVERY_PREFIX=homeassistant
+      - MQTT_TOPIC_PREFIX=liebherr
+      - LIEBHERR_REFRESH_INTERVAL=900
+      - MQTT_CLIENT_ID=liebherr2mqtt
+      - LOG_LEVEL=INFO
+      - LIEBHERR_API_KEY=${LIEBHERR_API_KEY}
+      - MQTT_HOST=${MQTT_HOST}
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/liebherr2mqtt/config:/config:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

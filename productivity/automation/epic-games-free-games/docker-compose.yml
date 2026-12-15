@@ -5,22 +5,27 @@ services:
     container_name: epic-games-free-games
     image: ghcr.io/claabs/epicgames-freegames-node:latest
     restart: unless-stopped
+    # Upstream's recommended settings for the bundled Chrome (Playwright) are
+    # `init: true` and `ipc: host`, plus a 2 GB memory limit "so runaway Chromium
+    # processes do not lock up the system". This appliance refuses a host IPC
+    # namespace, so Chrome gets its own larger shared-memory area instead.
+    init: true
+    shm_size: 1gb
+    mem_limit: 2g
     environment:
-      - PGID=${PGID:-1000}
-      - PUID=${PUID:-1000}
       - TZ=${TZ:-UTC}
+      # The only required setting: at least one account. Upstream reads it from
+      # config.json or from this variable.
+      - EMAIL=${EPIC_GAMES_EMAIL}
+      # Address the login redirect link points at (the web server only runs while a
+      # scheduled run is in progress).
+      - BASE_URL=https://epic-games-free-games.${DOMAIN}
     ports:
       - 3000:3000/tcp
     networks:
       - proxy
     volumes:
-      - ${APPFOLDER}/auto-archiver/config:/usr/app/config:rw
-    healthcheck:
-      test: ["CMD-SHELL", "wget --no-verbose --tries=1 --spider http://127.0.0.1:3000/ || exit 1"]
-      interval: 30s
-      timeout: 10s
-      retries: 3
-      start_period: 30s
+      - ${APPFOLDER}/epic-games-free-games/config:/usr/app/config:rw
     labels:
       - "traefik.enable=true"
       - "traefik.docker.network=proxy"

@@ -1,0 +1,25 @@
+---
+services:
+  pictaria:
+    hostname: pictaria
+    container_name: pictaria
+    image: ghcr.io/pictaria-ai/pictaria-server:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - IMMICH_BASE_URL=${IMMICH_BASE_URL}
+      - IMMICH_API_KEY=${IMMICH_API_KEY}
+      - APP_PASSWORD=${APP_PASSWORD}
+    ports:
+      - 4080:4080/tcp
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/pictaria:/data:rw
+    user: 99:100
+networks:
+  proxy:
+    driver: bridge
+    external: true

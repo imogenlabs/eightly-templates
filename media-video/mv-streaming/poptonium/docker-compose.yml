@@ -1,0 +1,32 @@
+---
+services:
+  poptonium:
+    hostname: poptonium
+    container_name: poptonium
+    image: ghcr.io/benjafin/poptonium:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=
+      - MDBLIST_API_KEY=
+      - OVERSEERR_URL=
+      - OVERSEERR_API_KEY=
+      - OPENSUBTITLES_API_KEY=
+      - OPENSUBTITLES_USERNAME=
+      - OPENSUBTITLES_PASSWORD=
+      - PUBLIC_URL=
+      - SUBTITLE_PATH_MAP=
+      - PLEX_URL=${PLEX_URL}
+      - PLEX_TOKEN=${PLEX_TOKEN}
+    ports:
+      - 3654:8085/tcp
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/poptonium:/data:rw
+      - ${POOL_ROOT:-/mnt}/media:/media:ro
+networks:
+  proxy:
+    driver: bridge
+    external: true

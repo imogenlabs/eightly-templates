@@ -1,0 +1,41 @@
+---
+services:
+  jellyfin-poster-manager:
+    hostname: jellyfin-poster-manager
+    container_name: jellyfin-poster-manager
+    image: ghcr.io/thecommishdeuce/jellyfin-poster-manager:latest
+    restart: unless-stopped
+    environment:
+      - PGID=100
+      - PUID=99
+      - TZ=UTC
+      - INCLUDE_COLLECTIONS=false
+      - TMDB_API_KEY=
+      - TPDB_BASE_URL=https://theposterdb.com
+      - TPDB_SEARCH_URL_TEMPLATE=https://theposterdb.com/search?term={query}
+      - WEB_HOST=0.0.0.0
+      - WEB_PORT=5001
+      - DEBUG=false
+      - MAX_POSTERS_PER_ITEM=18
+      - MAX_TPDB_SETS_PER_ITEM=30
+      - TPDB_BATCH_DELAY_SEC=1.5
+      - TPDB_PICKER_CACHE_MAX_AGE_DAYS=7
+      - TPDB_DEBUG_SNAPSHOTS=false
+      - UMASK=002
+      - JELLYFIN_URL=${JELLYFIN_URL}
+      - JELLYFIN_API_KEY=${JELLYFIN_API_KEY}
+      - TPDB_EMAIL=${TPDB_EMAIL}
+      - TPDB_PASSWORD=${TPDB_PASSWORD}
+      - SECRET_KEY=${SECRET_KEY}
+    ports:
+      - 5001:5001/tcp
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/jellyfin-poster-manager/data:/app/data:rw
+      - ${APPFOLDER}/jellyfin-poster-manager/cache:/app/cache:rw
+      - ${APPFOLDER}/jellyfin-poster-manager/logs:/app/logs:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

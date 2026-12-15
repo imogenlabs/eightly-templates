@@ -6,15 +6,15 @@ services:
     image: ghcr.io/seaweedbraincy/jellyfin-newsletter:latest
     restart: unless-stopped
     environment:
-      - PGID=${PGID:-1000}
-      - PUID=${PUID:-1000}
-      - TZ=America/New_York
-      - USER_UID=1000
-      - GROUP_GID=1000
+      # the project's compose file names these three; the old GROUP_GID name is not one of them
+      - USER_UID=${PUID:-1000}
+      - USER_GID=${PGID:-1000}
+      - TZ=${TZ:-UTC}
     networks:
       - proxy
     volumes:
-      - ${APPFOLDER}/jellyfin-newsletter/:/app/config:rw
+      # config.yml (Jellyfin address and API key, TMDB key, SMTP login, recipients) lives here; the owner writes it
+      - ${APPFOLDER}/jellyfin-newsletter:/app/config:rw
 networks:
   proxy:
     driver: bridge

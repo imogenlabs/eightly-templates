@@ -3,22 +3,22 @@ services:
   borgmatic:
     hostname: borgmatic
     container_name: borgmatic
-    image: ghcr.io/borgmatic-collective/borgmatic
+    image: ghcr.io/borgmatic-collective/borgmatic:latest
     restart: unless-stopped
+    stop_grace_period: 10m
     environment:
-      - PGID=${PGID:-1000}
-      - PUID=${PUID:-1000}
-      - TZ=America/New_York
+      - TZ=${TZ:-UTC}
+      - BORG_PASSPHRASE=${BORG_PASSPHRASE}
     networks:
       - proxy
     volumes:
-      - ${POOL_ROOT:-/mnt}/data/borgmatic/source:/opt/data:ro
-      - ${POOL_ROOT:-/mnt}/data/borgmatic/repository:/opt/borg-repository:rw
-      - ${APPFOLDER}/borgmatic/cache:/root/.cache/borg:rw
+      - ${POOL_ROOT:-/mnt}/data/borgmatic/source:/mnt/source:ro
+      - ${POOL_ROOT:-/mnt}/data/borgmatic/repository:/mnt/borg-repository:rw
       - ${APPFOLDER}/borgmatic/config:/etc/borgmatic.d:rw
       - ${APPFOLDER}/borgmatic/borg_keys:/root/.config/borg:rw
-      - ${APPFOLDER}/borgmatic/state:/root/.local/state/borgmatic:rw
       - ${APPFOLDER}/borgmatic/ssh_keys:/root/.ssh:rw
+      - ${APPFOLDER}/borgmatic/cache:/root/.cache/borg:rw
+      - ${APPFOLDER}/borgmatic/state:/root/.local/state/borgmatic:rw
 networks:
   proxy:
     driver: bridge

@@ -1,10 +1,19 @@
----
 services:
   honeygain:
     hostname: honeygain
     container_name: honeygain
     image: honeygain/honeygain
     restart: unless-stopped
+    # Honeygain's Docker Hub page: run with -tou-accept -email -pass -device. The account
+    # is the owner's own Honeygain account, so email and password are theirs to enter.
+    command:
+      - -tou-accept
+      - -email
+      - ${HG_ACCOUNT_EMAIL}
+      - -pass
+      - ${HG_ACCOUNT_PASSWORD}
+      - -device
+      - ${HG_DEVICE_NAME:-eightly}
     environment:
       - PGID=${PGID:-1000}
       - PUID=${PUID:-1000}

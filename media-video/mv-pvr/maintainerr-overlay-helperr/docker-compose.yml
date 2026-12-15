@@ -9,8 +9,19 @@ services:
       - PGID=${PGID:-1000}
       - PUID=${PUID:-1000}
       - TZ=${TZ:-UTC}
+      - UMASK=022
       - PLEX_URL=http://plex:32400
+      - PLEX_TOKEN=${PLEX_TOKEN}
       - MAINTAINERR_URL=http://maintainerr:6246
+      - RUN_ON_CREATION=true
+      - CRON_SCHEDULE=0 */8 * * *
+      - REAPPLY_OVERLAY=true
+      - RESET_OVERLAY=false
+      - USE_DAYS=true
+      - IMAGE_SAVE_PATH=/images
+      - ORIGINAL_IMAGE_PATH=/images/originals
+      - TEMP_IMAGE_PATH=/images/temp
+      - FONT_PATH=/fonts/AvenirNextLTPro-Bold.ttf
       - FONT_COLOR=#FFFFFF
       - FONT_SIZE=3.2
       - BACK_COLOR=#B20710
@@ -20,32 +31,21 @@ services:
       - VERTICAL_OFFSET=3
       - HORIZONTAL_ALIGN=${HORIZONTAL_ALIGN:-center}
       - VERTICAL_ALIGN=${VERTICAL_ALIGN:-top}
-      - RESET_OVERLAY=false
-      - REAPPLY_OVERLAY=true
       - DATE_FORMAT=${DATE_FORMAT:-MMM d}
       - ENABLE_DAY_SUFFIX=false
-      - USE_DAYS=true
       - ENABLE_UPPERCASE=false
       - OVERLAY_TEXT=Leaving
       - TEXT_TODAY=Last chance to watch
       - TEXT_DAY=Gone tomorrow
       - TEXT_DAYS=Gone in {0} days
       - PLEX_COLLECTION_ORDER=${PLEX_COLLECTION_ORDER:-asc}
-      - PROCESS_COLLECTIONS=Leaving Soon
+      - PROCESS_COLLECTIONS=Movies Leaving Soon, TV Programmes Leaving Soon
       - LANGUAGE=en-US
-      - CRON_SCHEDULE=0 */8 * * *
-      - RUN_ON_CREATION=true
-      - IMAGE_SAVE_PATH=/images
-      - ORIGINAL_IMAGE_PATH=/images/originals
-      - TEMP_IMAGE_PATH=/images/temp
-      - FONT_PATH=/fonts/font.ttf
-      - UMASK=022
     networks:
       - proxy
     volumes:
       - ${APPFOLDER}/maintainerr_overlay_helperr/images:/images:rw
-      - ${APPFOLDER}/maintainerr_overlay_helperr/fonts:/fonts:rw
-      - ${APPFOLDER}/maintainerr-overlay-helperr/plexmeta:/plexmeta:rw
+      - ${APPFOLDER}/plex/config/Library/Application Support/Plex Media Server/Metadata:/plexmeta:rw
 networks:
   proxy:
     driver: bridge

@@ -6,11 +6,13 @@ services:
     image: shayaantx/botdarr
     restart: unless-stopped
     environment:
-      - PGID=${PGID:-1000}
-      - PUID=${PUID:-1000}
       - TZ=${TZ:-UTC}
-      - RADARR_DEFAULT_PROFILE=HD-1080p
-      - RADARR_PATH=/media
+      - TELEGRAM_TOKEN=${TELEGRAM_TOKEN}
+      - TELEGRAM_PRIVATE_CHANNELS=${TELEGRAM_PRIVATE_CHANNELS}
+      - RADARR_URL=${RADARR_URL}
+      - RADARR_TOKEN=${RADARR_TOKEN}
+      - RADARR_DEFAULT_PROFILE=${RADARR_DEFAULT_PROFILE}
+      - RADARR_PATH=${RADARR_PATH}
       - COMMAND_PREFIX=!
     networks:
       - proxy

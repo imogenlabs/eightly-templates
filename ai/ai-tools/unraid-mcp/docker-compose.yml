@@ -1,0 +1,26 @@
+---
+services:
+  unraid-mcp:
+    hostname: unraid-mcp
+    container_name: unraid-mcp
+    image: ghcr.io/dinglebear-ai/unraid-mcp:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - UNRAID_MCP_PORT=6970
+      - UNRAID_VERIFY_SSL=true
+      - UNRAID_ALLOW_INSECURE_TLS=false
+      - UNRAID_MCP_LOG_LEVEL=INFO
+      - UNRAID_API_URL=${UNRAID_API_URL}
+      - UNRAID_API_KEY=${UNRAID_API_KEY}
+      - UNRAID_MCP_BEARER_TOKEN=${UNRAID_MCP_BEARER_TOKEN}
+    ports:
+      - 6970:6970/tcp
+    networks:
+      - proxy
+networks:
+  proxy:
+    driver: bridge
+    external: true

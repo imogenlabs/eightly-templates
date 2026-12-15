@@ -1,0 +1,24 @@
+---
+services:
+  panelsxr:
+    hostname: panelsxr
+    container_name: panelsxr
+    image: dervish/panelsxr:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - PANEL_USER=panel
+      - PANEL_PASSWORD=
+      - PANEL_AUTH=
+      - KOMGA_URL=${KOMGA_URL}
+      - KOMGA_API_KEY=${KOMGA_API_KEY}
+    ports:
+      - 8677:80/tcp
+    networks:
+      - proxy
+networks:
+  proxy:
+    driver: bridge
+    external: true

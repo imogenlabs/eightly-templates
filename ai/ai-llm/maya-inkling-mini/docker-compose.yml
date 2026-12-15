@@ -1,0 +1,38 @@
+---
+services:
+  maya-inkling-mini:
+    hostname: maya-inkling-mini
+    container_name: maya-inkling-mini
+    image: 0x1917/maya-inkling-mini:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - CONFIG=ik2-mini
+      - MAX_CONTEXT=65536
+      - IDLE_UNLOAD=0
+      - PARALLEL=1
+      - IK2_SLOT_RAM_GB=4
+      - MAYA_API_KEY=${MAYA_API_KEY}
+    ports:
+      - 18000:18000/tcp
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/maya-inkling-mini:/data:rw
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              count: all
+              capabilities:
+                - gpu
+    ulimits:
+      memlock: -1
+    stop_grace_period: 60s
+networks:
+  proxy:
+    driver: bridge
+    external: true

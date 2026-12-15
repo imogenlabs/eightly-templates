@@ -3,16 +3,15 @@ services:
   membarr:
     hostname: membarr
     container_name: membarr
-    image: yoruio/membarr
+    image: yoruio/membarr:latest
     restart: unless-stopped
     environment:
-      - PGID=${PGID:-1000}
-      - PUID=${PUID:-1000}
       - TZ=${TZ:-UTC}
+      - token=${DISCORD_BOT_TOKEN}
     networks:
       - proxy
     volumes:
-      - ${APPFOLDER}/membarr/:/app/app/config:rw
+      - ${APPFOLDER}/membarr:/app/app/config:rw
 networks:
   proxy:
     driver: bridge

@@ -1,0 +1,27 @@
+---
+services:
+  emby-insights:
+    hostname: emby-insights
+    container_name: emby-insights
+    image: ghcr.io/mrt187/emby-insights:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - COOKIE_SECURE=true
+      - TRUSTED_PROXIES=
+      - EMBY_BASE_URL=${EMBY_BASE_URL}
+      - EMBY_ADMIN_API_KEY=${EMBY_ADMIN_API_KEY}
+      - POSTGRES_PASSWORD=${POSTGRES_PASSWORD}
+      - APP_ENCRYPTION_KEY=${APP_ENCRYPTION_KEY}
+    ports:
+      - 8081:8080/tcp
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/emby-insights:/config:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

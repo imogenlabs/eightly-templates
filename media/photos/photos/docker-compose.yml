@@ -1,0 +1,29 @@
+---
+services:
+  photos:
+    hostname: photos
+    container_name: photos
+    image: ghcr.io/bdlnaredi/photos-server:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=Asia/Kolkata
+      - DB_PORT=5433
+      - DB_USERNAME=postgres
+      - DB_DATABASE_NAME=immich
+      - REDIS_PORT=6380
+      - IMMICH_MACHINE_LEARNING_URL=http://YOUR-UNRAID-IP:3004
+      - DB_HOSTNAME=${DB_HOSTNAME}
+      - DB_PASSWORD=${DB_PASSWORD}
+      - REDIS_HOSTNAME=${REDIS_HOSTNAME}
+    ports:
+      - 2283:2283/tcp
+    networks:
+      - proxy
+    volumes:
+      - ${POOL_ROOT:-/mnt}/photos:/data:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

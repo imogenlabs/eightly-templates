@@ -5,24 +5,24 @@ services:
     container_name: signtools
     image: signtools/signtools
     restart: unless-stopped
+    # SignTools reads signer-cfg.yml, lets matching environment variables override it, and
+    # rewrites the file at every start (src/config/config.go), so the settings live here and
+    # no config file has to be placed by hand. Builder: GitHub Actions, the setup INSTALL.md
+    # calls the easiest (a copy of SignTools-CI in the owner's GitHub account).
     environment:
-      - PGID=${PGID:-1000}
-      - PUID=${PUID:-1000}
       - TZ=${TZ:-UTC}
+      - BUILDER_GITHUB_ENABLE=true
+      - BUILDER_GITHUB_ORG_NAME=${SIGNTOOLS_GITHUB_ORG}
+      - BUILDER_GITHUB_TOKEN=${SIGNTOOLS_GITHUB_TOKEN}
+      - BUILDER_GITHUB_REPO_NAME=${SIGNTOOLS_GITHUB_REPO:-SignTools-CI}
+      # The address the builder calls back on; it must be reachable from the internet.
+      - SERVER_URL=https://signtools.${DOMAIN}
     ports:
       - 8080:8080/tcp
     networks:
       - proxy
     volumes:
-      - ${APPFOLDER}/signtools/signer-cfg.yml:/signer-cfg.yml:rw
       - ${APPFOLDER}/signtools/data:/data:rw
-      - ${APPFOLDER}/signtools/data/profiles/:/data/profiles/:rw
-    healthcheck:
-      test: ["CMD-SHELL", "wget --no-verbose --tries=1 --spider http://127.0.0.1:8080/ || exit 1"]
-      interval: 30s
-      timeout: 10s
-      retries: 3
-      start_period: 30s
     labels:
       - "traefik.enable=true"
       - "traefik.docker.network=proxy"

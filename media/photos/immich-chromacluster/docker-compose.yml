@@ -1,0 +1,25 @@
+---
+services:
+  immich-chromacluster:
+    hostname: immich-chromacluster
+    container_name: immich-chromacluster
+    image: ghcr.io/nishantjh/immich_autoalbums:latest
+    restart: unless-stopped
+    environment:
+      - PGID=100
+      - PUID=99
+      - TZ=UTC
+      - IMMICH_URL=http://192.168.1.50:2283
+      - SCAN_INTERVAL_HOURS=6
+      - DATA_DIR=/app/data
+      - IMMICH_API_KEY=${IMMICH_API_KEY}
+    ports:
+      - 3000:3000/tcp
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/immich_chromacluster:/app/data:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

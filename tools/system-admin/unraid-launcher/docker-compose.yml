@@ -1,0 +1,30 @@
+---
+services:
+  unraid-launcher:
+    hostname: unraid-launcher
+    container_name: unraid-launcher
+    image: ghcr.io/wranglatang/unraid-launcher:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - TAILSCALE_HOSTNAME=
+      - DEMO_MODE=false
+      - UNRAID_URL=${UNRAID_URL}
+      - UNRAID_API_KEY=${UNRAID_API_KEY}
+    ports:
+      - 9999:3000/tcp
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/unraid-launcher/data:/data:rw
+    user: 99:100
+    security_opt:
+      - no-new-privileges:true
+    cap_drop:
+      - ALL
+networks:
+  proxy:
+    driver: bridge
+    external: true

@@ -1,0 +1,25 @@
+---
+services:
+  tidbyt-unraid:
+    hostname: tidbyt-unraid
+    container_name: tidbyt-unraid
+    image: ghcr.io/cmalec/tidbyt-unraid:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=America/Los_Angeles
+      - TIDBYT_API_BASE=https://api.tidbyt.com/v0
+      - UPDATE_INTERVAL=3600
+      - METRICS=cpu,ram,array,uptime
+      - TEMP_UNIT=F
+      - UNRAID_URL=${UNRAID_URL}
+      - UNRAID_API_KEY=${UNRAID_API_KEY}
+      - TIDBYT_DEVICE_ID=${TIDBYT_DEVICE_ID}
+      - TIDBYT_API_KEY=${TIDBYT_API_KEY}
+    networks:
+      - proxy
+networks:
+  proxy:
+    driver: bridge
+    external: true

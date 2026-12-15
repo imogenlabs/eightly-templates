@@ -1,28 +1,22 @@
----
 services:
   everything-presence-mmwave-configurator:
     hostname: everything-presence-mmwave-configurator
     container_name: everything-presence-mmwave-configurator
-    image: everythingsmarthome/everything-presence-mmwave-configurator
+    image: everythingsmarthome/everything-presence-mmwave-configurator:latest
     restart: unless-stopped
     environment:
-      - PGID=${PGID:-1000}
-      - PUID=${PUID:-1000}
       - TZ=${TZ:-UTC}
       - HA_BASE_URL=${HA_BASE_URL}
       - HA_LONG_LIVED_TOKEN=${HA_LONG_LIVED_TOKEN}
+      - APP_PORT=42069
+      - FIRMWARE_LAN_PORT=38080
     ports:
       - 42069:42069/tcp
+      - 38080:38080/tcp
     networks:
       - proxy
     volumes:
-      - ${APPFOLDER}/everything-presence-zone-configurator:/config/everything-presence-zone-configurator:rw
-    healthcheck:
-      test: ["CMD-SHELL", "wget --no-verbose --tries=1 --spider http://127.0.0.1:42069/ || exit 1"]
-      interval: 30s
-      timeout: 10s
-      retries: 3
-      start_period: 30s
+      - ${APPFOLDER}/everything-presence-mmwave-configurator/config:/config:rw
     labels:
       - "traefik.enable=true"
       - "traefik.docker.network=proxy"

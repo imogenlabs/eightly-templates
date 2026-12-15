@@ -1,4 +1,3 @@
----
 services:
   reddit-post-notifier:
     hostname: reddit-post-notifier
@@ -14,6 +13,8 @@ services:
     networks:
       - proxy
     volumes:
+      # Owner's own file: Apprise notification URLs, Reddit client id and secret, subreddits to watch.
+      # Layout: config.yaml.example in the project repository.
       - ${APPFOLDER}/reddit-post-notifier/config.yaml:/app/config.yaml:rw
 networks:
   proxy:

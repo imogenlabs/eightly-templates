@@ -6,6 +6,13 @@ published, and its GitHub release lists every app folder added, changed, hidden 
 
 A pull request that changes an app folder adds its entry here, under the next release's name.
 
+## catalog-2026.12.14.4
+
+More apps from the Unraid community list, and apps rewritten from each project's own documentation so they start. Each one was installed on an Eight.ly test box through the App Store screens and stayed up. Apps that need something only the owner has (an account, key or server address of their own, or a device) ask for it on the install form and start once it is entered.
+
+- **New:** curatarr, discodrome, emby-insights, Finalarr, geometrikks, hikvision-unifi-fire-bridge, HoYo-Code-Sender, im-overdue, immich-photo-manager, immich_chromacluster, Indexarr, IPTV-Tunerr, Jellyfin Auto Collections, jellyfin-poster-manager, Jellynouncer, lidarr-similar, liebherr2mqtt, Linkdinger, LivePoster, Maya-Inkling-Mini, MediaOps, Mqtt Camera Ai Monitor, mqtt-exporter, online-forever, OPNsense-Exporter, PanelsXR, Paperless-NGX-MCP, Photos, pictaria, plex-exporter, plex-language-sync, PocketID-App-Launcher, poptonium, Posteryard, Rollerblades, Screen-Clash, seadex-scout, seerrcompanion, telegram-slskd-local-bot, tidbyt-unraid, uchiyomi, unifi-switchboard, Unraid-Cloudflared-Tunnel, unraid-launcher, Unraid-MCP, VaultRequestrr, Vetoarr, vidva, VoidPort, vpn-sentinel-server, Zoraxy.
+- **Changed:** Addarr, Ambientweather2Mqtt, Beoradioscrobbler, Borgmatic, Botdarr, Cially, Cloudflare Ddns, Ddns, Decluttarr, Dell Idrac Fan Controller, Dooropener, Emboxd, Enet2Mqtt, Epic Games Free Games, Everything Presence Mmwave Configurator, Flixpatrol Top 10 On Trakt, Govee2Mqtt, Honeygain, Iptv Proxy, Jellyfin Newsletter, Jmusicbot, Join Bot, Kubetail, Libation, Localtonet, Mainfrezzer Pelican Wing, Mainfrezzer Wireguard Client, Maintainerr Overlay Helperr, Membarr, Mycrypto, Nebula Sync, Nzbgetvpn, Passthroughvpn, Peertube, Pelican Wing, pellu-home, Plexwatch, Prefetcharr, Pterodactyl Daemons, Purgarr, Pushbits, Recipes, Reddit Post Notifier, Romm Comm, Scraparr, Signtools, Speech To Phrase, Speedrr, Starbound Gog Server, Sudhanplayz Discord Musicbot V5, Syncarr, Taggarr, Teleradarr, Text Generation Webui, Tubearchivist, Watchlistarr, Whatseerr, Youdis.
+
 ## catalog-2026.12.14.3
 
 New apps from the Unraid community list, and apps whose settings now match their Unraid template. Each one was installed on an Eight.ly test box through the App Store screens and its page or port answered before it was added.

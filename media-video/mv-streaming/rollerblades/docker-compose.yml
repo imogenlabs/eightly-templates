@@ -1,18 +1,21 @@
----
 services:
   rollerblades:
     hostname: rollerblades
     container_name: rollerblades
     image: ghcr.io/jcostom/rollerblades:latest
     restart: unless-stopped
+    user: "${PUID:-1000}:${PGID:-1000}"
     environment:
-      - PGID=${PGID:-1000}
-      - PUID=${PUID:-1000}
       - TZ=${TZ:-UTC}
+      - HOST=${PLEX_HOST}
+      - TOKEN=${PLEX_TOKEN}
     networks:
       - proxy
     volumes:
-      - ${APPFOLDER}/rollerblades/config:/config:rw
+      # prerolls.json lists which preroll video plays on which day; a working starter file is installed here, edit it in place
+      - ${APPFOLDER}/rollerblades/config/prerolls.json:/config/prerolls.json:rw
+      # your preroll videos, at the paths prerolls.json names (for example /prerolls/holiday/christmas.mp4)
+      - ${APPFOLDER}/rollerblades/prerolls:/prerolls:ro
 networks:
   proxy:
     driver: bridge

@@ -1,0 +1,66 @@
+---
+services:
+  posteryard:
+    hostname: posteryard
+    container_name: posteryard
+    image: ghcr.io/sandobserver/posteryard:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - PLEX_URL=
+      - PLEX_TOKEN=
+      - WEBHOOK_SECRET=
+      - DRY_RUN=true
+      - LIBRARIES=Movies,TV Shows
+      - STREAMING_REGIONS=
+      - NETWORK_MARKS=false
+      - NOTIFY_URLS=
+      - NOTIFY_EVENTS=problems
+      - JELLYFIN_URL=
+      - JELLYFIN_API_KEY=
+      - EMBY_URL=
+      - EMBY_API_KEY=
+      - MAINTAINERR_URL=
+      - FANART_API_KEY=
+      - APPLE_ART=false
+      - TEXT_CHECK=true
+      - ONLY_RATING_KEYS=
+      - QUALITY_MIN_VIDEO=2160
+      - QUALITY_MIN_HDR=hdr10
+      - QUALITY_MIN_AUDIO=atmos
+      - QUALITY_ACCESSIBILITY=
+      - STATUS_LABELS=true
+      - EPISODE_THUMBNAILS=plain
+      - LOGO_LANGUAGES=en
+      - PREFER_WORDMARK=true
+      - COLLECTION_POSTERS=false
+      - LIVE_TV=false
+      - SERVICE_COLLECTIONS=false
+      - SWEEP_MINUTES=15
+      - DAILY_AT=04:15
+      - HEARTBEAT_URL=
+      - LOG_LEVEL=info
+      - TMDB_API_KEY=${TMDB_API_KEY}
+    ports:
+      - 8098:8000/tcp
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/posteryard:/data:rw
+    user: 99:100
+    init: true
+    read_only: true
+    tmpfs:
+      - /tmp
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+    mem_limit: 1536m
+    pids_limit: 512
+networks:
+  proxy:
+    driver: bridge
+    external: true

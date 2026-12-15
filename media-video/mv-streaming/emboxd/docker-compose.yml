@@ -1,26 +1,22 @@
----
 services:
   emboxd:
     hostname: emboxd
     container_name: emboxd
-    image: ghcr.io/computer-geek64/emboxd:v0.1.0
+    image: ghcr.io/computer-geek64/emboxd:latest
     restart: unless-stopped
     environment:
-      - PGID=${PGID:-1000}
-      - PUID=${PUID:-1000}
       - TZ=${TZ:-UTC}
     ports:
       - 8080:80/tcp
     networks:
       - proxy
-    volumes:
-      - ${APPFOLDER}/emboxd/config:/config:ro
-    healthcheck:
-      test: ["CMD-SHELL", "wget --no-verbose --tries=1 --spider http://127.0.0.1:80/ || exit 1"]
-      interval: 30s
-      timeout: 10s
-      retries: 3
-      start_period: 30s
+    # The image starts with `emboxd -c /config/config.yaml` and panics when that
+    # file is missing. The file is written below from the install form: the Emby
+    # user and the Letterboxd account it is linked to. Emby then sends its
+    # webhook to http://<this address>:8080/emby/webhook.
+    configs:
+      - source: emboxd_config
+        target: /config/config.yaml
     labels:
       - "traefik.enable=true"
       - "traefik.docker.network=proxy"
@@ -31,6 +27,15 @@ services:
       - "traefik.http.routers.emboxd-rtr.middlewares=chain-authelia@file"
       - "traefik.http.routers.emboxd-rtr.service=emboxd-svc"
       - "traefik.http.services.emboxd-svc.loadbalancer.server.port=80"
+configs:
+  emboxd_config:
+    content: |
+      users:
+        - emby:
+            username: '${EMBOXD_EMBY_USERNAME}'
+          letterboxd:
+            username: '${EMBOXD_LETTERBOXD_USERNAME}'
+            password: '${EMBOXD_LETTERBOXD_PASS}'
 networks:
   proxy:
     driver: bridge

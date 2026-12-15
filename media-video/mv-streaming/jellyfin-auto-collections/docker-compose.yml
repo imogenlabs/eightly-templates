@@ -6,10 +6,17 @@ services:
     image: ghcr.io/ghomashudson/jellyfin-auto-collections:latest
     restart: unless-stopped
     environment:
-      - PGID=${PGID:-1000}
-      - PUID=${PUID:-1000}
-      - TZ=Europe/London
-      - CRONTAB=0 0 * * *
-    network_mode: host
+      - TZ=${TZ:-UTC}
+      - CRONTAB=${CRONTAB:-0 0 * * *}
+      - JELLYFIN_SERVER_URL=${JELLYFIN_SERVER_URL}
+      - JELLYFIN_API_KEY=${JELLYFIN_API_KEY}
+      - JELLYFIN_USER_ID=${JELLYFIN_USER_ID}
+    networks:
+      - proxy
     volumes:
-      - ${APPFOLDER}/jellyfin-auto-collections/app/config:/app/config:rw
+      # the entrypoint reads /app/config/config.yaml; the store writes the shipped default there (seed/config.yaml) on first install
+      - ${APPFOLDER}/jellyfin-auto-collections/config/config.yaml:/app/config/config.yaml:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

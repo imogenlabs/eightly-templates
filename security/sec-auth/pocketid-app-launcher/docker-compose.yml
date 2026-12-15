@@ -1,0 +1,35 @@
+---
+services:
+  pocketid-app-launcher:
+    hostname: pocketid-app-launcher
+    container_name: pocketid-app-launcher
+    image: ghcr.io/kc9wwh/app-launcher:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - CUSTOM_LOGO=
+      - CUSTOM_LOGO_DARK=
+      - CUSTOM_LOGO_LIGHT=
+      - UPTIME_KUMA_URL=
+      - UPTIME_KUMA_SLUG=
+      - PUBLIC_LAUNCHER_TITLE=
+      - DISCORD_WEBHOOK_URL=
+      - DISCORD_USER_ID=
+      - POCKET_ID_URL=${POCKET_ID_URL}
+      - POCKET_ID_API_KEY=${POCKET_ID_API_KEY}
+      - OIDC_CLIENT_ID=${OIDC_CLIENT_ID}
+      - OIDC_CLIENT_SECRET=${OIDC_CLIENT_SECRET}
+      - PUBLIC_APP_URL=${PUBLIC_APP_URL}
+      - AUTH_SECRET=${AUTH_SECRET}
+    ports:
+      - 3000:3000/tcp
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/pocketid-app-launcher/app/logs/:/app/logs/:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

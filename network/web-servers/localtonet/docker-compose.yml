@@ -1,4 +1,3 @@
----
 services:
   localtonet:
     hostname: localtonet
@@ -9,6 +8,8 @@ services:
       - PGID=${PGID:-1000}
       - PUID=${PUID:-1000}
       - TZ=${TZ:-UTC}
+      # The owner's AuthToken from their Localtonet dashboard (AuthTokens page).
+      - LOCALTONET_AUTH_TOKEN=${LOCALTONET_ACCOUNT_TOKEN}
     networks:
       - proxy
 networks:
