@@ -7,14 +7,22 @@ services:
     restart: unless-stopped
     # Host networking is required: the Govee LAN API uses UDP 4001-4003 and multicast discovery.
     network_mode: host
+    depends_on:
+      - mosquitto
     environment:
       - TZ=${TZ:-UTC}
-      - GOVEE_MQTT_HOST=${GOVEE_MQTT_HOST}
+      - GOVEE_MQTT_HOST=${GOVEE_MQTT_HOST:-127.0.0.1}
       - GOVEE_MQTT_PORT=${GOVEE_MQTT_PORT:-1883}
-      - GOVEE_MQTT_USER=${GOVEE_MQTT_USER:-}
-      - GOVEE_MQTT_PASSWORD=${GOVEE_MQTT_PASSWORD:-}
-      - GOVEE_EMAIL=${GOVEE_EMAIL}
-      - GOVEE_PASSWORD=${GOVEE_PASSWORD}
-      - GOVEE_API_KEY=${GOVEE_API_KEY}
       - GOVEE_TEMPERATURE_SCALE=${GOVEE_TEMPERATURE_SCALE:-C}
       - RUST_LOG_STYLE=always
+    volumes:
+      - ${APPFOLDER}/govee2mqtt/app/.env:/app/.env:rw
+
+  mosquitto:
+    container_name: govee2mqtt-mosquitto
+    image: eclipse-mosquitto:latest
+    restart: unless-stopped
+    ports:
+      - "1883:1883/tcp"
+    volumes:
+      - ${APPFOLDER}/govee2mqtt/mosquitto/config/mosquitto.conf:/mosquitto/config/mosquitto.conf:rw

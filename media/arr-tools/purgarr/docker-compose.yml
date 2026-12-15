@@ -6,15 +6,38 @@ services:
     image: ghcr.io/steveharsant/purgarr:latest
     restart: unless-stopped
     environment:
-      - PGID=${PGID:-1000}
-      - PUID=${PUID:-1000}
       - TZ=${TZ:-UTC}
+      - QBIT_URL=${QBIT_URL}
+      - QBIT_USER=${QBIT_USER:-admin}
+      - QBIT_PASSWORD=${QBIT_PASSWORD}
+      - SONARR_URL=${SONARR_URL}
+      - SONARR_API_KEY=${SONARR_API_KEY}
+      - RADARR_URL=${RADARR_URL}
+      - RADARR_API_KEY=${RADARR_API_KEY}
       - PURGE_STALLED=True
+      - PURGE_IMPORTED=True
       - PURGE_IMPORTED_INTERVAL=600
       - DELETE_FILES=True
-      - QBIT_URL=http://url:port
+    ports:
+      - 9891:9891/tcp
     networks:
       - proxy
+    healthcheck:
+      test: ["CMD-SHELL", "wget -q -O /dev/null http://127.0.0.1:9891/ || exit 1"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 30s
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.purgarr-rtr.entrypoints=https"
+      - "traefik.http.routers.purgarr-rtr.rule=Host(`purgarr.${DOMAIN}`)"
+      - "traefik.http.routers.purgarr-rtr.tls=true"
+      - "traefik.http.routers.purgarr-rtr.tls.certresolver=cloudflare"
+      - "traefik.http.routers.purgarr-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.purgarr-rtr.service=purgarr-svc"
+      - "traefik.http.services.purgarr-svc.loadbalancer.server.port=9891"
 networks:
   proxy:
     driver: bridge
