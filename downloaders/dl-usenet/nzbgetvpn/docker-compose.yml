@@ -3,19 +3,56 @@ services:
   nzbgetvpn:
     hostname: nzbgetvpn
     container_name: nzbgetvpn
-    image: jshridha/docker-nzbgetvpn
+    image: jshridha/docker-nzbgetvpn:latest
     restart: unless-stopped
+    # WireGuard needs privileged mode and this sysctl (the project's docs);
+    # OpenVPN alone needs only NET_ADMIN.
+    privileged: true
+    sysctls:
+      - net.ipv4.conf.all.src_valid_mark=1
     environment:
       - PGID=${PGID:-1000}
       - PUID=${PUID:-1000}
       - TZ=${TZ:-UTC}
-      - VPN_PROV=${VPN_PROV}
+      - UMASK=002
+      - VPN_ENABLED=${VPN_ENABLED:-yes}
+      # pia needs only the account below (its WireGuard file is written on first start); airvpn and custom
+      # need the provider's .ovpn or .conf file placed in /config/openvpn or /config/wireguard.
+      - VPN_PROV=${VPN_PROV:-pia}
+      - VPN_CLIENT=${VPN_CLIENT:-wireguard}
       - VPN_USER=${VPN_USER}
       - VPN_PASS=${VPN_PASS}
+      - STRICT_PORT_FORWARD=no
+      - ENABLE_PRIVOXY=no
+      # Networks that may reach the web page while the tunnel is up (comma separated, CIDR form).
+      - LAN_NETWORK=${LAN_NETWORK:-192.168.0.0/16}
+      - NAME_SERVERS=1.1.1.1,1.0.0.1
+      - DEBUG=false
+    ports:
+      - 6789:6789/tcp
     networks:
       - proxy
-    privileged: true
+    volumes:
+      - ${APPFOLDER}/nzbgetvpn/config:/config:rw
+      - unionfs_data:/data
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.nzbgetvpn-rtr.entrypoints=https"
+      - "traefik.http.routers.nzbgetvpn-rtr.rule=Host(`nzbgetvpn.${DOMAIN}`)"
+      - "traefik.http.routers.nzbgetvpn-rtr.tls=true"
+      - "traefik.http.routers.nzbgetvpn-rtr.tls.certresolver=cloudflare"
+      - "traefik.http.routers.nzbgetvpn-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.nzbgetvpn-rtr.service=nzbgetvpn-svc"
+      - "traefik.http.services.nzbgetvpn-svc.loadbalancer.server.port=6789"
 networks:
   proxy:
     driver: bridge
     external: true
+volumes:
+  unionfs_data:
+    driver: local
+    driver_opts:
+      type: none
+      o: bind
+      device: ${POOL_ROOT:-/mnt}/data

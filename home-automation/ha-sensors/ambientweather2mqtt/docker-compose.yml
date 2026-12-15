@@ -1,28 +1,24 @@
----
 services:
   ambientweather2mqtt:
     hostname: ambientweather2mqtt
     container_name: ambientweather2mqtt
     image: ghcr.io/neilenns/ambientweather2mqtt:latest
     restart: unless-stopped
+    depends_on:
+      - ambientweather2mqtt-mosquitto
     environment:
-      - PGID=${PGID:-1000}
-      - PUID=${PUID:-1000}
       - TZ=${TZ:-UTC}
       - STATION_MAC_ADDRESS=${STATION_MAC_ADDRESS}
-      - MQTT_SERVER=${MQTT_SERVER}
+      # the built-in broker below; set MQTT_SERVER (with mqtt:// in front) to use your own broker instead
+      - MQTT_SERVER=${MQTT_SERVER:-mqtt://ambientweather2mqtt-mosquitto:1883}
+      - MQTT_USERNAME=${MQTT_USERNAME:-}
+      - MQTT_PASSWORD=${MQTT_PASSWORD:-}
       - PORT=8132
       - MQTT_REJECT_UNAUTHORIZED=false
     ports:
       - 8132:8132/tcp
     networks:
       - proxy
-    healthcheck:
-      test: ["CMD-SHELL", "wget --no-verbose --tries=1 --spider http://127.0.0.1:8132/ || exit 1"]
-      interval: 30s
-      timeout: 10s
-      retries: 3
-      start_period: 30s
     labels:
       - "traefik.enable=true"
       - "traefik.docker.network=proxy"
@@ -33,7 +29,28 @@ services:
       - "traefik.http.routers.ambientweather2mqtt-rtr.middlewares=chain-authelia@file"
       - "traefik.http.routers.ambientweather2mqtt-rtr.service=ambientweather2mqtt-svc"
       - "traefik.http.services.ambientweather2mqtt-svc.loadbalancer.server.port=8132"
+  ambientweather2mqtt-mosquitto:
+    hostname: ambientweather2mqtt-mosquitto
+    container_name: ambientweather2mqtt-mosquitto
+    image: eclipse-mosquitto:2
+    restart: unless-stopped
+    ports:
+      - 1883:1883/tcp
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/ambientweather2mqtt/mosquitto/data:/mosquitto/data:rw
+    configs:
+      - source: ambientweather2mqtt_mosquitto_conf
+        target: /mosquitto/config/mosquitto.conf
 networks:
   proxy:
     driver: bridge
     external: true
+configs:
+  ambientweather2mqtt_mosquitto_conf:
+    content: |
+      listener 1883
+      allow_anonymous true
+      persistence true
+      persistence_location /mosquitto/data/

@@ -6,17 +6,46 @@ services:
     image: itschasa/speedrr:latest
     restart: unless-stopped
     environment:
-      - PGID=${PGID:-1000}
-      - PUID=${PUID:-1000}
       - TZ=${TZ:-UTC}
       - SPEEDRR_CONFIG=/data/config.yaml
       - SPEEDRR_LOG_LEVEL=20
       - SPEEDRR_LOG_FILE_LEVEL=30
+    configs:
+      - source: speedrr_conf
+        target: /data/config.yaml
     networks:
       - proxy
-    volumes:
-      - ${APPFOLDER}/speedrr/config:/data:rw
 networks:
   proxy:
     driver: bridge
     external: true
+configs:
+  speedrr_conf:
+    # Written from the project's template config.yaml. The torrent client is the
+    # owner's own. The program reads the media_servers key even when it is empty
+    # and needs at least one module, so the media servers are left empty and the
+    # schedule module carries it.
+    content: |
+      logs_path: ./logs/
+      units: Mbit
+      min_upload: 8
+      max_upload: 15
+      min_download: 10
+      max_download: 100
+      manual_speed_algorithm_share: false
+      clients:
+        - type: ${SPEEDRR_CLIENT_TYPE:-qbittorrent}
+          url: ${SPEEDRR_CLIENT_URL}
+          username: "${SPEEDRR_CLIENT_USER}"
+          password: "${SPEEDRR_CLIENT_PASS}"
+          download_shares: 1
+          upload_shares: 1
+          https_verify: true
+      modules:
+        media_servers: []
+        schedule:
+          - start: "05:00"
+            end: "23:30"
+            days: [all]
+            upload: 60%
+            download: 40%

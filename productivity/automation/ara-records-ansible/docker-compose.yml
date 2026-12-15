@@ -1,12 +1,19 @@
-version: "3"
 services:
   ara:
     image: recordsansible/ara-api:latest
-    container_name: ara
+    container_name: ara-records-ansible
     restart: unless-stopped
     environment:
-      - PUID=${PUID:-1000}
-      - PGID=${PGID:-1000}
-      - TZ=${TZ}
+      - TZ=${TZ:-Etc/UTC}
+      - ARA_BASE_DIR=/opt/ara
+      - ARA_ALLOWED_HOSTS=['*']
+    ports:
+      - 8000:8000
     volumes:
-      - ${APPFOLDER}/ara:/config
+      - ${APPFOLDER}/ara:/opt/ara
+    networks:
+      - proxy
+networks:
+  proxy:
+    driver: bridge
+    external: true

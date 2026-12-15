@@ -3,18 +3,18 @@ services:
   join-bot:
     hostname: join-bot
     container_name: join-bot
-    image: ghcr.io/brockbreacher/join-bot
+    image: ghcr.io/brockbreacher/join-bot:latest
     restart: unless-stopped
     environment:
+      # The three settings upstream documents.
       - TOKEN=${DISCORD_BOT_TOKEN}
-      - PGID=${PGID:-1000}
-      - PUID=${PUID:-1000}
-      - TZ=${TZ:-UTC}
-      - TYPE=PLAYING
+      - ACTIVITY=${JOIN_BOT_ACTIVITY:-new members}
+      - TYPE=${JOIN_BOT_TYPE:-WATCHING}
     networks:
       - proxy
     volumes:
-      - ${APPFOLDER}/joinbot/guilds:/usr/src/app/guilds:rw
+      # One small file per server holding its join-log channel.
+      - ${APPFOLDER}/join-bot/guilds:/usr/src/app/guilds:rw
 networks:
   proxy:
     driver: bridge

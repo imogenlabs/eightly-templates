@@ -1,12 +1,23 @@
-version: "3"
 services:
   kubetail:
-    image: ghcr.io/kubetail-org/kubetail-dashboard:latest
     container_name: kubetail
+    image: ghcr.io/kubetail-org/kubetail-dashboard:latest
     restart: unless-stopped
-    environment:
-      - PUID=${PUID:-1000}
-      - PGID=${PGID:-1000}
-      - TZ=${TZ}
+    # The dashboard runs outside a cluster by pointing it at a kubeconfig file
+    # (environment desktop). Put the kubeconfig at ${APPFOLDER}/kubetail/kube/config.
+    command:
+      - "--addr=:8080"
+      - "--param=environment:desktop"
+      - "--param=kubeconfig:/kube/config"
+      - "--param=local-storage-dir:/config"
+    ports:
+      - "7520:8080"
+    networks:
+      - proxy
     volumes:
-      - ${APPFOLDER}/kubetail:/config
+      - ${APPFOLDER}/kubetail/kube:/kube:ro
+      - ${APPFOLDER}/kubetail/config:/config
+networks:
+  proxy:
+    driver: bridge
+    external: true

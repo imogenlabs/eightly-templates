@@ -1,0 +1,43 @@
+---
+services:
+  vetoarr:
+    hostname: vetoarr
+    container_name: vetoarr
+    image: ghcr.io/muddoggg/vetoarr:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - PORTAL_HOST=portal.example.com
+      - PLEX_URL=http://192.168.1.100:32400
+      - MAINTAINERR_URL=http://192.168.1.100:6246
+      - MOVIE_COLLECTION_ID=1
+      - SHOW_COLLECTION_ID=2
+      - KIDS_MOVIE_COLLECTION_ID=3
+      - ANIME_MOVIE_COLLECTION_ID=4
+      - KIDS_SHOW_COLLECTION_ID=5
+      - ANIME_SHOW_COLLECTION_ID=6
+      - MIN_DELETE_DAYS=1
+      - DATABASE_PATH=/data/requests.sqlite3
+      - PLEX_SSO_CLIENT_ID=media-approval-portal-community
+      - SECRET_KEY=${SECRET_KEY}
+      - PLEX_TOKEN=${PLEX_TOKEN}
+    ports:
+      - 8085:8080/tcp
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/vetoarr:/data:rw
+    read_only: true
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+    pids_limit: 128
+    tmpfs:
+      - /tmp:rw,noexec,nosuid,size=16m
+networks:
+  proxy:
+    driver: bridge
+    external: true

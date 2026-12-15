@@ -1,4 +1,3 @@
----
 services:
   jmusicbot:
     hostname: jmusicbot
@@ -6,14 +5,36 @@ services:
     image: criscrafter/jmusicbot:latest
     restart: unless-stopped
     environment:
-      - PGID=${PGID:-1000}
-      - PUID=${PUID:-1000}
       - TZ=${TZ:-UTC}
     networks:
       - proxy
     volumes:
       - ${APPFOLDER}/JMusicBot:/app/config:rw
+    # the bot reads only /app/config/config.txt (no environment settings); written from the install form
+    configs:
+      - source: jmusicbot_config
+        target: /app/config/config.txt
 networks:
   proxy:
     driver: bridge
     external: true
+configs:
+  jmusicbot_config:
+    content: |
+      // Config for the JMusicBot, written by the install form. Only the bot login and the owner are required.
+      token = "${JMUSICBOT_BOT_CREDENTIAL}"
+      owner = ${JMUSICBOT_OWNER_ID}
+      prefix = "@mention"
+      game = "DEFAULT"
+      status = ONLINE
+      songinstatus = false
+      altprefix = "NONE"
+      help = help
+      npimages = false
+      stayinchannel = false
+      maxtime = 0
+      alonetimeuntilstop = 0
+      playlistsfolder = "Playlists"
+      updatealerts = true
+      lyrics.default = "A-Z Lyrics"
+      eval = false

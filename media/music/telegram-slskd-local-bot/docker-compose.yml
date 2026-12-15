@@ -1,0 +1,28 @@
+---
+services:
+  telegram-slskd-local-bot:
+    hostname: telegram-slskd-local-bot
+    container_name: telegram-slskd-local-bot
+    image: drumsergio/telegram-slskd-local-bot:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - SLSKD_HOST=http://slskd:5030
+      - TELEGRAM_ALLOWED_USERS=
+      - AUTO_MODE=false
+      - MAX_RESULTS=5
+      - TELEGRAM_BOT_TOKEN=${TELEGRAM_BOT_TOKEN}
+      - SPOTIFY_CLIENT_ID=${SPOTIFY_CLIENT_ID}
+      - SPOTIFY_CLIENT_SECRET=${SPOTIFY_CLIENT_SECRET}
+      - SLSKD_API_KEY=${SLSKD_API_KEY}
+    networks:
+      - proxy
+    volumes:
+      - ${POOL_ROOT:-/mnt}/Multimedia/Music/Downloads:/downloads:ro
+      - ${POOL_ROOT:-/mnt}/Multimedia/Music/FLAC:/music:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

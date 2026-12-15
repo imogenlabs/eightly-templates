@@ -1,0 +1,34 @@
+---
+services:
+  vpn-sentinel-server:
+    hostname: vpn-sentinel-server
+    container_name: vpn-sentinel-server
+    image: agigante80/vpn-sentinel-server:latest
+    restart: unless-stopped
+    environment:
+      - TZ=UTC
+      # The key every VPNSentinel client must send; the store makes one up (see the install form to copy it to the clients).
+      - VPN_SENTINEL_API_KEY=${VPN_SENTINEL_API_KEY}
+      - VPN_SENTINEL_API_PATH=/api/v1
+      - VPN_SENTINEL_SERVER_API_PORT=5000
+      - VPN_SENTINEL_SERVER_DASHBOARD_PORT=8080
+      - VPN_SENTINEL_SERVER_WEB_DASHBOARD_ENABLED=true
+      # Optional Telegram alerts: switched on automatically only when both are filled in.
+      - TELEGRAM_BOT_TOKEN=${TELEGRAM_BOT_TOKEN:-}
+      - TELEGRAM_CHAT_ID=${TELEGRAM_CHAT_ID:-}
+    ports:
+      - 5000:5000/tcp
+      - 8080:8080/tcp
+    networks:
+      - proxy
+    healthcheck:
+      # The health endpoint (port 8081) is internal to the container, as the project documents.
+      test: ["CMD-SHELL", "wget -qO- http://127.0.0.1:8081/health || exit 1"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 30s
+networks:
+  proxy:
+    driver: bridge
+    external: true

@@ -1,0 +1,22 @@
+---
+services:
+  plex-exporter:
+    hostname: plex-exporter
+    container_name: plex-exporter
+    image: cplieger/plex-exporter:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - PLEX_CA_CERT_PATH=
+      - PLEX_URL=${PLEX_URL}
+      - PLEX_TOKEN=${PLEX_TOKEN}
+    ports:
+      - 9594:9594/tcp
+    networks:
+      - proxy
+networks:
+  proxy:
+    driver: bridge
+    external: true

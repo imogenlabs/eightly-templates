@@ -6,24 +6,24 @@ services:
     image: basshous3/taggarr:latest
     restart: unless-stopped
     environment:
-      - PGID=${PGID:-1000}
-      - PUID=${PUID:-1000}
       - TZ=${TZ:-UTC}
-      - DRY_RUN=false
-      - TAG_DUB=dub
-      - TAG_SEMI=semi-dub
-      - TAG_WRONG_DUB=wrong-dub
-      - ADD_TAG_TO_GENRE=true
-      - TARGET_LANGUAGES=en,fr
+      - SONARR_URL=${SONARR_URL:-http://sonarr:8989}
+      - SONARR_API_KEY=${SONARR_API_KEY}
       - RUN_INTERVAL_SECONDS=7200
       - START_RUNNING=true
       - QUICK_MODE=false
+      - DRY_RUN=false
       - WRITE_MODE=0
+      - TAG_DUB=dub
+      - TAG_SEMI=semi-dub
+      - TAG_WRONG_DUB=wrong-dub
       - LOG_LEVEL=${LOG_LEVEL:-INFO}
+      - TARGET_LANGUAGES=${TARGET_LANGUAGES:-en}
+      - ADD_TAG_TO_GENRE=true
     networks:
       - proxy
     volumes:
-      - ${APPFOLDER}/taggarr/tv:/tv:rw
+      - ${POOL_ROOT:-/mnt}/data/media/tv:/tv:rw
       - ${APPFOLDER}/taggarr/logs:/logs:rw
 networks:
   proxy:

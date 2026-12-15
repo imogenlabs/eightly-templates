@@ -1,26 +1,20 @@
----
 services:
   scraparr:
     hostname: scraparr
     container_name: scraparr
     image: ghcr.io/thecfu/scraparr:latest
     restart: unless-stopped
+    # Settings by environment (SERVICE_FIELD names from the project's sample.env).
+    # Use the machine's address, not localhost, in the URLs. Add RADARR_URL /
+    # RADARR_API_KEY (and the other services) the same way to watch more apps.
     environment:
-      - PGID=${PGID:-1000}
-      - PUID=${PUID:-1000}
       - TZ=${TZ:-UTC}
+      - SONARR_URL=${SONARR_URL}
+      - SONARR_API_KEY=${SONARR_API_KEY}
     ports:
       - 7100:7100/tcp
     networks:
       - proxy
-    volumes:
-      - ${APPFOLDER}/scraparr/config/:/scraparr/config/:rw
-    healthcheck:
-      test: ["CMD-SHELL", "wget --no-verbose --tries=1 --spider http://127.0.0.1:7100/ || exit 1"]
-      interval: 30s
-      timeout: 10s
-      retries: 3
-      start_period: 30s
     labels:
       - "traefik.enable=true"
       - "traefik.docker.network=proxy"

@@ -1,0 +1,24 @@
+---
+services:
+  im-overdue:
+    hostname: im-overdue
+    container_name: im-overdue
+    image: ghcr.io/ill-yes/im-overdue:latest
+    restart: unless-stopped
+    environment:
+      - PGID=100
+      - PUID=99
+      - TZ=UTC
+      - IM_OVERDUE_TRUSTED_PROXIES=
+      - IM_OVERDUE_ORIGIN=${IM_OVERDUE_ORIGIN}
+      - IM_OVERDUE_PASSWORD=${IM_OVERDUE_PASSWORD}
+    ports:
+      - 4317:4317/tcp
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/im-overdue:/data:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

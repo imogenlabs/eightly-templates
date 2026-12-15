@@ -1,4 +1,3 @@
----
 services:
   decluttarr:
     hostname: decluttarr
@@ -6,13 +5,33 @@ services:
     image: ghcr.io/manimatter/decluttarr:latest
     restart: unless-stopped
     environment:
-      - PGID=${PGID:-1000}
-      - PUID=${PUID:-1000}
-      - TZ=${TZ:-UTC}
+      PUID: ${PUID:-1000}
+      PGID: ${PGID:-1000}
+      TZ: ${TZ:-UTC}
+      LOG_LEVEL: INFO
+      # Dry run as the project's own example ships it: it only logs what it would remove.
+      # Set TEST_RUN to False on the install form to let it act.
+      TEST_RUN: ${TEST_RUN:-True}
+      TIMER: 10
+      REMOVE_BAD_FILES: True
+      REMOVE_FAILED_DOWNLOADS: True
+      REMOVE_FAILED_IMPORTS: True
+      REMOVE_METADATA_MISSING: True
+      REMOVE_MISSING_FILES: True
+      REMOVE_ORPHANS: True
+      REMOVE_SLOW: True
+      REMOVE_STALLED: True
+      REMOVE_UNMONITORED: True
+      # Settings are given here, so no config.yaml is needed (README, "Docker: Specifying all settings in docker-compose").
+      # An address that cannot be reached yet keeps the app running and it retries every cycle.
+      SONARR: >
+        - base_url: "${SONARR_URL:-http://sonarr:8989}"
+          api_key: "${SONARR_API_KEY}"
+      RADARR: >
+        - base_url: "${RADARR_URL:-http://radarr:7878}"
+          api_key: "${RADARR_API_KEY}"
     networks:
       - proxy
-    volumes:
-      - ${APPFOLDER}/decluttarr/config.yaml:/app/config/config.yaml:rw
 networks:
   proxy:
     driver: bridge

@@ -5,22 +5,24 @@ services:
     container_name: mycrypto
     image: ghcr.io/ich777/mycrypto
     restart: unless-stopped
+    # MyCrypto is an Electron program; Chromium needs more than Docker's default 64 MB of shared memory
+    shm_size: "1gb"
     environment:
-      - PGID=${PGID:-1000}
-      - PUID=${PUID:-1000}
       - TZ=${TZ:-UTC}
+      - DATA_DIR=/mycrypto
+      - UID=${PUID:-1000}
+      - GID=${PGID:-1000}
+      - UMASK=000
+      - DATA_PERM=770
+      - CUSTOM_RES_W=1280
+      - CUSTOM_RES_H=1024
+      - TURBOVNC_PARAMS=-securitytypes none
     ports:
       - 8080:8080/tcp
     networks:
       - proxy
     volumes:
       - ${APPFOLDER}/mycrypto/mycrypto:/mycrypto:rw
-    healthcheck:
-      test: ["CMD-SHELL", "wget --no-verbose --tries=1 --spider http://127.0.0.1:8080/ || exit 1"]
-      interval: 30s
-      timeout: 10s
-      retries: 3
-      start_period: 30s
     labels:
       - "traefik.enable=true"
       - "traefik.docker.network=proxy"

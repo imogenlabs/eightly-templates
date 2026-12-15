@@ -1,0 +1,35 @@
+---
+services:
+  opnsense-exporter:
+    hostname: opnsense-exporter
+    container_name: opnsense-exporter
+    image: ghcr.io/athennamind/opnsense-exporter:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - OPNSENSE_EXPORTER_OPS_PROTOCOL=https
+      - OPNSENSE_EXPORTER_OPS_INSECURE=false
+      - OPNSENSE_EXPORTER_INSTANCE_LABEL=opnsense
+      - OPNSENSE_EXPORTER_LOG_LEVEL=info
+      - OPNSENSE_EXPORTER_DISABLE_ARP_TABLE=false
+      - OPNSENSE_EXPORTER_DISABLE_UNBOUND=false
+      - OPNSENSE_EXPORTER_DISABLE_WIREGUARD=false
+      - OPNSENSE_EXPORTER_DISABLE_OPENVPN=false
+      - OPNSENSE_EXPORTER_DISABLE_IPSEC=false
+      - OPNSENSE_EXPORTER_DISABLE_FIREWALL=false
+      - OPNSENSE_EXPORTER_DISABLE_FIRMWARE=false
+      - OPNSENSE_EXPORTER_DISABLE_CRON_TABLE=false
+      - OPNSENSE_EXPORTER_DISABLE_EXPORTER_METRICS=false
+      - OPNSENSE_EXPORTER_OPS_API=${OPNSENSE_EXPORTER_OPS_API}
+      - OPNSENSE_EXPORTER_OPS_API_KEY=${OPNSENSE_EXPORTER_OPS_API_KEY}
+      - OPNSENSE_EXPORTER_OPS_API_SECRET=${OPNSENSE_EXPORTER_OPS_API_SECRET}
+    ports:
+      - 8080:8080/tcp
+    networks:
+      - proxy
+networks:
+  proxy:
+    driver: bridge
+    external: true

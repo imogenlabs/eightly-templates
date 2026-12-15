@@ -3,18 +3,18 @@ services:
   dell-idrac-fan-controller:
     hostname: dell-idrac-fan-controller
     container_name: dell-idrac-fan-controller
-    image: tigerblue77/dell_idrac_fan_controller
+    image: tigerblue77/dell_idrac_fan_controller:latest
     restart: unless-stopped
     environment:
       - PGID=${PGID:-1000}
       - PUID=${PUID:-1000}
       - TZ=${TZ:-UTC}
-      - IDRAC_HOST=local
+      - IDRAC_HOST=${IDRAC_HOST}
+      - IDRAC_USERNAME=${IDRAC_USERNAME:-root}
+      - IDRAC_PASSWORD=${IDRAC_PASSWORD}
       - FAN_SPEED=5
       - CPU_TEMPERATURE_THRESHOLD=50
       - CHECK_INTERVAL=60
-      - IDRAC_USERNAME=root
-      - IDRAC_PASSWORD=${IDRAC_PASSWORD}
       - DISABLE_THIRD_PARTY_PCIE_CARD_DELL_DEFAULT_COOLING_RESPONSE=false
     networks:
       - proxy

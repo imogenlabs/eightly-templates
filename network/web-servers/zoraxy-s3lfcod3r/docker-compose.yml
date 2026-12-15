@@ -1,0 +1,30 @@
+---
+services:
+  zoraxy-s3lfcod3r:
+    hostname: zoraxy-s3lfcod3r
+    container_name: zoraxy-s3lfcod3r
+    image: ghcr.io/s3lfcod3r/zoraxy-crowdsec-bouncer:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - CROWDSEC_AGENT_URL=http://crowdsec:8080
+      - CROWDSEC_LOG_LEVEL=warning
+      - CROWDSEC_CLOUDFLARE=false
+      - FASTGEOIP=true
+      - DOCKER=true
+      - CROWDSEC_API_KEY=${CROWDSEC_API_KEY}
+    ports:
+      - 8000:8000/tcp
+      - 80:80/tcp
+      - 443:443/tcp
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/zoraxy-s3lfcod3r/opt/zoraxy/config/:/opt/zoraxy/config/:rw
+      - ${APPFOLDER}/zoraxy-s3lfcod3r/opt/zoraxy/plugin/:/opt/zoraxy/plugin/:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

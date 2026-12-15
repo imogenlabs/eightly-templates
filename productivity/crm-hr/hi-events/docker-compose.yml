@@ -16,6 +16,7 @@ services:
       - VITE_API_URL_CLIENT=${HI_EVENTS_PUBLIC_URL:-http://localhost:8123}/api
       - VITE_API_URL_SERVER=http://localhost:80/api
       - VITE_APP_NAME=Hi.Events
+      - VITE_STRIPE_PUBLISHABLE_KEY=
       - LOG_CHANNEL=stderr
       - QUEUE_CONNECTION=redis
       - APP_KEY=base64:${HI_EVENTS_APP_KEY}
@@ -30,11 +31,21 @@ services:
       - FILESYSTEM_PUBLIC_DISK=public
       - FILESYSTEM_PRIVATE_DISK=local
       - DB_CONNECTION=pgsql
-      - DATABASE_URL=postgresql://hievents:${HI_EVENTS_DB_PASSWORD}@hi-events-db:5432/hi-events
+      - DB_HOST=hi-events-db
+      - DB_PORT=5432
+      - DB_DATABASE=hi-events
+      - DB_USERNAME=hievents
+      - DB_PASSWORD=${HI_EVENTS_DB_PASSWORD}
       - REDIS_HOST=hi-events-redis
       - REDIS_PASSWORD=${HI_EVENTS_REDIS_PASSWORD}
       - REDIS_PORT=6379
       - WEBHOOK_QUEUE_NAME=webhook-queue
+      - CACHE_DRIVER=redis
+      - SESSION_DRIVER=redis
+      - APP_TRUSTED_PROXIES=*
+      - STRIPE_PUBLIC_KEY=
+      - STRIPE_SECRET_KEY=
+      - STRIPE_WEBHOOK_SECRET=
     ports:
       - 8123:80/tcp
     networks:

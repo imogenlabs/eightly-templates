@@ -1,0 +1,21 @@
+---
+services:
+  linkdinger:
+    hostname: linkdinger
+    container_name: linkdinger
+    image: ghcr.io/lmmendes/linkdinger:1.0.5
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - LINKDING_ALLOWED_USERS=
+      - LINKDING_TELEGRAM_BOT_TOKEN=${LINKDING_TELEGRAM_BOT_TOKEN}
+      - LINKDING_URL=${LINKDING_URL}
+      - LINKDING_API_TOKEN=${LINKDING_API_TOKEN}
+    networks:
+      - proxy
+networks:
+  proxy:
+    driver: bridge
+    external: true

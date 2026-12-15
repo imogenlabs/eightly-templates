@@ -1,4 +1,3 @@
----
 services:
   jellyfin-newsletter:
     hostname: jellyfin-newsletter
@@ -6,16 +5,57 @@ services:
     image: ghcr.io/seaweedbraincy/jellyfin-newsletter:latest
     restart: unless-stopped
     environment:
-      - PGID=${PGID:-1000}
-      - PUID=${PUID:-1000}
-      - TZ=America/New_York
-      - USER_UID=1000
-      - GROUP_GID=1000
+      # the project's compose file names these three
+      - USER_UID=${PUID:-1000}
+      - USER_GID=${PGID:-1000}
+      - TZ=${TZ:-UTC}
     networks:
       - proxy
     volumes:
-      - ${APPFOLDER}/jellyfin-newsletter/:/app/config:rw
+      - ${APPFOLDER}/jellyfin-newsletter:/app/config:rw
+    # config.yml (every uncommented field is required by the project) is written from the install form
+    configs:
+      - source: jellyfin_newsletter_config
+        target: /app/config/config.yml
 networks:
   proxy:
     driver: bridge
     external: true
+configs:
+  jellyfin_newsletter_config:
+    content: |
+      scheduler:
+        cron: "0 8 1 * *"
+
+      jellyfin:
+        url: "${NEWSLETTER_JELLYFIN_URL}"
+        api_token: "${NEWSLETTER_JELLYFIN_API_CREDENTIAL}"
+        watched_film_folders:
+          - "${NEWSLETTER_MOVIE_FOLDER:-movies}"
+        watched_tv_folders:
+          - "${NEWSLETTER_TV_FOLDER:-tv}"
+        observed_period_days: 30
+
+      tmdb:
+        api_key: "${NEWSLETTER_TMDB_CREDENTIAL}"
+
+      email_template:
+        theme: "classic"
+        language: "en"
+        subject: "New on Jellyfin"
+        title: "New on Jellyfin"
+        subtitle: "Recently added movies and shows"
+        jellyfin_url: "${NEWSLETTER_JELLYFIN_URL}"
+        unsubscribe_email: "${NEWSLETTER_SENDER}"
+        jellyfin_owner_name: "${NEWSLETTER_OWNER_NAME:-Your Jellyfin admin}"
+
+      email:
+        smtp_tls_type: "${NEWSLETTER_SMTP_TLS:-STARTTLS}"
+        smtp_server: "${NEWSLETTER_SMTP_SERVER}"
+        smtp_port: ${NEWSLETTER_SMTP_PORT:-587}
+        smtp_username: "${NEWSLETTER_SMTP_USER}"
+        smtp_password: "${NEWSLETTER_SMTP_AUTH_CODE}"
+        smtp_sender_email: "${NEWSLETTER_SENDER}"
+
+      recipients:
+        - "${NEWSLETTER_RECIPIENT}"

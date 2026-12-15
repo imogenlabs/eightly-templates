@@ -6,15 +6,40 @@ services:
     image: lmerza/frigate_plate_recognizer:latest
     restart: unless-stopped
     environment:
-      - PGID=${PGID:-1000}
-      - PUID=${PUID:-1000}
       - TZ=${TZ:-UTC}
+      - FRP_MQTT_USERNAME=${FRIGATE_MQTT_USERNAME:-}
+      - FRP_MQTT_PASSWORD=${FRIGATE_MQTT_LOGIN_PASS:-}
+    # The image exposes its metrics page on 8080 and its health page on 8081. Host port 8080 belongs to
+    # Eight.ly itself, so both are published on other host ports.
+    ports:
+      - 9188:8080/tcp
+      - 9189:8081/tcp
     networks:
       - proxy
     volumes:
+      - ${APPFOLDER}/frigate-plate-recognizer/config:/config:rw
       - ${APPFOLDER}/frigate-plate-recognizer/plates:/plates:rw
-      - ${APPFOLDER}/frigate_plate_recognizer/config:/config:rw
+    configs:
+      - source: frigate_plate_recognizer_config
+        target: /config/config.yml
 networks:
   proxy:
     driver: bridge
     external: true
+configs:
+  frigate_plate_recognizer_config:
+    content: |
+      frigate:
+        # The defaults reach the Frigate and Mosquitto apps from this store when they are installed.
+        frigate_url: "${FRIGATE_URL:-http://frigate:5000}"
+        mqtt_server: "${FRIGATE_MQTT_SERVER:-mosquitto}"
+        mqtt_port: ${FRIGATE_MQTT_PORT:-1883}
+        main_topic: frigate
+        return_topic: plate_recognizer
+        camera: "${FRIGATE_CAMERAS:-}"
+        objects: "${FRIGATE_OBJECTS:-car}"
+        min_score: 0.8
+      plate_recognizer:
+        token: "${PLATE_RECOGNIZER_ACCESS_CODE}"
+        regions: "${PLATE_RECOGNIZER_REGIONS:-}"
+      logger_level: INFO

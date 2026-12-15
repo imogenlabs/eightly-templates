@@ -1,0 +1,26 @@
+---
+services:
+  online-forever:
+    hostname: online-forever
+    container_name: online-forever
+    image: ghcr.io/jamsrepos/online-forever:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=
+      - STATUS=online
+      - AFK=true
+      - CUSTOM_STATUS=Hey!
+      - USE_EMOJI=false
+      - EMOJI_NAME=🔥
+      - EMOJI_ID=
+      - EMOJI_ANIMATED=false
+      - RECONNECT_DELAY=5
+      - TOKEN=${TOKEN}
+    networks:
+      - proxy
+networks:
+  proxy:
+    driver: bridge
+    external: true

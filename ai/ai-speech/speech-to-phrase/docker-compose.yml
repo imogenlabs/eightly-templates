@@ -5,6 +5,12 @@ services:
     container_name: speech-to-phrase
     image: rhasspy/wyoming-speech-to-phrase:latest
     restart: unless-stopped
+    command:
+      - --hass-websocket-uri
+      - ${HASS_WEBSOCKET_URI}
+      - --hass-token
+      - ${HASS_TOKEN}
+      - --retrain-on-start
     environment:
       - PGID=${PGID:-1000}
       - PUID=${PUID:-1000}
@@ -16,12 +22,6 @@ services:
     volumes:
       - ${APPFOLDER}/speech-to-phrase/models:/models:rw
       - ${APPFOLDER}/speech-to-phrase/train:/train:rw
-    healthcheck:
-      test: ["CMD-SHELL", "curl -fsS -o /dev/null 'http://127.0.0.1:10300/' || exit 1"]
-      interval: 30s
-      timeout: 10s
-      retries: 3
-      start_period: 30s
     labels:
       - "traefik.enable=true"
       - "traefik.docker.network=proxy"

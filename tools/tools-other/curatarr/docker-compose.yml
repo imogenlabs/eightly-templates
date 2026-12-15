@@ -1,0 +1,33 @@
+---
+services:
+  curatarr:
+    hostname: curatarr
+    container_name: curatarr
+    image: sidkapahiii/curatarr:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - DISCORD_GUILD_ID=
+      - BOOKSHELF_URL=http://bookshelf:8787
+      - QUALITY_PROFILE_NAME=Spoken
+      - METADATA_PROFILE_NAME=None
+      - ADMIN_USER_ID=
+      - ADMIN_ROLE_ID=
+      - REQUEST_CHANNEL_ID=
+      - REQUIRE_APPROVAL=false
+      - LOG_FILE=/config/curatarr.log
+      - NODE_VERSION=20.20.2
+      - YARN_VERSION=1.22.22
+      - DISCORD_TOKEN=${DISCORD_TOKEN}
+      - DISCORD_CLIENT_ID=${DISCORD_CLIENT_ID}
+      - BOOKSHELF_API_KEY=${BOOKSHELF_API_KEY}
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/curatarr:/config:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

@@ -3,28 +3,31 @@ services:
   pelican-wing:
     hostname: pelican-wing
     container_name: pelican-wing
-    image: ghcr.io/pelican-dev/wings:latest
+    image: ghcr.io/pelican/wings:latest
     restart: unless-stopped
+    tty: true
     environment:
-      - PGID=${PGID:-1000}
-      - PUID=${PUID:-1000}
       - TZ=${TZ:-UTC}
+      - WINGS_UID=988
+      - WINGS_GID=988
+      - WINGS_USERNAME=pelican
     ports:
       - 8080:8080/tcp
       - 2022:2022/tcp
     networks:
       - proxy
+    # Wings hands these folders to the game-server containers it starts, so each
+    # one is mounted at the same path inside and outside (the project's example).
+    # config.yml comes from the node you create in the Panel; save it as
+    # ${APPFOLDER}/pelican-wing/etc/pelican/config.yml
     volumes:
       - /var/run/docker.sock:/var/run/docker.sock:rw
+      - /var/lib/docker/containers/:/var/lib/docker/containers/:rw
       - ${APPFOLDER}/pelican-wing/etc/pelican:/etc/pelican:rw
-      - ${APPFOLDER}/pelican-wing/tmp/pelican/:/tmp/pelican/:rw
-      - ${APPFOLDER}/pelican-wing${APPFOLDER}/pelican-wing/data:${APPFOLDER}/pelican-wing/data:rw
-    healthcheck:
-      test: ["CMD-SHELL", "wget --no-verbose --tries=1 --spider http://127.0.0.1:8080/ || exit 1"]
-      interval: 30s
-      timeout: 10s
-      retries: 3
-      start_period: 30s
+      - ${APPFOLDER}/pelican-wing/var/lib/pelican:/var/lib/pelican:rw
+      - ${APPFOLDER}/pelican-wing/var/log/pelican:/var/log/pelican:rw
+      - ${APPFOLDER}/pelican-wing/tmp/pelican:/tmp/pelican:rw
+      - /etc/ssl/certs:/etc/ssl/certs:ro
     labels:
       - "traefik.enable=true"
       - "traefik.docker.network=proxy"

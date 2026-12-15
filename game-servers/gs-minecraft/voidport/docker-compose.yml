@@ -1,0 +1,20 @@
+---
+services:
+  voidport:
+    hostname: voidport
+    container_name: voidport
+    image: ghcr.io/voidmind-io/voidport:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - VOIDPORT_PORT=
+      - VOIDPORT_TOKEN=${VOIDPORT_TOKEN}
+      - VOIDPORT_HOST=${VOIDPORT_HOST}
+    networks:
+      - proxy
+networks:
+  proxy:
+    driver: bridge
+    external: true

@@ -1,0 +1,34 @@
+---
+services:
+  lidarr-similar:
+    hostname: lidarr-similar
+    container_name: lidarr-similar
+    image: ghcr.io/drachenhort/lidarr-similar:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - LIDARR_URL=
+      - LIDARR_API_KEY=
+      - LIDARR_ROOT_FOLDER=
+      - LIDARR_QUALITY_PROFILE_ID=
+      - LIDARR_METADATA_PROFILE_ID=
+      - DISCOGS_TOKEN=
+      - DISCOGS_ENABLED=true
+      - DEEZER_ENABLED=true
+      - LISTENBRAINZ_ENABLED=true
+      - AUTH_PASSWORD=
+      - AUTH_SKIP_LOCAL=false
+      - LASTFM_API_KEY=${LASTFM_API_KEY}
+      - LASTFM_USERNAME=${LASTFM_USERNAME}
+    ports:
+      - 8000:8000/tcp
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/lidarr-similar:/data:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

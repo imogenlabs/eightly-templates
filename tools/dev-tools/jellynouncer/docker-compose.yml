@@ -1,0 +1,41 @@
+---
+services:
+  jellynouncer:
+    hostname: jellynouncer
+    container_name: jellynouncer
+    image: markusmcnugen/jellynouncer:2
+    restart: unless-stopped
+    environment:
+      - PGID=100
+      - PUID=99
+      - TZ=UTC
+      - DISCORD_WEBHOOK_URL=
+      - JELLYFIN_PUBLIC_URL=
+      - DISCORD_WEBHOOK_URL_MOVIES=
+      - DISCORD_WEBHOOK_URL_TV=
+      - DISCORD_WEBHOOK_URL_MUSIC=
+      - OMDB_API_KEY=
+      - TMDB_API_KEY=
+      - TVDB_API_KEY=
+      - MDBLIST_API_KEY=
+      - FORWARDED_ALLOW_IPS=
+      - JELLYFIN_SERVER_URL=${JELLYFIN_SERVER_URL}
+      - JELLYFIN_API_KEY=${JELLYFIN_API_KEY}
+      - JELLYFIN_USER_ID=${JELLYFIN_USER_ID}
+    ports:
+      - 1984:1984/tcp
+      - 1985:1985/tcp
+      - 9000:9000/tcp
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/jellynouncer/config:/app/config:rw
+      - ${APPFOLDER}/jellynouncer/data:/app/data:rw
+      - ${APPFOLDER}/jellynouncer/templates:/app/templates:rw
+      - ${APPFOLDER}/jellynouncer/logs:/app/logs:rw
+    security_opt:
+      - no-new-privileges:true
+networks:
+  proxy:
+    driver: bridge
+    external: true

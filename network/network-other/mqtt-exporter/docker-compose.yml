@@ -1,0 +1,21 @@
+---
+services:
+  mqtt-exporter:
+    hostname: mqtt-exporter
+    container_name: mqtt-exporter
+    image: kpetrem/mqtt-exporter:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - MQTT_ADDRESS=${MQTT_ADDRESS}
+      - MQTT_TOPIC=${MQTT_TOPIC}
+    ports:
+      - 9000:9000/tcp
+    networks:
+      - proxy
+networks:
+  proxy:
+    driver: bridge
+    external: true

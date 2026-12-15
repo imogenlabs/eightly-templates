@@ -1,0 +1,18 @@
+mqtt:
+  server: your-mqtt-server
+  port: 1883
+  basetopic: mqttcim
+  user: your-username
+  password: your-password
+  client: mqtt-camera-monitor
+
+openai:
+  endpoint: https://api.openai.com/v1/chat/completions
+  api_token: your-api-token
+  model: "gpt-4-vision-preview"
+
+# One example camera. Replace its address and add one entry per camera you want watched.
+cameras:
+  garage:
+    endpoint: rtsp://user:pass@192.168.1.52:554/stream1
+    prompt: "Describe what you see in this garage camera image. Is the garage door open or closed?"

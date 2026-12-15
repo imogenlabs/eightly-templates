@@ -1,0 +1,34 @@
+---
+services:
+  liveposter:
+    hostname: liveposter
+    container_name: liveposter
+    image: drgonzo65/liveposter:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - KALEIDESCAPE_PLAYER_HOST=
+      - KALEIDESCAPE_SERVER_HOST=
+      - KALEIDESCAPE_PORT=10000
+      - JELLYFIN_URL=
+      - JELLYFIN_API_KEY=
+      - PLEX_URL=
+      - PLEX_TOKEN=
+      - OMDB_API_KEY=
+      - DISPLAY_SCALE=1.0
+      - POLL_INTERVAL=10000
+      - SLIDESHOW_INTERVAL=30000
+      - TMDB_API_KEY=${TMDB_API_KEY}
+      - TMDB_READ_TOKEN=${TMDB_READ_TOKEN}
+    ports:
+      - 3000:3000/tcp
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/liveposter/cache:/app/.cache:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

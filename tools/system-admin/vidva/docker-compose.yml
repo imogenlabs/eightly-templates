@@ -1,0 +1,23 @@
+---
+services:
+  vidva:
+    hostname: vidva
+    container_name: vidva
+    image: vanshady/vidva:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - VIDVA_DEFAULT_TOP_CAST_COUNT=4
+      - PLEX_SERVER_URL=${PLEX_SERVER_URL}
+      - PLEX_TOKEN=${PLEX_TOKEN}
+      - PLEX_SERVER_ID=${PLEX_SERVER_ID}
+    ports:
+      - 5173:5173/tcp
+    networks:
+      - proxy
+networks:
+  proxy:
+    driver: bridge
+    external: true

@@ -3,13 +3,16 @@ services:
   wakebot:
     hostname: wakebot
     container_name: wakebot
-    image: dgongut/wakebot
+    image: dgongut/wakebot:latest
     restart: unless-stopped
+    tty: true
     environment:
       - PGID=${PGID:-1000}
       - PUID=${PUID:-1000}
       - TZ=${TZ:-UTC}
-      - LANGUAGE=ES
+      - TELEGRAM_TOKEN=${TELEGRAM_TOKEN}
+      - TELEGRAM_ADMIN=${TELEGRAM_ADMIN}
+      - LANGUAGE=EN
     network_mode: host
     volumes:
       - ${APPFOLDER}/wakebot/:/app/data:rw

@@ -3,23 +3,16 @@ services:
   docker-controller-bot:
     hostname: docker-controller-bot
     container_name: docker-controller-bot
-    image: dgongut/docker-controller-bot
+    image: dgongut/docker-controller-bot:latest
     restart: unless-stopped
     environment:
-      - PGID=${PGID:-1000}
-      - PUID=${PUID:-1000}
       - TZ=${TZ:-UTC}
       - TELEGRAM_TOKEN=${TELEGRAM_TOKEN}
       - TELEGRAM_ADMIN=${TELEGRAM_ADMIN}
-      - TELEGRAM_GROUP=abc
-      - CONTAINER_NAME=Docker-Controller-Bot
-      - TELEGRAM_THREAD=1
-      - CHECK_UPDATE_EVERY_HOURS=4
-      - CHECK_UPDATES=0
-      - BUTTON_COLUMNS=2
     networks:
       - proxy
     volumes:
+      - ${APPFOLDER}/docker-controller-bot/config:/app/config:rw
       - /var/run/docker.sock:/var/run/docker.sock:rw
 networks:
   proxy:

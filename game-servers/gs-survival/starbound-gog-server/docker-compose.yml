@@ -3,14 +3,19 @@ services:
   starbound-gog-server:
     hostname: starbound-gog-server
     container_name: starbound-gog-server
-    image: bashninja/docker-gog-starbound-server
+    image: bashninja/docker-gog-starbound-server:latest
     restart: unless-stopped
     environment:
-      - PGID=${PGID:-1000}
-      - PUID=${PUID:-1000}
       - TZ=${TZ:-UTC}
+    ports:
+      - 21025:21025/tcp
+      - 21026:21026/tcp
     networks:
       - proxy
+    # The folder must hold the GOG game files (the contents of data/noarch from
+    # the GOG Linux installer), so that game/linux64/starbound_server exists.
+    volumes:
+      - ${APPFOLDER}/starbound-gog-server/starbound:/starbound:rw
 networks:
   proxy:
     driver: bridge

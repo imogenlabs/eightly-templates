@@ -6,9 +6,8 @@ services:
     image: idiosync000/romm-comm:latest
     restart: unless-stopped
     environment:
-      - PGID=${PGID:-1000}
-      - PUID=${PUID:-1000}
       - TZ=${TZ:-UTC}
+      # required settings, as listed in the project's compose example
       - TOKEN=${ROMM_COMM_DISCORD_TOKEN}
       - GUILD=${GUILD}
       - API_URL=${API_URL}
@@ -17,7 +16,7 @@ services:
     networks:
       - proxy
     volumes:
-      - ${APPFOLDER}/romm_comm/.env:/app/.env:rw
+      # user/request database and emoji state
       - ${APPFOLDER}/romm_comm/data:/app/data:rw
 networks:
   proxy:

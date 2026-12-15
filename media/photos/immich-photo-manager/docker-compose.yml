@@ -1,0 +1,27 @@
+---
+services:
+  immich-photo-manager:
+    hostname: immich-photo-manager
+    container_name: immich-photo-manager
+    image: ghcr.io/drolosoft/immich-photo-manager:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - IMMICH_BASE_URL=http://immich_server:2283
+      - MCP_ALLOWED_HOSTS=*
+      - MCP_HOST=0.0.0.0
+      - MCP_PORT=8626
+      - IMMICH_CACHE_DIR=/data/.immich-config
+      - IMMICH_API_KEY=${IMMICH_API_KEY}
+    ports:
+      - 8626:8626/tcp
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/immich-photo-manager:/data:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true

@@ -1,4 +1,7 @@
 ---
+# Tandoor Recipes. The image serves the app through its own nginx on port 80; the project's
+# compose needs SECRET_KEY, a database password and the database settings, nothing else.
+# The app answers 502 for a short while after start, until its database setup has finished.
 services:
   recipes:
     hostname: recipes
@@ -18,8 +21,6 @@ services:
       - POSTGRES_DB=djangodb
       - POSTGRES_USER=djangouser
       - POSTGRES_PASSWORD=${RECIPES_DB_PASSWORD}
-      - DEBUG=0
-      - GUNICORN_MEDIA=0
     ports:
       - 8080:80/tcp
     networks:
@@ -27,12 +28,6 @@ services:
     volumes:
       - staticfiles:/opt/recipes/staticfiles
       - ${APPFOLDER}/recipes/mediafiles:/opt/recipes/mediafiles:rw
-    healthcheck:
-      test: ["CMD-SHELL", "for f in /proc/net/tcp /proc/net/tcp6; do [ -r $$f ] || continue; while read -r n a b s r; do case \"$$a/$$s\" in *:0050/0A) exit 0;; esac; done < $$f; done; exit 1 # port 80 listening"]
-      interval: 30s
-      timeout: 10s
-      retries: 3
-      start_period: 60s
     labels:
       - "traefik.enable=true"
       - "traefik.docker.network=proxy"
@@ -46,7 +41,7 @@ services:
   recipes-db:
     hostname: recipes-db
     container_name: recipes-db
-    image: postgres:17-alpine
+    image: postgres:16-alpine
     restart: unless-stopped
     environment:
       - POSTGRES_USER=djangouser

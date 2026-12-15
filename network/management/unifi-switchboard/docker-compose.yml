@@ -1,0 +1,27 @@
+---
+services:
+  unifi-switchboard:
+    hostname: unifi-switchboard
+    container_name: unifi-switchboard
+    image: ghcr.io/emptyfish/unifi-switchboard:latest
+    restart: unless-stopped
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=UTC
+      - UNIFI_URL=https://192.168.1.1
+      - UNIFI_SITE=default
+      - TRUST_PROXY=false
+      - UNIFI_API_KEY=${UNIFI_API_KEY}
+      - APP_PASSWORD=${APP_PASSWORD}
+      - SECRET_KEY=${SECRET_KEY}
+    ports:
+      - 5055:5055/tcp
+    networks:
+      - proxy
+    healthcheck:
+      disable: true
+networks:
+  proxy:
+    driver: bridge
+    external: true

@@ -3,7 +3,7 @@ services:
   azure-pipelines-agent:
     hostname: azure-pipelines-agent
     container_name: azure-pipelines-agent
-    image: ghcr.io/chrizzo84/azpipeline
+    image: ghcr.io/chrizzo84/azpipeline:latest
     restart: unless-stopped
     environment:
       - PGID=${PGID:-1000}
@@ -11,6 +11,8 @@ services:
       - TZ=${TZ:-UTC}
       - AZP_URL=${AZP_URL}
       - AZP_TOKEN=${AZP_TOKEN}
+      - AZP_AGENT_NAME=${AZP_AGENT_NAME:-eightly-agent}
+      - AZP_POOL=${AZP_POOL:-Default}
     networks:
       - proxy
 networks:
