@@ -5,16 +5,28 @@ services:
     container_name: parkpow-plate-recognizer-stream
     image: platerecognizer/alpr-stream:latest
     restart: unless-stopped
+    user: "${PUID:-1000}:${PGID:-1000}"
     environment:
-      - PGID=${PGID:-1000}
-      - PUID=${PUID:-1000}
       - TZ=${TZ:-UTC}
+      - LOGGING=${LOGGING:-20}
       - TOKEN=${TOKEN}
       - LICENSE_KEY=${LICENSE_KEY}
     networks:
       - proxy
+    ports:
+      - 8001:8001/tcp
     volumes:
-      - ${APPFOLDER}/plate_recognizer/stream:/user-data:rw
+      - ${APPFOLDER}/parkpow-plate-recognizer-stream:/user-data:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.parkpow-plate-recognizer-stream-rtr.entrypoints=https"
+      - "traefik.http.routers.parkpow-plate-recognizer-stream-rtr.rule=Host(`parkpow-plate-recognizer-stream.${DOMAIN}`)"
+      - "traefik.http.routers.parkpow-plate-recognizer-stream-rtr.tls=true"
+      - "traefik.http.routers.parkpow-plate-recognizer-stream-rtr.tls.certresolver=cloudflare"
+      - "traefik.http.routers.parkpow-plate-recognizer-stream-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.parkpow-plate-recognizer-stream-rtr.service=parkpow-plate-recognizer-stream-svc"
+      - "traefik.http.services.parkpow-plate-recognizer-stream-svc.loadbalancer.server.port=8001"
 networks:
   proxy:
     driver: bridge
