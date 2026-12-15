@@ -3,34 +3,32 @@ services:
   seafile-notification-server:
     hostname: seafile-notification-server
     container_name: seafile-notification-server
-    image: seafileltd/notification-server:14.0-latest
+    image: seafileltd/notification-server:12.0-latest
     restart: unless-stopped
-    depends_on:
-      seafile-notification-db:
-        condition: service_healthy
     environment:
+      - PGID=${PGID:-1000}
+      - PUID=${PUID:-1000}
       - TZ=${TZ:-UTC}
-      - SEAFILE_MYSQL_DB_HOST=${SEAFILE_MYSQL_DB_HOST:-seafile-notification-db}
-      - SEAFILE_MYSQL_DB_PORT=${SEAFILE_MYSQL_DB_PORT:-3306}
-      - SEAFILE_MYSQL_DB_USER=${SEAFILE_MYSQL_DB_USER:-seafile}
-      - SEAFILE_MYSQL_DB_PASSWORD=${SEAFILE_MYSQL_DB_PASSWORD}
-      - SEAFILE_MYSQL_DB_CCNET_DB_NAME=${SEAFILE_MYSQL_DB_CCNET_DB_NAME:-ccnet_db}
-      - SEAFILE_MYSQL_DB_SEAFILE_DB_NAME=${SEAFILE_MYSQL_DB_SEAFILE_DB_NAME:-seafile_db}
-      - JWT_PRIVATE_KEY=${JWT_PRIVATE_KEY}
-      - SEAFILE_LOG_TO_STDOUT=${SEAFILE_LOG_TO_STDOUT:-true}
+      - SEAFILE_MYSQL_DB_HOST=mariadb
+      - SEAFILE_MYSQL_DB_PORT=3306
+      - SEAFILE_MYSQL_DB_USER=seafile
+      - SEAFILE_MYSQL_DB_CCNET_DB_NAME=ccnet_db
+      - SEAFILE_MYSQL_DB_SEAFILE_DB_NAME=seafile_db
+      - SEAFILE_LOG_TO_STDOUT=false
       - NOTIFICATION_SERVER_LOG_LEVEL=${NOTIFICATION_SERVER_LOG_LEVEL:-info}
     ports:
       - 8083:8083/tcp
     networks:
       - proxy
     volumes:
-      - ${APPFOLDER}/seafile-notification-server/logs:/shared/seafile/logs:rw
+      - ${APPFOLDER}/Seafile/notification-server/config:/shared:rw
+      - ${APPFOLDER}/Seafile/notification-server/logs:/shared/logs:rw
     healthcheck:
       test: ["CMD-SHELL", "for f in /proc/net/tcp /proc/net/tcp6; do [ -r $$f ] || continue; while read -r n a b s r; do case \"$$a/$$s\" in *:1F93/0A) exit 0;; esac; done < $$f; done; exit 1 # port 8083 listening"]
       interval: 30s
       timeout: 10s
       retries: 3
-      start_period: 30s
+      start_period: 60s
     labels:
       - "traefik.enable=true"
       - "traefik.docker.network=proxy"
@@ -41,30 +39,6 @@ services:
       - "traefik.http.routers.seafile-notification-server-rtr.middlewares=chain-authelia@file"
       - "traefik.http.routers.seafile-notification-server-rtr.service=seafile-notification-server-svc"
       - "traefik.http.services.seafile-notification-server-svc.loadbalancer.server.port=8083"
-  seafile-notification-db:
-    hostname: seafile-notification-db
-    container_name: seafile-notification-db
-    image: mariadb:10.11
-    restart: unless-stopped
-    environment:
-      - TZ=${TZ:-UTC}
-      - MARIADB_ROOT_PASSWORD=${SEAFILE_MYSQL_ROOT_PASSWORD}
-      - MARIADB_DATABASE=${SEAFILE_MYSQL_DB_CCNET_DB_NAME:-ccnet_db}
-      - MARIADB_USER=${SEAFILE_MYSQL_DB_USER:-seafile}
-      - MARIADB_PASSWORD=${SEAFILE_MYSQL_DB_PASSWORD}
-      - MARIADB_AUTO_UPGRADE=1
-      - MYSQL_LOG_CONSOLE=true
-    networks:
-      - proxy
-    volumes:
-      - ${APPFOLDER}/seafile-notification-server/db:/var/lib/mysql:rw
-      - ${APPFOLDER}/seafile-notification-server/init/init-seafile-db.sql:/docker-entrypoint-initdb.d/init-seafile-db.sql:ro
-    healthcheck:
-      test: ["CMD", "/usr/local/bin/healthcheck.sh", "--connect", "--mariadbupgrade", "--innodb_initialized"]
-      interval: 10s
-      timeout: 5s
-      retries: 10
-      start_period: 30s
 networks:
   proxy:
     driver: bridge
