@@ -3,16 +3,48 @@ services:
   syncarr:
     hostname: syncarr
     container_name: syncarr
-    image: syncarr/syncarr
+    image: syncarr/syncarr:latest
     restart: unless-stopped
+    # Upstream index.py calls sync_content() once before entering its try/except loop,
+    # so the container exits on startup if either *arr server is temporarily unreachable.
+    # Validate required configuration via config.py, then run index.py and retry every
+    # SYNC_INTERVAL_SECONDS if a connection or API error interrupts startup.
+    command:
+      - python
+      - -u
+      - -c
+      - |
+        import os, signal, subprocess, sys, time
+        try:
+            import config
+        except SystemExit as e:
+            sys.exit(e.code or 1)
+        proc = None
+        def stop(*_):
+            if proc and proc.poll() is None:
+                proc.terminate()
+            sys.exit(0)
+        signal.signal(signal.SIGTERM, stop)
+        interval = int(os.environ.get('SYNC_INTERVAL_SECONDS') or 300)
+        while True:
+            proc = subprocess.Popen(['python', '-u', '/app/index.py'])
+            rc = proc.wait()
+            if rc == 0:
+                break
+            config.logger.warning('syncarr exited (%s); retrying in %ss', rc, interval)
+            time.sleep(interval)
     environment:
-      - PGID=${PGID:-1000}
-      - PUID=${PUID:-1000}
       - TZ=${TZ:-UTC}
-      - SYNC_INTERVAL_SECONDS=300
-      - SYNCARR_BIDIRECTIONAL_SYNC=0
-      - SYNCARR_AUTO_SEARCH=0
-      - SYNCARR_MONITOR_NEW_CONTENT=0
+      - SYNC_INTERVAL_SECONDS=${SYNC_INTERVAL_SECONDS:-300}
+      # Syncarr syncs one kind of server per container (Radarr by default; Sonarr or
+      # Lidarr use SONARR_* / LIDARR_* names instead, and kinds cannot be mixed).
+      # A is the source server; B is the target server that receives synced movies.
+      - RADARR_A_URL=${RADARR_A_URL}
+      - RADARR_A_KEY=${RADARR_A_KEY}
+      - RADARR_B_URL=${RADARR_B_URL}
+      - RADARR_B_KEY=${RADARR_B_KEY}
+      - RADARR_B_PROFILE=${RADARR_B_PROFILE}
+      - RADARR_B_PATH=${RADARR_B_PATH}
     networks:
       - proxy
 networks:

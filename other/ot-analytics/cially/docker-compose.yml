@@ -1,28 +1,28 @@
-version: "3"
+---
 services:
   cially:
-    image: ghcr.io/cially/cially-bot:latest
+    hostname: cially
     container_name: cially
+    image: ghcr.io/cially/web:latest
     restart: unless-stopped
-    ports:
-      - 3001:3001
-      - 3000:3000
-      - 8090:8090
+    depends_on:
+      - cially-pocketbase
     environment:
-      - PUID=${PUID:-1000}
-      - PGID=${PGID:-1000}
-      - TZ=${TZ}
-      - TOKEN=${CIALLY_DISCORD_BOT_TOKEN}
-    volumes:
-      - ${APPFOLDER}/cially:/config
+      - TZ=${TZ:-UTC}
+      - PORT=3000
+      - POCKETBASE_URL=http://cially-pocketbase:8090
+      - API_URL=http://cially-bot:3001
+      - POCKETBASE_ADMIN_EMAIL=${CIALLY_POCKETBASE_ADMIN_EMAIL:-admin@cially.org}
+      - POCKETBASE_ADMIN_PASSWORD=${CIALLY_POCKETBASE_ADMIN_PASSWORD}
+      - GUILDS_COLLECTION=guilds
+      - MESSAGE_COLLECTION=messages
+      - INVITE_COLLECTION=invites
+      - MEMBER_LEAVES_COLLECTION=member_leaves
+      - MEMBER_JOINS_COLLECTION=member_joins
+    ports:
+      - 3000:3000/tcp
     networks:
       - proxy
-    healthcheck:
-      test: ["CMD-SHELL", "wget --no-verbose --tries=1 --spider http://127.0.0.1:3001/ || exit 1"]
-      interval: 30s
-      timeout: 10s
-      retries: 3
-      start_period: 30s
     labels:
       - "traefik.enable=true"
       - "traefik.docker.network=proxy"
@@ -32,7 +32,50 @@ services:
       - "traefik.http.routers.cially-rtr.tls.certresolver=cloudflare"
       - "traefik.http.routers.cially-rtr.middlewares=chain-authelia@file"
       - "traefik.http.routers.cially-rtr.service=cially-svc"
-      - "traefik.http.services.cially-svc.loadbalancer.server.port=3001"
+      - "traefik.http.services.cially-svc.loadbalancer.server.port=3000"
+  cially-bot:
+    hostname: cially-bot
+    container_name: cially-bot
+    image: ghcr.io/cially/bot:latest
+    restart: unless-stopped
+    depends_on:
+      - cially-pocketbase
+    environment:
+      - TZ=${TZ:-UTC}
+      - TOKEN=${CIALLY_DISCORD_BOT_TOKEN}
+      - CLIENT_ID=${CIALLY_DISCORD_CLIENT_ID}
+      - API_PORT=3001
+      - API_URL=http://cially-bot:3001
+      - DEBUGGING=FALSE
+      - GUILD_COLLECTION=guilds
+      - MESSAGE_COLLECTION=messages
+      - INVITE_COLLECTION=invites
+      - MEMBER_LEAVES_COLLECTION=member_leaves
+      - MEMBER_JOINS_COLLECTION=member_joins
+      - VC_QUEUE_COLLECTION=voice_channel_data_queue
+      - POCKETBASE_URL=http://cially-pocketbase:8090
+      - POCKETBASE_ADMIN_EMAIL=${CIALLY_POCKETBASE_ADMIN_EMAIL:-admin@cially.org}
+      - POCKETBASE_ADMIN_PASSWORD=${CIALLY_POCKETBASE_ADMIN_PASSWORD}
+    ports:
+      - 3001:3001/tcp
+    networks:
+      - proxy
+  cially-pocketbase:
+    hostname: cially-pocketbase
+    container_name: cially-pocketbase
+    image: ghcr.io/cially/pocketbase:latest
+    restart: unless-stopped
+    environment:
+      - TZ=${TZ:-UTC}
+      - POCKETBASE_ADMIN_EMAIL=${CIALLY_POCKETBASE_ADMIN_EMAIL:-admin@cially.org}
+      - POCKETBASE_ADMIN_PASSWORD=${CIALLY_POCKETBASE_ADMIN_PASSWORD}
+      - POCKETBASE_ENCRYPTION_KEY=${CIALLY_POCKETBASE_ENCRYPTION_KEY}
+    ports:
+      - 8090:8090/tcp
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/cially/pocketbase:/pb/pb_data:rw
 networks:
   proxy:
     driver: bridge

@@ -1,18 +1,31 @@
----
 services:
   ddns:
     hostname: ddns
     container_name: ddns
-    image: ghcr.io/rroller/ddns/ddns:latest
+    image: skibish/ddns:latest
     restart: unless-stopped
+    command: ["-conf-file", "/config/ddns.yml"]
     environment:
-      - PGID=${PGID:-1000}
-      - PUID=${PUID:-1000}
       - TZ=${TZ:-UTC}
+      - DDNS_TOKEN=${DDNS_TOKEN}
+      - DDNS_CHECKPERIOD=${DDNS_CHECKPERIOD:-5m}
+      - DDNS_REQUESTTIMEOUT=${DDNS_REQUESTTIMEOUT:-10s}
+      - DDNS_IPV6=${DDNS_IPV6:-false}
+    configs:
+      - source: ddns_conf
+        target: /config/ddns.yml
     networks:
       - proxy
-    volumes:
-      - ${APPFOLDER}/ddns/config:/config:rw
+configs:
+  ddns_conf:
+    content: |
+      checkPeriod: "${DDNS_CHECKPERIOD:-5m}"
+      requestTimeout: "${DDNS_REQUESTTIMEOUT:-10s}"
+      ipv6: ${DDNS_IPV6:-false}
+      domains:
+        "${DDNS_DOMAIN}":
+          - type: "${DDNS_RECORD_TYPE:-A}"
+            name: "${DDNS_RECORD_NAME}"
 networks:
   proxy:
     driver: bridge

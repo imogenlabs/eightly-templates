@@ -9,10 +9,18 @@
   "publisher": "wez",
   "iconSource": "https://raw.githubusercontent.com/nwithan8/unraid_templates/master/images/govee2mqtt-icon.png",
   "iconSha256": "f5c519b66b03b9af867a7b0263a3964e2caa955299fed387a30745a71cc4aa43",
-  "requiredEnv": [
-    "GOVEE_MQTT_HOST",
-    "GOVEE_EMAIL",
-    "GOVEE_PASSWORD",
-    "GOVEE_API_KEY"
+  "configFiles": [
+    {
+      "path": "/app/.env",
+      "seed": "seed/govee.env",
+      "reason": "Optional Govee account credentials (GOVEE_EMAIL, GOVEE_PASSWORD, GOVEE_API_KEY) and MQTT broker login (GOVEE_MQTT_USER, GOVEE_MQTT_PASSWORD). Left commented out so govee2mqtt starts cleanly in LAN API mode out of the box; uncomment and fill in your credentials to enable room names, scenes, and cloud-only devices.",
+      "docs": "https://github.com/wez/govee2mqtt/blob/main/docs/CONFIG.md"
+    },
+    {
+      "path": "/mosquitto/config/mosquitto.conf",
+      "seed": "seed/mosquitto.conf",
+      "reason": "Mosquitto broker configuration enabling a listener on port 1883 with anonymous access so govee2mqtt and Home Assistant can connect.",
+      "docs": "https://mosquitto.org/man/mosquitto-conf-5.html"
+    }
   ]
 }

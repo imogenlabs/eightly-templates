@@ -5,29 +5,40 @@ services:
     container_name: owncloud-client
     image: dyonr/owncloud-client
     restart: unless-stopped
+    # upstream's run.sh uses set -e and exits on the first failed sync;
+    # wrap it in a retry loop so unreachable servers or auth errors log and retry
+    entrypoint:
+      - /bin/bash
+      - -c
+      - |
+        trap 'exit 0' TERM INT
+        /bin/bash /opt/ownCloud/docker-entrypoint.sh /bin/true
+        while true; do
+          /bin/bash /opt/ownCloud/run.sh || echo "[WARN] owncloudcmd sync failed; retrying in $$RUN_INTERVAL seconds (see /opt/ownCloud/log/latest.log)" | ts '%Y-%m-%d %H:%M:%.S'
+          interval=$$RUN_INTERVAL
+          [ -n "$$interval" ] || interval=30
+          sleep "$$interval" &
+          wait $$!
+        done
     environment:
-      - PGID=${PGID:-1000}
-      - PUID=${PUID:-1000}
       - TZ=${TZ:-UTC}
-      - OC_URLPATH=/owncloud/
-      - OC_FILEPATH=/
-      - RUN_UID=99
-      - RUN_GID=100
-      - OC_WEBDAV=remote.php/webdav
-      - OC_PROTO=https
-      - TRUST_SELFSIGN=0
-      - SYNC_HIDDEN=0
-      - SILENCE_OUTPUT=1
-      - RUN_INTERVAL=30
       - OC_SERVER=${REMOTE_SERVER}
       - OC_USER=${REMOTE_ACCOUNT_USER}
       - OC_PASS=${REMOTE_ACCOUNT_PASSWORD}
+      - OC_PROTO=${OC_PROTO:-https}
+      - OC_URLPATH=${OC_URLPATH:-/owncloud/}
+      - OC_WEBDAV=${OC_WEBDAV:-remote.php/webdav}
+      - OC_FILEPATH=${OC_FILEPATH:-/}
+      - TRUST_SELFSIGN=${TRUST_SELFSIGN:-0}
+      - SYNC_HIDDEN=${SYNC_HIDDEN:-0}
+      - SILENCE_OUTPUT=${SILENCE_OUTPUT:-1}
+      - RUN_INTERVAL=${RUN_INTERVAL:-30}
+      - RUN_UID=${PUID:-1000}
+      - RUN_GID=${PGID:-1000}
     networks:
       - proxy
     volumes:
       - ${APPFOLDER}/owncloud-client/ocdata:/ocdata:rw
-      # upstream's run.sh with its set -e removed, so a failed sync is logged and retried instead of ending the container
-      - ${APPFOLDER}/owncloud-client/run.sh:/opt/ownCloud/run.sh:ro
 networks:
   proxy:
     driver: bridge

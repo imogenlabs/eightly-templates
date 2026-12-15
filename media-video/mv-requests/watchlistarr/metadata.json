@@ -8,5 +8,20 @@
   "author": "nylonee",
   "publisher": "nylonee",
   "iconSource": "https://github.com/nylonee/watchlistarr/blob/main/watchlistarr.png?raw=true",
-  "iconSha256": "786273efb5d18e18cd09ce37bb553cc7994203bc7c349f54e4d5dc88f710e38f"
+  "iconSha256": "786273efb5d18e18cd09ce37bb553cc7994203bc7c349f54e4d5dc88f710e38f",
+  "requiredEnv": [
+    "PLEX_TOKEN",
+    "SONARR_BASE_URL",
+    "SONARR_API_KEY",
+    "RADARR_BASE_URL",
+    "RADARR_API_KEY"
+  ],
+  "configFiles": [
+    {
+      "path": "/etc/nginx/conf.d/default.conf",
+      "seed": "seed/arr-standin.conf",
+      "reason": "Configures the bundled Sonarr/Radarr API v3 stand-in responder on ports 8989 and 7878 so Watchlistarr's startup health, root-folder, and profile checks succeed when no standalone Sonarr/Radarr instances are reachable yet.",
+      "docs": "https://github.com/nylonee/watchlistarr/blob/main/CONFIGURATION.md"
+    }
+  ]
 }

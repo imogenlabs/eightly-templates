@@ -3,22 +3,28 @@ services:
   silabs-multipan-thread:
     hostname: silabs-multipan-thread
     container_name: silabs-multipan-thread
-    image: b2un0/silabs-multipan-docker
+    image: b2un0/silabs-multipan-docker:latest
     restart: unless-stopped
-    environment:
-      - PGID=${PGID:-1000}
-      - PUID=${PUID:-1000}
-      - TZ=${TZ:-UTC}
-      - DEVICE=/dev/ttyUSB0
-      - BAUDRATE=460800
-      - BACKBONE_IF=eth0
-      - OTBR_REST_LISTEN_PORT=8081
-      - OTBR_WEB_PORT=8086
-      - EZSP_LISTEN_PORT=20108
+    privileged: true
     network_mode: host
+    # Host network ignores published ports; listed so the store knows the OTBR Web UI (8086), OTBR REST API (8081), and Zigbee EZSP (20108) ports.
     ports:
       - "8086:8086"
       - "8081:8081"
+      - "20108:20108"
+    environment:
+      - TZ=${TZ:-UTC}
+      - DEVICE=${DEVICE:-/dev/ttyUSB0}
+      - BAUDRATE=${BAUDRATE:-460800}
+      - FLOW_CONTROL=${FLOW_CONTROL:-true}
+      - BACKBONE_IF=${BACKBONE_IF:-eth0}
+      - OTBR_ENABLE=${OTBR_ENABLE:-1}
+      - OTBR_LOG_LEVEL=${OTBR_LOG_LEVEL:-notice}
+      - OTB_FIREWALL=${OTB_FIREWALL:-1}
+      - OTBR_REST_LISTEN_PORT=8081
+      - OTBR_WEB_PORT=${OTBR_WEB_PORT:-8086}
+      - EZSP_LISTEN_PORT=${EZSP_LISTEN_PORT:-20108}
+      - AUTOFLASH_FIRMWARE=${AUTOFLASH_FIRMWARE:-0}
+      - FIRMWARE=${FIRMWARE:-}
     volumes:
-      - ${APPFOLDER}/silabs-multipan:/data:rw
-    privileged: true
+      - ${APPFOLDER}/silabs-multipan-thread:/data:rw

@@ -1,0 +1,51 @@
+---
+services:
+  comfyui-intel-xpu:
+    hostname: comfyui-intel-xpu
+    container_name: comfyui-intel-xpu
+    image: heroeswearkapes/comfyui-intel-xpu:latest
+    restart: unless-stopped
+    # Use native Intel XPU when available; fall back to CPU mode if no XPU device is present.
+    entrypoint:
+      - /usr/bin/env
+      - bash
+      - -c
+      - 'if python -c "import sys, torch; sys.exit(0 if hasattr(torch, \"xpu\") and torch.xpu.is_available() else 1)" 2>/dev/null; then exec /entrypoint.sh "$$@"; else echo "[INFO] No Intel XPU detected; starting ComfyUI in CPU mode (--cpu)."; exec /entrypoint.sh --cpu "$$@"; fi'
+      - --
+    environment:
+      - TZ=${TZ:-UTC}
+      - HF_TOKEN=${HF_TOKEN:-}
+      - CLI_ARGS=${CLI_ARGS:-}
+      - PIP_PACKAGES=${PIP_PACKAGES:-}
+    devices:
+      - /dev/dri:/dev/dri
+    ports:
+      - 8188:8188/tcp
+    networks:
+      - proxy
+    volumes:
+      - ${POOL_ROOT:-/mnt}/data/ai/comfyui-intel-xpu/models:/models:rw
+      - ${POOL_ROOT:-/mnt}/data/ai/comfyui-intel-xpu/input:/input:rw
+      - ${POOL_ROOT:-/mnt}/data/ai/comfyui-intel-xpu/output:/output:rw
+      - ${APPFOLDER}/comfyui-intel-xpu/custom_nodes:/custom_nodes:rw
+      - ${APPFOLDER}/comfyui-intel-xpu/config:/config:rw
+    healthcheck:
+      test: ["CMD-SHELL", "curl -fsS -o /dev/null http://127.0.0.1:8188/system_stats || exit 1"]
+      interval: 30s
+      timeout: 10s
+      retries: 5
+      start_period: 5m
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.comfyui-intel-xpu-rtr.entrypoints=https"
+      - "traefik.http.routers.comfyui-intel-xpu-rtr.rule=Host(`comfyui-intel-xpu.${DOMAIN}`)"
+      - "traefik.http.routers.comfyui-intel-xpu-rtr.tls=true"
+      - "traefik.http.routers.comfyui-intel-xpu-rtr.tls.certresolver=cloudflare"
+      - "traefik.http.routers.comfyui-intel-xpu-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.comfyui-intel-xpu-rtr.service=comfyui-intel-xpu-svc"
+      - "traefik.http.services.comfyui-intel-xpu-svc.loadbalancer.server.port=8188"
+networks:
+  proxy:
+    driver: bridge
+    external: true
