@@ -6,31 +6,60 @@ services:
     image: dock.mau.dev/mautrix/signal:latest
     restart: unless-stopped
     environment:
-      - PGID=${PGID:-1000}
-      - PUID=${PUID:-1000}
+      - UID=${UID:-1337}
+      - GID=${GID:-1337}
       - TZ=${TZ:-UTC}
+      - MATRIX_HOMESERVER_ADDRESS=${MATRIX_HOMESERVER_ADDRESS}
+      - MATRIX_HOMESERVER_DOMAIN=${MATRIX_HOMESERVER_DOMAIN}
+      - MATRIX_ADMIN_USER=${MATRIX_ADMIN_USER:-}
+      - APPSERVICE_ADDRESS=${APPSERVICE_ADDRESS:-http://matrixsignalbridge:29328}
     ports:
       - 29328:29328/tcp
     networks:
       - proxy
     volumes:
       - ${APPFOLDER}/matrixsignalbridge/data:/data:rw
+    command:
+      - /bin/sh
+      - -ec
+      - |
+        RUN_UID="$$UID"
+        [ -n "$$RUN_UID" ] || RUN_UID=1337
+        RUN_GID="$$GID"
+        [ -n "$$RUN_GID" ] || RUN_GID="$$RUN_UID"
+        if [ ! -f /data/config.yaml ]; then
+          [ -n "$$MATRIX_HOMESERVER_ADDRESS" ] || { echo "MATRIX_HOMESERVER_ADDRESS is required" >&2; exit 1; }
+          [ -n "$$MATRIX_HOMESERVER_DOMAIN" ] || { echo "MATRIX_HOMESERVER_DOMAIN is required" >&2; exit 1; }
+          /usr/bin/mautrix-signal -c /data/config.yaml -e
+          yq -I4 e -i '
+            .homeserver.address = strenv(MATRIX_HOMESERVER_ADDRESS) |
+            .homeserver.domain = strenv(MATRIX_HOMESERVER_DOMAIN) |
+            .appservice.address = strenv(APPSERVICE_ADDRESS) |
+            .appservice.hostname = "0.0.0.0" |
+            .database.type = "sqlite3-fk-wal" |
+            .database.uri = "file:/data/mautrix-signal.db?_txlock=immediate" |
+            .env_config_prefix = "BRIDGE_" |
+            del(.bridge.permissions["example.com"]) |
+            del(.bridge.permissions["@admin:example.com"]) |
+            .bridge.permissions[strenv(MATRIX_HOMESERVER_DOMAIN)] = "user" |
+            del(.logging.writers[1])
+          ' /data/config.yaml
+          if [ -n "$$MATRIX_ADMIN_USER" ]; then
+            yq -I4 e -i '.bridge.permissions[strenv(MATRIX_ADMIN_USER)] = "admin"' /data/config.yaml
+          fi
+        fi
+        if [ ! -f /data/registration.yaml ]; then
+          /usr/bin/mautrix-signal -g -c /data/config.yaml -r /data/registration.yaml
+        fi
+        chown -R "$$RUN_UID:$$RUN_GID" /data
+        cd /data
+        exec su-exec "$$RUN_UID:$$RUN_GID" /usr/bin/mautrix-signal
     healthcheck:
-      test: ["CMD-SHELL", "wget --no-verbose --tries=1 --spider http://127.0.0.1:29328/ || exit 1"]
+      test: ["CMD-SHELL", "curl -fsS http://127.0.0.1:29328/_matrix/mau/live || exit 1"]
       interval: 30s
       timeout: 10s
       retries: 3
       start_period: 30s
-    labels:
-      - "traefik.enable=true"
-      - "traefik.docker.network=proxy"
-      - "traefik.http.routers.matrixsignalbridge-rtr.entrypoints=https"
-      - "traefik.http.routers.matrixsignalbridge-rtr.rule=Host(`matrixsignalbridge.${DOMAIN}`)"
-      - "traefik.http.routers.matrixsignalbridge-rtr.tls=true"
-      - "traefik.http.routers.matrixsignalbridge-rtr.tls.certresolver=cloudflare"
-      - "traefik.http.routers.matrixsignalbridge-rtr.middlewares=chain-authelia@file"
-      - "traefik.http.routers.matrixsignalbridge-rtr.service=matrixsignalbridge-svc"
-      - "traefik.http.services.matrixsignalbridge-svc.loadbalancer.server.port=29328"
 networks:
   proxy:
     driver: bridge

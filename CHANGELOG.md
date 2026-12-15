@@ -10,8 +10,8 @@ A pull request that changes an app folder adds its entry here, under the next re
 
 Apps rewritten from each project's own documentation so they install and start. Each one was installed on an Eight.ly test box through the App Store screens, with the install form filled the way a customer would fill it.
 
-- **Installed and stayed up (2):** Janitorr, Openvpn Aio Client Torless.
-- **Install and start once the owner enters their own account, key, address, device or file (15):** Botdarr, Broadlink_Mqtt_Ir Bridge, Ddns Myaddr Updater, Llmcord, Neodb, Ngrok, Podsync, Qbittorrent Gluetun, Qbittorrentvpn, Solarflow Control, Syncflaer, Telethon Downloader, Unifi Cam Proxy, Windowsindocker, Youdis. The install form asks for each value.
+- **Installed and stayed up (3):** Janitorr, Jitstreamer Eb, Openvpn Aio Client Torless.
+- **Install and start once the owner enters their own account, key, address, device or file (18):** Botdarr, Broadlink_Mqtt_Ir Bridge, Ddns Myaddr Updater, Llmcord, Matrixsignalbridge, Mox, Neodb, Ngrok, Podsync, Qbittorrent Gluetun, Qbittorrentvpn, Sentry, Solarflow Control, Syncflaer, Telethon Downloader, Unifi Cam Proxy, Windowsindocker, Youdis. The install form asks for each value.
 
 ## catalog-2026.12.15.4
 

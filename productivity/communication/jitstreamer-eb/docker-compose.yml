@@ -5,19 +5,31 @@ services:
     container_name: jitstreamer-eb
     image: jkcoxson/jitstreamer-eb:latest
     restart: unless-stopped
+    working_dir: /data
+    cap_add:
+      - NET_ADMIN
+    devices:
+      - /dev/net/tun:/dev/net/tun
     environment:
-      - PGID=${PGID:-1000}
-      - PUID=${PUID:-1000}
       - TZ=${TZ:-UTC}
+      - RUST_LOG=${RUST_LOG:-info}
+      - ALLOW_REGISTRATION=${ALLOW_REGISTRATION:-1}
+      - JITSTREAMER_PORT=9172
+      - WIREGUARD_CONFIG_NAME=${WIREGUARD_CONFIG_NAME:-jitstreamer}
+      - WIREGUARD_PORT=51869
+      - WIREGUARD_SERVER_ADDRESS=${WIREGUARD_SERVER_ADDRESS:-fd00::/128}
+      - WIREGUARD_SERVER_ALLOWED_IPS=${WIREGUARD_SERVER_ALLOWED_IPS:-fd00::/64}
+      - WIREGUARD_ENDPOINT=${WIREGUARD_ENDPOINT:-jitstreamer.jkcoxson.com}
+      - PLIST_STORAGE=/var/lib/lockdown
     ports:
       - 9172:9172/tcp
       - 51869:51869/udp
     networks:
       - proxy
     volumes:
-      - ${APPFOLDER}/jitstreamer-eb/app/jitstreamer.db:/app/jitstreamer.db:rw
-      - ${APPFOLDER}/jitstreamer-eb/etc/wireguard:/etc/wireguard:rw
-      - ${APPFOLDER}/jitstreamer-eb/var/lib/lockdown:/var/lib/lockdown:rw
+      - ${APPFOLDER}/jitstreamer-eb/data:/data:rw
+      - ${APPFOLDER}/jitstreamer-eb/wireguard:/etc/wireguard:rw
+      - ${APPFOLDER}/jitstreamer-eb/lockdown:/var/lib/lockdown:rw
     healthcheck:
       test: ["CMD-SHELL", "for f in /proc/net/tcp /proc/net/tcp6; do [ -r $$f ] || continue; while read -r n a b s r; do case \"$$a/$$s\" in *:23D4/0A) exit 0;; esac; done < $$f; done; exit 1 # port 9172 listening"]
       interval: 30s
