@@ -1,12 +1,24 @@
 {
   "name": "fertilizer",
   "displayName": "Fertilizer",
-  "description": "fertilizer is a cross-seeding tool for RED and OPS. Based on and inspired by crops. !! IMPORTANT !! 1. Click \"Basic View\" in the upper right 2. Edit the \"-o\" flag in \"Post Arguments\" to match your ...",
+  "description": "fertilizer is a cross-seeding tool for RED and OPS. Based on and inspired by crops. Runs in server mode on port 9713 (/api/webhook) using RED and OPS API keys.",
   "projectUrl": "https://github.com/moleculekayak/fertilizer",
   "supportUrl": "https://github.com/moleculekayak/fertilizer/issues",
   "iconUrl": "https://raw.githubusercontent.com/kieraneglin/unraid_ca/master/images/fertilizer_icon.png",
   "author": "kieran-e",
   "publisher": "moleculekayak",
   "iconSource": "https://raw.githubusercontent.com/kieraneglin/unraid_ca/master/images/fertilizer_icon.png",
-  "iconSha256": "090029813b67d7a59249cb2a0db5abe53252f6902c89461333bbcdd436995bb6"
+  "iconSha256": "090029813b67d7a59249cb2a0db5abe53252f6902c89461333bbcdd436995bb6",
+  "requiredEnv": [
+    "RED_API_KEY",
+    "OPS_API_KEY"
+  ],
+  "configFiles": [
+    {
+      "path": "/config/config.json",
+      "seed": "seed/config.json",
+      "reason": "The image's docker_start script tries to copy /app/src/fertilizer/config.json (which is absent in the image) when /config/config.json does not exist; seeding an empty config lets RED_KEY and OPS_KEY environment variables supply the API keys cleanly.",
+      "docs": "https://github.com/moleculekayak/fertilizer/wiki/Configuration"
+    }
+  ]
 }

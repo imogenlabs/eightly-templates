@@ -1,23 +1,28 @@
-version: "3"
+---
 services:
   gmail-cleaner:
-    image: ghcr.io/gururagavendra/gmail-cleaner:latest
+    hostname: gmail-cleaner
     container_name: gmail-cleaner
+    image: ghcr.io/gururagavendra/gmail-cleaner:latest
     restart: unless-stopped
+    command:
+      - sh
+      - -c
+      - 'export CREDENTIALS_FILE=/app/data/credentials.json; if [ -n "$$GOOGLE_CREDENTIALS" ] && [ ! -s "$$CREDENTIALS_FILE" ]; then printf "%s" "$$GOOGLE_CREDENTIALS" > "$$CREDENTIALS_FILE"; fi && exec uv run python main.py'
     ports:
       - 8766:8766
       - 8767:8767
-      - 18767:8767
     environment:
-      - PUID=${PUID:-1000}
-      - PGID=${PGID:-1000}
-      - TZ=${TZ}
+      - TZ=${TZ:-UTC}
+      - WEB_AUTH=true
+      - OAUTH_HOST=${GMAIL_CLEANER_OAUTH_HOST}
+      - GOOGLE_CREDENTIALS=${GMAIL_CLEANER_GOOGLE_CREDENTIALS}
     volumes:
-      - ${APPFOLDER}/gmail-cleaner:/config
+      - ${APPFOLDER}/gmail-cleaner/data:/app/data:rw
     networks:
       - proxy
     healthcheck:
-      test: ["CMD-SHELL", "for f in /proc/net/tcp /proc/net/tcp6; do [ -r $$f ] || continue; while read -r n a b s r; do case \"$$a/$$s\" in *:223E/0A) exit 0;; esac; done < $$f; done; exit 1 # port 8766 listening"]
+      test: ["CMD", "python3", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8766/api/web-auth-status', timeout=5)"]
       interval: 30s
       timeout: 10s
       retries: 3
