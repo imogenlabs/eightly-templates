@@ -1,0 +1,128 @@
+logging:
+  level:
+    com.github.schaka: INFO # Set to DEBUG or TRACE to get more info about what Janitorr is doing
+  file: # Delete this line and the one below it to disable file logging
+    name: "/logs/janitorr.log"
+
+# File system access (same /data mapping as Sonarr, Radarr, and Jellyfin) is required to create
+# "Leaving Soon" collections in Jellyfin/Emby and to skip deleting still-seeding media.
+file-system:
+  access: true
+  validate-seeding: true
+  leaving-soon-dir: "/data/media/leaving-soon"
+  media-server-leaving-soon-dir: "/data/media/leaving-soon"
+  from-scratch: true
+  free-space-check-dir: "/data"
+
+application:
+  dry-run: true # Set to false once you have configured your clients and verified logs
+  run-once: false
+  whole-tv-show: false
+  whole-show-seeding-check: false
+  leaving-soon: 14d
+  leaving-soon-threshold-offset-percent: 5
+  exclusion-tags:
+    - "janitorr_keep"
+    - "janitorr_keep_too"
+
+  media-deletion:
+    enabled: true
+    movie-expiration:
+      5: 15d
+      10: 30d
+      15: 60d
+      20: 90d
+    season-expiration:
+      5: 15d
+      10: 20d
+      15: 60d
+      20: 120d
+
+  tag-based-deletion:
+    enabled: false
+    minimum-free-disk-percent: 100
+    schedules: []
+
+  episode-deletion:
+    enabled: false
+    clean-older-seasons: false
+    tag: janitorr_daily
+    max-episodes: 10
+    max-age: 30d
+
+# All clients default to disabled so Janitorr starts safely without connecting to unconfigured
+# services. Enable the clients you run, supply their URLs and API keys, then restart Janitorr.
+clients:
+  default:
+    connect-timeout: 60s
+    read-timeout: 60s
+    level: NONE
+
+  sonarr:
+    enabled: false
+    url: "http://sonarr:8989"
+    api-key: "replace-with-sonarr-api-key"
+    delete-empty-shows: true
+    determine-age-by: MOST_RECENT
+    import-exclusions: false
+
+  radarr:
+    enabled: false
+    url: "http://radarr:7878"
+    api-key: "replace-with-radarr-api-key"
+    only-delete-files: false
+    determine-age-by: most_recent
+    import-exclusions: false
+
+  bazarr:
+    enabled: false
+    url: "http://bazarr:6767"
+    api-key: "replace-with-bazarr-api-key"
+
+  # Enable at most one of jellyfin or emby. User login is required when delete: true.
+  jellyfin:
+    enabled: false
+    url: "http://jellyfin:8096"
+    api-key: "replace-with-jellyfin-api-key"
+    username: "Janitorr"
+    password: "replace-with-jellyfin-password"
+    delete: true
+    exclude-favorited: false
+    leaving-soon-tv: "Shows (Leaving Soon)"
+    leaving-soon-movies: "Movies (Leaving Soon)"
+    leaving-soon-type: MOVIES_AND_TV
+
+  emby:
+    enabled: false
+    url: "http://emby:8096"
+    api-key: "replace-with-emby-api-key"
+    username: "Janitorr"
+    password: "replace-with-emby-password"
+    delete: true
+    exclude-favorited: false
+    leaving-soon-tv: "Shows (Leaving Soon)"
+    leaving-soon-movies: "Movies (Leaving Soon)"
+    leaving-soon-type: MOVIES_AND_TV
+
+  jellyseerr:
+    enabled: false
+    url: "http://jellyseerr:5055"
+    api-key: "replace-with-jellyseerr-api-key"
+    match-server: false
+
+  # Enable at most one of jellystat or streamystats.
+  jellystat:
+    enabled: false
+    whole-tv-show: false
+    url: "http://jellystat:3000"
+    api-key: "replace-with-jellystat-api-key"
+
+  streamystats:
+    enabled: false
+    whole-tv-show: false
+    url: "http://streamystats:3000"
+    api-key: "replace-with-streamystats-api-key"
+
+  janitorr-stats:
+    enabled: false
+    url: "http://janitorr-stats:8080"

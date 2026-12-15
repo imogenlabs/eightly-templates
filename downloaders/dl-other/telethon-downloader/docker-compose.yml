@@ -6,20 +6,23 @@ services:
     image: jsavargas/telethon_downloader
     restart: unless-stopped
     environment:
-      - PGID=${PGID:-1000}
       - PUID=${PUID:-1000}
-      - TZ=Europe/London
-      - TG_PROGRESS_DOWNLOAD=${TG_PROGRESS_DOWNLOAD:-False}
-      - API_ID=${API_ID}
-      - API_HASH=${API_HASH}
-      - BOT_TOKEN=${BOT_TOKEN}
-      - AUTHORIZED_USER_ID=${AUTHORIZED_USER_ID}
+      - PGID=${PGID:-1000}
+      - TZ=${TZ:-UTC}
+      - TG_API_ID=${TG_API_ID}
+      - TG_API_HASH=${TG_API_HASH}
+      - TG_BOT_TOKEN=${TG_BOT_TOKEN}
+      - TG_AUTHORIZED_USER_ID=${TG_AUTHORIZED_USER_ID}
+      - TORRENT_MODE=${TORRENT_MODE:-watch}
+      - TG_PROGRESS_DOWNLOAD=${TG_PROGRESS_DOWNLOAD:-True}
+      - PROGRESS_STATUS_SHOW=${PROGRESS_STATUS_SHOW:-10}
+      - TG_MAX_PARALLEL=${TG_MAX_PARALLEL:-4}
     networks:
       - proxy
     volumes:
+      - ${APPFOLDER}/telethon-downloader/config:/config:rw
       - ${APPFOLDER}/telethon-downloader/download:/download:rw
       - ${APPFOLDER}/telethon-downloader/watch:/watch:rw
-      - ${APPFOLDER}/telethon_downloader:/config:rw
 networks:
   proxy:
     driver: bridge

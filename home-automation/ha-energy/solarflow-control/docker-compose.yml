@@ -1,14 +1,84 @@
 ---
 services:
+  solarflow-mqtt:
+    hostname: solarflow-mqtt
+    container_name: solarflow-mqtt
+    image: eclipse-mosquitto:2
+    restart: unless-stopped
+    ports:
+      - 1883:1883/tcp
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/solarflow-control/mosquitto/config/mosquitto.conf:/mosquitto/config/mosquitto.conf:rw
+    healthcheck:
+      test: ["CMD-SHELL", "nc -z 127.0.0.1 1883 || exit 1"]
+      interval: 15s
+      timeout: 5s
+      retries: 5
+      start_period: 10s
+
   solarflow-control:
     hostname: solarflow-control
     container_name: solarflow-control
-    image: rbrandstaedter/solarflow-control
+    image: rbrandstaedter/solarflow-control:latest
     restart: unless-stopped
+    depends_on:
+      solarflow-mqtt:
+        condition: service_healthy
     environment:
       - PGID=${PGID:-1000}
       - PUID=${PUID:-1000}
       - TZ=${TZ:-UTC}
+      - SF_DEVICE_ID=${SF_DEVICE_ID}
+      - SF_PRODUCT_ID=${SF_PRODUCT_ID:-73bkTV}
+      - MQTT_HOST=${MQTT_HOST:-solarflow-mqtt}
+      - MQTT_PORT=${MQTT_PORT:-1883}
+      - MQTT_USER=${MQTT_USER:-}
+      - MQTT_PWD=${MQTT_PWD:-}
+      - DTU_TYPE=${DTU_TYPE:-OpenDTU}
+      - INVERTER_SERIAL=${INVERTER_SERIAL:-116491132532}
+      - SMARTMETER_TYPE=${SMARTMETER_TYPE:-Smartmeter}
+      - LATITUDE=${LATITUDE:-}
+      - LONGITUDE=${LONGITUDE:-}
+    entrypoint:
+      - python3
+      - -c
+      - |
+        import configparser, os, pathlib, sys
+        c = configparser.ConfigParser()
+        c.read('/solarflow/config.ini')
+        mapping = [
+            ('global', 'dtu_type', 'DTU_TYPE'),
+            ('global', 'smartmeter_type', 'SMARTMETER_TYPE'),
+            ('global', 'latitude', 'LATITUDE'),
+            ('global', 'longitude', 'LONGITUDE'),
+            ('solarflow', 'product_id', 'SF_PRODUCT_ID'),
+            ('solarflow', 'device_id', 'SF_DEVICE_ID'),
+            ('mqtt', 'mqtt_host', 'MQTT_HOST'),
+            ('mqtt', 'mqtt_port', 'MQTT_PORT'),
+            ('mqtt', 'mqtt_user', 'MQTT_USER'),
+            ('mqtt', 'mqtt_pwd', 'MQTT_PWD'),
+            ('opendtu', 'inverter_serial', 'INVERTER_SERIAL'),
+        ]
+        for sec, opt, env in mapping:
+            val = os.environ.get(env, '').strip()
+            if val and not c.get(sec, opt, fallback='').strip():
+                if not c.has_section(sec):
+                    c.add_section(sec)
+                c.set(sec, opt, val)
+            if not val:
+                os.environ.pop(env, None)
+        run_dir = pathlib.Path('/tmp/solarflow-run')
+        run_dir.mkdir(parents=True, exist_ok=True)
+        with open(run_dir / 'config.ini', 'w') as f:
+            c.write(f)
+        ha = run_dir / 'homeassistant'
+        if not ha.exists():
+            ha.symlink_to('/solarflow/homeassistant')
+        os.chdir(run_dir)
+        os.environ['PYTHONPATH'] = '/solarflow:' + os.environ.get('PYTHONPATH', '')
+        os.execv(sys.executable, [sys.executable, '/solarflow/solarflow-control.py'])
     networks:
       - proxy
     volumes:

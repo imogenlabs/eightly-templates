@@ -1,16 +1,14 @@
 {
   "name": "unifi-cam-proxy",
   "displayName": "Unifi Cam Proxy",
-  "description": "SSH to your config folder (/mnt/user/appdata/unifi-cam-proxy) Run: openssl ecparam -out /tmp/private.key -name prime256v1 -genkey -noout openssl req -new -sha256 -key /tmp/private.key -out /tmp/ser...",
+  "description": "Proxy RTSP and third-party cameras into UniFi Protect so non-Ubiquiti cameras can live stream and record alongside UniFi devices. Generates the required client certificate automatically on first start.",
   "projectUrl": "https://unifi-cam-proxy.com/",
   "supportUrl": "https://github.com/keshavdv/unifi-cam-proxy/issues",
   "author": "patrickstigler",
-  "configFiles": [
-    {
-      "path": "/client.pem",
-      "reason": "unifi-cam-proxy cannot adopt a camera into UniFi Protect without the client certificate, so it never completes adoption and no stream appears; the certificate is one you generate with openssl and register against your own NVR.",
-      "docs": "https://unifi-cam-proxy.com/"
-    }
-  ],
-  "publisher": "keshavdv"
+  "publisher": "keshavdv",
+  "requiredEnv": [
+    "UNIFI_NVR_HOST",
+    "UNIFI_ADOPTION_TOKEN",
+    "CAMERA_RTSP_URL"
+  ]
 }

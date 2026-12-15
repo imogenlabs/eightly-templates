@@ -5,17 +5,25 @@ services:
     container_name: janitorr
     image: ghcr.io/schaka/janitorr:jvm-stable
     restart: unless-stopped
+    user: "${PUID:-1000}:${PGID:-1000}"
+    mem_limit: 256m
+    mem_swappiness: 0
     environment:
-      - PGID=${PGID:-1000}
-      - PUID=${PUID:-1000}
       - TZ=${TZ:-UTC}
     networks:
       - proxy
     volumes:
       - ${APPFOLDER}/janitorr/config/application.yml:/config/application.yml:rw
       - ${APPFOLDER}/janitorr/logs:/logs:rw
-      - ${APPFOLDER}/janitorr/data:/data:rw
+      - unionfs_data:/data
 networks:
   proxy:
     driver: bridge
     external: true
+volumes:
+  unionfs_data:
+    driver: local
+    driver_opts:
+      type: none
+      o: bind
+      device: ${POOL_ROOT:-/mnt}/data

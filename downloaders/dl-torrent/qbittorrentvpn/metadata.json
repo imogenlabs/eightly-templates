@@ -1,12 +1,17 @@
 {
   "name": "qbittorrentvpn",
   "displayName": "Qbittorrentvpn",
-  "description": "Docker container which runs the latest qBittorrent-nox client while connecting to WireGuard or OpenVPN with iptables killswitch to prevent IP leakage when the tunnel goes down.",
+  "description": "qBittorrent behind an OpenVPN or WireGuard tunnel with a fail-closed firewall kill switch. Set VPN_ENABLED to no on first install if your VPN config file is not yet in the appdata folder, then place your provider's .ovpn file in openvpn/ or WireGuard .conf in wireguard/ and set VPN_ENABLED to yes.",
   "projectUrl": "https://github.com/qBittorrent/qBittorrent",
   "supportUrl": "https://github.com/qBittorrent/qBittorrent/issues",
   "iconUrl": "https://raw.githubusercontent.com/DyonR/docker-templates/master/Icons/qbittorrentvpn/qbittorrent-icon-256.png",
   "author": "dyon",
   "publisher": "markusmcnugen",
   "iconSource": "https://raw.githubusercontent.com/DyonR/docker-templates/master/Icons/qbittorrentvpn/qbittorrent-icon-256.png",
-  "iconSha256": "fdd9c2c52dc6e99dab7757dbc72898b57119118224b918ebcbc2fb283a4228c0"
+  "iconSha256": "fdd9c2c52dc6e99dab7757dbc72898b57119118224b918ebcbc2fb283a4228c0",
+  "requiredEnv": [
+    "VPN_ENABLED",
+    "LAN_NETWORK",
+    "WEBUI_PASSWORD"
+  ]
 }

@@ -1,11 +1,16 @@
 {
   "name": "matrixsignalbridge",
   "displayName": "Matrixsignalbridge",
-  "description": "A idge for Signal and Matrix. Requirements - Docker - A Matrix homeserver that supports application services (e.g. Synapse) You need access to register an appservice, which usually involves editi...",
+  "description": "A Matrix-Signal puppeting bridge (mautrix-signal) that links your Signal account to a Matrix homeserver. Enter your Matrix homeserver address and domain during install; on first start the bridge creates /data/config.yaml (backed by SQLite) and generates /data/registration.yaml with fresh appservice tokens. Add registration.yaml to your Matrix homeserver's app_service_config_files and restart the homeserver to complete linking.",
   "projectUrl": "https://docs.mau.fi/bridges/general/docker-setup.html?bridge=signal",
+  "supportUrl": "https://github.com/mautrix/signal/issues",
   "iconUrl": "https://raw.githubusercontent.com/Richy1989/unraid-icons/main/icons/signal.png",
   "author": "richy1989",
   "publisher": "dock.mau.dev",
+  "requiredEnv": [
+    "MATRIX_HOMESERVER_ADDRESS",
+    "MATRIX_HOMESERVER_DOMAIN"
+  ],
   "iconSource": "https://raw.githubusercontent.com/Richy1989/unraid-icons/main/icons/signal.png",
   "iconSha256": "09a00a653e9b804255de67c59cf917f6d1b397e8df3c0451b66a9d92cd33399a"
 }

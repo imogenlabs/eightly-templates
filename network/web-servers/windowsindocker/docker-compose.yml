@@ -5,18 +5,22 @@ services:
     container_name: windowsindocker
     image: dockurr/windows
     restart: unless-stopped
+    stop_grace_period: 2m
+    cap_add:
+      - NET_ADMIN
+    devices:
+      - /dev/kvm
+      - /dev/net/tun
     environment:
-      - PGID=${PGID:-1000}
-      - PUID=${PUID:-1000}
-      - TZ=${TZ:-UTC}
-      - VERSION=${VERSION:-11}
-      - DHCP=${DHCP:-N}
+      - VERSION=${VERSION}
+      - RAM_SIZE=${RAM_SIZE:-4G}
+      - CPU_CORES=${CPU_CORES:-2}
+      - DISK_SIZE=${DISK_SIZE:-64G}
       - LANGUAGE=${LANGUAGE:-English}
-      - MANUAL=${MANUAL:-}
-      - EDITION=${EDITION:-}
-      - CPU_CORES=2
-      - RAM_SIZE=4G
-      - DISK_SIZE=64G
+      - REGION=${REGION:-}
+      - KEYBOARD=${KEYBOARD:-}
+      - USERNAME=${USERNAME:-Docker}
+      - PASSWORD=${PASSWORD:-}
     ports:
       - 8006:8006/tcp
       - 3389:3389/tcp
@@ -24,9 +28,8 @@ services:
     networks:
       - proxy
     volumes:
-      - ${APPFOLDER}/windowsindocker/boot.iso:/boot.iso:rw
       - ${APPFOLDER}/windowsindocker/storage:/storage:rw
-      - ${APPFOLDER}/windowsindocker/data:/data:rw
+      - ${APPFOLDER}/windowsindocker/shared:/shared:rw
     healthcheck:
       test: ["CMD-SHELL", "wget --no-verbose --tries=1 --spider http://127.0.0.1:8006/ || exit 1"]
       interval: 30s

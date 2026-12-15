@@ -1,21 +1,78 @@
-version: "3"
+---
 services:
   mox:
-    image: r.xmox.nl/mox:latest
+    hostname: mox
     container_name: mox
+    image: r.xmox.nl/mox:latest
     restart: unless-stopped
-    ports:
-      - 25:25
-      - 465:465
-      - 587:587
+    working_dir: /mox
+    command:
+      - /bin/sh
+      - -ec
+      - |
+        if [ ! -f /mox/config/mox.conf ]; then
+          /bin/mox quickstart -skipdial -hostname "$$MOX_HOSTNAME" "$$MOX_ADMIN_EMAIL" "$$PUID"
+          mv /mox/quickstart.log /mox/config/quickstart.log
+          awk '
+            /^\tinternal:$$/ { sec="internal"; in_ips=0; print; next }
+            /^\tpublic:$$/ { sec="public"; in_ips=0; print; next }
+            /^\t[A-Za-z]/ { sec=""; in_ips=0 }
+            sec != "" && /^\t\tIPs:$$/ {
+              in_ips=1
+              print
+              print "\t\t\t- 0.0.0.0"
+              next
+            }
+            in_ips && /^\t\t\t- / { next }
+            in_ips && !/^\t\t\t/ { in_ips=0 }
+            sec == "internal" && /^\t\t(AccountHTTP|AdminHTTP|WebmailHTTP|WebAPIHTTP):$$/ {
+              print
+              print "\t\t\tPort: 1080"
+              next
+            }
+            { print }
+          ' /mox/config/mox.conf > /mox/config/mox.conf.tmp && mv /mox/config/mox.conf.tmp /mox/config/mox.conf
+          if [ -n "$$MOX_ADMIN_PASSWORD" ]; then
+            printf '%s\n' "$$MOX_ADMIN_PASSWORD" | /bin/mox setadminpassword
+          fi
+        fi
+        exec /bin/mox serve
     environment:
       - PUID=${PUID:-1000}
       - PGID=${PGID:-1000}
-      - TZ=${TZ}
-    volumes:
-      - ${APPFOLDER}/mox:/config
+      - TZ=${TZ:-UTC}
+      - MOX_DOCKER=yes
+      - MOX_ADMIN_EMAIL=${MOX_ADMIN_EMAIL}
+      - MOX_HOSTNAME=${MOX_HOSTNAME}
+      - MOX_ADMIN_PASSWORD=${MOX_ADMIN_PASSWORD}
+    ports:
+      - 1080:1080/tcp
+      - 25:25/tcp
+      - 465:465/tcp
+      - 587:587/tcp
+      - 993:993/tcp
     networks:
       - proxy
+    volumes:
+      - ${APPFOLDER}/mox/config:/mox/config:rw
+      - ${APPFOLDER}/mox/data:/mox/data:rw
+      - ${APPFOLDER}/mox/web:/mox/web:rw
+    healthcheck:
+      test: ["CMD-SHELL", "wget -q -O- http://127.0.0.1:8010/health || exit 1"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 30s
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.mox-rtr.entrypoints=https"
+      - "traefik.http.routers.mox-rtr.rule=Host(`mox.${DOMAIN}`)"
+      - "traefik.http.routers.mox-rtr.tls=true"
+      - "traefik.http.routers.mox-rtr.tls.certresolver=cloudflare"
+      - "traefik.http.routers.mox-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.mox-rtr.service=mox-svc"
+      - "traefik.http.services.mox-svc.loadbalancer.server.port=1080"
 networks:
   proxy:
     driver: bridge

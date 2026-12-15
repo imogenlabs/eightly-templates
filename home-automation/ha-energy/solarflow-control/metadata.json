@@ -1,15 +1,25 @@
 {
   "name": "solarflow-control",
   "displayName": "Solarflow Control",
-  "description": "Solarflow Control originally was meant to automatically control Zendure's Solarflow hub with more flexibility to match home power demand and without the official mobile app. Since its first use case it has now evolved into a more sophisticated solution to also control micro-inverters (mainly via OpenDTU and AhoyDTU), read current household demand from various smartmeter readers (Hichi, Tasmota, Shelly 3EM, PowerOpti, ...) to realize optimal charging/discharging and auto-adaptive limitation based on current demand..",
+  "description": "Automatically controls Zendure's Solarflow hub, micro-inverters (via OpenDTU and AhoyDTU), and smartmeter readers (Hichi, Tasmota, Shelly 3EM, PowerOpti) over local MQTT to match home power demand without the Zendure cloud. Includes a local Mosquitto MQTT broker; enter your Solarflow hub device ID at install and adjust DTU or smartmeter settings in config.ini.",
   "projectUrl": "https://github.com/reinhard-brandstaedter/solarflow-control",
   "iconUrl": "https://zendure.de/cdn/shop/files/520_200x.png?v=1718071724",
   "author": "sajnti",
+  "requiredEnv": [
+    "SF_DEVICE_ID"
+  ],
   "configFiles": [
     {
       "path": "/solarflow/config.ini",
-      "reason": "solarflow-control talks to a Zendure Solarflow hub through the operator's MQTT broker, so without a config.ini naming that broker and the hub's device ID it has nothing to connect to and no inverter to steer.",
+      "seed": "seed/config.ini",
+      "reason": "Seeded with upstream defaults for OpenDTU, AhoyDTU, Smartmeter, Shelly 3EM, and control limits; blank fields are populated from the install form environment variables at startup.",
       "docs": "https://github.com/reinhard-brandstaedter/solarflow-control#configuration"
+    },
+    {
+      "path": "/mosquitto/config/mosquitto.conf",
+      "seed": "seed/mosquitto.conf",
+      "reason": "Configures the bundled Mosquitto MQTT broker to listen on port 1883 so solarflow-control and LAN devices (Zendure hub, DTU, smartmeter) can connect.",
+      "docs": "https://github.com/reinhard-brandstaedter/solarflow-control/tree/master/examples/local_mqtt_with_control"
     }
   ],
   "publisher": "rbrandstaedter",

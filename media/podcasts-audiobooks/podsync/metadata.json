@@ -2,16 +2,15 @@
   "name": "podsync",
   "displayName": "Podsync",
   "author": "selfhosters-discord",
-  "description": "Turn YouTube or Vimeo channels, users, or playlists into podcast feeds. This container expects a `config.toml` file in the \"Config Location\" path for settings. Refer to the Podsync documentation at...",
-  "configFiles": [
-    {
-      "path": "/app/config.toml",
-      "reason": "Podsync has nothing to sync until the operator supplies their own YouTube or Vimeo API token and at least one [feeds] entry naming the channel or playlist URL to turn into a podcast; a config with no token and no feeds produces no feeds at all.",
-      "docs": "https://github.com/mxpv/podsync#configuration"
-    }
-  ],
+  "description": "Turn YouTube or Vimeo channels, users, or playlists into podcast feeds you can subscribe to in any podcast app. Provide a YouTube Data API key and a channel or playlist URL during setup; the web UI is on port 8765.",
+  "projectUrl": "https://github.com/mxpv/podsync",
+  "supportUrl": "https://github.com/mxpv/podsync/issues",
   "publisher": "mxpv",
   "iconSource": "https://cdn.jsdelivr.net/gh/selfhst/icons@main/webp/podsync.webp",
   "iconSha256": "7c97f71739e2fc050a6f5ccff588fde3238dc39e3ebdc85739ffb2aa128d2e56",
-  "iconSourceKind": "selfh.st"
+  "iconSourceKind": "selfh.st",
+  "requiredEnv": [
+    "PODSYNC_FEED_URL",
+    "PODSYNC_YOUTUBE_API_KEY"
+  ]
 }

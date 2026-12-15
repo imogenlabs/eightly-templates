@@ -6,18 +6,20 @@ services:
     image: ghcr.io/mxpv/podsync
     restart: unless-stopped
     environment:
-      - PGID=${PGID:-1000}
-      - PUID=${PUID:-1000}
       - TZ=${TZ:-UTC}
+      - PODSYNC_YOUTUBE_API_KEY=${PODSYNC_YOUTUBE_API_KEY}
     ports:
-      - 8080:8080/tcp
+      - 8765:8080/tcp
     networks:
       - proxy
     volumes:
       - ${APPFOLDER}/podsync/data:/app/data:rw
-      - ${APPFOLDER}/podsync/config.toml:/app/config.toml:rw
+      - ${APPFOLDER}/podsync/db:/app/db:rw
+    configs:
+      - source: podsync_config
+        target: /app/config.toml
     healthcheck:
-      test: ["CMD-SHELL", "wget --no-verbose --tries=1 --spider http://127.0.0.1:8080/ || exit 1"]
+      test: ["CMD-SHELL", "wget -q --spider http://127.0.0.1:8080/health || exit 1"]
       interval: 30s
       timeout: 10s
       retries: 3
@@ -32,6 +34,25 @@ services:
       - "traefik.http.routers.podsync-rtr.middlewares=chain-authelia@file"
       - "traefik.http.routers.podsync-rtr.service=podsync-svc"
       - "traefik.http.services.podsync-svc.loadbalancer.server.port=8080"
+configs:
+  podsync_config:
+    content: |
+      [server]
+      port = 8080
+      hostname = "${PODSYNC_HOSTNAME:-http://localhost:8765}"
+      web_ui = true
+
+      [storage]
+      type = "local"
+
+      [storage.local]
+      data_dir = "/app/data"
+
+      [feeds.default]
+      url = "${PODSYNC_FEED_URL}"
+      format = "audio"
+      quality = "high"
+      opml = true
 networks:
   proxy:
     driver: bridge

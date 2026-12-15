@@ -5,10 +5,42 @@ services:
     container_name: ddns-myaddr-updater
     image: waazaafr/ddns-myaddr-updater:latest
     restart: unless-stopped
+    # The image reads only /config/config.yml and exits if it is missing.
+    # Generate an initial config.yml from the install settings on first start;
+    # users with multiple subdomains can edit /config/config.yml afterward.
+    entrypoint:
+      - /bin/sh
+      - -ec
+      - |
+        if [ ! -s /config/config.yml ]; then
+          mkdir -p /config
+          python3 -c '
+        import os, yaml
+        key = os.environ.get("MYADDR_API_KEY", "").strip()
+        if not key:
+            raise SystemExit("Error: MYADDR_API_KEY is required when /config/config.yml does not exist.")
+        name = os.environ.get("MYADDR_SUBDOMAIN", "home.myaddr.tools").strip() or "home.myaddr.tools"
+        ipv4 = os.environ.get("MYADDR_IPV4", "auto").strip() or "auto"
+        ipv6 = os.environ.get("MYADDR_IPV6", "none").strip() or "none"
+        limit = int(os.environ.get("MYADDR_NO_UPDATE_LIMIT", "30").strip() or "30")
+        cfg = {name: {"KEY": key, "IPv4": ipv4, "IPv6": ipv6, "NO_UPDATE_LIMIT": limit}}
+        with open("/config/config.yml", "w") as f:
+            yaml.safe_dump(cfg, f, sort_keys=False)
+        '
+        fi
+        exec /start/start.sh
     environment:
-      - PGID=${PGID:-1000}
-      - PUID=${PUID:-1000}
       - TZ=${TZ:-UTC}
-    network_mode: host
+      - MYADDR_API_KEY=${MYADDR_API_KEY}
+      - MYADDR_SUBDOMAIN=${MYADDR_SUBDOMAIN:-home.myaddr.tools}
+      - MYADDR_IPV4=${MYADDR_IPV4:-auto}
+      - MYADDR_IPV6=${MYADDR_IPV6:-none}
+      - MYADDR_NO_UPDATE_LIMIT=${MYADDR_NO_UPDATE_LIMIT:-30}
+    networks:
+      - proxy
     volumes:
       - ${APPFOLDER}/ddns-myaddr-updater/config:/config:rw
+networks:
+  proxy:
+    driver: bridge
+    external: true
