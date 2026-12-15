@@ -1,4 +1,11 @@
 ---
+# Jackett with optional OpenVPN / WireGuard tunnel and iptables killswitch (dyonr/jackettvpn).
+# VPN_ENABLED defaults to "no" so the first install starts and serves Jackett on port 9117.
+# To enable the VPN tunnel:
+#   1. Place your provider's .ovpn file in ${APPFOLDER}/jackettvpn/openvpn/
+#      (or wg0.conf in ${APPFOLDER}/jackettvpn/wireguard/ and set VPN_TYPE=wireguard).
+#   2. Set VPN_ENABLED=yes (and VPN_USERNAME / VPN_PASSWORD if your OpenVPN provider requires them).
+#   3. Adjust LAN_NETWORK if your local subnet is not covered by the default private ranges.
 services:
   jackettvpn:
     hostname: jackettvpn
@@ -9,21 +16,25 @@ services:
       - PGID=${PGID:-1000}
       - PUID=${PUID:-1000}
       - TZ=${TZ:-UTC}
-      - VPN_ENABLED=yes
-      - VPN_TYPE=openvpn
-      - LAN_NETWORK=192.168.0.0/24
-      - NAME_SERVERS=1.1.1.1,1.0.0.1
-      - UMASK=002
-      - HEALTH_CHECK_HOST=one.one.one.one
-      - HEALTH_CHECK_INTERVAL=300
-      - HEALTH_CHECK_SILENT=1
+      - WEBUI_PASSWORD=${WEBUI_PASSWORD}
+      - VPN_ENABLED=${VPN_ENABLED:-no}
+      - VPN_TYPE=${VPN_TYPE:-openvpn}
+      - VPN_USERNAME=${VPN_USERNAME:-}
+      - VPN_PASSWORD=${VPN_PASSWORD:-}
+      - LAN_NETWORK=${LAN_NETWORK:-192.168.0.0/16,10.0.0.0/8,172.16.0.0/12}
+      - NAME_SERVERS=${NAME_SERVERS:-1.1.1.1,1.0.0.1}
+      - UMASK=${UMASK:-002}
+      - HEALTH_CHECK_HOST=${HEALTH_CHECK_HOST:-one.one.one.one}
+      - HEALTH_CHECK_INTERVAL=${HEALTH_CHECK_INTERVAL:-300}
+      - HEALTH_CHECK_SILENT=${HEALTH_CHECK_SILENT:-1}
+      - ADDITIONAL_PORTS=${ADDITIONAL_PORTS:-}
     ports:
       - 9117:9117/tcp
     networks:
       - proxy
     volumes:
       - ${APPFOLDER}/jackettvpn/blackhole:/blackhole:rw
-      - ${APPFOLDER}/jackettvpn/:/config:rw
+      - ${APPFOLDER}/jackettvpn:/config:rw
     privileged: true
     healthcheck:
       test: ["CMD-SHELL", "for f in /proc/net/tcp /proc/net/tcp6; do [ -r $$f ] || continue; while read -r n a b s r; do case \"$$a/$$s\" in *:239D/0A) exit 0;; esac; done < $$f; done; exit 1 # port 9117 listening"]

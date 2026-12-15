@@ -1,9 +1,29 @@
 {
   "name": "openpanel",
   "displayName": "Openpanel",
-  "image": "openpanel/openpanel-ui:1.7.65",
+  "description": "OpenPanel is a self-hosted web hosting control panel for managing websites, domains, databases, files, and backups.",
+  "image": "openpanel/openpanel:2.0.35",
   "publisher": "openpanel",
+  "projectUrl": "https://github.com/stefanpejcic/OpenPanel",
+  "supportUrl": "https://github.com/stefanpejcic/OpenPanel/issues",
   "iconSource": "https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons@main/webp/openpanel.webp",
   "iconSha256": "73cc9a69bdac528cdb53eca69a159be76c434b6b0b1427e3fdcc8b70cd29983e",
-  "iconSourceKind": "dashboard-icons"
+  "iconSourceKind": "dashboard-icons",
+  "requiredEnv": [
+    "MYSQL_ROOT_PASSWORD"
+  ],
+  "configFiles": [
+    {
+      "path": "/etc/openpanel/openpanel/conf/openpanel.config",
+      "seed": "seed/openpanel.config",
+      "reason": "OpenPanel reads its panel settings, enabled modules, and security defaults from /etc/openpanel/openpanel/conf/openpanel.config.",
+      "docs": "https://github.com/stefanpejcic/openpanel-configuration/blob/main/openpanel/conf/openpanel.config"
+    },
+    {
+      "path": "/docker-entrypoint-initdb.d/initialize.sql",
+      "seed": "seed/initialize.sql",
+      "reason": "Initializes the OpenPanel MariaDB schema (users, domains, plans, sites, and mcp_tokens) on first start.",
+      "docs": "https://github.com/stefanpejcic/openpanel-configuration/blob/main/mysql/initialize/1.1/plans.sql"
+    }
+  ]
 }

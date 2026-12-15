@@ -1,12 +1,15 @@
 {
   "name": "jackettvpn",
   "displayName": "Jackettvpn",
-  "description": "Docker container which runs the latest headless Jackett Server while connecting to WireGuard or OpenVPN with iptables killswitch to prevent IP leakage when the tunnel goes down.",
+  "description": "Runs the latest headless Jackett server with optional WireGuard or OpenVPN routing and an iptables killswitch. Starts with the VPN disabled so the web UI is reachable on first install; add your provider's .ovpn file (in openvpn/) or wg0.conf (in wireguard/) under the app folder and set VPN_ENABLED=yes to turn on the tunnel.",
   "projectUrl": "https://github.com/Jackett/Jackett",
   "supportUrl": "https://github.com/Jackett/Jackett/issues",
   "iconUrl": "https://raw.githubusercontent.com/DyonR/docker-templates/master/Icons/jackettvpn/jackettvpn-icon.png",
   "author": "dyon",
   "publisher": "dyonr",
+  "requiredEnv": [
+    "WEBUI_PASSWORD"
+  ],
   "iconSource": "https://raw.githubusercontent.com/DyonR/docker-templates/master/Icons/jackettvpn/jackettvpn-icon.png",
   "iconSha256": "e1013f19ffef690b2d6c4601d77dc6673d916ac8c08b0338ec073d5ffe2c3c59"
 }
