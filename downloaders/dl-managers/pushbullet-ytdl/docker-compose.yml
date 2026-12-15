@@ -5,15 +5,35 @@ services:
     container_name: pushbullet-ytdl
     image: ghcr.io/steveharsant/pushbullet_ytdl:latest
     restart: unless-stopped
+    # Upstream pyd.sh exits 1 immediately if Pushbullet rejects or cannot reach
+    # the API on startup, which would crash-loop every second and burn the free
+    # 500/month Pushbullet API quota. Retry after SLEEP_TIME instead.
+    command:
+      - /bin/bash
+      - -c
+      - |
+        trap 'kill -TERM "$$pid" 2>/dev/null; exit 0' TERM INT
+        while true; do
+          /bin/bash /pyd/pyd.sh &
+          pid=$$!
+          wait "$$pid"
+          rc=$$?
+          delay="$$SLEEP_TIME"
+          [ -n "$$delay" ] || delay=60
+          echo "PushBullet-YTDL exited ($$rc); retrying in $$delay seconds..."
+          sleep "$$delay" &
+          pid=$$!
+          wait "$$pid"
+        done
     environment:
-      - PGID=${PGID:-1000}
-      - PUID=${PUID:-1000}
       - TZ=${TZ:-UTC}
-      - PUSHBULLET_DEVICE_NICKNAME=Unraid
-      - SLEEP_TIME=60
+      - PUSHBULLET_DEVICE_NICKNAME=${PUSHBULLET_DEVICE_NICKNAME:-Eight.ly}
       - PUSHBULLET_KEY=${PUSHBULLET_KEY}
       - YTDLM_URL=${YTDLM_URL}
       - YTDLM_KEY=${YTDLM_KEY}
+      - SLEEP_TIME=${SLEEP_TIME:-60}
+      - CLEANUP=${CLEANUP:-TRUE}
+      - DEBUG=${DEBUG:-FALSE}
     networks:
       - proxy
 networks:
