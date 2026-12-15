@@ -11,7 +11,7 @@ A pull request that changes an app folder adds its entry here, under the next re
 Apps rewritten from each project's own documentation so they install and start. Each one was installed on an Eight.ly test box through the App Store screens, with the install form filled the way a customer would fill it.
 
 - **Installed and stayed up (4):** ComfyUI-Intel-XPU, Govee2Mqtt, library-doctor, Silabs Multipan Thread.
-- **Install and start once the owner enters their own account, key, address, device or file (9):** Dasharr, Localtonet, Nebula Sync, Owncloud Client, Prefetcharr, Purgarr, Seafile Notification Server, Syncarr, Teleradarr. The install form asks for each value.
+- **Install and start once the owner enters their own account, key, address, device or file (12):** Dasharr, Ddns, Localtonet, Nebula Sync, Owncloud Client, Plexwatch, Prefetcharr, Purgarr, Seafile Notification Server, Syncarr, Teleradarr, Watchlistarr. The install form asks for each value.
 - **New:** ComfyUI-Intel-XPU, library-doctor.
 
 ## catalog-2026.12.15
