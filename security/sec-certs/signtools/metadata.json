@@ -1,19 +1,16 @@
 {
   "name": "signtools",
   "displayName": "Signtools",
-  "description": "A self-hosted, cross-platform service to sign and install iOS apps, all without a computer. You must have a reverse proxy to access the webUI. Configuration of the yml can be found on the github.",
+  "description": "A self-hosted platform to sign and install iOS apps over-the-air without a computer. Configured for a GitHub Actions SignTools-CI builder via your GitHub org/username and personal access token; place Apple signing profiles under /data/profiles.",
   "projectUrl": "https://github.com/SignTools/SignTools",
   "supportUrl": "https://github.com/SignTools/SignTools",
   "iconUrl": "https://raw.githubusercontent.com/SignTools/SignTools/master/img/logo.png",
   "author": "shaksiwnl",
-  "configFiles": [
-    {
-      "path": "/signer-cfg.yml",
-      "reason": "signer-cfg.yml is where SignTools is told which builder signs your apps - a GitHub Actions repo plus a personal access token, a Semaphore CI project plus its token, or the URL and key of your own self-hosted Mac builder - and the public server_url your builder calls back on. Until a builder is enabled SignTools writes the file and exits immediately.",
-      "docs": "https://github.com/SignTools/SignTools/blob/master/INSTALL.md"
-    }
-  ],
   "publisher": "signtools",
   "iconSource": "https://raw.githubusercontent.com/SignTools/SignTools/master/img/logo.png",
-  "iconSha256": "5adf99c2cb26f6c8d1f28d1514466f7c8cfa073c20940884893406e34eef543f"
+  "iconSha256": "5adf99c2cb26f6c8d1f28d1514466f7c8cfa073c20940884893406e34eef543f",
+  "requiredEnv": [
+    "SIGNTOOLS_GITHUB_ORG",
+    "SIGNTOOLS_GITHUB_TOKEN"
+  ]
 }

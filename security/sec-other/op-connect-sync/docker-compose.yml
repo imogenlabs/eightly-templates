@@ -6,16 +6,15 @@ services:
     image: 1password/connect-sync:latest
     restart: unless-stopped
     environment:
-      - PGID=${PGID:-1000}
-      - PUID=${PUID:-1000}
+      - OP_SESSION=${OP_SESSION}
+      - OP_LOG_LEVEL=${OP_LOG_LEVEL:-info}
       - TZ=${TZ:-UTC}
     ports:
       - 8081:8080/tcp
     networks:
       - proxy
     volumes:
-      - ${APPFOLDER}/op-connect-sync/home/opuser/.op/data:/home/opuser/.op/data:rw
-      - ${APPFOLDER}/op-connect-sync/home/opuser/.op/1password-credentials.json:/home/opuser/.op/1password-credentials.json:ro
+      - op-connect-sync-data:/home/opuser/.op/data
     # No health check on purpose; the image has no shell and no health check of its own, so nothing can be run inside it to check the app.
     healthcheck:
       disable: true
@@ -29,6 +28,10 @@ services:
       - "traefik.http.routers.op-connect-sync-rtr.middlewares=chain-authelia@file"
       - "traefik.http.routers.op-connect-sync-rtr.service=op-connect-sync-svc"
       - "traefik.http.services.op-connect-sync-svc.loadbalancer.server.port=8080"
+
+volumes:
+  op-connect-sync-data:
+
 networks:
   proxy:
     driver: bridge
