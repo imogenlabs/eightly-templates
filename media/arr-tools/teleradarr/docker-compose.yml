@@ -5,13 +5,19 @@ services:
     container_name: teleradarr
     image: ulisses1478/teleradarr
     restart: unless-stopped
+    # Upstream startBot.py calls bot.polling() with none_stop=False, which exits
+    # on any Telegram API or network error; infinity_polling(none_stop=True) retries
+    # with backoff so transient outages or invalid tokens do not crash-loop.
+    command: ["python", "-c", "import app.movies as m; m.bot.infinity_polling(none_stop=True)"]
     environment:
-      - PGID=${PGID:-1000}
-      - PUID=${PUID:-1000}
       - TZ=${TZ:-UTC}
-      - RADARR_PROFILE_ID=1
+      - RADARR_IP=${RADARR_IP}
+      - RADARR_PORT=${RADARR_PORT:-7878}
+      - RADARR_API_KEY=${RADARR_API_KEY}
+      - RADARR_PROFILE_ID=${RADARR_PROFILE_ID:-1}
+      - RADARR_CUSTOM_PATH=${RADARR_CUSTOM_PATH:-}
+      - RADARR_CUSTOM_FOLDER=${RADARR_CUSTOM_FOLDER:-/media/movies}
       - TELEGRAM_BOT_TOKEN=${TELEGRAM_BOT_TOKEN}
-      - RADARR_CUSTOM_FOLDER=/media/movies
     networks:
       - proxy
 networks:

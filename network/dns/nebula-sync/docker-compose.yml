@@ -5,17 +5,64 @@ services:
     container_name: nebula-sync
     image: ghcr.io/lovelaze/nebula-sync:latest
     restart: unless-stopped
+    depends_on:
+      nebula-sync-primary:
+        condition: service_healthy
+      nebula-sync-replica:
+        condition: service_healthy
     environment:
-      - PGID=${PGID:-1000}
-      - PUID=${PUID:-1000}
-      - TZ=America/Toronto
-      - FULL_SYNC=true
-      - CRON=0 * * * *
-      - PRIMARY=${PRIMARY}
-      - REPLICAS=${REPLICAS}
+      - TZ=${TZ:-UTC}
+      - PRIMARY=${NEBULA_PRIMARY_URL:-http://nebula-sync-primary}|${NEBULA_PRIMARY_PASSWORD}
+      - REPLICAS=${NEBULA_REPLICA_URL:-http://nebula-sync-replica}|${NEBULA_REPLICA_PASSWORD}
+      - FULL_SYNC=${FULL_SYNC:-true}
+      - RUN_GRAVITY=${RUN_GRAVITY:-true}
+      - CRON=${CRON:-0 * * * *}
+      - CLIENT_TIMEOUT_SECONDS=${CLIENT_TIMEOUT_SECONDS:-60}
     networks:
       - proxy
+      - nebula-sync-net
+
+  nebula-sync-primary:
+    hostname: nebula-sync-primary
+    container_name: nebula-sync-primary
+    image: pihole/pihole:latest
+    restart: unless-stopped
+    environment:
+      - TZ=${TZ:-UTC}
+      - FTLCONF_webserver_api_password=${NEBULA_PRIMARY_PASSWORD}
+    volumes:
+      - ${APPFOLDER}/nebula-sync/pihole-primary:/etc/pihole:rw
+    healthcheck:
+      test: ["CMD-SHELL", "curl -fsS http://127.0.0.1:80/api/info/login >/dev/null || exit 1"]
+      interval: 5s
+      timeout: 5s
+      retries: 24
+      start_period: 10s
+    networks:
+      - nebula-sync-net
+
+  nebula-sync-replica:
+    hostname: nebula-sync-replica
+    container_name: nebula-sync-replica
+    image: pihole/pihole:latest
+    restart: unless-stopped
+    environment:
+      - TZ=${TZ:-UTC}
+      - FTLCONF_webserver_api_password=${NEBULA_REPLICA_PASSWORD}
+    volumes:
+      - ${APPFOLDER}/nebula-sync/pihole-replica:/etc/pihole:rw
+    healthcheck:
+      test: ["CMD-SHELL", "curl -fsS http://127.0.0.1:80/api/info/login >/dev/null || exit 1"]
+      interval: 5s
+      timeout: 5s
+      retries: 24
+      start_period: 10s
+    networks:
+      - nebula-sync-net
+
 networks:
   proxy:
     driver: bridge
     external: true
+  nebula-sync-net:
+    driver: bridge
