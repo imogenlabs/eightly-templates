@@ -6,6 +6,8 @@ services:
     image: msroest/sabnzbd_exporter
     restart: unless-stopped
     environment:
+      - SABNZBD_BASEURL=${SABNZBD_BASEURL}
+      - SABNZBD_APIKEYS=${SABNZBD_API_KEY}
       - PGID=${PGID:-1000}
       - PUID=${PUID:-1000}
       - TZ=${TZ:-UTC}
