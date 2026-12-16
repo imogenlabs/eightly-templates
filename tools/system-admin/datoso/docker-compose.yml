@@ -1,4 +1,12 @@
 ---
+# Datoso is a command-line tool, not a server. The image's entrypoint is bare `datoso`, which prints help
+# and exits, so this template keeps the container running and the owner runs datoso inside it, e.g.
+#   docker exec datoso datoso redump --fetch
+#   docker exec datoso datoso all --process
+# The published image (datoso 0.3.10) reads its settings only from .datosorc files, never from environment
+# variables, so the start command writes /datoso/.datosorc (datoso reads the working directory's last).
+# The key is read with printenv in the shell: the store fills in a braced variable even behind $$.
+# Nothing is mounted on /datoso: the image keeps its Python venv and the datoso program there.
 services:
   datoso:
     hostname: datoso
@@ -6,37 +14,50 @@ services:
     image: laromicas/datoso
     restart: unless-stopped
     environment:
-      - PGID=${PGID:-1000}
-      - PUID=${PUID:-1000}
       - TZ=${TZ:-UTC}
-      - LOG.LOGFILE=datoso.log
-      - FBNEO.FETCHFULL=true
-      - FBNEO.FETCHLIGHT=false
-      - UPDATE_URLS.GOOGLESHEETURL=https://sheets.googleapis.com/v4/spreadsheets/1LgU7uJOtVOUWYkdoaeSbux41biFwpbzVosm98bgdN3k/values/Systems!A1:E300?key=${GOOGLE_API_KEY}
-      - DOWNLOAD.PREFFERDOWNLOADUTILITY=wget
-      - IMPORT.IGNOREREGEX=.*(?:MAME|FruitMachines|Fruit Machine|TeknoParrotGames|PleasureDome|fixDat).*
-      - LOG.LOGGING=true
-      - LOG.LOGLEVEL=INFO
-      - PREFFIXES.ARCADE=Arcade
-      - PREFFIXES.AUDIO=Other/Audio
-      - PREFFIXES.BOOK=Other/Book
-      - PREFFIXES.CALCULATOR=Other/Calculator
-      - PREFFIXES.COMPUTER=Computer
-      - PREFFIXES.CONSOLE=Consoles
-      - PREFFIXES.HANDHELD=Consoles
-      - PREFFIXES.PDA=Mobile
-      - PREFFIXES.PHONE=Mobile
-      - PREFFIXES.SOURCECODE=Other/Source Code
-      - PREFFIXES.VIDEO=Other/Video
-      - PREFFIXES.MOBILE=Mobile
-      - PREFFIXES.MANUALS=Other/Manuals
-      - PREFFIXES.BIOSIMAGES=Other/BIOS Images
+      # a Google API key that may read Google Sheets; used by `datoso config --rules-update` to refresh
+      # the system rules sheet (the image ships a built-in copy of the rules for first use)
+      - GOOGLE_API_KEY=${GOOGLE_API_KEY}
+    entrypoint: ["/bin/sh", "-c"]
+    command:
+      - |
+        cat > /datoso/.datosorc <<EOF
+        [LOG]
+        Logging = true
+        LogLevel = INFO
+        LogFile = datoso.log
+
+        [PATHS]
+        DatosoPath = /config
+        DatPath = /DatRoot
+        DatabaseFile = datoso.json
+        DownloadPath = /download
+
+        [IMPORT]
+        IgnoreRegEx = .*(?:MAME|FruitMachines|Fruit Machine|TeknoParrotGames|PleasureDome|fixDat).*
+
+        [UPDATE_URLS]
+        GoogleSheetUrl = https://sheets.googleapis.com/v4/spreadsheets/1LgU7uJOtVOUWYkdoaeSbux41biFwpbzVosm98bgdN3k/values/Systems!A1:E300?key=$$(printenv GOOGLE_API_KEY)
+
+        [DOWNLOAD]
+        PrefferDownloadUtility = wget
+
+        [FBNEO]
+        FetchFull = true
+        FetchLight = false
+        EOF
+        echo "datoso $$(datoso --version) ready; dats go to /DatRoot, downloads to /download, database and log in /config"
+        datoso seed installed || true
+        echo "run it with: docker exec datoso datoso <seed|all> --fetch / --process"
+        trap 'exit 0' TERM INT
+        sleep infinity & wait
     networks:
       - proxy
     volumes:
-      - ${APPFOLDER}/datoso/datoso:/datoso:rw,slave
-      - ${APPFOLDER}/ROMVault/DatRoot:/DatRoot:rw,slave
-      - ${APPFOLDER}/datoso/download:/download:rw,slave
+      - ${APPFOLDER}/datoso/config:/config:rw
+      # ROMVault's DatRoot (same folder as the romvault template), so processed dats appear in ROMVault
+      - ${APPFOLDER}/ROMVault/DatRoot:/DatRoot:rw
+      - ${APPFOLDER}/datoso/download:/download:rw
 networks:
   proxy:
     driver: bridge

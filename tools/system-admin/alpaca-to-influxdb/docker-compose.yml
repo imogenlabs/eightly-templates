@@ -8,6 +8,19 @@ services:
     depends_on:
       alpaca-to-influxdb-influxdb:
         condition: service_healthy
+    # The app (main.py) has no reconnect: when Alpaca closes the stream (maintenance, a network drop, or a key it
+    # refuses, which it closes about 10 s after "auth failed") the process ends. This reruns the image's own boot.sh,
+    # says so in the log, and waits 60 s, instead of leaving the container to crash-loop.
+    entrypoint:
+      - /bin/bash
+      - -c
+      - |
+        trap 'kill $$child 2>/dev/null; exit 0' TERM INT
+        while true; do
+          ./boot.sh & child=$$!; wait $$child; code=$$?
+          echo "Alpaca closed the market data stream (exit code $$code). A wrong or revoked key ID or secret is the usual cause: check them in this app's settings. Reconnecting in 60 seconds."
+          sleep 60 & child=$$!; wait $$child
+        done
     environment:
       - PGID=${PGID:-1000}
       - PUID=${PUID:-1000}

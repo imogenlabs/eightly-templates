@@ -8,12 +8,16 @@
   "author": "grtgbln",
   "configFiles": [
     {
-      "path": "/usr/share/nginx/infcloud/config.js",
-      "reason": "InfCloud has no CalDAV/CardDAV server to talk to until globalNetworkCheckSettings.href in config.js points at your own server, so the login page appears but every sign-in fails.",
+      "path": "/etc/nginx/templates/default.conf.template",
+      "seed": "seed/default.conf.template",
+      "reason": "The image's nginx site with one rewrite that points config.js at the CalDAV/CardDAV server address from the install form; without it InfCloud signs in against caldav.php on its own address, which does not exist.",
       "docs": "https://github.com/ckulka/infcloud-docker"
     }
   ],
   "publisher": "ckulka",
   "iconSource": "https://raw.githubusercontent.com/nwithan8/unraid_templates/master/images/infcloud-icon.png",
-  "iconSha256": "06fdbe98d77d69f8233116627c2dea42974ff23d52f12e48c6728fd254665e53"
+  "iconSha256": "06fdbe98d77d69f8233116627c2dea42974ff23d52f12e48c6728fd254665e53",
+  "requiredEnv": [
+    "INFCLOUD_SERVER_URL"
+  ]
 }
