@@ -10,14 +10,45 @@ services:
       - PUID=${PUID:-1000}
       - TZ=${TZ:-UTC}
       - DOOROPENER_PORT=6532
+      - HA_URL=${HA_URL}
+      - HA_TOKEN=${HA_TOKEN}
+      - HA_ENTITY=${HA_ENTITY}
+      - ADMIN_PASSWORD=${ADMIN_PASSWORD}
+      - USERS_STORE_PATH=/app/logs/users.json
+      - SESSION_COOKIE_SECURE=false
+      - DOOROPENER_TRUSTED_PROXIES=0
+    # DoorOpener reads its settings only from /app/config.ini. Build that file from the
+    # install-form values on every start, then hand over to the image's own entrypoint.
+    entrypoint:
+      - /bin/sh
+      - -c
+      - |
+        set -e
+        mkdir -p /app/logs
+        [ -s /app/logs/.secret_key ] || python3 -c 'import secrets; print(secrets.token_hex(32))' > /app/logs/.secret_key
+        chmod 600 /app/logs/.secret_key
+        if [ -z "$$ADMIN_PASSWORD" ]; then
+          [ -s /app/logs/.admin_password ] || python3 -c 'import secrets; print(secrets.token_urlsafe(18))' > /app/logs/.admin_password
+          chmod 600 /app/logs/.admin_password
+          ADMIN_PASSWORD="$$(cat /app/logs/.admin_password)"
+          echo "ADMIN_PASSWORD was empty: generated one, saved in the app's data folder as .admin_password"
+        fi
+        case "$$HA_ENTITY" in *.*) ENTITY="$$HA_ENTITY" ;; *) ENTITY="switch.$$HA_ENTITY" ;; esac
+        {
+          printf '[HomeAssistant]\nurl = %s\ntoken = %s\nswitch_entity = %s\n\n' "$$HA_URL" "$$HA_TOKEN" "$$ENTITY"
+          printf '[admin]\nadmin_password = %s\n\n' "$$ADMIN_PASSWORD"
+          printf '[server]\nport = 6532\nsecret_key = %s\ntest_mode = false\n' "$$(cat /app/logs/.secret_key)"
+        } > /app/config.ini
+        chown "$${PUID:-1000}:$${PGID:-1000}" /app/config.ini /app/logs/.secret_key /app/logs/.admin_password 2>/dev/null || chown "$${PUID:-1000}:$${PGID:-1000}" /app/config.ini
+        chmod 644 /app/config.ini
+        grep -q '^admin_password = .' /app/config.ini && echo "config.ini written ($$(wc -c < /app/config.ini) bytes)"
+        exec /usr/local/bin/entrypoint.sh sh -c 'echo "running as $$(id)"; ls -ln /app/config.ini; python3 -c "import configparser as c; p=c.ConfigParser(interpolation=None); print(\"config.ini read by app user:\", p.read(\"/app/config.ini\"), p.has_option(\"admin\", \"admin_password\"))"; exec gunicorn --bind 0.0.0.0:$${DOOROPENER_PORT:-6532} app:app --workers 1 --threads 4 --timeout 60'
     ports:
       - 6532:6532/tcp
     networks:
       - proxy
     volumes:
-      - ${APPFOLDER}/door_opener/config.ini:/app/config.ini:ro
-      - ${APPFOLDER}/door_opener/users.json:/app/users.json:rw
-      - ${APPFOLDER}/door_opener/logs:/app/logs:rw
+      - ${APPFOLDER}/dooropener/data:/app/logs:rw
     healthcheck:
       test: ["CMD-SHELL", "curl -fsS -o /dev/null 'http://127.0.0.1:6532/' || exit 1"]
       interval: 30s

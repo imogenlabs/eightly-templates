@@ -6,18 +6,10 @@
   "supportUrl": "https://github.com/Sloth-on-meth/DoorOpener/issues",
   "iconUrl": "https://raw.githubusercontent.com/nwithan8/unraid_templates/master/images/door-opener-icon.png",
   "author": "grtgbln",
-  "configFiles": [
-    {
-      "path": "/app/config.ini",
-      "reason": "DoorOpener cannot call Home Assistant without your instance URL, a long-lived access token and the entity that opens the door, and it has no admin password to protect the dashboard, so the button opens nothing.",
-      "docs": "https://github.com/Sloth-on-meth/DoorOpener"
-    },
-    {
-      "path": "/app/users.json",
-      "seed": "seed/users.json",
-      "reason": "DoorOpener stores its PIN users in users.json and normally creates it itself, but it raises a users-store error and refuses to serve when the path is not a readable JSON file, so nobody can log in or be added.",
-      "docs": "https://github.com/Sloth-on-meth/DoorOpener"
-    }
+  "requiredEnv": [
+    "HA_URL",
+    "HA_TOKEN",
+    "HA_ENTITY"
   ],
   "publisher": "sloth-on-meth",
   "iconSource": "https://raw.githubusercontent.com/nwithan8/unraid_templates/master/images/door-opener-icon.png",

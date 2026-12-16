@@ -6,6 +6,13 @@ published, and its GitHub release lists every app folder added, changed, hidden 
 
 A pull request that changes an app folder adds its entry here, under the next release's name.
 
+## catalog-2026.12.15.12
+
+Apps rewritten from each project's own documentation so they install and start. Each one was installed on an Eight.ly test box through the App Store screens, with the install form filled the way a customer would fill it.
+
+- **Installed and stayed up (1):** Binhex Official Qbit Guard.
+- **Install and start once the owner enters their own account, key, address, device or file (2):** Dooropener, VPN Gateway. The install form asks for each value.
+
 ## catalog-2026.12.15.11
 
 Apps rewritten from each project's own documentation so they install and start. Each one was installed on an Eight.ly test box through the App Store screens, with the install form filled the way a customer would fill it.
