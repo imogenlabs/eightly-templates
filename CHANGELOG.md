@@ -12,6 +12,7 @@ Apps rewritten from each project's own documentation so they install and start. 
 
 - **Installed and stayed up (1):** SigNoz.
 - **Install and start once the owner enters their own account, key, address, device or file (6):** Cachet Url Monitor, Cryptomator Webdav, Frigate Plate Recognizer, Immichkiosk, Tado Assistant, Unoeurodns. The install form asks for each value.
+- **Installs; the container exits until the owner enters their own account key or licence (the vendor refuses a stand-in key) (3):** Parkpow Shipping Container Recognizer Snapshot, Parkpow Usdot Recognizer Snapshot, Regrabarr. The install form asks for the key.
 
 ## catalog-2026.12.15.9
 
