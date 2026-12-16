@@ -1,25 +1,62 @@
 version: "3"
 services:
   bbyen:
-    image: marcelrobitaille/bbyen:2.0.1
+    image: marcelrobitaille/bbyen:latest
     container_name: bbyen
     restart: unless-stopped
+    # the one-time Google sign-in waits for the pasted redirect URL on the console: docker attach bbyen
+    stdin_open: true
+    tty: true
     ports:
       - 3050:3050
     environment:
-      - PUID=${PUID:-1000}
-      - PGID=${PGID:-1000}
-      - TZ=${TZ}
+      - TZ=${TZ:-UTC}
+      - CONFIG_DIR=/config
+      - SMTP_HOST=${SMTP_HOST}
+      - SMTP_PORT=${SMTP_PORT:-465}
+      - SMTP_SECURE=${SMTP_SECURE:-true}
+      - SMTP_USER=${SMTP_USER}
+      - SMTP_PASSWORD=${SMTP_PASSWORD}
+      - SMTP_FROM=${SMTP_FROM:-}
+      - NOTIFY_EMAIL=${NOTIFY_EMAIL}
+      - GOOGLE_CLIENT_ID=${GOOGLE_CLIENT_ID}
+      - GOOGLE_CLIENT_SECRET=${GOOGLE_CLIENT_SECRET}
     volumes:
       - ${APPFOLDER}/bbyen:/config
     networks:
       - proxy
-    healthcheck:
-      test: ["CMD-SHELL", "wget --no-verbose --tries=1 --spider http://127.0.0.1:3050/ || exit 1"]
-      interval: 30s
-      timeout: 10s
-      retries: 3
-      start_period: 30s
+    # bbyen reads config.json and google-credentials.json; build both from the form on every start,
+    # keeping any channel lists the owner added to config.json by hand
+    entrypoint:
+      - /bin/sh
+      - -c
+      - |
+        node -e '
+        const fs = require("fs"), e = process.env, d = "/config", f = d + "/config.json";
+        fs.mkdirSync(d, { recursive: true });
+        let c = {};
+        try { c = JSON.parse(fs.readFileSync(f, "utf8")); } catch (x) {}
+        c.email = {
+          host: e.SMTP_HOST, port: Number(e.SMTP_PORT || 465), secure: (e.SMTP_SECURE || "true") === "true",
+          auth: { user: e.SMTP_USER, pass: e.SMTP_PASSWORD },
+          sendingContact: "\"BBYEN\" <" + (e.SMTP_FROM || e.SMTP_USER) + ">",
+          destination: e.NOTIFY_EMAIL,
+        };
+        c.port = 3050;
+        c.database = { filename: d + "/database.sqlite" };
+        c.timers = c.timers || { subscriptions: "3 days", videos: "6 hours" };
+        c.kickoff = c.kickoff || { subscriptions: true, videos: true };
+        c.logging = c.logging || { level: "info", stackTraceLimit: 10, emailOnError: true };
+        fs.writeFileSync(f, JSON.stringify(c, null, 2));
+        fs.writeFileSync(d + "/google-credentials.json", JSON.stringify({ installed: {
+          client_id: e.GOOGLE_CLIENT_ID, client_secret: e.GOOGLE_CLIENT_SECRET,
+          auth_uri: "https://accounts.google.com/o/oauth2/auth", token_uri: "https://oauth2.googleapis.com/token",
+          redirect_uris: ["http://localhost"] } }));
+        ' || exit 1
+        for n in config.json google-credentials.json .google-auth-token.json database.sqlite; do
+          ln -sf /config/$$n /usr/src/app/$$n
+        done
+        cd /usr/src/app && exec npm run start
     labels:
       - "traefik.enable=true"
       - "traefik.docker.network=proxy"

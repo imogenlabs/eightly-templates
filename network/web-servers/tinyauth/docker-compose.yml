@@ -3,21 +3,31 @@ services:
   tinyauth:
     hostname: tinyauth
     container_name: tinyauth
-    image: ghcr.io/steveiliop56/tinyauth:latest
+    image: ghcr.io/tinyauthapp/tinyauth:v5
     restart: unless-stopped
+    # Tinyauth wants the login as "username:bcrypt-hash". Build it at start from the
+    # username and password in the install settings, using Tinyauth's own "user create".
+    entrypoint:
+      - /bin/sh
+      - -c
+      - |
+        u="$$(tinyauth user create --username="$$TINYAUTH_USERNAME" --password="$$TINYAUTH_PASSWORD" | grep -oE "$$TINYAUTH_USERNAME:[./A-Za-z0-9$$]+" | head -n 1)"
+        [ -n "$$u" ] || { echo "Tinyauth: could not create the login account"; exit 1; }
+        export TINYAUTH_AUTH_USERS="$$u"
+        exec tinyauth
     environment:
-      - PGID=${PGID:-1000}
-      - PUID=${PUID:-1000}
       - TZ=${TZ:-UTC}
       - TINYAUTH_APPURL=${TINYAUTH_APP_URL}
-      - PORT=3000
-      - ADDRESS=0.0.0.0
+      - TINYAUTH_USERNAME=${TINYAUTH_USERNAME:-admin}
+      - TINYAUTH_PASSWORD=${TINYAUTH_PASSWORD}
     ports:
       - 3000:3000/tcp
     networks:
       - proxy
+    volumes:
+      - ${APPFOLDER}/tinyauth/data:/data:rw
     healthcheck:
-      test: ["CMD-SHELL", "wget --no-verbose --tries=1 --spider http://127.0.0.1:3000/ || exit 1"]
+      test: ["CMD", "tinyauth", "healthcheck"]
       interval: 30s
       timeout: 10s
       retries: 3
@@ -26,7 +36,7 @@ services:
       - "traefik.enable=true"
       - "traefik.docker.network=proxy"
       - "traefik.http.routers.tinyauth-rtr.entrypoints=https"
-      - "traefik.http.routers.tinyauth-rtr.rule=Host(`tinyauth.${DOMAIN}`)"
+      - "traefik.http.routers.tinyauth-rtr.rule=Host(`tinyauth.${DOMAIN:-localhost}`)"
       - "traefik.http.routers.tinyauth-rtr.tls=true"
       - "traefik.http.routers.tinyauth-rtr.tls.certresolver=cloudflare"
       - "traefik.http.routers.tinyauth-rtr.middlewares=chain-authelia@file"

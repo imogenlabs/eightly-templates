@@ -1,12 +1,185 @@
-version: "3"
+---
+# ShellHub server, written from the project's own docker-compose.yml and docker-compose.postgres.yml (v0.26.0).
+# The web page is the gateway on port 8081 (set SHELLHUB_DOMAIN to the address devices will use); the first visit opens ShellHub's own setup page to create the admin account.
+# Devices connect over SSH on port 2222.
+x-shellhub-env: &shellhub-env
+  SHELLHUB_VERSION: v0.26.0
+  SHELLHUB_ENTERPRISE: "false"
+  SHELLHUB_CLOUD: "false"
+  SHELLHUB_LOG_LEVEL: info
+  SHELLHUB_LOG_FORMAT: text
+  SHELLHUB_DOMAIN: ${SHELLHUB_DOMAIN:-localhost}
+  SHELLHUB_SSH_PORT: "2222"
+  SHELLHUB_INTERNAL_HTTP_CLIENT_RETRY_COUNT: "3"
+  SHELLHUB_INTERNAL_HTTP_CLIENT_RETRY_WAIT_TIME: "5"
+  SHELLHUB_INTERNAL_HTTP_CLIENT_RETRY_MAX_WAIT_TIME: "20"
+  SHELLHUB_INTERNAL_HTTP_CLIENT_API_BASE_URL: http://api:8080
+  TZ: ${TZ:-UTC}
+
 services:
   shellhub:
-    image: shellhubio/ssh:${SHELLHUB_VERSION}
+    image: shellhubio/gateway:v0.26.0
     container_name: shellhub
     restart: unless-stopped
     environment:
-      - PUID=${PUID:-1000}
-      - PGID=${PGID:-1000}
-      - TZ=${TZ}
+      <<: *shellhub-env
+      SHELLHUB_PROXY: "false"
+      SHELLHUB_AUTO_SSL: "false"
+      SHELLHUB_API_RATE_LIMIT: 1000r/s
+      SHELLHUB_API_RATE_LIMIT_ZONE_SIZE: 10m
+      SHELLHUB_API_BURST_SIZE: "100"
+      SHELLHUB_API_BURST_DELAY: nodelay
+      SHELLHUB_GATEWAY_ACCESS_LOGS: "true"
+      SHELLHUB_DATABASE: postgres
+    ports:
+      - 8081:80/tcp
+    depends_on:
+      - api
+      - ui
+      - ssh
+    healthcheck:
+      test: ["CMD-SHELL", "curl -f -k -L http://127.0.0.1/healthcheck || exit 1"]
+      interval: 30s
+      start_period: 10s
+
+  # Makes the API and SSH signing keys once (the project's "make keygen"); keeps them on later starts.
+  shellhub-keygen:
+    image: alpine/openssl:3.5.10
+    container_name: shellhub-keygen
+    restart: unless-stopped
+    user: "${PUID:-1000}:${PGID:-1000}"
+    entrypoint: ["/bin/sh", "-c"]
+    command:
+      - |
+        set -e
+        cd /keys
+        [ -s api_private_key ] || openssl genpkey -algorithm RSA -out api_private_key -pkeyopt rsa_keygen_bits:2048
+        [ -s api_public_key ] || openssl rsa -in api_private_key -out api_public_key -pubout
+        [ -s ssh_private_key ] || openssl genpkey -algorithm RSA -out ssh_private_key -pkeyopt rsa_keygen_bits:2048
+        chmod 644 api_private_key api_public_key ssh_private_key
+        exec sleep infinity
     volumes:
-      - ${APPFOLDER}/shellhub:/config
+      - ${APPFOLDER}/shellhub/keys:/keys
+    healthcheck:
+      test: ["CMD-SHELL", "test -s /keys/api_private_key && test -s /keys/api_public_key && test -s /keys/ssh_private_key"]
+      interval: 10s
+      retries: 10
+
+  postgres:
+    image: postgres:18
+    container_name: shellhub-postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: admin
+      POSTGRES_PASSWORD: ${SHELLHUB_POSTGRES_PASSWORD}
+      POSTGRES_DB: main
+    volumes:
+      - ${APPFOLDER}/shellhub/postgres:/var/lib/postgresql
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -h 127.0.0.1 -U admin -d main"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+      start_period: 90s
+
+  redis:
+    image: valkey/valkey:9-alpine
+    container_name: shellhub-redis
+    restart: unless-stopped
+    command: ["valkey-server", "--appendonly", "no", "--save", ""]
+    healthcheck:
+      test: ["CMD-SHELL", "valkey-cli -h 127.0.0.1 ping | grep -q PONG"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  api:
+    image: shellhubio/api:v0.26.0
+    container_name: shellhub-api
+    restart: unless-stopped
+    environment:
+      <<: *shellhub-env
+      DATABASE: postgres
+      PRIVATE_KEY: ${APPFOLDER}/shellhub/keys/api_private_key
+      PUBLIC_KEY: ${APPFOLDER}/shellhub/keys/api_public_key
+      POSTGRES_HOST: postgres
+      POSTGRES_PORT: "5432"
+      POSTGRES_USERNAME: admin
+      POSTGRES_PASSWORD: ${SHELLHUB_POSTGRES_PASSWORD}
+      POSTGRES_DATABASE: main
+      SHELLHUB_ANNOUNCEMENTS: "false"
+      ASYNQ_GROUP_MAX_DELAY: "1"
+      ASYNQ_GROUP_GRACE_PERIOD: "2"
+      ASYNQ_GROUP_MAX_SIZE: "1000"
+      ASYNQ_UNIQUENESS_TIMEOUT: "24"
+      REDIS_CACHE_POOL_SIZE: "0"
+      MAXIMUM_ACCOUNT_LOCKOUT: "60"
+      METRICS: "false"
+    volumes:
+      - ${APPFOLDER}/shellhub/keys:${APPFOLDER}/shellhub/keys:ro
+    depends_on:
+      shellhub-keygen:
+        condition: service_healthy
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_started
+    healthcheck:
+      test: ["CMD-SHELL", "curl -f http://127.0.0.1:8080/api/healthcheck || exit 1"]
+      interval: 30s
+      start_period: 30s
+
+  ssh:
+    image: shellhubio/ssh:v0.26.0
+    container_name: shellhub-ssh
+    restart: unless-stopped
+    environment:
+      <<: *shellhub-env
+      PRIVATE_KEY: ${APPFOLDER}/shellhub/keys/ssh_private_key
+    ports:
+      - 2222:2222/tcp
+    volumes:
+      - ${APPFOLDER}/shellhub/keys:${APPFOLDER}/shellhub/keys:ro
+    depends_on:
+      shellhub-keygen:
+        condition: service_healthy
+      redis:
+        condition: service_started
+      api:
+        condition: service_started
+    healthcheck:
+      test: ["CMD-SHELL", "curl -f http://127.0.0.1:8080/healthcheck || exit 1"]
+      interval: 30s
+      start_period: 30s
+
+  ui:
+    image: shellhubio/ui:v0.26.0
+    container_name: shellhub-ui
+    restart: unless-stopped
+    environment:
+      <<: *shellhub-env
+      SHELLHUB_ANNOUNCEMENTS: "false"
+    healthcheck:
+      test: ["CMD-SHELL", "curl -f http://127.0.0.1:8080/healthcheck || exit 1"]
+      interval: 30s
+      start_period: 10s
+
+  # ShellHub's admin command line (users, namespaces): docker exec -it shellhub-cli ./cli --help
+  cli:
+    image: shellhubio/cli:v0.26.0
+    container_name: shellhub-cli
+    restart: unless-stopped
+    stop_signal: SIGKILL
+    command: /bin/sleep infinity
+    environment:
+      DATABASE: postgres
+      SHELLHUB_LOG_LEVEL: info
+      SHELLHUB_LOG_FORMAT: text
+      POSTGRES_HOST: postgres
+      POSTGRES_PORT: "5432"
+      POSTGRES_USERNAME: admin
+      POSTGRES_PASSWORD: ${SHELLHUB_POSTGRES_PASSWORD}
+      POSTGRES_DATABASE: main
+    depends_on:
+      postgres:
+        condition: service_healthy
