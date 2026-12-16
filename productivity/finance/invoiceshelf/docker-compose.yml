@@ -1,40 +1,42 @@
----
+# InvoiceShelf, SQLite variant, from upstream's docker-compose.sqlite.yml and docker-run example
+# (https://github.com/InvoiceShelf/docker). No database companion: the database is a file in storage.
 services:
   invoiceshelf:
     hostname: invoiceshelf
     container_name: invoiceshelf
-    image: invoiceshelf/invoiceshelf:nightly
+    image: invoiceshelf/invoiceshelf:latest
     restart: unless-stopped
+    depends_on:
+      invoiceshelf-init:
+        condition: service_completed_successfully
     environment:
-      - PGID=${PGID:-1000}
-      - PUID=${PUID:-1000}
       - TZ=${TZ:-UTC}
-      - PHP_TZ=Europe/Vienna
-      - Laravel=Laravel
+      - APP_TIMEZONE=${TZ:-UTC}
+      - APP_NAME=InvoiceShelf
       - APP_ENV=production
       - APP_DEBUG=false
+      - APP_URL=https://invoiceshelf.${DOMAIN}
+      # SESSION_DOMAIN and SANCTUM_STATEFUL_DOMAINS are left unset on purpose: the first-run wizard's
+      # "verify domain" step writes them for the address the owner actually uses (IP and port, or the
+      # domain). Set here, they would override the wizard and break sign-in on any other address.
       - DB_CONNECTION=sqlite
       - DB_DATABASE=/var/www/html/storage/app/database.sqlite
       - CACHE_STORE=file
       - SESSION_DRIVER=file
-      - SESSION_LIFETIME=120
-      - SESSION_ENCRYPT=false
-      - SESSION_PATH=/
+      - SESSION_LIFETIME=240
+      - AUTORUN_ENABLED=true
+      - AUTORUN_LARAVEL_MIGRATION=false
+      - AUTORUN_LARAVEL_OPTIMIZE=false
+      - PHP_OPCACHE_ENABLE=1
     ports:
-      - 90:8080/tcp
+      - 8090:8080/tcp
     networks:
       - proxy
     volumes:
-      # Upstream keeps the database, uploads and keys here (its SQLite variant). A named
-      # volume, as upstream uses: Docker fills it from the image on first start, and an
-      # empty folder would hide the templates the image ships there.
-      - invoiceshelf-storage:/var/www/html/storage
-    healthcheck:
-      test: ["CMD-SHELL", "wget --no-verbose --tries=1 --spider http://127.0.0.1:8080/ || exit 1"]
-      interval: 30s
-      timeout: 10s
-      retries: 3
-      start_period: 30s
+      # database, uploads, PDFs and the generated app key
+      - ${APPFOLDER}/invoiceshelf/storage:/var/www/html/storage:rw
+      # modules installed from the in-app marketplace
+      - ${APPFOLDER}/invoiceshelf/modules:/var/www/html/Modules:rw
     labels:
       - "traefik.enable=true"
       - "traefik.docker.network=proxy"
@@ -45,9 +47,33 @@ services:
       - "traefik.http.routers.invoiceshelf-rtr.middlewares=chain-authelia@file"
       - "traefik.http.routers.invoiceshelf-rtr.service=invoiceshelf-svc"
       - "traefik.http.services.invoiceshelf-svc.loadbalancer.server.port=8080"
+  # One-shot step, then exits. 1) Copy in the skeleton the image ships inside storage (a named
+  # volume would, a bind folder does not), never overwriting the owner's files. 2) Create
+  # storage/app/templates/pdf, the custom PDF template folder the app registers as a view path; the
+  # image does not ship it and the start-up view cache stops with "directory does not exist".
+  # 3) The app runs as www-data (uid 82) and stops when its folders belong to anyone else
+  # (upstream: "sudo chown -R 82:82 /path/to/your/storage").
+  invoiceshelf-init:
+    hostname: invoiceshelf-init
+    container_name: invoiceshelf-init
+    image: invoiceshelf/invoiceshelf:latest
+    restart: "no"
+    user: "0:0"
+    entrypoint:
+      - /bin/sh
+      - -c
+      - |
+        set -e
+        cp -an /var/www/html/storage/. /target/storage/
+        if [ -d /var/www/html/Modules ]; then cp -an /var/www/html/Modules/. /target/modules/; fi
+        mkdir -p /target/storage/app/templates/pdf
+        chown -R 82:82 /target/storage /target/modules
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/invoiceshelf/storage:/target/storage:rw
+      - ${APPFOLDER}/invoiceshelf/modules:/target/modules:rw
 networks:
   proxy:
     driver: bridge
     external: true
-volumes:
-  invoiceshelf-storage:

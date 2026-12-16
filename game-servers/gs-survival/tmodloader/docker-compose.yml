@@ -18,6 +18,10 @@ services:
       # small world: the large default can exceed the memory one app gets on the box
       - TMOD_WORLDSIZE=1
       - TMOD_USECONFIGFILE=No
+      # The image's Ubuntu base no longer ships ICU, and .NET quits at launch
+      # without it (upstream issues #90, #93). Run .NET without ICU instead.
+      - DOTNET_SYSTEM_GLOBALIZATION_INVARIANT=1
+      - DOTNET_SYSTEM_GLOBALIZATION_PREDEFINED_CULTURES_ONLY=0
     ports:
       - 7777:7777/tcp
     networks:

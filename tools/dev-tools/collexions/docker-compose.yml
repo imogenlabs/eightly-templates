@@ -1,18 +1,61 @@
 ---
+# ColleXions has no web page: it is a background worker that pins and unpins
+# collections on the owner's Plex home screen every pinning_interval minutes.
+# The image keeps its program at /app/collexions.py and reads /app/config.json only,
+# so the app folder is mounted at /app/data (never over /app) and the start step below
+# writes config.json there from the install form, then links /app/config.json to it.
+# Plex address and token always come from the form; every other setting is edited in
+# config.json in the app folder and is kept across restarts and updates.
 services:
   collexions:
     hostname: collexions
     container_name: collexions
     image: jl94x4/collexions:latest
     restart: unless-stopped
+    working_dir: /app/data
     environment:
       - PGID=${PGID:-1000}
       - PUID=${PUID:-1000}
       - TZ=${TZ:-UTC}
+      - PLEX_URL=${PLEX_URL}
+      - PLEX_TOKEN=${PLEX_TOKEN}
+      - DISCORD_WEBHOOK_URL=${DISCORD_WEBHOOK_URL:-}
+    entrypoint: ["python", "-c"]
+    command:
+      - |
+        import json, os
+        path = '/app/data/config.json'
+        config = None
+        if os.path.exists(path):
+            try:
+                config = json.load(open(path, encoding='utf-8'))
+            except Exception as error:
+                print('config.json in the app folder could not be read, leaving it as it is:', error, flush=True)
+        else:
+            config = {
+                'plex_url': '', 'plex_token': '',
+                'library_names': ['Movies', 'TV Shows'],
+                'exclusion_list': [], 'regex_exclusion_patterns': [],
+                'use_inclusion_list': False, 'include_list': [],
+                'pinning_interval': 180, 'collexions_label': 'Collexions',
+                'repeat_block_hours': 12, 'min_items_for_pinning': 10,
+                'number_of_collections_to_pin': {'Movies': 4, 'TV Shows': 3},
+                'categories': {}, 'special_collections': [],
+                'discord_webhook_url': '',
+            }
+        if isinstance(config, dict):
+            for key, name in (('plex_url', 'PLEX_URL'), ('plex_token', 'PLEX_TOKEN'), ('discord_webhook_url', 'DISCORD_WEBHOOK_URL')):
+                if os.environ.get(name):
+                    config[key] = os.environ[name]
+            with open(path, 'w', encoding='utf-8') as f:
+                json.dump(config, f, indent=4)
+        if not os.path.lexists('/app/config.json'):
+            os.symlink(path, '/app/config.json')
+        os.execvp('python', ['python', '/app/collexions.py'])
     networks:
       - proxy
     volumes:
-      - ${APPFOLDER}/Collexions:/app/:rw
+      - ${APPFOLDER}/collexions:/app/data:rw
 networks:
   proxy:
     driver: bridge

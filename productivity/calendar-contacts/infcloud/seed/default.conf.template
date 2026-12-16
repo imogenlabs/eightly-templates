@@ -1,0 +1,30 @@
+# InfCloud's nginx site. The image's own default.conf, plus one rewrite that
+# puts the CalDAV/CardDAV server address from the install form into config.js.
+# nginx's entrypoint fills ${INFCLOUD_SERVER_URL} in when the container starts
+# (20-envsubst-on-templates.sh) and writes the result to conf.d/default.conf.
+server {
+  listen 80;
+  server_name _;
+
+  root   /usr/share/nginx/infcloud;
+
+  # config.js ships pointing at caldav.php on InfCloud's own address. Point it at
+  # the owner's server instead; the first match is the live setting, not a comment.
+  location = /config.js {
+    sub_filter_types *;
+    sub_filter_once on;
+    sub_filter "href: location.protocol+'//'+location.hostname+" "href: '${INFCLOUD_SERVER_URL}'||location.protocol+'//'+location.hostname+";
+    add_header Cache-Control "no-cache";
+  }
+
+  # Pass the PHP scripts (InfCloud's auth/ module) to the infcloud-php companion.
+  location ~ \.php$ {
+    try_files     $uri =404;
+    fastcgi_pass  php:9000;
+    fastcgi_index index.php;
+    include       fastcgi_params;
+    fastcgi_param SCRIPT_FILENAME $document_root$fastcgi_script_name;
+    fastcgi_param PATH_INFO $fastcgi_path_info;
+    fastcgi_split_path_info ^(.+\.php)(/.+)$;
+  }
+}
