@@ -1,26 +1,58 @@
 ---
 services:
+  mosquitto:
+    image: eclipse-mosquitto:2
+    container_name: ps5-mqtt-mosquitto
+    hostname: mosquitto
+    restart: unless-stopped
+    command: ["mosquitto", "-c", "/mosquitto-no-auth.conf"]
+    ports:
+      # loopback only: ps5-mqtt runs on the host network and reaches the broker here
+      - 127.0.0.1:18830:1883
+    volumes:
+      - ${APPFOLDER}/ps5-mqtt/mosquitto/data:/mosquitto/data:rw
+      - ${APPFOLDER}/ps5-mqtt/mosquitto/log:/mosquitto/log:rw
+    healthcheck:
+      test: ["CMD-SHELL", "mosquitto_pub -h 127.0.0.1 -p 1883 -t healthcheck -m ok || exit 1"]
+      interval: 15s
+      timeout: 5s
+      retries: 5
+      start_period: 10s
+
   ps5-mqtt:
     hostname: ps5-mqtt
     container_name: ps5-mqtt
-    image: ghcr.io/funkeyflo/ps5-mqtt/amd64:latest
+    image: ghcr.io/funkeyflo/ps5-mqtt:latest
     restart: unless-stopped
+    depends_on:
+      mosquitto:
+        condition: service_healthy
+    # host networking is required: the app finds consoles by LAN broadcast
+    network_mode: host
     environment:
-      - PGID=${PGID:-1000}
-      - PUID=${PUID:-1000}
       - TZ=${TZ:-UTC}
-      - MQTT_HOST=0.0.0.0
-      - MQTT_PORT=1883
-      - DISCOVERY_TOPIC=homeassistant
+      # leave as is to use the bundled broker, or point at your Home Assistant broker
+      - MQTT_HOST=${MQTT_HOST:-127.0.0.1}
+      - MQTT_PORT=${MQTT_PORT:-18830}
+      - MQTT_USERNAME=${MQTT_USERNAME:-}
+      - MQTT_PASSWORD=${MQTT_PASSWORD:-}
+      - DISCOVERY_TOPIC=${DISCOVERY_TOPIC:-homeassistant}
+      - PSN_ACCOUNTS=${PSN_ACCOUNTS:-}
+      - PSN_AUTH_STORE_DIR=/config
+      - LOGIN_PASSCODE=${LOGIN_PASSCODE:-}
       - DEVICE_CHECK_INTERVAL=5000
       - DEVICE_DISCOVERY_INTERVAL=60000
       - ACCOUNT_CHECK_INTERVAL=5000
+      - ACCOUNT_IDLE_CHECK_INTERVAL=60000
       - INCLUDE_PS4_DEVICES=false
-      - FRONTEND_PORT=8645
+      - FRONTEND_PORT=8645 # web page for signing in to PlayStation Network
       - CREDENTIAL_STORAGE_PATH=/config/credentials.json
       - DEBUG=@ha:ps5:*
-    network_mode: host
-    ports:
-      - 8645:8645 # web UI for signing in to PlayStation Network (host network)
     volumes:
-      - ${APPFOLDER}/ps5_mqtt/config:/config:rw
+      - ${APPFOLDER}/ps5-mqtt/config:/config:rw
+    healthcheck:
+      test: ["CMD-SHELL", "ls -l /proc/*/exe | grep -q node"]
+      interval: 60s
+      timeout: 10s
+      retries: 2
+      start_period: 30s
