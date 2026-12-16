@@ -6,20 +6,17 @@ services:
     image: entree3000/qbithelparr:latest
     restart: unless-stopped
     environment:
-      - PGID=${PGID:-1000}
-      - PUID=${PUID:-1000}
       - TZ=${TZ:-UTC}
       - token=${DISCORD_BOT_TOKEN}
-      - botChannel=your_discord_channel_id
-      - QBIT_HOST=localhost
-      - QBIT_PORT=8080
-      - QBIT_USER=admin
-      - TV_CATEGORY=tv
-      - MOVIE_CATEGORY=movies
+      - botChannel=${DISCORD_CHANNEL_ID}
+      - QBIT_HOST=${QBITTORRENT_HOST}
+      - QBIT_PORT=${QBITTORRENT_PORT:-8080}
+      - QBIT_USER=${QBITTORRENT_USER}
+      - QBIT_PASS=${QBITTORRENT_PASS}
+      - TV_CATEGORY=${TV_CATEGORY:-tv}
+      - MOVIE_CATEGORY=${MOVIE_CATEGORY:-movies}
     networks:
       - proxy
-    volumes:
-      - ${APPFOLDER}/qbithelparr:/usr/src/app:rw
 networks:
   proxy:
     driver: bridge

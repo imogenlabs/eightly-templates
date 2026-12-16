@@ -9,11 +9,10 @@ services:
       - PGID=${PGID:-1000}
       - PUID=${PUID:-1000}
       - TZ=${TZ:-UTC}
-      - QBIT_HOST=http://127.0.0.1:8080
+      # the qBittorrent that ships with this app, reached by its service name
+      - QBIT_HOST=http://qbit-guard-qbittorrent:8090
       - QBIT_USER=admin
-      # Was the literal `adminadmin`: one credential shared by every install of
-      # this template, and the first guess on any wordlist.
-      - QBIT_PASS=${QBIT_GUARD_QBIT_PASS}
+      - QBIT_PASS=${QBIT_GUARD_QBITTORRENT_PASSWORD}
       - QBIT_ALLOWED_CATEGORIES=radarr,tv-sonarr
       - QBIT_DELETE_FILES=true
       - QBIT_IGNORE_TLS=${QBIT_IGNORE_TLS:-0}
@@ -22,7 +21,9 @@ services:
       - WATCH_PROCESS_EXISTING_AT_START=${WATCH_PROCESS_EXISTING_AT_START:-0}
       - WATCH_RESCAN_KEYWORD=rescan
       - ENABLE_PREAIR_CHECK=${ENABLE_PREAIR_CHECK:-1}
-      - SONARR_URL=http://127.0.0.1:8989
+      # Sonarr and Radarr checks switch on only when an address and API key are given
+      - SONARR_URL=${SONARR_URL:-}
+      - SONARR_APIKEY=${SONARR_APIKEY:-}
       - SONARR_CATEGORIES=tv-sonarr
       - EARLY_GRACE_HOURS=6
       - EARLY_HARD_LIMIT_HOURS=72
@@ -30,7 +31,8 @@ services:
       - RESUME_IF_NO_HISTORY=${RESUME_IF_NO_HISTORY:-1}
       - SONARR_TIMEOUT_SEC=45
       - SONARR_RETRIES=3
-      - RADARR_URL=http://127.0.0.1:7878
+      - RADARR_URL=${RADARR_URL:-}
+      - RADARR_APIKEY=${RADARR_APIKEY:-}
       - RADARR_CATEGORIES=radarr
       - RADARR_TIMEOUT_SEC=45
       - RADARR_RETRIES=3
@@ -38,10 +40,12 @@ services:
       - TVMAZE_BASE=https://api.tvmaze.com
       - TVMAZE_TIMEOUT_SEC=8
       - TVDB_BASE=https://api4.thetvdb.com/v4
+      - TVDB_APIKEY=${TVDB_APIKEY:-}
       - TVDB_LANGUAGE=eng
       - TVDB_ORDER=${TVDB_ORDER:-default}
       - TVDB_TIMEOUT_SEC=8
       - TMDB_BASE=https://api.themoviedb.org/3
+      - TMDB_APIKEY=${TMDB_APIKEY:-}
       - TMDB_TIMEOUT_SEC=8
       - TMDB_LANGUAGE=en-US
       - ENABLE_ISO_CHECK=${ENABLE_ISO_CHECK:-1}
@@ -57,9 +61,94 @@ services:
       - GUARD_DISC_EXTS=iso,img,mdf,nrg,cue,bin
       - LOG_LEVEL=${LOG_LEVEL:-INFO}
       - USER_AGENT=qbit-guard/2.0
+    depends_on:
+      qbit-guard-qbittorrent:
+        condition: service_healthy
     networks:
       - proxy
+  # Writes qBittorrent's web login (user admin, the install's password, stored as
+  # qBittorrent's own PBKDF2 hash) before qBittorrent starts; keeps every other setting.
+  qbit-guard-qbittorrent-init:
+    container_name: qbit-guard-qbittorrent-init
+    image: ghcr.io/gengines/qbit-guard
+    restart: "no"
+    environment:
+      - PGID=${PGID:-1000}
+      - PUID=${PUID:-1000}
+      - QBIT_PASS=${QBIT_GUARD_QBITTORRENT_PASSWORD}
+    entrypoint:
+      - python3
+      - -c
+      - |
+        import os, re, base64, hashlib, pathlib
+        d = pathlib.Path('/config/qBittorrent'); d.mkdir(parents=True, exist_ok=True)
+        p = d / 'qBittorrent.conf'
+        salt = os.urandom(16)
+        dk = hashlib.pbkdf2_hmac('sha512', os.environ['QBIT_PASS'].encode(), salt, 100000)
+        want = {
+            'WebUI\\Username': 'admin',
+            'WebUI\\Password_PBKDF2': '"@ByteArray(%s:%s)"' % (base64.b64encode(salt).decode(), base64.b64encode(dk).decode()),
+            'WebUI\\Port': '8090',
+        }
+        if p.exists():
+            text = p.read_text()
+        else:
+            text = ('[LegalNotice]\nAccepted=true\n\n[BitTorrent]\nSession\\DefaultSavePath=/data/torrents\n'
+                    'Session\\TempPath=/data/torrents/incomplete\n\n[Preferences]\n')
+        if '[Preferences]' not in text:
+            text = text.rstrip('\n') + '\n\n[Preferences]\n'
+        for k, v in want.items():
+            pat = re.compile('^' + re.escape(k) + '=.*$', re.M)
+            if pat.search(text):
+                text = pat.sub(lambda m: k + '=' + v, text)
+            else:
+                text = text.replace('[Preferences]\n', '[Preferences]\n' + k + '=' + v + '\n', 1)
+        p.write_text(text)
+        uid, gid = int(os.environ['PUID']), int(os.environ['PGID'])
+        for x in (pathlib.Path('/config'), d, p):
+            os.chown(x, uid, gid)
+        print('qBittorrent web login written')
+    volumes:
+      - ${APPFOLDER}/qbit-guard/qbittorrent:/config:rw
+    networks:
+      - proxy
+  qbit-guard-qbittorrent:
+    hostname: qbit-guard-qbittorrent
+    container_name: qbit-guard-qbittorrent
+    image: lscr.io/linuxserver/qbittorrent:latest
+    restart: unless-stopped
+    environment:
+      - PUID=${PUID:-1000}
+      - PGID=${PGID:-1000}
+      - TZ=${TZ:-UTC}
+      - WEBUI_PORT=8090
+      - TORRENTING_PORT=6881
+    ports:
+      - 8090:8090/tcp
+      - 6881:6881/tcp
+      - 6881:6881/udp
+    depends_on:
+      qbit-guard-qbittorrent-init:
+        condition: service_completed_successfully
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/qbit-guard/qbittorrent:/config:rw
+      - unionfs_data:/data
+    healthcheck:
+      test: ["CMD-SHELL", "curl -fsS -o /dev/null http://127.0.0.1:8090/api/v2/app/webapiVersion -H 'Referer: http://127.0.0.1:8090' || curl -s -o /dev/null -w '%{http_code}' http://127.0.0.1:8090/ | grep -q 200"]
+      interval: 15s
+      timeout: 10s
+      retries: 10
+      start_period: 30s
 networks:
   proxy:
     driver: bridge
     external: true
+volumes:
+  unionfs_data:
+    driver: local
+    driver_opts:
+      type: none
+      o: bind
+      device: ${POOL_ROOT:-/mnt}/data
