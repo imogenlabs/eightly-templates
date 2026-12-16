@@ -3,17 +3,44 @@ services:
   binhex-official-qbit-guard:
     hostname: binhex-official-qbit-guard
     container_name: binhex-official-qbit-guard
-    image: ghcr.io/gengines/qbit-guard
+    image: ghcr.io/gengines/qbit-guard:latest
     restart: unless-stopped
+    # Before the watcher starts, write the bundled qBittorrent's WebUI login (PBKDF2, as qBittorrent stores it)
+    # from QBIT_USER/QBIT_PASS, so the guard and the owner sign in with the same store-made password.
+    entrypoint:
+      - python
+      - -c
+      - |
+        import os, hashlib, base64
+        p = '/qbconf/qBittorrent/qBittorrent.conf'
+        os.makedirs(os.path.dirname(p), exist_ok=True)
+        s = os.urandom(16)
+        h = hashlib.pbkdf2_hmac('sha512', os.environ['QBIT_PASS'].encode(), s, 100000)
+        auth = ['WebUI\\Username=' + os.environ['QBIT_USER'],
+                'WebUI\\Password_PBKDF2="@ByteArray(' + base64.b64encode(s).decode() + ':' + base64.b64encode(h).decode() + ')"']
+        if os.path.exists(p):
+            L = [x for x in open(p).read().splitlines() if not x.startswith(('WebUI\\Username=', 'WebUI\\Password_PBKDF2='))]
+        else:
+            L = ['[BitTorrent]', 'Session\\DefaultSavePath=/downloads/', 'Session\\TempPath=/downloads/incomplete/', '', '[Preferences]']
+        if '[Preferences]' not in L:
+            L += ['', '[Preferences]']
+        i = L.index('[Preferences]') + 1
+        L[i:i] = auth
+        open(p, 'w').write('\n'.join(L) + '\n')
+        for d, _, fs in os.walk('/qbconf'):
+            for f in [d] + [os.path.join(d, f) for f in fs]:
+                os.chown(f, int(os.environ['PUID']), int(os.environ['PGID']))
+        os.execvp('python', ['python', '/app/watcher.py'])
     environment:
       - PGID=${PGID:-1000}
       - PUID=${PUID:-1000}
       - TZ=${TZ:-UTC}
-      - QBIT_HOST=http://127.0.0.1:8080
+      # the bundled qBittorrent below, by its service name
+      - QBIT_HOST=http://binhex-official-qbit-guard-qbittorrent:8080
       - QBIT_USER=admin
-      # Was the literal `adminadmin`: one credential shared by every install of
-      # this template, and the first guess on any wordlist.
-      - QBIT_PASS=${BINHEX_OFFICIAL_QBIT_GUARD_QBIT_PASS}
+      - QBIT_PASS=${BINHEX_OFFICIAL_QBIT_GUARD_QBIT_PASSWORD}
+      # qBittorrent starts after this container has written its login; give the first login a few minutes
+      - QBIT_MAX_RETRY_ATTEMPTS=10
       - QBIT_ALLOWED_CATEGORIES=radarr,tv-sonarr
       - QBIT_DELETE_FILES=true
       - QBIT_IGNORE_TLS=${QBIT_IGNORE_TLS:-0}
@@ -22,7 +49,9 @@ services:
       - WATCH_PROCESS_EXISTING_AT_START=${WATCH_PROCESS_EXISTING_AT_START:-0}
       - WATCH_RESCAN_KEYWORD=rescan
       - ENABLE_PREAIR_CHECK=${ENABLE_PREAIR_CHECK:-1}
-      - SONARR_URL=http://127.0.0.1:8989
+      # the owner's own Sonarr and Radarr (address and API key); left empty, those checks are skipped
+      - SONARR_URL=${SONARR_URL:-}
+      - SONARR_APIKEY=${SONARR_APIKEY:-}
       - SONARR_CATEGORIES=tv-sonarr
       - EARLY_GRACE_HOURS=6
       - EARLY_HARD_LIMIT_HOURS=72
@@ -30,7 +59,8 @@ services:
       - RESUME_IF_NO_HISTORY=${RESUME_IF_NO_HISTORY:-1}
       - SONARR_TIMEOUT_SEC=45
       - SONARR_RETRIES=3
-      - RADARR_URL=http://127.0.0.1:7878
+      - RADARR_URL=${RADARR_URL:-}
+      - RADARR_APIKEY=${RADARR_APIKEY:-}
       - RADARR_CATEGORIES=radarr
       - RADARR_TIMEOUT_SEC=45
       - RADARR_RETRIES=3
@@ -38,6 +68,7 @@ services:
       - TVMAZE_BASE=https://api.tvmaze.com
       - TVMAZE_TIMEOUT_SEC=8
       - TVDB_BASE=https://api4.thetvdb.com/v4
+      - TVDB_APIKEY=${TVDB_APIKEY:-}
       - TVDB_LANGUAGE=eng
       - TVDB_ORDER=${TVDB_ORDER:-default}
       - TVDB_TIMEOUT_SEC=8
@@ -51,10 +82,60 @@ services:
       - GUARD_EXT_DELETE_IF_ANY_BLOCKED=${GUARD_EXT_DELETE_IF_ANY_BLOCKED:-0}
       - GUARD_EXT_VIOLATION_TAG=trash:ext
       - GUARD_DISC_EXTS=iso,img,mdf,nrg,cue,bin
+      - GUARD_EXTS_FILE=/config/extensions.json
       - LOG_LEVEL=${LOG_LEVEL:-INFO}
       - USER_AGENT=qbit-guard/2.0
     networks:
       - proxy
+    volumes:
+      - ${APPFOLDER}/binhex-official-qbit-guard/config:/config:rw
+      - ${APPFOLDER}/binhex-official-qbit-guard/qbittorrent:/qbconf:rw
+    healthcheck:
+      test: ["CMD-SHELL", "test -f /qbconf/qBittorrent/qBittorrent.conf"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 5s
+  binhex-official-qbit-guard-qbittorrent:
+    hostname: binhex-official-qbit-guard-qbittorrent
+    container_name: binhex-official-qbit-guard-qbittorrent
+    image: lscr.io/linuxserver/qbittorrent:latest
+    restart: unless-stopped
+    environment:
+      - PUID=${PUID:-1000}
+      - PGID=${PGID:-1000}
+      - TZ=${TZ:-UTC}
+      - WEBUI_PORT=8080
+      - TORRENTING_PORT=6881
+    # waits until the guard has written the WebUI login into this container's config
+    depends_on:
+      binhex-official-qbit-guard:
+        condition: service_healthy
+    ports:
+      - 8095:8080/tcp
+      - 6881:6881/tcp
+      - 6881:6881/udp
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/binhex-official-qbit-guard/qbittorrent:/config:rw
+      - ${POOL_ROOT:-/mnt}/data/torrents:/downloads:rw
+    healthcheck:
+      test: ["CMD-SHELL", "curl -fs http://127.0.0.1:8080/api/v2/app/webapiVersion > /dev/null || exit 1"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 30s
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.binhex-official-qbit-guard-rtr.entrypoints=https"
+      - "traefik.http.routers.binhex-official-qbit-guard-rtr.rule=Host(`binhex-official-qbit-guard.${DOMAIN}`)"
+      - "traefik.http.routers.binhex-official-qbit-guard-rtr.tls=true"
+      - "traefik.http.routers.binhex-official-qbit-guard-rtr.tls.certresolver=cloudflare"
+      - "traefik.http.routers.binhex-official-qbit-guard-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.binhex-official-qbit-guard-rtr.service=binhex-official-qbit-guard-svc"
+      - "traefik.http.services.binhex-official-qbit-guard-svc.loadbalancer.server.port=8080"
 networks:
   proxy:
     driver: bridge
