@@ -1,4 +1,3 @@
----
 services:
   red-discordbot:
     hostname: red-discordbot
@@ -11,6 +10,23 @@ services:
       - TZ=${TZ:-UTC}
       - TOKEN=${RED_DISCORD_TOKEN}
       - PREFIX=!
+    # The image's own start script (/app/start-redbot.sh) ends when the bot stops,
+    # for example when Discord refuses the token. Run it again after 5 minutes
+    # instead of letting the container restart over and over; stop cleanly on SIGTERM.
+    command:
+      - sh
+      - -c
+      - |
+        trap 'kill -TERM "$$child" 2>/dev/null; wait "$$child"; exit 0' TERM INT
+        while true; do
+          /app/start-redbot.sh &
+          child=$$!
+          wait "$$child"
+          echo "Red-DiscordBot is not running. If Discord refused the token, enter your bot token from the Discord Developer Portal in this app's settings. Trying again in 5 minutes."
+          sleep 300 &
+          child=$$!
+          wait "$$child"
+        done
     networks:
       - proxy
     volumes:

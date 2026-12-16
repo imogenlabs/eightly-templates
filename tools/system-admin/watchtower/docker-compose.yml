@@ -1,33 +1,42 @@
 ---
+# Watchtower checks the registries for newer images of running containers and recreates them with the same settings.
+# Settings and their defaults: https://containrrr.dev/watchtower/arguments/
 services:
   watchtower:
-    hostname: "watchtower"
-    container_name: "watchtower"
-    image: "ghcr.io/containrrr/watchtower:1.7.1"
+    hostname: watchtower
+    container_name: watchtower
+    image: ghcr.io/containrrr/watchtower:1.7.1
+    restart: unless-stopped
     environment:
-      - "PUID=${PUID:-1000}"
-      - "PGID=${PGID:-1000}"
-      - "TZ=${TZ}"
-      - "WATCHTOWER_CLEANUP=${WATCHTOWER_CLEANUP}"
-      - "WATCHTOWER_REMOVE_VOLUMES=${WATCHTOWER_REMOVE_VOLUMES}"
-      - "WATCHTOWER_INCLUDE_STOPPED=${WATCHTOWER_INCLUDE_STOPPED}"
-      - "WATCHTOWER_NO_STARTUP_MESSAGE=${WATCHTOWER_NO_STARTUP_MESSAGE}"
-      - "WATCHTOWER_POLL_INTERVAL=${WATCHTOWER_POLL_INTERVAL}"
-      - "WATCHTOWER_LABEL_ENABLE=${WATCHTOWER_LABEL_ENABLE}"
-      - "WATCHTOWER_ROLLING_RESTART=${WATCHTOWER_ROLLING_RESTART}"
-      - "WATCHTOWER_TIMEOUT=${WATCHTOWER_TIMEOUT}"
-    restart: "${RESTARTAPP}"
+      - TZ=${TZ:-UTC}
+      # Watchtower 1.7.1 asks Docker for API 1.25 unless told otherwise; current Docker refuses anything older than 1.40/1.44 and Watchtower exits.
+      - DOCKER_API_VERSION=1.44
+      # Only containers labelled com.centurylinklabs.watchtower.enable=true are updated, so it never touches the box's own containers unasked.
+      - WATCHTOWER_LABEL_ENABLE=${WATCHTOWER_LABEL_ENABLE:-true}
+      - WATCHTOWER_POLL_INTERVAL=${WATCHTOWER_POLL_INTERVAL:-86400}
+      - WATCHTOWER_CLEANUP=${WATCHTOWER_CLEANUP:-true}
+      - WATCHTOWER_REMOVE_VOLUMES=${WATCHTOWER_REMOVE_VOLUMES:-false}
+      - WATCHTOWER_INCLUDE_STOPPED=${WATCHTOWER_INCLUDE_STOPPED:-false}
+      - WATCHTOWER_ROLLING_RESTART=${WATCHTOWER_ROLLING_RESTART:-false}
+      - WATCHTOWER_TIMEOUT=${WATCHTOWER_TIMEOUT:-30s}
+      - WATCHTOWER_NO_STARTUP_MESSAGE=${WATCHTOWER_NO_STARTUP_MESSAGE:-false}
+      # Prometheus metrics on :8080/v1/metrics, read with "Authorization: Bearer <token>"
+      - WATCHTOWER_HTTP_API_METRICS=true
+      - WATCHTOWER_HTTP_API_TOKEN=${WATCHTOWER_HTTP_API_TOKEN}
+    ports:
+      # host 8080 belongs to Eight.ly itself
+      - 8085:8080
     # No health check on purpose; the image has no shell and no health check of its own, so nothing can be run inside it to check the app.
     healthcheck:
       disable: true
     labels:
       - "com.centurylinklabs.watchtower.enable=true"
     security_opt:
-      - "${SECURITYOPS}:${SECURITYOPSSET}"
+      - no-new-privileges:true
     networks:
-      - ${DOCKERNETWORK}
+      - proxy
     volumes:
-      - "/var/run/docker.sock:/var/run/docker.sock:ro"
+      - /var/run/docker.sock:/var/run/docker.sock
 networks:
   proxy:
     driver: bridge
