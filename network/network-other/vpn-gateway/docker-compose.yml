@@ -5,24 +5,56 @@ services:
     container_name: vpn-gateway
     image: ghcr.io/prophetse7en/vpn-gateway:latest
     restart: unless-stopped
+    # hotio's VPN base needs /config/wireguard/wg0.conf. Build it from the install form on every start while it still carries
+    # our first line, so a corrected form value takes effect; a file the owner wrote (or edited, removing that line) is left alone.
+    entrypoint:
+      - /bin/sh
+      - -c
+      - |
+        f=/config/wireguard/wg0.conf
+        mark='# Made from the install settings. Delete this line to keep your own changes.'
+        if [ ! -s "$$f" ] || [ "$$(head -n 1 "$$f")" = "$$mark" ]; then
+          mkdir -p /config/wireguard
+          umask 077
+          ep=$$(printenv WG_ENDPOINT | tr -d ' \r' | sed -E 's#^[A-Za-z]+://##; s#/.*$$##')
+          {
+            printf '%s\n[Interface]\nPrivateKey = %s\nAddress = %s\n\n[Peer]\nPublicKey = %s\n' "$$mark" "$$(printenv WG_PRIVATE_KEY | tr -d ' \r')" "$$(printenv WG_ADDRESS | tr -d ' \r')" "$$(printenv WG_PEER_PUBLIC_KEY | tr -d ' \r')"
+            if [ -n "$$(printenv WG_PRESHARED_KEY)" ]; then printf 'PresharedKey = %s\n' "$$(printenv WG_PRESHARED_KEY | tr -d ' \r')"; fi
+            printf 'Endpoint = %s\nAllowedIPs = 0.0.0.0/0\nPersistentKeepalive = 25\n' "$$ep"
+          } > "$$f"
+          for v in WG_PRIVATE_KEY WG_PEER_PUBLIC_KEY; do
+            printenv $$v | tr -d ' \r' | grep -Eq '^[A-Za-z0-9+/]{42}[AEIMQUYcgkosw048]=$$' || echo "vpn-gateway: $$v is not a WireGuard key (44 characters ending in =); WireGuard will refuse it"
+          done
+          printf '%s' "$$ep" | grep -Eq '^[^:]+:[0-9]+$$' || echo "vpn-gateway: WG_ENDPOINT should be host:port, e.g. 203.0.113.5:51820"
+          printenv VPN_LAN_NETWORK | grep -Eq '^[0-9.]+/[0-9]+$$' || echo "vpn-gateway: VPN_LAN_NETWORK should be your home network as CIDR, e.g. 192.168.1.0/24"
+        fi
+        exec /init
     environment:
       - PGID=${PGID:-1000}
       - PUID=${PUID:-1000}
-      - TZ=America/New_York
+      - TZ=${TZ:-UTC}
+      - UMASK=002
       - VPN_ENABLED=true
       - VPN_CONF=wg0
-      - VPN_LAN_NETWORK=192.168.1.0/24
-      - VPN_NAMESERVERS=1.1.1.1,8.8.8.8
-      - VPN_HEALTHCHECK_ENABLED=true
       - VPN_PROVIDER=generic
-      - UMASK=002
+      - VPN_LAN_NETWORK=${VPN_LAN_NETWORK}
+      - VPN_EXPOSE_PORTS_ON_LAN=6050/tcp
+      - VPN_NAMESERVERS=1.1.1.1,8.8.8.8
+      - WG_PRIVATE_KEY=${WG_PRIVATE_KEY}
+      - WG_ADDRESS=${WG_ADDRESS}
+      - WG_PEER_PUBLIC_KEY=${WG_PEER_PUBLIC_KEY}
+      - WG_ENDPOINT=${WG_ENDPOINT}
+      - WG_PRESHARED_KEY=${WG_PRESHARED_KEY:-}
     ports:
       - 6050:6050/tcp
     networks:
       - proxy
     volumes:
       - ${APPFOLDER}/vpn-gateway:/config:rw
-    privileged: true
+    cap_add:
+      - NET_ADMIN
+    sysctls:
+      - net.ipv6.conf.all.disable_ipv6=1
     healthcheck:
       test: ["CMD-SHELL", "wget --no-verbose --tries=1 --spider http://127.0.0.1:6050/ || exit 1"]
       interval: 30s
