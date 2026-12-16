@@ -1,33 +1,47 @@
-version: "3"
 services:
   minne:
-    image: ghcr.io/perstarkse/minne:v1.0.5
+    hostname: minne
     container_name: minne
+    image: ghcr.io/perstarkse/minne:v1.0.5
     restart: unless-stopped
+    # the image names a user "appuser" it has no passwd entry for; run as the owner's numeric id instead
+    user: "${PUID:-1000}:${PGID:-1000}"
+    depends_on:
+      minne-surrealdb:
+        condition: service_healthy
+    environment:
+      - TZ=${TZ:-UTC}
+      - SURREALDB_ADDRESS=ws://minne-surrealdb:8000
+      - SURREALDB_USERNAME=root_user
+      - SURREALDB_PASSWORD=${MINNE_DB_PASSWORD}
+      - SURREALDB_NAMESPACE=minne
+      - SURREALDB_DATABASE=minne
+      - OPENAI_API_KEY=${OPENAI_API_KEY}
+      - OPENAI_BASE_URL=${OPENAI_BASE_URL:-https://api.openai.com/v1}
+      - DATA_DIR=/data
+      - HTTP_PORT=3000
+      - RUST_LOG=info
+      - RERANKING_ENABLED=false
+      - HOME=/data
+      # local embedding model (downloaded once from Hugging Face); its default cache is relative to /, which is read-only for the app's user
+      - FASTEMBED_CACHE_DIR=/data/fastembed
+      # the image's SSL_CERT_FILE names ca-certificates.crt, but its cacert package ships ca-bundle.crt
+      - SSL_CERT_FILE=/etc/ssl/certs/ca-bundle.crt
     ports:
       - 3000:3000
-    environment:
-      - PUID=${PUID:-1000}
-      - PGID=${PGID:-1000}
-      - TZ=${TZ}
-      - SURREALDB_ADDRESS=${SURREALDB_ADDRESS:-ws://surrealdb:8000}
-      - SURREALDB_USERNAME=${SURREALDB_USERNAME:-root_user}
-      - SURREALDB_PASSWORD=${MINNE_DB_PASSWORD}
-      - SURREALDB_DATABASE=${SURREALDB_DATABASE:-minne}
-      - SURREALDB_NAMESPACE=${SURREALDB_NAMESPACE:-minne}
-      - DATA_DIR=${DATA_DIR:-/data}
-      - HTTP_PORT=${HTTP_PORT:-3000}
-      - OPENAI_API_KEY=${OPENAI_API_KEY}
     volumes:
-      - ${APPFOLDER}/minne:/config
+      - ${APPFOLDER}/minne/data:/data:rw
+    tmpfs:
+      - /tmp
     networks:
       - proxy
     healthcheck:
-      test: ["CMD-SHELL", "wget --no-verbose --tries=1 --spider http://127.0.0.1:3000/ || exit 1"]
+      # the image has bash but no wget or curl
+      test: ["CMD", "/bin/bash", "-c", "exec 3<>/dev/tcp/127.0.0.1/3000"]
       interval: 30s
       timeout: 10s
-      retries: 3
-      start_period: 30s
+      retries: 5
+      start_period: 5m
     labels:
       - "traefik.enable=true"
       - "traefik.docker.network=proxy"
@@ -38,6 +52,30 @@ services:
       - "traefik.http.routers.minne-rtr.middlewares=chain-authelia@file"
       - "traefik.http.routers.minne-rtr.service=minne-svc"
       - "traefik.http.services.minne-svc.loadbalancer.server.port=3000"
+  minne-surrealdb:
+    hostname: minne-surrealdb
+    container_name: minne-surrealdb
+    image: surrealdb/surrealdb:v2.6.5
+    restart: unless-stopped
+    # the image runs as 65532; the app folder belongs to the owner
+    user: "${PUID:-1000}:${PGID:-1000}"
+    command: ["start"]
+    environment:
+      - SURREAL_USER=root_user
+      - SURREAL_PASS=${MINNE_DB_PASSWORD}
+      - SURREAL_PATH=rocksdb:/database/database.db
+      - SURREAL_LOG=info
+      - SURREAL_BIND=0.0.0.0:8000
+    volumes:
+      - ${APPFOLDER}/minne/database:/database:rw
+    networks:
+      - proxy
+    healthcheck:
+      test: ["CMD", "/surreal", "isready", "--conn", "http://127.0.0.1:8000"]
+      interval: 10s
+      timeout: 5s
+      retries: 20
+      start_period: 10s
 networks:
   proxy:
     driver: bridge

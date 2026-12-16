@@ -6,21 +6,24 @@ services:
     image: machinebox/tagbox
     restart: unless-stopped
     environment:
-      - PGID=${PGID:-1000}
-      - PUID=${PUID:-1000}
       - TZ=${TZ:-UTC}
       - MB_ADDRESS=0.0.0.0
-      - MB_TAGBOX_READ_ONLY=false
-      - MB_TAGBOX_ONLY_CUSTOM_TAGS=false
-      - MB_DOWNLOAD_TIMEOUT_SECONDS=60
-      - MB_DISABLE_CORS=false
-      - MB_KEY=${MACHINEBOX_LICENSE_TOKEN}
+      - MB_KEY=${MB_KEY}
+      - MB_TAGBOX_READ_ONLY=${MB_TAGBOX_READ_ONLY:-false}
+      - MB_TAGBOX_ONLY_CUSTOM_TAGS=${MB_TAGBOX_ONLY_CUSTOM_TAGS:-false}
+      - MB_DOWNLOAD_TIMEOUT_SECONDS=${MB_DOWNLOAD_TIMEOUT_SECONDS:-60}
+      - MB_DISABLE_CORS=${MB_DISABLE_CORS:-false}
+      - MB_BASICAUTH_USER=${MB_BASICAUTH_USER:-}
+      - MB_BASICAUTH_PASS=${MB_BASICAUTH_PASS:-}
+      - MB_TAGBOX_STATE_URL=${MB_TAGBOX_STATE_URL:-}
+      - MB_TAGBOX_STATE_POLL_SECONDS=${MB_TAGBOX_STATE_POLL_SECONDS:-0}
+      - MB_TAGBOX_INDEX_REFRESH_SECONDS=${MB_TAGBOX_INDEX_REFRESH_SECONDS:-2}
     ports:
       - 8082:8080/tcp
     networks:
       - proxy
     healthcheck:
-      test: ["CMD-SHELL", "curl -fsS -o /dev/null 'http://127.0.0.1:8080/' || exit 1"]
+      test: ["CMD-SHELL", "if [ -n \"$$MB_BASICAUTH_USER\" ]; then curl -fsS -o /dev/null -u \"$$MB_BASICAUTH_USER:$$MB_BASICAUTH_PASS\" http://127.0.0.1:8080/readyz; else curl -fsS -o /dev/null http://127.0.0.1:8080/readyz; fi || exit 1"]
       interval: 30s
       timeout: 10s
       retries: 3
