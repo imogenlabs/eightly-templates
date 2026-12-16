@@ -12,7 +12,7 @@ Apps rewritten from each project's own documentation so they install and start. 
 
 - **Installed and stayed up (2):** Corecontrol, Trackmania Evosc.
 - **Install and start once the owner enters their own account, key, address, device or file (3):** Ddns Route53, Minne, Shelfbridge. The install form asks for each value.
-- **Install; the container exits until the owner enters their own Machine Box key, because the vendor refuses a stand-in key (1):** Machinebox Tagbox. The install form asks for the key.
+- **Installs; the container exits until the owner enters their own Machine Box key (the vendor refuses a stand-in key) (1):** Machinebox Tagbox. The install form asks for the key.
 
 ## catalog-2026.12.15.8
 
