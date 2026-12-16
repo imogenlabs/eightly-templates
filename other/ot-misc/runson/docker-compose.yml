@@ -5,6 +5,9 @@ services:
     container_name: runson
     restart: unless-stopped
     environment:
+      - AWS_ACCESS_KEY_ID=${RUNSON_AWS_ACCESS_KEY_ID}
+      - AWS_SECRET_ACCESS_KEY=${RUNSON_AWS_SECRET_ACCESS_KEY}
+      - AWS_REGION=${RUNSON_AWS_REGION}
       - PUID=${PUID:-1000}
       - PGID=${PGID:-1000}
       - TZ=${TZ}

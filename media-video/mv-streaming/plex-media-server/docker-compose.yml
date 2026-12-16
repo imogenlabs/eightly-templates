@@ -6,11 +6,32 @@ services:
     image: plexinc/pms-docker
     restart: unless-stopped
     environment:
-      - PGID=${PGID:-1000}
-      - PUID=${PUID:-1000}
       - TZ=${TZ:-UTC}
+      - PLEX_CLAIM=${PLEX_CLAIM}
+      - PLEX_UID=${PUID:-1000}
+      - PLEX_GID=${PGID:-1000}
+      - CHANGE_CONFIG_DIR_OWNERSHIP=true
+    ports:
+      - 32400:32400/tcp
+      - 8324:8324/tcp
+      - 32469:32469/tcp
+      - 1900:1900/udp
+      - 32410:32410/udp
+      - 32412:32412/udp
+      - 32413:32413/udp
+      - 32414:32414/udp
     networks:
       - proxy
+    volumes:
+      - ${APPFOLDER}/plex-media-server/config:/config:rw
+      - ${APPFOLDER}/plex-media-server/transcode:/transcode:rw
+      - ${POOL_ROOT:-/mnt}/data/media:/data:rw
+    healthcheck:
+      test: ["CMD-SHELL", "curl -fsS http://127.0.0.1:32400/identity || exit 1"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 60s
 networks:
   proxy:
     driver: bridge

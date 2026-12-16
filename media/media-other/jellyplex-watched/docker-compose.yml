@@ -6,6 +6,7 @@ services:
     image: luigi311/jellyplex-watched:latest
     restart: unless-stopped
     environment:
+      - JELLYFIN_TOKEN=${JELLYFIN_TOKEN}
       - PLEX_TOKEN=${PLEX_TOKEN}
       - PGID=${PGID:-1000}
       - PUID=${PUID:-1000}
@@ -32,7 +33,7 @@ services:
       - SYNC_FROM_EMBY_TO_EMBY=True
       - PLEX_BASEURL=https://localhost:32400
       - SSL_BYPASS=False
-      - JELLYFIN_BASEURL=http://localhost:8096
+      - JELLYFIN_BASEURL=${JELLYFIN_BASEURL}
       - EMBY_BASEURL=http://localhost:8097
     networks:
       - proxy

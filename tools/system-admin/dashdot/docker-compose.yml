@@ -1,12 +1,31 @@
-version: "3"
+# dash. (dashdot): a server dashboard for CPU, memory, storage, network and OS.
+# From the app's own docs (getdashdot.com/docs/installation/docker-compose): port 3001, privileged,
+# the host's root read-only at /mnt/host and a config folder at /app/config.
+# The store does not allow the whole host root, so the parts the FAQ lists are mounted one by one.
 services:
-  dash:
+  dashdot:
+    hostname: dashdot
+    container_name: dashdot
     image: ghcr.io/mauricenino/dashdot:latest
-    container_name: dash
     restart: unless-stopped
+    # privileged lets dash. read the hardware (lsblk, dmidecode, sensors), as the docs install it
+    privileged: true
     environment:
-      - PUID=${PUID:-1000}
-      - PGID=${PGID:-1000}
-      - TZ=${TZ}
+      - TZ=${TZ:-UTC}
+    ports:
+      - 3001:3001/tcp
     volumes:
-      - ${APPFOLDER}/dash:/config
+      # dash. writes dashdot.yaml here on first start; edit it and restart to change the dashboard
+      - ${APPFOLDER}/dashdot/config:/app/config:rw
+      # the host's OS name and version
+      - /etc/os-release:/mnt/host/etc/os-release:ro
+      # the host's network traffic
+      - /proc/1/ns/net:/mnt/host/proc/1/ns/net:ro
+      # usage of the storage array
+      - ${POOL_ROOT:-/mnt}/data:/mnt/host/mnt/data:ro
+    healthcheck:
+      test: ["CMD-SHELL", "wget -q --spider http://127.0.0.1:3001/ || exit 1"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 30s
