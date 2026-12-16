@@ -5,10 +5,19 @@ services:
     container_name: shelfbridge
     image: ghcr.io/rohit-purandare/shelfbridge:latest
     restart: unless-stopped
+    command: ["npm", "start"]
     environment:
       - PGID=${PGID:-1000}
       - PUID=${PUID:-1000}
       - TZ=${TZ:-UTC}
+      - NODE_ENV=production
+      - SHELFBRIDGE_TIMEZONE=${TZ:-UTC}
+      - SHELFBRIDGE_USER_0_ID=${SHELFBRIDGE_USER_0_ID}
+      - SHELFBRIDGE_USER_0_ABS_URL=${SHELFBRIDGE_USER_0_ABS_URL}
+      - SHELFBRIDGE_USER_0_ABS_TOKEN=${SHELFBRIDGE_USER_0_ABS_TOKEN}
+      - SHELFBRIDGE_USER_0_HARDCOVER_TOKEN=${SHELFBRIDGE_USER_0_HARDCOVER_TOKEN}
+      - SHELFBRIDGE_SYNC_SCHEDULE=${SHELFBRIDGE_SYNC_SCHEDULE:-0 3 * * *}
+      - SHELFBRIDGE_AUTO_ADD_BOOKS=${SHELFBRIDGE_AUTO_ADD_BOOKS:-false}
     networks:
       - proxy
     volumes:

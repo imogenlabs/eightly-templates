@@ -1,24 +1,106 @@
 ---
+# EvoSC is a controller: it drives a Trackmania dedicated server over XML-RPC and keeps its records in
+# MySQL/MariaDB. Upstream's own compose (EvoEsports/docker-composefiles, trackmania) runs the three
+# together, so the server and the database come with it. There is no web page; players join the game
+# server on port 2350 and EvoSC shows its interface inside the game.
 services:
   trackmania-evosc:
     hostname: trackmania-evosc
     container_name: trackmania-evosc
     image: evoesports/evosc:latest
     restart: unless-stopped
+    depends_on:
+      trackmania-evosc-server:
+        condition: service_healthy
+      trackmania-evosc-db:
+        condition: service_healthy
     environment:
-      - PGID=${PGID:-1000}
-      - PUID=${PUID:-1000}
       - TZ=${TZ:-UTC}
-      - RPC_IP=trackmania
+      # the image's entrypoint writes these into config/database.config.json and server.config.json
+      # at every start; letters and digits only in the passwords (they are pasted into a jq filter)
+      - DB_HOST=trackmania-evosc-db
+      - DB_NAME=evosc
+      - DB_USER=evosc
+      - DB_PASSWORD=${TRACKMANIA_EVOSC_DB_PASSWORD}
+      - RPC_IP=trackmania-evosc-server
+      - RPC_PORT=5000
       - RPC_LOGIN=SuperAdmin
       - RPC_PASSWORD=${TRACKMANIA_EVOSC_ADMIN_RPC_PASSWORD}
     networks:
       - proxy
     volumes:
-      - ${APPFOLDER}/TrackmaniaServer/:/server/UserData:rw
-      - ${APPFOLDER}/TrackmaniaServer/EvoSC/config:/controller/config:rw
-      - ${APPFOLDER}/TrackmaniaServer/EvoSC/modules:/controller/modules:rw
-      - ${APPFOLDER}/TrackmaniaServer/EvoSC/cache:/controller/cache:rw
+      # Named volumes, as upstream uses: the image ships config/default, cache and modules owned by its
+      # own user (9999), and Docker copies them into a new named volume. An empty host folder bound
+      # here hid config/default and the container stopped with "can't stat theme.config.json".
+      - userdata:/server/UserData
+      - evosc-config:/controller/config
+      - evosc-modules:/controller/modules
+      - evosc-cache:/controller/cache
+    healthcheck:
+      test: ["CMD-SHELL", "pgrep -x php || exit 1"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 1m
+
+  trackmania-evosc-server:
+    hostname: trackmania-evosc-server
+    container_name: trackmania-evosc-server
+    image: evoesports/trackmania:2026-12-15
+    restart: unless-stopped
+    environment:
+      - TZ=${TZ:-UTC}
+      # A dedicated-server account from https://players.trackmania.com/server/dedicated lists the
+      # server online; left empty, the server runs in LAN mode (docker-trackmania README).
+      - TM_MASTERSERVER_LOGIN=${TRACKMANIA_EVOSC_MASTERSERVER_LOGIN:-}
+      - TM_MASTERSERVER_PASSWORD=${TRACKMANIA_EVOSC_MASTERSERVER_PASSWORD:-}
+      - TM_SERVER_NAME=${TRACKMANIA_EVOSC_SERVER_NAME:-EvoSC Trackmania Server}
+      # XML-RPC (5000) is reachable only on the app's network, for EvoSC; it is not published to the host
+      - TM_SYSTEM_XMLRPC_ALLOWREMOTE=True
+      - TM_AUTHORIZATION_SUPERADMIN_PASSWORD=${TRACKMANIA_EVOSC_ADMIN_RPC_PASSWORD}
+    ports:
+      - 2350:2350/tcp
+      - 2350:2350/udp
+    networks:
+      - proxy
+    volumes:
+      # the image ships its default config and match settings in UserData; a named volume keeps them
+      - userdata:/server/UserData
+    healthcheck:
+      test: ["CMD-SHELL", "nc -z 127.0.0.1 5000 || exit 1"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 2m
+
+  trackmania-evosc-db:
+    hostname: trackmania-evosc-db
+    container_name: trackmania-evosc-db
+    image: mariadb:11
+    restart: unless-stopped
+    environment:
+      - TZ=${TZ:-UTC}
+      - MARIADB_ROOT_PASSWORD=${TRACKMANIA_EVOSC_DB_ROOT_PASSWORD}
+      - MARIADB_DATABASE=evosc
+      - MARIADB_USER=evosc
+      - MARIADB_PASSWORD=${TRACKMANIA_EVOSC_DB_PASSWORD}
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/trackmania-evosc/db:/var/lib/mysql:rw
+    healthcheck:
+      test: ["CMD", "healthcheck.sh", "--connect", "--innodb_initialized"]
+      interval: 30s
+      timeout: 10s
+      retries: 5
+      start_period: 1m
+
+volumes:
+  userdata:
+  evosc-config:
+  evosc-modules:
+  evosc-cache:
+
 networks:
   proxy:
     driver: bridge
