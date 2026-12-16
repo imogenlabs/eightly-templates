@@ -6,9 +6,28 @@ services:
     image: mtrogman/regrabarr:latest
     restart: unless-stopped
     environment:
-      - PGID=${PGID:-1000}
-      - PUID=${PUID:-1000}
       - TZ=${TZ:-UTC}
-    network_mode: host
-    volumes:
-      - ${APPFOLDER}/regrabarr/config:/config:rw
+    networks:
+      - proxy
+    # The bot reads only /config/config.yml (it has no environment settings), so the file is built from the install form.
+    configs:
+      - source: regrabarr_config
+        target: /config/config.yml
+networks:
+  proxy:
+    driver: bridge
+    external: true
+configs:
+  regrabarr_config:
+    content: |
+      bot:
+        token: "${REGRABARR_DISCORD_BOT_TOKEN}"
+        regrab_movie: regrab_movie
+        regrab_episode: regrab_episode
+        authorized_roles: []
+      sonarr:
+        api_key: "${REGRABARR_SONARR_API_KEY}"
+        url: "${REGRABARR_SONARR_URL}/api/v3"
+      radarr:
+        api_key: "${REGRABARR_RADARR_API_KEY}"
+        url: "${REGRABARR_RADARR_URL}/api/v3"

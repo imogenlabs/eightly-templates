@@ -6,6 +6,14 @@ published, and its GitHub release lists every app folder added, changed, hidden 
 
 A pull request that changes an app folder adds its entry here, under the next release's name.
 
+## catalog-2026.12.15.10
+
+Apps rewritten from each project's own documentation so they install and start. Each one was installed on an Eight.ly test box through the App Store screens, with the install form filled the way a customer would fill it.
+
+- **Installed and stayed up (1):** SigNoz.
+- **Install and start once the owner enters their own account, key, address, device or file (6):** Cachet Url Monitor, Cryptomator Webdav, Frigate Plate Recognizer, Immichkiosk, Tado Assistant, Unoeurodns. The install form asks for each value.
+- **Installs; the container exits until the owner enters their own account key or licence (the vendor refuses a stand-in key) (3):** Parkpow Shipping Container Recognizer Snapshot, Parkpow Usdot Recognizer Snapshot, Regrabarr. The install form asks for the key.
+
 ## catalog-2026.12.15.9
 
 Apps rewritten from each project's own documentation so they install and start. Each one was installed on an Eight.ly test box through the App Store screens, with the install form filled the way a customer would fill it.

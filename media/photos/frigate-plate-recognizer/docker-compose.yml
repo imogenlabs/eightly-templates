@@ -7,8 +7,6 @@ services:
     restart: unless-stopped
     environment:
       - TZ=${TZ:-UTC}
-      - FRP_MQTT_USERNAME=${FRIGATE_MQTT_USERNAME:-}
-      - FRP_MQTT_PASSWORD=${FRIGATE_MQTT_LOGIN_PASS:-}
     # The image exposes its metrics page on 8080 and its health page on 8081. Host port 8080 belongs to
     # Eight.ly itself, so both are published on other host ports.
     ports:
@@ -22,24 +20,53 @@ services:
     configs:
       - source: frigate_plate_recognizer_config
         target: /config/config.yml
+    depends_on:
+      mosquitto:
+        condition: service_healthy
+  # The MQTT broker the app listens on. Point Frigate's MQTT setting at this box, port 1883.
+  mosquitto:
+    hostname: mosquitto
+    container_name: frigate-plate-recognizer-mosquitto
+    image: eclipse-mosquitto:2
+    restart: unless-stopped
+    ports:
+      - 1883:1883/tcp
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/frigate-plate-recognizer/mosquitto/data:/mosquitto/data:rw
+    configs:
+      - source: frigate_plate_recognizer_mosquitto
+        target: /mosquitto/config/mosquitto.conf
+    healthcheck:
+      test: ["CMD", "mosquitto_sub", "-h", "127.0.0.1", "-t", "$$SYS/broker/uptime", "-C", "1", "-W", "5"]
+      interval: 10s
+      timeout: 10s
+      retries: 6
+      start_period: 5s
 networks:
   proxy:
     driver: bridge
     external: true
 configs:
+  frigate_plate_recognizer_mosquitto:
+    content: |
+      listener 1883
+      allow_anonymous true
+      persistence true
+      persistence_location /mosquitto/data/
   frigate_plate_recognizer_config:
     content: |
       frigate:
-        # The defaults reach the Frigate and Mosquitto apps from this store when they are installed.
-        frigate_url: "${FRIGATE_URL:-http://frigate:5000}"
-        mqtt_server: "${FRIGATE_MQTT_SERVER:-mosquitto}"
-        mqtt_port: ${FRIGATE_MQTT_PORT:-1883}
+        frigate_url: "${FRIGATE_URL}"
+        mqtt_server: "mosquitto"
+        mqtt_port: 1883
         main_topic: frigate
         return_topic: plate_recognizer
         camera: "${FRIGATE_CAMERAS:-}"
         objects: "${FRIGATE_OBJECTS:-car}"
         min_score: 0.8
       plate_recognizer:
-        token: "${PLATE_RECOGNIZER_ACCESS_CODE}"
+        token: "${PLATE_RECOGNIZER_API_TOKEN}"
         regions: "${PLATE_RECOGNIZER_REGIONS:-}"
       logger_level: INFO

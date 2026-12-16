@@ -1,9 +1,44 @@
 {
   "name": "signoz",
-  "displayName": "Signoz",
+  "displayName": "SigNoz",
   "image": "signoz/signoz:latest",
   "publisher": "signoz",
   "iconSource": "https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons@main/webp/signoz.webp",
   "iconSha256": "844ca355407b05e1173d0b8709ecd709e1cefdd8f2ac6e1de3a13db6dfaee391",
-  "iconSourceKind": "dashboard-icons"
+  "iconSourceKind": "dashboard-icons",
+  "description": "Open-source observability platform: logs, metrics and traces in one place, built on OpenTelemetry and ClickHouse. Send OpenTelemetry data to ports 4317 (gRPC) or 4318 (HTTP) and explore it in the web UI.",
+  "projectUrl": "https://signoz.io",
+  "supportUrl": "https://github.com/SigNoz/signoz/issues",
+  "configFiles": [
+    {
+      "path": "/etc/clickhouse-server/config-0-0.yaml",
+      "seed": "seed/config-0-0.yaml",
+      "reason": "ClickHouse runs from this single config (CLICKHOUSE_CONFIG); it names the keeper, the cluster SigNoz's migrations expect and the histogramQuantile function.",
+      "docs": "https://signoz.io/docs/install/docker/"
+    },
+    {
+      "path": "/etc/clickhouse-server/functions.yaml",
+      "seed": "seed/functions.yaml",
+      "reason": "Registers the histogramQuantile function that SigNoz queries use.",
+      "docs": "https://signoz.io/docs/install/docker/"
+    },
+    {
+      "path": "/etc/clickhouse-keeper/keeper.yaml",
+      "seed": "seed/keeper.yaml",
+      "reason": "ClickHouse Keeper starts only with this config, and ClickHouse waits for Keeper before it starts.",
+      "docs": "https://signoz.io/docs/install/docker/"
+    },
+    {
+      "path": "/etc/otel-collector-config.yaml",
+      "seed": "seed/otel-collector-config.yaml",
+      "reason": "The ingester's pipelines: receive OpenTelemetry on 4317/4318 and write it to ClickHouse.",
+      "docs": "https://signoz.io/docs/install/docker/"
+    },
+    {
+      "path": "/etc/opamp-config.yaml",
+      "seed": "seed/opamp-config.yaml",
+      "reason": "Points the ingester at SigNoz so SigNoz can manage the collector's settings.",
+      "docs": "https://signoz.io/docs/install/docker/"
+    }
+  ]
 }

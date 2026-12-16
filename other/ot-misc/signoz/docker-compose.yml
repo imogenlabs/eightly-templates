@@ -1,12 +1,150 @@
-version: "3"
 services:
   signoz:
     image: signoz/signoz:latest
     container_name: signoz
     restart: unless-stopped
+    depends_on:
+      signoz-telemetrystore-clickhouse-0-0:
+        condition: service_healthy
     environment:
-      - PUID=${PUID:-1000}
-      - PGID=${PGID:-1000}
-      - TZ=${TZ}
+      - TZ=${TZ:-UTC}
+      - SIGNOZ_SQLSTORE_PROVIDER=sqlite
+      - SIGNOZ_SQLSTORE_SQLITE_PATH=/var/lib/signoz/signoz.db
+      - SIGNOZ_TELEMETRYSTORE_PROVIDER=clickhouse
+      - SIGNOZ_TELEMETRYSTORE_CLICKHOUSE_DSN=tcp://signoz-telemetrystore-clickhouse-0-0:9000
+      - SIGNOZ_TOKENIZER_JWT_SECRET=${SIGNOZ_JWT_SECRET}
+    ports:
+      - 3301:8080
+    networks:
+      - default
+      - proxy
     volumes:
-      - ${APPFOLDER}/signoz:/config
+      - signoz-sqlite:/var/lib/signoz
+    healthcheck:
+      test: ["CMD", "wget", "--spider", "-q", "http://127.0.0.1:8080/api/v1/health"]
+      interval: 10s
+      timeout: 10s
+      retries: 6
+      start_period: 60s
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.signoz-rtr.entrypoints=https"
+      - "traefik.http.routers.signoz-rtr.rule=Host(`signoz.${DOMAIN}`)"
+      - "traefik.http.routers.signoz-rtr.tls=true"
+      - "traefik.http.routers.signoz-rtr.tls.certresolver=cloudflare"
+      - "traefik.http.routers.signoz-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.signoz-rtr.service=signoz-svc"
+      - "traefik.http.services.signoz-svc.loadbalancer.server.port=8080"
+
+  signoz-telemetrykeeper-clickhousekeeper-0:
+    image: clickhouse/clickhouse-keeper:25.12.5
+    container_name: signoz-telemetrykeeper-clickhousekeeper-0
+    restart: unless-stopped
+    entrypoint: ["/usr/bin/clickhouse-keeper", "--config-file=/etc/clickhouse-keeper/keeper.yaml"]
+    volumes:
+      - signoz-keeper-data:/var/lib/clickhouse-keeper
+      - ${APPFOLDER}/signoz/etc/clickhouse-keeper/keeper.yaml:/etc/clickhouse-keeper/keeper.yaml:ro
+    healthcheck:
+      test: ["CMD", "clickhouse-keeper-client", "-h", "127.0.0.1", "-p", "9181", "-q", "ls"]
+      interval: 10s
+      timeout: 10s
+      retries: 6
+      start_period: 30s
+
+  signoz-telemetrystore-clickhouse-user-scripts:
+    image: clickhouse/clickhouse-server:25.12.5
+    container_name: signoz-telemetrystore-clickhouse-user-scripts
+    restart: "no"
+    command:
+      - bash
+      - -c
+      - |-
+        version="v0.0.1"
+        node_os=$$(uname -s | tr '[:upper:]' '[:lower:]')
+        node_arch=$$(uname -m | sed s/aarch64/arm64/ | sed s/x86_64/amd64/)
+        cd /tmp
+        wget -O histogram-quantile.tar.gz "https://github.com/SigNoz/signoz/releases/download/histogram-quantile%2F$${version}/histogram-quantile_$${node_os}_$${node_arch}.tar.gz"
+        tar -xvzf histogram-quantile.tar.gz
+        mv histogram-quantile /var/lib/clickhouse/user_scripts/histogramQuantile
+    volumes:
+      - signoz-user-scripts:/var/lib/clickhouse/user_scripts
+
+  signoz-telemetrystore-clickhouse-0-0:
+    image: clickhouse/clickhouse-server:25.12.5
+    container_name: signoz-telemetrystore-clickhouse-0-0
+    restart: unless-stopped
+    depends_on:
+      signoz-telemetrykeeper-clickhousekeeper-0:
+        condition: service_healthy
+      signoz-telemetrystore-clickhouse-user-scripts:
+        condition: service_completed_successfully
+    environment:
+      - CLICKHOUSE_SKIP_USER_SETUP=1
+      - CLICKHOUSE_CONFIG=/etc/clickhouse-server/config-0-0.yaml
+    volumes:
+      - signoz-clickhouse-data:/var/lib/clickhouse
+      - signoz-user-scripts:/var/lib/clickhouse/user_scripts
+      - ${APPFOLDER}/signoz/etc/clickhouse-server/config-0-0.yaml:/etc/clickhouse-server/config-0-0.yaml:ro
+      - ${APPFOLDER}/signoz/etc/clickhouse-server/functions.yaml:/etc/clickhouse-server/functions.yaml:ro
+    healthcheck:
+      test: ["CMD", "wget", "--spider", "-q", "http://127.0.0.1:8123/ping"]
+      interval: 10s
+      timeout: 10s
+      retries: 6
+      start_period: 30s
+
+  signoz-telemetrystore-migrator:
+    image: signoz/signoz-otel-collector:latest
+    container_name: signoz-telemetrystore-migrator
+    restart: "no"
+    depends_on:
+      signoz-telemetrystore-clickhouse-0-0:
+        condition: service_healthy
+    entrypoint: ["/bin/sh"]
+    command:
+      - -c
+      - |
+        /signoz-otel-collector migrate ready &&
+        /signoz-otel-collector migrate bootstrap &&
+        /signoz-otel-collector migrate sync up &&
+        /signoz-otel-collector migrate async up
+    environment:
+      - SIGNOZ_OTEL_COLLECTOR_CLICKHOUSE_DSN=tcp://signoz-telemetrystore-clickhouse-0-0:9000
+      - SIGNOZ_OTEL_COLLECTOR_TIMEOUT=10m
+
+  signoz-ingester:
+    image: signoz/signoz-otel-collector:latest
+    container_name: signoz-ingester
+    restart: unless-stopped
+    depends_on:
+      signoz-telemetrystore-clickhouse-0-0:
+        condition: service_healthy
+      signoz:
+        condition: service_started
+    entrypoint: ["/bin/sh"]
+    command:
+      - -c
+      - |
+        /signoz-otel-collector migrate sync check &&
+        /signoz-otel-collector --config=/etc/otel-collector-config.yaml --manager-config=/etc/opamp-config.yaml --copy-path=/var/tmp/collector-config.yaml
+    environment:
+      - SIGNOZ_OTEL_COLLECTOR_CLICKHOUSE_DSN=tcp://signoz-telemetrystore-clickhouse-0-0:9000
+      - SIGNOZ_OTEL_COLLECTOR_TIMEOUT=10m
+    ports:
+      - 4317:4317
+      - 4318:4318
+    volumes:
+      - ${APPFOLDER}/signoz/etc/otel-collector-config.yaml:/etc/otel-collector-config.yaml:ro
+      - ${APPFOLDER}/signoz/etc/opamp-config.yaml:/etc/opamp-config.yaml:ro
+
+volumes:
+  signoz-sqlite:
+  signoz-keeper-data:
+  signoz-clickhouse-data:
+  signoz-user-scripts:
+
+networks:
+  proxy:
+    driver: bridge
+    external: true

@@ -5,11 +5,51 @@ services:
     container_name: tado-assistant
     image: brainic/tado-assistant:latest
     restart: unless-stopped
+    ports:
+      # tado-api-proxy listens on 8080 inside; Eight.ly holds host 8080
+      - 18492:8080
     environment:
       - PGID=${PGID:-1000}
       - PUID=${PUID:-1000}
       - TZ=${TZ:-UTC}
-      - NUM_ACCOUNTS=1
+      - TADO_EMAIL=${TADO_EMAIL}
+      - TADO_PASSWORD=${TADO_PASSWORD}
+      - CHECKING_INTERVAL=${CHECKING_INTERVAL:-15}
+      - MAX_OPEN_WINDOW_DURATION=${MAX_OPEN_WINDOW_DURATION:-}
+      - ENABLE_GEOFENCING=${ENABLE_GEOFENCING:-true}
+    volumes:
+      # proxy login token and cookies, so a recreated container does not log in again
+      - ${APPFOLDER}/tado-assistant/proxy:/var/lib/tado-api-proxy
+    # The image's own entrypoint runs install.sh, which prompts on a terminal.
+    # This writes the same two files install.sh writes, from the form values, then starts the same way.
+    entrypoint: ["/bin/bash", "-c"]
+    command:
+      - |
+        set -e
+        esc() { local v="$$1" q="'\\''"; printf "'%s'" "$${v//\'/$$q}"; }
+        mkdir -p /etc/tado-api-proxy /var/lib/tado-api-proxy/account1
+        {
+          echo "EMAIL=$$(esc "$$TADO_EMAIL")"
+          echo "PASSWORD=$$(esc "$$TADO_PASSWORD")"
+          echo "LISTEN_ADDR='0.0.0.0:8080'"
+          echo "TOKEN_PATH='/var/lib/tado-api-proxy/account1/token.json'"
+          echo "COOKIES_PATH='/var/lib/tado-api-proxy/account1/cookies.json'"
+          echo "CHROME_EXECUTABLE='$$TADO_PROXY_CHROME_EXECUTABLE'"
+          echo "HEADLESS='true'"
+        } > /etc/tado-api-proxy/account1.env
+        {
+          echo "export NUM_ACCOUNTS=1"
+          echo "export TADO_API_BASE_URL_1='http://localhost:8080'"
+          echo "export CHECKING_INTERVAL_1=$$(esc "$$CHECKING_INTERVAL")"
+          echo "export MAX_OPEN_WINDOW_DURATION_1=$$(esc "$$MAX_OPEN_WINDOW_DURATION")"
+          echo "export ENABLE_GEOFENCING_1=$$(esc "$$ENABLE_GEOFENCING")"
+          echo "export ENABLE_LOG_1='false'"
+        } > /etc/tado-assistant.env
+        chmod 600 /etc/tado-api-proxy/account1.env /etc/tado-assistant.env
+        chown -R appuser:appuser /etc/tado-api-proxy /etc/tado-assistant.env /var/lib/tado-api-proxy
+        (set -a; . /etc/tado-api-proxy/account1.env; set +a; exec /usr/local/bin/tado-api-proxy) &
+        for i in $$(seq 1 90); do curl -fsS --max-time 2 http://localhost:8080/docs >/dev/null 2>&1 && break; sleep 2; done
+        exec /usr/sbin/runuser -u appuser -- /usr/local/bin/tado-assistant.sh
     networks:
       - proxy
 networks:

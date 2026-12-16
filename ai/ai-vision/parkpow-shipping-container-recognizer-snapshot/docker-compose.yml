@@ -5,19 +5,20 @@ services:
     container_name: parkpow-shipping-container-recognizer-snapshot
     image: platerecognizer/container:latest
     restart: unless-stopped
+    tty: true
     environment:
-      - PGID=${PGID:-1000}
-      - PUID=${PUID:-1000}
       - TZ=${TZ:-UTC}
       - TOKEN=${TOKEN}
+      - LICENSE_KEY=${LICENSE_KEY}
+      - WORKERS=${WORKERS:-1}
     ports:
-      - 3000:8001/tcp
+      - 8001:8001/tcp
     networks:
       - proxy
     volumes:
-      - ${APPFOLDER}/shipping_container_recognizer/snapshot:/license:rw
+      - ${APPFOLDER}/parkpow-shipping-container-recognizer-snapshot:/license:rw
     healthcheck:
-      test: ["CMD-SHELL", "curl -fsS -o /dev/null 'http://127.0.0.1:8001/' || exit 1"]
+      test: ["CMD-SHELL", "curl -fsS -o /dev/null 'http://127.0.0.1:8001/info/' || exit 1"]
       interval: 30s
       timeout: 10s
       retries: 3
