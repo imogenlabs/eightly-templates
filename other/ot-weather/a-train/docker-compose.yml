@@ -1,10 +1,63 @@
----
+# A-Train reads a-train.toml and a Google service account key file (account.json) from /data
+# (its README: "mount a volume with a-train.toml and account.json to /data").
+# The image is a bare binary with no shell, so a-train-config writes both files
+# from the install form, then exits; a-train starts after it.
+# The key may be pasted as real lines, as one line with literal \n (the way the JSON key file
+# shows it), or as one line with spaces. The writer rebuilds a standard PEM (64-character lines)
+# and stops with a plain message if what was pasted is not a PKCS#8 private key.
 services:
+  a-train-config:
+    container_name: a-train-config
+    image: busybox:stable
+    restart: "no"
+    environment:
+      - AUTOSCAN_URL=${AUTOSCAN_URL}
+      - AUTOSCAN_USERNAME=${AUTOSCAN_USERNAME:-}
+      - AUTOSCAN_PASSWORD=${AUTOSCAN_PASSWORD:-}
+      - GOOGLE_SHARED_DRIVE_IDS=${GOOGLE_SHARED_DRIVE_IDS}
+      - GOOGLE_CLIENT_EMAIL=${GOOGLE_CLIENT_EMAIL}
+      - GOOGLE_PRIVATE_KEY=${GOOGLE_PRIVATE_KEY}
+    volumes:
+      - ${APPFOLDER}/a_train/data:/data:rw
+    command:
+      - sh
+      - -c
+      - |
+        set -e
+        fail() { echo "a-train-config: $$1" >&2; exit 1; }
+        drives=$$(printf '%s' "$$GOOGLE_SHARED_DRIVE_IDS" | tr -d ' "' | tr ',' '\n' | grep -v '^$$' | sed 's/.*/"&"/' | paste -sd, -)
+        [ -n "$$drives" ] || fail "GOOGLE_SHARED_DRIVE_IDS has no Shared Drive ID"
+        flat=$$(printf '%s' "$$GOOGLE_PRIVATE_KEY" | sed 's/\\n/ /g' | tr -d '"\r' | tr '\n' ' ')
+        case "$$flat" in
+          *"BEGIN PRIVATE KEY"*"END PRIVATE KEY"*) ;;
+          *) fail "GOOGLE_PRIVATE_KEY must be the private_key value of the service account JSON key (it starts with -----BEGIN PRIVATE KEY-----)" ;;
+        esac
+        body=$$(printf '%s' "$$flat" | sed -e 's/.*-----BEGIN PRIVATE KEY-----//' -e 's/-----END PRIVATE KEY-----.*//' | tr -d ' \t')
+        printf '%s' "$$body" | grep -Eq '^[A-Za-z0-9+/]+=*$$' || fail "GOOGLE_PRIVATE_KEY is not a valid private key (the text between the BEGIN and END lines is not base64)"
+        key=$$(printf '%s' "$$body" | fold -w 64 | awk 'BEGIN { printf "-----BEGIN PRIVATE KEY-----\\n" } { printf "%s\\n", $$0 } END { printf "-----END PRIVATE KEY-----\\n" }')
+        {
+          echo '[autoscan]'
+          echo "url = \"$$AUTOSCAN_URL\""
+          if [ -n "$$AUTOSCAN_USERNAME" ]; then
+            echo "username = \"$$AUTOSCAN_USERNAME\""
+            echo "password = \"$$AUTOSCAN_PASSWORD\""
+          fi
+          echo
+          echo '[drive]'
+          echo 'account = "./account.json"'
+          echo "drives = [$$drives]"
+        } > /data/a-train.toml
+        printf '{"client_email": "%s", "private_key": "%s"}\n' "$$GOOGLE_CLIENT_EMAIL" "$$key" > /data/account.json
+        chmod 600 /data/account.json
+        echo "wrote /data/a-train.toml and /data/account.json"
   a-train:
     hostname: a-train
     container_name: a-train
     image: ghcr.io/m-rots/a-train:latest
     restart: unless-stopped
+    depends_on:
+      a-train-config:
+        condition: service_completed_successfully
     environment:
       - PGID=${PGID:-1000}
       - PUID=${PUID:-1000}

@@ -2,8 +2,22 @@
   "name": "review-board",
   "displayName": "Review Board",
   "description": "An extensible and friendly code review tool for projects and companies of all sizes.",
+  "projectUrl": "https://www.reviewboard.org/",
+  "supportUrl": "https://www.reviewboard.org/docs/manual/latest/admin/installation/docker/",
   "publisher": "beanbag",
   "iconSource": "https://cdn.jsdelivr.net/gh/selfhst/icons@main/webp/review-board.webp",
   "iconSha256": "83349e9c2fb96fee5ab5bf107d8b62a1812442b69776db59533b6d1f88b972b0",
-  "iconSourceKind": "selfh.st"
+  "iconSourceKind": "selfh.st",
+  "requiredEnv": [
+    "REVIEW_BOARD_DOMAIN",
+    "REVIEW_BOARD_DB_PASSWORD"
+  ],
+  "configFiles": [
+    {
+      "path": "/etc/nginx/conf.d/default.conf",
+      "seed": "seed/default.conf",
+      "reason": "Review Board's Docker image runs Gunicorn on port 8080 without serving static media; Nginx proxies requests to it and serves static and media files from the shared site volume.",
+      "docs": "https://www.reviewboard.org/docs/manual/latest/admin/installation/docker/"
+    }
+  ]
 }
