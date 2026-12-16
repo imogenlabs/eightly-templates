@@ -12,7 +12,7 @@ Apps rewritten from each project's own documentation so they install and start. 
 
 - **Installed and stayed up (1):** PS5 MQTT.
 - **Install and start once the owner enters their own account, key, address, device or file (3):** Bbyen, Qbit Guard, Tinyauth. The install form asks for each value.
-- **Installs; the container exits until the owner enters their own account key or licence (the vendor refuses a stand-in key) (1):** Qbithelparr. The install form asks for the key.
+- **Installs; the container exits until the owner enters their own account key or licence (the vendor refuses a stand-in key) (2):** Grabarr, Qbithelparr. The install form asks for the key.
 
 ## catalog-2026.12.15.10
 

@@ -5,12 +5,19 @@ services:
     container_name: grabarr
     image: mtrogman/grabarr:latest
     restart: unless-stopped
+    # No host networking: the bot only calls out to Discord, Sonarr and Radarr.
+    # Its built-in health server (/health, /ready) always listens on 8080 inside the container;
+    # Eight.ly holds 8080 on the host, so it is published on 8781 instead.
+    ports:
+      - 8781:8080
     environment:
+      - GRABARR_BOT_TOKEN=${GRABARR_BOT_TOKEN}
+      # Sonarr/Radarr addresses include /api/v3, e.g. http://192.168.1.10:8989/api/v3
       - GRABARR_SONARR_URL=${SONARR_URL}
-      - PGID=${PGID:-1000}
-      - PUID=${PUID:-1000}
-      - TZ=${TZ:-UTC}
       - GRABARR_SONARR_API_KEY=${SONARR_API_KEY}
-    network_mode: host
+      - GRABARR_RADARR_URL=${RADARR_URL}
+      - GRABARR_RADARR_API_KEY=${RADARR_API_KEY}
+      - GRABARR_LOG_FORMAT=text
+      - TZ=${TZ:-UTC}
     volumes:
       - ${APPFOLDER}/grabarr/config:/config:rw
