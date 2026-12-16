@@ -10,7 +10,7 @@ services:
       - ${HASS_WEBSOCKET_URI}
       - --hass-token
       - ${HASS_TOKEN}
-      - --retrain-on-start
+      - --retrain-on-connect
     environment:
       - PGID=${PGID:-1000}
       - PUID=${PUID:-1000}
@@ -22,6 +22,16 @@ services:
     volumes:
       - ${APPFOLDER}/speech-to-phrase/models:/models:rw
       - ${APPFOLDER}/speech-to-phrase/train:/train:rw
+    healthcheck:
+      test:
+        - CMD
+        - python3
+        - -c
+        - 'import json, socket; h, p = "127.0.0.1:10300".split(":"); s = socket.create_connection((h, int(p)), 5); s.sendall((json.dumps({"type": "describe"}) + chr(10)).encode()); assert b"info" in s.recv(4096)'
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 30s
     labels:
       - "traefik.enable=true"
       - "traefik.docker.network=proxy"

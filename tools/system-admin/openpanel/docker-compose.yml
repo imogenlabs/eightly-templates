@@ -1,12 +1,106 @@
-version: "3"
+---
 services:
-  openpanel:
-    image: openpanel/openpanel-ui:1.7.65
-    container_name: openpanel
+  openpanel_mysql:
+    hostname: openpanel_mysql
+    container_name: openpanel_mysql
+    image: mariadb:11.4
     restart: unless-stopped
     environment:
-      - PUID=${PUID:-1000}
-      - PGID=${PGID:-1000}
-      - TZ=${TZ}
+      - TZ=${TZ:-UTC}
+      - MARIADB_AUTO_UPGRADE=1
+      - MYSQL_ROOT_PASSWORD=${MYSQL_ROOT_PASSWORD}
+      - MYSQL_DATABASE=panel
+      - MYSQL_USER=panel
+      - MYSQL_PASSWORD=${MYSQL_ROOT_PASSWORD}
     volumes:
-      - ${APPFOLDER}/openpanel:/config
+      - ${APPFOLDER}/openpanel/mysql:/var/lib/mysql:rw
+      - ${APPFOLDER}/openpanel/docker-entrypoint-initdb.d/initialize.sql:/docker-entrypoint-initdb.d/initialize.sql:ro
+    networks:
+      - openpanel_network
+    healthcheck:
+      test: ["CMD-SHELL", "mariadb-admin ping -h 127.0.0.1 -u panel -p\"$$MYSQL_PASSWORD\" --silent"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+      start_period: 30s
+
+  openpanel_redis:
+    hostname: openpanel_redis
+    container_name: openpanel_redis
+    image: redis:alpine
+    restart: unless-stopped
+    command: ["redis-server", "--port", "0", "--unixsocket", "/data/redis.sock", "--unixsocketperm", "770", "--save", ""]
+    volumes:
+      - redis_socket:/data
+    networks:
+      - openpanel_network
+    healthcheck:
+      test: ["CMD", "redis-cli", "-s", "/data/redis.sock", "ping"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 5s
+
+  openpanel:
+    hostname: openpanel
+    container_name: openpanel
+    image: openpanel/openpanel:2.0.35
+    restart: unless-stopped
+    depends_on:
+      openpanel_mysql:
+        condition: service_healthy
+      openpanel_redis:
+        condition: service_healthy
+    environment:
+      - TZ=${TZ:-UTC}
+      - MYSQL_ROOT_PASSWORD=${MYSQL_ROOT_PASSWORD}
+    entrypoint:
+      - /bin/sh
+      - -c
+      - |
+        umask 077
+        printf '[client]\nuser = panel\ndatabase = panel\npassword = %s\nhost = openpanel_mysql\nskip-ssl\n' "$$MYSQL_ROOT_PASSWORD" > /etc/my.cnf
+        mkdir -p /etc/openpanel/openpanel/secret /var/log/openpanel/user /var/log/openpanel/admin
+        if [ ! -s /etc/openpanel/openpanel/secret/secret.key ]; then
+          openssl rand -hex 32 > /etc/openpanel/openpanel/secret/secret.key
+        fi
+        ln -sf /etc/openpanel/openpanel/secret/secret.key /etc/openpanel/openpanel/secret.key
+        exec /openpanel
+    ports:
+      - 2083:2083/tcp
+    networks:
+      - proxy
+      - openpanel_network
+    volumes:
+      - ${APPFOLDER}/openpanel/etc/openpanel/openpanel/conf/openpanel.config:/etc/openpanel/openpanel/conf/openpanel.config:rw
+      - ${APPFOLDER}/openpanel/etc/openpanel/openpanel/secret:/etc/openpanel/openpanel/secret:rw
+      - ${APPFOLDER}/openpanel/etc/openpanel/openpanel/custom_code:/etc/openpanel/openpanel/custom_code:rw
+      - ${APPFOLDER}/openpanel/etc/openpanel/openpanel/translations:/etc/openpanel/openpanel/translations:rw
+      - ${APPFOLDER}/openpanel/var/log/openpanel:/var/log/openpanel:rw
+      - redis_socket:/tmp/redis
+    healthcheck:
+      test: ["CMD-SHELL", "curl -fsS http://127.0.0.1:2083/healthz || exit 1"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 30s
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.openpanel-rtr.entrypoints=https"
+      - "traefik.http.routers.openpanel-rtr.rule=Host(`openpanel.${DOMAIN}`)"
+      - "traefik.http.routers.openpanel-rtr.tls=true"
+      - "traefik.http.routers.openpanel-rtr.tls.certresolver=cloudflare"
+      - "traefik.http.routers.openpanel-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.openpanel-rtr.service=openpanel-svc"
+      - "traefik.http.services.openpanel-svc.loadbalancer.server.port=2083"
+
+volumes:
+  redis_socket:
+
+networks:
+  proxy:
+    driver: bridge
+    external: true
+  openpanel_network:
+    driver: bridge

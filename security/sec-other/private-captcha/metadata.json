@@ -1,9 +1,44 @@
 {
   "name": "private-captcha",
   "displayName": "Private Captcha",
+  "description": "Privacy-first, self-hosted proof-of-work CAPTCHA service with an admin portal, verification API, and widget assets backed by PostgreSQL and ClickHouse.",
+  "projectUrl": "https://privatecaptcha.com",
+  "supportUrl": "https://github.com/PrivateCaptcha/self-hosting/issues",
   "image": "ghcr.io/privatecaptcha/privatecaptcha:latest",
   "publisher": "privatecaptcha",
   "iconSource": "https://cdn.jsdelivr.net/gh/selfhst/icons@main/webp/private-captcha.webp",
   "iconSha256": "fa80724137f6a12c1baa7957f141dd0dc39dfcaf4653977e8dbf24defd960dab",
-  "iconSourceKind": "selfh.st"
+  "iconSourceKind": "selfh.st",
+  "requiredEnv": [
+    "POSTGRES_PASSWORD",
+    "PC_PORTAL_BASE_URL",
+    "PC_API_BASE_URL",
+    "PC_CDN_BASE_URL",
+    "PC_ADMIN_EMAIL",
+    "PC_EMAIL_FROM",
+    "PC_USER_FINGERPRINT_KEY",
+    "PC_XSRF_KEY",
+    "PC_API_SALT",
+    "PC_ID_HASH_SALT"
+  ],
+  "configFiles": [
+    {
+      "path": "/docker-entrypoint-initdb.d/init.sql",
+      "seed": "seed/postgres.sql",
+      "reason": "Creates the backend PostgreSQL schema that Private Captcha expects when connecting with search_path=backend.",
+      "docs": "https://github.com/PrivateCaptcha/self-hosting/blob/main/init/postgres.sql"
+    },
+    {
+      "path": "/etc/clickhouse-server/config.d/myconfig.xml",
+      "seed": "seed/clickhouse-config.xml",
+      "reason": "Configures ClickHouse memory limits, IPv4 listener, and disabled noisy system log tables as required by upstream self-hosting.",
+      "docs": "https://github.com/PrivateCaptcha/self-hosting/blob/main/clickhouse/clickhouse-config.xml"
+    },
+    {
+      "path": "/etc/clickhouse-server/users.d/myusers.xml",
+      "seed": "seed/clickhouse-users.xml",
+      "reason": "Configures ClickHouse default profile settings including UTC session timezone, async inserts, and extended datetime function results required by Private Captcha queries.",
+      "docs": "https://github.com/PrivateCaptcha/self-hosting/blob/main/clickhouse/clickhouse-users.xml"
+    }
+  ]
 }

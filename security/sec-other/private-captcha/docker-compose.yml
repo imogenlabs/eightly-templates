@@ -1,12 +1,121 @@
-version: "3"
+---
 services:
   private-captcha:
-    image: ghcr.io/privatecaptcha/privatecaptcha:latest
+    hostname: private-captcha
     container_name: private-captcha
+    image: ghcr.io/privatecaptcha/privatecaptcha:latest
+    restart: unless-stopped
+    depends_on:
+      private-captcha-migration:
+        condition: service_completed_successfully
+    ports:
+      - 8480:8080/tcp
+    environment:
+      - TZ=${TZ:-UTC}
+      - STAGE=${STAGE:-prod}
+      - CACHE_DIRECTORY=/var/lib/privatecaptcha/cache
+      - PC_POSTGRES=postgres://postgres:${POSTGRES_PASSWORD}@private-captcha-postgres:5432/privatecaptcha?search_path=backend
+      - PC_CLICKHOUSE_HOST=private-captcha-clickhouse
+      - PC_CLICKHOUSE_DB=privatecaptcha
+      - PC_CLICKHOUSE_USER=default
+      - PC_CLICKHOUSE_PASSWORD=
+      - PC_PORTAL_BASE_URL=${PC_PORTAL_BASE_URL}
+      - PC_API_BASE_URL=${PC_API_BASE_URL}
+      - PC_CDN_BASE_URL=${PC_CDN_BASE_URL}
+      - PC_ADMIN_EMAIL=${PC_ADMIN_EMAIL}
+      - PC_EMAIL_FROM=${PC_EMAIL_FROM}
+      - PC_RATE_LIMIT_HEADER=${PC_RATE_LIMIT_HEADER:-X-Real-IP}
+      - PC_USER_FINGERPRINT_KEY=${PC_USER_FINGERPRINT_KEY}
+      - PC_XSRF_KEY=${PC_XSRF_KEY}
+      - PC_API_SALT=${PC_API_SALT}
+      - PC_ID_HASH_SALT=${PC_ID_HASH_SALT}
+      - SMTP_ENDPOINT=${SMTP_ENDPOINT:-}
+      - SMTP_USERNAME=${SMTP_USERNAME:-}
+      - SMTP_PASSWORD=${SMTP_PASSWORD:-}
+      - PC_REGISTRATION_ALLOWED=${PC_REGISTRATION_ALLOWED:-false}
+      - PC_COUNTRY_CODE_HEADER=${PC_COUNTRY_CODE_HEADER:-}
+      - PC_VERBOSE=${PC_VERBOSE:-false}
+      - CE_LICENSE_KEY=${CE_LICENSE_KEY:-}
+    networks:
+      - internal
+    volumes:
+      - ${APPFOLDER}/private-captcha/cache:/var/lib/privatecaptcha/cache:rw
+
+  private-captcha-migration:
+    container_name: private-captcha-migration
+    image: ghcr.io/privatecaptcha/privatecaptcha:latest
+    restart: "no"
+    command:
+      - /app/server
+      - -mode
+      - migrate
+      - -migrate-hash
+      - ignore
+    environment:
+      - TZ=${TZ:-UTC}
+      - STAGE=${STAGE:-prod}
+      - PC_POSTGRES=postgres://postgres:${POSTGRES_PASSWORD}@private-captcha-postgres:5432/privatecaptcha?search_path=public
+      - PC_CLICKHOUSE_HOST=private-captcha-clickhouse
+      - PC_CLICKHOUSE_DB=privatecaptcha
+      - PC_CLICKHOUSE_USER=default
+      - PC_CLICKHOUSE_PASSWORD=
+      - PC_PORTAL_BASE_URL=${PC_PORTAL_BASE_URL}
+      - PC_ADMIN_EMAIL=${PC_ADMIN_EMAIL}
+    depends_on:
+      private-captcha-postgres:
+        condition: service_healthy
+      private-captcha-clickhouse:
+        condition: service_healthy
+    networks:
+      - internal
+
+  private-captcha-postgres:
+    container_name: private-captcha-postgres
+    image: postgres:18-alpine
     restart: unless-stopped
     environment:
-      - PUID=${PUID:-1000}
-      - PGID=${PGID:-1000}
-      - TZ=${TZ}
+      - TZ=${TZ:-UTC}
+      - PGDATA=/var/lib/postgresql/18/main
+      - POSTGRES_DB=privatecaptcha
+      - POSTGRES_USER=postgres
+      - POSTGRES_PASSWORD=${POSTGRES_PASSWORD}
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres -d privatecaptcha"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+      start_period: 10s
+    networks:
+      - internal
     volumes:
-      - ${APPFOLDER}/private-captcha:/config
+      - ${APPFOLDER}/private-captcha/docker-entrypoint-initdb.d/init.sql:/docker-entrypoint-initdb.d/init.sql:ro
+      - ${APPFOLDER}/private-captcha/postgres:/var/lib/postgresql/18/main:rw
+
+  private-captcha-clickhouse:
+    container_name: private-captcha-clickhouse
+    image: clickhouse/clickhouse-server:latest-alpine
+    restart: unless-stopped
+    environment:
+      - TZ=${TZ:-UTC}
+      - CLICKHOUSE_DB=privatecaptcha
+      - CLICKHOUSE_SKIP_USER_SETUP=1
+    healthcheck:
+      test: ["CMD-SHELL", "wget --no-verbose --tries=1 -O - http://127.0.0.1:8123/?query=SELECT%201 || exit 1"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+      start_period: 15s
+    networks:
+      - internal
+    volumes:
+      - ${APPFOLDER}/private-captcha/etc/clickhouse-server/config.d/myconfig.xml:/etc/clickhouse-server/config.d/myconfig.xml:ro
+      - ${APPFOLDER}/private-captcha/etc/clickhouse-server/users.d/myusers.xml:/etc/clickhouse-server/users.d/myusers.xml:ro
+      - ${APPFOLDER}/private-captcha/clickhouse:/var/lib/clickhouse:rw
+    ulimits:
+      nofile:
+        soft: 262144
+        hard: 262144
+
+networks:
+  internal:
+    driver: bridge

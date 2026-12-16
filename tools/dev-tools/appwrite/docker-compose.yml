@@ -5,15 +5,12 @@
 # (the default database is PostgreSQL and DocumentsDB is off), and the separate-worker, review and
 # embedding profiles, which Appwrite itself leaves off by default.
 services:
-  appwrite-traefik:
+  appwrite:
     image: traefik:3.8
-    container_name: appwrite-traefik
+    container_name: appwrite
     command:
       - --providers.file.directory=/storage/config
       - --providers.file.watch=true
-      - --providers.docker=true
-      - --providers.docker.exposedByDefault=false
-      - --providers.docker.constraints=Label(`traefik.constraint-label-stack`,`appwrite`)
       - --entrypoints.appwrite_web.address=:80
       - --entrypoints.appwrite_websecure.address=:443
       - --entrypoints.appwrite_mqtt.address=:8883
@@ -23,18 +20,19 @@ services:
       - 8445:443
       - 8883:8883
       - 8084:8084
+    environment:
+      - APPWRITE_ADDRESS=${APPWRITE_ADDRESS}
     volumes:
-      - /var/run/docker.sock:/var/run/docker.sock
       - ${APPFOLDER}/appwrite/config:/storage/config:ro
       - ${APPFOLDER}/appwrite/certificates:/storage/certificates:ro
     depends_on:
-      - appwrite
+      - appwrite-api
     networks:
       - gateway
       - appwrite
     restart: unless-stopped
-  appwrite:
-    container_name: appwrite
+  appwrite-api:
+    container_name: appwrite-api
     image: appwrite/appwrite:latest
     healthcheck:
       test:
@@ -48,18 +46,6 @@ services:
       - appwrite
       - browser
       - builds
-    labels:
-      - traefik.enable=true
-      - traefik.constraint-label-stack=appwrite
-      - traefik.docker.network=appwrite
-      - traefik.http.services.appwrite_api.loadbalancer.server.port=80
-      - traefik.http.routers.appwrite_api_http.entrypoints=appwrite_web
-      - traefik.http.routers.appwrite_api_http.rule=PathPrefix(`/`)
-      - traefik.http.routers.appwrite_api_http.service=appwrite_api
-      - traefik.http.routers.appwrite_api_https.entrypoints=appwrite_websecure
-      - traefik.http.routers.appwrite_api_https.rule=PathPrefix(`/`)
-      - traefik.http.routers.appwrite_api_https.service=appwrite_api
-      - traefik.http.routers.appwrite_api_https.tls=true
     volumes:
       - ${APPFOLDER}/appwrite/uploads:/storage/uploads:rw
       - appwrite-imports:/storage/imports:rw
@@ -150,7 +136,7 @@ services:
       - _APP_BUILDS_VOLUME=${_APP_BUILDS_VOLUME:-appwrite-builds}
       - _APP_JOBS_HOST=${_APP_JOBS_HOST:-http://orchestrator:8080}
       - _APP_JOBS_SECRET=${APPWRITE_SECRET}
-      - _APP_JOBS_ENDPOINT=${_APP_JOBS_ENDPOINT:-http://appwrite}
+      - _APP_JOBS_ENDPOINT=${_APP_JOBS_ENDPOINT:-http://appwrite-api}
       - _APP_LOGGING_FORMAT=${_APP_LOGGING_FORMAT:-pretty}
       - _APP_LOCKING_ENABLED=${_APP_LOCKING_ENABLED:-enabled}
       - _APP_MAINTENANCE_INTERVAL=${_APP_MAINTENANCE_INTERVAL:-86400}
@@ -167,7 +153,7 @@ services:
       - _APP_GRAPHQL_MAX_COMPLEXITY=${_APP_GRAPHQL_MAX_COMPLEXITY:-250}
       - _APP_GRAPHQL_MAX_DEPTH=${_APP_GRAPHQL_MAX_DEPTH:-3}
       - _APP_TRUSTED_HEADERS=${_APP_TRUSTED_HEADERS:-x-forwarded-for}
-      - _APP_MIGRATION_HOST=${_APP_MIGRATION_HOST:-appwrite}
+      - _APP_MIGRATION_HOST=${_APP_MIGRATION_HOST:-appwrite-api}
       - _APP_GEO_SECRET=${APPWRITE_SECRET}
       - _APP_GEO_ENDPOINT=${_APP_GEO_ENDPOINT:-http://appwrite-geo/v1}
       - _APP_PWNED_PASSWORDS_DSN=${_APP_PWNED_PASSWORDS_DSN:-none://localhost}
@@ -182,35 +168,11 @@ services:
     environment:
       - VITE_CONSOLE_PROFILE=self-hosted
       - APPWRITE_ENDPOINT_SAME_ORIGIN=true
-    labels:
-      - traefik.enable=true
-      - traefik.constraint-label-stack=appwrite
-      - traefik.docker.network=appwrite
-      - traefik.http.services.appwrite_console.loadbalancer.server.port=3000
-      - traefik.http.routers.appwrite_console_http.entrypoints=appwrite_web
-      - traefik.http.routers.appwrite_console_http.rule=Host(`${APPWRITE_ADDRESS}`) && !PathPrefix(`/v1`) && !PathPrefix(`/.well-known`) && !HeaderRegexp(`x-appwrite-hostname`, `.+`)
-      - traefik.http.routers.appwrite_console_http.service=appwrite_console
-      - traefik.http.routers.appwrite_console_https.entrypoints=appwrite_websecure
-      - traefik.http.routers.appwrite_console_https.rule=Host(`${APPWRITE_ADDRESS}`) && !PathPrefix(`/v1`) && !PathPrefix(`/.well-known`) && !HeaderRegexp(`x-appwrite-hostname`, `.+`)
-      - traefik.http.routers.appwrite_console_https.service=appwrite_console
-      - traefik.http.routers.appwrite_console_https.tls=true
   appwrite-realtime:
     entrypoint: realtime
     container_name: appwrite-realtime
     image: appwrite/appwrite:latest
     restart: unless-stopped
-    labels:
-      - traefik.enable=true
-      - traefik.constraint-label-stack=appwrite
-      - traefik.docker.network=appwrite
-      - traefik.http.services.appwrite_realtime.loadbalancer.server.port=80
-      - traefik.http.routers.appwrite_realtime_ws.entrypoints=appwrite_web
-      - traefik.http.routers.appwrite_realtime_ws.rule=PathPrefix(`/v1/realtime`)
-      - traefik.http.routers.appwrite_realtime_ws.service=appwrite_realtime
-      - traefik.http.routers.appwrite_realtime_wss.entrypoints=appwrite_websecure
-      - traefik.http.routers.appwrite_realtime_wss.rule=PathPrefix(`/v1/realtime`)
-      - traefik.http.routers.appwrite_realtime_wss.service=appwrite_realtime
-      - traefik.http.routers.appwrite_realtime_wss.tls=true
     networks:
       - appwrite
     depends_on:
@@ -226,7 +188,7 @@ services:
       - _APP_OPTIONS_ROUTER_PROTECTION=${_APP_OPTIONS_ROUTER_PROTECTION:-disabled}
       - _APP_CONSOLE_DOMAIN=${APPWRITE_ADDRESS}
       - _APP_DOMAIN=${APPWRITE_ADDRESS}
-      - _APP_MIGRATION_HOST=${_APP_MIGRATION_HOST:-appwrite}
+      - _APP_MIGRATION_HOST=${_APP_MIGRATION_HOST:-appwrite-api}
       - _APP_OPTIONS_FORCE_HTTPS=${_APP_OPTIONS_FORCE_HTTPS:-disabled}
       - _APP_REALTIME_BOOT_TIMEOUT=${_APP_REALTIME_BOOT_TIMEOUT:-30}
       - _APP_LIMIT_REALTIME_SUBSCRIPTIONS=${_APP_LIMIT_REALTIME_SUBSCRIPTIONS:-100}
@@ -261,20 +223,6 @@ services:
       timeout: 5s
       retries: 20
       start_period: 20s
-    labels:
-      - traefik.enable=true
-      - traefik.constraint-label-stack=appwrite
-      - traefik.docker.network=appwrite
-      - traefik.tcp.routers.appwrite_mqtt.entrypoints=appwrite_mqtt
-      - traefik.tcp.routers.appwrite_mqtt.rule=HostSNI(`*`)
-      - traefik.tcp.routers.appwrite_mqtt.tls=true
-      - traefik.tcp.routers.appwrite_mqtt.service=appwrite_mqtt
-      - traefik.tcp.services.appwrite_mqtt.loadbalancer.server.port=1883
-      - traefik.http.routers.appwrite_mqtt_ws.entrypoints=appwrite_mqtt_ws
-      - traefik.http.routers.appwrite_mqtt_ws.rule=PathPrefix(`/`)
-      - traefik.http.routers.appwrite_mqtt_ws.service=appwrite_mqtt_ws
-      - traefik.http.routers.appwrite_mqtt_ws.tls=true
-      - traefik.http.services.appwrite_mqtt_ws.loadbalancer.server.port=8083
     networks:
       - appwrite
     environment:
@@ -381,12 +329,12 @@ services:
       - _APP_BUILDS_VOLUME=${_APP_BUILDS_VOLUME:-appwrite-builds}
       - _APP_JOBS_HOST=${_APP_JOBS_HOST:-http://orchestrator:8080}
       - _APP_JOBS_SECRET=${APPWRITE_SECRET}
-      - _APP_JOBS_ENDPOINT=${_APP_JOBS_ENDPOINT:-http://appwrite}
+      - _APP_JOBS_ENDPOINT=${_APP_JOBS_ENDPOINT:-http://appwrite-api}
       - _APP_BROWSER_HOST=${_APP_BROWSER_HOST:-http://appwrite-browser:3000/v1}
       - _APP_NOTIFICATIONS_TRACKING_SECRET=${APPWRITE_SECRET}
       - _APP_SYSTEM_EMAIL_NAME=${_APP_SYSTEM_EMAIL_NAME:-Appwrite}
       - _APP_SYSTEM_EMAIL_ADDRESS=${_APP_SYSTEM_EMAIL_ADDRESS:-noreply@appwrite.io}
-      - _APP_MIGRATION_HOST=${_APP_MIGRATION_HOST:-appwrite}
+      - _APP_MIGRATION_HOST=${_APP_MIGRATION_HOST:-appwrite-api}
       - _APP_MAINTENANCE_RETENTION_AUDIT=${_APP_MAINTENANCE_RETENTION_AUDIT:-1209600}
       - _APP_MAINTENANCE_RETENTION_AUDIT_CONSOLE=${_APP_MAINTENANCE_RETENTION_AUDIT_CONSOLE:-15778800}
       - _APP_MAINTENANCE_RETENTION_RENDITION=${_APP_MAINTENANCE_RETENTION_RENDITION:-43200}
@@ -429,7 +377,7 @@ services:
       - _APP_CONSOLE_DOMAIN=${APPWRITE_ADDRESS}
       - _APP_DOMAIN_FUNCTIONS=${_APP_DOMAIN_FUNCTIONS:-functions.localhost}
       - _APP_DOMAIN_SITES=${_APP_DOMAIN_SITES:-sites.localhost}
-      - _APP_MIGRATION_HOST=${_APP_MIGRATION_HOST:-appwrite}
+      - _APP_MIGRATION_HOST=${_APP_MIGRATION_HOST:-appwrite-api}
       - _APP_REDIS_HOST=${_APP_REDIS_HOST:-redis}
       - _APP_REDIS_PORT=${_APP_REDIS_PORT:-6379}
       - _APP_DB_ADAPTER=${_APP_DB_ADAPTER:-postgresql}
@@ -563,7 +511,7 @@ services:
     networks:
       - browser
     environment:
-      - ALLOWED_HOSTS=appwrite
+      - ALLOWED_HOSTS=appwrite-api,appwrite
     dns:
       - 1.1.1.1
       - 8.8.8.8
@@ -636,7 +584,7 @@ services:
       - appwrite-builds:/storage/builds:rw
       - ${APPFOLDER}/appwrite/functions:/storage/functions:rw
       - ${APPFOLDER}/appwrite/sites:/storage/sites:rw
-      - /tmp:/tmp:rw
+      - ${APPFOLDER}/appwrite/tmp:/tmp:rw
     environment:
       - OPR_EXECUTOR_INACTIVE_THRESHOLD=${_APP_COMPUTE_INACTIVE_THRESHOLD:-60}
       - OPR_EXECUTOR_MAINTENANCE_INTERVAL=${_APP_COMPUTE_MAINTENANCE_INTERVAL:-3600}

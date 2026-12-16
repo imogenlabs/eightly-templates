@@ -1,44 +1,37 @@
 ---
+# Speakr - self-hosted AI transcription and intelligent note-taking platform
 services:
   speakr:
     hostname: speakr
     container_name: speakr
-    image: learnedmachine/speakr
+    image: learnedmachine/speakr:latest
     restart: unless-stopped
     environment:
-      - PGID=${PGID:-1000}
-      - PUID=${PUID:-1000}
       - TZ=${TZ:-UTC}
-      - TEXT_MODEL_BASE_URL=https://openrouter.ai/api/v1
-      - TEXT_MODEL_NAME=openai/gpt-4o-mini
-      - TRANSCRIPTION_BASE_URL=https://api.openai.com/v1
-      - WHISPER_MODEL=whisper-1
       - ADMIN_USERNAME=admin
       - ADMIN_EMAIL=${ADMIN_EMAIL}
+      - ADMIN_PASSWORD=${ADMIN_PASSWORD}
       - ALLOW_REGISTRATION=false
-      - TIMEZONE=UTC
-      - LOG_LEVEL=INFO
+      - TEXT_MODEL_BASE_URL=https://openrouter.ai/api/v1
+      - TEXT_MODEL_API_KEY=${TEXT_MODEL_API_KEY}
+      - TEXT_MODEL_NAME=openai/gpt-4o-mini
       - SUMMARY_MAX_TOKENS=8000
       - CHAT_MAX_TOKENS=5000
-      - ENABLE_CHUNKING=true
+      - TRANSCRIPTION_API_KEY=${TRANSCRIPTION_API_KEY}
+      - TRANSCRIPTION_BASE_URL=https://api.openai.com/v1
+      - TRANSCRIPTION_MODEL=gpt-4o-transcribe-diarize
       - CHUNK_LIMIT=20MB
       - CHUNK_OVERLAP_SECONDS=3
       - ENABLE_INQUIRE_MODE=false
       - ENABLE_AUTO_PROCESSING=false
-      - AUTO_PROCESS_MODE=admin_only
-      - AUTO_PROCESS_CHECK_INTERVAL=30
       - ENABLE_AUTO_EXPORT=false
-      - AUTO_EXPORT_TRANSCRIPTION=true
-      - AUTO_EXPORT_SUMMARY=true
       - ENABLE_AUTO_DELETION=false
-      - GLOBAL_RETENTION_DAYS=90
-      - DELETION_MODE=audio_only
-      - USERS_CAN_DELETE=true
       - ENABLE_INTERNAL_SHARING=false
-      - SHOW_USERNAMES_IN_UI=false
       - ENABLE_PUBLIC_SHARING=true
+      - USERS_CAN_DELETE=true
       - SQLALCHEMY_DATABASE_URI=sqlite:////data/instance/transcriptions.db
-      - TRANSCRIPTION_API_KEY=${TRANSCRIPTION_API_KEY}
+      - UPLOAD_FOLDER=/data/uploads
+      - LOG_LEVEL=INFO
     ports:
       - 8899:8899/tcp
     networks:
@@ -53,7 +46,7 @@ services:
       interval: 30s
       timeout: 10s
       retries: 3
-      start_period: 30s
+      start_period: 60s
     labels:
       - "traefik.enable=true"
       - "traefik.docker.network=proxy"

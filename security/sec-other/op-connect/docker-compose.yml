@@ -6,16 +6,19 @@ services:
     image: 1password/connect-api:latest
     restart: unless-stopped
     environment:
-      - PGID=${PGID:-1000}
-      - PUID=${PUID:-1000}
       - TZ=${TZ:-UTC}
+      - OP_SESSION=${OP_SESSION}
+      - OP_LOG_LEVEL=${OP_LOG_LEVEL:-info}
+      - OP_BUS_PORT=11223
+      - OP_BUS_PEERS=op-connect-companion-sync:11223
     ports:
-      - 8080:8080/tcp
+      - 8082:8080/tcp
     networks:
       - proxy
     volumes:
-      - ${APPFOLDER}/op-connect/home/opuser/.op/data:/home/opuser/.op/data:rw
-      - ${APPFOLDER}/op-connect/home/opuser/.op/1password-credentials.json:/home/opuser/.op/1password-credentials.json:ro
+      - op-connect-data:/home/opuser/.op/data
+    depends_on:
+      - op-connect-companion-sync
     # No health check on purpose; the image has no shell and no health check of its own, so nothing can be run inside it to check the app.
     healthcheck:
       disable: true
@@ -29,6 +32,29 @@ services:
       - "traefik.http.routers.op-connect-rtr.middlewares=chain-authelia@file"
       - "traefik.http.routers.op-connect-rtr.service=op-connect-svc"
       - "traefik.http.services.op-connect-svc.loadbalancer.server.port=8080"
+
+  op-connect-companion-sync:
+    hostname: op-connect-companion-sync
+    container_name: op-connect-companion-sync
+    image: 1password/connect-sync:1.8
+    restart: unless-stopped
+    environment:
+      - TZ=${TZ:-UTC}
+      - OP_SESSION=${OP_SESSION}
+      - OP_LOG_LEVEL=${OP_LOG_LEVEL:-info}
+      - OP_BUS_PORT=11223
+      - OP_BUS_PEERS=op-connect:11223
+    networks:
+      - proxy
+    volumes:
+      - op-connect-data:/home/opuser/.op/data
+    # No health check on purpose; the image has no shell and no health check of its own, so nothing can be run inside it to check the app.
+    healthcheck:
+      disable: true
+
+volumes:
+  op-connect-data:
+
 networks:
   proxy:
     driver: bridge

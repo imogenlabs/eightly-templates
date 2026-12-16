@@ -6,6 +6,8 @@ services:
     image: ghcr.io/okhr/reclaimarr:latest
     restart: unless-stopped
     environment:
+      - JELLYSTAT_URL=${JELLYSTAT_URL}
+      - JELLYSTAT_API_KEY=${JELLYSTAT_API_KEY}
       - PGID=${PGID:-1000}
       - PUID=${PUID:-1000}
       - TZ=${TZ:-UTC}

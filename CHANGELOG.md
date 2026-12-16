@@ -6,6 +6,13 @@ published, and its GitHub release lists every app folder added, changed, hidden 
 
 A pull request that changes an app folder adds its entry here, under the next release's name.
 
+## catalog-2026.12.15.6
+
+Apps rewritten from each project's own documentation so they install and start. Each one was installed on an Eight.ly test box through the App Store screens, with the install form filled the way a customer would fill it.
+
+- **Installed and stayed up (6):** Docassemble, Icloud, Immich Drop, Mesh Bot, Tabby, Vllm.
+- **Install and start once the owner enters their own account, key, address, device or file (23):** Appwrite, Bluesky Pds, Fertilizer, Geoipupdate, Gmail Cleaner, Google Cloud Storage Backup, Jackettvpn, Kometa Overlay Reset, Mailcow, Op Connect, Op Connect Sync, Openpanel, Paperless Gpt, Posteria, Private Captcha, Reclaimarr, Replex, Sabnzbd_Exporter, Signtools, Speakr, Speech To Phrase, Subvert, Teslamate Abrp. The install form asks for each value.
+
 ## catalog-2026.12.15.5
 
 Apps rewritten from each project's own documentation so they install and start. Each one was installed on an Eight.ly test box through the App Store screens, with the install form filled the way a customer would fill it.

@@ -1,28 +1,37 @@
 ---
+# Easy, fast, and cheap OpenAI-compatible LLM serving for everyone
+# Uses the official vLLM CPU image so it starts on boxes without a GPU.
+# Owners with an NVIDIA GPU can switch image to vllm/vllm-openai:latest and add a GPU device reservation.
 services:
   vllm:
     hostname: vllm
     container_name: vllm
-    image: vllm/vllm-openai
+    image: vllm/vllm-openai-cpu:latest
     restart: unless-stopped
+    shm_size: "4g"
+    command:
+      - "${VLLM_MODEL:-facebook/opt-125m}"
+      - "--dtype"
+      - "bfloat16"
+      - "--enforce-eager"
     environment:
-      - PGID=${PGID:-1000}
-      - PUID=${PUID:-1000}
       - TZ=${TZ:-UTC}
-      - NVIDIA_VISIBLE_DEVICES=all
-      - NVIDIA_DRIVER_CAPABILITIES=all
+      - HF_TOKEN=${HF_TOKEN:-}
+      - VLLM_CPU_KVCACHE_SPACE=${VLLM_CPU_KVCACHE_SPACE:-1}
+      - VLLM_CPU_OMP_THREADS_BIND=${VLLM_CPU_OMP_THREADS_BIND:-nobind}
     ports:
       - 8000:8000/tcp
     networks:
       - proxy
     volumes:
-      - ${APPFOLDER}/vllm:/root/.cache/huggingface:rw
+      - ${APPFOLDER}/vllm/huggingface:/root/.cache/huggingface:rw
+      - ${APPFOLDER}/vllm/vllm-cache:/root/.cache/vllm:rw
     healthcheck:
-      test: ["CMD-SHELL", "wget --no-verbose --tries=1 --spider http://127.0.0.1:8000/ || exit 1"]
+      test: ["CMD-SHELL", "curl -fsS http://127.0.0.1:8000/health || exit 1"]
       interval: 30s
       timeout: 10s
-      retries: 3
-      start_period: 30s
+      retries: 5
+      start_period: 180s
     labels:
       - "traefik.enable=true"
       - "traefik.docker.network=proxy"

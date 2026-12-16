@@ -5,20 +5,27 @@ services:
     container_name: fertilizer
     image: ghcr.io/moleculekayak/fertilizer:latest
     restart: unless-stopped
+    user: "${PUID:-1000}:${PGID:-1000}"
+    command: fertilizer -o /data/fertilizer/torrent-files -i /torrents -c /config/config.json --server
     environment:
-      - PGID=${PGID:-1000}
-      - PUID=${PUID:-1000}
       - TZ=${TZ:-UTC}
+      - RED_KEY=${RED_API_KEY}
+      - OPS_KEY=${OPS_API_KEY}
+      - INJECT_TORRENTS=${INJECT_TORRENTS:-false}
+      - INJECTION_LINK_DIRECTORY=${INJECTION_LINK_DIRECTORY:-}
+      - DELUGE_RPC_URL=${DELUGE_RPC_URL:-}
+      - QBITTORRENT_URL=${QBITTORRENT_URL:-}
+      - TRANSMISSION_RPC_URL=${TRANSMISSION_RPC_URL:-}
     ports:
       - 9713:9713/tcp
     networks:
       - proxy
     volumes:
       - ${APPFOLDER}/fertilizer:/config:rw
-      - ${APPFOLDER}/fertilizer/data:/data:rw
+      - unionfs_data:/data
       - ${APPFOLDER}/fertilizer/torrents:/torrents:rw
     healthcheck:
-      test: ["CMD-SHELL", "for f in /proc/net/tcp /proc/net/tcp6; do [ -r $$f ] || continue; while read -r n a b s r; do case \"$$a/$$s\" in *:25F1/0A) exit 0;; esac; done < $$f; done; exit 1 # port 9713 listening"]
+      test: ["CMD", "python3", "-c", "import socket; s=socket.create_connection(('127.0.0.1', 9713), 5); s.close()"]
       interval: 30s
       timeout: 10s
       retries: 3
@@ -37,3 +44,10 @@ networks:
   proxy:
     driver: bridge
     external: true
+volumes:
+  unionfs_data:
+    driver: local
+    driver_opts:
+      type: none
+      o: bind
+      device: ${POOL_ROOT:-/mnt}/data

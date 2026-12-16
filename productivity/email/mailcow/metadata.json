@@ -1,9 +1,31 @@
 {
   "name": "mailcow",
   "displayName": "Mailcow",
-  "image": "ghcr.io/mailcow/unbound:1.25",
+  "description": "Complete self-hosted mail server suite combining Postfix, Dovecot, Rspamd, SOGo webmail, MariaDB, Redis, Unbound, and the mailcow admin UI.",
+  "image": "ghcr.io/mailcow/nginx:1.30.7-1",
+  "projectUrl": "https://github.com/mailcow/mailcow-dockerized",
+  "supportUrl": "https://docs.mailcow.email/",
   "publisher": "mailcow",
   "iconSource": "https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons@main/webp/mailcow.webp",
   "iconSha256": "eb10f30a1bf3235282a510ff23518e27254445fb706038def4b1e367f41f64eb",
-  "iconSourceKind": "dashboard-icons"
+  "iconSourceKind": "dashboard-icons",
+  "configFiles": [
+    {
+      "path": "/mailcow-init/init-mailcow.sh",
+      "seed": "seed/init-mailcow.sh",
+      "reason": "Mailcow requires its configuration tree, web assets, and self-signed TLS certificate on disk before its services start; init-mailcow.sh fetches the upstream mailcow-dockerized data directory and prepares those files on first boot.",
+      "docs": "https://docs.mailcow.email/getstarted/install/"
+    }
+  ],
+  "requiredEnv": [
+    "MAILCOW_DB_PASSWORD",
+    "MAILCOW_DB_ROOT_PASSWORD",
+    "MAILCOW_HOSTNAME",
+    "MAILCOW_REDIS_PASSWORD"
+  ],
+  "secretFormats": {
+    "MAILCOW_DB_PASSWORD": "hex-32",
+    "MAILCOW_DB_ROOT_PASSWORD": "hex-32",
+    "MAILCOW_REDIS_PASSWORD": "hex-32"
+  }
 }
