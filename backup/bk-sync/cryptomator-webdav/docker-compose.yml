@@ -1,30 +1,61 @@
 ---
 services:
+  # The app only unlocks an existing Cryptomator vault. On first install this
+  # helper creates a new, empty vault with the owner's password (pycryptomator
+  # --init), hands it to the app's user, then idles so the app can start.
+  cryptomator-vault-init:
+    container_name: cryptomator-vault-init
+    image: python:3.12-slim
+    restart: unless-stopped
+    environment:
+      - CRYPTOMATOR_VAULT_PASS=${CRYPTOMATOR_WEBDAV_CRYPTOMATOR_VAULT_PASS}
+      - VAULT_UID=${PUID:-1000}
+      - VAULT_GID=${PGID:-1000}
+    volumes:
+      - ${POOL_ROOT:-/mnt}/data/cryptomator-webdav:/vault:rw
+    command:
+      - sh
+      - -c
+      - |
+        set -e
+        if [ ! -f /vault/vault.cryptomator ]; then
+          pip install --no-cache-dir --quiet pycryptomator
+          python -m pycryptomator --init --password "$$CRYPTOMATOR_VAULT_PASS" /vault
+          echo "Created a new Cryptomator vault in /vault"
+        fi
+        chown -R "$$VAULT_UID:$$VAULT_GID" /vault
+        chmod -R u+rwX,g-rwx,o-rwx /vault
+        exec sleep infinity
+    healthcheck:
+      test: ["CMD-SHELL", "test -f /vault/vault.cryptomator && test -f /vault/masterkey.cryptomator"]
+      interval: 10s
+      timeout: 5s
+      retries: 30
+      start_period: 120s
+
   cryptomator-webdav:
     hostname: cryptomator-webdav
     container_name: cryptomator-webdav
     image: greycubesgav/cryptomator-webdav
     restart: unless-stopped
+    depends_on:
+      cryptomator-vault-init:
+        condition: service_healthy
     environment:
-      - PGID=${PGID:-1000}
-      - PUID=${PUID:-1000}
       - TZ=${TZ:-UTC}
-      # Was the literal `strongpass`: one credential shared by every install of
-      # this template, and the first guess on any wordlist.
       - CRYPTOMATOR_VAULT_PASS=${CRYPTOMATOR_WEBDAV_CRYPTOMATOR_VAULT_PASS}
-      - CRYPTOMATOR_UID=99
-      - CRYPTOMATOR_GID=100
+      - CRYPTOMATOR_UID=${PUID:-1000}
+      - CRYPTOMATOR_GID=${PGID:-1000}
       - CRYPTOMATOR_UMASK=0077
+      - CRYPTOMATOR_DEBUG=0
     ports:
       - 18081:8443/tcp
     networks:
       - proxy
     volumes:
-      - /opt/cryptomator_vault:/vault:rw
-      - ${APPFOLDER}/cryptomator-webdav/vault.pass:/vault.pass:ro
-      - ${APPFOLDER}/cryptomator-webdav/etc/stunnel/stunnel.pem:/etc/stunnel/stunnel.pem:ro
+      - ${POOL_ROOT:-/mnt}/data/cryptomator-webdav:/vault:rw
     healthcheck:
-      test: ["CMD-SHELL", "curl -fsS -o /dev/null 'http://127.0.0.1:8443/' || exit 1"]
+      test: ["CMD-SHELL", "curl -ksS -o /dev/null https://127.0.0.1:8443/ || exit 1"]
       interval: 30s
       timeout: 10s
       retries: 3
@@ -39,6 +70,7 @@ services:
       - "traefik.http.routers.cryptomator-webdav-rtr.middlewares=chain-authelia@file"
       - "traefik.http.routers.cryptomator-webdav-rtr.service=cryptomator-webdav-svc"
       - "traefik.http.services.cryptomator-webdav-svc.loadbalancer.server.port=8443"
+      - "traefik.http.services.cryptomator-webdav-svc.loadbalancer.server.scheme=https"
 networks:
   proxy:
     driver: bridge

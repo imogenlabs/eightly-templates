@@ -10,6 +10,8 @@ services:
       - PUID=${PUID:-1000}
       - TZ=${TZ:-UTC}
       - LANG=${LANG:-en_US}
+      - KIOSK_IMMICH_URL=${IMMICH_URL}
+      - KIOSK_IMMICH_API_KEY=${IMMICH_API_KEY}
       - KIOSK_SHOW_TIME=false
       - KIOSK_TIME_FORMAT=${KIOSK_TIME_FORMAT:-24}
       - KIOSK_SHOW_DATE=false
@@ -77,7 +79,7 @@ services:
     networks:
       - proxy
     volumes:
-      - ${APPFOLDER}/immich_kiosk/config.yaml:/config.yaml:rw
+      - ${APPFOLDER}/immichkiosk/config:/config
     # No health check on purpose; the image has no shell and no health check of its own, so nothing can be run inside it to check the app.
     healthcheck:
       disable: true

@@ -6,13 +6,42 @@ services:
     image: mtakaki/cachet-url-monitor
     restart: unless-stopped
     environment:
-      - PGID=${PGID:-1000}
-      - PUID=${PUID:-1000}
       - TZ=${TZ:-UTC}
+      # The owner's Cachet API, e.g. https://status.example.com/api/v1 (read natively by the app)
+      - CACHET_API_URL=${CACHET_API_URL}
+      # A Cachet API token from the owner's Cachet profile (read via the ENVIRONMENT_VARIABLE provider)
+      - CACHET_TOKEN=${CACHET_TOKEN}
+      # The site to watch, its Cachet component, its display name and check interval are written into the config below
     networks:
       - proxy
-    volumes:
-      - ${APPFOLDER}/cachet-url-monitor/usr/src/app/config/:/usr/src/app/config/:rw
+    entrypoint: ["/bin/sh", "-c"]
+    command:
+      - |
+        cat > /tmp/config.yml <<EOF
+        endpoints:
+          - name: "${MONITOR_NAME:-Website}"
+            url: "${MONITOR_URL}"
+            method: GET
+            timeout: 10
+            expectation:
+              - type: HTTP_STATUS
+                status_range: 200-400
+            allowed_fails: 2
+            component_id: ${CACHET_COMPONENT_ID:-1}
+            action:
+              - UPDATE_STATUS
+            public_incidents: true
+            frequency: ${MONITOR_FREQUENCY:-60}
+        cachet:
+          api_url: "${CACHET_API_URL}"
+          token:
+            - type: ENVIRONMENT_VARIABLE
+              value: CACHET_TOKEN
+        EOF
+        until python3.7 ./cachet_url_monitor/scheduler.py /tmp/config.yml; do
+          echo "Could not reach the Cachet API or the component; retrying in 60 seconds"
+          sleep 60
+        done
 networks:
   proxy:
     driver: bridge

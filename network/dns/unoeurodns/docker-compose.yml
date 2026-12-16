@@ -1,11 +1,14 @@
 ---
 services:
   unoeurodns:
-    hostname: unoeurodns
     container_name: unoeurodns
     image: tynor88/unoeuro-dns
     restart: unless-stopped
     environment:
+      - DOMAIN=${UNOEURO_DOMAIN}
+      - HOSTNAME=${UNOEURO_HOSTNAME}
+      - APIKEY=${UNOEURO_APIKEY}
+      - PUSHBULLET_ACCESS_TOKEN=${PUSHBULLET_ACCESS_TOKEN:-}
       - PGID=${PGID:-1000}
       - PUID=${PUID:-1000}
       - TZ=${TZ:-UTC}
