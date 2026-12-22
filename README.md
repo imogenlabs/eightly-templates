@@ -4,7 +4,7 @@
 
 <h1 align="center">Eight.ly App Catalog</h1>
 
-Over 4,000 self-hosted apps, each ready to run from a Docker Compose file. One folder per app holds
+Thousands of self-hosted apps, each ready to run from a Docker Compose file. One folder per app holds
 the compose file, a listing and an icon, so you can read exactly what an app will do before you
 install it.
 
@@ -19,7 +19,7 @@ flowchart LR
     authors["App authors and maintainers"] --> folder["One folder per app<br/>docker-compose.yml<br/>metadata.json<br/>icon.webp"]
     folder --> catalog["This catalog"]
     catalog --> store["Eight.ly OS App Store<br/>one-click install"]
-    catalog -.-> hl["HomelabARR CE<br/>meant to read it"]
+    catalog --> hl["HomelabARR CE<br/>built from catalog.lock"]
     you["You<br/>or any Docker host"] --> folder
 ```
 
@@ -43,8 +43,8 @@ steps, the folder layout and the rules every template follows.
 ## HomelabARR
 
 [HomelabARR CE](https://github.com/imogenlabs/homelabarr-ce) is the free, open-source project that
-feeds Eight.ly. It is meant to read this catalog. Today it ships its own set of apps and does not
-yet use this one.
+feeds Eight.ly. It reads this catalog (pinned in `catalog.lock` and bumped weekly), so a fix merged
+here reaches HomelabARR CE and Eight.ly OS alike.
 
 ## License
 
