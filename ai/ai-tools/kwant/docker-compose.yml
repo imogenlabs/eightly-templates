@@ -1,0 +1,16 @@
+---
+services:
+  kwant:
+    hostname: kwant
+    container_name: kwant
+    image: ghcr.io/alexsergivan/kwnt:latest
+    restart: unless-stopped
+    init: true
+    environment:
+      - TZ=${TZ:-UTC}
+      # Optional: your HTTPS address, e.g. https://kwant.example.com (comma list)
+      - KWNT_ALLOWED_ORIGINS=${KWNT_ALLOWED_ORIGINS:-}
+    ports:
+      - 8799:8799/tcp
+    volumes:
+      - ${APPFOLDER}/kwant/data:/data:rw
