@@ -1,0 +1,43 @@
+---
+services:
+  kwant:
+    hostname: kwant
+    container_name: kwant
+    image: ghcr.io/alexsergivan/kwnt:latest
+    restart: unless-stopped
+    init: true
+    environment:
+      - TZ=${TZ:-UTC}
+      # Shown on the sign-in screen, so the owner knows where the first token comes from
+      - KWNT_SIGNIN_HINT=Open the Eight.ly terminal and run "docker exec kwant kwnt token --raw", then paste what it prints below.
+      # The web address kwant accepts sign-ins from when it is opened through the reverse proxy
+      - KWNT_ALLOWED_ORIGINS=https://kwant.${DOMAIN}
+    ports:
+      - 8799:8799/tcp
+    networks:
+      - proxy
+    volumes:
+      - ${APPFOLDER}/kwant/data:/data:rw
+      # AI tools and their sign-ins, kept through updates
+      - ${APPFOLDER}/kwant/home:/home/kwnt:rw
+    healthcheck:
+      # python3 is in the image; curl and wget are not
+      test: ["CMD", "python3", "-c", "import urllib.request as u; u.urlopen('http://127.0.0.1:8799/api/health', timeout=5)"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 30s
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.kwant-rtr.entrypoints=https"
+      - "traefik.http.routers.kwant-rtr.rule=Host(`kwant.${DOMAIN}`)"
+      - "traefik.http.routers.kwant-rtr.tls=true"
+      - "traefik.http.routers.kwant-rtr.tls.certresolver=cloudflare"
+      - "traefik.http.routers.kwant-rtr.middlewares=chain-authelia@file"
+      - "traefik.http.routers.kwant-rtr.service=kwant-svc"
+      - "traefik.http.services.kwant-svc.loadbalancer.server.port=8799"
+networks:
+  proxy:
+    driver: bridge
+    external: true

@@ -6,6 +6,12 @@ published, and its GitHub release lists every app folder added, changed, hidden 
 
 A pull request that changes an app folder adds its entry here, under the next release's name.
 
+## catalog-2026.12.31
+
+One new app, sent in by the person who makes it.
+
+- **Added:** kwant, a self-hosted team of AI bots that hand work to each other and ask before risky steps.
+
 ## catalog-2026.12.15.13
 
 Apps rewritten from each project's own documentation so they install and start. Each one was installed on an Eight.ly test box through the App Store screens, with the install form filled the way a customer would fill it.
