@@ -8,9 +8,10 @@ A pull request that changes an app folder adds its entry here, under the next re
 
 ## catalog-2026.12.31
 
-One new app, sent in by the person who makes it.
+One new app, sent in by the person who makes it: a self-hosted team of AI bots that hand work to each other and ask
+before risky steps.
 
-- **Added:** kwant, a self-hosted team of AI bots that hand work to each other and ask before risky steps.
+- **Added:** kwant.
 
 ## catalog-2026.12.15.13
 
