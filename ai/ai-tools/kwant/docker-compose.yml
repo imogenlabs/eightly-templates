@@ -20,6 +20,13 @@ services:
       - ${APPFOLDER}/kwant/data:/data:rw
       # AI tools and their sign-ins, kept through updates
       - ${APPFOLDER}/kwant/home:/home/kwnt:rw
+    healthcheck:
+      # python3 is in the image; curl and wget are not
+      test: ["CMD", "python3", "-c", "import urllib.request as u; u.urlopen('http://127.0.0.1:8799/api/health', timeout=5)"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 30s
     labels:
       - "traefik.enable=true"
       - "traefik.docker.network=proxy"
