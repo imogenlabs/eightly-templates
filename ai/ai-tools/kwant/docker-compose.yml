@@ -8,9 +8,13 @@ services:
     init: true
     environment:
       - TZ=${TZ:-UTC}
+      # Shown on the sign-in screen, so the owner knows where the first token comes from
+      - KWNT_SIGNIN_HINT=Open the Eight.ly terminal and run "docker exec kwant kwnt token --raw", then paste what it prints below.
       # Optional: your HTTPS address, e.g. https://kwant.example.com (comma list)
       - KWNT_ALLOWED_ORIGINS=${KWNT_ALLOWED_ORIGINS:-}
     ports:
       - 8799:8799/tcp
     volumes:
       - ${APPFOLDER}/kwant/data:/data:rw
+      # AI tools and their sign-ins, kept through updates
+      - ${APPFOLDER}/kwant/home:/home/kwnt:rw
